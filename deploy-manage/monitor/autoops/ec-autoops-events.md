@@ -20,6 +20,8 @@ You can view events on the **Deployment** page (for {{ECH}} deployments) or the 
 
 When you select an event, a flyout displays details about the detected issue and actions you can take.
 
+To retrieve events programmatically, for example to use them in scripts, tickets, or AI agents, use the [AutoOps insights API](autoops-insights-api.md).
+
 :::{image} /deploy-manage/images/cloud-autoops-events.png
 :screenshot:
 :alt: Screenshot showing an AutoOps event flyout

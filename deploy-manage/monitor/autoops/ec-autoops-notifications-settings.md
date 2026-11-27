@@ -13,6 +13,8 @@ products:
 
 AutoOps can notify you of new events opened or closed through various connectors. You can specify which events you want to be notified about, as well as how and when you want to receive these notifications.
 
+For custom workflows that connectors don't cover, use the [AutoOps insights API](autoops-insights-api.md) to retrieve events programmatically.
+
 ::::{note}
 Only **Organization owners** can configure these settings.
 ::::
