@@ -60,7 +60,7 @@ You don't have to configure anything for these ingestion paths:
 
 * **OTLP.** The [{{es}} OTLP endpoint](/manage-data/data-store/data-streams/tsds-ingest-otlp.md) and [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) both come with a `temporality` dimension preconfigured in the mappings. They preserve the temporality of ingested metrics from the OTLP [temporality metadata](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#temporality).
 
-  On {{ech}}, the {{motlp}} preserves temporality only for deployments running {{stack}} 9.5.3 or later. On deployments running earlier versions, it writes metrics through the {{es}} bulk API compatibility path, which supports only delta temporality.
+  On {{ech}}, the {{motlp}} preserves temporality for deployments running {{stack}} 9.5.3 or later.
 
 * **Prometheus remote write.** [Prometheus remote write](/manage-data/data-store/data-streams/tsds-ingest-prometheus-remote-write.md) V1 supports only counters and classic Prometheus histograms (represented as counters), which are always cumulative. Because this matches the default temporality for counters, the {{es}} remote write endpoint doesn't set up a temporality field.
 

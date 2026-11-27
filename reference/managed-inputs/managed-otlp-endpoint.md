@@ -143,7 +143,7 @@ For a detailed comparison of how OTel data streams differ from classic Elastic A
 On {{ech}}, the {{motlp}} routes metrics based on the deployment's {{stack}} version. The route determines which metric temporality is supported:
 
 * **{{stack}} 9.5.3 or later:** metrics go to the native {{es}} OTLP endpoint, which supports both `delta` and `cumulative` temporality.
-* **{{stack}} 9.0 through 9.5.2:** metrics go through the {{es}} bulk API compatibility path, which supports only `delta` temporality.
+* **{{stack}} 9.0 through 9.5.2:** metrics go through the {{es}} bulk API compatibility path. Send histograms with `delta` temporality and counters with `cumulative` temporality, which all versions support.
 
 This routing is automatic and doesn't require client-side configuration changes. For temporality support across all ingestion paths and deployment types, refer to [Histogram and counter temporality](opentelemetry://reference/compatibility/limitations.md#histogram-and-counter-temporality).
 
