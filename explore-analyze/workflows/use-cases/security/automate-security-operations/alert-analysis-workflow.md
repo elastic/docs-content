@@ -40,7 +40,7 @@ To view the managed workflow itself on the **Workflows** page, turn on the [**Sh
 For each alert it analyzes, the workflow:
 
 1. Gathers context such as related alerts, rule and MITRE details, how similar alerts were closed, and how noisy the rule is.
-2. Sends that context to an {{agent-builder}} agent, or {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` to your AI connector as a single prompt when **Use a prompt instead of an agent** is on.
+2. Sends that context to an {{agent-builder}} agent, or {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` to your AI connector as a single prompt when **Use a prompt instead of an agent** is on.
 3. Writes a started note on the alert's notes, then updates it with a verdict (true positive, false positive, or inconclusive, with confidence and rationale) or an error note if analysis fails.
 4. Adds workflow tags to the alert. The tag prefix is configurable and defaults to `alert-analysis`.
 5. Auto-closes the alert when the verdict is a high-confidence false positive within the configured confidence range (on by default; range defaults to 0.85–1).
@@ -69,7 +69,7 @@ Set how the workflow runs in the current space:
 |---------|-------------|
 | **Workflow enabled** | Turns the workflow on or off everywhere it is configured, including for any rules it is attached to. Defaults to on. |
 | **AI connector** | The AI connector used to classify alerts. |
-| **Use a prompt instead of an agent** {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` | When on, each batch of alerts is classified with a single prompt to the AI connector instead of an {{agent-builder}} agent. This is faster and uses fewer tokens. The **Agent** and **Create conversation** settings aren't used while it's on, but they keep their values. Defaults to off. |
+| **Use a prompt instead of an agent** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` | When on, each batch of alerts is classified with a single prompt to the AI connector instead of an {{agent-builder}} agent. This is faster and uses fewer tokens. The **Agent** and **Create conversation** settings aren't used while it's on, but they keep their values. Defaults to off. |
 | **Agent** | The {{agent-builder}} agent that analyzes alerts. Defaults to the built-in Elastic AI Agent. The list includes that default plus your custom agents. Not used while **Use a prompt instead of an agent** is on. |
 | **Create conversation** | When on, the agent creates a new conversation for each alert analysis. Defaults to on. Turn off to avoid accumulating large numbers of conversations. Not used while **Use a prompt instead of an agent** is on. |
 | **Auto-close alerts classified as false positives** | When on, the workflow automatically closes alerts classified as false positives within the configured confidence range. Defaults to on. |
@@ -79,7 +79,7 @@ Set how the workflow runs in the current space:
 
 Click **Save alert analysis workflow settings** to persist changes for the current space.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` The AlertZero Alert Triage Worker always classifies alerts with a prompt. It doesn't use the **Agent** or **Create conversation** settings.
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` The AlertZero Alert Triage Worker always classifies alerts with a prompt. It doesn't use the **Agent** or **Create conversation** settings.
 ::::
 
 ::::{step} Attach the workflow to detection rules
