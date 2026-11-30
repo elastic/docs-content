@@ -45,7 +45,7 @@ Each of the following privileges controls access to a different part of {{observ
 | **Synthetics and Uptime** | Access [Synthetics](/solutions/observability/synthetics/index.md) and [Uptime](/solutions/observability/uptime/index.md). Create and manage monitors, settings, and Synthetics and Uptime alert rules and alerts. Turn on **Customize sub-feature privileges** to grant individual privileges. Refer to [Synthetics and Uptime sub-feature privileges](#synthetics-and-uptime-sub-feature-privileges).<br> {applies_to}`serverless: ga` In {{serverless-short}}, this privilege is called **Synthetics**. |
 | **Cases** | Access [cases](/explore-analyze/cases.md). Turn on **Customize sub-feature privileges** to grant individual case privileges. For the full list, refer to [Customize sub-feature privileges for cases](/explore-analyze/cases/control-case-access.md#cases-sub-feature-privileges). |
 | **SLOs** | Access [service-level objectives (SLOs)](/solutions/observability/incident-management/service-level-objectives-slos.md). Create and manage SLOs and burn rate rules and alerts. For the matching {{es}} index privileges, refer to [Configure SLO access](/solutions/observability/incident-management/configure-service-level-objective-slo-access.md). |
-| **Universal Profiling** | Access [Universal Profiling](/solutions/observability/infra-and-hosts/universal-profiling.md). **All** and **Read** grant the same Universal Profiling access. |
+| **Profiling** | Access [Profiling](/solutions/observability/infra-and-hosts/profiling.md). **All** and **Read** grant the same access. <br> {applies_to}`stack: ga 9.6+` {applies_to}`serverless: preview` This privilege also covers OpenTelemetry profiling data. <br> {applies_to}`stack: ga 9.0-9.5` In these versions, this privilege is called **Universal Profiling**. |
 | **Observability Alerts** {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Read Observability alerts and perform per-alert actions such as snooze, unsnooze, and acknowledge, without managing rules. For details, refer to [Give access to triage alerts without managing rules](/explore-analyze/alerting/alerts/alerting-setup.md#_give_access_to_triage_alerts_without_managing_rules). |
 | **Observability AI Assistant** | Access the [Observability AI Assistant](/solutions/observability/ai/observability-ai-assistant.md). This privilege has no **Read** level. |
 | **Streams** {applies_to}`stack: ga =9.1, removed 9.2+` | Access [Streams](/solutions/observability/streams/streams.md).<br> {applies_to}`stack: ga 9.2+` This privilege is in the [**Management** group](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-management). |
@@ -72,16 +72,19 @@ These privileges control specific Applications (APM) settings. Selecting **All**
 
 ## Synthetics and Uptime sub-feature privileges
 
-These privileges control specific Synthetics actions. Selecting **All** for **Synthetics and Uptime** (or **Synthetics** in {{serverless-short}}) includes **Enabled** and **Can manage**. The other privileges in this table are opt-in: grant them separately even when the feature privilege is **All**.
+These privileges control specific Synthetics actions. Selecting **All** for **Synthetics and Uptime** (or **Synthetics** in {{serverless-short}}) includes **Enabled** under **Elastic managed locations** and **Can manage** under **Private locations**. **Can run tests manually** and **Can manage rules** appear cleared under **All**, but an **All** role can already do both, so select them only on a **Read** role. **Can read global parameter values** is always opt-in: grant it separately even when the feature privilege is **All**.
+
+{applies_to}`stack: preview 9.6+` **All** also includes **Can manage** under **Secret provider connections**.
 
 :::{table}
 :widths: description
 
 | Privilege | What it allows |
 | --- | --- |
-| **Can run tests manually** {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Trigger a manual test run of an existing monitor without creating, editing, or deleting monitors. |
-| **Enabled** | Under **Elastic managed locations**, create monitors that run from Elastic managed locations. There is an additional charge to use Elastic managed testing locations. |
-| **Can manage** | Under **Private locations**, add and delete private locations. |
+| **Can run tests manually** {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Trigger a manual test run of an existing monitor without creating, editing, or deleting monitors. In {{stack}}, available starting with versions 9.4.8 and 9.5.5. To add this to a read-only role, refer to [the reader role](/solutions/observability/synthetics/reader-role.md#synthetics-read-sub-feature-privileges). |
+| **Enabled** | Under **Elastic managed locations**, create monitors that run from Elastic managed locations. There is an additional charge to use Elastic managed testing locations. Turning this off is how you [restrict a writer role from using managed locations](/solutions/observability/synthetics/writer-role.md#disable-managed-locations). |
+| **Can manage** | Under **Private locations**, add and delete private locations. Setting up a new private location also requires the {{fleet}} privileges listed in the [writer role](/solutions/observability/synthetics/writer-role.md#synthetics-role-write-private-locations). |
+| **Can manage** {applies_to}`stack: preview 9.6+` {applies_to}`serverless: unavailable` | Under **Secret provider connections**, add, edit, test, and delete connections to external secret managers such as HashiCorp Vault. To learn how monitors use these connections, refer to [Reference secrets from HashiCorp Vault](/solutions/observability/synthetics/work-with-params-secrets.md#synthetics-secrets-vault). |
 | **Can read global parameter values** {applies_to}`stack: ga 9.1+` {applies_to}`serverless: ga` | View unredacted [global parameter](/solutions/observability/synthetics/work-with-params-secrets.md) values. |
-| **Can manage rules** {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Create, update, delete, enable, disable, run, and backfill Synthetics and Uptime alert rules, including the default status and TLS rules, without granting permission to create or edit monitors. |
+| **Can manage rules** {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Create, update, delete, enable, disable, run, and backfill Synthetics and Uptime alert rules, including the default status and TLS rules, without granting permission to create or edit monitors. In {{stack}}, available starting with versions 9.4.8 and 9.5.5. To add this to a read-only role, refer to [the reader role](/solutions/observability/synthetics/reader-role.md#synthetics-read-sub-feature-privileges). |
 :::
