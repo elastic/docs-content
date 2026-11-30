@@ -132,8 +132,8 @@ Create a case with a title, description, severity, tags, and optional assignees.
 | `tags` | `with` | `string[]` | No | Tags to apply to the case. |
 | `assignees` | `with` | array | No | Array of `{ uid }` objects. |
 | `category` | `with` | string | No | Case category. |
-| `extended_fields` | `with` | object | No | {applies_to}`stack: ga 9.5+` Map of extended field storage key to string value, for example `priority_as_keyword: "high"`. Keys follow the `<field_name>_as_<storage_type>` convention. Discover them with the get case fields API. |
-| `customFields` | `with` | array | No | {applies_to}`stack: deprecated 9.6+` Deprecated. Use `extended_fields` instead. Custom field values. |
+| `extended_fields` | `with` | object | No | {applies_to}`stack: ga 9.5+` Map of extended field storage key to string value, for example `priority_as_keyword: "high"`. Keys follow the `<name>_as_<type>` convention. Discover them with the [get the fields applicable to a case API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-getapplicablefieldsdefaultspace). |
+| `customFields` | `with` | array | No | {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` Use `extended_fields` instead. Custom field values. |
 | `settings` | `with` | object | No | Case settings, for example `syncAlerts`. |
 
 ```yaml
@@ -172,7 +172,7 @@ Retrieve a complete case object by ID. To retrieve the case's attachments, use [
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | Case ID. |
-| `include_comments` | `with` | boolean | No | {applies_to}`stack: deprecated 9.5+` Deprecated. Use `cases.getAllAttachments` to retrieve case attachments. When `true`, includes case comments in the response. Defaults to `false`. |
+| `include_comments` | `with` | boolean | No | {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.5+` Use [`cases.getAllAttachments`](#cases-getallattachments) to retrieve case attachments. When `true`, includes case comments in the response. Defaults to `false`. |
 
 ```yaml
 - name: fetch_case
@@ -286,7 +286,7 @@ Update one case's fields. Changes go inside a required `updates` object. An opti
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | Case ID. |
 | `version` | `with` | string | No | Case version for optimistic concurrency. |
-| `updates` | `with` | object | Yes | Fields to update. At least one field required. Includes `title`, `description`, `status`, `severity`, `category`, `tags`, `assignees`, `settings`, `extended_fields` {applies_to}`stack: ga 9.5+`, and more. `extended_fields` keys are merged into the case's existing extended fields. `customFields` {applies_to}`stack: deprecated 9.6+` is deprecated. Use `extended_fields` instead. |
+| `updates` | `with` | object | Yes | Fields to update. At least one field required. Includes `title`, `description`, `status`, `severity`, `category`, `tags`, `assignees`, `settings`, and more.<br>{applies_to}`stack: ga 9.5+` `extended_fields`: The step merges the keys you provide into the case's existing extended fields.<br>{applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` `customFields`: Use `extended_fields` instead. |
 
 ```yaml
 - name: escalate
@@ -380,7 +380,12 @@ Set a case's category.
 
 ### `cases.setCustomField` [cases-setcustomfield]
 
-{applies_to}`stack: deprecated 9.6+` Deprecated. Use [`cases.setExtendedFields`](#cases-setextendedfields) instead.
+```{applies_to}
+serverless: deprecated
+stack: deprecated 9.6+
+```
+
+Custom fields are deprecated. Use [`cases.setExtendedFields`](#cases-setextendedfields) instead.
 
 Set a single custom-field value on a case. The `field_name` parameter is the system-set custom-field identifier (a UUID-style string), not the human-readable label you see in the UI.
 
@@ -408,12 +413,12 @@ serverless: ga
 stack: ga 9.5+
 ```
 
-Set one or more extended field values on a case in a single request. Provided fields are merged into the case's existing extended fields, and unlisted fields are left unchanged. The server rejects unknown keys and values that don't match the field definition.
+Set one or more extended field values on a case in a single request. The step merges the fields you provide into the case's existing extended fields and leaves unlisted fields unchanged. The server rejects unknown keys and values that don't match the field definition.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | Case ID. |
-| `fields` | `with` | object | Yes | Map of storage key to string value, for example `priority_as_keyword: "high"`. Keys follow the `<field_name>_as_<storage_type>` convention. Discover the keys a case accepts with the get case fields API. For multi-value controls such as a checkbox group or user picker, pass a JSON-encoded array string. An empty string clears the field. |
+| `fields` | `with` | object | Yes | Map of storage key to string value, for example `priority_as_keyword: "high"`. Keys follow the `<name>_as_<type>` convention. Discover the keys a case accepts with the [get the fields applicable to an existing case API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-getcaseapplicablefieldsdefaultspace). For multi-value controls such as a checkbox group or user picker, pass a JSON-encoded array string. An empty string clears the field. |
 | `version` | `with` | string | No | Case version for optimistic concurrency. |
 
 ```yaml
@@ -639,12 +644,12 @@ serverless: ga
 stack: ga 9.6+
 ```
 
-Delete one or more attachments from a case in a single request. The step checks every ID first: If any attachment isn't on the case, it fails and deletes nothing. Each deletion is recorded in the case activity.
+Delete one or more attachments from a case in a single request. The step checks every ID first. If any attachment isn't on the case, the step fails and deletes nothing. The case activity records each deletion.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | Case ID. |
-| `ids` | `with` | `string[]` | Yes | 1 to 100 attachment IDs. Use each attachment's own `id` from `cases.getAllAttachments`, not its `attachmentId`, which points to the alert, event, or saved object the attachment references. |
+| `ids` | `with` | `string[]` | Yes | Attachment IDs (1–100). Use each attachment's own `id` from [`cases.getAllAttachments`](#cases-getallattachments), not its `attachmentId`, which points to the alert, event, or saved object the attachment references. |
 | `include_related` | `with` | boolean | No | Also delete the attachments that the deleted ones brought to the case, such as the alerts of an attack. Defaults to `true`. |
 
 The step returns `{ case_id: string, ids: string[] }`, where `ids` lists the deleted attachment IDs.
