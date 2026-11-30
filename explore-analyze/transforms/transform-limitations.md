@@ -173,13 +173,6 @@ POST _transform/<transform_id>/_update
 To fix this issue permanently, upgrade to the following versions or later: 8.18.8, 8.19.5, 9.0.8, 9.1.5, or 9.2.0.
 
 ## Limitations in {{kib}} [transform-ui-limitations]
-```{applies_to}
-stack: ga
-serverless:
-  elasticsearch: ga
-  observability: ga
-  security: ga
-```
 
 ### Transforms are visible in all {{kib}} spaces [transform-space-limitations]
 
