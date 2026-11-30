@@ -26,11 +26,6 @@ Maps uses the [{{es}} vector tile search API]({{es-apis}}operation/operation-sea
 :screenshot:
 :::
 
-:::{image} /explore-analyze/images/kibana-requests_inspector.png
-:alt: requests inspector
-:screenshot:
-:::
-
 
 ## Solutions to common problems [_solutions_to_common_problems]
 
@@ -42,7 +37,7 @@ Maps uses the [{{es}} vector tile search API]({{es-apis}}operation/operation-sea
     * Run `GET myIndexName/_field_caps?fields=myGeoFieldName` in [Console](../../query-filter/tools/console.md), replacing `myIndexName` and `myGeoFieldName` with your index and geospatial field name.
     * Ensure response specifies `type` as `geo_point` or `geo_shape`.
 
-* Verify your geospatial data is correctly mapped in your [data view](../../find-and-organize/data-views.md#managing-fields).
+* Verify your geospatial data is correctly mapped in your [data view](../../find-and-organize/data-views.md).
 
     * Open your data view in [Stack Management](../../../deploy-manage/index.md).
     * Ensure your geospatial field type is `geo_point` or `geo_shape`.

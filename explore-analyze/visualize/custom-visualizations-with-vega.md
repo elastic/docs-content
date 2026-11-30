@@ -22,12 +22,8 @@ Add a **Vega** panel on a dashboard to use these grammars with {{kib}} filters, 
 * Static values written directly into the spec, using Vega's native [inline data](https://vega.github.io/vega/docs/data/#inline-data)
 
 :::{tip}
-:applies_to: {"stack": "ga 9.5"}
-You can also ask [{{agent-builder}}](/explore-analyze/ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md) to generate Vega-Lite visualizations from natural language when it creates or updates a dashboard through chat.
-:::
-
-:::{agent-skill}
-:url: https://github.com/elastic/agent-skills/tree/main/skills/kibana/kibana-vega
+:applies_to: {"serverless": "ga", "stack": "ga 9.5+"}
+You can also ask [{{agent-builder}}](/explore-analyze/ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md) to generate Vega-Lite visualizations from natural language. The agent adds them to dashboards, or shows a single visualization [inline in the conversation](/explore-analyze/ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md#how-single-visualizations-appear-in-chat).
 :::
 
 :::{image} /explore-analyze/images/kibana-vega.png
@@ -293,12 +289,13 @@ For information about the queries, refer to [reference for writing {{es}} querie
 
 To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0` contains the results from the {{es}} query, and `data_0` contains the visually encoded results that are shown on the chart. To debug the warning, compare `source_0` and `data_0`.
 
-1. In the toolbar, click **Inspect**.
+1. In the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu), select **Inspect**.
 2. From the **View** dropdown, select **Vega debug**.
 3. From the dropdown, select **source_0**.
 
    :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_4.png
    :alt: Table for data_0 with columns key
+   :width: 75%
    :screenshot:
    :::
 
@@ -306,6 +303,7 @@ To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0`
 
    :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_5.png
    :alt: Table for data_0 where the key is NaN instead of a string
+   :width: 75%
    :screenshot:
    :::
 
@@ -337,6 +335,7 @@ In the **Vega-Lite** spec, add the `encoding` block:
 
    :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_6.png
    :alt: Table for data_0 showing that the column time_buckets.buckets.key is undefined
+   :width: 75%
    :screenshot:
    :::
 
@@ -360,11 +359,6 @@ In the **Vega-Lite** spec, add a `transform` block, then click **Update**:
 
 1. Click **Inspect**, then select **Vega Debug** from the **View** dropdown.
 2. From the dropdown, select **data_0**.
-
-   :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_7.png
-   :alt: Table showing data_0 with multiple pages of results
-   :screenshot:
-   :::
 
     Vega-Lite displays **undefined** values because there are duplicate names.
 
@@ -485,12 +479,7 @@ Add a `selection` block inside `mark: point`:
 
 Move your cursor around the stacked area chart. The points are able to indicate the nearest point.
 
-:::{image} /explore-analyze/images/kibana-vega_lite_tutorial_2.png
-:alt: Vega-Lite tutorial selection enabled
-:screenshot:
-:::
-
-The selection is controlled by a signal. To view the signal, click **Inspect** in the toolbar.
+The selection is controlled by a signal. To view the signal, select **Inspect** in the application menu.
 
 ::::{dropdown} Expand final Vega-Lite spec
 ```yaml
@@ -739,6 +728,7 @@ Add the `key` and `doc_count` fields as the X- and Y-axis values, then click **U
 
 :::{image} /explore-analyze/images/kibana-vega_tutorial_3.png
 :alt: vega tutorial 3
+:width: 75%
 :screenshot:
 :::
 
@@ -829,6 +819,7 @@ To allow users to filter based on a time range, add a drag interaction, which re
 
 :::{image} /explore-analyze/images/kibana-vega_tutorial_4.png
 :alt: vega tutorial 4
+:width: 75%
 :screenshot:
 :::
 
@@ -1248,6 +1239,8 @@ Autosize in Vega-Lite has [several limitations](https://vega.github.io/vega-lite
 
 {{kib}} registers a default [Vega color scheme](https://vega.github.io/vega/docs/schemes/) with the id `elastic`, and sets a default color for each `mark` type. Override it by providing a different `stroke`, `fill`, or `color` (Vega-Lite) value.
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` A Vega-Lite area mark with no fill uses a gradient of the default color. The fill is fainter at the baseline and stronger toward the top of the area. A `color` or `fill` encoding replaces that gradient with a solid series color.
+
 
 #### Writing {{es}} queries in Vega [vega-queries]
 
@@ -1328,7 +1321,7 @@ The full result includes the following structure:
     "time_buckets": {
       "buckets": [{
           "key_as_string": "2015-11-30T22:00:00.000Z",
-          "key": 1448920800000,<1>
+          "key": 1448920800000, <1>
           "doc_count": 28
         }, {
           "key_as_string": "2015-11-30T23:00:00.000Z",
@@ -1428,11 +1421,16 @@ The `url` object supports the following parameters:
 | `"%context%"` | When set to `true`, applies the dashboard filters to the query. |
 | `"%timefield%"` | The timestamp field to use for the dashboard time range. See [Apply the dashboard time range](#vega-esql-time-range). |
 | `"dropNullColumns"` | Defaults to `true`. When `true`, columns that contain only `null` values are excluded from the response. |
-| `"params"` | An array of named parameter objects to substitute into the query. |
+| `"params"` | An array of named parameter objects to substitute into the query. Use it to give a query parameter a fixed value, or a default value for a [dashboard variable control](#vega-esql-variable-controls). |
 
 The response is converted from the {{esql}} columnar format into the row-based format that **Vega** expects, with one object per row keyed by column name.
 
 {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview` **Vega** and **Vega-Lite** panels that use an {{esql}} data source are subject to the {icon}`bolt` [**Fast mode**](../query-filter/languages/esql-kibana.md#approximation-fast-mode) dashboard option. When this option is active on a dashboard, these panels return faster, estimated results for `STATS` aggregations.
+
+:::{tip}
+:applies_to: {"serverless": "preview", "stack": "preview 9.6"}
+When {{es}} applies approximation, the panel header shows a {icon}`bolt` badge. Refer to [Interpret approximate results](../query-filter/languages/esql-kibana.md#esql-kibana-approximation-columns).
+:::
 
 
 #### Apply the dashboard time range to {{esql}} data sources [vega-esql-time-range]
@@ -1535,6 +1533,46 @@ The following example creates a line chart of document counts over time. It wire
 ```
 
 
+#### Apply dashboard variable controls to {{esql}} data sources [vega-esql-variable-controls]
+```{applies_to}
+serverless: preview
+stack: preview 9.6
+```
+
+To make a Vega visualization react to a dashboard control, reference the control's name in the query of one of its {{esql}} data sources. [Variable controls](add-variable-controls.md) bind interactive controls to variables in {{esql}} queries, so when the selection changes, the query runs again with the new value. If the spec has several {{esql}} data sources, each one uses only the controls that its own query references.
+
+To reference a control, use its name in the query, as you do in other {{esql}} visualizations. The name starts with `?` for a value, or with `??` for a field or function. To create a control, refer to [Add variable controls](add-variable-controls.md#create-variable-control).
+
+For example, a variable control named `?machineos` offers the operating systems in the sample web logs data. This spec shows the request count over time for the selected operating system:
+
+```json
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": {
+      "%type%": "esql",
+      "query": "FROM kibana_sample_data_logs | WHERE machine.os.keyword == ?machineos | STATS count = COUNT(*) BY bucket = DATE_TRUNC(2 hour, @timestamp) | SORT bucket", <1>
+      "params": [ { "machineos": "ios" } ] <2>
+    }
+  },
+  "mark": "line",
+  "encoding": {
+    "x": { "field": "bucket", "type": "temporal" },
+    "y": { "field": "count", "type": "quantitative" }
+  }
+}
+```
+
+1. `?machineos` is the name of the control.
+2. Optional. Sets a default value for the variable. Use its name without the `?` or `??` prefix.
+
+A `??` variable takes a default the same way. For example, `{ "field": "bytes" }` sets a default for `??field`.
+
+On a dashboard, a control whose name matches a `params` key replaces that value, and `params` still supplies the variables that no control sets. The **Visualize library** editor and **Canvas** don't have dashboard controls, so `params` is the only source of values there. If the query references a variable that `params` doesn't set, the visualization shows an error.
+
+A default in `params` lets the visualization render in the **Visualize library** editor. After you add the visualization to a dashboard, the control takes over.
+
+
 #### Access Elastic Map Service files [vega-esmfiles]
 ```{applies_to}
 stack: preview
@@ -1598,11 +1636,6 @@ Use the contextual **Inspect** tool to gain insights into different elements.
 #### Inspect {{es}} requests [inspect-elasticsearch-requests]
 
 **Vega** uses the [{{es}} search API]({{es-apis}}operation/operation-search) to get documents and aggregation results from {{es}}. To troubleshoot these requests, click **Inspect**, which shows the most recent requests. In case your specification has more than one request, you can switch between the views using the **View** dropdown.
-
-:::{image} /explore-analyze/images/kibana-vega_tutorial_inspect_requests.png
-:alt: vega tutorial inspect requests
-:screenshot:
-:::
 
 
 ### Vega with a Map [vega-with-a-map]
@@ -1693,6 +1726,7 @@ The runtime data is read from the [runtime scope](https://vega.github.io/vega/do
 
 :::{image} /explore-analyze/images/kibana-vega_tutorial_inspect_data_sets.png
 :alt: vega tutorial inspect data sets
+:width: 75%
 :screenshot:
 :::
 
@@ -1702,11 +1736,6 @@ To debug more complex specs, copy the Vega spec from the **Spec** tab and use th
 #### Asking for help with a Vega spec [asking-for-help-with-a-vega-spec]
 
 Because of the dynamic nature of the data in {{es}}, it is hard to help you with **Vega** specs unless you can share a dataset. To do this, click **Inspect**, select the **Vega debug** view, then select **Spec**.
-
-:::{image} /explore-analyze/images/kibana-vega_tutorial_getting_help.png
-:alt: vega tutorial getting help
-:screenshot:
-:::
 
 To copy the response, click **Copy to clipboard**. Paste the copied data to [gist.github.com](https://gist.github.com/), possibly with a .json extension. Use the [raw] button, and share that when asking for help.
 

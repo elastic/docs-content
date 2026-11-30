@@ -3,7 +3,11 @@ navigation_title: "Quickstart"
 description: "Create a time series data stream, ingest sample metrics, and run an ES|QL query."
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
+    vectordb: unavailable
 products:
   - id: elasticsearch
 ---
@@ -28,7 +32,7 @@ By the end of this quickstart, you can:
   * [Cluster privilege](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster): `manage_index_templates`
   * [Index privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices): `create_doc`, `create_index`, `read`, and `delete_index`
 
-* Familiarity with [time series data stream concepts](time-series-data-stream-tsds.md) and [{{es}} index and search basics](/solutions/search/get-started.md)
+* Familiarity with [time series data stream concepts](time-series-data-stream-tsds.md), [{{es}} index fundamentals](/manage-data/data-store/index-basics.md), and [{{es}} search concepts](/solutions/search.md)
 
 You can follow this guide using any {{es}} deployment.
 To see all deployment options, refer to [](/deploy-manage/deploy.md#choosing-your-deployment-type).
@@ -146,7 +150,7 @@ A successful request returns `"errors": false` and a `create` item for each docu
 :::
 
 :::{tip}
-If you get an error about timestamp values, check the error response for the valid timestamp range and run the bulk API again with appropriate `@timestamp` values.
+If you get an error about timestamp values, check the error response for the valid timestamp range.
 For more details, refer to [Accepted time range for adding data](/manage-data/data-store/data-streams/time-bound-tsds.md#tsds-accepted-time-range).
 :::
 

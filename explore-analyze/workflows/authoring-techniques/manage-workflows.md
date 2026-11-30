@@ -20,6 +20,8 @@ The **Workflows** page allows you to view and manage all your workflows. From th
 ::::{admonition} Requirements
 To use workflows, you must turn on the feature and ensure your role has the appropriate privileges. Refer to [](/explore-analyze/workflows/get-started/setup.md) for more information.
 
+{applies_to}`stack: ga 9.6+` Updating or deleting a workflow [assigned to a service account](/explore-analyze/workflows/authoring-techniques/run-workflow-as-service-account.md) also requires the `manage_security` cluster privilege.
+
 You must also have the appropriate subscription. Refer to the subscription page for [Elastic Cloud](https://www.elastic.co/subscriptions/cloud) and [Elastic Stack/self-managed](https://www.elastic.co/subscriptions) for the breakdown of available features and their associated subscription tiers.
 ::::
 
@@ -52,6 +54,8 @@ Use the **Enabled** toggle to control whether a workflow can run:
 - **Enabled**: The workflow responds to its configured triggers.
 - **Disabled**: The workflow won't run, even if it's triggered.
 
+{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Disabling a workflow doesn't remove it from any {{agent-builder}} agent or {{kib}} space that uses it as a [pre-execution workflow](/explore-analyze/ai-features/agent-builder/agents-and-workflows.md#pre-execution-workflows). Remove it there first, or every message to the affected agents fails. Refer to [Disabled pre-execution workflow](/explore-analyze/ai-features/agent-builder/troubleshooting/pre-execution-workflow-disabled.md).
+
 ## Version history [workflows-version-history]
 
 ```{applies_to}
@@ -81,6 +85,8 @@ Select a version in the timeline to preview its YAML in the editor:
 
 - **Single-version view**: The full YAML for that version
 - **Compare view**: A line-by-line diff against the previous version, or against another version you choose with **Compare to this version**. Added and removed lines are highlighted in the YAML, and a counter at the bottom of the editor shows how many changes the version contains. Use the arrows beside it to step through the changes one at a time.
+
+  {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To view the differences side by side instead of in one editor, select the settings icon {icon}`controls` at the bottom right of the YAML preview, then select **Split** under **Comparison mode**. To switch back, select **Unified**.
 
   :::{tip}
   To flag validation errors, select the settings icon {icon}`controls` at the bottom right of the YAML preview, then turn on validation error highlighting.
