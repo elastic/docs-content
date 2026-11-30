@@ -168,7 +168,7 @@ To add external data to the knowledge base in {{kib}}:
 
 #### Requirements and limitations
 
-- For {{stack}} 9.0.0+ or {{serverless-short}}, content crawlers must be [self-managed](elasticsearch://reference/search-connectors/self-managed-connectors.md).
+- On {{ech}} and {{serverless-short}}, you can use [Elastic managed content crawlers](/solutions/security/get-started/content-crawlers.md#elastic-managed-connectors) or [self-managed content crawlers](elasticsearch://reference/search-connectors/self-managed-connectors.md).
 - Manage content crawlers through the Search Solution in {{kib}} (pre-9.0.0) or with the [Connector APIs]({{es-apis}}group/endpoint-connector).
 
 #### Knowledge base data sources
