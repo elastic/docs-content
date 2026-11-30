@@ -5,10 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/xpack-ml.html
 applies_to:
   stack: ga
-  serverless:
-    elasticsearch: ga
-    observability: ga
-    security: ga
+  serverless: ga
 products:
   - id: kibana
 ---

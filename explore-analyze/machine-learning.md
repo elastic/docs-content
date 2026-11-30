@@ -6,10 +6,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/machine-learning.html
 applies_to:
   stack: ga
-  serverless:
-    elasticsearch: ga
-    observability: ga
-    security: ga
+  serverless: ga
 products:
   - id: machine-learning
   - id: cloud-serverless
