@@ -26,6 +26,7 @@ products:
         link: elasticsearch://reference/query-languages/esql/esql-data-federation.md
         availability:
           - '9.6'
+          - Serverless
         tag: ES|QL
         featured: true
       - title: Flattened fields in ES|QL
