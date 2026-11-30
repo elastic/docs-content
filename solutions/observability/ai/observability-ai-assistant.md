@@ -52,7 +52,7 @@ To set up or use AI assistant, you need the following:
     :::{note}
     In {{ecloud}} or {{ece}}, if you have {{ml}} autoscaling enabled, {{ml}} nodes automatically start when using the knowledge base and AI Assistant. Therefore using these features incurs additional costs.
     :::
-  - If you want to use [content crawlers](elasticsearch://reference/search-connectors/index.md) to add external data to knowledge base: a self-managed content crawler
+  - If you want to use [content crawlers](elasticsearch://reference/search-connectors/index.md) to add external data to knowledge base: an Elastic managed or self-managed content crawler, depending on your deployment. Refer to [Requirements and limitations](#requirements-and-limitations).
 
 ## Manage access to AI Assistant
 
