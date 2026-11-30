@@ -1,8 +1,8 @@
 ---
 navigation_title: Proxy Protocol
 applies_to:
-  deployment:
-    ece: ga 4.2
+  orchestration:
+    ece: ga 4.2+
 products:
   - id: cloud-enterprise
 ---
