@@ -72,7 +72,7 @@ Without the `feature_agentBuilder.read` application privilege, you'll receive a 
 
 Add your {{kib}} MCP server URL and API key to your MCP client, such as Claude Desktop, Cursor, or VS Code. Configuration formats differ between clients.
 
-1. **Get your MCP server URL.** The URL is `https://<your-kibana-url>/api/agent_builder/mcp`. To copy it from the UI instead, use the MCP server dropdown on the Tools page and select **Copy MCP Server URL**. Refer to [MCP server access](/explore-analyze/ai-features/agent-builder/tools.md#mcp-server-access).
+1. **Get your MCP server URL.** The URL is `https://<your-kibana-url>/api/agent_builder/mcp`. To copy it from the UI instead, use the **Manage MCP** dropdown on the Tools page and select **Copy MCP Server URL**. Refer to [MCP server access](/explore-analyze/ai-features/agent-builder/tools.md#mcp-server-access).
 
    If you use a custom {{kib}} space, use the endpoint for that space instead. Refer to [](/explore-analyze/ai-features/agent-builder/mcp-server.md#mcp-server-endpoint).
 
