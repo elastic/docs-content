@@ -114,6 +114,8 @@ exclude:
   - 'GEMINI.md'
   - 'changelog/**'
   - 'releases/**'
+  # The Kibana API children: pages moved to the Kibana docset (elastic/kibana#308379); keep the old paths out of the build.
+  - 'api/kibana/**'
 
 cross_links:
   - apm-agent-android
