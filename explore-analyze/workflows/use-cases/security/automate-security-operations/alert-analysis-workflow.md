@@ -16,7 +16,7 @@ products:
 
 # Alert analysis workflow [workflows-alert-analysis-workflow]
 
-The **Alert analysis workflow** is a [managed workflow](/explore-analyze/workflows/managed-workflows.md) for {{elastic-sec}}. When a detection rule that has the workflow attached generates an alert, or when you run the workflow manually, the workflow gathers related context, classifies the alert with an {{agent-builder}} agent or with a single prompt to your AI connector, and writes a classification verdict (true positive, false positive, or inconclusive) back to the alert, including confidence and rationale.
+The **Alert analysis workflow** is a [managed workflow](/explore-analyze/workflows/managed-workflows.md) for {{elastic-sec}}. When a detection rule that has the workflow attached generates an alert, or when you run the workflow manually, the workflow gathers related context and classifies the alert with AI. It writes a classification verdict (true positive, false positive, or inconclusive) back to the alert, including confidence and rationale.
 
 Elastic installs a single shared workflow definition that's available in every {{kib}} space, including spaces created later. Elastic maintains the YAML, and you configure how the workflow runs per space on the **Alert analysis workflow** settings page.
 
@@ -30,7 +30,7 @@ To open and save the **Alert analysis workflow** settings page, you also need th
 - `All` for **Security** → **Rules and Exceptions**.
 - **Update managed workflows** under **Analytics** → **Workflows** → **Managed Workflows Actions**.
 
-You also need a configured [AI connector](/deploy-manage/manage-connectors.md) for the agent to call.
+You also need a configured [AI connector](/deploy-manage/manage-connectors.md) for the workflow to use.
 
 To view the managed workflow itself on the **Workflows** page, turn on the [**Show managed workflows**](kibana://reference/advanced-settings.md#kibana-workflows-settings) advanced setting and grant managed read privileges. Refer to [Show managed workflows](/explore-analyze/workflows/get-started/setup.md#workflows-managed-visibility).
 
@@ -40,11 +40,12 @@ To view the managed workflow itself on the **Workflows** page, turn on the [**Sh
 For each alert it analyzes, the workflow:
 
 1. Gathers context such as related alerts, rule and MITRE details, how similar alerts were closed, and how noisy the rule is.
-2. Sends that context to an {{agent-builder}} agent, or {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` to your AI connector as a single prompt when **Use a prompt instead of an agent** is on.
+2. Sends that context to an {{agent-builder}} agent.
+   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` When **Use a prompt instead of an agent** is on, the workflow sends the context to your AI connector as a single prompt instead, and doesn't create a conversation.
 3. Writes a started note on the alert's notes, then updates it with a verdict (true positive, false positive, or inconclusive, with confidence and rationale) or an error note if analysis fails.
 4. Adds workflow tags to the alert. The tag prefix is configurable and defaults to `alert-analysis`.
 5. Auto-closes the alert when the verdict is a high-confidence false positive within the configured confidence range (on by default; range defaults to 0.85–1).
-6. Creates an {{agent-builder}} conversation and links it from the verdict note (on by default). No conversation is created when alerts are classified with a prompt.
+6. Creates an {{agent-builder}} conversation and links it from the verdict note (on by default).
 
 
 ## Set up the workflow [workflows-alert-analysis-setup]
@@ -69,17 +70,17 @@ Set how the workflow runs in the current space:
 |---------|-------------|
 | **Workflow enabled** | Turns the workflow on or off everywhere it is configured, including for any rules it is attached to. Defaults to on. |
 | **AI connector** | The AI connector used to classify alerts. |
-| **Use a prompt instead of an agent** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` | When on, each batch of alerts is classified with a single prompt to the AI connector instead of an {{agent-builder}} agent. This is faster and uses fewer tokens. The **Agent** and **Create conversation** settings aren't used while it's on, but they keep their values. Defaults to off. |
-| **Agent** | The {{agent-builder}} agent that analyzes alerts. Defaults to the built-in Elastic AI Agent. The list includes that default plus your custom agents. Not used while **Use a prompt instead of an agent** is on. |
-| **Create conversation** | When on, the agent creates a new conversation for each alert analysis. Defaults to on. Turn off to avoid accumulating large numbers of conversations. Not used while **Use a prompt instead of an agent** is on. |
+| **Use a prompt instead of an agent** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` | When on, the workflow classifies each batch of alerts with a single prompt to the AI connector instead of an {{agent-builder}} agent. This is faster and uses fewer tokens. While it's on, the workflow ignores the **Agent** and **Create conversation** settings, but they keep their values. Defaults to off. |
+| **Agent** | The {{agent-builder}} agent that analyzes alerts. Defaults to the built-in Elastic AI Agent. The list includes that default plus your custom agents. Ignored while **Use a prompt instead of an agent** is on. |
+| **Create conversation** | When on, the agent creates a new conversation for each alert analysis. Defaults to on. Turn off to avoid accumulating large numbers of conversations. Ignored while **Use a prompt instead of an agent** is on. |
 | **Auto-close alerts classified as false positives** | When on, the workflow automatically closes alerts classified as false positives within the configured confidence range. Defaults to on. |
 | **Auto-close minimum confidence score** | Lowest false-positive confidence score (0–1) that can auto-close an alert. Defaults to `0.85`. Must be lower than the maximum when auto-close is on. |
 | **Auto-close maximum confidence score** | Highest false-positive confidence score (0–1) that can auto-close an alert. Defaults to `1`. |
 | **Alert tag prefix** | Prefix for tags the workflow adds to analyzed alerts (default `alert-analysis`). Example: `alert-analysis.classification.false_positive`. The field can't be empty. If you change the prefix, alerts tagged under the old prefix are no longer recognized as already analyzed. |
 
-Click **Save alert analysis workflow settings** to persist changes for the current space.
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` If you use [{{alertzero}}](/solutions/security/alertzero/index.md), its [{{az-alert-triage}} {{az-worker}}](/solutions/security/alertzero/watches-and-workers.md#alertzero-alert-triage) always classifies alerts with a prompt, so the **Agent** and **Create conversation** settings don't apply to it.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` The AlertZero Alert Triage Worker always classifies alerts with a prompt. It doesn't use the **Agent** or **Create conversation** settings.
+Click **Save alert analysis workflow settings** to persist changes for the current space.
 ::::
 
 ::::{step} Attach the workflow to detection rules
