@@ -81,6 +81,8 @@ Use the agent selector to switch agents, to navigate to the agent management sec
 
 {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` [Hidden agents](agent-builder-agents.md#hidden-agents) aren't listed in the agent selector, even when you turn on **Show hidden agents** on the **Agents** page. If you start a chat with a hidden agent, for example from the **Agents** page, the selector still shows it as the current agent.
 
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` If the space has a [space default agent](agent-builder-agents.md#space-default-agent) and you don't have the privilege to create and edit agents, the agent selector lists only that agent, as long as you can view it.
+
 :::{image} images/agent-builder-agent-selector.png
 :screenshot:
 :alt: Agent selector dropdown showing available agents with options to create or manage agents
@@ -95,8 +97,10 @@ stack: ga 9.3+
 
 Use the model selector to switch the underlying [model](models.md) the agent uses to generate responses. Switch models to prioritize faster responses, lower costs, or more complex reasoning, depending on your use case.
 
+The following screenshot shows the model selector in the chat interface.
+
 :::{image} images/model-selector.png
-:alt: Model selector dropdown showing available models
+:alt: Model selector dropdown showing recommended and other available models
 :width: 650px
 :screenshot:
 :::
@@ -104,23 +108,36 @@ Use the model selector to switch the underlying [model](models.md) the agent use
 ### Attach images to a message
 
 ```{applies_to}
-stack: preview 9.6+
-serverless: preview
+stack: ga 9.6+
+serverless: ga
 ```
 
-Paste an image from your clipboard into the chat input to give the agent visual context, such as a screenshot, a photo, or a diagram. Pasting is the only way to attach an image. Dragging a file onto the input and selecting one from a file picker aren't supported.
+Paste an image from your clipboard into the chat input to give the agent visual context, such as a screenshot, a photo, or a diagram.
 
-To attach an image, copy it to your clipboard, then press {kbd}`ctrl|cmd+v` in the chat input. A chip with the file name appears in the message text, and a thumbnail appears above the input. To remove an image before you submit the message, hover over its thumbnail and select the **Remove attachment** icon {icon}`cross`.
+To attach an image:
+
+1. Copy the image to your clipboard.
+2. In the chat input, press {kbd}`ctrl|cmd+v`. A chip with the file name appears in the message text, and a thumbnail appears above the message text when the upload finishes.
+3. Wait for all attached images to finish uploading, then submit the message. You can't submit it while an upload is in progress.
+
+The following example shows a pasted image attached to a message, ready to send:
 
 :::{image} images/agent-builder-image-attachment.png
-:alt: Chat input with an image thumbnail attached, a file chip in the message text, and the model selector below
+:alt: Chat input with an image thumbnail above the message text, followed by an image.png file chip, with the model selector and send button below
 :width: 650px
 :screenshot:
 :::
 
-You can attach up to 10 images to a single message. Each image must be a PNG or JPEG file no larger than 3.5 MB. You can't submit the message until all attached images finish uploading.
+To remove an image before you submit the message, hover over its thumbnail and select the **Remove attachment** icon {icon}`cross`, or delete the image's chip from the message text.
 
-After you submit the message, the image appears in the conversation history, and the agent can refer to it in later messages in the same conversation.
+After you submit the message, the image appears in the conversation history. In later messages, the agent can look at the image again if it needs to.
+
+#### Requirements and limits
+
+- The selected [model](models.md) must support image input. {{agent-builder}} doesn't check this before sending. If the model doesn't support images, the agent might fail partway through its response, or ignore the image without saying so.
+- You can attach up to 10 images to a single message.
+- Each image must be a PNG or JPEG file no larger than 3.5 MB.
+- Pasting is the only way to attach an image. You can't drag a file onto the input or select one from a file picker.
 
 ### Chat with data from multiple projects [agent-builder-cps-scope]
 ```{applies_to}
@@ -791,7 +808,7 @@ Creating a resource from chat is a [human-in-the-loop](#human-in-the-loop-prompt
 
 When you create a workflow, include details such as its trigger, inputs, data sources, conditions, and connectors. The agent asks for any missing information, generates and validates the workflow YAML, and shows the proposed changes for you to review. You can continue refining the draft in the conversation before you open the preview.
 
-For example, the following response includes the generated workflow definition and a summary of its trigger and steps. Select **Preview** to review and save the workflow:
+For example, the following screenshot shows a response that includes the generated workflow definition and a summary of its trigger and steps. Select **Preview** to review and save the workflow:
 
 :::{image} images/create-workflow-from-chat.png
 :screenshot:
@@ -799,7 +816,7 @@ For example, the following response includes the generated workflow definition a
 :width: 720px
 :::
 
-For example, the following preview shows a skill draft that you can review before selecting **Create skill**:
+For example, the following screenshot shows a skill draft that you can review before selecting **Create skill**:
 
 :::{image} images/create-skill-from-chat.png
 :screenshot:
@@ -807,9 +824,12 @@ For example, the following preview shows a skill draft that you can review befor
 :width: 750px
 :::
 
-You need the same privileges that are required to create the resource in its management UI. For resource-specific fields, limitations, and alternative creation methods, refer to:
+You can also ask the agent to view or edit a custom skill in your library, then review the changes and save them from the conversation. For the steps, refer to [Edit a custom skill from Agent Chat](custom-skills.md#edit-a-skill-from-chat).
+
+You need the same privileges that are required to create or update the resource in its management UI. For resource-specific fields, limitations, and alternative creation methods, refer to:
 
 - [Create and manage custom skills](custom-skills.md#create-a-skill-from-chat)
+- [Edit a custom skill from Agent Chat](custom-skills.md#edit-a-skill-from-chat)
 - [Create and manage workflows](/explore-analyze/workflows.md)
 
 ## Customize your agent [customize-your-agent]
@@ -869,6 +889,8 @@ The **Manage components** link at the bottom of the left sidebar exits the singl
     {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Agents that individual users have been granted access to also show a badge with the number of those users.
 
     {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The list also includes **Created by** and **Last updated by** columns. When available, each column displays the user's name and a relative time, such as **3 months ago**. Point to or focus on the relative time to view the exact date and time. If the user's full name is unavailable, their username appears instead. The default agent and other agents installed automatically by {{kib}} display **Elastic**. Read-only built-in agents display a dash in both columns because no creator or editor is recorded for them. If only one value is recorded, only the corresponding column displays a value.
+
+    {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The [space default agent](agent-builder-agents.md#space-default-agent), if one is set, shows a **Space default** badge.
 
 **Skills**
 :   View and manage all skills available in the deployment. Create new skills or edit existing ones.

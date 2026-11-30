@@ -85,6 +85,7 @@ toc:
               - file: machine-learning/anomaly-detection/mapping-anomalies.md
               - file: machine-learning/anomaly-detection/ml-configuring-url.md
               - file: machine-learning/anomaly-detection/ml-jobs-from-lens.md
+              - file: machine-learning/anomaly-detection/ml-jobs-from-agent-builder.md
           - file: machine-learning/anomaly-detection/ml-ad-resources.md
             children:
               - file: machine-learning/anomaly-detection/ml-limitations.md
@@ -727,6 +728,7 @@ toc:
           - file: workflows/authoring-techniques/use-yaml-editor.md
           - file: workflows/authoring-techniques/anatomy.md
           - file: workflows/authoring-techniques/settings.md
+          - file: workflows/authoring-techniques/run-workflow-as-service-account.md
           - file: workflows/authoring-techniques/choose-the-right-step.md
           - file: workflows/authoring-techniques/pass-data-handle-errors.md
           - file: workflows/authoring-techniques/compose-workflows.md
