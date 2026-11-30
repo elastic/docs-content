@@ -18,7 +18,7 @@ products:
 Event-driven triggers let workflows react to events elsewhere in {{kib}}. The following trigger families are available:
 
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+, preview =9.4` **`workflows.failed`**: Fires when another workflow's execution fails.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Cases triggers**: Fire when cases change (created, updated, status changed, attachments added, comments added).
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+, preview =9.5` **Cases triggers**: Fire when cases change (created, updated, status changed, attachments added or deleted, comments added, extended fields updated, observables added).
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Entity store triggers**: Fire when an entity's asset criticality or risk score changes in the entity store.
 - {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Alert lifecycle triggers in {{alerting-v2-system}}**: Fire when a user takes a triage action on an alert, such as resolving, assigning, acknowledging, or snoozing it.
 - {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Rule lifecycle triggers in {{alerting-v2-system-short}}**: Fire when someone creates, updates, deletes, enables, or disables a rule.
@@ -165,8 +165,8 @@ steps:
 ## Cases triggers
 
 ```{applies_to}
-stack: preview 9.5+
-serverless: preview
+stack: ga 9.6+, preview =9.5
+serverless: ga
 ```
 
 Cases triggers fire when cases change. Use them to react to case lifecycle events without polling the Cases API.
@@ -298,8 +298,9 @@ Adding a comment fires both this trigger (with `event.attachmentType: "comment"`
 |---|---|
 | `event.caseId` | The case ID. |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
-| `event.attachmentIds` | Array of attachment IDs added in this operation, all of `event.attachmentType`. |
-| `event.attachmentType` | The type of attachments added, for example `"comment"` or `"alert"`. |
+| `event.ids` | {applies_to}`stack: ga 9.6+` Array of the IDs of the attachments added in this operation, all of `event.attachmentType`. These are the attachments' own IDs, not the IDs of the alerts or events they reference. |
+| `event.attachmentIds` | {applies_to}`stack: deprecated 9.6+` Deprecated. Use `event.ids`, which has the same values. Both fields are still sent. |
+| `event.attachmentType` | The type of attachments added. Common values are `"comment"`, `"security.alert"`, `"observability.alert"`, `"stack.alert"`, and `"security.event"`. Alerts and events added through the add case comment API with type `alert` or `event` are reported as `"alert"` and `"event"`. |
 
 #### Examples
 
@@ -349,6 +350,123 @@ triggers:
   - type: cases.commentsAdded
     on:
       condition: 'event.owner: "securitySolution"'
+```
+
+### `cases.attachmentsDeleted` [cases-attachmentsdeleted-trigger]
+
+```{applies_to}
+stack: ga 9.6+
+serverless: ga
+```
+
+Fires when attachments are deleted from a case, once per attachment type in the operation. It fires after the delete succeeds, for a single delete, a delete-all, and a bulk file delete. Deleting a whole case doesn't fire it. The attachments are already gone when the workflow runs, so the payload carries identifiers only.
+
+#### Schema
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Must be `cases.attachmentsDeleted`. |
+| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+
+#### Event payload
+
+| Field | Contains |
+|---|---|
+| `event.caseId` | The case ID. |
+| `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
+| `event.ids` | Array of the IDs of the deleted attachments, all of `event.attachmentType`. These are the attachments' own IDs, not the IDs of the alerts or events they reference. |
+| `event.attachmentIds` | {applies_to}`stack: deprecated 9.6+` Deprecated. Use `event.ids`, which has the same values. Both fields are still sent. |
+| `event.attachmentType` | The type of attachments deleted, for example `"comment"`, `"security.alert"`, `"observability.alert"`, `"stack.alert"`, or `"security.event"`. Legacy attachments can report `"alert"` or `"event"`. |
+| `event.alertIds` | Array of the IDs of the alerts the deleted attachments referenced. Present only for alert attachments. |
+| `event.alertIndices` | Array of the indices of those alerts, index-aligned with `event.alertIds`. Present only for alert attachments. |
+| `event.eventIds` | Array of the IDs of the events the deleted attachments referenced. Present only for event attachments. |
+| `event.eventIndices` | Array of the indices of those events, index-aligned with `event.eventIds`. Present only for event attachments. |
+
+#### Example
+
+Fire when alerts of any type are removed from a case:
+
+```yaml
+triggers:
+  - type: cases.attachmentsDeleted
+    on:
+      condition: 'event.alertIds: *'
+```
+
+### `cases.extendedFieldsUpdated` [cases-extendedfieldsupdated-trigger]
+
+```{applies_to}
+stack: ga 9.6+
+serverless: ga
+```
+
+Fires when one or more extended field values change on a case. The payload lists the keys that changed, not their values. To read the current values, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step to the workflow.
+
+This trigger fires on every write path that changes an extended field, including a `customFields` update on a field that is linked to a global field definition. In that case, the [`cases.caseUpdated`](#cases-caseupdated-trigger) trigger's `event.updatedFields` lists only `customFields`. A workflow step that writes extended fields fires this trigger again, so add `on.workflowEvents: ignore` to a workflow that both listens for it and writes extended fields. Refer to [Filter workflow-generated events](#event-driven-triggers-workflow-events).
+
+#### Schema
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Must be `cases.extendedFieldsUpdated`. |
+| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+
+#### Event payload
+
+| Field | Contains |
+|---|---|
+| `event.caseId` | The case ID. |
+| `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
+| `event.changedFields` | Sorted array of the extended field storage keys whose values changed, for example `priority_as_keyword`. |
+
+#### Example
+
+Fire when a case's priority changes:
+
+```yaml
+triggers:
+  - type: cases.extendedFieldsUpdated
+    on:
+      condition: 'event.changedFields: "priority_as_keyword"'
+```
+
+### `cases.observablesAdded` [cases-observablesadded-trigger]
+
+```{applies_to}
+stack: ga 9.6+
+serverless: ga
+```
+
+Fires after new observables are saved to a case: when a user adds them in the UI or through the API, when alert or event attachments are added to a case that has observable extraction turned on, and when a [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables) step runs. Only newly saved observables appear in the payload. When every submitted observable is already on the case, nothing fires. The payload doesn't include observable values. To read them, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step to the workflow.
+
+A `cases.addObservables` step fires this trigger again. To stop a workflow that adds observables from running itself, set `on.workflowEvents: ignore`. Refer to [Filter workflow-generated events](#event-driven-triggers-workflow-events).
+
+#### Schema
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Must be `cases.observablesAdded`. |
+| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+
+#### Event payload
+
+| Field | Contains |
+|---|---|
+| `event.caseId` | The case ID. |
+| `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
+| `event.observableIds` | Array of the IDs of the newly saved observables, in insertion order. |
+| `event.observableTypeKeys` | Array of the observables' type keys, index-aligned with `event.observableIds`, for example `observable-type-ipv4`. A key repeats when several observables of the same type are added in one request. |
+
+#### Example
+
+Fire when an IPv4 observable is added, and ignore observables added by workflows:
+
+```yaml
+triggers:
+  - type: cases.observablesAdded
+    on:
+      condition: 'event.observableTypeKeys: "observable-type-ipv4"'
+      workflowEvents: ignore
 ```
 
 ## Entity store triggers [entity-store-triggers-event-driven]
