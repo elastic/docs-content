@@ -27,9 +27,7 @@ Not sure which deployment type is right for you? Use the following resources to 
 ::::
 
 ::::{admonition} Looking for something else?
-This section describes the UI tools for building search applications that come with the {{es}} solution and project type. They are built on top of {{es}}, the core search and analytics engine in the Elastic platform.
-
-For documentation about {{es}} as a product and engine, go to [Related pages](#related-pages) or the [{{es}} documentation hub](/products/elasticsearch.md).
+For documentation about {{es}}, the core search and analytics engine that these tools are built on, go to [Related pages](#related-pages) or the [{{es}} documentation hub](/products/elasticsearch.md).
 ::::
 
 
