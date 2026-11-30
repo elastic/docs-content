@@ -2,11 +2,11 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/xpack-autoscaling.html
 applies_to:
-  deployment:
+  orchestration:
     ece: ga
-    ess: ga
     eck: ga
-  serverless: all
+    ech: ga
+    serverless:
 products:
   - id: elasticsearch
 ---
