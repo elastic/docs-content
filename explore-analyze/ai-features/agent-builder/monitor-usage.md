@@ -185,9 +185,21 @@ When an agent triggers a [workflow](/explore-analyze/workflows.md) as part of it
 
 For detailed rates, free allocations, and tier breakpoints, refer to the billing dimensions page for your solution:
 
-* [{{es-serverless}} billing dimensions](/deploy-manage/cloud-organization/billing/elasticsearch-billing-dimensions.md)
-* [{{obs-serverless}} billing dimensions](/deploy-manage/cloud-organization/billing/elastic-observability-billing-dimensions.md)
-* [{{elastic-sec}} {{serverless-short}} billing dimensions](/deploy-manage/cloud-organization/billing/security-billing-dimensions.md)
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { elasticsearch: '' }
+[{{es-serverless}} billing dimensions](/deploy-manage/cloud-organization/billing/elasticsearch-billing-dimensions.md)
+:::
+
+:::{applies-item} { observability: '' }
+[{{obs-serverless}} billing dimensions](/deploy-manage/cloud-organization/billing/elastic-observability-billing-dimensions.md)
+:::
+
+:::{applies-item} { security: '' }
+[{{elastic-sec}} {{serverless-short}} billing dimensions](/deploy-manage/cloud-organization/billing/security-billing-dimensions.md)
+:::
+::::
 
 For general pricing information, refer to [Elastic pricing](https://www.elastic.co/pricing).
 

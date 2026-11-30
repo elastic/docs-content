@@ -144,8 +144,17 @@ After you create your private connection policy, you can [edit](#edit-private-co
 
     Use [the service aliases for your region](#ec-private-link-azure-service-aliases). Select the **Connect to an Azure resource by resource ID or alias** option. For example, for resources in `eastus2`:
     
-    * For {{ech}} deployments: The service alias is `eastus2-prod-002-privatelink-service.64359fdd-7893-4215-9929-ece3287e1371.eastus2.azure.privatelinkservice`.
-    * For {{serverless-short}} projects: The service alias is `eastus2-prod-privatelink-serverless.46552e7f-8404-48e2-8c79-66801ef74a76.eastus2.azure.privatelinkservice`.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { ech: '' }
+    For {{ech}} deployments: The service alias is `eastus2-prod-002-privatelink-service.64359fdd-7893-4215-9929-ece3287e1371.eastus2.azure.privatelinkservice`.
+    :::
+
+    :::{applies-item} stack: serverless
+    For {{serverless-short}} projects: The service alias is `eastus2-prod-privatelink-serverless.46552e7f-8404-48e2-8c79-66801ef74a76.eastus2.azure.privatelinkservice`.
+    :::
+    ::::
 
     ::::{note}
     The Private Link endpoint is created in the `Awaiting Approval` state. We validate and approve the endpoints when you create the private connection policy using the Private Link `resource ID`, as described in [Create a private connection policy](#ec-azure-allow-traffic-from-link-id).
@@ -159,8 +168,17 @@ After you create your private connection policy, you can [edit](#edit-private-co
         
         For example, in `eastus2`:
         
-        * For {{ech}} deployments: Use `privatelink.eastus2.azure.elastic-cloud.com`.
-        * For {{serverless-short}} projects: Use `private.eastus2.azure.elastic.cloud`.
+        ::::{applies-switch}
+        :display: list
+
+        :::{applies-item} { ech: '' }
+        For {{ech}} deployments: Use `privatelink.eastus2.azure.elastic-cloud.com`.
+        :::
+
+        :::{applies-item} stack: serverless
+        For {{serverless-short}} projects: Use `private.eastus2.azure.elastic.cloud`.
+        :::
+        ::::
         
         Using this zone domain name is required to ensure certificate names match.
 

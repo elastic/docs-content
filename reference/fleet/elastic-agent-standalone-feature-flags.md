@@ -34,9 +34,21 @@ You can specify the following settings in the `agent.features` section of the `e
 
     Depending on your version, the default processor settings apply to the following:
 
-    * {applies_to}`stack: ga 9.6+` All data that {{agent}} collects
-    * {applies_to}`stack: ga =9.5` All data that {{agent}} collects except data from inputs that use variables from [dynamic providers](/reference/fleet/providers.md#dynamic-providers), such as `${kubernetes.*}` or `${docker.*}`
-    * {applies_to}`stack: ga =9.4` Only metrics and {{agent}} monitoring data, except metrics from inputs that use variables from dynamic providers
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.6+
+    All data that {{agent}} collects
+    :::
+
+    :::{applies-item} stack: ga =9.5
+    All data that {{agent}} collects except data from inputs that use variables from [dynamic providers](/reference/fleet/providers.md#dynamic-providers), such as `${kubernetes.*}` or `${docker.*}`
+    :::
+
+    :::{applies-item} stack: ga =9.4
+    Only metrics and {{agent}} monitoring data, except metrics from inputs that use variables from dynamic providers
+    :::
+    ::::
 
     To turn off all four processors, set `enabled` to `false` for the `default_processors` setting:
 

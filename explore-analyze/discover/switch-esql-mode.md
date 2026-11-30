@@ -24,8 +24,17 @@ You can switch between the two modes at any time. When you move to {{esql}} mode
 
 The mode that Discover opens in by default depends on your version:
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` Discover opens in {{esql}} mode.
-- {applies_to}`stack: ga 9.0-9.5` Discover opens in classic mode.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.6+ }
+Discover opens in {{esql}} mode.
+:::
+
+:::{applies-item} stack: ga 9.0-9.5
+Discover opens in classic mode.
+:::
+::::
 
 {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` Discover remembers the last query mode you used in your browser. New Discover sessions open in that mode, and a new tab opens in the same mode as the tab you opened it from.
 
@@ -41,9 +50,21 @@ When you switch from classic mode to {{esql}} mode, Discover builds an {{esql}} 
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If the data view has a time field, Discover adds `SORT` on that field so the newest records appear first. The `SORT` comes right after the source command, before any converted `WHERE` conditions, which stay in the query.
 - The source command and the row limit depend on your version:
 
-  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` Discover starts the query with `TS` instead of `FROM` only for a time series data view with no search or filters.
-  - {applies_to}`stack: ga 9.3-9.5` For a time series data view, the query starts with `TS` instead of `FROM`.
-  - {applies_to}`stack: ga 9.0-9.1` The query ends with `| LIMIT 10`.
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} { serverless: ga, stack: ga 9.6+ }
+  Discover starts the query with `TS` instead of `FROM` only for a time series data view with no search or filters.
+  :::
+
+  :::{applies-item} stack: ga 9.3-9.5
+  For a time series data view, the query starts with `TS` instead of `FROM`.
+  :::
+
+  :::{applies-item} stack: ga 9.0-9.1
+  The query ends with `| LIMIT 10`.
+  :::
+  ::::
 
 To switch:
 
@@ -69,8 +90,17 @@ When you switch from {{esql}} mode to classic mode, Discover drops the {{esql}} 
 
 Which data view classic mode opens on depends on your version:
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` Discover uses the saved data view whose index pattern matches the data source in the `FROM` command of the {{esql}} query. If no saved data view matches, it creates a temporary data view for that data source.
-- {applies_to}`stack: ga 9.0-9.5` Discover uses the data view that the tab was using.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.6+ }
+Discover uses the saved data view whose index pattern matches the data source in the `FROM` command of the {{esql}} query. If no saved data view matches, it creates a temporary data view for that data source.
+:::
+
+:::{applies-item} stack: ga 9.0-9.5
+Discover uses the data view that the tab was using.
+:::
+::::
 
 To switch:
 

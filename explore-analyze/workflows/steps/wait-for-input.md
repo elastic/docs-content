@@ -91,8 +91,18 @@ notes: "..."
 ## Execution state
 
 - While waiting, the execution state is `WAITING_FOR_INPUT`.
-- {applies_to}`stack: ga 9.4` There is no step-level default timeout. The workflow waits until someone responds, or until a workflow-level [`settings.timeout`](/explore-analyze/workflows/authoring-techniques/pass-data-handle-errors.md) cancels the run.
-- {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` By default, the step times out after `72h`. This default applies whether you configure an external channel. Override it with a top-level `timeout` on the step. If no one responds before the timeout, the step fails.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga =9.4
+There is no step-level default timeout. The workflow waits until someone responds, or until a workflow-level [`settings.timeout`](/explore-analyze/workflows/authoring-techniques/pass-data-handle-errors.md) cancels the run.
+:::
+
+:::{applies-item} { serverless: preview, stack: preview 9.5+ }
+By default, the step times out after `72h`. This default applies whether you configure an external channel. Override it with a top-level `timeout` on the step. If no one responds before the timeout, the step fails.
+:::
+::::
 
 ## Example: Approval gate before a destructive action
 

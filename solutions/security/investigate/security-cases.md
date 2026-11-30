@@ -70,8 +70,17 @@ Attach events to cases to document suspicious activity and preserve evidence for
 
 View attached events in the case's **Events** tab, where they're organized from newest to oldest. You can find the **Events** tab in the following places:
 
-- {applies_to}`stack: ga 9.3+`: Go to the case's details page, then select the **Attachments** tab.
-- {applies_to}`stack: ga 9.0-9.2`: Go to the case's details page.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga 9.3+
+Go to the case's details page, then select the **Attachments** tab.
+:::
+
+:::{applies-item} stack: ga 9.0-9.2
+Go to the case's details page.
+:::
+::::
 
 ## Add indicators [cases-indicators]
 

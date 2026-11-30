@@ -119,8 +119,19 @@ The **Region key** dimension defines which geographic areas to display on the ma
     - **Top values**: Display the regions with the highest metric values.
       - **Field**: Select the field containing geographic identifiers to group by.
       - **Number of values**: How many regions to display. The default number of values depends on your environment:
-        - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Defaults to 9.
-        - {applies_to}`stack: ga 9.0-9.3` Defaults to 5.
+
+        ::::{applies-switch}
+        :display: list
+
+        :::{applies-item} { serverless: ga, stack: ga 9.4 }
+        Defaults to 9.
+        :::
+
+        :::{applies-item} stack: ga 9.0-9.3
+        Defaults to 5.
+        :::
+        ::::
+
       :::{include} ../../_snippets/lens-rank-by-options.md
       :::
       :::{include} ../../_snippets/lens-breakdown-advanced-settings.md

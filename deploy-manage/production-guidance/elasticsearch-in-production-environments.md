@@ -34,15 +34,29 @@ Explore the following topics to learn how to build, scale, and optimize your pro
 
 Your responsibilities when running {{es}} in production depend on the [deployment type](/deploy-manage/deploy.md#choosing-your-deployment-type). Depending on the platform, some aspects, such as scaling or cluster configuration, are managed for you, while others might require your attention and knowledge:
 
-* **Self-managed {{es}}**: You are responsible for setting up and managing nodes, clusters, shards, and replicas. This includes managing the underlying infrastructure, scaling, and ensuring high availability through failover and backup strategies.
+::::{applies-switch}
+:display: list
 
-* **{{ech}}**: Elastic can [autoscale](../autoscaling.md) resources in response to workload changes. You can choose from different hardware profiles and deployment architectures to apply sensible defaults for your use case. A good understanding of nodes, shards, and replicas is important, as you are still responsible for managing your data and ensuring cluster performance. Also review the [plan for production](../../deploy-manage/deploy/elastic-cloud/elastic-cloud-hosted-planning.md) for how to plan your deployment for production.
+:::{applies-item} { self: '' }
+**Self-managed {{es}}**: You are responsible for setting up and managing nodes, clusters, shards, and replicas. This includes managing the underlying infrastructure, scaling, and ensuring high availability through failover and backup strategies.
+:::
 
-* **{{ece}}**: Similar to {{ech}}, ECE manages {{es}} deployments and automates cluster operations, including scaling and orchestration. However, you are responsible for maintaining the platform itself, including the ECE hosts, operating system updates, and software upgrades. At the deployment level, you must also manage data, monitor performance, and handle shard strategies and capacity planning.
+:::{applies-item} { ech: '' }
+**{{ech}}**: Elastic can [autoscale](../autoscaling.md) resources in response to workload changes. You can choose from different hardware profiles and deployment architectures to apply sensible defaults for your use case. A good understanding of nodes, shards, and replicas is important, as you are still responsible for managing your data and ensuring cluster performance. Also review the [plan for production](../../deploy-manage/deploy/elastic-cloud/elastic-cloud-hosted-planning.md) for how to plan your deployment for production.
+:::
 
-* **{{eck}}**: ECK gives you powerful orchestration capabilities for running {{es}} on Kubernetes. It simplifies lifecycle management, component configuration, upgrades, and supports [autoscaling](../autoscaling.md). However, you're still responsible for the Kubernetes environment and managing the {{es}} deployments themselves. That includes infrastructure sizing, sharding strategies, performance monitoring, and availability planning. Think of ECK as similar to a self-managed environment, but with orchestration and automation benefits.
+:::{applies-item} { ece: '' }
+**{{ece}}**: Similar to {{ech}}, ECE manages {{es}} deployments and automates cluster operations, including scaling and orchestration. However, you are responsible for maintaining the platform itself, including the ECE hosts, operating system updates, and software upgrades. At the deployment level, you must also manage data, monitor performance, and handle shard strategies and capacity planning.
+:::
 
-* **{{serverless-full}}**: You don’t need to worry about nodes, shards, or replicas. These resources are 100% automated on the serverless platform, which is designed to scale with your workload. To learn how {{serverless-short}} handles data durability and availability, refer to [](/deploy-manage/production-guidance/availability-and-resilience/resilience-in-serverless.md). Project performance and data retention are controlled through [project settings](/deploy-manage/deploy/elastic-cloud/project-settings.md#elasticsearch-manage-project-search-ai-lake-settings).
+:::{applies-item} { eck: '' }
+**{{eck}}**: ECK gives you powerful orchestration capabilities for running {{es}} on Kubernetes. It simplifies lifecycle management, component configuration, upgrades, and supports [autoscaling](../autoscaling.md). However, you're still responsible for the Kubernetes environment and managing the {{es}} deployments themselves. That includes infrastructure sizing, sharding strategies, performance monitoring, and availability planning. Think of ECK as similar to a self-managed environment, but with orchestration and automation benefits.
+:::
+
+:::{applies-item} stack: serverless
+**{{serverless-full}}**: You don’t need to worry about nodes, shards, or replicas. These resources are 100% automated on the serverless platform, which is designed to scale with your workload. To learn how {{serverless-short}} handles data durability and availability, refer to [](/deploy-manage/production-guidance/availability-and-resilience/resilience-in-serverless.md). Project performance and data retention are controlled through [project settings](/deploy-manage/deploy/elastic-cloud/project-settings.md#elasticsearch-manage-project-search-ai-lake-settings).
+:::
+::::
 
 ::::{note}
 To understand what Elastic manages and what you're responsible for in {{ech}} and {{serverless-short}}, refer to [{{ecloud}} responsibilities](https://www.elastic.co/cloud/shared-responsibility). It outlines the security, availability, and operational responsibilities between Elastic and you.

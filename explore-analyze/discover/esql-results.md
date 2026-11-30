@@ -60,8 +60,17 @@ The **Find similar values** button appears only for text fields, such as `messag
 
 The button also has these requirements:
 
-- {applies_to}`serverless: ga` Your project type must include pattern analysis. It's included in {{es}}, Observability Complete, and Security projects. It's not available in Observability Logs Essentials projects.
-- {applies_to}`stack: ga 9.6+` You need a [Platinum or higher subscription](https://www.elastic.co/subscriptions) or an active trial.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} serverless: ga
+Your project type must include pattern analysis. It's included in {{es}}, Observability Complete, and Security projects. It's not available in Observability Logs Essentials projects.
+:::
+
+:::{applies-item} stack: ga 9.6+
+You need a [Platinum or higher subscription](https://www.elastic.co/subscriptions) or an active trial.
+:::
+::::
 
 1. In {{esql}} mode, run a query that returns documents. For example, run `FROM kibana_sample_data_logs` and expand the time range if the table is empty.
 2. In the table, hover over a value in a text field column, such as `message`, and select **Find similar values**.
@@ -247,16 +256,30 @@ To keep the chart or the table, use one of these options:
 :::{include} ../_snippets/discover-cancel-query.md
 :::
 
-:::{important}
+:::::{important}
 :applies_to: { serverless: ga, stack: ga 9.1+ }
 Partial results appear when an {{esql}} query times out or when you cancel it.
 
 - The query times out. The timeout depends on your deployment and version:
-  - {applies_to}`serverless: ga` In serverless projects, the timeout is fixed at 20 minutes.
-  - {applies_to}`stack: ga 9.6+` The [`search:timeout`](kibana://reference/advanced-settings.md#kibana-search-settings) advanced setting defines the timeout. The default is 20 minutes (1200000 ms).
-  - {applies_to}`stack: ga 9.1-9.5` The `search:timeout` advanced setting defines the timeout. The default is 10 minutes (600000 ms).
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} serverless: ga
+  In serverless projects, the timeout is fixed at 20 minutes.
+  :::
+
+  :::{applies-item} stack: ga 9.6+
+  The [`search:timeout`](kibana://reference/advanced-settings.md#kibana-search-settings) advanced setting defines the timeout. The default is 20 minutes (1200000 ms).
+  :::
+
+  :::{applies-item} stack: ga 9.1-9.5
+  The `search:timeout` advanced setting defines the timeout. The default is 10 minutes (600000 ms).
+  :::
+  ::::
+
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` You cancel the query.
-:::
+:::::
 
 ## Next steps
 

@@ -72,20 +72,28 @@ To complete this tutorial, you’ll need:
 
 * An {{es}} cluster with hot and warm data tiers.
 
-    * {{ech}}: Elastic Stack deployments on {{ecloud}} include a hot tier by default. To add a warm tier, edit your deployment and click **Add capacity** for the warm data tier.
+    :::::{applies-switch}
+    :display: list
 
-        :::{image} /manage-data/images/elasticsearch-reference-tutorial-ilm-ess-add-warm-data-tier.png
-        :alt: Add a warm data tier to your deployment
-        :screenshot:
-        :::
+    ::::{applies-item} { ech: '' }
+    Elastic Stack deployments on {{ecloud}} include a hot tier by default. To add a warm tier, edit your deployment and click **Add capacity** for the warm data tier.
 
-    * Self-managed cluster: Assign `data_hot` and `data_warm` roles to nodes as described in [*Data tiers*](../data-tiers.md).
+      :::{image} /manage-data/images/elasticsearch-reference-tutorial-ilm-ess-add-warm-data-tier.png
+      :alt: Add a warm data tier to your deployment
+      :screenshot:
+      :::
+    ::::
 
-        For example, include the `data_warm` node role in the [`elasticsearch.yml`](/deploy-manage/stack-settings.md) file of each node in the warm tier:
+    :::{applies-item} { self: '' }
+    Assign `data_hot` and `data_warm` roles to nodes as described in [*Data tiers*](../data-tiers.md).
 
-        ```yaml
-        node.roles: [ data_warm ]
-        ```
+      For example, include the `data_warm` node role in the [`elasticsearch.yml`](/deploy-manage/stack-settings.md) file of each node in the warm tier:
+
+      ```yaml
+      node.roles: [ data_warm ]
+      ```
+    :::
+    :::::
 
 * A host with {{agent}} installed and configured to send logs to your {{es}} cluster.
 

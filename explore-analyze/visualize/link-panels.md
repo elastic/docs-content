@@ -26,8 +26,17 @@ You can use **Links** panels to create links to other dashboards or external web
 
 1. Open the panel menu.
 
-    * {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** in the application menu and, if required, **New panel**.
-    * {applies_to}`stack: ga 9.0-9.1` Select **Add panel** in the application menu.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: '', stack: ga 9.2+ }
+    Select **Add** in the application menu and, if required, **New panel**.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.1
+    Select **Add panel** in the application menu.
+    :::
+    ::::
 
 2. Select **Links**. The **Create links panel** flyout appears and lets you add the link you want to display.
 3. Choose between the panel displaying vertically or horizontally on your dashboard and add your link.
@@ -48,8 +57,17 @@ To add a previously saved links panel to another dashboard:
 
 1. Open the library panel menu.
 
-    * {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** in the application menu, then select **From library**.
-    * {applies_to}`stack: ga 9.0-9.1` Select **Add from library** in the application menu.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: '', stack: ga 9.2+ }
+    Select **Add** in the application menu, then select **From library**.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.1
+    Select **Add from library** in the application menu.
+    :::
+    ::::
 
 2. Select **Links** from the **Types** dropdown and then select the Links panel you want to add.
 3. Click **Save**.

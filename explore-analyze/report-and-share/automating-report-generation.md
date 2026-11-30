@@ -64,8 +64,17 @@ To create the POST URL for CSV reports:
 2. Open the saved Discover session you want to share, so the POST URL keeps working. If the session has unsaved changes, the export flyout warns that the link might not be permanent.
 3. Copy the POST URL:
 
-    * {applies_to}`stack: ga 9.1+` Open the CSV export, as described in [Export Discover session results as CSV](/explore-analyze/discover/export-discover-session.md#export-discover-session-csv). In the export flyout, copy the POST URL.
-    * {applies_to}`stack: ga =9.0` Select **Share** → **Export** → **Copy POST URL**.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.1+
+    Open the CSV export, as described in [Export Discover session results as CSV](/explore-analyze/discover/export-discover-session.md#export-discover-session-csv). In the export flyout, copy the POST URL.
+    :::
+
+    :::{applies-item} stack: ga =9.0
+    Select **Share** → **Export** → **Copy POST URL**.
+    :::
+    ::::
 
 ### Use Watcher [use-watcher]
 
@@ -207,8 +216,17 @@ Save time by setting up a recurring task that automatically generates reports an
 * {applies_to}`stack: ga 9.1+` (Optional) If you schedule reports from remote clusters in a cross-cluster search environment, the appropriate cluster and index privileges on both the remote cluster and the local cluster. {{kib}} authenticates report generation requests with API keys, so the API key that authenticates your schedule needs these privileges. For more information and examples, refer to [Configure privileges for cross-cluster search](/explore-analyze/cross-cluster-search.md#configure-privileges-for-ccs).
 * Sharing reports outside of {{kib}} requires a default preconfigured email connector.
 
-   * {applies_to}`serverless: ga` {applies_to}`ech: ga` You don't need to set up a default preconfigured email connector. {{kib}} provides a built-in preconfigured email connector that uses SMTP to send emails. To view it, go to the **Connectors** page and find the `Elastic-Cloud-SMTP` connector.
-   * {applies_to}`self: ga` {applies_to}`ece: ga` {applies_to}`eck: ga` You must define a preconfigured email connector in `kibana.yml`, because you can't create one in the {{kib}} UI. Then set [`notifications.connectors.default.email`](kibana://reference/configuration-reference/general-settings.md#notifications-connectors-default-email) to the name of that connector. For the connector settings of your email service or provider, refer to [Email connectors](kibana://reference/connectors-kibana/pre-configured-connectors.md#preconfigured-email-configuration).
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, ech: ga }
+   You don't need to set up a default preconfigured email connector. {{kib}} provides a built-in preconfigured email connector that uses SMTP to send emails. To view it, go to the **Connectors** page and find the `Elastic-Cloud-SMTP` connector.
+   :::
+
+   :::{applies-item} { self: ga, ece: ga, eck: ga }
+   You must define a preconfigured email connector in `kibana.yml`, because you can't create one in the {{kib}} UI. Then set [`notifications.connectors.default.email`](kibana://reference/configuration-reference/general-settings.md#notifications-connectors-default-email) to the name of that connector. For the connector settings of your email service or provider, refer to [Email connectors](kibana://reference/connectors-kibana/pre-configured-connectors.md#preconfigured-email-configuration).
+   :::
+   ::::
 
 * (Optional) To control who can receive email notifications from {{kib}}, add the [`xpack.actions.email.domain_allowlist` setting](kibana://reference/configuration-reference/alerting-settings.md) to your `kibana.yml` file. To learn more about configuring this setting, refer to [Notifications domain allowlist](../alerting/alerts/notifications-domain-allowlist.md).
 

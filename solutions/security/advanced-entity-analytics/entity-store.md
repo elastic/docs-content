@@ -298,8 +298,18 @@ Use `frequency` to control how often extraction runs.
 
 * Decrease frequency if extraction is healthy but too resource-intensive and {{es}} CPU utilization is too high. The minimum supported value is `30s`.
 * Default: `1m`. For the `service` entity type, the default differs depending on your version:
-  * {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The `service` entity type defaults to `10m`.
-  * {applies_to}`stack: ga 9.4-9.5` The `service` entity type defaults to `1m`.
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} { serverless: ga, stack: ga 9.6+ }
+  The `service` entity type defaults to `10m`.
+  :::
+
+  :::{applies-item} stack: ga 9.4-9.5
+  The `service` entity type defaults to `1m`.
+  :::
+  ::::
 
 #### `maxLogsPerPage`
 

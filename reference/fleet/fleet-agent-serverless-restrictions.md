@@ -36,9 +36,21 @@ For more information, see [](upgrade-elastic-agent.md) and [](upgrade-standalone
 
 The path to get to the {{fleet}} application in {{kib}} differs across projects:
 
-* In {{ech}} deployments, navigate to **Management** → **Fleet**.
-* In {{serverless-short}} {{observability}} projects, navigate to **Project settings** → **Fleet**.
-* In {{serverless-short}} Security projects, navigate to **Assets** → **Fleet**.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '' }
+Navigate to **Management** → **Fleet**.
+:::
+
+:::{applies-item} { observability: '' }
+Navigate to **Project settings** → **Fleet**.
+:::
+
+:::{applies-item} { security: '' }
+Navigate to **Assets** → **Fleet**.
+:::
+::::
 
 
 ## {{fleet-server}} [fleet-server-serverless-restrictions]

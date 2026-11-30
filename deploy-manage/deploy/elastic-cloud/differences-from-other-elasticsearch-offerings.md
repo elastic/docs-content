@@ -314,5 +314,15 @@ When attempting to use an unavailable index setting, you'll receive this error:
 - [Serverless regions](/deploy-manage/deploy/elastic-cloud/regions.md): Choose the right region for your {{serverless-full}} project.
 - [Resilience in Serverless](/deploy-manage/production-guidance/availability-and-resilience/resilience-in-serverless.md): Learn how {{serverless-full}} handles data durability, availability, and data recovery.
 - [{{ecloud}} pricing](https://www.elastic.co/pricing/): Understand pricing for {{ech}} and Serverless projects
-  - [Serverless project billing](/deploy-manage/cloud-organization/billing/serverless-project-billing-dimensions.md): Understand billing dimensions for Serverless projects.
-  - [{{ech}} billing](/deploy-manage/cloud-organization/billing/cloud-hosted-deployment-billing-dimensions.md): Understand billing dimensions for {{ech}} deployments.
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} stack: serverless
+  [Serverless project billing](/deploy-manage/cloud-organization/billing/serverless-project-billing-dimensions.md): Understand billing dimensions for Serverless projects.
+  :::
+
+  :::{applies-item} { ech: '' }
+  [{{ech}} billing](/deploy-manage/cloud-organization/billing/cloud-hosted-deployment-billing-dimensions.md): Understand billing dimensions for {{ech}} deployments.
+  :::
+  ::::

@@ -17,8 +17,17 @@ If you're using {{ecloud}}, this setting only applies to the Kibana UI of your s
 
 If you haven't saved a color mode preference, Kibana applies a default color mode:
 
-- {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` Kibana follows your operating system's color scheme, and **System** is pre-selected when you change your color mode.
-- {applies_to}`stack: ga 9.0-9.4` Kibana uses the light color mode.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.5 }
+Kibana follows your operating system's color scheme, and **System** is pre-selected when you change your color mode.
+:::
+
+:::{applies-item} stack: ga 9.0-9.4
+Kibana uses the light color mode.
+:::
+::::
 
 ## Change your color mode preferences
 

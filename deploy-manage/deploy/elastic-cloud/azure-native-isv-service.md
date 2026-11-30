@@ -158,8 +158,18 @@ To learn about Elastic charges related to your deployments or projects, refer to
 * [{{ecloud}} pricing table](https://cloud.elastic.co/cloud-pricing-table)
 
 To estimate your costs, you can use the following calculators:
-* [{{ech}} pricing calculator](https://cloud.elastic.co/pricing)
-* [{{serverless-full}} pricing calculator](https://cloud.elastic.co/pricing/serverless)
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '' }
+[{{ech}} pricing calculator](https://cloud.elastic.co/pricing)
+:::
+
+:::{applies-item} stack: serverless
+[{{serverless-full}} pricing calculator](https://cloud.elastic.co/pricing/serverless)
+:::
+::::
 
 
 ## Integrated billing [ec-azure-integration-billing-summary]

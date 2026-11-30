@@ -86,8 +86,19 @@ When you set up {{agent}}, you might not yet have all input configuration detail
 The basic {{agent}} flavor is installed by default using the `elastic-agent install` command with an agent package: `.zip`, .`tar.gz`, `.deb`, `.rpm`, or `.msi`. This flavor includes only the following components:
 
 * Component for implementing all [{{beats}}](beats://reference/index.md)-based integrations:
-  * {applies_to}`stack: ga 9.3+` `elastic-otel-collector`
-  * {applies_to}`stack: ga 9.0-9.2` `agentbeat`
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} stack: ga 9.3+
+  `elastic-otel-collector`
+  :::
+
+  :::{applies-item} stack: ga 9.0-9.2
+  `agentbeat`
+  :::
+  ::::
+
 * `endpoint-security` - used to implement [{{elastic-defend}}](../../solutions/security/configure-elastic-defend.md).
 * `pf-host-agent` - used to collect profiling data from hosts as part of Elastic [Universal Profiling](../../solutions/observability/infra-and-hosts/get-started-with-universal-profiling.md).
 

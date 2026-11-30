@@ -87,11 +87,22 @@ To configure an integration policy:
     * Unassign an artifact: Click the actions menu (**…**), then select **Remove from policy**. This does not delete the artifact; this just unassigns it from the current policy.
     * Assign an existing artifact: Click **Assign *x* to policy**, then select an item from the flyout. This view lists any existing artifacts that aren’t already assigned to the current policy.
 
-    ::::{note}
+    :::::{note}
     You can’t create a new endpoint policy artifact while configuring an integration policy. To create a new artifact, go to: 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+`  The **Artifacts** page, then select the tab for the artifact you want to create.
-    * {applies_to}`stack: ga 9.0-9.3` The artifact's dedicated page (for example, to create a new trusted application, go to the **Trusted applications** page).
+
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+    The **Artifacts** page, then select the tab for the artifact you want to create.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.3
+    The artifact's dedicated page (for example, to create a new trusted application, go to the **Trusted applications** page).
+    :::
     ::::
+
+    :::::
 
 5. Click the **Protection updates** tab to configure how {{elastic-defend}} receives updates from Elastic with the latest threat detections, malware models, and other protection artifacts. Refer to [Configure updates for protection artifacts](/solutions/security/configure-elastic-defend/configure-updates-for-protection-artifacts.md) for more information.
 

@@ -127,9 +127,21 @@ For detailed configuration mappings, refer to [your language's migration guide](
 
 Classic {{product.apm}} agents send data directly to {{apm-server}}. EDOT SDKs use OTLP and must send data to one of these endpoints:
 
-- **{{serverless-full}}**: Set `OTEL_EXPORTER_OTLP_ENDPOINT` to the Managed OTLP endpoint for your {{serverless-short}} project. You can copy the endpoint and generate a pre-configured API key from your project's **Add data** wizard. Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for details.
-- **{{ech}}**: Set `OTEL_EXPORTER_OTLP_ENDPOINT` to the Managed OTLP endpoint for your deployment (requires version 9.0 or later). {{agent}} is not required for application telemetry. You can copy the endpoint from the **Application endpoints, cluster and component IDs** section of your deployment in the {{ecloud}} Console. Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for details.
-- **Self-managed, ECE, or ECK**: Deploy {{agent}} in OTel mode as a [gateway](elastic-agent://reference/edot-collector/modes.md), then set `OTEL_EXPORTER_OTLP_ENDPOINT` to the gateway's OTLP receiver address.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: { version: serverless, project: 'observability, security' }
+Set `OTEL_EXPORTER_OTLP_ENDPOINT` to the Managed OTLP endpoint for your {{serverless-short}} project. You can copy the endpoint and generate a pre-configured API key from your project's **Add data** wizard. Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for details.
+:::
+
+:::{applies-item} stack: { version: 9.0+, deployment: ech }
+Set `OTEL_EXPORTER_OTLP_ENDPOINT` to the Managed OTLP endpoint for your deployment (requires version 9.0 or later). {{agent}} is not required for application telemetry. You can copy the endpoint from the **Application endpoints, cluster and component IDs** section of your deployment in the {{ecloud}} Console. Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for details.
+:::
+
+:::{applies-item} { self: '', ece: '', eck: '' }
+Deploy {{agent}} in OTel mode as a [gateway](elastic-agent://reference/edot-collector/modes.md), then set `OTEL_EXPORTER_OTLP_ENDPOINT` to the gateway's OTLP receiver address.
+:::
+::::
 
 :::{important}
 Direct {{apm-server}} ingestion of OTel-native data from EDOT SDKs is not supported. EDOT SDKs work only when sending data through {{agent}} in OTel mode or the {{motlp}}.

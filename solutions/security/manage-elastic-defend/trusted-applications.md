@@ -53,8 +53,18 @@ By default, a trusted application is recognized globally across all hosts runnin
 To add a trusted application:
 
 1. Depending on your version, do one of the following:
-   * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` Go to the **Artifacts** page using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Trusted applications** tab.
-   * {applies_to}`stack: ga 9.0-9.3` Go to the **Trusted applications** page using the navigation menu or the global search field.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+   Go to the **Artifacts** page using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Trusted applications** tab.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.3
+   Go to the **Trusted applications** page using the navigation menu or the global search field.
+   :::
+   ::::
 
 2. Click **Add trusted application**.
 3. Fill in these fields in the **Details** section:

@@ -31,8 +31,17 @@ Choose which SLO to monitor and then define multiple burn rate windows with appr
 
 To create SLO burn rate rules, you need the following:
 
-- {applies_to}`stack: ga` An [appropriate license](https://www.elastic.co/subscriptions), an {{es}} cluster with both `transform` and `ingest` [node roles](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#node-roles) present, and [SLO access](/solutions/observability/incident-management/configure-service-level-objective-slo-access.md) must be configured.
-- {applies_to}`serverless: ga` The **Editor** role or higher is required to create SLOs for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga
+An [appropriate license](https://www.elastic.co/subscriptions), an {{es}} cluster with both `transform` and `ingest` [node roles](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#node-roles) present, and [SLO access](/solutions/observability/incident-management/configure-service-level-objective-slo-access.md) must be configured.
+:::
+
+:::{applies-item} serverless: ga
+The **Editor** role or higher is required to create SLOs for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+:::
+::::
 
 ## Indices used by this rule
 

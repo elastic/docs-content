@@ -30,9 +30,22 @@ Snapshots in {{es}} are point-in-time backups that include your cluster's data, 
 You can perform the following tasks to manage snapshots and snapshot repositories:
 
 - **[Register a repository](tools/snapshot-and-restore/manage-snapshot-repositories.md):** Configure storage repositories (for example, S3, Azure, Google Cloud) to store snapshots. The way that you register repositories differs depending on your deployment method:
-  - **[{{ech}}](tools/snapshot-and-restore/elastic-cloud-hosted.md):** Deployments come with a preconfigured S3 repository for automatic backups, simplifying the setup process. You can also register external repositories, such as Azure, and Google Cloud, for more flexibility.
-  - **[{{ece}}](tools/snapshot-and-restore/cloud-enterprise.md):** Repository configuration is managed through the {{ece}} user interface and automatically linked to deployments.
-  - **[{{eck}}](tools/snapshot-and-restore/cloud-on-k8s.md) and [self-managed](tools/snapshot-and-restore/self-managed.md) deployments:** Repositories must be configured manually.
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} { ech: '' }
+  **[{{ech}}](tools/snapshot-and-restore/elastic-cloud-hosted.md):** Deployments come with a preconfigured S3 repository for automatic backups, simplifying the setup process. You can also register external repositories, such as Azure, and Google Cloud, for more flexibility.
+  :::
+
+  :::{applies-item} { ece: '' }
+  **[{{ece}}](tools/snapshot-and-restore/cloud-enterprise.md):** Repository configuration is managed through the {{ece}} user interface and automatically linked to deployments.
+  :::
+
+  :::{applies-item} { eck: '', self: '' }
+  **[{{eck}}](tools/snapshot-and-restore/cloud-on-k8s.md) and [self-managed](tools/snapshot-and-restore/self-managed.md) deployments:** Repositories must be configured manually.
+  :::
+  ::::
 
 - **[Create snapshots](tools/snapshot-and-restore/create-snapshots.md):** Manually or automatically create backups of your cluster.
 - **[Restore a snapshot](tools/snapshot-and-restore/restore-snapshot.md):** Recover indices, data streams, or the entire cluster to revert to a previous state. You can choose to restore specific parts of a snapshot, such as a single index, or perform a full restore.

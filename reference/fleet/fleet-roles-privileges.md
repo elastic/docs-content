@@ -65,8 +65,19 @@ To create a new role with access to {{fleet}} and Integrations:
 2. Select **Create role**, then enter a **Role name**.
 3. Leave the {{es}} settings at their defaults, or refer to [Security privileges](elasticsearch://reference/elasticsearch/security-privileges.md) for descriptions of the available settings.
 4. In the {{kib}} section, select **Assign to space**. In the **Select spaces** field, select the spaces where the role needs access to {{fleet}} and Integrations.
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` You can grant {{fleet}} privileges in specific spaces. For how agent policies and integration assets behave across spaces, refer to [](/deploy-manage/manage-spaces-fleet.md).
-    * {applies_to}`stack: ga =9.0` {{fleet}} privileges apply to all spaces, so select **All Spaces**.
+
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.1+ }
+    You can grant {{fleet}} privileges in specific spaces. For how agent policies and integration assets behave across spaces, refer to [](/deploy-manage/manage-spaces-fleet.md).
+    :::
+
+    :::{applies-item} stack: ga =9.0
+    {{fleet}} privileges apply to all spaces, so select **All Spaces**.
+    :::
+    ::::
+
 5. Expand the **Management** section, then choose the access level that you'd like the role to have with respect to {{fleet}} and integrations:
     1. To grant the role full access to use and manage {{fleet}} and integrations, set both the **Fleet** and **Integrations** privileges to `All`.
     2. To create a read-only user for {{fleet}} and Integrations, set both the **Fleet** and **Integrations** privileges to `Read`.

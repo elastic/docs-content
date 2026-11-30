@@ -34,8 +34,17 @@ To explore data in classic mode, select a data view, then set the time range for
 2. If needed, adjust the [time range](../query-filter/filtering.md), for example by setting it to the **Last 7 days**.
     The range selection is based on the default time field in your data view. If you are using the sample data, this value was set when the data view was created. If you are using your own data view and it does not have a time field:
 
-    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The time filter stays visible, shows **All time**, and you can't change it.
-    - {applies_to}`stack: ga 9.0-9.5` The range selection is not available.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.6+ }
+    The time filter stays visible, shows **All time**, and you can't change it.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.5
+    The range selection is not available.
+    :::
+    ::::
 
 3. Select **Update** or **Refresh**.
 

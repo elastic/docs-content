@@ -134,8 +134,17 @@ Configure **Access control** for your agent in the **Organization** section. Acc
 
 New agents default to:
 
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` **Private**
-* {applies_to}`stack: ga 9.4-9.5` **Public**
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.6+ }
+**Private**
+:::
+
+:::{applies-item} stack: ga 9.4-9.5
+**Public**
+:::
+::::
 
 For what each level means, refer to [Access control settings](#access-control-settings). You can also configure [per-agent access controls](#per-agent-access-controls) for more granular control.
 

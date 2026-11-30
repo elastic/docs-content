@@ -46,8 +46,18 @@ To inspect hosts, run a query against one or more agents or policies, then view 
 
 1. Go to **Osquery** using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Depending on your version, do one of the following:
-    * {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Click **Run query**.
-    * {applies_to}`stack: ga 9.0-9.3` In the **Live queries** tab, click **New live query**.
+
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+    Click **Run query**.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.3
+    In the **Live queries** tab, click **New live query**.
+    :::
+    ::::
 
 3. Choose to run a single query or a query pack.
 4. Select one or more agents or groups to query. Start typing in the search field, and you’ll get suggestions for agents by name, ID, platform, and policy.
@@ -231,8 +241,17 @@ To save a query:
 
 1. Depending on your version, do one of the following:
 
-    * {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Click **Create query** from the **Queries** tab. Once you save a query, you can only edit it from the **Queries** tab.
-    * {applies_to}`stack: ga 9.0-9.3` Click **Add saved query** from the **Saved queries** tab. Once you save a query, you can only edit it from the **Saved queries** tab.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+    Click **Create query** from the **Queries** tab. Once you save a query, you can only edit it from the **Queries** tab.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.3
+    Click **Add saved query** from the **Saved queries** tab. Once you save a query, you can only edit it from the **Saved queries** tab.
+    :::
+    ::::
 
 2. Provide the following fields:
 
@@ -293,8 +312,18 @@ Follow these steps to load and turn on new or updated prebuilt packs:
 2. For each pack that you want to activate and schedule:
 
     1. To ensure the pack runs continuously, turn on:
-        * {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The **Enable** toggle
-        * {applies_to}`stack: ga 9.0-9.3` The **Active** toggle
+
+        ::::{applies-switch}
+        :display: list
+
+        :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+        The **Enable** toggle
+        :::
+
+        :::{applies-item} stack: ga 9.0-9.3
+        The **Active** toggle
+        :::
+        ::::
 
         ::::{note}
         You must manually run inactive packs.
@@ -359,8 +388,19 @@ When you save queries or add queries to a pack, you can optionally map Osquery r
 1. Edit saved queries or queries in a pack to map fields:
 
     * For saved queries:
-        * {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Open the **Queries** tab, and then click the edit icon for the query that you want to map.
-        * {applies_to}`stack: ga 9.0-9.3` Open the **Saved queries** tab, and then click the edit icon for the query that you want to map.
+
+        ::::{applies-switch}
+        :display: list
+
+        :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+        Open the **Queries** tab, and then click the edit icon for the query that you want to map.
+        :::
+
+        :::{applies-item} stack: ga 9.0-9.3
+        Open the **Saved queries** tab, and then click the edit icon for the query that you want to map.
+        :::
+        ::::
+
     * For packs: Open the **Packs** tab, edit a pack, and then click the edit icon for the query that you want to map.
 
 2. In the **ECS mapping** section, select an **ECS field** to map.
@@ -419,8 +459,19 @@ Osquery responses include the following information:
 * Results include some ECS fields by default, such as `host.*` and `agent.*`, which provide information about the host that was queried.
 * For live queries, the `action_data.query` is the query that was sent.
 * For scheduled queries in a pack:
-    * {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Use `schedule_id` (format: `pack_<pack-name>_<query-ID>`) to look up the query that was run. `action_id` is populated only for live queries. Scheduled responses also include `pack_id`, `response_id`, `schedule_execution_count`, and `planned_schedule_time` for correlation. This behavior requires the Osquery Manager integration v1.23.0 or later.
-    * {applies_to}`stack: ga 9.0-9.3` Use `action_id` (format: `pack_<pack-name>_<query-ID>`) to look up the query that was run.
+
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+    Use `schedule_id` (format: `pack_<pack-name>_<query-ID>`) to look up the query that was run. `action_id` is populated only for live queries. Scheduled responses also include `pack_id`, `response_id`, `schedule_execution_count`, and `planned_schedule_time` for correlation. This behavior requires the Osquery Manager integration v1.23.0 or later.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.3
+    Use `action_id` (format: `pack_<pack-name>_<query-ID>`) to look up the query that was run.
+    :::
+    ::::
+
 * By default, all query results are [snapshot logs](https://osquery.readthedocs.io/en/stable/deployment/logging/#snapshot-logs) that represent a point in time with a set of results, with no [differentials](https://osquery.readthedocs.io/en/stable/deployment/logging/#differential-logs).
 * Osquery data is stored in the `logs-osquery_manager.result-<namespace>` datastream, and the result row data is under the `osquery` property in the document.
 

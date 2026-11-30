@@ -80,13 +80,31 @@ When you open a support case:
 
   * If hosting on {{serverless-full}} or {{ech}}, Support can pull diagnostics on your behalf as long as you include resource IDs:
     
-    * {{serverless-full}} Project ID or {{kib}} URL
-    * {{ech}} Deployment ID or {{kib}} URL
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: serverless
+    Project ID or {{kib}} URL
+    :::
+
+    :::{applies-item} { ech: '' }
+    Deployment ID or {{kib}} URL
+    :::
+    ::::
 
   * If hosting on {{ece}} or {{eck}}:
 
-    * {{ece}} [diagnostic](/troubleshoot/deployments/cloud-enterprise/run-ece-diagnostics-tool.md) flagging `--deployments` as applicable
-    * {{eck}} [diagnostic](/troubleshoot/deployments/cloud-on-k8s/run-eck-diagnostics.md)
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { ece: '' }
+    {{ece}} [diagnostic](/troubleshoot/deployments/cloud-enterprise/run-ece-diagnostics-tool.md) flagging `--deployments` as applicable
+    :::
+
+    :::{applies-item} { eck: '' }
+    {{eck}} [diagnostic](/troubleshoot/deployments/cloud-on-k8s/run-eck-diagnostics.md)
+    :::
+    ::::
 
   * If self-hosting:
 

@@ -54,8 +54,17 @@ The views below work the same way for every profiling option, except where a dif
 
 Find **Infrastructure** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md):
 
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: preview` Open **Profiling** and click **Stacktraces** to open the [stacktraces view](#profiling-stacktraces-intro).
-* {applies_to}`stack: ga 9.0-9.5` Open **Universal Profiling** and click **Stacktraces** to open the [stacktraces view](#profiling-stacktraces-intro).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: preview, stack: ga 9.6+ }
+Open **Profiling** and click **Stacktraces** to open the [stacktraces view](#profiling-stacktraces-intro).
+:::
+
+:::{applies-item} stack: ga 9.0-9.5
+Open **Universal Profiling** and click **Stacktraces** to open the [stacktraces view](#profiling-stacktraces-intro).
+:::
+::::
 
 ::::{note}
 Profiling currently only supports CPU profiling through stack sampling.

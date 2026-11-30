@@ -90,8 +90,17 @@ We recommend you use [dedicated nodes](/deploy-manage/distributed-architecture/c
 
 How you configure data tiers depends on your cluster's deployment type. Use the guide that matches your deployment:
 
-* For **ECH or ECE**, the default {{ecloud}} deployment includes a shared tier for hot and content data, which is required and can't be removed. To add or remove warm, cold, or frozen capacity in the Elastic Cloud UI, including safe removal with data migration, refer to [Add or remove data tiers in {{ech}} or {{ece}}](/manage-data/lifecycle/data-tiers/manage-data-tiers-ech-ece.md).
-* For **Self-managed or ECK**, assign [data roles](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#data-node-role) (`data_*`) so your cluster exposes the tiers you need in `elasticsearch.yml` on each host, or under each node set's `config` in an {{eck}} {{es}} resource. Refer to [Configure data tiers for self-managed and {{eck}} deployments](/manage-data/lifecycle/data-tiers/manage-data-tiers-self-managed-eck.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '', ece: '' }
+The default {{ecloud}} deployment includes a shared tier for hot and content data, which is required and can't be removed. To add or remove warm, cold, or frozen capacity in the Elastic Cloud UI, including safe removal with data migration, refer to [Add or remove data tiers in {{ech}} or {{ece}}](/manage-data/lifecycle/data-tiers/manage-data-tiers-ech-ece.md).
+:::
+
+:::{applies-item} { self: '', eck: '' }
+Assign [data roles](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#data-node-role) (`data_*`) so your cluster exposes the tiers you need in `elasticsearch.yml` on each host, or under each node set's `config` in an {{eck}} {{es}} resource. Refer to [Configure data tiers for self-managed and {{eck}} deployments](/manage-data/lifecycle/data-tiers/manage-data-tiers-self-managed-eck.md).
+:::
+::::
 
 ## Data tier index allocation [data-tier-allocation]
 

@@ -18,8 +18,19 @@ If your logs are free-form messages, pattern analysis groups similar messages in
 ## Before you begin
 
 - Make sure **Discover** is in classic mode. {{esql}} mode doesn't have the **Patterns** view. To switch, refer to [Switch to Discover's classic mode](switch-esql-mode.md#revert-to-classic-mode).
-- {applies_to}`serverless: ga` Pattern analysis is available in {{es}}, Observability Complete, and Security projects. It's not available in Observability Logs Essentials projects.
-- {applies_to}`stack: ga` You need a [Platinum or higher subscription](https://www.elastic.co/subscriptions) or an active trial. Pattern analysis groups messages with the [categorize text aggregation](elasticsearch://reference/aggregations/search-aggregations-bucket-categorize-text-aggregation.md), which requires it.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} serverless: ga
+Pattern analysis is available in {{es}}, Observability Complete, and Security projects. It's not available in Observability Logs Essentials projects.
+:::
+
+:::{applies-item} stack: ga
+You need a [Platinum or higher subscription](https://www.elastic.co/subscriptions) or an active trial. Pattern analysis groups messages with the [categorize text aggregation](elasticsearch://reference/aggregations/search-aggregations-bucket-categorize-text-aggregation.md), which requires it.
+:::
+::::
+
 - **Discover** must have a [data view](../find-and-organize/data-views.md) selected that has a time field and contains a text field, and a time range that contains data.
 - This example uses the [web logs sample data](/manage-data/ingest/sample-data.md). To follow along, add it and select its data view, or use your own log data.
 

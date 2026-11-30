@@ -47,8 +47,17 @@ Federated identity names help you keep track of each identity's purpose and reus
 
 When you create a new federated identity you must name it:
 
-- {applies_to}`{serverless: preview, stack: preview 9.4+}` Enter the name in the **Federated Identity Name** field. When you're deploying an integration, select the **Existing Identity** tab to reuse an existing identity by name.
-- {applies_to}`stack: preview =9.3` Enter the name in the **Cloud Connector Name** field. When you're deploying an integration, if you select **Existing Connection**, a dropdown menu with the names of existing cloud connectors appears.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} {serverless: preview, stack: preview 9.4+}
+Enter the name in the **Federated Identity Name** field. When you're deploying an integration, select the **Existing Identity** tab to reuse an existing identity by name.
+:::
+
+:::{applies-item} stack: preview =9.3
+Enter the name in the **Cloud Connector Name** field. When you're deploying an integration, if you select **Existing Connection**, a dropdown menu with the names of existing cloud connectors appears.
+:::
+::::
 
 To rename a federated identity, go to the tab that lists existing identities and click the **Edit** button next to the identity's name, then enter a new name.
 

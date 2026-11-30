@@ -175,8 +175,18 @@ $$$agent-builder-rule-management-skill$$$ $$$agent-builder-rule-authoring-skill$
     **Prerequisites:**
 
     * The `alerting:v2:enabled` advanced setting turned on. You can find it on the **Global Settings** tab. Refer to [Adjust {{alerting-v2-system-short}} settings](/explore-analyze/alerting/esql/setup.md#alerting-setup-settings). This setting is on by default.
-    * {applies_to}`stack: ga 9.6+` A space that uses the Classic or {{observability}} solution view.
-    * {applies_to}`observability: ga` An {{obs-serverless}} Complete project.
+
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.6+
+    A space that uses the Classic or {{observability}} solution view.
+    :::
+
+    :::{applies-item} observability: ga
+    An {{obs-serverless}} Complete project.
+    :::
+    ::::
 
     Saving a rule requires the **Rules: All** privilege. For all the privileges you need, refer to [Create rules and action policies with {{agent-builder}}](/explore-analyze/alerting/esql/manage/configure-access.md#alerting-agent-builder-privileges).
 
@@ -195,8 +205,18 @@ $$$agent-builder-action-policy-authoring-skill$$$ `action-policy-authoring` {app
     **Prerequisites:**
 
     * The `alerting:v2:enabled` advanced setting turned on. You can find it on the **Global Settings** tab. Refer to [Adjust {{alerting-v2-system-short}} settings](/explore-analyze/alerting/esql/setup.md#alerting-setup-settings). This setting is on by default.
-    * {applies_to}`stack: ga 9.6+` A space that uses the Classic or {{observability}} solution view.
-    * {applies_to}`observability: ga` An {{obs-serverless}} Complete project.
+
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.6+
+    A space that uses the Classic or {{observability}} solution view.
+    :::
+
+    :::{applies-item} observability: ga
+    An {{obs-serverless}} Complete project.
+    :::
+    ::::
 
     Saving an action policy requires the **Action Policies: All** privilege and, on {{stack}} deployments, an Enterprise license. The policy sends alerts to a workflow. The workflow steps use a configured connector. For all the privileges you need, refer to [Create rules and action policies with {{agent-builder}}](/explore-analyze/alerting/esql/manage/configure-access.md#alerting-agent-builder-privileges).
 

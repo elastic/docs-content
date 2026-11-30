@@ -79,8 +79,17 @@ After you decide which data you need and how to collect it, add the integration:
 5. If the **Ready to add your first integration?** page opens, select **Add integration only (skip agent installation)**.
 6. Follow the prompts to configure the integration. If you're adding an {{managed-integration}}, also select it as the deployment mode:
 
-   - {applies_to}`{serverless: ga, stack: ga 9.5+}` In the **Deployment** section, select **Elastic Managed Integration**.
-   - {applies_to}`{stack: preview 9.0-9.4}` In the **Deployment options** section, select **Agentless**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} {serverless: ga, stack: ga 9.5+}
+   In the **Deployment** section, select **Elastic Managed Integration**.
+   :::
+
+   :::{applies-item} {stack: preview 9.0-9.4}
+   In the **Deployment options** section, select **Agentless**.
+   :::
+   ::::
 
 7. Select **Save and continue**.
 

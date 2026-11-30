@@ -36,5 +36,14 @@ Not sure which to choose? Start with the {{es}} solution for general-purpose sea
 
 ## About solutions and project types
 
-- On {{serverless-full}}, select a solution as your project type when creating a project.
-- On {{ech}}, ECE, ECK, and self-managed clusters, select a default solution view when creating a deployment, or configure per [space](/deploy-manage/manage-spaces.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: serverless
+Select a solution as your project type when creating a project.
+:::
+
+:::{applies-item} stack: <9.0+
+Select a default solution view when creating a deployment, or configure per [space](/deploy-manage/manage-spaces.md).
+:::
+::::

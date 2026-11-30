@@ -130,15 +130,24 @@ Nodes running the earlier version can no longer join the fully upgraded cluster.
 
 {{es}} preserves the data in the data paths of the older nodes and uses it to recover the cluster to health after you fully upgrade them. To bring these nodes back into the cluster, upgrade them.
 
-:::{note}
+:::::{note}
 :applies_to: { ece:, ess: }
 
 If a node leaving the cluster causes the [cluster health API]({{es-apis}}operation/operation-cluster-health) to report `red`, the upgrade might pause to protect your data. If this happens, [contact us](/troubleshoot/index.md#contact-us) with one of the following:
 
-* {{ech}} deployment ID
-* [{{ece}} diagnostic](/troubleshoot/deployments/cloud-enterprise/run-ece-diagnostics-tool.md) flagged `--deployments` for the problematic deployment ID, after attempting a [pause and resume instance](/deploy-manage/maintenance/ece/pause-instance.md)
+::::{applies-switch}
+:display: list
 
+:::{applies-item} { ech: '' }
+{{ech}} deployment ID
 :::
+
+:::{applies-item} { ece: '' }
+[{{ece}} diagnostic](/troubleshoot/deployments/cloud-enterprise/run-ece-diagnostics-tool.md) flagged `--deployments` for the problematic deployment ID, after attempting a [pause and resume instance](/deploy-manage/maintenance/ece/pause-instance.md)
+:::
+::::
+
+:::::
 
 ### Stopping master-eligible nodes [troubleshooting-upgrades-theory-masters]
 

@@ -133,8 +133,17 @@ stack: preview 9.3+
 
 The {{esql}} editor includes a search bar that builds a query from text you enter, so you can filter data without writing the full {{esql}} syntax. How you open it depends on your version:
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` In **Discover** and on dashboards, the search bar is always visible. When you edit a visualization, a map layer, or an alerting rule, the search icon is in the editor footer.
-- {applies_to}`stack: preview 9.3-9.5` Look for the search icon in the editor, which is {icon}`magnify`, or {icon}`magnify_sparkles` when your license includes [AI features](#esql-kibana-ai-assistance). You can also press {kbd}`cmd+k` (Mac) or {kbd}`ctrl+k` (Windows/Linux).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: preview, stack: preview 9.6+ }
+In **Discover** and on dashboards, the search bar is always visible. When you edit a visualization, a map layer, or an alerting rule, the search icon is in the editor footer.
+:::
+
+:::{applies-item} stack: preview 9.3-9.5
+Look for the search icon in the editor, which is {icon}`magnify`, or {icon}`magnify_sparkles` when your license includes [AI features](#esql-kibana-ai-assistance). You can also press {kbd}`cmd+k` (Mac) or {kbd}`ctrl+k` (Windows/Linux).
+:::
+::::
 
 The search bar offers two modes:
 
@@ -146,8 +155,17 @@ To filter your data with KQL:
 1. If the search bar isn't visible, open it ({icon}`magnify` or {icon}`magnify_sparkles`).
 2. Set the data sources to search:
 
-   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Make sure the query in the editor names the data sources, for example `FROM logs-*`. Until the query names a data source, KQL search isn't available.
-   - {applies_to}`stack: preview 9.3-9.5` Select the data sources to search. The list starts with the data sources named in the editor.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: preview, stack: preview 9.6+ }
+   Make sure the query in the editor names the data sources, for example `FROM logs-*`. Until the query names a data source, KQL search isn't available.
+   :::
+
+   :::{applies-item} stack: preview 9.3-9.5
+   Select the data sources to search. The list starts with the data sources named in the editor.
+   :::
+   ::::
 
 3. Enter the text you want to search for as free text or using [KQL](elasticsearch://reference/query-languages/kql.md) syntax.
 4. Submit your search by pressing {kbd}`enter`. The editor replaces the query with a source command for those data sources and a `WHERE KQL()` command that contains the text you entered. The source command is `TS` if the query in the editor starts with `TS`, otherwise `FROM`. Because the editor replaces the whole query, any other commands in it, such as `KEEP`, are removed. The new query is saved to your [query history](#esql-kibana-query-history) so you can restore it later.
@@ -176,8 +194,17 @@ Choose the entry point that matches what you want to do:
 
 Without an Enterprise license, the AI prompts and actions don't appear, and the editor uses only its standard autocomplete behavior. With a license but no configured model, the comment hints and **Fix with AI** still appear, and using them shows a **No AI connector available.** notification. Natural language mode in the search bar also needs a model. What you see without one depends on your version:
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Natural language mode doesn't appear until you configure a model.
-- {applies_to}`stack: preview =9.5` Natural language mode appears, and selecting it shows a link to set up a connector.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: preview, stack: preview 9.6+ }
+Natural language mode doesn't appear until you configure a model.
+:::
+
+:::{applies-item} stack: preview =9.5
+Natural language mode appears, and selecting it shows a link to set up a connector.
+:::
+::::
 
 The AI agent can also use these sources when it writes a full query in **Natural language** mode or from a comment in an editor that contains only comments, and when you use **Fix with AI**:
 
@@ -405,11 +432,22 @@ You can then:
 - scroll through your most recent queries
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.2` search for specific queries of your history
 
-:::{note}
+:::::{note}
 The maximum number of queries in the history depends on the version you're using:
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.2+` The query history can keep up to 50 KB of queries, which represents about 200 large queries, or about 300 short queries.
-- {applies_to}`stack: ga 9.0-9.1` The query history keeps your 20 most recent queries.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.2+ }
+The query history can keep up to 50 KB of queries, which represents about 200 large queries, or about 300 short queries.
 :::
+
+:::{applies-item} stack: ga 9.0-9.1
+The query history keeps your 20 most recent queries.
+:::
+::::
+
+:::::
 
 ### Starred queries [esql-kibana-starred-queries]
 

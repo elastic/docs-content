@@ -31,16 +31,34 @@ To add an integration to an {{agent}} policy, your role needs the `All` privileg
 
 3. Open the **Add <integration>** page:
 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` Selecting the integration opens the **Add <integration>** page. To learn what data the integration collects and how to configure it, select **View documentation** in the **New to this integration?** panel, if the page shows it. Some integrations open their [**Overview** page](/reference/fleet/open-integration-details.md) instead.
-    * {applies_to}`stack: ga 9.0-9.5` Selecting the integration opens its **Overview** page. Select **Add <integration>**.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.6+ }
+    Selecting the integration opens the **Add <integration>** page. To learn what data the integration collects and how to configure it, select **View documentation** in the **New to this integration?** panel, if the page shows it. Some integrations open their [**Overview** page](/reference/fleet/open-integration-details.md) instead.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.5
+    Selecting the integration opens its **Overview** page. Select **Add <integration>**.
+    :::
+    ::::
 
 4. If the **Ready to add your first integration?** page opens, select **Add integration only (skip agent installation)**. You can add an {{agent}} after you add the integration.
 5. In the **Configure integration** section, configure the settings specific to the integration.
 
     If the integration can run as an [{{managed-integration}}](/reference/managed-integrations/index.md), also select a deployment type, either in a separate **Deployment** section or in the **Deployment options** field. Select **Agent-based** to run the integration on {{agent}}s that you manage. The Elastic managed option doesn't use an {{agent}} policy, so if you select it, skip the next step:
 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` **Elastic Managed Integration**
-    * {applies_to}`stack: preview 9.0-9.4` **Agentless**
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.5+ }
+    **Elastic Managed Integration**
+    :::
+
+    :::{applies-item} stack: preview 9.0-9.4
+    **Agentless**
+    :::
+    ::::
 
 6. In the **Where to add this integration?** section, select where to add the integration:
 

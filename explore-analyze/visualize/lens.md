@@ -424,8 +424,17 @@ When your visualization includes one data view, you can open and explore the vis
 
 Open the data in **Discover**:
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` In the application menu, select {icon}`ellipsis` **More** → **Open in Discover**.
-- {applies_to}`stack: ga 9.0-9.5` In the toolbar, select **Explore in Discover**.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.6+ }
+In the application menu, select {icon}`ellipsis` **More** → **Open in Discover**.
+:::
+
+:::{applies-item} stack: ga 9.0-9.5
+In the toolbar, select **Explore in Discover**.
+:::
+::::
 
 To open the data behind a visualization that's already on a dashboard, refer to [Open the data behind a panel in Discover](../dashboards/using.md#explore-panel-data-in-discover).
 
@@ -438,8 +447,17 @@ To view the data included in the visualization and the requests that collected t
 
 1. Open the **Inspector**:
 
-    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` In the application menu, select {icon}`ellipsis` **More** → **Inspect**.
-    - {applies_to}`stack: ga 9.0-9.5` In the toolbar, select **Inspect**.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.6+ }
+    In the application menu, select {icon}`ellipsis` **More** → **Inspect**.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.5
+    In the toolbar, select **Inspect**.
+    :::
+    ::::
 
 2. Open the **View** dropdown, then click **Data**.
 

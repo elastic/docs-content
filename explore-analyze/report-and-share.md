@@ -77,8 +77,17 @@ Several applications let you [schedule exports](report-and-share/automating-repo
 1. Open the Discover session, dashboard, visualization, or **Canvas** workpad you want to share.
 2. Select a file type for the report.
 
-    * {applies_to}`stack: ga 9.1+` In the application menu, select {icon}`download` **Export**, then select a file type.
-    * {applies_to}`stack: ga =9.0` In the application menu, select **Share** → **Export** tab, then select a file type.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.1+
+    In the application menu, select {icon}`download` **Export**, then select a file type.
+    :::
+
+    :::{applies-item} stack: ga =9.0
+    In the application menu, select **Share** → **Export** tab, then select a file type.
+    :::
+    ::::
 
     In **Canvas**, select **Share** in the workpad toolbar, then **PDF reports** or **Download as JSON**.
 

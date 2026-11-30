@@ -250,14 +250,24 @@ stack: ga 9.3-9.4, deprecated 9.5
 serverless: deprecated
 ```
 
-::::{important}
+:::::{important}
 Generative AI connectors are deprecated and will be removed in a future release. To connect a model provider, [add an {{infer}} endpoint](#add-an-inference-endpoint) instead.
 
 Availability of connectors depends on your deployment and version:
 
-- {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` You can no longer create connectors in the {{kib}} UI, but you can still create them through the API. Existing connectors continue to work, and the **Connectors** page hides them by default. To show them, refer to [Connectors](/deploy-manage/manage-connectors.md#connectors-list).
-- {applies_to}`stack: deprecated =9.5` Connectors are still available, but deprecated.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: deprecated, stack: deprecated 9.6+ }
+You can no longer create connectors in the {{kib}} UI, but you can still create them through the API. Existing connectors continue to work, and the **Connectors** page hides them by default. To show them, refer to [Connectors](/deploy-manage/manage-connectors.md#connectors-list).
+:::
+
+:::{applies-item} stack: deprecated =9.5
+Connectors are still available, but deprecated.
+:::
 ::::
+
+:::::
 
 To use additional models that aren't preconfigured, create a connector for your model provider.
 

@@ -220,11 +220,24 @@ Examples:
 stack: preview =9.3, ga 9.4+
 ```
 
-You can configure how OTLP histogram metrics are mapped using the `xpack.otel_data.histogram_field_type` cluster setting.
+You can configure how OTLP histogram metrics are mapped using the `xpack.otel_data.histogram_field_type` cluster setting. The default field type depends on your version.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga 9.4+
+The default is `exponential_histogram`.
+:::
+
+:::{applies-item} stack: preview =9.3
+The default is `histogram`.
+:::
+::::
+
 Valid values are:
 
- - `histogram` (default on {applies_to}`stack: preview =9.3`): Map histograms as T-Digests using the `histogram` field type
- - `exponential_histogram` (default on {applies_to}`stack: ga 9.4+`): Map histograms as exponential histograms using the `exponential_histogram` field type
+- `histogram`: Map histograms as T-Digests using the `histogram` field type.
+- `exponential_histogram`: Map histograms as exponential histograms using the `exponential_histogram` field type.
 
 The setting is dynamic and can be updated at runtime:
 

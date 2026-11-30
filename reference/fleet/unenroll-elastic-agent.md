@@ -17,13 +17,31 @@ You can unenroll {{agent}}s to invalidate the API key used to connect to {{es}}.
 1. In {{fleet}}, select **Agents**.
 2. To unenroll a single agent, open the **Actions** menu next to the agent you want to unenroll, and then select:
 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` **Security and removal** → **Unenroll agent**
-    * {applies_to}`stack: ga 9.0-9.2` **Unenroll agent**
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.3+ }
+    **Security and removal** → **Unenroll agent**
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    **Unenroll agent**
+    :::
+    ::::
 
 3. To unenroll multiple agents, bulk select the agents, open the **Actions** menu, and then select:
 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` **Security and removal** → **Unenroll *N* agents**
-    * {applies_to}`stack: ga 9.0-9.2` **Unenroll *N* agents**
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.3+ }
+    **Security and removal** → **Unenroll *N* agents**
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    **Unenroll *N* agents**
+    :::
+    ::::
 
     *N* is the number of selected agents.
 

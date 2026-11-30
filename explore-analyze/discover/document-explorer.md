@@ -33,11 +33,22 @@ Open **Discover** and run a query that returns results. To keep a customization 
 To make room for the part of **Discover** you're working in, show or hide areas, or resize them.
 
 * To show or hide areas of the **Discover** view:
-  * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Use the **Panels visibility** button group to show or hide areas of **Discover** independently. The chart and the results table can't both be hidden, so one of them always stays visible.
-      * {icon}`transition_top_out` / {icon}`transition_top_in` to show or hide the chart
-      * {icon}`transition_bottom_out` / {icon}`transition_bottom_in` to show or hide the results table
-      * {icon}`transition_left_out` / {icon}`transition_left_in` to show or hide the fields list in the sidebar
-  * {applies_to}`stack: ga 9.0-9.3` Use the **Panels visibility** buttons or the collapse and expand button in the corresponding area to show or hide the chart and the fields list in the sidebar.
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} { serverless: ga, stack: ga 9.4 }
+  Use the **Panels visibility** button group to show or hide areas of **Discover** independently. The chart and the results table can't both be hidden, so one of them always stays visible.
+    * {icon}`transition_top_out` / {icon}`transition_top_in` to show or hide the chart
+    * {icon}`transition_bottom_out` / {icon}`transition_bottom_in` to show or hide the results table
+    * {icon}`transition_left_out` / {icon}`transition_left_in` to show or hide the fields list in the sidebar
+  :::
+
+  :::{applies-item} stack: ga 9.0-9.3
+  Use the **Panels visibility** buttons or the collapse and expand button in the corresponding area to show or hide the chart and the fields list in the sidebar.
+  :::
+  ::::
+
 * Adjust the width and height of each area by dragging their border to the size you want.
 
 **Result:** The areas you changed stay that way. **Discover** saves the size and visibility of each area in your browser for the next time you open it. When you save a Discover session, it also stores whether the chart is hidden.

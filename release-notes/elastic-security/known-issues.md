@@ -53,7 +53,7 @@ Resolved in [independent {{agent}} releases](/reference/fleet/fleet-agent-releas
 
 :::
 
-:::{dropdown} Entity Store extraction tasks can crash Kibana
+:::::{dropdown} Entity Store extraction tasks can crash Kibana
 **Applies to: {{stack}} 9.4.4**
 
 **Impact**<br>
@@ -75,8 +75,17 @@ To stabilize {{kib}}, we recommend temporarily disabling the Entity store featur
 
    Apply this setting for your deployment:
 
-   * **{{ech}}**: [Contact Elastic Support](https://www.elastic.co/support) to apply this as a system-level override. You cannot add it to `kibana.yml` directly. {{kib}} restarts as part of applying the change.
-   * **Self-managed**: Add the setting to `kibana.yml`, save your change, and restart {{kib}}.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { ech: '' }
+   [Contact Elastic Support](https://www.elastic.co/support) to apply this as a system-level override. You cannot add it to `kibana.yml` directly. {{kib}} restarts as part of applying the change.
+   :::
+
+   :::{applies-item} { self: '' }
+   Add the setting to `kibana.yml`, save your change, and restart {{kib}}.
+   :::
+   ::::
 
 
 2. Stop the entity store engines and disable the Entity store feature in all {{kib}} spaces where it is enabled:
@@ -116,15 +125,24 @@ To stabilize {{kib}}, we recommend temporarily disabling the Entity store featur
 
    Remove this setting for your deployment:
 
-   * **{{ech}}**: [Contact Elastic Support](https://www.elastic.co/support) to remove the system-level override.
-   * **Self-managed**: Remove the setting from `kibana.yml`, save your change, and restart {{kib}}.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { ech: '' }
+   [Contact Elastic Support](https://www.elastic.co/support) to remove the system-level override.
+   :::
+
+   :::{applies-item} { self: '' }
+   Remove the setting from `kibana.yml`, save your change, and restart {{kib}}.
+   :::
+   ::::
 
 
 **Resolved**<br>
 
 Resolved in {{stack}} 9.4.5.
 
-:::
+:::::
 
 :::{dropdown} Response actions fail and endpoints do not appear for agents on version-specific policies
 **Applies to: {{stack}} 9.4.0, 9.4.1, 9.4.2, 9.4.3**

@@ -48,19 +48,28 @@ Without suppression, a rule creates one alert for every event that matches its c
 
 You can configure alert suppression when [creating](/solutions/security/detect-and-alert/using-the-rule-ui.md) or editing a rule.
 
-::::::{stepper}
+:::::::{stepper}
 
-::::{step} Choose fields to group by
+::::::{step} Choose fields to group by
 When configuring the rule (the **Define rule** step for a new rule, or the **Definition** tab for an existing rule), specify how you want to group alerts:
 
-:::{dropdown} For all rule types except threshold rules
+:::::{dropdown} For all rule types except threshold rules
 In **Suppress alerts by**, enter one or more field names to group alerts by. Events with the same values for these fields are grouped together.
 
-* {applies_to}`stack: ga 9.2+` You can enter up to 5 fields.
-* {applies_to}`stack: ga 9.0-9.1` You can enter up to 3 fields.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga 9.2+
+You can enter up to 5 fields.
+:::
+
+:::{applies-item} stack: ga 9.0-9.1
+You can enter up to 3 fields.
+:::
+::::
 
 For {{esql}} rules, fields created in the {{esql}} query (for example, with the `EVAL` command) are available to select in **Suppress alerts by**.
-:::
+:::::
 
 :::{dropdown} For threshold rules only
 In **Group by**, enter up to 5 field names to group events by, or leave the setting empty to group all qualifying events together.
@@ -69,7 +78,7 @@ In **Group by**, enter up to 5 field names to group events by, or leave the sett
 :::{tip}
 If you're suppressing by fields that contain arrays, refer to [Suppression for fields with an array of values](#security-alert-suppression-fields-with-multiple-values) for details on how different rule types handle them.
 :::
-::::
+::::::
 
 ::::{step} Choose suppression frequency
 Choose how often to create alerts for qualifying events:
@@ -105,7 +114,7 @@ Configure any other rule settings, then save and enable the rule.
 :::
 ::::
 
-::::::
+:::::::
 
 
 ## Suppression for fields with an array of values [security-alert-suppression-fields-with-multiple-values]

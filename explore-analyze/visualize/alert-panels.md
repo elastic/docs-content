@@ -14,8 +14,17 @@ To view alerts in a dashboard, add **Alerts** panels that show selected alerts. 
 
 1. Open the panel menu from your dashboard.
 
-    * {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** in the application menu and, if required, **New panel**.
-    * {applies_to}`stack: ga 9.1` Select **Add panel** in the application menu.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: '', stack: ga 9.2+ }
+    Select **Add** in the application menu and, if required, **New panel**.
+    :::
+
+    :::{applies-item} stack: ga =9.1
+    Select **Add panel** in the application menu.
+    :::
+    ::::
 
 2. Select **Alerts**. The configuration flyout appears.
 3. ({{stack}} deployments only) Under **Solution**, select either **Observability** or **Security** to specify the type of alerts you want to display. 

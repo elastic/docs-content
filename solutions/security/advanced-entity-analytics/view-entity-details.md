@@ -87,8 +87,17 @@ The risk score visualization shows the entity risk score and risk level. Hover o
 
 The risk score table shows the category, score, and number of risk inputs that determine the entity risk score. Hover over the table to display the **Inspect** button, which allows you to inspect the table's queries.
 
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` For a [resolution group](/solutions/security/advanced-entity-analytics/entity-resolution.md), this section shows the group's risk score, which aggregates the risk inputs of all linked entities. For an entity that belongs to a resolution group, it shows only that entity's own risk score.
-* {applies_to}`stack: ga 9.4-9.5` For entities that belong to a resolution group, this section shows both the entity's own risk score and the group's risk score.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.6+ }
+For a [resolution group](/solutions/security/advanced-entity-analytics/entity-resolution.md), this section shows the group's risk score, which aggregates the risk inputs of all linked entities. For an entity that belongs to a resolution group, it shows only that entity's own risk score.
+:::
+
+:::{applies-item} stack: ga 9.4-9.5
+For entities that belong to a resolution group, this section shows both the entity's own risk score and the group's risk score.
+:::
+::::
 
 Open the section's child flyout to access additional details about the entity's risk inputs.
 

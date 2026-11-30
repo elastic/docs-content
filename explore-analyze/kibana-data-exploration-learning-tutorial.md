@@ -46,8 +46,17 @@ Before you can explore and visualize, you need data in {{es}}. In this tutorial 
 2. In the list of integrations, select **Sample Data**.
 3. Install the **Sample web logs** data set:
 
-   - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` On the **Sample web logs** card, select **Install data**.
-   - {applies_to}`stack: ga 9.0-9.3` Select **Other sample data sets**, then on the **Sample web logs** card, select **Add data**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+   On the **Sample web logs** card, select **Install data**.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.3
+   Select **Other sample data sets**, then on the **Sample web logs** card, select **Add data**.
+   :::
+   ::::
 
 The sample data is loaded into the `kibana_sample_data_logs` index. It includes web server access logs with fields like `@timestamp`, `clientip`, `response`, `bytes`, `url`, `extension`, and `geo.src`.
 
@@ -181,8 +190,17 @@ Before adding more panels, save your dashboard so you don't lose your work:
 
 1. Create the visualization:
 
-   - {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
-   - {applies_to}`stack: ga 9.0-9.1` Select **Create visualization**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: '', stack: ga 9.2+ }
+   Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.1
+   Select **Create visualization**.
+   :::
+   ::::
 
 2. Make sure the **Kibana Sample Data Logs** {{data-source}} is selected. If another one is selected, switch to **Kibana Sample Data Logs** so the fields in the next steps are available.
 3. Once in the Lens editor, switch the visualization type to **Metric**.
@@ -217,8 +235,17 @@ A dashboard often starts with a row of metrics for key numbers at a glance. Usin
 
 1. Create the visualization:
 
-   - {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
-   - {applies_to}`stack: ga 9.0-9.1` Select **Create visualization**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: '', stack: ga 9.2+ }
+   Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.1
+   Select **Create visualization**.
+   :::
+   ::::
 
 2. Once in the Lens editor, switch the visualization type to **Line**.
 
@@ -255,8 +282,17 @@ To compare trends, create additional time series. For example, create a **Respon
 
 1. Create the visualization:
 
-   - {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
-   - {applies_to}`stack: ga 9.0-9.1` Select **Create visualization**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: '', stack: ga 9.2+ }
+   Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.1
+   Select **Create visualization**.
+   :::
+   ::::
 
 2. Make sure the correct {{data-source}} is selected (for example, `kibana_sample_data_logs`).
 3. From the **Available fields** list, drag **extension.keyword** to the workspace.
@@ -284,8 +320,17 @@ You can also add panels powered by {{esql}} queries directly from the dashboard.
 
 1. Add a new panel:
 
-   - {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** in the application menu, then select **Create visualization (query)** (**Visualization (query)** or **New panel** → **{{esql}}** under **Visualizations** in earlier versions).
-   - {applies_to}`stack: ga 9.0-9.1` Select **Add panel** in the application menu, then select **{{esql}}** under **Visualizations**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: '', stack: ga 9.2+ }
+   Select **Add** in the application menu, then select **Create visualization (query)** (**Visualization (query)** or **New panel** → **{{esql}}** under **Visualizations** in earlier versions).
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.1
+   Select **Add panel** in the application menu, then select **{{esql}}** under **Visualizations**.
+   :::
+   ::::
 
 2. Enter the following query and run it:
 

@@ -19,14 +19,34 @@ Privileged user monitoring is removed. Use [Watchlists](/solutions/security/adva
 This page covers the requirements for using the privileged user monitoring feature, as well as its known limitations.
 
 The privileged user monitoring feature requires:
-  * {applies_to}`stack: ` The appropriate [subscription](https://www.elastic.co/subscriptions)
-  * {applies_to}`serverless: ` The appropriate [feature tier](https://www.elastic.co/pricing/serverless-security)
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} stack:
+  The appropriate [subscription](https://www.elastic.co/subscriptions)
+  :::
+
+  :::{applies-item} serverless:
+  The appropriate [feature tier](https://www.elastic.co/pricing/serverless-security)
+  :::
+  ::::
 
 {applies_to}`serverless: removed` {applies_to}`stack: removed 9.3` To enable this feature, turn on the `securitySolution:enablePrivilegedUserMonitoring` [advanced setting](kibana://reference/advanced-settings.md#kibana-siem-settings).
 
 To use this feature, you need:
-  * {applies_to}`stack: ` A role with the appropriate [privileges](#privmon_privs)
-  * {applies_to}`serverless: ` Either the appropriate [predefined Security user role](#privmon_roles) or a [custom role](/deploy-manage/users-roles/cloud-organization/user-roles.md) with the right [privileges](#privmon_privs)
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} stack:
+  A role with the appropriate [privileges](#privmon_privs)
+  :::
+
+  :::{applies-item} serverless:
+  Either the appropriate [predefined Security user role](#privmon_roles) or a [custom role](/deploy-manage/users-roles/cloud-organization/user-roles.md) with the right [privileges](#privmon_privs)
+  :::
+  ::::
 
 ## Privileges [privmon_privs]
 

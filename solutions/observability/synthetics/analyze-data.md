@@ -23,9 +23,21 @@ To access this page, find `Synthetics` in the [global search field](/explore-ana
 
 This overview includes a snapshot of the current status of all monitors, plus:
 
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` A **Pings over time** chart covering the time range you select.
-* {applies_to}`stack: ga =9.5` Separate **Errors** and **Alerts** panels covering the time range you select.
-* {applies_to}`stack: ga 9.0-9.4` The number of errors that occurred over the last 6 hours, and the number of alerts over the last 12 hours.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.6+ }
+A **Pings over time** chart covering the time range you select.
+:::
+
+:::{applies-item} stack: ga =9.5
+Separate **Errors** and **Alerts** panels covering the time range you select.
+:::
+
+:::{applies-item} stack: ga 9.0-9.4
+The number of errors that occurred over the last 6 hours, and the number of alerts over the last 12 hours.
+:::
+::::
 
 All monitors created using projects or using the UI are listed with information about the location, current status, and duration average.
 

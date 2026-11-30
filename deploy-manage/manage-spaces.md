@@ -29,8 +29,17 @@ The rest of this page explains how to manage spaces and their settings. For info
 
 To manage spaces, you need the following role or equivalent privileges for your deployment type:
 
-* {applies_to}`serverless:` `Admin` role
-* {applies_to}`stack:` `kibana_admin`
+::::{applies-switch}
+:display: list
+
+:::{applies-item} serverless:
+`Admin` role
+:::
+
+:::{applies-item} stack:
+`kibana_admin`
+:::
+::::
 
 
 ## Create a space [spaces-managing]
@@ -83,8 +92,17 @@ You can edit all of the space settings you just defined at any time, except for 
 
 Elastic also allows you to manage spaces using APIs:
 
-* {applies_to}`serverless:` [Serverless Spaces API]({{kib-serverless-apis}}operation/operation-get-spaces-space)
-* {applies_to}`stack:` [Spaces API]({{kib-apis}}operation/operation-post-spaces-copy-saved-objects)
+::::{applies-switch}
+:display: list
+
+:::{applies-item} serverless:
+[Serverless Spaces API]({{kib-serverless-apis}}operation/operation-get-spaces-space)
+:::
+
+:::{applies-item} stack:
+[Spaces API]({{kib-apis}}operation/operation-post-spaces-copy-saved-objects)
+:::
+::::
 
 
 ## Define access to a space [spaces-control-user-access]
@@ -93,8 +111,18 @@ Users can access spaces based on the roles that they have.
 
 * Certain reserved roles can view and access all spaces by default. You can’t prevent those roles from accessing a space. Instead, you can grant different roles to your users.
 * When creating or editing a role, you can define which existing spaces that role can access, and with which permissions. Role management differs between {{stack}} deployments and serverless projects.
-  - {applies_to}`serverless:` Check [Custom roles](/deploy-manage/users-roles/cloud-organization/user-roles.md).
-  - {applies_to}`stack:` Check [Creating or editing a role](/deploy-manage/users-roles/cluster-or-deployment-auth/defining-roles.md).
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} serverless:
+  Check [Custom roles](/deploy-manage/users-roles/cloud-organization/user-roles.md).
+  :::
+
+  :::{applies-item} stack:
+  Check [Creating or editing a role](/deploy-manage/users-roles/cluster-or-deployment-auth/defining-roles.md).
+  :::
+  ::::
 
 
 If you're managing an {{stack}} deployment, then you can also assign roles and define permissions for a space from the **Permissions** tab of the space settings.

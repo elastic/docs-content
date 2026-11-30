@@ -261,8 +261,19 @@ This example uses the **Kibana Sample Data Logs** data set and groups requests b
 
 1. Create a **Pie** chart and remove any existing **Slice by** dimension.
 2. Open the layer settings:
-   * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3` Select {icon}`gear` **Settings**/**Layer settings**.
-   * {applies_to}`stack: ga 9.0-9.2` Select {icon}`boxes_vertical`, then select **Layer settings**.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.3 }
+   Select {icon}`gear` **Settings**/**Layer settings**.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.2
+   Select {icon}`boxes_vertical`, then select **Layer settings**.
+   :::
+   ::::
+
 3. Select **Multiple metrics**, then close the layer settings menu.
 4. Add metrics for each resource type:
 
@@ -617,8 +628,17 @@ Configure elements of your pie chart's legend:
 **Width**
 :   Control the width of the legend panel. Select **Auto**, **Small**, **Medium**, **Large**, or **Extra large**. **Auto** sizes the legend to fit its labels, and the other options set a fixed width. The default and available options depend on your environment:
 
-    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **Auto** is the default.
-    - {applies_to}`stack: ga 9.0-9.5` **Medium** is the default. **Auto** is available in the interface only for charts whose width is already set to **Auto**, for example charts created with the API, or charts created before 8.3 that had no width set.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.6+ }
+    **Auto** is the default.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.5
+    **Medium** is the default. **Auto** is available in the interface only for charts whose width is already set to **Auto**, for example charts created with the API, or charts created before 8.3 that had no width set.
+    :::
+    ::::
 
 ## Pie chart examples
 

@@ -149,8 +149,18 @@ An agent that was never assigned connectors can't use any. Check for the followi
 
 - The built-in **Elastic AI Agent**.
 - Agents created with the [Agents API](kibana-api.md#agents-apis) without `connector_ids`.
-- {applies_to}`stack: preview 9.6+` Agents created in 9.4 or 9.5 without a connector list. In those versions, these agents could use any connector.
-- {applies_to}`serverless: preview` Existing agents without a connector list, including agents created before new agents started with an empty list. Previously, these agents could use any connector.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: preview 9.6+
+Agents created in 9.4 or 9.5 without a connector list. In those versions, these agents could use any connector.
+:::
+
+:::{applies-item} serverless: preview
+Existing agents without a connector list, including agents created before new agents started with an empty list. Previously, these agents could use any connector.
+:::
+::::
 
 Also check agents that already had a connector list in 9.5 or on {{serverless-short}}, and assign any connectors they still need. These agents can run only the connectors in their list. Previously, the list limited which connectors an agent could discover, not which ones it could run.
 

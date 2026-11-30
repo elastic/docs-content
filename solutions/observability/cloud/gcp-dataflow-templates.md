@@ -139,16 +139,26 @@ Before running the job, fill in required parameters:
 :alt: GCP Dataflow Required Parameters
 :::
 
-::::{note}
+:::::{note}
 For **Cloud Pub/Sub subscription**, use the subscription you created in the previous step. Use the values you obtained earlier for the following fields:
 
-* For {{ech}} deployments, your **Cloud ID**
-* For {{serverless-short}}, your **{{es}} endpoint URL in the format https://hostname:[port]**.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '' }
+For {{ech}} deployments, your **Cloud ID**
+:::
+
+:::{applies-item} stack: serverless
+For {{serverless-short}}, your **{{es}} endpoint URL in the format https://hostname:[port]**.
+:::
+::::
+
 * **Base64-encoded API Key**.
 
 If you don’t have an **Error output topic**, create one like you did in the previous step.
 
-::::
+:::::
 
 
 After filling the required parameters, click **Show Optional Parameters** and add `audit` as the log type parameter.

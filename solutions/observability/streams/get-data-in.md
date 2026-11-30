@@ -67,8 +67,17 @@ Wired streams send documents to a managed endpoint, from which you can route dat
 
 Select the endpoint that matches your deployment:
 
-- {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.4+` Use **`logs.otel`** for OTel-native data or for a consistent, normalized format. Streams translates ECS field names to OTel equivalents automatically. Use **`logs.ecs`** when your data already uses ECS field names and you want to preserve them without transformation.
-- {applies_to}`stack: preview 9.2-9.3` Use **`logs`**. This is the only wired-stream endpoint available in these versions. Replace `logs.otel` with `logs` in the following examples.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: { observability: preview, security: preview }, stack: preview 9.4+ }
+Use **`logs.otel`** for OTel-native data or for a consistent, normalized format. Streams translates ECS field names to OTel equivalents automatically. Use **`logs.ecs`** when your data already uses ECS field names and you want to preserve them without transformation.
+:::
+
+:::{applies-item} stack: preview 9.2-9.3
+Use **`logs`**. This is the only wired-stream endpoint available in these versions. Replace `logs.otel` with `logs` in the following examples.
+:::
+::::
 
 Configure your shipper to use the endpoint:
 

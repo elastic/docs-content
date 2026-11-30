@@ -27,8 +27,19 @@ Open **Discover**. To keep your tabs for later, you also need the privilege to s
 ## Open a tab [open-tab]
 
 1. To start a fresh exploration, select the {icon}`plus` icon next to the existing tabs. What the new tab does when it opens depends on your version:
-   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` The tab starts without results. In classic mode, it keeps your current {{data-source}}. In {{esql}} mode, it starts with an empty query, and **Discover** offers recommended queries for you to start from. It doesn't run any search until you run a query, and auto-refresh stays paused.
-   - {applies_to}`stack: preview 9.2-9.5` The tab opens on the same data source as the tab you came from and, by default, runs a search right away.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: preview, stack: preview 9.6+ }
+   The tab starts without results. In classic mode, it keeps your current {{data-source}}. In {{esql}} mode, it starts with an empty query, and **Discover** offers recommended queries for you to start from. It doesn't run any search until you run a query, and auto-refresh stays paused.
+   :::
+
+   :::{applies-item} stack: preview 9.2-9.5
+   The tab opens on the same data source as the tab you came from and, by default, runs a search right away.
+   :::
+   ::::
+
 2. To test variations of your current query instead, hover over a tab, select the {icon}`boxes_vertical` **Actions** icon, then select **Duplicate**.
 
 **Result:** The new tab appears in the tab bar and becomes the active tab.

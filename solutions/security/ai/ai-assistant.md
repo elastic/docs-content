@@ -30,14 +30,25 @@ Elastic AI Assistant for Security helps you interact with your {{elastic-sec}} d
 The Elastic AI Assistant is designed to enhance your analysis with smart dialogues. You should exercise caution as the quality of its responses might vary. Always cross-verify AI-generated advice for accuracy.
 ::::
 
-::::{admonition} Requirements
-* {applies_to}`stack: ga` An [Enterprise subscription](https://www.elastic.co/pricing).
-* {applies_to}`serverless: ga` An {{sec-serverless}} project with the [EASE or Security Analytics Complete feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md).
+:::::{admonition} Requirements
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga
+An [Enterprise subscription](https://www.elastic.co/pricing).
+:::
+
+:::{applies-item} serverless: ga
+An {{sec-serverless}} project with the [EASE or Security Analytics Complete feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md).
+:::
+::::
+
 * To use AI Assistant, the **Elastic AI Assistant: All** Security [privilege](/solutions/security/manage/security-kibana-privileges.md), the **Actions and Connectors: Read** management [privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md) and the **Monitor** Elasticsearch [Cluster privilege](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster).
 * To set up AI Assistant, the **Actions and Connectors : All** [privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md).
 * An [LLM connector](/explore-analyze/ai-features/llm-guides/llm-connectors.md), which AI Assistant uses to generate responses.
 * A [machine learning node](/explore-analyze/machine-learning/setting-up-machine-learning.md).
-::::
+:::::
 
 ## Manage access to AI Assistant
 

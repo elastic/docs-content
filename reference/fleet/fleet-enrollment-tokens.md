@@ -83,8 +83,17 @@ To revoke an enrollment token:
 2. Locate the token you want to revoke. Use the [filters](#filter-fleet-enrollment-tokens) if needed.
 3. In the **Actions** column for the token:
 
-   * {applies_to}`stack: ga 9.5+` Click the actions icon {icon}`ellipsis`, then select **Revoke**.
-   * {applies_to}`stack: ga 9.0-9.4` Click the **Revoke token** icon {icon}`trash`.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} stack: ga 9.5+
+   Click the actions icon {icon}`ellipsis`, then select **Revoke**.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.4
+   Click the **Revoke token** icon {icon}`trash`.
+   :::
+   ::::
 
 4. In the confirmation dialog, confirm the action.
 

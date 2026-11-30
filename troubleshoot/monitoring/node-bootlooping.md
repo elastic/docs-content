@@ -19,19 +19,27 @@ products:
 
 When you try to apply a configuration change to a deployment, an error might appear and resources might not restart. This can result in _bootlooping_, where the deployment resources cycle through a continual reboot process.
 
-* In {{ech}} and {{ece}}, a deployment health warning appears:
+:::::{applies-switch}
+:display: list
 
-  :::{image} /troubleshoot/images/cloud-ec-ce-configuration-change-failure.png
-  :alt: A screen capture of the deployment page showing an error: Latest change to {{es}} configuration failed.
-  :::
+::::{applies-item} { ech: '', ece: '' }
+In {{ech}} and {{ece}}, a deployment health warning appears:
 
-  To confirm if your {{es}} cluster is bootlooping, you can check the most recent plan under your [Deployment Activity page](/deploy-manage/deploy/elastic-cloud/keep-track-of-deployment-activity.md) for the error:
+:::{image} /troubleshoot/images/cloud-ec-ce-configuration-change-failure.png
+:alt: A screen capture of the deployment page showing an error: Latest change to {{es}} configuration failed.
+:::
 
-  ```sh
-  Plan change failed: Some instances were unable to start properly.
-  ```
+To confirm if your {{es}} cluster is bootlooping, you can check the most recent plan under your [Deployment Activity page](/deploy-manage/deploy/elastic-cloud/keep-track-of-deployment-activity.md) for the error:
 
-* In {{eck}}, a `CrashLoopBackOff` pod state occurs.
+```sh
+Plan change failed: Some instances were unable to start properly.
+```
+::::
+
+:::{applies-item} { eck: '' }
+In {{eck}}, a `CrashLoopBackOff` pod state occurs.
+:::
+:::::
 
 To help diagnose these and any other types of issues in your deployments, we recommend [setting up monitoring](/deploy-manage/monitor.md). Then, you can easily view your deployment health and access log files to troubleshoot this configuration failure.
 
@@ -43,8 +51,17 @@ fatal exception while booting Elasticsearch
 
 If you can't determine the root cause, you can try to reset the deployment to the latest successful configuration: 
 
-* For {{ech}} and {{ece}}, select **Edit** on the deployment page, then **Save** without making any changes. 
-* For {{eck}}, use [`kubectl apply`](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/) to reset.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '', ece: '' }
+Select **Edit** on the deployment page, then **Save** without making any changes.
+:::
+
+:::{applies-item} { eck: '' }
+Use [`kubectl apply`](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/) to reset.
+:::
+::::
 
 Following are some frequent causes of a failed configuration change:
 
@@ -99,12 +116,20 @@ The keystore does not validate any settings that you add, so invalid or outdated
 
 To check the current set of stored settings:
 
-* For {{ech}} or {{ece}}:
+::::{applies-switch}
+:display: list
 
-  1. Open the deployment **Security** page.
-  2. In the **{{es}} keystore** section, check the **Security keys** list. The list is shown only if you currently have settings configured in the keystore.
+:::{applies-item} { ech: '', ece: '' }
+For {{ech}} or {{ece}}:
 
-* For {{eck}}, check your [secure settings](/deploy-manage/security/k8s-secure-settings.md).
+1. Open the deployment **Security** page.
+2. In the **{{es}} keystore** section, check the **Security keys** list. The list is shown only if you currently have settings configured in the keystore.
+:::
+
+:::{applies-item} { eck: '' }
+For {{eck}}, check your [secure settings](/deploy-manage/security/k8s-secure-settings.md).
+:::
+::::
 
 One frequent cause of errors is when settings in the keystore are no longer valid, such as when SAML settings are added for a test environment, but the settings are either not carried over or no longer valid in a production environment.
 

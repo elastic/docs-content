@@ -26,21 +26,29 @@ products:
 
 It's currently not possible to have multiple versions of the same integration installed. When you upgrade an integration, the previous version assets are removed and replaced by the current version.
 
-::::{admonition} Spaces support for integration assets
+:::::{admonition} Spaces support for integration assets
 
 Elastic Agent integrations and associated assets, such as dashboards, visualizations, and saved searches, behave differently depending on your {{stack}} version:
 
-* {applies_to}`stack: ga 9.1+` Fleet uses a space-aware data model for {{agent}} policies and integrations. Agent policies can span multiple spaces, while integration assets remain space-specific. 
-  
-  Integration assets are still installed per space, but can be managed and reinstalled independently in each space.
-  
-  If you upgraded from an earlier version, enable space awareness in Fleet before managing integrations across spaces.
-  
-  For more details, refer to [Using Spaces with Fleet](../../deploy-manage/manage-spaces-fleet.md).
+::::{applies-switch}
+:display: list
 
-* {applies_to}`stack: ga =9.0` Integration assets can be installed in only one {{kib}} space. You can manually [copy them](/explore-analyze/find-and-organize/saved-objects.md#managing-saved-objects-copy-to-space) to other spaces. However, many integrations include markdown panels with dynamically generated links to other dashboards. When copied between spaces, these links might not behave as expected and can result in a `Dashboard not found` (404) error. Refer to known issue [#175072](https://github.com/elastic/kibana/issues/175072) for details.
+:::{applies-item} stack: ga 9.1+
+Fleet uses a space-aware data model for {{agent}} policies and integrations. Agent policies can span multiple spaces, while integration assets remain space-specific.
 
+Integration assets are still installed per space, but can be managed and reinstalled independently in each space.
+
+If you upgraded from an earlier version, enable space awareness in Fleet before managing integrations across spaces.
+
+For more details, refer to [Using Spaces with Fleet](../../deploy-manage/manage-spaces-fleet.md).
+:::
+
+:::{applies-item} stack: ga =9.0
+Integration assets can be installed in only one {{kib}} space. You can manually [copy them](/explore-analyze/find-and-organize/saved-objects.md#managing-saved-objects-copy-to-space) to other spaces. However, many integrations include markdown panels with dynamically generated links to other dashboards. When copied between spaces, these links might not behave as expected and can result in a `Dashboard not found` (404) error. Refer to known issue [#175072](https://github.com/elastic/kibana/issues/175072) for details.
+:::
 ::::
+
+:::::
 
 
 

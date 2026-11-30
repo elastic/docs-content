@@ -35,8 +35,17 @@ Switching changes the chat experience only. It doesn't migrate your AI Assistant
 
 ## Switch to Agent Builder [switch-between-chat-experiences]
 
-- {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Agent Builder is the default chat experience for all solutions.
-- {applies_to}`stack: ga =9.3` Agent Builder is the default for {{es}} solution users. {{product.observability}} and {{product.security}} solution users can switch to Agent Builder to opt in.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.4+ }
+Agent Builder is the default chat experience for all solutions.
+:::
+
+:::{applies-item} stack: ga =9.3
+Agent Builder is the default for {{es}} solution users. {{product.observability}} and {{product.security}} solution users can switch to Agent Builder to opt in.
+:::
+::::
 
 {{kib}} might prompt you to switch when your deployment supports it and you have sufficient privileges. You can also switch at any time:
 

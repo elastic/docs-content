@@ -165,8 +165,17 @@ You can optionally secure connections to your binary download source using TLS. 
 
 In the **Add/Edit agent binary source** flyout, expand this section to configure TLS:
 
-* {applies_to}`stack: ga 9.4+` **TLS / Secure connection**
-* {applies_to}`stack: ga 9.1-9.3` **Authentication**
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga 9.4+
+**TLS / Secure connection**
+:::
+
+:::{applies-item} stack: ga 9.1-9.3
+**Authentication**
+:::
+::::
 
 The following TLS options are available when adding or editing an agent binary source:
 

@@ -218,8 +218,17 @@ Both settings default to `true`. When set to `false`, Slack and other external r
 
 How you read the resume payload depends on the {{stack}} version:
 
-- {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` Fields are under `output.response`, and the responder is `output.respondedBy`. For example: `{{ steps.review.output.response.approved }}`, `{{ steps.review.output.response.notes }}`, and `{{ steps.review.output.respondedBy }}`.
-- {applies_to}`stack: ga 9.4` Fields are on the step output directly. For example: `{{ steps.review.output.approved }}` and `{{ steps.review.output.notes }}`.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: preview, stack: preview 9.5+ }
+Fields are under `output.response`, and the responder is `output.respondedBy`. For example: `{{ steps.review.output.response.approved }}`, `{{ steps.review.output.response.notes }}`, and `{{ steps.review.output.respondedBy }}`.
+:::
+
+:::{applies-item} stack: ga =9.4
+Fields are on the step output directly. For example: `{{ steps.review.output.approved }}` and `{{ steps.review.output.notes }}`.
+:::
+::::
 
 ## Design a good HITL form
 

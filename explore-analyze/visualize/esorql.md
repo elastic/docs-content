@@ -39,8 +39,17 @@ To add the visualization to an existing or a new dashboard, select {icon}`add_to
 
 1. Add a new panel from your dashboard.
 
-    * {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** in the application menu and, if required, **New panel**.
-    * {applies_to}`stack: ga 9.0-9.1` Select **Add panel** in the application menu.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: '', stack: ga 9.2+ }
+    Select **Add** in the application menu and, if required, **New panel**.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.1
+    Select **Add panel** in the application menu.
+    :::
+    ::::
 
    ::::{tip}
    If you haven't created a [data view](/explore-analyze/find-and-organize/data-views.md) and you don't have a dashboard yet, the **Dashboards** page offers you the possibility to **Try ES|QL** right away. By selecting this option, a dashboard is created with an ES|QL visualization that you can interact with and configure using ES|QL.

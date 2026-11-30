@@ -60,12 +60,32 @@ To get started:
 
 1. Click the **Attack Discovery** page from {{elastic-sec}}'s navigation menu.
 2. Do one of the following:
-   - {applies_to}`stack: ga 9.1+` Click the settings icon next to the **Run** button, then in the settings menu, select an existing connector from the dropdown menu, or add a new one.
-   - {applies_to}`stack: ga =9.0` Select an existing connector from the dropdown menu, or add a new one.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} stack: ga 9.1+
+   Click the settings icon next to the **Run** button, then in the settings menu, select an existing connector from the dropdown menu, or add a new one.
+   :::
+
+   :::{applies-item} stack: ga =9.0
+   Select an existing connector from the dropdown menu, or add a new one.
+   :::
+   ::::
 
 3. Once you've selected a connector, do one of the following to start the analysis:
-   - {applies_to}`stack: ga 9.1+` Click **Save and run**.
-   - {applies_to}`stack: ga =9.0` Click **Generate**.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} stack: ga 9.1+
+   Click **Save and run**.
+   :::
+
+   :::{applies-item} stack: ga =9.0
+   Click **Generate**.
+   :::
+   ::::
    
 It may take from a few seconds up to several minutes to generate discoveries, depending on the number of alerts and the model you selected. Once the analysis is complete, any threats it identifies will appear as discoveries. Click each one's title to expand or collapse it. Click **Run** at any time to start the Attack Discovery process again with the selected alerts.
 

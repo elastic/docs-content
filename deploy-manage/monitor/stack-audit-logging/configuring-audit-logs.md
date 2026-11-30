@@ -25,9 +25,17 @@ When auditing security events, a single client request might generate multiple a
 
 The way you update these settings differs by version:
 
-* {applies_to}`stack: ga 9.0-9.4`: All auditing settings except `xpack.security.audit.enabled` are [dynamic](/deploy-manage/stack-settings.md#dynamic-cluster-setting). You can use the [cluster update settings]({{es-apis}}operation/operation-cluster-put-settings) API to configure them and updates will apply immediately without restarting nodes. Only `xpack.security.audit.enabled` is static. Set it in [`elasticsearch.yml`](/deploy-manage/stack-settings.md) on each node and restart those nodes to turn auditing on or off.
+::::{applies-switch}
+:display: list
 
-* {applies_to}`stack: ga 9.5+` All auditing settings are [dynamic](/deploy-manage/stack-settings.md#dynamic-cluster-setting), including `xpack.security.audit.enabled`. Update them with the [cluster update settings API]({{es-apis}}operation/operation-cluster-put-settings). Changes apply immediately without restarting nodes.
+:::{applies-item} stack: ga 9.0-9.4
+All auditing settings except `xpack.security.audit.enabled` are [dynamic](/deploy-manage/stack-settings.md#dynamic-cluster-setting). You can use the [cluster update settings]({{es-apis}}operation/operation-cluster-put-settings) API to configure them and updates will apply immediately without restarting nodes. Only `xpack.security.audit.enabled` is static. Set it in [`elasticsearch.yml`](/deploy-manage/stack-settings.md) on each node and restart those nodes to turn auditing on or off.
+:::
+
+:::{applies-item} stack: ga 9.5+
+All auditing settings are [dynamic](/deploy-manage/stack-settings.md#dynamic-cluster-setting), including `xpack.security.audit.enabled`. Update them with the [cluster update settings API]({{es-apis}}operation/operation-cluster-put-settings). Changes apply immediately without restarting nodes.
+:::
+::::
 
 For a complete description of event details and format, refer to the following resources:
   * [{{es}} audit events details and schema](elasticsearch://reference/elasticsearch/elasticsearch-audit-events.md)

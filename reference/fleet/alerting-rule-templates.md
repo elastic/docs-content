@@ -39,8 +39,17 @@ Alerting rule templates come with recommended, pre-populated values. Templates a
 1. On the **Installed integrations** tab, select the integration.
 1. Select the tab that lists the alerting rule templates for that integration:
 
-    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` **Alerting**
-    - {applies_to}`stack: ga 9.2-9.3` **Assets**
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+    **Alerting**
+    :::
+
+    :::{applies-item} stack: ga 9.2-9.3
+    **Assets**
+    :::
+    ::::
 
     ![The Alerting tab showing available alerting rule templates for an integration](images/alerting-rule-template.png)
 

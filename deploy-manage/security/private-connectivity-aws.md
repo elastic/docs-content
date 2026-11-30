@@ -218,8 +218,17 @@ This limitation does not apply to [cross-region PrivateLink connections](#ec-aws
 
         For example, in `us-east-1`:
 
-        * For {{ech}} deployments: Use `{{example-phz-dn}}`.
-        * For {{serverless-short}} projects: Use `{{example-serverless-phz-dn}}`.
+        ::::{applies-switch}
+        :display: list
+
+        :::{applies-item} { ech: '' }
+        For {{ech}} deployments: Use `{{example-phz-dn}}`.
+        :::
+
+        :::{applies-item} stack: serverless
+        For {{serverless-short}} projects: Use `{{example-serverless-phz-dn}}`.
+        :::
+        ::::
 
         Don’t forget to associate the zone with your VPC.
 

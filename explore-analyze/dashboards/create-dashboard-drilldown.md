@@ -43,15 +43,24 @@ This example opens another dashboard from a panel. Follow it with the sample dat
 1. Add the [**Sample web logs**](/manage-data/ingest/sample-data.md) data. This also adds the **[Logs] Web Traffic** dashboard.
 2. If you don't already have a dashboard to open from the panel, create one. This example uses a dashboard named **Detailed logs**.
 
-    ::::{dropdown} Create the Detailed logs dashboard
+    :::::{dropdown} Create the Detailed logs dashboard
     1. Create a new dashboard.
 
-        * {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` In the application menu, select **Add** → **From library**.
-        * {applies_to}`stack: ga 9.0-9.1` In the application menu, select **Add from library**.
+        ::::{applies-switch}
+        :display: list
+
+        :::{applies-item} { serverless: '', stack: ga 9.2+ }
+        In the application menu, select **Add** → **From library**.
+        :::
+
+        :::{applies-item} stack: ga 9.0-9.1
+        In the application menu, select **Add from library**.
+        :::
+        ::::
 
     2. Add the **[Logs] Visits** panel.
     3. Save the dashboard. In the **Title** field, enter `Detailed logs`.
-    ::::
+    :::::
 
 3. Open the **[Logs] Web Traffic** dashboard and select **Edit**.
 4. Set a search, a filter, and a time range for the drilldown to carry.

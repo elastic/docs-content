@@ -17,8 +17,17 @@ To create the visualization:
 
 1. Open a dashboard and add a new {{esql}} visualization:
 
-    * {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** in the application menu, then select **Create visualization (query)** (**Visualization (query)** or **New panel** → **{{esql}}** under **Visualizations** in earlier versions).
-    * {applies_to}`stack: ga 9.0-9.1` Select **Add panel** in the application menu, then select **{{esql}}**.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: '', stack: ga 9.2+ }
+    Select **Add** in the application menu, then select **Create visualization (query)** (**Visualization (query)** or **New panel** → **{{esql}}** under **Visualizations** in earlier versions).
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.1
+    Select **Add panel** in the application menu, then select **{{esql}}**.
+    :::
+    ::::
 
 2. Enter the following query:
 

@@ -34,8 +34,17 @@ Consider using snapshots to back up, at minimum, all {{es}} system indices and t
 
 {{es}} stores snapshots in an off-cluster storage location called a **snapshot repository**. Before you can take or restore snapshots, you must [register a snapshot repository](snapshot-and-restore/self-managed.md#manage-snapshot-repos) on the cluster. {{es}} supports different repository types depending on your deployment type:
 
-* [**{{ech}} repository types**](/deploy-manage/tools/snapshot-and-restore/elastic-cloud-hosted.md)
-* [**Self-managed repository types**](/deploy-manage/tools/snapshot-and-restore/self-managed.md)
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '' }
+[**{{ech}} repository types**](/deploy-manage/tools/snapshot-and-restore/elastic-cloud-hosted.md)
+:::
+
+:::{applies-item} { self: '' }
+[**Self-managed repository types**](/deploy-manage/tools/snapshot-and-restore/self-managed.md)
+:::
+::::
 
 After you register a snapshot repository, you can use [snapshot lifecycle management (SLM)](snapshot-and-restore/create-snapshots.md#automate-snapshots-slm) to automatically take and manage snapshots. You can then [restore a snapshot](snapshot-and-restore/restore-snapshot.md) to recover or transfer its data.
 

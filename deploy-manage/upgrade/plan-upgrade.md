@@ -52,8 +52,18 @@ Before upgrading, verify that your current environment supports the version you 
 
 **Orchestrator compatibility**
 :   If you’re using an orchestrator like {{ece}} or {{eck}}, verify that it supports the target {{stack}} version. If not, [upgrade the orchestrator](/deploy-manage/upgrade/orchestrator.md) before upgrading your cluster. Refer to:
-    * [ECE – Stack packs compatibility](/deploy-manage/deploy/cloud-enterprise/manage-elastic-stack-versions.md#ece_most_recent_elastic_stack_packs)
-    * [ECK – {{stack}} compatibility](/deploy-manage/deploy/cloud-on-k8s.md#stack-compatibility)
+
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { ece: '' }
+    [ECE – Stack packs compatibility](/deploy-manage/deploy/cloud-enterprise/manage-elastic-stack-versions.md#ece_most_recent_elastic_stack_packs)
+    :::
+
+    :::{applies-item} { eck: '' }
+    [ECK – {{stack}} compatibility](/deploy-manage/deploy/cloud-on-k8s.md#stack-compatibility)
+    :::
+    ::::
 
 
 ## Conduct a component inventory
