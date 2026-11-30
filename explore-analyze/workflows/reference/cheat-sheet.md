@@ -52,7 +52,7 @@ triggers:
     on:
       condition: "event.workflow.name : 'critical-ingest-pipeline'"
 
-  - type: cases.caseCreated            # tech preview (9.5+)
+  - type: cases.caseCreated            # GA (9.6+), tech preview (9.5)
     on:
       condition: 'event.owner: "securitySolution"'
 
@@ -65,7 +65,7 @@ triggers:
       condition: 'event.templateId: "investigation" and event.eventTypes: "user_message"'
 ```
 
-The full cases trigger family also includes `cases.caseUpdated`, `cases.caseStatusUpdated`, `cases.attachmentsAdded`, and `cases.commentsAdded`. The entity store trigger family also includes `entityStore.entityAssetCriticalityUpdated`. The {{agent-builder}} trigger family also includes `ai.attachmentAdded`, `ai.attachmentUpdated`, `ai.attachmentDeleted`, and `ai.conversation.metadataUpdated`. Refer to [Event-driven triggers](/explore-analyze/workflows/triggers/event-driven-triggers.md).
+The full cases trigger family also includes `cases.caseUpdated`, `cases.caseStatusUpdated`, `cases.attachmentsAdded`, `cases.commentsAdded`, and, from 9.6, `cases.attachmentsDeleted`, `cases.extendedFieldsUpdated`, and `cases.observablesAdded`. The entity store trigger family also includes `entityStore.entityAssetCriticalityUpdated`. The {{agent-builder}} trigger family also includes `ai.attachmentAdded`, `ai.attachmentUpdated`, `ai.attachmentDeleted`, and `ai.conversation.metadataUpdated`. Refer to [Event-driven triggers](/explore-analyze/workflows/triggers/event-driven-triggers.md).
 
 Minimum schedule interval: **1 minute**. Refer to [Triggers](/explore-analyze/workflows/triggers.md).
 
