@@ -1,8 +1,8 @@
 ---
 navigation_title: Installation procedures
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---

@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-migrate-to-selinux-in-enforcing-mode.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---

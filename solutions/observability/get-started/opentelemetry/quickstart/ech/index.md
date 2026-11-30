@@ -2,8 +2,9 @@
 navigation_title: Elastic Cloud Hosted
 description: Quickstart setup guides for Elastic OpenTelemetry on Elastic Cloud Hosted.
 applies_to:
-  deployment:
-    ech: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ech
 products:
   - id: cloud-hosted
   - id: observability

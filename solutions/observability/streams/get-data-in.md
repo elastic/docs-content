@@ -67,8 +67,17 @@ Wired streams send documents to a managed endpoint, from which you can route dat
 
 Select the endpoint that matches your deployment:
 
-- {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.4+` Use **`logs.otel`** for OTel-native data or for a consistent, normalized format. Streams translates ECS field names to OTel equivalents automatically. Use **`logs.ecs`** when your data already uses ECS field names and you want to preserve them without transformation.
-- {applies_to}`stack: preview 9.2-9.3` Use **`logs`**. This is the only wired-stream endpoint available in these versions. Replace `logs.otel` with `logs` in the following examples.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: { observability: preview, security: preview }, stack: preview 9.4+ }
+Use **`logs.otel`** for OTel-native data or for a consistent, normalized format. Streams translates ECS field names to OTel equivalents automatically. Use **`logs.ecs`** when your data already uses ECS field names and you want to preserve them without transformation.
+:::
+
+:::{applies-item} stack: preview 9.2-9.3
+Use **`logs`**. This is the only wired-stream endpoint available in these versions. Replace `logs.otel` with `logs` in the following examples.
+:::
+::::
 
 Configure your shipper to use the endpoint:
 
@@ -209,7 +218,7 @@ Open classic streams from the following places in {{kib}}:
     1. From the **Documents** table, select the {icon}`expand` icon for a document to expand the details flyout.
     1. Under **Stream**, select the link to the stream (for example, `logs-generic.default`). The Streams UI opens filtered to the stream that contains the document.
 
-{applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.1+` You can also access Streams features using the Streams API. Refer to the [Streams API documentation]({{kib-apis}}group/endpoint-streams) for more information.
+{applies_to}`stack: { version: 'serverless, preview 9.1+', project: 'preview observability, preview security' }` You can also access Streams features using the Streams API. Refer to the [Streams API documentation]({{kib-apis}}group/endpoint-streams) for more information.
 
 ## Next steps [get-data-in-next-steps]
 

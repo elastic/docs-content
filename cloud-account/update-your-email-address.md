@@ -2,9 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-update-email-address.html
 applies_to:
-  serverless: ga
-  deployment:
-    ess: ga
+  orchestration:
+    ecloud: ga
 products:
   - id: cloud-hosted
 ---

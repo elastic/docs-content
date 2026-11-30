@@ -4,8 +4,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-scenario_why_is_performance_degrading_over_time.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/echscenario_why_is_performance_degrading_over_time.html
 applies_to:
-  deployment:
-    ess: all
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ech
 products:
   - id: cloud-hosted
 ---

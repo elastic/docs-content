@@ -1,6 +1,6 @@
 ---
 applies_to:
-  deployment:
+  orchestration:
     ece: ga
 products:
   - id: cloud-enterprise

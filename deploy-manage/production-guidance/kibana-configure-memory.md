@@ -1,8 +1,8 @@
 ---
 navigation_title: Configure memory
 applies_to:
-  deployment:
-    self: all
+  orchestration:
+    self:
 products:
   - id: kibana
 ---

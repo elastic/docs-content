@@ -15,7 +15,7 @@ products:
 Add a **Vega** panel on a dashboard to use these grammars with {{kib}} filters, the time range, and other [{{kib}} extensions](#reference-for-kibana-extensions). You can set the panel's data source to:
 
 * {{es}}, using:
-   * {applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` An [{{esql}}](../query-filter/languages/esql-kibana.md) query (recommended). One query string replaces nested Query DSL aggregations and format paths. See [Writing {{esql}} queries in Vega](#vega-esql-queries).
+   * {applies_to}`stack: ga serverless, ga 9.4+` An [{{esql}}](../query-filter/languages/esql-kibana.md) query (recommended). One query string replaces nested Query DSL aggregations and format paths. See [Writing {{esql}} queries in Vega](#vega-esql-queries).
    * An {{es}} [Query DSL](#vega-queries) search. Use this approach when {{esql}} is unavailable, or when you already have a Query DSL request you want to reuse.
 * [Elastic Map Service](#vega-esmfiles) vector shapes
 * A file at an external URL, using Vega's native [`url` data source](https://vega.github.io/vega/docs/data/#url)
@@ -122,7 +122,7 @@ To continue with interactive filtering and Query DSL examples, see [Create a sta
 
 Learn how to query {{es}} with Query DSL from **Vega-Lite**, displaying the results in a stacked area chart.
 
-{applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` If you completed the {{esql}} tutorial, create a new dashboard (or clear the editor) before you continue.
+{applies_to}`stack: ga serverless, ga 9.4+` If you completed the {{esql}} tutorial, create a new dashboard (or clear the editor) before you continue.
 
 #### Before you begin [_open_and_set_up_vega_lite]
 
@@ -1186,9 +1186,9 @@ Learn more about {{kib}} extension, additional **Vega** resources, and examples.
 
 * Automatic sizing
 * Default theme to match {{kib}}
-* {applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` Writing {{esql}} queries using the time range and filters from dashboards
+* {applies_to}`stack: ga serverless, ga 9.4+` Writing {{esql}} queries using the time range and filters from dashboards
 * Writing {{es}} queries using the time range and filters from dashboards
-* {applies_to}`stack: preview` {applies_to}`serverless: preview` Using the Elastic Map Service in Vega maps
+* {applies_to}`stack: preview serverless, preview <9.0+` Using the Elastic Map Service in Vega maps
 * Additional tooltip styling
 * Advanced setting to enable URL loading from any domain
 * Debugging support using the {{kib}} inspector
@@ -1239,12 +1239,12 @@ Autosize in Vega-Lite has [several limitations](https://vega.github.io/vega-lite
 
 {{kib}} registers a default [Vega color scheme](https://vega.github.io/vega/docs/schemes/) with the id `elastic`, and sets a default color for each `mark` type. Override it by providing a different `stroke`, `fill`, or `color` (Vega-Lite) value.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` A Vega-Lite area mark with no fill uses a gradient of the default color. The fill is fainter at the baseline and stronger toward the top of the area. A `color` or `fill` encoding replaces that gradient with a solid series color.
+{applies_to}`stack: ga serverless, ga 9.6+` A Vega-Lite area mark with no fill uses a gradient of the default color. The fill is fainter at the baseline and stronger toward the top of the area. A `color` or `fill` encoding replaces that gradient with a solid series color.
 
 
 #### Writing {{es}} queries in Vega [vega-queries]
 
-{applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` Prefer [Writing {{esql}} queries in Vega](#vega-esql-queries) when you can use {{esql}}. Use the Query DSL approach in this section when {{esql}} is unavailable, or when you already have a Query DSL request you want to reuse.
+{applies_to}`stack: ga serverless, ga 9.4+` Prefer [Writing {{esql}} queries in Vega](#vega-esql-queries) when you can use {{esql}}. Use the Query DSL approach in this section when {{esql}} is unavailable, or when you already have a Query DSL request you want to reuse.
 
 {{kib}} extends the Vega [data](https://vega.github.io/vega/docs/data/) elements with support for direct {{es}} queries specified as `url`.
 
@@ -1425,7 +1425,7 @@ The `url` object supports the following parameters:
 
 The response is converted from the {{esql}} columnar format into the row-based format that **Vega** expects, with one object per row keyed by column name.
 
-{applies_to}`stack: preview 9.5` {applies_to}`serverless: preview` **Vega** and **Vega-Lite** panels that use an {{esql}} data source are subject to the {icon}`bolt` [**Fast mode**](../query-filter/languages/esql-kibana.md#approximation-fast-mode) dashboard option. When this option is active on a dashboard, these panels return faster, estimated results for `STATS` aggregations.
+{applies_to}`stack: preview serverless, preview 9.5+` **Vega** and **Vega-Lite** panels that use an {{esql}} data source are subject to the {icon}`bolt` [**Fast mode**](../query-filter/languages/esql-kibana.md#approximation-fast-mode) dashboard option. When this option is active on a dashboard, these panels return faster, estimated results for `STATS` aggregations.
 
 :::{tip}
 :applies_to: {"serverless": "preview", "stack": "preview 9.6"}
@@ -1690,7 +1690,7 @@ To enable **Maps**, the graph must specify `type=map` in the host configuration:
 
 The visualization automatically injects a `"projection"`, which you can use to calculate the position of all geo-aware marks. Additionally, you can use `latitude`, `longitude`, and `zoom` signals. These signals can be used in the graph, or can be updated to modify the position of the map.
 
-{applies_to}`stack: preview` {applies_to}`serverless: preview` You can use the **Vega** [data](https://vega.github.io/vega/docs/data/) element to access [Elastic Maps Service (EMS)](https://www.elastic.co/elastic-maps-service) vector shapes of administrative boundaries in your Vega map by setting `url.data` to `emsFile`:
+{applies_to}`stack: preview serverless, preview <9.0+` You can use the **Vega** [data](https://vega.github.io/vega/docs/data/) element to access [Elastic Maps Service (EMS)](https://www.elastic.co/elastic-maps-service) vector shapes of administrative boundaries in your Vega map by setting `url.data` to `emsFile`:
 
 ```yaml
   "data": [

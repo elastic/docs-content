@@ -3,9 +3,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-traffic-filtering-vpc.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-traffic-filtering-vpc.html
 applies_to:
-  deployment:
-    ess: ga
-  serverless: ga
+  orchestration:
+    ech: ga
+    serverless: ga
 products:
   - id: cloud-hosted
   - id: cloud-serverless
@@ -34,7 +34,7 @@ To learn how private connection policies impact your deployment or project, refe
 
 ## Requirements
 ```{applies_to}
-serverless:
+orchestration: { serverless: '' }
 ```
 
 The following requirements apply to the project where you want to apply a private connection policy:
@@ -59,14 +59,14 @@ Refer to [interface endpoint availability zone considerations](https://docs.aws.
 ### Availability zones
 
 ::::{applies-switch}
-:::{applies-item} ess: ga
+:::{applies-item} orchestration: { ech: ga }
 Elastic [charges](/deploy-manage/cloud-organization/billing/cloud-hosted-deployment-billing-dimensions.md) for inter-node traffic regardless of whether nodes are in the same or different availability zones (AZ). As a result, placing the deployment nodes within a single AZ, instead of two or three, does not reduce inter-node costs.
 
 On the customer VPC side, the inter-availability zone data transfer, within the same AWS region, towards AWS PrivateLink endpoints, [is free of charge](https://aws.amazon.com/about-aws/whats-new/2022/04/aws-data-transfer-price-reduction-privatelink-transit-gateway-client-vpn-services/). As a result, you do not incur charges for cross-AZ data transfer within your VPC when the target is the AWS PrivateLink {{ecloud}} service endpoint. We recommend you set up the VPC endpoints in all supported {{ecloud}} AZs for a particular region for maximum traffic throughput and resiliency.
 
 If Elastic and your VPC overlap in two AZs or less, you can create subnets and VPC PrivateLink endpoints in your VPC within the same availability zones where the Elastic PrivateLink service is present.
 :::
-:::{applies-item} serverless: ga
+:::{applies-item} orchestration: { serverless: ga }
 {{serverless-full}} does not expose availability zones (AZ) to you—you don't choose or see AZs for your project. On the AWS side, however, interface VPC endpoints are still configured for one or more AZs. Inter-availability zone data transfer within the same AWS region toward AWS PrivateLink endpoints [is free of charge](https://aws.amazon.com/about-aws/whats-new/2022/04/aws-data-transfer-price-reduction-privatelink-transit-gateway-client-vpn-services/). We recommend you set up VPC endpoints in all AZs where the {{ecloud}} PrivateLink service is present for your region, for maximum throughput and resiliency.
 :::
 ::::
@@ -87,7 +87,7 @@ PrivateLink Service is set up by Elastic in all supported AWS regions under the 
 Some metadata might differ between {{ech}} and {{serverless-full}}, even if the region is the same.
 
 :::::{applies-switch}
-::::{applies-item} ess: ga
+::::{applies-item} orchestration: { ech: ga }
 
 :::{dropdown} AWS public regions
 | Region | VPC service name | Private hosted zone domain name | AZ names (AZ IDs) |
@@ -122,7 +122,7 @@ Some metadata might differ between {{ech}} and {{serverless-full}}, even if the 
 | us-gov-east-1 (GovCloud) | `com.amazonaws.vpce.us-gov-east-1.vpce-svc-0bba5ffa04f0cb26d` | `vpce.us-gov-east-1.aws.elastic-cloud.com` |
 :::
 ::::
-::::{applies-item} serverless: ga
+::::{applies-item} orchestration: { serverless: ga }
 
 :::{dropdown} AWS public regions
 | Region | VPC service name | Private hosted zone domain name | AZ names (AZ IDs) |
@@ -218,8 +218,17 @@ This limitation does not apply to [cross-region PrivateLink connections](#ec-aws
 
         For example, in `us-east-1`:
 
-        * For {{ech}} deployments: Use `{{example-phz-dn}}`.
-        * For {{serverless-short}} projects: Use `{{example-serverless-phz-dn}}`.
+        ::::{applies-switch}
+        :display: list
+
+        :::{applies-item} orchestration: { ech: '' }
+        For {{ech}} deployments: Use `{{example-phz-dn}}`.
+        :::
+
+        :::{applies-item} orchestration: { serverless: '' }
+        For {{serverless-short}} projects: Use `{{example-serverless-phz-dn}}`.
+        :::
+        ::::
 
         Don’t forget to associate the zone with your VPC.
 
@@ -246,13 +255,13 @@ This limitation does not apply to [cross-region PrivateLink connections](#ec-aws
 After you create your VPC endpoint and DNS entries, check that you are able to reach your deployment or project over PrivateLink.
 
 :::::{applies-switch}
-::::{applies-item} ess: ga
+::::{applies-item} orchestration: { ech: ga }
 :::{include} _snippets/private-url-struct.md
 :::
 
 {{ech}} supports ports `443` and `9243` for {{es}} and {{kib}} traffic. Remote cluster traffic for cross-cluster search and cross-cluster replication uses port `9400` with the TLS certificate based security model, or `9443` with the API key based model. Refer to [Connection paths and private connectivity](/deploy-manage/remote-clusters.md#remote-clusters-connection-paths) for the supported combinations.
 ::::
-::::{applies-item} serverless: ga
+::::{applies-item} orchestration: { serverless: ga }
 :::{include} _snippets/private-url-struct-serverless.md
 :::
 ::::
@@ -267,11 +276,11 @@ To test the connection:
 1. If needed, find the endpoint of an application in your deployment or project:
 
     :::::{applies-switch}
-    :::: {applies-item} ess: ga
+    :::: {applies-item} orchestration: { ech: ga }
     :::{include} _snippets/find-endpoint.md
     :::
     ::::
-    :::: {applies-item} serverless: ga
+    :::: {applies-item} orchestration: { serverless: ga }
     :::{include} _snippets/find-endpoint-serverless.md
     :::
     ::::
@@ -280,7 +289,7 @@ To test the connection:
 2. Test the setup using the following cURL command. Pass the username and password for a user that has access to the cluster.
 
     ::::{applies-switch}
-    :::{applies-item} ess: ga
+    :::{applies-item} orchestration: { ech: ga }
     Make sure to replace the URL with your deployment's endpoint information and the private hosted zone domain name that you registered.
 
     **Request**
@@ -307,7 +316,7 @@ To test the connection:
     }
     ```
     :::
-    :::{applies-item} serverless: ga
+    :::{applies-item} orchestration: { serverless: ga }
     Make sure to replace the URL with the **Private endpoint** URL from your project.
 
     **Request**
@@ -401,11 +410,11 @@ You can associate a private connection policy with your deployment or project fr
 #### From a deployment or project
 
 :::::{applies-switch}
-::::{applies-item} ess: ga
+::::{applies-item} orchestration: { ech: ga }
 :::{include} _snippets/associate-filter.md
 :::
 ::::
-::::{applies-item} serverless: ga
+::::{applies-item} orchestration: { serverless: ga }
 1. Find your project on the home page or on the **Serverless projects** page, then select **Manage** to access its settings menus.
 
    On the **Serverless projects** page, you can narrow your projects by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.
@@ -436,13 +445,13 @@ Use the alias you’ve set up as CNAME DNS record to access your resource.
 ::::
 
 :::::{applies-switch}
-::::{applies-item} ess: ga
+::::{applies-item} orchestration: { ech: ga }
 :::{include} _snippets/private-url-struct.md
 :::
 
 {{ech}} supports ports `443` and `9243` for Elasticsearch and Kibana traffic. Remote cluster traffic for cross-cluster search and cross-cluster replication uses port `9400` with the TLS certificate based security model, or `9443` with the API key based model. Refer to [Connection paths and private connectivity](/deploy-manage/remote-clusters.md#remote-clusters-connection-paths) for the supported combinations.
 ::::
-::::{applies-item} serverless: ga
+::::{applies-item} orchestration: { serverless: ga }
 :::{include} _snippets/private-url-struct-serverless.md
 :::
 ::::
@@ -457,11 +466,11 @@ To access the deployment or project:
 1. If needed, find the endpoint of an application in your deployment or project:
 
     :::::{applies-switch}
-    :::: {applies-item} ess: ga
+    :::: {applies-item} orchestration: { ech: ga }
     :::{include} _snippets/find-endpoint.md
     :::
     ::::
-    :::: {applies-item} serverless: ga
+    :::: {applies-item} orchestration: { serverless: ga }
     :::{include} _snippets/find-endpoint-serverless.md
     :::
     ::::
@@ -470,7 +479,7 @@ To access the deployment or project:
 2. Send a request:
 
     ::::{applies-switch}
-    :::{applies-item} ess: ga
+    :::{applies-item} orchestration: { ech: ga }
     **Request**
 
     ```sh
@@ -495,7 +504,7 @@ To access the deployment or project:
     }
     ```
     :::
-    :::{applies-item} serverless: ga
+    :::{applies-item} orchestration: { serverless: ga }
     **Request**
 
     ```sh
@@ -528,12 +537,12 @@ To access the deployment or project:
 
 :::::{applies-switch}
 
-::::{applies-item} ech: ga
+::::{applies-item} orchestration: { ech: ga }
 :::{include} _snippets/private-connection-fleet.md
 :::
 ::::
 
-::::{applies-item} serverless: ga
+::::{applies-item} orchestration: { serverless: ga }
 When a private connection is set up for your project, {{fleet}} adds two entries that can route {{agent}} traffic over AWS PrivateLink:
 
 * A {{fleet-server}} host named **Private Fleet Server**, listed in the **Fleet server hosts** section.
@@ -618,14 +627,14 @@ If you want to remove a specific policy from a deployment or project, or delete 
 #### From your deployment or project
 
 ::::{applies-switch}
-:::{applies-item} ess: ga
+:::{applies-item} orchestration: { ech: ga }
 1. Find your deployment on the home page or on the **Hosted deployments** page, then select **Manage** to access its settings menus.
 
     On the **Hosted deployments** page you can narrow your deployments by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.
 2. On the **Security** page, under **Network security**, find the policy that you want to disconnect.
 3. Under **Actions**, click the **Delete** icon.
 :::
-:::{applies-item} serverless: ga
+:::{applies-item} orchestration: { serverless: ga }
 1. Find your project on the home page or on the **Serverless projects** page, then select **Manage** to access its settings menus.
 
    On the **Serverless projects** page, you can narrow your projects by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.

@@ -46,8 +46,17 @@ Before you can explore and visualize, you need data in {{es}}. In this tutorial 
 2. In the list of integrations, select **Sample Data**.
 3. Install the **Sample web logs** data set:
 
-   - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` On the **Sample web logs** card, select **Install data**.
-   - {applies_to}`stack: ga 9.0-9.3` Select **Other sample data sets**, then on the **Sample web logs** card, select **Add data**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+   On the **Sample web logs** card, select **Install data**.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.3
+   Select **Other sample data sets**, then on the **Sample web logs** card, select **Add data**.
+   :::
+   ::::
 
 The sample data is loaded into the `kibana_sample_data_logs` index. It includes web server access logs with fields like `@timestamp`, `clientip`, `response`, `bytes`, `url`, `extension`, and `geo.src`.
 
@@ -129,7 +138,7 @@ FROM kibana_sample_data_logs
 
 **Result:** The table lists each HTTP response code with its event count. A chart appears above the table to visualize the aggregation, so you can see at a glance how traffic breaks down by status (200, 404, 503, and so on). A three-line query turned thousands of raw log entries into a breakdown with a chart. Notice that the field list in the sidebar now only shows the fields produced by the query (`event_count` and `response`), reflecting the narrower result set.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` Instead of a flat table, Discover shows each response code as a group that you can expand to see the documents behind it. To return to a flat table, open the **Group by** menu and select **none**. Refer to [Inspect grouped STATS results in Discover](discover/inspect-grouped-stats.md).
+{applies_to}`stack: preview serverless, preview 9.4+` Instead of a flat table, Discover shows each response code as a group that you can expand to see the documents behind it. To return to a flat table, open the **Group by** menu and select **none**. Refer to [Inspect grouped STATS results in Discover](discover/inspect-grouped-stats.md).
 
 :::{image} /explore-analyze/images/kibana-learning-tutorial-esql-aggregation.png
 :alt: Discover showing a STATS aggregation as a bar chart of event count by response code, with the response codes listed as expandable groups
@@ -181,8 +190,17 @@ Before adding more panels, save your dashboard so you don't lose your work:
 
 1. Create the visualization:
 
-   - {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
-   - {applies_to}`stack: ga 9.0-9.1` Select **Create visualization**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: '', stack: ga 9.2+ }
+   Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.1
+   Select **Create visualization**.
+   :::
+   ::::
 
 2. Make sure the **Kibana Sample Data Logs** {{data-source}} is selected. If another one is selected, switch to **Kibana Sample Data Logs** so the fields in the next steps are available.
 3. Once in the Lens editor, switch the visualization type to **Metric**.
@@ -217,8 +235,17 @@ A dashboard often starts with a row of metrics for key numbers at a glance. Usin
 
 1. Create the visualization:
 
-   - {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
-   - {applies_to}`stack: ga 9.0-9.1` Select **Create visualization**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: '', stack: ga 9.2+ }
+   Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.1
+   Select **Create visualization**.
+   :::
+   ::::
 
 2. Once in the Lens editor, switch the visualization type to **Line**.
 
@@ -255,8 +282,17 @@ To compare trends, create additional time series. For example, create a **Respon
 
 1. Create the visualization:
 
-   - {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
-   - {applies_to}`stack: ga 9.0-9.1` Select **Create visualization**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: '', stack: ga 9.2+ }
+   Select **Add** → **Create visualization** (**Visualization** in earlier versions) in the toolbar.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.1
+   Select **Create visualization**.
+   :::
+   ::::
 
 2. Make sure the correct {{data-source}} is selected (for example, `kibana_sample_data_logs`).
 3. From the **Available fields** list, drag **extension.keyword** to the workspace.
@@ -284,8 +320,17 @@ You can also add panels powered by {{esql}} queries directly from the dashboard.
 
 1. Add a new panel:
 
-   - {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** in the application menu, then select **Create visualization (query)** (**Visualization (query)** or **New panel** → **{{esql}}** under **Visualizations** in earlier versions).
-   - {applies_to}`stack: ga 9.0-9.1` Select **Add panel** in the application menu, then select **{{esql}}** under **Visualizations**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: '', stack: ga 9.2+ }
+   Select **Add** in the application menu, then select **Create visualization (query)** (**Visualization (query)** or **New panel** → **{{esql}}** under **Visualizations** in earlier versions).
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.1
+   Select **Add panel** in the application menu, then select **{{esql}}** under **Visualizations**.
+   :::
+   ::::
 
 2. Enter the following query and run it:
 
@@ -373,7 +418,7 @@ To reduce clutter, consider hiding redundant axis titles. For example, on a bar 
 :::{tip}
 For larger dashboards, you can also group panels into [collapsible sections](dashboards/arrange-panels.md) to keep things organized.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To gather several panels into a section at once, hold {kbd}`cmd` (Mac) or {kbd}`ctrl` (Windows and Linux) while you select them. Then select **Group into a section** in the toolbar that appears with your selection. To learn more, refer to [Select several panels to copy, remove, or group them](dashboards/arrange-panels.md#select-several-panels).
+{applies_to}`stack: ga serverless, ga 9.7+` To gather several panels into a section at once, hold {kbd}`cmd` (Mac) or {kbd}`ctrl` (Windows and Linux) while you select them. Then select **Group into a section** in the toolbar that appears with your selection. To learn more, refer to [Select several panels to copy, remove, or group them](dashboards/arrange-panels.md#select-several-panels).
 :::
 
 When you are happy with the layout, select **Save** in the toolbar.

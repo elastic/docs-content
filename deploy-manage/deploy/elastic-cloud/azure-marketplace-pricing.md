@@ -2,9 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-azure-marketplace-pricing.html
 applies_to:
-  deployment:
-    ess: ga
-  serverless: ga
+  orchestration:
+    ecloud: ga
 products:
   - id: cloud-hosted
 ---

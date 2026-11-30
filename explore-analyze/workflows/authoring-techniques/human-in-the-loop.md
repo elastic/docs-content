@@ -31,7 +31,7 @@ HITL is built on wait steps that pause execution until a human responds:
 | Step | Use when | Response shape |
 |---|---|---|
 | [`waitForInput`](/explore-analyze/workflows/steps/wait-for-input.md) | You need a custom form (notes, severity, multi-field decisions) | Your JSON Schema payload (see [output shape](#hitl-output-shape)) |
-| [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` | The decision is approve or reject | `approved: true` or `false` under `output.response` |
+| [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview serverless, preview 9.5+` | The decision is approve or reject | `approved: true` or `false` under `output.response` |
 
 When the workflow reaches either step, execution pauses in the `WAITING_FOR_INPUT` state. The responder sees the message and form (or approve/reject controls). When they respond, the workflow resumes with their input available as `steps.<step_name>.output`.
 
@@ -218,8 +218,17 @@ Both settings default to `true`. When set to `false`, Slack and other external r
 
 How you read the resume payload depends on the {{stack}} version:
 
-- {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` Fields are under `output.response`, and the responder is `output.respondedBy`. For example: `{{ steps.review.output.response.approved }}`, `{{ steps.review.output.response.notes }}`, and `{{ steps.review.output.respondedBy }}`.
-- {applies_to}`stack: ga 9.4` Fields are on the step output directly. For example: `{{ steps.review.output.approved }}` and `{{ steps.review.output.notes }}`.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: preview, stack: preview 9.5+ }
+Fields are under `output.response`, and the responder is `output.respondedBy`. For example: `{{ steps.review.output.response.approved }}`, `{{ steps.review.output.response.notes }}`, and `{{ steps.review.output.respondedBy }}`.
+:::
+
+:::{applies-item} stack: ga =9.4
+Fields are on the step output directly. For example: `{{ steps.review.output.approved }}` and `{{ steps.review.output.notes }}`.
+:::
+::::
 
 ## Design a good HITL form
 
@@ -233,6 +242,6 @@ A HITL message is read by a human mid-incident. Design for speed:
 ## Related
 
 - [`waitForInput` step reference](/explore-analyze/workflows/steps/wait-for-input.md): Step parameter details for custom forms.
-- [`waitForApproval` step reference](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview`: Approve/reject without a custom schema.
+- [`waitForApproval` step reference](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview serverless, preview 9.5+`: Approve/reject without a custom schema.
 - [AI steps](/explore-analyze/workflows/steps/ai-steps.md): Pair AI classification or summarization with HITL for uncertain cases.
 - [Cases action steps](/explore-analyze/workflows/steps/cases.md): Record decisions and outcomes on the case.

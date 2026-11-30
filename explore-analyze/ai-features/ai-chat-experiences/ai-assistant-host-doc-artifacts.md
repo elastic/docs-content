@@ -1,7 +1,9 @@
 ---
 navigation_title: "Host a documentation artifact repo"
 applies_to:
-  self: ga 9.1+
+  stack:
+    version: 9.1+, unavailable serverless
+    deployment: self
 products:
   - id: kibana
   - id: security

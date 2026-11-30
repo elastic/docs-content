@@ -1,7 +1,7 @@
 ---
 navigation_title: Elastic Package Registry
 applies_to:
-  deployment:
+  orchestration:
     eck: ga 3.3
 products:
   - id: cloud-kubernetes

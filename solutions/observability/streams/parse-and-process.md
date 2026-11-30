@@ -24,7 +24,7 @@ Most log data arrives as unstructured text. To filter, search, and analyze it ef
 The Streams **Processing** tab provides a single place to build and manage your document processing pipeline:
 
 - **[Add processors and conditions](#streams-add-processors)**: Add processors and conditions in Streams without configuring pipeline JSON or Grok syntax.
-- {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.3+` **[Generate pipeline suggestions using AI](#streams-generate-pipeline-suggestions)**: Let Streams analyze sample documents and suggest a pipeline for you to refine.
+- {applies_to}`stack: { version: 'serverless, preview 9.3+', project: 'preview observability, preview security' }` **[Generate pipeline suggestions using AI](#streams-generate-pipeline-suggestions)**: Let Streams analyze sample documents and suggest a pipeline for you to refine.
 - **[Preview changes](#streams-preview-changes)**: Use the data preview to view which fields your pattern extracts per document, so you can verify field extraction before saving.
 - **[Detect and resolve processing issues](#streams-detect-failures)**: Identify which processor or condition is causing documents to fail during processing.
 - **[Catch mapping conflicts](#streams-detect-failures)**: Identify potential mapping conflicts before they cause cluster-wide failures. Streams simulates the indexing process end-to-end before deploying.

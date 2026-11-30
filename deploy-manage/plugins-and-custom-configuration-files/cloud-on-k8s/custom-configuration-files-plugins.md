@@ -3,8 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-bundles-plugins.html
 description: Mount custom configuration files into Elasticsearch pods on ECK with ConfigMaps or Secrets.
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 navigation_title: ConfigMaps and Secrets

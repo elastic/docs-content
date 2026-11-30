@@ -45,7 +45,7 @@ If your query doesn't match any of those experiences, the agent infers the analy
 
 ## Next steps
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` To see the current documents without leaving the conversation, ask the agent to show them in an interactive **Discover** table. Refer to [Discover tables in chat](../ai-features/agent-builder/agent-builder-discover-tables.md).
+- {applies_to}`stack: preview serverless, preview 9.6+` To see the current documents without leaving the conversation, ask the agent to show them in an interactive **Discover** table. Refer to [Discover tables in chat](../ai-features/agent-builder/agent-builder-discover-tables.md).
 
 ## Related pages
 

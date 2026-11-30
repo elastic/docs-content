@@ -4,7 +4,7 @@ description: Install Elasticsearch on Debian-based systems using the APT reposit
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/deb.html
 applies_to:
-  deployment:
+  orchestration:
     self: ga
 type: how-to
 products:

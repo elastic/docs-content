@@ -3,8 +3,8 @@ navigation_title: JVM heap dumps
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-jvm-heap-dumps.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---

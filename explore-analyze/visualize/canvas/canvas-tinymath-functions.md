@@ -431,8 +431,17 @@ Checks whether one value is greater than or equal to another. You can also write
 
 The result for arrays depends on the version:
 
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` If `a` or `b` is an array, returns `true` only if every element satisfies the comparison.
-* {applies_to}`stack: ga 9.0-9.4` If `a` is an array, returns `true` only if every element is equal to the other value, or every element is greater.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.5+ }
+If `a` or `b` is an array, returns `true` only if every element satisfies the comparison.
+:::
+
+:::{applies-item} stack: ga 9.0-9.4
+If `a` is an array, returns `true` only if every element is equal to the other value, or every element is greater.
+:::
+::::
 
 **Throws**:
 
@@ -447,7 +456,7 @@ gte(1, 2) // returns false
 gte([1, 2], 2) // returns false
 ```
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` More array comparisons:
+{applies_to}`stack: ga serverless, ga 9.5+` More array comparisons:
 
 ```js
 gte([1, 2], [1, 1]) // returns true
@@ -602,8 +611,17 @@ Checks whether one value is less than or equal to another. You can also write th
 
 The result for arrays depends on the version:
 
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` If `a` or `b` is an array, returns `true` only if every element satisfies the comparison.
-* {applies_to}`stack: ga 9.0-9.4` If `a` is an array, returns `true` only if every element is equal to the other value, or every element is less.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.5+ }
+If `a` or `b` is an array, returns `true` only if every element satisfies the comparison.
+:::
+
+:::{applies-item} stack: ga 9.0-9.4
+If `a` is an array, returns `true` only if every element is equal to the other value, or every element is less.
+:::
+::::
 
 **Throws**:
 
@@ -618,7 +636,7 @@ lte(1, 2) // returns true
 lte([1, 2], [1, 1]) // returns false
 ```
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` More array comparisons:
+{applies_to}`stack: ga serverless, ga 9.5+` More array comparisons:
 
 ```js
 lte([1, 2], 2) // returns true

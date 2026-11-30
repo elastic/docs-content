@@ -3,9 +3,9 @@ navigation_title: Cloud deployment health
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/monitor-elasticsearch-cluster.html
 applies_to:
-  deployment:
-    ess: all
-    ece: all
+  orchestration:
+    ech:
+    ece:
 products:
   - id: elasticsearch
 ---

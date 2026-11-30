@@ -44,8 +44,17 @@ When this query matches, the rule creates an EQL alert and two building block al
 
 A sequence query can include a step that checks that an event didn't happen, written with `!`. What the rule creates for that step depends on your version:
 
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.2+` The rule doesn't create a building block alert for that step, because no event matched it.
-* {applies_to}`stack: ga 9.0-9.1` The rule creates an empty building block alert for that step. Because the empty alert has no values in common with the others, the EQL alert contains none of the events' fields.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.2+ }
+The rule doesn't create a building block alert for that step, because no event matched it.
+:::
+
+:::{applies-item} stack: ga 9.0-9.1
+The rule creates an empty building block alert for that step. Because the empty alert has no values in common with the others, the EQL alert contains none of the events' fields.
+:::
+::::
 
 ## Review each event in the sequence [eql-sequence-events]
 

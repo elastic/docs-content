@@ -46,8 +46,18 @@ You can create a lookup index directly from the {{esql}} editor and fill it by h
 4. Provide data for the lookup index in one of these ways, or combine them:
    - **Upload a CSV file**. The default size limit is 500 MB, or 100 MB in 9.2 and 9.3. On {{stack}}, the [`fileUpload:maxFileSize`](kibana://reference/advanced-settings.md#kibana-general-settings) advanced setting changes the limit. When you upload a file, you can preview its data, inspect its contents, and review any detected issues before importing it. Refer to [](#esql-lookup-index-from-file) for more details.
    - **Add data manually**. You can add fields and populate data directly. When you add a field:
-     - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Set its name and [data type](elasticsearch://reference/elasticsearch/mapping-reference/field-data-types.md). You can't change the data type after you save the lookup index. The type list offers only some {{es}} data types. If a type isn't in the list, the editor doesn't support it. For example, you can't select `object`, `nested`, `alias`, or `scaled_float`.
-     - {applies_to}`stack: preview =9.2` Set its name. {{es}} sets the data type from the values you enter.
+
+     ::::{applies-switch}
+     :display: list
+
+     :::{applies-item} { serverless: preview, stack: preview 9.3+ }
+     Set its name and [data type](elasticsearch://reference/elasticsearch/mapping-reference/field-data-types.md). You can't change the data type after you save the lookup index. The type list offers only some {{es}} data types. If a type isn't in the list, the editor doesn't support it. For example, you can't select `object`, `nested`, `alias`, or `scaled_float`.
+     :::
+
+     :::{applies-item} stack: preview =9.2
+     Set its name. {{es}} sets the data type from the values you enter.
+     :::
+     ::::
 
    You can upload a file after adding data manually, and edit or expand the data imported from a file.
 

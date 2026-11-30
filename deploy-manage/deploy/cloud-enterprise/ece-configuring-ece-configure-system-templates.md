@@ -3,8 +3,8 @@ navigation_title: Configure default templates
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-configuring-ece-configure-system-templates.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---

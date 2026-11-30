@@ -37,7 +37,7 @@ Click **Create workflow** to open the YAML editor with the AI chat sidebar. You 
 
 Use the search bar to filter workflows by name, description, or tag. You can also use the **Enabled** filter to only show workflows that are turned on (enabled) or off (disabled), and the **Created By** filter to only show workflows created by the specified user.
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` When the [**Show managed workflows**](kibana://reference/advanced-settings.md#kibana-workflows-settings) advanced setting is turned on and your role can read managed workflows, a **View** filter also appears with **Custom** and **Managed** options. Refer to [Show managed workflows](/explore-analyze/workflows/get-started/setup.md#workflows-managed-visibility) and [Managed workflows](/explore-analyze/workflows/managed-workflows.md).
+{applies_to}`stack: ga serverless, ga 9.5+` When the [**Show managed workflows**](kibana://reference/advanced-settings.md#kibana-workflows-settings) advanced setting is turned on and your role can read managed workflows, a **View** filter also appears with **Custom** and **Managed** options. Refer to [Show managed workflows](/explore-analyze/workflows/get-started/setup.md#workflows-managed-visibility) and [Managed workflows](/explore-analyze/workflows/managed-workflows.md).
 
 ### Run a workflow [workflow-run]
 
@@ -54,7 +54,7 @@ Use the **Enabled** toggle to control whether a workflow can run:
 - **Enabled**: The workflow responds to its configured triggers.
 - **Disabled**: The workflow won't run, even if it's triggered.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Disabling a workflow doesn't remove it from any {{agent-builder}} agent or {{kib}} space that uses it as a [pre-execution workflow](/explore-analyze/ai-features/agent-builder/agents-and-workflows.md#pre-execution-workflows). Remove it there first, or every message to the affected agents fails. Refer to [Disabled pre-execution workflow](/explore-analyze/ai-features/agent-builder/troubleshooting/pre-execution-workflow-disabled.md).
+{applies_to}`stack: ga serverless, ga 9.4+` Disabling a workflow doesn't remove it from any {{agent-builder}} agent or {{kib}} space that uses it as a [pre-execution workflow](/explore-analyze/ai-features/agent-builder/agents-and-workflows.md#pre-execution-workflows). Remove it there first, or every message to the affected agents fails. Refer to [Disabled pre-execution workflow](/explore-analyze/ai-features/agent-builder/troubleshooting/pre-execution-workflow-disabled.md).
 
 ## Version history [workflows-version-history]
 
@@ -86,7 +86,7 @@ Select a version in the timeline to preview its YAML in the editor:
 - **Single-version view**: The full YAML for that version
 - **Compare view**: A line-by-line diff against the previous version, or against another version you choose with **Compare to this version**. Added and removed lines are highlighted in the YAML, and a counter at the bottom of the editor shows how many changes the version contains. Use the arrows beside it to step through the changes one at a time.
 
-  {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To view the differences side by side instead of in one editor, select the settings icon {icon}`controls` at the bottom right of the YAML preview, then select **Split** under **Comparison mode**. To switch back, select **Unified**.
+  {applies_to}`stack: ga serverless, ga 9.7+` To view the differences side by side instead of in one editor, select the settings icon {icon}`controls` at the bottom right of the YAML preview, then select **Split** under **Comparison mode**. To switch back, select **Unified**.
 
   :::{tip}
   To flag validation errors, select the settings icon {icon}`controls` at the bottom right of the YAML preview, then turn on validation error highlighting.

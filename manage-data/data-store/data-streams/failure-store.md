@@ -42,7 +42,7 @@ Each data stream has its own failure store that can be enabled to accept failed 
 
 How you set up the failure store depends on the data stream:
 
-- {applies_to}`stack: ga 9.2+` {applies_to}`serverless: ga` New logs data streams that match the `logs-*-*` pattern already have the failure store enabled through the built-in `logs` index template. No additional setup is needed.
+- {applies_to}`stack: ga serverless, ga 9.2+` New logs data streams that match the `logs-*-*` pattern already have the failure store enabled through the built-in `logs` index template. No additional setup is needed.
 - For all other data streams, including logs data streams on {{stack}} 9.1 and earlier, enable the failure store in the data stream's [index template](../templates.md) using the following instructions.
 
 :::{note}

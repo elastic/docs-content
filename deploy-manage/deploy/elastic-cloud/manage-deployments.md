@@ -3,8 +3,8 @@ navigation_title: Manage deployments
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-manage-deployment.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
 products:
   - id: cloud-hosted
 ---

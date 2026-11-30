@@ -22,11 +22,11 @@ $$$panels-editors$$$
 | --- | --- | --- |
 | Visualizations | [Lens](visualize/lens.md) | Create powerful charts in {{kib}}. This is the default editor. |
 |  | [{{esql}}](/explore-analyze/query-filter/languages/esql-kibana.md) | Create visualizations from {{esql}} queries |
-|  | [Discover sessions](discover.md) {applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` | Create a Discover session directly in your dashboard. Saved sessions can be added to multiple dashboards from the dashboard **Add** menu. |
+|  | [Discover sessions](discover.md) {applies_to}`stack: ga serverless, ga 9.4+` | Create a Discover session directly in your dashboard. Saved sessions can be added to multiple dashboards from the dashboard **Add** menu. |
 |  | [Maps](visualize/maps.md) | Create beautiful displays of your geographical data |
 |  | [Alerts](visualize/alert-panels.md) | View Observability or Security alerts in your dashboard |
 |  | [Vega or custom visualizations](visualize/custom-visualizations-with-vega.md) | Use Vega to create new types of visualizations |
-|  | [Custom panels](visualize/custom-panels.md) {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` | Build a panel from an HTML, CSS, and Liquid template with an optional {{esql}} query. Generate it with {{agent-builder}} chat or write it yourself. |
+|  | [Custom panels](visualize/custom-panels.md) {applies_to}`stack: preview serverless, preview 9.6+` | Build a panel from an HTML, CSS, and Liquid template with an optional {{esql}} query. Generate it with {{agent-builder}} chat or write it yourself. |
 |  | | |
 | Annotations and navigation | [Collapsible sections](dashboards/arrange-panels.md#collapsible-sections) | Organize your dashboard into sections that can be collapsed and save loading time |
 |  | [Markdown text](visualize/text-panels.md) | Add context to your dashboard with markdown-based **text** |

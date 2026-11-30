@@ -62,7 +62,7 @@ Using the dropdown indicating **Bar**, select **Table**.
 
 The table preview updates to show your metrics as columns. If you added row dimensions, each unique value creates a separate row. If you added a **Split metrics by** dimension, metrics are broken into multiple columns by category.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` A cell with no value shows a dash (`-`). Refer to [What a dash or `(null)` in panel data means](/explore-analyze/dashboards/using.md#missing-values-in-panel-data).
+{applies_to}`stack: ga serverless, ga 9.6+` A cell with no value shows a dash (`-`). Refer to [What a dash or `(null)` in panel data means](/explore-analyze/dashboards/using.md#missing-values-in-panel-data).
 
 See [](#settings) for all configuration options for your table.
 ::::
@@ -247,7 +247,7 @@ Customize your table to display exactly the information you need, formatted the 
 
 When creating or editing a table visualization, you can customize several appearance options. To do that, look for the {icon}`brush` icon.
 
-**Density** {applies_to}`stack: ga 9.1` {applies_to}`serverless: ga`
+**Density** {applies_to}`stack: ga serverless, ga 9.1+`
 :   Control how much space each row occupies. Choose between:
     - **Compact**: Minimal spacing, fits more rows in less space
     - **Normal**: Balanced spacing (default)
@@ -267,7 +267,7 @@ When creating or editing a table visualization, you can customize several appear
     
     When disabled, all rows appear in a scrollable view (up to the maximum returned by the query).
 
-**Show row numbers** {applies_to}`stack: ga 9.4` {applies_to}`serverless: ga`
+**Show row numbers** {applies_to}`stack: ga serverless, ga 9.4+`
 :   Toggle a leading column that numbers each row in the table. Turned on by default for new tables, and turned off by default for tables that were saved before this option was introduced. When pagination is turned on, numbering restarts at `1` on each page.
 
 ## Table examples

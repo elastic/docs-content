@@ -22,8 +22,17 @@ In self-managed clusters, these users are created as [built-in users](/deploy-ma
 In orchestrated deployments (ECH, ECE, and ECK), the `elastic` user is managed by the platform, while other default users are not accessible to end users. The way that credentials are managed for this and other internal users depends on your orchestrator.
 In this section, you'll learn how to manage credentials for orchestrator-managed users:
 
-* In {{ece}} and {{ech}}, [learn how to reset password for the `elastic` user](/deploy-manage/users-roles/cluster-or-deployment-auth/manage-elastic-user-cloud.md).
-* In {{eck}}, [learn how to manage the `elastic` user, and how to rotate all auto-generated credentials used by ECK](/deploy-manage/users-roles/cluster-or-deployment-auth/managed-credentials-eck.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ece: '', ech: '' }
+In {{ece}} and {{ech}}, [learn how to reset password for the `elastic` user](/deploy-manage/users-roles/cluster-or-deployment-auth/manage-elastic-user-cloud.md).
+:::
+
+:::{applies-item} { eck: '' }
+In {{eck}}, [learn how to manage the `elastic` user, and how to rotate all auto-generated credentials used by ECK](/deploy-manage/users-roles/cluster-or-deployment-auth/managed-credentials-eck.md).
+:::
+::::
 
 :::{{tip}}
 To learn more about built-in users in self-managed clusters, and how to reset built-in user passwords, refer to: 

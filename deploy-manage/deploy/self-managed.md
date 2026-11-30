@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/dependencies-versions.html
   - https://www.elastic.co/guide/en/elastic-stack/current/installing-stack-demo-self.html
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: elasticsearch

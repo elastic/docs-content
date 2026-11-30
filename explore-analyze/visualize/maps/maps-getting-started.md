@@ -49,9 +49,21 @@ You build the map on a dashboard. When you save the map, you return to that dash
 
 3. Add a map panel:
 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Select **Add**. In the **Add to dashboard** flyout, select **Maps** in the **Other visualizations** group.
-    * {applies_to}`stack: ga 9.2-9.4` Select **Add** → **New panel**, then select **Maps** in the **Visualizations** group.
-    * {applies_to}`stack: ga 9.0-9.1` Select **Add panel**, then select **Maps** in the **Visualizations** group.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.5+ }
+    Select **Add**. In the **Add to dashboard** flyout, select **Maps** in the **Other visualizations** group.
+    :::
+
+    :::{applies-item} stack: ga 9.2-9.4
+    Select **Add** → **New panel**, then select **Maps** in the **Visualizations** group.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.1
+    Select **Add panel**, then select **Maps** in the **Visualizations** group.
+    :::
+    ::::
 
     The map editor opens. Its **Layers** panel lists the **Basemap** layer and has an **Add layer** button.
 
@@ -207,8 +219,17 @@ Put the map next to charts of the same web logs, then filter them together. Filt
 
 1. Open the list of panels that you can add from the library:
 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.2+` Select **Add** → **From library**.
-    * {applies_to}`stack: ga 9.0-9.1` Select **Add from library**.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.2+ }
+    Select **Add** → **From library**.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.1
+    Select **Add from library**.
+    :::
+    ::::
 
 2. Select **[Logs] Unique Destination Heatmap** and **[Logs] Bytes distribution** to add them to the dashboard, then close the list.
 

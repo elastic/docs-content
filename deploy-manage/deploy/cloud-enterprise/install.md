@@ -7,8 +7,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-install-cloud.html
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-install-onprem.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---

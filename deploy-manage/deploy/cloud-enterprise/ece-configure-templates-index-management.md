@@ -3,8 +3,8 @@ navigation_title: Configure index management
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-configure-templates-index-management.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---

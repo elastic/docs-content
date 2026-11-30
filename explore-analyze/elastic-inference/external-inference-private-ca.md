@@ -2,10 +2,9 @@
 navigation_title: Trust a private CA
 description: Connect external inference endpoints to model providers that use a private or internal certificate authority by adding the CA to the Elasticsearch JVM trust store.
 applies_to:
-  deployment:
-    self: ga
-    ece: ga
-    eck: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: self, ece, eck
 products:
   - id: elasticsearch
 ---
@@ -39,7 +38,7 @@ Keep the following in mind before you change the trust store:
 
 :::::{applies-switch}
 
-::::{applies-item} deployment: { self: ga }
+::::{applies-item} stack: { version: '<9.0+', deployment: self }
 Create a dedicated trust store that contains the default public CAs plus your own CA, then point the JVM at it.
 
 Using a separate trust store, rather than importing your CA into the bundled `cacerts` file directly, means your change survives upgrades. Each {{es}} upgrade ships a new JDK that replaces the bundled `cacerts` file.
@@ -97,11 +96,11 @@ For `-wolfi` images, copy the certificate to `/usr/local/share/ca-certificates/`
 :::
 ::::
 
-::::{applies-item} deployment: { ece: ga }
+::::{applies-item} stack: { version: '<9.0+', deployment: ece }
 Upload a custom JVM trust store as a bundle and add it to your deployment. For the steps, refer to [Add a custom JVM trust store bundle](/deploy-manage/plugins-and-custom-configuration-files/cloud-enterprise/add-custom-bundles-plugins.md#ece-add-custom-bundle-example-cacerts).
 ::::
 
-::::{applies-item} deployment: { eck: ga }
+::::{applies-item} stack: { version: '<9.0+', deployment: eck }
 Store a custom JVM trust store in a Kubernetes Secret, mount it into the {{es}} Pods, and configure the JVM to use it with the `ES_JAVA_OPTS` environment variable.
 
 The closest example is [Use S3-compatible services](/deploy-manage/tools/snapshot-and-restore/cloud-on-k8s.md#k8s-s3-compatible), which sets up a custom trust store for a snapshot repository. To adapt it for {{infer}} endpoints:

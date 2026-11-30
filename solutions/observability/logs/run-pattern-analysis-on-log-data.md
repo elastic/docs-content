@@ -2,7 +2,9 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-run-log-pattern-analysis.html
 applies_to:
-  stack: all
+  stack:
+    version: preview serverless
+    project: observability
 products:
   - id: cloud-serverless
 ---
@@ -23,7 +25,6 @@ To run a log pattern analysis:
 1. In your {{obs-serverless}} project, go to **Discover**. If **Discover** opens in {{esql}} mode, [switch to classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode). Then select **All logs** from the **Data view** menu.
 
    :::{tip}
-   :applies_to: { serverless: preview, stack: preview 9.4+ }
    To group log messages by pattern in {{esql}} mode instead, refer to [Inspect grouped STATS results in Discover](/explore-analyze/discover/inspect-grouped-stats.md).
    :::
 2. Apply any filters that you want.

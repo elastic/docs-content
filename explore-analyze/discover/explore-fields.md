@@ -38,7 +38,7 @@ Open **Discover** and run a query that returns results. In {{esql}} mode, run a 
 
    To break down the chart by that field, select {icon}`chart_bar_vertical_stack` **Add breakdown** in the field details. For the other ways to break down the chart, and for the fields you can't break down by, refer to [Break down the chart by a field](document-explorer.md#document-explorer-chart-breakdown).
 
-   {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` You can also drag the field from the list onto the chart.
+   {applies_to}`stack: ga serverless, ga 9.7+` You can also drag the field from the list onto the chart.
 
 3. Next to a field in the fields list, select {icon}`plus` to add it to the results table as a column. You can also drag the field from the list into the table. To manage the columns after you add them, refer to [Manage the columns in the table](document-explorer.md#document-explorer-columns).
 
@@ -55,7 +55,7 @@ Open **Discover** and run a query that returns results. In {{esql}} mode, run a 
    :screenshot:
    :::
 
-   {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` In **JSON** view, adding fields limits the tree to those fields. Refer to [View documents as JSON](document-explorer.md#document-explorer-view-mode).
+   {applies_to}`stack: ga serverless, ga 9.6+` In **JSON** view, adding fields limits the tree to those fields. Refer to [View documents as JSON](document-explorer.md#document-explorer-view-mode).
 
    ::::{tip}
    The fields shown as columns in the table are also the fields that **Discover** includes when you export the results as CSV. Refer to [Export Discover session results as CSV](export-discover-session.md#export-discover-session-csv).

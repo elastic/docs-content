@@ -37,7 +37,7 @@ steps:
       # Steps to run if condition is false (optional)
 ```
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` To run or skip one step on its own instead of branching between two sets of steps, set `if` on that step. Refer to [Skip a single step](#workflows-step-level-if).
+{applies_to}`stack: ga serverless, ga 9.4+` To run or skip one step on its own instead of branching between two sets of steps, set `if` on that step. Refer to [Skip a single step](#workflows-step-level-if).
 
 The `condition` field supports the following expression types:
 

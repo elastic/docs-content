@@ -23,8 +23,18 @@ You can open only the spaces that your roles grant access to.
 
 1. Open the space selector from the [global header](/explore-analyze/find-and-organize/kibana-interface.md#global-header). Where you find it depends on your deployment type and version:
 
-   * {applies_to}`serverless: ga` Select the name of your project in the global header, then select your current space to open **My spaces**.
-   * {applies_to}`stack: ga 9.6+` In spaces that use a solution view, select the name of your deployment in the global header, then select your current space to open **My spaces**. When the global header shows the name of your current space instead of a deployment name, selecting it opens **My spaces** directly.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} serverless: ga
+   Select the name of your project in the global header, then select your current space to open **My spaces**.
+   :::
+
+   :::{applies-item} stack: ga 9.6+
+   In spaces that use a solution view, select the name of your deployment in the global header, then select your current space to open **My spaces**. When the global header shows the name of your current space instead of a deployment name, selecting it opens **My spaces** directly.
+   :::
+   ::::
+
    * In all other cases, select the avatar of your current space in the global header to open the **Spaces** menu.
 
    :::{image} /deploy-manage/images/kibana-change-space.png
@@ -43,11 +53,33 @@ If you can access only one space, {{kib}} opens it.
 
 If you can access more than one space, {{kib}} does one of the following:
 
-- {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` {{kib}} can remember the space you last used and open it. If {{kib}} has no remembered space, or you no longer have access to it, {{kib}} asks you to select a space. A direct link to a {{kib}} app or object opens that destination. It does not send you to the remembered space.
-- {applies_to}`stack: ga =9.5` The behavior depends on your deployment type:
-  - On self-managed deployments, {{ece}}, and {{eck}}, {{kib}} can remember the space you last used and open it. If {{kib}} has no remembered space, or you no longer have access to it, {{kib}} asks you to select a space. A direct link to a {{kib}} app or object opens that destination. It does not send you to the remembered space.
-  - On {{ech}}, {{kib}} asks you to select a space. It does not persist your last space. The **Spaces preferences** user menu item is not available.
-- {applies_to}`stack: ga 9.0-9.4` {{kib}} asks you to select a space.
+::::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.6+ }
+{{kib}} can remember the space you last used and open it. If {{kib}} has no remembered space, or you no longer have access to it, {{kib}} asks you to select a space. A direct link to a {{kib}} app or object opens that destination. It does not send you to the remembered space.
+:::
+
+:::::{applies-item} stack: ga =9.5
+The behavior depends on your deployment type:
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { self: '', ece: '', eck: '' }
+{{kib}} can remember the space you last used and open it. If {{kib}} has no remembered space, or you no longer have access to it, {{kib}} asks you to select a space. A direct link to a {{kib}} app or object opens that destination. It does not send you to the remembered space.
+:::
+
+:::{applies-item} { ech: '' }
+{{kib}} asks you to select a space. It does not persist your last space. The **Spaces preferences** user menu item is not available.
+:::
+::::
+:::::
+
+:::{applies-item} stack: ga 9.0-9.4
+{{kib}} asks you to select a space.
+:::
+::::::
 
 ## Change whether Kibana remembers your last space [remember-last-selected-space]
 ```{applies_to}
@@ -55,13 +87,25 @@ stack: ga 9.5+
 serverless: ga
 ```
 
-:::{admonition} Requirements
+:::::{admonition} Requirements
 This preference is available on:
 
-* {applies_to}`serverless: ga` {{serverless-full}} projects
-* {applies_to}`stack: ga 9.6+` Self-managed deployments, {{ece}}, {{eck}}, and {{ech}}
-* {applies_to}`stack: ga =9.5` Self-managed deployments, {{ece}}, and {{eck}}. It is not available on {{ech}}.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga serverless
+{{serverless-full}} projects
 :::
+
+:::{applies-item} stack: ga 9.6+
+Self-managed deployments, {{ece}}, {{eck}}, and {{ech}}
+:::
+
+:::{applies-item} stack: { version: 'ga =9.5', deployment: 'self, ece, eck' }
+Self-managed deployments, {{ece}}, and {{eck}}. It is not available on {{ech}}.
+:::
+::::
+:::::
 
 This personal preference is on by default. It controls whether {{kib}} opens your last space when you log in.
 

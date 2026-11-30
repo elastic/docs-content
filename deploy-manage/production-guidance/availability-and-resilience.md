@@ -3,11 +3,7 @@ navigation_title: Design for resilience
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/high-availability-cluster-design.html
 applies_to:
-  deployment:
-    ess: all
-    ece: all
-    eck: all
-    self: all
+  stack: '<9.0+, unavailable serverless'
 products:
   - id: elasticsearch
 ---

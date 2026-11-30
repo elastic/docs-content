@@ -3,7 +3,7 @@ navigation_title: Discovery
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/discovery-troubleshooting.html
 applies_to:
-  stack:
+  stack: <9.0+, unavailable serverless
 products:
   - id: elasticsearch
 ---
@@ -24,7 +24,7 @@ If the cluster has no elected master node for more than a few seconds, the maste
 The following sections describe some common discovery and election problems.
 
 :::{tip}
-:applies_to: ece:, ech:, eck:
+:applies_to: { stack: { version: '<9.0+', deployment: 'ece, ech, eck' } }
 The discovery and master election processes described here apply to all {{es}} clusters, including those managed by Elastic's orchestration platforms. While you might not configure discovery settings directly in ECE, ECK, or ECH, the underlying behavior and troubleshooting steps remain the same.
 
 For managed deployments:

@@ -7,8 +7,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-configure-index-management.html
   - https://www.elastic.co/guide/en/cloud/current/ec-configure-index-management.html
 applies_to:
-  stack: ga
-  serverless: unavailable
+  stack: ga <9.0+, unavailable serverless
 products:
   - id: elasticsearch
 ---

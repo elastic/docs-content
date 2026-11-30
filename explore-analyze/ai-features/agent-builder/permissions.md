@@ -54,7 +54,7 @@ In the role management UI, {{kib}} displays human-readable privilege names. Role
 | --- | --- | --- |
 | **Agent Builder: Read** | `feature_agentBuilder.read` | Use agents, send chat messages, and view agents, tools, and conversations.<br>{applies_to}`stack: ga 9.4+` Also view skills.<br>On Serverless, also manage OAuth MCP clients for the [{{agent-builder}} MCP server](mcp-server.md). |
 | **Agent Builder: All** | `feature_agentBuilder.all` | Everything granted by **Read**, plus all {{agent-builder}} management privileges. |
-| **Agent Builder** → **Management: Create and edit agents** {applies_to}`stack: ga 9.4+` | `feature_agentBuilder.manage_agents` | Pair with **Read** to create, update, and delete custom agents without granting other management privileges.<br>{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Also set or remove the [space default agent](agent-builder-agents.md#space-default-agent). |
+| **Agent Builder** → **Management: Create and edit agents** {applies_to}`stack: ga 9.4+` | `feature_agentBuilder.manage_agents` | Pair with **Read** to create, update, and delete custom agents without granting other management privileges.<br>{applies_to}`stack: ga serverless, ga 9.6+` Also set or remove the [space default agent](agent-builder-agents.md#space-default-agent). |
 | **Agent Builder** → **Management: Create and edit custom tools** {applies_to}`stack: ga 9.4+` | `feature_agentBuilder.manage_tools` | Pair with **Read** to create, update, and delete custom tools without granting other management privileges. |
 | **Agent Builder** → **Management: Create and edit skills** {applies_to}`stack: ga 9.4+` | `feature_agentBuilder.manage_skills` | Pair with **Read** to create, update, and delete custom skills without granting other management privileges. |
 | **Actions and Connectors: Read** | `feature_actions.read` | Use agents that access {{kib}} connectors. |
@@ -62,7 +62,7 @@ In the role management UI, {{kib}} displays human-readable privilege names. Role
 | **Workflows** → **Workflows Actions: Execute** | `feature_workflowsManagement.workflow_execute` | Run workflows. Also include **Workflows: Read** when the user or client must inspect workflows. |
 | **Workflows: All** | `feature_workflowsManagement.all` | Create, update, delete, run, and read workflows and their executions. |
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Through the [HTTP API tools](#http-api-tool-privileges), agents can also use any other {{kib}} feature privileges that the user or API key has, not only the privileges in this table.
+{applies_to}`stack: ga serverless, ga 9.6+` Through the [HTTP API tools](#http-api-tool-privileges), agents can also use any other {{kib}} feature privileges that the user or API key has, not only the privileges in this table.
 
 Learn more about [{{kib}} privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md).
 
@@ -76,7 +76,7 @@ Tools execute {{es}} requests with the privileges of the current user or API key
 | Indices | `read` | Required for tools that query index data. Limit the assigned index patterns to the data the user or client needs. |
 | Indices | `view_index_metadata` | Required for tools that inspect index mappings. The built-in `search` tool and index search tools might use this capability internally. |
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The [HTTP API tools](#http-api-tool-privileges) can call any supported {{es}} API that the user or API key has privileges for, not only the operations covered in this table.
+{applies_to}`stack: ga serverless, ga 9.6+` The [HTTP API tools](#http-api-tool-privileges) can call any supported {{es}} API that the user or API key has privileges for, not only the operations covered in this table.
 
 Learn more about [cluster privileges](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-privileges.html#privileges-list-cluster) and [index privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices).
 
@@ -99,7 +99,7 @@ Conversations, custom agents, and custom tools are scoped to the current {{kib}}
 
 {applies_to}`stack: ga 9.4+` The default Elastic AI Agent is an exception: it is a persisted, space-aware agent that is automatically created in each space.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Each space can also have a [space default agent](agent-builder-agents.md#space-default-agent). In the {{agent-builder}} UI, users without the **Create and edit agents** privilege can only use that agent, as long as they can view it.
+{applies_to}`stack: ga serverless, ga 9.6+` Each space can also have a [space default agent](agent-builder-agents.md#space-default-agent). In the {{agent-builder}} UI, users without the **Create and edit agents** privilege can only use that agent, as long as they can view it.
 
 In a role or API key descriptor, specify the space in the application privilege resource. For example, use `"resources": ["space:production"]` for the `production` space. Users and API keys cannot access resources in spaces outside their assigned resources.
 

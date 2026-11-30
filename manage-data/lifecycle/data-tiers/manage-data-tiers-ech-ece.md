@@ -5,8 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-disable-data-tier.html
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-disable-data-tier.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
     ece: ga
 type: how-to
 products:

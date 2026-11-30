@@ -4,7 +4,7 @@ description: Enable built-in Elasticsearch plugins on Elastic Cloud Enterprise d
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-add-plugins.html
 applies_to:
-  deployment:
+  orchestration:
     ece:
 products:
   - id: cloud-enterprise

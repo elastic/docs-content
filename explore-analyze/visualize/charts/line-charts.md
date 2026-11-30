@@ -46,7 +46,7 @@ To build a line chart:
 :::::{step} Set the visualization to Line
 Make sure that the visualization type is set to **Line**.
 
-{applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` When you drag a date or time field (such as `@timestamp`) onto an empty workspace, **Line** is automatically selected.
+{applies_to}`stack: ga serverless, ga 9.4+` When you drag a date or time field (such as `@timestamp`) onto an empty workspace, **Line** is automatically selected.
 :::::
 
 :::::{step} Define the data to show
@@ -109,7 +109,7 @@ After building the chart with the point-and-click editor or an {{esql}} query, c
 **Use color wisely**
 :   Assign colors that match your users' expectations and consider your specific context.
 
-    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Lens automatically applies the **Elastic (line optimized)** palette to line charts, which reorders colors for better contrast between adjacent series. You can override this by manually selecting a different palette.
+    {applies_to}`stack: ga serverless, ga 9.4+` Lens automatically applies the **Elastic (line optimized)** palette to line charts, which reorders colors for better contrast between adjacent series. You can override this by manually selecting a different palette.
 
 **Provide context**
 :   Add a legend and descriptive axis titles, or remove them for obvious axes.
@@ -126,8 +126,19 @@ In line charts, you can enable time shift to compare the current value with a pr
 
 1. Create a line chart with a time-based **Horizontal axis** and your main metric on **Vertical axis**, for example: `bytes`.
 2. Duplicate the layer:
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3` Select {icon}`copy` **Duplicate layer** from the visualization editor.
-    * {applies_to}`stack: ga 9.0-9.2` Open the {icon}`boxes_vertical` contextual menu of the visualization editor and select {icon}`copy` **Duplicate layer**.
+
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.3 }
+    Select {icon}`copy` **Duplicate layer** from the visualization editor.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    Open the {icon}`boxes_vertical` contextual menu of the visualization editor and select {icon}`copy` **Duplicate layer**.
+    :::
+    ::::
+
 3. From the duplicated layer settings, select the field defined as vertical axis to open its details. Expand its **Advanced** options and set **Time shift** to `1w` or to the time value of your choice.
    Check [Compare differences over time](../lens.md#compare-data-with-time-offsets) for more details.
 4. Optionally, customize the appearance of the layer to adjust how it looks on the chart. When you duplicate a layer, {{kib}} automatically assigns a different **Series color** to the new layer. You can for example change this color, or adjust the layer's name and axis position. This name is used for the chart's legend.

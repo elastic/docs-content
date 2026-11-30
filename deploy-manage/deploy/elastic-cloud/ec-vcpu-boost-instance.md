@@ -3,8 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-vcpu-boost-instance.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-vcpu-boost-instance.html
 applies_to:
-  deployment:
-    ess: all
+  orchestration:
+    ech:
 products:
   - id: cloud-hosted
 ---

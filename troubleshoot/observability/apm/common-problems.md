@@ -251,7 +251,7 @@ The services are still there, so any of the following brings them back into view
 
 * Use the query bar to narrow the list to the services you need.
 * Create [service groups](/solutions/observability/apm/services.md#service-groups) and view one group at a time.
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Raise the limit in the `observability:apmMaxNumberOfServices` advanced setting, shown as **Maximum services in the Services Inventory**. The highest value you can set is 5,000.
+* {applies_to}`stack: ga serverless, ga 9.6+` Raise the limit in the `observability:apmMaxNumberOfServices` advanced setting, shown as **Maximum services in the Services Inventory**. The highest value you can set is 5,000.
 
 :::{note}
 Raising the limit makes the Service inventory query slower and increases its memory use on {{es}}. Past about 2,000 services, the query can also exceed `search.max_buckets`, the cluster-wide cap on aggregation buckets that defaults to 65,536. When that happens, the query fails instead of returning a shorter list, so raise `search.max_buckets` to match, or leave the service limit lower and filter the list instead.

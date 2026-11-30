@@ -19,7 +19,7 @@ description: Configure case closure options, external connectors, and custom obs
 
 # Configure case settings [configure-case-settings]
 
-Customize how your team works with cases by configuring automatic case closure, connecting to external systems like Jira or ServiceNow, and defining custom observable types. {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` For templates and the field library, refer to [Case templates](manage-case-templates.md).
+Customize how your team works with cases by configuring automatic case closure, connecting to external systems like Jira or ServiceNow, and defining custom observable types. {applies_to}`stack: ga serverless, ga 9.5+` For templates and the field library, refer to [Case templates](manage-case-templates.md).
 
 To perform these tasks, you must have [full access](control-case-access.md) to the appropriate case and connector features. Find **Cases** using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then open **Settings**.
 

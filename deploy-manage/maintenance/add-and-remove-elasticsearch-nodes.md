@@ -2,7 +2,7 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/add-elasticsearch-nodes.html
 applies_to:
-  deployment:
+  orchestration:
     self:
 navigation_title: Add and remove Elasticsearch nodes on self-managed clusters
 products:

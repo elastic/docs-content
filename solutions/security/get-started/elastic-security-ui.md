@@ -79,11 +79,9 @@ Inline actions include the following (some actions are unavailable in some conte
 
 ## Details flyouts [details-flyouts]
 
-```yaml {applies_to}
-stack: ga 9.5+
-serverless: ga
-```
+::::::{applies-switch}
 
+:::::{applies-item} stack: { version: 'ga serverless, ga 9.5+', project: security }
 Throughout the {{security-app}}, clicking an alert, event, attack, host, user, or other item opens its details in a flyout over the current page.
 
 From within a details flyout, selecting certain elements (such as a rule name, a related entity, or an investigation tool like **Correlations** or **Analyzer**) opens a **child flyout** that layers on top of the current one, instead of expanding or replacing it.
@@ -105,16 +103,18 @@ Most details flyouts also have a footer with:
 * **Ask AI Assistant** or **Add to chat**: Continue investigating the item in [AI Assistant](/solutions/security/ai/ai-assistant.md) or [{{agent-builder}}](/solutions/security/ai/agent-builder/agent-builder.md), depending on which chat experience your space uses.
 * **Take action**: Opens a menu with more options for the item, such as adding it to a case, applying tags, or investigating in Timeline. Available actions vary depending on the flyout.
 
-::::{note}
-:applies_to: stack: ga 9.0-9.4
-In these versions, some details flyouts are organized into a right panel, a left panel, and preview panels, instead of the single flyout with child flyouts described here.
-::::
+:::::
+
+:::::{applies-item} stack: { version: 'ga 9.0-9.4' }
+Some details flyouts group information in separate right, left, and preview panels.
+:::::
+::::::
 
 ## {{security-app}} pages [_security_app_pages]
 
 The {{security-app}} contains the following pages that enable analysts to view, analyze, and manage security data.
 
-{applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` You can reorder these items in the navigation menu, or hide the ones you don't use. Refer to [Customize your navigation menu](/explore-analyze/find-and-organize/customize-navigation.md).
+{applies_to}`stack: ga serverless, ga 9.5+` You can reorder these items in the navigation menu, or hide the ones you don't use. Refer to [Customize your navigation menu](/explore-analyze/find-and-organize/customize-navigation.md).
 
 ### Discover [security-ui-discover]
 
@@ -127,7 +127,7 @@ Expand this section to access the following dashboards, which provide interactiv
 
 - Overview
 - Detection & Response
-- {applies_to}`stack: beta 9.3+` {applies_to}`serverless: beta` Kubernetes
+- {applies_to}`stack: beta serverless, beta 9.3+` Kubernetes
 - Cloud Security Posture
 - Cloud Native Vulnerability Management
 - Entity Analytics

@@ -1,7 +1,7 @@
 ---
 navigation_title: Tutorials
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: elastic-stack

@@ -7,8 +7,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s_override_the_beats_pod_template.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s_connect_to_an_external_monitoring_elasticsearch_cluster.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---

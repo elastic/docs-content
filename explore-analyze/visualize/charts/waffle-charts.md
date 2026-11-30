@@ -120,8 +120,19 @@ This example uses the **Kibana Sample Data eCommerce** data set. If you haven't 
 
 1. Create a **Waffle** chart using the **Kibana Sample Data eCommerce** {{data-source}}.
 2. Open the layer settings:
-   * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3` Select {icon}`gear` **Settings**/**Layer settings**.
-   * {applies_to}`stack: ga 9.0-9.2` Select {icon}`boxes_horizontal`, then select **Layer settings**.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.3 }
+   Select {icon}`gear` **Settings**/**Layer settings**.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.2
+   Select {icon}`boxes_horizontal`, then select **Layer settings**.
+   :::
+   ::::
+
 3. Select **Multiple metrics**, then close the layer settings.
 4. Add two metrics:
    - **Revenue earned**: Set to `Sum` of `taxful_total_price`. Name it "Revenue earned" and assign a green color.
@@ -306,8 +317,17 @@ Waffle charts do not have configurable style settings. The chart automatically d
 **Width**
 :   Control the width of the legend panel. Select **Auto**, **Small**, **Medium**, **Large**, or **Extra large**. **Auto** sizes the legend to fit its labels, and the other options set a fixed width. The default and available options depend on your environment:
 
-    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **Auto** is the default.
-    - {applies_to}`stack: ga 9.0-9.5` **Medium** is the default. **Auto** is available in the interface only for charts whose width is already set to **Auto**, for example charts created with the API, or charts created before 8.3 that had no width set.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.6+ }
+    **Auto** is the default.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.5
+    **Medium** is the default. **Auto** is available in the interface only for charts whose width is already set to **Auto**, for example charts created with the API, or charts created before 8.3 that had no width set.
+    :::
+    ::::
 
 **Show value**
 :   Toggle whether to display the numeric value alongside each legend entry. This is enabled by default.

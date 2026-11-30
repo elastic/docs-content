@@ -7,8 +7,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-analyze_shards_with-kibana.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-remediate-issues-allocation-explain-API.html
 applies_to:
-  deployment:
-    ess: all
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ech
 products:
   - id: cloud-hosted
 ---

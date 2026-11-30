@@ -57,7 +57,7 @@ The {{synthetics-app}} is designed for active synthetic checks against user-defi
 The Synthetics UI shows:
 
 * Monitors you create and manage in the [Synthetics UI](/solutions/observability/synthetics/create-monitors-ui.md) or a [Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md).
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Monitors that [{{heartbeat}}](beats://reference/heartbeat/index.md) or {{agent}} runs, including autodiscovered ones, as read-only entries. You create and edit these in the {{heartbeat}} configuration or the {{agent}} policy. Refer to [Autodiscovered monitors](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-autodiscovered-monitors) for what appears and what you can do with it.
+* {applies_to}`stack: ga serverless, ga 9.6+` Monitors that [{{heartbeat}}](beats://reference/heartbeat/index.md) or {{agent}} runs, including autodiscovered ones, as read-only entries. You create and edit these in the {{heartbeat}} configuration or the {{agent}} policy. Refer to [Autodiscovered monitors](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-autodiscovered-monitors) for what appears and what you can do with it.
 
 The Synthetics UI has no mechanism of its own for dynamic autodiscovery of infrastructure targets, and it is not designed to ingest or display the high volume of short-lived monitor results that infrastructure monitoring typically produces.
 
@@ -66,7 +66,7 @@ For infrastructure or {{k8s}} uptime monitoring, use one of the following approa
 * **[{{heartbeat}}](beats://reference/heartbeat/index.md) with autodiscovery**: Run {{heartbeat}} on your infrastructure and use [autodiscovery](beats://reference/heartbeat/configuration-autodiscover.md) to dynamically monitor hosts and pods. Autodiscovery results appear in:
 
     * {applies_to}`serverless: unavailable` The [{{uptime-app}}](/solutions/observability/uptime/index.md).
-    * {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The {{synthetics-app}}, as read-only entries, when the monitor writes to `synthetics-*`.
+    * {applies_to}`stack: ga serverless, ga 9.6+` The {{synthetics-app}}, as read-only entries, when the monitor writes to `synthetics-*`.
 
 * **{{agent}} with the Uptime Monitors integration**: Deploy a standalone {{agent}} and configure the Uptime Monitors ({{heartbeat}}) integration to collect availability data from your infrastructure. The {{uptime-app}} is deprecated as of 8.15 and is not available in {{serverless-full}}.
 
@@ -75,7 +75,7 @@ For infrastructure or {{k8s}} uptime monitoring, use one of the following approa
 When a {{private-location}} can't keep up with its monitors, you can:
 
 * **Add resources to the agent**: Raise the concurrency limits of the {{agent}} and allocate more CPU and RAM to it. Refer to [Scaling {{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scaling).
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` **Add agents to the location**: Use a scalable {{private-location}} to spread its monitors across several {{agents}} that share one agent policy. Scalable locations also move monitors to healthy agents when an agent fails. Refer to [Scale a {{private-location}} across multiple {{agents}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable).
+* {applies_to}`stack: ga serverless, ga 9.6+` **Add agents to the location**: Use a scalable {{private-location}} to spread its monitors across several {{agents}} that share one agent policy. Scalable locations also move monitors to healthy agents when an agent fails. Refer to [Scale a {{private-location}} across multiple {{agents}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable).
 * **Split the location**: Create more {{private-location}}s, each with its own agent policy, and move some of the monitors to them. Splitting is the recommended approach when a location reaches the limits described in [Known limitations on vertical scaling](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#known-limitations-on-vertical-scaling), such as the number of monitors a single location supports.
 
 ## Manage large numbers of Synthetic monitors with tags [synthetics-tagging]

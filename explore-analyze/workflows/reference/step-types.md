@@ -20,18 +20,18 @@ Every step type available for Elastic Workflows, ordered alphabetically. Use thi
 | Step type | Category | What it does |
 |---|---|---|
 | [`ai.agent`](/explore-analyze/workflows/steps/ai-steps.md#ai-agent) | AI | Invoke an {{agent-builder}} agent as a step. |
-| [`ai.attachment.add`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-add) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | AI | Add an attachment to an {{agent-builder}} conversation. |
-| [`ai.attachment.delete`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-delete) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | AI | Delete an attachment from an {{agent-builder}} conversation. |
-| [`ai.attachment.list`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-list) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | AI | List the attachments in an {{agent-builder}} conversation. |
-| [`ai.attachment.read`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-read) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | AI | Read the content of an attachment in an {{agent-builder}} conversation. |
-| [`ai.attachment.update`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-update) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | AI | Update an attachment in an {{agent-builder}} conversation. |
+| [`ai.attachment.add`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-add) {applies_to}`stack: ga serverless, ga 9.6+` | AI | Add an attachment to an {{agent-builder}} conversation. |
+| [`ai.attachment.delete`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-delete) {applies_to}`stack: ga serverless, ga 9.6+` | AI | Delete an attachment from an {{agent-builder}} conversation. |
+| [`ai.attachment.list`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-list) {applies_to}`stack: ga serverless, ga 9.6+` | AI | List the attachments in an {{agent-builder}} conversation. |
+| [`ai.attachment.read`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-read) {applies_to}`stack: ga serverless, ga 9.6+` | AI | Read the content of an attachment in an {{agent-builder}} conversation. |
+| [`ai.attachment.update`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-update) {applies_to}`stack: ga serverless, ga 9.6+` | AI | Update an attachment in an {{agent-builder}} conversation. |
 | [`ai.classify`](/explore-analyze/workflows/steps/ai-steps.md#ai-classify) | AI | Classify input into a fixed category set. |
-| [`ai.conversation.metadata.patch`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-metadata-patch) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | AI | Update the metadata of an {{agent-builder}} conversation. |
-| [`ai.conversation.metadata.read`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-metadata-read) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | AI | Read the metadata of an {{agent-builder}} conversation. |
+| [`ai.conversation.metadata.patch`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-metadata-patch) {applies_to}`stack: ga serverless, ga 9.6+` | AI | Update the metadata of an {{agent-builder}} conversation. |
+| [`ai.conversation.metadata.read`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-metadata-read) {applies_to}`stack: ga serverless, ga 9.6+` | AI | Read the metadata of an {{agent-builder}} conversation. |
 | [`ai.prompt`](/explore-analyze/workflows/steps/ai-steps.md#ai-prompt) | AI | Prompt a model, optionally with structured output. |
 | [`ai.summarize`](/explore-analyze/workflows/steps/ai-steps.md#ai-summarize) | AI | Summarize content with an LLM. |
 | [`cases.addAlerts`](/explore-analyze/workflows/steps/cases.md#cases-addalerts) | Cases | Attach detection alerts to a case. |
-| [`cases.addAttachments`](/explore-analyze/workflows/steps/cases.md#cases-addattachments) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Cases | Attach several attachment types to a case in one request. |
+| [`cases.addAttachments`](/explore-analyze/workflows/steps/cases.md#cases-addattachments) {applies_to}`stack: ga serverless, ga 9.5+` | Cases | Attach several attachment types to a case in one request. |
 | [`cases.addComment`](/explore-analyze/workflows/steps/cases.md#cases-addcomment) | Cases | Add a comment to a case. |
 | [`cases.addEvents`](/explore-analyze/workflows/steps/cases.md#cases-addevents) | Cases | Attach events to a case. |
 | [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables) | Cases | Add observables (IPs, hashes, domains) to a case. |
@@ -81,7 +81,7 @@ Every step type available for Elastic Workflows, ordered alphabetically. Use thi
 | [`elasticsearch.request`](/explore-analyze/workflows/steps/elasticsearch.md#generic-request-actions) | {{es}} | Generic {{es}} API escape hatch. |
 | [`elasticsearch.search`](/explore-analyze/workflows/steps/elasticsearch.md#named-actions) | {{es}} | Run a search. |
 | [`elasticsearch.update`](/explore-analyze/workflows/steps/elasticsearch.md#named-actions) | {{es}} | Update one document. |
-| [`entityStore.updateAssetCriticality`](/explore-analyze/workflows/steps/entity-store.md#entitystore-updateassetcriticality) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` | Entity store | Set or remove an entity's asset criticality, and optionally recalculate its risk score. |
+| [`entityStore.updateAssetCriticality`](/explore-analyze/workflows/steps/entity-store.md#entitystore-updateassetcriticality) {applies_to}`stack: preview serverless, preview 9.5+` | Entity store | Set or remove an entity's asset criticality, and optionally recalculate its risk score. |
 | [`foreach`](/explore-analyze/workflows/steps/foreach.md) | Flow control | Iterate over a collection. |
 | [`http`](/explore-analyze/workflows/steps/external-systems-apps.md#http-actions) | HTTP and console | Call any external HTTP API. |
 | [`if`](/explore-analyze/workflows/steps/if.md) | Flow control | Conditional branching. |
@@ -93,18 +93,18 @@ Every step type available for Elastic Workflows, ordered alphabetically. Use thi
 | [`kibana.streams.list`](/explore-analyze/workflows/steps/streams.md#kibana-streams-list) | Streams (tech preview) | List available streams. |
 | [`loop.break`](/explore-analyze/workflows/steps/loop-break.md) | Flow control | Exit the innermost loop. |
 | [`loop.continue`](/explore-analyze/workflows/steps/loop-continue.md) | Flow control | Skip to the next iteration. |
-| [`parallel`](/explore-analyze/workflows/steps/parallel.md) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` | Flow control | Run branches concurrently and collect a per-branch result. |
+| [`parallel`](/explore-analyze/workflows/steps/parallel.md) {applies_to}`stack: preview serverless, preview 9.5+` | Flow control | Run branches concurrently and collect a per-branch result. |
 | [`security.assignAlert`](/explore-analyze/workflows/steps/alert-triage.md#security-assignalert) | Security | Assign or unassign users on one or more alerts. |
 | [`security.assignAttack`](/explore-analyze/workflows/steps/attack-triage.md#security-assignattack) | Security | Assign or unassign users on one or more attacks. |
-| [`security.disableRule`](/explore-analyze/workflows/steps/detection-rules.md#security-disablerule) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Security | Disable one or more detection rules by rule-ID list or KQL query, with partial-failure reporting. |
-| [`security.enableRule`](/explore-analyze/workflows/steps/detection-rules.md#security-enablerule) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Security | Enable one or more detection rules by rule-ID list or KQL query, with partial-failure reporting. |
+| [`security.disableRule`](/explore-analyze/workflows/steps/detection-rules.md#security-disablerule) {applies_to}`stack: ga serverless, ga 9.5+` | Security | Disable one or more detection rules by rule-ID list or KQL query, with partial-failure reporting. |
+| [`security.enableRule`](/explore-analyze/workflows/steps/detection-rules.md#security-enablerule) {applies_to}`stack: ga serverless, ga 9.5+` | Security | Enable one or more detection rules by rule-ID list or KQL query, with partial-failure reporting. |
 | [`security.setAlertStatus`](/explore-analyze/workflows/steps/alert-triage.md#security-setalertstatus) | Security | Set alert status: `open`, `acknowledged`, or `closed`. |
 | [`security.setAlertTags`](/explore-analyze/workflows/steps/alert-triage.md#security-setalerttags) | Security | Add or remove tags on one or more alerts. |
 | [`security.setAttackStatus`](/explore-analyze/workflows/steps/attack-triage.md#security-setattackstatus) | Security | Set attack status: `open`, `acknowledged`, or `closed`. |
 | [`security.setAttackTags`](/explore-analyze/workflows/steps/attack-triage.md#security-setattacktags) | Security | Add or remove tags on one or more attacks. |
 | [`switch`](/explore-analyze/workflows/steps/switch.md) | Flow control | Multi-way dispatch. |
 | [`wait`](/explore-analyze/workflows/steps/wait.md) | Flow control | Pause for a fixed duration. |
-| [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` | Flow control | Pause for approve/reject (human-in-the-loop). |
+| [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview serverless, preview 9.5+` | Flow control | Pause for approve/reject (human-in-the-loop). |
 | [`waitForInput`](/explore-analyze/workflows/steps/wait-for-input.md) | Flow control | Pause for human input (human-in-the-loop). |
 | [`while`](/explore-analyze/workflows/steps/while.md) | Flow control | Loop while a condition holds. |
 | [`workflow.execute`](/explore-analyze/workflows/steps/composition.md#workflow-execute) | Composition (tech preview) | Run a child workflow synchronously. |

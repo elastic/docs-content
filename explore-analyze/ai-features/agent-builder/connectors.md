@@ -24,7 +24,7 @@ The connectors library is hidden until you turn on the `agentBuilder:experimenta
 
 {{agent-builder}} connectors use the underlying {{kib}} [Stack connectors](/deploy-manage/manage-connectors.md) framework to store credentials securely and manage integrations. They're different from [Generative AI connectors](/explore-analyze/ai-features/llm-guides/llm-connectors.md), which only configure external LLM providers.
 
-{applies_to}`stack: deprecated 9.5+` {applies_to}`serverless: deprecated` Generative AI connectors are deprecated. This deprecation doesn't affect {{agent-builder}} connectors.
+{applies_to}`stack: deprecated serverless, deprecated 9.5+` Generative AI connectors are deprecated. This deprecation doesn't affect {{agent-builder}} connectors.
 
 You manage connectors per {{kib}} space from **Manage components** → **Connectors**. For the available connector types, refer to [Data and context sources connectors](kibana://reference/connectors-kibana/data-context-sources-connectors.md). Some connector types in the catalog show a **Technical preview** badge.
 
@@ -32,9 +32,9 @@ You manage connectors per {{kib}} space from **Manage components** → **Connect
 
 When an agent needs to interact with an external system, it reads the schemas of the connectors available to it. It then runs the sub-action it needs through a built-in system tool, `platform.core.execute_connector_sub_action`, and fills in the sub-action's parameters itself. For example, it can look up a Slack channel ID or search AlienVault OTX for threat intelligence.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` An agent can only run the connectors assigned to it. At run time, it uses the built-in [`connector-discovery` skill](builtin-skills-reference.md#agent-builder-connector-discovery-skill) to look up its connectors and load their sub-actions and parameter schemas. **Enable Elastic capabilities** includes this skill. To assign connectors, refer to [Assign connectors to an agent](#assign-connectors-to-an-agent).
+{applies_to}`stack: preview serverless, preview 9.6+` An agent can only run the connectors assigned to it. At run time, it uses the built-in [`connector-discovery` skill](builtin-skills-reference.md#agent-builder-connector-discovery-skill) to look up its connectors and load their sub-actions and parameter schemas. **Enable Elastic capabilities** includes this skill. To assign connectors, refer to [Assign connectors to an agent](#assign-connectors-to-an-agent).
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` Within those connectors, an agent sees only the actions that the connector allows and that aren't marked **Workflow only**. Refer to [Limit a connector's actions](#limit-a-connectors-actions).
+{applies_to}`stack: preview serverless, preview 9.6+` Within those connectors, an agent sees only the actions that the connector allows and that aren't marked **Workflow only**. Refer to [Limit a connector's actions](#limit-a-connectors-actions).
 
 {applies_to}`stack: preview 9.4-9.5` Unlike standalone tools, connectors don't need to be assigned to agents. Any agent can run any connector in the space.
 
@@ -46,12 +46,12 @@ To add a connector to the library:
 2. Click **Create connector**.
 3. Select a connector type from the catalog.
 4. Provide the required configuration.
-5. {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` (Optional) If the form includes **Actions**, select **Custom** to limit which actions the connector can run. Refer to [Limit a connector's actions](#limit-a-connectors-actions).
+5. {applies_to}`stack: preview serverless, preview 9.6+` (Optional) If the form includes **Actions**, select **Custom** to limit which actions the connector can run. Refer to [Limit a connector's actions](#limit-a-connectors-actions).
 6. Click **Save**.
 
 The configured connector appears in the library.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` To let an agent use the connector, [assign it to the agent](#assign-connectors-to-an-agent).
+{applies_to}`stack: preview serverless, preview 9.6+` To let an agent use the connector, [assign it to the agent](#assign-connectors-to-an-agent).
 
 {applies_to}`stack: preview 9.4-9.5` Any agent can use the connector immediately.
 
@@ -149,8 +149,18 @@ An agent that was never assigned connectors can't use any. Check for the followi
 
 - The built-in **Elastic AI Agent**.
 - Agents created with the [Agents API](kibana-api.md#agents-apis) without `connector_ids`.
-- {applies_to}`stack: preview 9.6+` Agents created in 9.4 or 9.5 without a connector list. In those versions, these agents could use any connector.
-- {applies_to}`serverless: preview` Existing agents without a connector list, including agents created before new agents started with an empty list. Previously, these agents could use any connector.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: preview 9.6+
+Agents created in 9.4 or 9.5 without a connector list. In those versions, these agents could use any connector.
+:::
+
+:::{applies-item} serverless: preview
+Existing agents without a connector list, including agents created before new agents started with an empty list. Previously, these agents could use any connector.
+:::
+::::
 
 Also check agents that already had a connector list in 9.5 or on {{serverless-short}}, and assign any connectors they still need. These agents can run only the connectors in their list. Previously, the list limited which connectors an agent could discover, not which ones it could run.
 

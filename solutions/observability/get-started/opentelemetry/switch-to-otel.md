@@ -3,8 +3,8 @@ navigation_title: Switch to OpenTelemetry
 description: Migrate from classic Elastic APM agents or Beats-based data collection to Elastic OpenTelemetry.
 applies_to:
   stack:
-  serverless:
-    observability:
+    version: '<9.0+, serverless'
+    project: 'observability, security'
   product:
     edot_collector: ga
 products:
@@ -56,7 +56,7 @@ Not every feature from the classic stack is available with {{edot}} yet. Review 
 | Breakdown metrics | Not available | The **Time spent by span type** chart on the transaction views doesn't populate. |
 | Managed tail-based sampling | Not available | {applies_to}`edot_collector: preview 9.2+` You can run TBS in a self-managed {{agent}} in OTel mode or any OTel-compatible Collector, with reduced metric accuracy, service map coverage, and SLO precision. Refer to [Limitations](opentelemetry://reference/compatibility/limitations.md#tail-based-sampling-tbs). |
 | Language runtime metrics | Available with changes | Metric names and attributes change. Existing dashboards built on classic metric names need updates. |
-| Central and dynamic configuration | Partial {applies_to}`stack: preview 9.1+` {applies_to}`serverless: unavailable` | [Central configuration](opentelemetry://reference/central-configuration.md) manages a limited set of EDOT SDK settings from {{kib}} and propagates changes at runtime through OpAMP. EDOT .NET applies changes at startup. Settings from classic {{apm-agent}} central configuration don't carry over. |
+| Central and dynamic configuration | Partial {applies_to}`stack: unavailable serverless, preview 9.1+` | [Central configuration](opentelemetry://reference/central-configuration.md) manages a limited set of EDOT SDK settings from {{kib}} and propagates changes at runtime through OpAMP. EDOT .NET applies changes at startup. Settings from classic {{apm-agent}} central configuration don't carry over. |
 | Centralized log parsing using ingest pipelines | Not available | Process logs in the Collector instead. Refer to [Limitations](opentelemetry://reference/compatibility/limitations.md#centralized-parsing-and-processing-of-data). |
 | Agent health and overhead metrics | Not available | Metrics such as `agent.events.*` have no equivalent. |
 
@@ -127,9 +127,21 @@ For detailed configuration mappings, refer to [your language's migration guide](
 
 Classic {{product.apm}} agents send data directly to {{apm-server}}. EDOT SDKs use OTLP and must send data to one of these endpoints:
 
-- **{{serverless-full}}**: Set `OTEL_EXPORTER_OTLP_ENDPOINT` to the Managed OTLP endpoint for your {{serverless-short}} project. You can copy the endpoint and generate a pre-configured API key from your project's **Add data** wizard. Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for details.
-- **{{ech}}**: Set `OTEL_EXPORTER_OTLP_ENDPOINT` to the Managed OTLP endpoint for your deployment (requires version 9.0 or later). {{agent}} is not required for application telemetry. You can copy the endpoint from the **Application endpoints, cluster and component IDs** section of your deployment in the {{ecloud}} Console. Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for details.
-- **Self-managed, ECE, or ECK**: Deploy {{agent}} in OTel mode as a [gateway](elastic-agent://reference/edot-collector/modes.md), then set `OTEL_EXPORTER_OTLP_ENDPOINT` to the gateway's OTLP receiver address.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: { version: serverless, project: 'observability, security' }
+Set `OTEL_EXPORTER_OTLP_ENDPOINT` to the Managed OTLP endpoint for your {{serverless-short}} project. You can copy the endpoint and generate a pre-configured API key from your project's **Add data** wizard. Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for details.
+:::
+
+:::{applies-item} stack: { version: 9.0+, deployment: ech }
+Set `OTEL_EXPORTER_OTLP_ENDPOINT` to the Managed OTLP endpoint for your deployment (requires version 9.0 or later). {{agent}} is not required for application telemetry. You can copy the endpoint from the **Application endpoints, cluster and component IDs** section of your deployment in the {{ecloud}} Console. Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for details.
+:::
+
+:::{applies-item} stack: { version: '<9.0+', deployment: 'self, ece, eck' }
+Deploy {{agent}} in OTel mode as a [gateway](elastic-agent://reference/edot-collector/modes.md), then set `OTEL_EXPORTER_OTLP_ENDPOINT` to the gateway's OTLP receiver address.
+:::
+::::
 
 :::{important}
 Direct {{apm-server}} ingestion of OTel-native data from EDOT SDKs is not supported. EDOT SDKs work only when sending data through {{agent}} in OTel mode or the {{motlp}}.
@@ -159,7 +171,7 @@ What this means in practice:
 
 For a practical reference on the {{agent}} OTel architecture, the Beat receiver rollout across versions, and the collector type comparison, refer to [{{agent}} as an OpenTelemetry Collector](/reference/fleet/elastic-agent-as-otel-collector.md).
 
-{applies_to}`stack: preview 9.2+` {applies_to}`serverless: preview` For OTel-native collection through {{agent}} integrations, refer to [Collect OpenTelemetry data with {{agent}} integrations](/reference/fleet/otel-integrations.md).
+{applies_to}`stack: preview serverless, preview 9.2+` For OTel-native collection through {{agent}} integrations, refer to [Collect OpenTelemetry data with {{agent}} integrations](/reference/fleet/otel-integrations.md).
 
 ### If you use {{beats}} directly [switch-to-otel-beats]
 

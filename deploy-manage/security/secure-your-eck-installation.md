@@ -1,7 +1,7 @@
 ---
 navigation_title: "{{eck}}"
 applies_to:
-  deployment:
+  orchestration:
     eck: ga
 products:
   - id: cloud-kubernetes

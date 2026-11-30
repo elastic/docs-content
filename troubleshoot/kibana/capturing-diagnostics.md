@@ -3,11 +3,9 @@ navigation_title: Diagnostics
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/kibana-diagnostic.html
 applies_to:
-  deployment:
-    ess: all
-    ece: all
-    self: all
-    eck: all
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ech, ece, eck, self
 products:
   - id: kibana
 ---
@@ -36,8 +34,17 @@ See this [this video](https://www.youtube.com/watch?v=t0J32qBKlIU) for a walkthr
 
 The Support Diagnostic tool is included out-of-the-box as a sub-library in:
 
-* {{ece}} - Find the tool under **{{ece}}** → **Deployment** → **Operations** → **Prepare Bundle** → **{{kib}}**.
-* {{eck}} - Run the tool with [`eck-diagnostics`](/troubleshoot/deployments/cloud-on-k8s/run-eck-diagnostics.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ece: '' }
+Find the tool under **{{ece}}** → **Deployment** → **Operations** → **Prepare Bundle** → **{{kib}}**.
+:::
+
+:::{applies-item} { eck: '' }
+Run the tool with [`eck-diagnostics`](/troubleshoot/deployments/cloud-on-k8s/run-eck-diagnostics.md).
+:::
+::::
 
 You can also get the latest version of the tool by downloading the `diagnostics-X.X.X-dist.zip` file from [the `support-diagnostic` repo](https://github.com/elastic/support-diagnostics/releases/latest).
 

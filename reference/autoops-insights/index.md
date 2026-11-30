@@ -2,11 +2,11 @@
 navigation_title: AutoOps insights
 description: Reference for AutoOps insights, grouped by the component they monitor. Find what each insight detects, its severity and scope, and example recommendations.
 applies_to:
-  deployment:
+  orchestration:
     ech: ga
-    self: ga
     ece: ga
     eck: ga
+    self: ga
 products:
   - id: cloud-hosted
   - id: cloud-enterprise

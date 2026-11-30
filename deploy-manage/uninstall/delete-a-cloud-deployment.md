@@ -8,11 +8,11 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-restore-deployment.html
   - https://www.elastic.co/guide/en/cloud/current/ec-billing-stop.html
 applies_to:
-  deployment:
-    ess:
+  orchestration:
+    ech:
     ece:
     eck:
-  serverless:
+    serverless:
 products:
   - id: cloud-enterprise
   - id: cloud-hosted

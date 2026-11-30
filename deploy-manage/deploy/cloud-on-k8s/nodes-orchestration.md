@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-orchestration.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -201,7 +201,8 @@ For a complete list of available predicates, their meaning, and example usage, r
 ## Cluster Rolling Restart [cluster-rolling-restart]
 
 ```{applies_to}
-eck: ga 3.4.0
+orchestration:
+  eck: ga 3.4.0
 ```
 
 You can trigger a graceful rolling restart of an {{es}} cluster without changing the cluster spec. The operator reuses the same rolling upgrade path: it uses the {{es}} node shutdown API, respects the same [ECK upgrade predicates](cloud-on-k8s://reference/upgrade-predicates.md), and restarts one node at a time.
@@ -251,7 +252,8 @@ spec:
 ## Restart allocation delay [restart-allocation-delay]
 
 ```{applies_to}
-eck: ga 3.4.0
+orchestration:
+  eck: ga 3.4.0
 ```
 
 The `eck.k8s.elastic.co/restart-allocation-delay` annotation controls the `allocation_delay` parameter passed to the {{es}} node shutdown API when nodes are taken offline. Any value set on this annotation is used during both upgrades and custom triggered [rolling restarts](#cluster-rolling-restart).

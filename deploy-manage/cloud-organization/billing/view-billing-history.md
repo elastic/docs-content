@@ -3,9 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-billing-history.html
   - https://www.elastic.co/guide/en/serverless/current/general-billing-history.html
 applies_to:
-  deployment:
-    ess: all
-  serverless: all
+  orchestration:
+    ecloud:
 products:
   - id: cloud-hosted
   - id: cloud-serverless

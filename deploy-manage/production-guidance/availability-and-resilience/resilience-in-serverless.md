@@ -1,7 +1,8 @@
 ---
 navigation_title: Resilience in Serverless
 applies_to:
-  serverless:
+  orchestration:
+    serverless:
 products:
   - id: cloud-serverless
 ---

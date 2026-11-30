@@ -43,7 +43,7 @@ When you save, all open [tabs](work-with-tabs.md) are saved to the session.
 2. Enter a **Title** for the session.
 3. Optional: Enter a **Description**, and add [**Tags**](../find-and-organize/tags.md).
 4. Optional: If the session's data has a time field, turn on **Store time with Discover session** to save the current time filter and refresh interval with it.
-5. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5` Optional: When you save a new session, use **Add to dashboard** to also add the session as a panel on a dashboard. Select **New** to create a dashboard, **Existing** to select one, or **None** to skip. The session is saved to the library in all cases.
+5. {applies_to}`stack: ga serverless, ga 9.5+` Optional: When you save a new session, use **Add to dashboard** to also add the session as a panel on a dashboard. Select **New** to create a dashboard, **Existing** to select one, or **None** to skip. The session is saved to the library in all cases.
 6. Select **Save**.
 
 **Result:** The session is saved and appears in the **Open Discover session** flyout. To reload it later, refer to [Open a saved Discover session](#open-discover-session).
@@ -55,8 +55,8 @@ A Discover session stores the following elements for each of its tabs:
 - The {{data-source}}
 - If you turned on **Store time with Discover session**, the selected time filter and refresh interval
 - The current view of **Discover**, including the document table layout, the chart, and any {{esql}} [variable controls](esql-variable-controls.md)
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The **JSON** view of the document table, including how each tree is displayed. Refer to [View documents as JSON](document-explorer.md#document-explorer-view-mode).
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` The {icon}`bolt` **Fast mode** setting in {{esql}} mode. Refer to [Use Fast mode](/explore-analyze/query-filter/languages/esql-kibana.md#esql-kibana-fast-mode-toggle).
+- {applies_to}`stack: ga serverless, ga 9.6+` The **JSON** view of the document table, including how each tree is displayed. Refer to [View documents as JSON](document-explorer.md#document-explorer-view-mode).
+- {applies_to}`stack: preview serverless, preview 9.6+` The {icon}`bolt` **Fast mode** setting in {{esql}} mode. Refer to [Use Fast mode](/explore-analyze/query-filter/languages/esql-kibana.md#esql-kibana-fast-mode-toggle).
 
 To work with the tabs of a session, refer to [Run multiple explorations with tabs in Discover](work-with-tabs.md).
 
@@ -99,7 +99,7 @@ To start a new session from an existing one, save a copy under a new title. The 
 1. In **Discover**, open the Discover session that you want to duplicate.
 2. In the application menu, from the menu next to **Save**, select **Save as**. The **Save Discover session** dialog opens.
 3. Enter a **Title** for the new session, and optionally a **Description** and [**Tags**](../find-and-organize/tags.md).
-4. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5` Optional: In **Add to dashboard**, decide whether to also add the session as a panel on a dashboard. Select **New** to create a dashboard, **Existing** to select one, or **None** to skip. The session is saved to the library in all cases.
+4. {applies_to}`stack: ga serverless, ga 9.5+` Optional: In **Add to dashboard**, decide whether to also add the session as a panel on a dashboard. Select **New** to create a dashboard, **Existing** to select one, or **None** to skip. The session is saved to the library in all cases.
 5. Select **Save**.
 :::
 
@@ -120,7 +120,7 @@ To start a new session from an existing one, save a copy under a new title. The 
 
 - [Use Discover sessions in dashboards](use-sessions-in-dashboards.md): Add the session, its chart, or its table to a dashboard.
 - [Export results and sessions from Discover](export-discover-session.md): Take the results or the session definition elsewhere.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` [Discover sessions API reference]({{kib-apis}}group/endpoint-discover-sessions): Create, update, and deploy sessions from code.
+- {applies_to}`stack: ga serverless, ga 9.6+` [Discover sessions API reference]({{kib-apis}}group/endpoint-discover-sessions): Create, update, and deploy sessions from code.
 
 ## Related pages [save-open-search-related]
 

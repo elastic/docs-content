@@ -3,7 +3,7 @@ navigation_title: Increase max number of threads
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/max-number-of-threads.html
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: elasticsearch

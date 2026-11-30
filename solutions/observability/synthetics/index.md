@@ -18,7 +18,7 @@ Use the Synthetics UI to view results from monitors you create and manage direct
 ::::{important}
 The {{synthetics-app}} runs active checks against URLs and user journeys. It does not discover infrastructure or {{k8s}} targets on its own.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The Synthetics UI lists monitors that {{heartbeat}} or {{agent}} runs, including autodiscovered ones, as read-only entries. Refer to [Autodiscovered monitors](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-autodiscovered-monitors) for more information.
+{applies_to}`stack: ga serverless, ga 9.6+` The Synthetics UI lists monitors that {{heartbeat}} or {{agent}} runs, including autodiscovered ones, as read-only entries. Refer to [Autodiscovered monitors](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-autodiscovered-monitors) for more information.
 
 For infrastructure or {{k8s}} uptime monitoring, refer to [monitoring infrastructure and {{k8s}}](/solutions/observability/synthetics/scale-architect-synthetics-deployment.md#synthetics-no-autodiscovery-for-k8s-infra).
 ::::

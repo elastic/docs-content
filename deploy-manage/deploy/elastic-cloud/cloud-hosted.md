@@ -5,8 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-faq-getting-started.html
   - https://www.elastic.co/guide/en/cloud/current/ec-about.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
 products:
   - id: cloud-hosted
 ---

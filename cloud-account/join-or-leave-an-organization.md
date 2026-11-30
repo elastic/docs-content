@@ -3,9 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-invite-users.html
   - https://www.elastic.co/guide/en/serverless/current/general-manage-organization.html
 applies_to:
-  serverless: ga
-  deployment:
-    ess: ga
+  orchestration:
+    ecloud: ga
 products:
   - id: cloud-hosted
   - id: cloud-serverless

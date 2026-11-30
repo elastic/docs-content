@@ -2,8 +2,9 @@
 navigation_title: Hosts and VMs
 description: Learn how to set up Elastic Agent and EDOT SDKs to collect host metrics, logs, and application traces.
 applies_to:
-  deployment:
-    self: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: self
 products:
   - id: observability
   - id: edot-collector

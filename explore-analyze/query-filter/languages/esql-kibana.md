@@ -35,15 +35,15 @@ Editor support varies by area. Some areas use the {{esql}} editor described on t
 | [Dashboards and visualizations](/explore-analyze/visualize/esorql.md) | Create visualization panels and interactive controls | {{esql}} editor |
 | [{{alerting-v2-system}}](/explore-analyze/alerting/esql/rules/create-esql-rule.md) | Create alerting rules based on {{esql}} queries | Rule form or YAML editor |
 | [{{alerting-v2-system}}](/explore-analyze/alerting/esql/system-overview.md) {applies_to}`observability: ga` {applies_to}`stack: ga 9.6+` | Build and preview rules with separate base, alert, and recovery queries | Task-specific editor and YAML editor |
-| [Maps](/explore-analyze/visualize/maps.md) {applies_to}`serverless: beta` {applies_to}`stack: beta` | Create map layers from {{esql}} queries | {{esql}} editor |
+| [Maps](/explore-analyze/visualize/maps.md) {applies_to}`stack: beta serverless, beta <9.0+` | Create map layers from {{esql}} queries | {{esql}} editor |
 | [Data Visualizer](/explore-analyze/machine-learning/machine-learning-in-kibana.md) | Explore field statistics from query results | {{esql}} editor |
 | [{{agent-builder}}](/explore-analyze/ai-features/agent-builder/tools/esql-tools.md) | Create custom tools that run parameterized queries | Task-specific editor |
-| [Streams](/solutions/observability/streams/streams.md) {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` | Define query streams | Task-specific editor |
+| [Streams](/solutions/observability/streams/streams.md) {applies_to}`stack: preview serverless, preview 9.4+` | Define query streams | Task-specific editor |
 | [Elastic {{observability}} solution](/solutions/observability.md) | Explore [logs](/solutions/observability/logs/discover-logs.md), [traces](/solutions/observability/apm/discover-traces.md), and [metrics](/solutions/observability/infra-and-hosts/discover-metrics.md) | {{esql}} editor |
 | [{{elastic-sec}} solution](/solutions/security/esql-for-security.md) | Hunt threats, create detection rules, and investigate events | {{esql}} editor |
 | [Dev Tools Console](/explore-analyze/query-filter/tools/console.md) | Run queries through the [{{esql}} REST API](elasticsearch://reference/query-languages/esql/esql-rest.md) | Embedded in the Console editor |
 | [Workflows](/explore-analyze/workflows/steps/elasticsearch.md) | Run queries with the `elasticsearch.esql.query` action | Embedded in the YAML editor |
-| [Vega visualizations](/explore-analyze/visualize/custom-visualizations-with-vega.md#vega-esql-queries) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Use a query as a visualization data source | Embedded in the specification editor |
+| [Vega visualizations](/explore-analyze/visualize/custom-visualizations-with-vega.md#vega-esql-queries) {applies_to}`stack: ga serverless, ga 9.4+` | Use a query as a visualization data source | Embedded in the specification editor |
 
 
 ## Write queries with the {{esql}} editor [esql-kibana-get-started]
@@ -55,7 +55,7 @@ After any [`SET` statements](#esql-kibana-set), every {{esql}} query starts with
 
 - [`FROM`](elasticsearch://reference/query-languages/esql/commands/source-commands.md#esql-from) allows you to define the data sources to query by specifying data streams, [{{esql}} views](elasticsearch://reference/query-languages/esql/esql-views.md), indices, or aliases.
 - [`TS`](elasticsearch://reference/query-languages/esql/commands/ts.md) is optimized for querying time series data streams.
-- {applies_to}`serverless: ga` {applies_to}`stack: preview =9.4, ga 9.5+` [`PROMQL`](elasticsearch://reference/query-languages/esql/commands/promql.md) queries time series data through the {{esql}} editor using [Prometheus Query Language (PromQL)](https://prometheus.io/docs/prometheus/latest/querying/basics/) syntax.
+- {applies_to}`stack: ga serverless, ga 9.5+, preview =9.4` [`PROMQL`](elasticsearch://reference/query-languages/esql/commands/promql.md) queries time series data through the {{esql}} editor using [Prometheus Query Language (PromQL)](https://prometheus.io/docs/prometheus/latest/querying/basics/) syntax.
 
 You can then chain one or more [processing commands](elasticsearch://reference/query-languages/esql/esql-commands.md#esql-processing-commands) using pipe (`|`) characters. For example, [`WHERE`](elasticsearch://reference/query-languages/esql/commands/processing-commands.md#esql-where) filters rows and [`STATS`](elasticsearch://reference/query-languages/esql/commands/processing-commands.md#esql-stats-by) aggregates data:
 
@@ -91,7 +91,7 @@ The {{esql}} editor includes several built-in tools to help you write queries ef
 :screenshot:
 :::
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` In **Discover**, the editor includes interactive browsers for selecting data sources and field names from the autocomplete menu. Refer to [](/explore-analyze/discover/browse-esql-sources.md) for details.
+{applies_to}`stack: ga serverless, ga 9.4+` In **Discover**, the editor includes interactive browsers for selecting data sources and field names from the autocomplete menu. Refer to [](/explore-analyze/discover/browse-esql-sources.md) for details.
 
 #### Query formatting [_make_your_query_readable]
 
@@ -117,8 +117,8 @@ After running a query, the editor's footer displays statistics about the last ru
 |--------------------|---------------------|-----------------------------|-----------------------|
 | {kbd}`cmd+enter`   | {kbd}`ctrl+enter`   | Run a query                 |                       |
 | {kbd}`cmd+/`       | {kbd}`ctrl+/`       | Comment or uncomment the current line or selected lines |                       |
-| {kbd}`cmd+i`       | {kbd}`ctrl+i`       | [Prettify query](#_make_your_query_readable) | {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` |
-| {kbd}`cmd+j`       | {kbd}`ctrl+j`       | [Generate {{esql}} from a `//` comment](#esql-kibana-ai-comment) | {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` |
+| {kbd}`cmd+i`       | {kbd}`ctrl+i`       | [Prettify query](#_make_your_query_readable) | {applies_to}`stack: ga serverless, ga 9.4+` |
+| {kbd}`cmd+j`       | {kbd}`ctrl+j`       | [Generate {{esql}} from a `//` comment](#esql-kibana-ai-comment) | {applies_to}`stack: preview serverless, preview 9.5+` |
 
 :::{tip}
 You can find the list of shortcuts directly from the editor. Look for the ![keyboard](../../images/keyboard.svg "keyboard =2%") icon.
@@ -133,21 +133,39 @@ stack: preview 9.3+
 
 The {{esql}} editor includes a search bar that builds a query from text you enter, so you can filter data without writing the full {{esql}} syntax. How you open it depends on your version:
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` In **Discover** and on dashboards, the search bar is always visible. When you edit a visualization, a map layer, or an alerting rule, the search icon is in the editor footer.
-- {applies_to}`stack: preview 9.3-9.5` Look for the search icon in the editor, which is {icon}`magnify`, or {icon}`magnify_sparkles` when your license includes [AI features](#esql-kibana-ai-assistance). You can also press {kbd}`cmd+k` (Mac) or {kbd}`ctrl+k` (Windows/Linux).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: preview, stack: preview 9.6+ }
+In **Discover** and on dashboards, the search bar is always visible. When you edit a visualization, a map layer, or an alerting rule, the search icon is in the editor footer.
+:::
+
+:::{applies-item} stack: preview 9.3-9.5
+Look for the search icon in the editor, which is {icon}`magnify`, or {icon}`magnify_sparkles` when your license includes [AI features](#esql-kibana-ai-assistance). You can also press {kbd}`cmd+k` (Mac) or {kbd}`ctrl+k` (Windows/Linux).
+:::
+::::
 
 The search bar offers two modes:
 
 - **KQL**: Filter your data with free text or [KQL](elasticsearch://reference/query-languages/kql.md) syntax, as described in this section.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Natural language**: Describe the query you want in plain language and let an AI agent generate it for you. Refer to [Generate a full query from natural language](#esql-kibana-quick-search-nl).
+- {applies_to}`stack: preview serverless, preview 9.5+` **Natural language**: Describe the query you want in plain language and let an AI agent generate it for you. Refer to [Generate a full query from natural language](#esql-kibana-quick-search-nl).
 
 To filter your data with KQL:
 
 1. If the search bar isn't visible, open it ({icon}`magnify` or {icon}`magnify_sparkles`).
 2. Set the data sources to search:
 
-   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Make sure the query in the editor names the data sources, for example `FROM logs-*`. Until the query names a data source, KQL search isn't available.
-   - {applies_to}`stack: preview 9.3-9.5` Select the data sources to search. The list starts with the data sources named in the editor.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: preview, stack: preview 9.6+ }
+   Make sure the query in the editor names the data sources, for example `FROM logs-*`. Until the query names a data source, KQL search isn't available.
+   :::
+
+   :::{applies-item} stack: preview 9.3-9.5
+   Select the data sources to search. The list starts with the data sources named in the editor.
+   :::
+   ::::
 
 3. Enter the text you want to search for as free text or using [KQL](elasticsearch://reference/query-languages/kql.md) syntax.
 4. Submit your search by pressing {kbd}`enter`. The editor replaces the query with a source command for those data sources and a `WHERE KQL()` command that contains the text you entered. The source command is `TS` if the query in the editor starts with `TS`, otherwise `FROM`. Because the editor replaces the whole query, any other commands in it, such as `KEEP`, are removed. The new query is saved to your [query history](#esql-kibana-query-history) so you can restore it later.
@@ -167,7 +185,7 @@ Choose the entry point that matches what you want to do:
 - [**Generate a full query from natural language**](#esql-kibana-quick-search-nl) in the editor's search bar, when you're starting from scratch or want to replace the whole query.
 - [**Generate {{esql}} from a comment**](#esql-kibana-ai-comment) to add or change a single pipe inside the query you're writing.
 - [**Fix query errors with AI**](#esql-kibana-ai-fix) when a query fails validation.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` [**Explain a failed query with AI**](#esql-kibana-ai-explain) in **Discover**, when a query returns an error after you run it.
+- {applies_to}`stack: preview serverless, preview 9.7+` [**Explain a failed query with AI**](#esql-kibana-ai-explain) in **Discover**, when a query returns an error after you run it.
 
 **Requirements**
 
@@ -176,13 +194,22 @@ Choose the entry point that matches what you want to do:
 
 Without an Enterprise license, the AI prompts and actions don't appear, and the editor uses only its standard autocomplete behavior. With a license but no configured model, the comment hints and **Fix with AI** still appear, and using them shows a **No AI connector available.** notification. Natural language mode in the search bar also needs a model. What you see without one depends on your version:
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Natural language mode doesn't appear until you configure a model.
-- {applies_to}`stack: preview =9.5` Natural language mode appears, and selecting it shows a link to set up a connector.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: preview, stack: preview 9.6+ }
+Natural language mode doesn't appear until you configure a model.
+:::
+
+:::{applies-item} stack: preview =9.5
+Natural language mode appears, and selecting it shows a link to set up a connector.
+:::
+::::
 
 The AI agent can also use these sources when it writes a full query in **Natural language** mode or from a comment in an editor that contains only comments, and when you use **Fix with AI**:
 
-* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` [{{esql}} Data Federation datasets](elasticsearch://reference/query-languages/esql/esql-data-federation-datasets.md): The agent uses only the datasets that you have the `read_dataset_metadata`, `manage_dataset`, `manage`, or `all` index privilege on.
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` [{{esql}} views](elasticsearch://reference/query-languages/esql/esql-views.md): You can ask for a view by name and get a query that reads from it. The agent uses only the views that you have the `read_view_metadata`, `manage_view`, `manage`, or `all` index privilege on.
+* {applies_to}`stack: preview serverless, preview 9.6+` [{{esql}} Data Federation datasets](elasticsearch://reference/query-languages/esql/esql-data-federation-datasets.md): The agent uses only the datasets that you have the `read_dataset_metadata`, `manage_dataset`, `manage`, or `all` index privilege on.
+* {applies_to}`stack: preview serverless, preview 9.6+` [{{esql}} views](elasticsearch://reference/query-languages/esql/esql-views.md): You can ask for a view by name and get a query that reads from it. The agent uses only the views that you have the `read_view_metadata`, `manage_view`, `manage`, or `all` index privilege on.
 
 #### Generate a full query from natural language [esql-kibana-quick-search-nl]
 
@@ -292,7 +319,7 @@ stack: ga 9.2
 
 Remote lookup joins are supported in [cross-cluster](elasticsearch://reference/query-languages/esql/esql-cross-clusters.md) and [cross-project](elasticsearch://reference/query-languages/esql/esql-cross-serverless-projects.md) queries. By default, {{esql}} resolves the lookup index on every remote cluster or project in the query, and each one joins against its own local index with that name.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` To join against a lookup index on the local cluster or origin project when that index is missing from one or more clusters or projects in the query, use [`LOOKUP JOIN` coordinator mode](elasticsearch://reference/query-languages/esql/esql-lookup-join.md#coordinator-mode).
+{applies_to}`stack: preview serverless, preview 9.6+` To join against a lookup index on the local cluster or origin project when that index is missing from one or more clusters or projects in the query, use [`LOOKUP JOIN` coordinator mode](elasticsearch://reference/query-languages/esql/esql-lookup-join.md#coordinator-mode).
 
 
 #### ENRICH command and enrich policies [esql-kibana-enrich]
@@ -371,7 +398,7 @@ Avoid `SET time_zone` in **Discover**, dashboards, and **Maps**. `SET time_zone`
 {{esql}} variables help you add interactive controls to your queries and make them more dynamic.
 
 They're available for:
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.2+` [Discover queries](/explore-analyze/discover/esql-variable-controls.md)
+* {applies_to}`stack: preview serverless, preview 9.2+` [Discover queries](/explore-analyze/discover/esql-variable-controls.md)
 * [{{esql}} visualizations in dashboards](/explore-analyze/visualize/add-variable-controls.md)
 
 :::{include} ../../_snippets/variable-control-procedure.md
@@ -403,13 +430,24 @@ You can reuse your recent {{esql}} queries. In the {{esql}} editor, select **Sho
 
 You can then: 
 - scroll through your most recent queries
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.2` search for specific queries of your history
+- {applies_to}`stack: ga serverless, ga 9.2+` search for specific queries of your history
 
-:::{note}
+:::::{note}
 The maximum number of queries in the history depends on the version you're using:
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.2+` The query history can keep up to 50 KB of queries, which represents about 200 large queries, or about 300 short queries.
-- {applies_to}`stack: ga 9.0-9.1` The query history keeps your 20 most recent queries.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.2+ }
+The query history can keep up to 50 KB of queries, which represents about 200 large queries, or about 300 short queries.
 :::
+
+:::{applies-item} stack: ga 9.0-9.1
+The query history keeps your 20 most recent queries.
+:::
+::::
+
+:::::
 
 ### Starred queries [esql-kibana-starred-queries]
 
@@ -535,7 +573,7 @@ The first time a query references an unmapped field, the editor shows a warning 
 
 `LOAD` doesn't support every command and field type. For example, it doesn't load subfields of `flattened` fields, and it doesn't work with `PROMQL`. For the full list, refer to [Other restrictions](elasticsearch://reference/query-languages/esql/esql-unmapped-fields.md#esql-unmapped-fields-other-restrictions). Two more details depend on your version:
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5` When querying a [wired stream](/solutions/observability/streams/get-data-in.md#get-data-in-wired) and the editor detects an unknown column error, a **Load unmapped fields** quick fix is available. Select it to apply `SET unmapped_fields = "LOAD";` automatically. Refer to [Query unmapped fields](/solutions/observability/streams/get-data-in.md#streams-wired-streams-discover-unmapped) for wired stream–specific details.
+- {applies_to}`stack: preview serverless, preview 9.5+` When querying a [wired stream](/solutions/observability/streams/get-data-in.md#get-data-in-wired) and the editor detects an unknown column error, a **Load unmapped fields** quick fix is available. Select it to apply `SET unmapped_fields = "LOAD";` automatically. Refer to [Query unmapped fields](/solutions/observability/streams/get-data-in.md#streams-wired-streams-discover-unmapped) for wired stream–specific details.
 - {applies_to}`stack: preview =9.4` `LOAD` doesn't work in queries that use `FORK`, `LOOKUP JOIN`, subqueries, views, or full-text search functions. When querying multiple indices, fields that have a non-keyword type in some indices but are unmapped in others need an explicit cast (for example, `my_field::integer` or `TO_INTEGER(my_field)`) unless referenced in a `KEEP` or `DROP` command.
 
 For a conceptual overview and use cases, refer to [Unmapped fields](elasticsearch://reference/query-languages/esql/esql-unmapped-fields.md).
@@ -575,12 +613,12 @@ Where it applies depends on the context:
 
 - In [**Discover**](/explore-analyze/discover/use-esql.md), in {{esql}} mode, the button is always available, but **Fast mode** applies only to queries that use exactly one `STATS` command.
 - In **Dashboards** or when previewing a dashboard created with [{{agent-builder}}](/explore-analyze/ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md), {icon}`bolt` **Fast mode** can return faster, estimated results for [{{esql}} visualizations](/explore-analyze/visualize/esorql.md), {{esql}}-based Discover sessions, [custom panels](/explore-analyze/visualize/custom-panels.md) that have an {{esql}} query, and {{esql}}-powered [Vega and Vega-Lite panels](/explore-analyze/visualize/custom-visualizations-with-vega.md#vega-esql-queries) that use one `STATS` command. You can turn **Fast mode** on when the dashboard includes at least one {{esql}}-based panel.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Turning **Fast mode** on does not change a map with an {{esql}} layer. To approximate a `STATS` query on the map, use the [SET approximation directive](#esql-kibana-approximation) in the layer query. The option can still appear when that map is an {{esql}}-based panel on the dashboard.
+- {applies_to}`stack: preview serverless, preview 9.6+` Turning **Fast mode** on does not change a map with an {{esql}} layer. To approximate a `STATS` query on the map, use the [SET approximation directive](#esql-kibana-approximation) in the layer query. The option can still appear when that map is an {{esql}}-based panel on the dashboard.
 
 **Fast mode** is preserved when you:
 
 - Save or share a dashboard
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Save and reopen a Discover session. Refer to [Save a Discover session](/explore-analyze/discover/save-open-search.md#_save_a_discover_session).
+- {applies_to}`stack: preview serverless, preview 9.6+` Save and reopen a Discover session. Refer to [Save a Discover session](/explore-analyze/discover/save-open-search.md#_save_a_discover_session).
 
 To override the toggle for a single query, use the [`SET approximation`](#esql-kibana-approximation) directive.
 
@@ -610,7 +648,7 @@ FROM kibana_sample_data_logs
 | LIMIT 5
 ```
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` To get exact results while **Fast mode** is on, prepend `SET approximation=false;` to your query.
+{applies_to}`stack: preview serverless, preview 9.5+` To get exact results while **Fast mode** is on, prepend `SET approximation=false;` to your query.
 
 To tune the sample size or turn off confidence intervals, pass a map. For example:
 
@@ -628,9 +666,9 @@ An approximate query returns your usual `STATS` columns, plus two extra columns 
 - `_approximation_confidence_interval(<column>)`: The range that the exact value is very likely to fall within (with a 90% confidence level). For example, an estimated count of `769` shown with `[759, 779]` means the exact count is very likely between 759 and 779. A narrower range means a more precise estimate. It's empty when no range can be computed, and zero-width (such as `[769, 769]`) when the result is actually exact.
 - `_approximation_certified(<column>)`: Whether the estimate passed the statistical checks behind the confidence interval. `true` means the interval is reliable. `false` means the estimate might still be accurate, but the interval couldn't be fully validated.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` In [**Discover**](/explore-analyze/discover/esql-results.md#esql-kibana-results-table), these appear as additional columns in the results table. 
+{applies_to}`stack: preview serverless, preview 9.5+` In [**Discover**](/explore-analyze/discover/esql-results.md#esql-kibana-results-table), these appear as additional columns in the results table.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` A {icon}`bolt` badge shows when {{es}} applied approximation, so you can tell estimates from exact results. In Discover, the badge appears next to the chart actions and in the table toolbar. On a dashboard, it appears in the header of each panel that ran an approximate query. Hover over the badge to see why the results are approximate. If {{es}} still [returns exact results](#approximation-fast-mode), such as when the time range matches few documents, no badge appears.
+{applies_to}`stack: preview serverless, preview 9.6+` A {icon}`bolt` badge shows when {{es}} applied approximation, so you can tell estimates from exact results. In Discover, the badge appears next to the chart actions and in the table toolbar. On a dashboard, it appears in the header of each panel that ran an approximate query. Hover over the badge to see why the results are approximate. If {{es}} still [returns exact results](#approximation-fast-mode), such as when the time range matches few documents, no badge appears.
 
 :::{image} /explore-analyze/images/kibana-esql-approximation-badge.png
 :alt: A dashboard panel with the bolt badge in its header and the tooltip that says the panel shows approximate results
@@ -648,5 +686,5 @@ For more details, refer to [Approximate `STATS` queries](elasticsearch://referen
 - [{{esql}} for {{elastic-sec}}](/solutions/security/esql-for-security.md): Use cases and examples for threat hunting and detection rules.
 - [{{esql}} visualizations](/explore-analyze/visualize/esorql.md): Create and edit {{esql}}-based visualizations in dashboards.
 - [Add variable controls to dashboards](/explore-analyze/visualize/add-variable-controls.md): Add {{esql}}-powered variable controls to dashboards.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` [Custom Vega visualizations](/explore-analyze/visualize/custom-visualizations-with-vega.md#vega-esql-queries): Use {{esql}} queries as a data source in Vega and Vega-Lite visualizations.
+- {applies_to}`stack: ga serverless, ga 9.4+` [Custom Vega visualizations](/explore-analyze/visualize/custom-visualizations-with-vega.md#vega-esql-queries): Use {{esql}} queries as a data source in Vega and Vega-Lite visualizations.
 - [Optimize {{esql}} query performance](elasticsearch://reference/query-languages/esql/esql-query-performance.md): Techniques for writing fast queries and identifying slow ones.

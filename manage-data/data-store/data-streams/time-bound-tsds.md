@@ -91,7 +91,7 @@ The following {{ilm}} [actions](elasticsearch://reference/elasticsearch/index-li
 
 In addition to time-based routing, {{tsdses}} use dimension-based routing to determine which shard to route data to. Documents with the same dimensions are routed to the same shards, using one of two strategies:
 
-**Index dimensions** {applies_to}`stack: ga 9.2` {applies_to}`serverless: all`
+**Index dimensions** {applies_to}`stack: serverless, ga 9.2+`
 :    Routing based on the internally managed `index.dimensions` setting.
 
 **Routing path**

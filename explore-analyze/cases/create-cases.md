@@ -28,12 +28,32 @@ To create a new case:
    :::
 
 2. (Optional) Select a template to pre-fill values.
-   * {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Create and manage templates on the **Templates** page. Refer to [Case templates](manage-case-templates.md).
-   * {applies_to}`stack: ga 9.0-9.4` Create and manage templates in [case settings](configure-case-settings.md#case-templates).
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.5+ }
+   Create and manage templates on the **Templates** page. Refer to [Case templates](manage-case-templates.md).
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.4
+   Create and manage templates in [case settings](configure-case-settings.md#case-templates).
+   :::
+   ::::
 
 3. Enter a name, severity, and description. Optionally add a category, [assignees](control-case-access.md#give-assignee-access), tags, and additional fields.
-   * {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Additional fields come from the [field library](create-case-field-library.md).
-   * {applies_to}`stack: ga 9.0-9.4` Additional fields are [custom fields](configure-case-settings.md#case-custom-fields) configured in case settings.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.5+ }
+   Additional fields come from the [field library](create-case-field-library.md).
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.4
+   Additional fields are [custom fields](configure-case-settings.md#case-custom-fields) configured in case settings.
+   :::
+   ::::
 
 4. (Optional) Adjust sync and extraction options, or leave the defaults:
    * Syncing alert statuses with the case status (on by default) updates attached alerts when the case status changes. For example, closing the case also closes its alerts.

@@ -3,9 +3,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-traffic-filtering-vnet.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-traffic-filtering-vnet.html
 applies_to:
-  deployment:
-    ess: ga
-  serverless: ga
+  orchestration:
+    ech: ga
+    serverless: ga
 products:
   - id: cloud-hosted
   - id: cloud-serverless
@@ -32,12 +32,12 @@ To learn how private connection policies impact your deployment or project, refe
 
 :::{tip}
 * {{ech}} and {{serverless-full}} also support [IP filters](/deploy-manage/security/ip-filtering-cloud.md). You can apply both IP filters and private connections to a single {{ecloud}} resource.
-* {applies_to}`ech: ga` If you created your deployment through the [Azure Native Service](/deploy-manage/deploy/elastic-cloud/azure-native-isv-service.md), you can also create and link Private Link private connection policies from the Azure portal Traffic Filter page. Refer to [](/deploy-manage/deploy/elastic-cloud/azure-native-isv-service-network-security.md).
+* {applies_to}`orchestration: { ech: ga }` If you created your deployment through the [Azure Native Service](/deploy-manage/deploy/elastic-cloud/azure-native-isv-service.md), you can also create and link Private Link private connection policies from the Azure portal Traffic Filter page. Refer to [](/deploy-manage/deploy/elastic-cloud/azure-native-isv-service-network-security.md).
 :::
 
 ## Requirements
 ```{applies_to}
-serverless:
+orchestration: { serverless: '' }
 ```
 
 The following requirements apply to the project where you want to apply a private connection policy:
@@ -64,14 +64,14 @@ When using Azure Private Link, the following limitations apply:
 ```{include} _snippets/private-connectivity-limitations-ech.md
 ```
 
-* **North Europe region:** {applies_to}`serverless:` Private Link is not available for {{serverless-full}} projects in the Azure `northeurope` region because of Azure capacity limitations. {{ech}} deployments in `northeurope` are not affected.
+* **North Europe region:** {applies_to}`orchestration: { serverless: '' }` Private Link is not available for {{serverless-full}} projects in the Azure `northeurope` region because of Azure capacity limitations. {{ech}} deployments in `northeurope` are not affected.
 
 ## Azure Private Link Service aliases [ec-private-link-azure-service-aliases]
 
 Private Link Services are set up by Elastic in all supported Azure regions under the following aliases. Some metadata might differ between {{ech}} and {{serverless-full}}, even if the region is the same.
 
 :::::{applies-switch}
-::::{applies-item} ess: ga
+::::{applies-item} orchestration: { ech: ga }
 :::{dropdown} Azure public regions
 | Region | Azure Private Link Service alias | Private hosted zone domain name |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Private Link Services are set up by Elastic in all supported Azure regions under
 
 :::
 ::::
-::::{applies-item} serverless: ga
+::::{applies-item} orchestration: { serverless: ga }
 :::{note}
 Private Link is not available for {{serverless-full}} in the Azure `northeurope` region because of Azure capacity limitations.
 :::
@@ -144,8 +144,17 @@ After you create your private connection policy, you can [edit](#edit-private-co
 
     Use [the service aliases for your region](#ec-private-link-azure-service-aliases). Select the **Connect to an Azure resource by resource ID or alias** option. For example, for resources in `eastus2`:
     
-    * For {{ech}} deployments: The service alias is `eastus2-prod-002-privatelink-service.64359fdd-7893-4215-9929-ece3287e1371.eastus2.azure.privatelinkservice`.
-    * For {{serverless-short}} projects: The service alias is `eastus2-prod-privatelink-serverless.46552e7f-8404-48e2-8c79-66801ef74a76.eastus2.azure.privatelinkservice`.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} orchestration: { ech: '' }
+    For {{ech}} deployments: The service alias is `eastus2-prod-002-privatelink-service.64359fdd-7893-4215-9929-ece3287e1371.eastus2.azure.privatelinkservice`.
+    :::
+
+    :::{applies-item} orchestration: { serverless: '' }
+    For {{serverless-short}} projects: The service alias is `eastus2-prod-privatelink-serverless.46552e7f-8404-48e2-8c79-66801ef74a76.eastus2.azure.privatelinkservice`.
+    :::
+    ::::
 
     ::::{note}
     The Private Link endpoint is created in the `Awaiting Approval` state. We validate and approve the endpoints when you create the private connection policy using the Private Link `resource ID`, as described in [Create a private connection policy](#ec-azure-allow-traffic-from-link-id).
@@ -159,8 +168,17 @@ After you create your private connection policy, you can [edit](#edit-private-co
         
         For example, in `eastus2`:
         
-        * For {{ech}} deployments: Use `privatelink.eastus2.azure.elastic-cloud.com`.
-        * For {{serverless-short}} projects: Use `private.eastus2.azure.elastic.cloud`.
+        ::::{applies-switch}
+        :display: list
+
+        :::{applies-item} orchestration: { ech: '' }
+        For {{ech}} deployments: Use `privatelink.eastus2.azure.elastic-cloud.com`.
+        :::
+
+        :::{applies-item} orchestration: { serverless: '' }
+        For {{serverless-short}} projects: Use `private.eastus2.azure.elastic.cloud`.
+        :::
+        ::::
         
         Using this zone domain name is required to ensure certificate names match.
 
@@ -265,13 +283,13 @@ After the private link connection is approved, you can optionally [test the conn
 After you create your private connection, you can check that you're able to reach your deployment or project over Private Link.
 
 :::::{applies-switch}
-::::{applies-item} ess: ga
+::::{applies-item} orchestration: { ech: ga }
 :::{include} _snippets/private-url-struct.md
 :::
 
 {{ech}} supports ports `443` and `9243` for {{es}} and {{kib}} traffic. Remote cluster traffic for cross-cluster search and cross-cluster replication uses port `9400` with the TLS certificate based security model, or `9443` with the API key based model. Refer to [Connection paths and private connectivity](/deploy-manage/remote-clusters.md#remote-clusters-connection-paths) for the supported combinations.
 ::::
-::::{applies-item} serverless: ga
+::::{applies-item} orchestration: { serverless: ga }
 :::{include} _snippets/private-url-struct-serverless.md
 :::
 ::::
@@ -286,11 +304,11 @@ To test the connection:
 1. If needed, find the endpoint of an application in your deployment or project:
 
     :::::{applies-switch}
-    :::: {applies-item} ess: ga
+    :::: {applies-item} orchestration: { ech: ga }
     :::{include} _snippets/find-endpoint.md
     :::
     ::::
-    :::: {applies-item} serverless: ga
+    :::: {applies-item} orchestration: { serverless: ga }
     :::{include} _snippets/find-endpoint-serverless.md
     :::
     ::::
@@ -299,7 +317,7 @@ To test the connection:
 2. Test the setup using the following cURL command. Pass the username and password for a user that has access to the cluster.
 
     ::::{applies-switch}
-    :::{applies-item} ess: ga
+    :::{applies-item} orchestration: { ech: ga }
     Make sure to replace the URL with your deployment's endpoint information and the private hosted zone domain name that you registered.
 
     **Request**
@@ -333,7 +351,7 @@ To test the connection:
 
     The connection is established, and a valid certificate is presented to the client. Elastic responds, in the case of the {{es}} endpoint, with basic information about the cluster.
     :::
-    :::{applies-item} serverless: ga
+    :::{applies-item} orchestration: { serverless: ga }
     Make sure to replace the URL with the **Private endpoint** URL from your project.
 
     **Request**
@@ -408,11 +426,11 @@ Associating the policy with your deployments or projects allows you to do the fo
 #### From a deployment or project
 
 :::::{applies-switch}
-::::{applies-item} ess: ga
+::::{applies-item} orchestration: { ech: ga }
 :::{include} _snippets/associate-filter.md
 :::
 ::::
-::::{applies-item} serverless: ga
+::::{applies-item} orchestration: { serverless: ga }
 1. Find your project on the home page or on the **Serverless projects** page, then select **Manage** to access its settings menus.
 
    On the **Serverless projects** page, you can narrow your projects by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.
@@ -443,13 +461,13 @@ Use the alias you've set up as an A record to access your resource.
 ::::
 
 :::::{applies-switch}
-::::{applies-item} ess: ga
+::::{applies-item} orchestration: { ech: ga }
 :::{include} _snippets/private-url-struct.md
 :::
 
 {{ech}} supports ports `443` and `9243` for {{es}} and {{kib}} traffic. Remote cluster traffic for cross-cluster search and cross-cluster replication uses port `9400` with the TLS certificate based security model, or `9443` with the API key based model. Refer to [Connection paths and private connectivity](/deploy-manage/remote-clusters.md#remote-clusters-connection-paths) for the supported combinations.
 ::::
-::::{applies-item} serverless: ga
+::::{applies-item} orchestration: { serverless: ga }
 :::{include} _snippets/private-url-struct-serverless.md
 :::
 ::::
@@ -464,11 +482,11 @@ To access the deployment or project:
 1. If needed, find the endpoint of an application in your deployment or project:
 
     :::::{applies-switch}
-    :::: {applies-item} ess: ga
+    :::: {applies-item} orchestration: { ech: ga }
     :::{include} _snippets/find-endpoint.md
     :::
     ::::
-    :::: {applies-item} serverless: ga
+    :::: {applies-item} orchestration: { serverless: ga }
     :::{include} _snippets/find-endpoint-serverless.md
     :::
     ::::
@@ -477,7 +495,7 @@ To access the deployment or project:
 2. Send a request:
 
     ::::{applies-switch}
-    :::{applies-item} ess: ga
+    :::{applies-item} orchestration: { ech: ga }
     **Request**
     ```sh
     $ curl -v https://my-deployment-d53192.es.privatelink.eastus2.azure.elastic-cloud.com:9243 -u {username}:{password}
@@ -503,7 +521,7 @@ To access the deployment or project:
     }
     ```
     :::
-    :::{applies-item} serverless: ga
+    :::{applies-item} orchestration: { serverless: ga }
     **Request**
     ```sh
     $ curl -v https://my-project-d53192.es.private.eastus2.azure.elastic.cloud -u {username}:{password}
@@ -577,14 +595,14 @@ If you want to remove a specific policy from a deployment or project, or delete 
 #### From your deployment or project
 
 ::::{applies-switch}
-:::{applies-item} ess: ga
+:::{applies-item} orchestration: { ech: ga }
 1. Find your deployment on the home page or on the **Hosted deployments** page, then select **Manage** to access its settings menus.
 
     On the **Hosted deployments** page you can narrow your deployments by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.
 2. On the **Security** page, under **Network security**, find the policy that you want to disconnect.
 3. Under **Actions**, click the **Delete** icon.
 :::
-:::{applies-item} serverless: ga
+:::{applies-item} orchestration: { serverless: ga }
 1. Find your project on the home page or on the **Serverless projects** page, then select **Manage** to access its settings menus.
 
    On the **Serverless projects** page, you can narrow your projects by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.

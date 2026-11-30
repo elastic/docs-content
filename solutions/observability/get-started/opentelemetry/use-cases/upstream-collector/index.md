@@ -2,8 +2,9 @@
 navigation_title: Upstream OpenTelemetry Collector
 description: Send data from an upstream OpenTelemetry Collector to a self-managed Elastic Stack by routing it through an {{agent}} gateway.
 applies_to:
-  deployment:
-    self: ga 9.2+
+  stack:
+    version: 9.2+, unavailable serverless
+    deployment: self
 products:
   - id: observability
   - id: edot-collector

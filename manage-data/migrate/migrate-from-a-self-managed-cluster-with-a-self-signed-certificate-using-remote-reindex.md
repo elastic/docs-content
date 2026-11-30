@@ -3,9 +3,9 @@ navigation_title: Reindex using a private CA
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-remote-reindex.html
 applies_to:
-  serverless: unavailable
-  deployment:
-    ess: all
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ech
 products:
   - id: cloud-hosted
 ---

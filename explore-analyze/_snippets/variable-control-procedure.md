@@ -12,11 +12,11 @@
 
     * The name of the control. You use this name to reference the control in {{esql}} queries. You can't change the name after you save the control, so the prefix is also fixed. The prefix tells {{esql}} what the control inserts into the query:
       * Start the name with `?` when the options are values, such as a host name, a number, or a time interval. The control inserts the value you select.
-      * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.1+` Start the name with `??` when the options are field names or function names. The control inserts the name you select.
+      * {applies_to}`stack: preview serverless, preview 9.1+` Start the name with `??` when the options are field names or function names. The control inserts the name you select.
     * The values users can select. You can add multiple values from suggested fields or type in custom values. If you selected **Values from a query**, write an {{esql}} query instead.
     * The label of the control. This is the label displayed in **Discover** or in the dashboard.
-    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Whether the control allows a single selection or multiple selections. Multiple selections require using the [`MV_CONTAINS`](#esql-multi-values-controls) function in your query.
-      * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` To match any selected value instead of all of them, use `MV_INTERSECTS` instead of `MV_CONTAINS`.
+    * {applies_to}`stack: preview serverless, preview 9.3+` Whether the control allows a single selection or multiple selections. Multiple selections require using the [`MV_CONTAINS`](#esql-multi-values-controls) function in your query.
+      * {applies_to}`stack: preview serverless, preview 9.4+` To match any selected value instead of all of them, use `MV_INTERSECTS` instead of `MV_CONTAINS`.
 
 3. Save the control.
 

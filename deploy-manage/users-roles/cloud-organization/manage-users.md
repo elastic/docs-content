@@ -4,9 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/general-manage-organization.html
   - https://www.elastic.co/guide/en/cloud/current/ec-api-organizations.html
 applies_to:
-  deployment:
-    ech: ga
-  serverless: ga
+  orchestration:
+    ecloud: ga
 products:
   - id: cloud-hosted
   - id: cloud-serverless

@@ -20,10 +20,10 @@ You can change how {{kib}} looks and behaves for you without affecting anyone el
 | Preference | What you can do | Where it applies |
 |---|---|---|
 | [Color mode](/explore-analyze/find-and-organize/personal-preferences/dark-mode.md) | Show {{kib}} in light or dark colors, or match your operating system. | All your spaces |
-| [Contrast](/explore-analyze/find-and-organize/personal-preferences/high-contrast.md) | {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` Use normal or high contrast to improve visibility, or match your operating system. | All your spaces |
-| [Language](/explore-analyze/find-and-organize/personal-preferences/change-interface-language.md) | {applies_to}`serverless: beta` {applies_to}`stack: beta 9.5+` Show the {{kib}} interface in another language. | All your spaces |
-| [Space at login](/deploy-manage/choose-and-switch-spaces.md#remember-last-selected-space) | {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Open the last space you used when you log in, or show the space selector instead. Availability depends on your deployment type. | All your spaces |
-| [Navigation menu layout](/explore-analyze/find-and-organize/customize-navigation.md) | {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Reorder the apps in the navigation menu and hide the ones you don't use. | Each space separately |
+| [Contrast](/explore-analyze/find-and-organize/personal-preferences/high-contrast.md) | {applies_to}`stack: ga serverless, ga 9.1+` Use normal or high contrast to improve visibility, or match your operating system. | All your spaces |
+| [Language](/explore-analyze/find-and-organize/personal-preferences/change-interface-language.md) | {applies_to}`stack: beta serverless, beta 9.5+` Show the {{kib}} interface in another language. | All your spaces |
+| [Space at login](/deploy-manage/choose-and-switch-spaces.md#remember-last-selected-space) | {applies_to}`stack: ga serverless, ga 9.5+` Open the last space you used when you log in, or show the space selector instead. Availability depends on your deployment type. | All your spaces |
+| [Navigation menu layout](/explore-analyze/find-and-organize/customize-navigation.md) | {applies_to}`stack: ga serverless, ga 9.5+` Reorder the apps in the navigation menu and hide the ones you don't use. | Each space separately |
 
 ## Find your preferences
 

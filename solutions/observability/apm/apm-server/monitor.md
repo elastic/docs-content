@@ -23,5 +23,14 @@ Select your deployment method to get started:
 
 {{ecloud}} manages the installation and configuration of a monitoring agent for you — so all you have to do is flip a switch and watch the data pour in.
 
-* **{{ech}}** user? See [Stack Monitoring on {{ecloud}} deployments](/deploy-manage/monitor/stack-monitoring/ece-ech-stack-monitoring.md).
-* **{{ece}}** user? See [Enable stack monitoring on ECE deployments](/deploy-manage/monitor/stack-monitoring/ece-ech-stack-monitoring.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: { version: '<9.0+', deployment: ech }
+Refer to [Stack Monitoring on {{ecloud}} deployments](/deploy-manage/monitor/stack-monitoring/ece-ech-stack-monitoring.md).
+:::
+
+:::{applies-item} stack: { version: '<9.0+', deployment: ece }
+Refer to [Enable stack monitoring on ECE deployments](/deploy-manage/monitor/stack-monitoring/ece-ech-stack-monitoring.md).
+:::
+::::

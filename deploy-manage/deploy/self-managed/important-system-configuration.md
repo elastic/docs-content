@@ -3,7 +3,7 @@ navigation_title: Important system configuration
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: elasticsearch

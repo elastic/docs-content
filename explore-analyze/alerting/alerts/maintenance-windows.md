@@ -51,7 +51,7 @@ By default, maintenance windows affect all categories of rules. The category-spe
 
 ::::{note}
 
-{applies_to}`stack: removed 9.2` {applies_to}`serverless: removed` The option to specify rule categories for a maintenance window is no longer available. Maintenance windows apply to all rule types.
+{applies_to}`stack: removed serverless, removed 9.2+` The option to specify rule categories for a maintenance window is no longer available. Maintenance windows apply to all rule types.
 
 Note that existing maintenance windows are still applied to rule categories that were specified. However, if you edit a maintenance window after upgrading or using the latest version of {{serverless-short}}, specified rule categories are removed and the maintenance window will be applied to all rules types.
 
@@ -67,7 +67,7 @@ If you turn on **Filter alerts**, you can use KQL to filter the alerts affected 
 
 ::::{note}
 
-* {applies_to}`stack: removed 9.2` {applies_to}`serverless: removed` You can select only a single category when you turn on filters.
+* {applies_to}`stack: removed serverless, removed 9.2+` You can select only a single category when you turn on filters.
 * Some rules are not affected by maintenance window filters because their alerts do not contain requisite data. In particular, [{{stack-monitor-app}}](../../../deploy-manage/monitor/monitoring-data/configure-stack-monitoring-alerts.md), [tracking containment](geo-alerting.md), [{{anomaly-jobs}} health](../../../explore-analyze/machine-learning/anomaly-detection/ml-configuring-alerts.md), and [transform health](../../../explore-analyze/transforms/transform-alerts.md) rules are not affected by the filters.
 
 ::::

@@ -18,8 +18,17 @@ The endpoint does not run the [`elasticapm` processor](elastic-agent://reference
 
 The intended client for this endpoint is a gateway Collector, not an application. How you send OpenTelemetry data to {{es}} depends on your deployment type:
 
-* On {{ech}} and {{serverless-full}}, use the [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) rather than `/_otlp`. The {{motlp}} is a separate ingestion host, and it enriches traces and produces aggregated {{product.apm}} metrics.
-* On self-managed, {{ece}}, and {{eck}} deployments, send application data to an [{{agent}} in Gateway mode](elastic-agent://reference/edot-collector/config/default-config-standalone.md#gateway-mode). The gateway runs the `elasticapm` processor and connector, then writes the enriched result to {{es}}, either to `/_otlp` or through the [{{es}} exporter](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: { observability: '', security: '' }, ech: '' }
+Use the [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md), which uses a separate ingestion host from `/_otlp`. The {{motlp}} enriches traces and produces aggregated {{product.apm}} metrics.
+:::
+
+:::{applies-item} { ece: '', eck: '', self: '' }
+Send application data to an [{{agent}} in Gateway mode](elastic-agent://reference/edot-collector/config/default-config-standalone.md#gateway-mode). The gateway runs the `elasticapm` processor and connector, then writes the enriched result to {{es}}, either to `/_otlp` or through the [{{es}} exporter](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md).
+:::
+::::
 
 The {{es}} OTLP/HTTP endpoint exposes three signal-specific paths:
 
@@ -211,11 +220,24 @@ Examples:
 stack: preview =9.3, ga 9.4+
 ```
 
-You can configure how OTLP histogram metrics are mapped using the `xpack.otel_data.histogram_field_type` cluster setting.
+You can configure how OTLP histogram metrics are mapped using the `xpack.otel_data.histogram_field_type` cluster setting. The default field type depends on your version.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga 9.4+
+The default is `exponential_histogram`.
+:::
+
+:::{applies-item} stack: preview =9.3
+The default is `histogram`.
+:::
+::::
+
 Valid values are:
 
- - `histogram` (default on {applies_to}`stack: preview =9.3`): Map histograms as T-Digests using the `histogram` field type
- - `exponential_histogram` (default on {applies_to}`stack: ga 9.4+`): Map histograms as exponential histograms using the `exponential_histogram` field type
+- `histogram`: Map histograms as T-Digests using the `histogram` field type.
+- `exponential_histogram`: Map histograms as exponential histograms using the `exponential_histogram` field type.
 
 The setting is dynamic and can be updated at runtime:
 

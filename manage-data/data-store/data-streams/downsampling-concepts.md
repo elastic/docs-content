@@ -71,7 +71,7 @@ You can downsample a downsampled index. The subsequent downsampling interval mus
 
 Downsampling supports two methods for reducing multiple values in the same bucket to a single representative result:
 
-* `last_value`: {applies_to}`stack: preview 9.3` {applies_to}`serverless: ga`
+* `last_value`: {applies_to}`stack: ga serverless, preview 9.3+`
   Stores only the most recent value for each metric in the bucket. This method reduces the storage footprint the most, but it also reduces data accuracy. It applies to all metric types.
 
 * `aggregate`
@@ -81,7 +81,7 @@ Downsampling supports two methods for reducing multiple values in the same bucke
   * `counter` fields:
     * For [cumulative](/manage-data/data-store/data-streams/metric-temporality.md#cumulative-vs-delta) counters: stores the first value, and stores up to two data points if a counter reset is detected {applies_to}`stack: ga 9.4`. The field type is preserved. In previous versions, only the last value is stored.
     * {applies_to}`stack: ga 9.5` For [delta](/manage-data/data-store/data-streams/metric-temporality.md#cumulative-vs-delta) counters: stores the sum of values in the bucket.
-  * `histogram` fields {applies_to}`stack: preview 9.3` {applies_to}`serverless: preview`
+  * `histogram` fields {applies_to}`stack: preview serverless, preview 9.3+`
     * Merges individual histograms into a single histogram, preserving the field type. 
     
       All three histogram field types are supported: [`histogram`](elasticsearch://reference/elasticsearch/mapping-reference/histogram.md), [`tdigest`](elasticsearch://reference/elasticsearch/mapping-reference/t-digest.md), and [`exponential_histogram`](elasticsearch://reference/elasticsearch/mapping-reference/exponential-histogram.md). 
@@ -99,7 +99,7 @@ The target downsampled index uses the same field mappings as the source index, w
 
 An `aggregate_metric_double` can be used in `max`, `min`, `sum`, `value_count`, and `avg` aggregations without losing accuracy.
 
-{applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` In ES|QL, a downsampled gauge stored as `aggregate_metric_double` can still be used as a `double` in other operations, but with reduced accuracy. In this case, the average value for each downsample interval is used as the single representative value.
+{applies_to}`stack: ga serverless, ga 9.4+` In ES|QL, a downsampled gauge stored as `aggregate_metric_double` can still be used as a `double` in other operations, but with reduced accuracy. In this case, the average value for each downsample interval is used as the single representative value.
 
 
 

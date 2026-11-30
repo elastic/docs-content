@@ -15,10 +15,21 @@ description: Learn how Elastic Agent Builder works with Elastic Security.
 
 Agent Builder integrates tightly with {{elastic-sec}}, shipping with built-in agents and tools designed for security use cases, and you can create your own custom agents and tools to fit your specific needs. Combine your agents with [Elastic Workflows](/explore-analyze/workflows.md) to automatically isolate hosts, create cases, send notification messages to external platforms, and more. 
 
-:::{note}
-- {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` {{agent-builder}} is the default chat experience in {{elastic-sec}}.
-- {applies_to}`stack: preview =9.3` In 9.3, you must [opt in](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#switch-between-chat-experiences) to use {{agent-builder}} in {{elastic-sec}}.
+:::::{note}
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.4+ }
+{{agent-builder}} is the default chat experience in {{elastic-sec}}.
 :::
+
+:::{applies-item} stack: preview =9.3
+In 9.3, you must [opt in](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#switch-between-chat-experiences) to use {{agent-builder}} in {{elastic-sec}}.
+:::
+::::
+
+:::::
 
 ## Recommended models
 
@@ -42,7 +53,7 @@ The standalone [Threat Hunting Agent](/explore-analyze/ai-features/agent-builder
 
 :::
 
-:::{applies-item} { stack: preview =9.2, ga 9.3 }
+:::{applies-item} stack: { version: 'preview =9.3' }
 
 ## Threat Hunting agent [threat-hunting-agent-security]
 
@@ -100,15 +111,17 @@ Workflows are tightly integrated with Agent Builder functionalities:
 
 This section provides conceptual examples of what you can achieve with Agent Builder workflows. For specific examples of workflows, including complete annotated code samples, refer to the [elastic/workflows/security](https://github.com/elastic/workflows/tree/main/workflows/security) GitHub repo.
 
-:::{note}
-:applies_to: { stack: ga 9.4+, serverless: ga }
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: { version: 'ga serverless, ga 9.4+', project: security }
 These flows use the [Elastic AI Agent](/explore-analyze/ai-features/agent-builder/builtin-agents-reference.md#elastic-ai-agent) with the relevant [Security skills](skills-model.md) enabled.
 :::
 
-:::{note}
-:applies_to: { stack: preview =9.2, ga 9.3 }
+:::{applies-item} stack: { version: 'preview =9.3' }
 Substitute the standalone [Threat Hunting agent](/explore-analyze/ai-features/agent-builder/builtin-agents-reference.md#threat-hunting-agent) where the examples mention the agent.
 :::
+::::
 
 ### Example 1: Run Attack Discovery using a workflow
 

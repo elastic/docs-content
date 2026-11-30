@@ -117,7 +117,7 @@ To add or edit the source of binary downloads:
 3. Set the agent binary source name.
 4. For **Host**, specify the address where you are hosting the artifacts repository.
 5. (Optional) To make this location the default, select **Make this host the default for all agent policies**. {{agent}}s use the default location if you don’t select a different agent binary source in the agent policy.
-6. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` (Optional) To stop {{agents}} from reserving disk space before upgrades, turn off **Reserve disk space before upgrading agents**. For details, refer to [Reserve disk space before upgrades](#agent-binary-reserve-diskspace).
+6. {applies_to}`stack: ga serverless, ga 9.6+` (Optional) To stop {{agents}} from reserving disk space before upgrades, turn off **Reserve disk space before upgrading agents**. For details, refer to [Reserve disk space before upgrades](#agent-binary-reserve-diskspace).
 7. Select **Save and apply settings**.
 
 Changes to a download source also affect the agent policies that use it:
@@ -165,8 +165,17 @@ You can optionally secure connections to your binary download source using TLS. 
 
 In the **Add/Edit agent binary source** flyout, expand this section to configure TLS:
 
-* {applies_to}`stack: ga 9.4+` **TLS / Secure connection**
-* {applies_to}`stack: ga 9.1-9.3` **Authentication**
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga 9.4+
+**TLS / Secure connection**
+:::
+
+:::{applies-item} stack: ga 9.1-9.3
+**Authentication**
+:::
+::::
 
 The following TLS options are available when adding or editing an agent binary source:
 

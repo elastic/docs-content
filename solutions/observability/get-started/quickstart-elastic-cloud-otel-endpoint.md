@@ -4,9 +4,10 @@ description: Configure the Managed OTLP Endpoint to send logs, metrics, and trac
 mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/collect-data-with-native-otlp.html
 applies_to:
-  serverless: ga
-  deployment:
-    ech: ga
+  stack:
+    version: 'ga serverless, ga 9.0+'
+    deployment: ech
+    project: 'observability, security'
 products:
   - id: cloud-serverless
   - id: cloud-hosted
@@ -27,7 +28,7 @@ The {{motlp}} is designed for the following use cases:
 Keep reading to learn how to use the {{motlp}} to send logs, metrics, and traces to your Serverless project or {{ech}} cluster.
 
 :::{note}
-:applies_to: ech:
+:applies_to: stack: { version: 'ga 9.0+', deployment: ech }
 On {{ech}}, the Managed OTLP endpoint requires a deployment version 9.0 or later.
 :::
 
@@ -40,18 +41,19 @@ Follow these steps to send data to Elastic using the {{motlp}}.
 ::::::{step} Find your endpoint
 
 :::::{applies-switch}
-::::{applies-item} serverless:
+::::{applies-item} stack: { version: serverless, project: 'observability, security' }
 1. Log in to the {{ecloud}} Console.
 2. Find your project and select **Manage**.
 3. Under **Application endpoints**, select **OpenTelemetry**.
 4. Copy the **Direct endpoint** value from the flyout.
 
 :::{tip}
+:applies_to: stack: { version: serverless, project: observability }
 Alternatively, from within your project, go to **Add data** and select **OpenTelemetry** under **Applications**. In **Configure the OpenTelemetry SDK**, copy the `OTEL_EXPORTER_OTLP_ENDPOINT` value. The same step shows an `OTEL_EXPORTER_OTLP_HEADERS` value in the form `Authorization=ApiKey <key>`, which contains a pre-configured API key for the {{motlp}}. Copy the `<key>` part to skip the next step.
 :::
 ::::
 
-::::{applies-item} ech:
+::::{applies-item} stack: { version: '9.0+', deployment: ech }
 1. Log in to the {{ecloud}} Console.
 2. From the home page, find your deployment in **Hosted deployments**, and select **Manage**.
 3. Under **Application endpoints, cluster and component IDs**, select **Managed OTLP**.
@@ -68,7 +70,7 @@ The {{motlp}} validates API keys using {{product.apm}} application privileges. I
 :::
 
 :::::{applies-switch}
-::::{applies-item} serverless:
+::::{applies-item} stack: { version: serverless, project: 'observability, security' }
 
 :::{dropdown} Using {{kib}}
 1. Go to **Admin and Settings** → **API keys**.
@@ -118,7 +120,7 @@ The API key authenticates the OTLP shipper to the {{motlp}}. To send data throug
 :::
 ::::
 
-::::{applies-item} ech:
+::::{applies-item} stack: { version: '9.0+', deployment: ech }
 :::{dropdown} Using {{kib}}
 1. Go to **Stack Management** → **API keys**.
 2. Click **Create API key**, enter a name, and enable **Control security privileges**.

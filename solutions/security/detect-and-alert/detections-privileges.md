@@ -63,9 +63,21 @@ Index privileges
     - `.items-<space-id>`
 
 {{kib}} privileges
-:   - {applies_to}`stack: ga 9.4+` `All` for the `Rules and Exceptions` feature and `All` for the `Alerts` feature
-    - {applies_to}`stack: ga =9.3` `All` for the `Rules, Alerts, and Exceptions` feature
-    - {applies_to}`stack: ga 9.0-9.2` `All` for the `Security` feature
+:   ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.4+
+    `All` for the `Rules and Exceptions` feature and `All` for the `Alerts` feature
+    :::
+
+    :::{applies-item} stack: ga =9.3
+    `All` for the `Rules, Alerts, and Exceptions` feature
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    `All` for the `Security` feature
+    :::
+    ::::
 
 ## Preview rules
 
@@ -78,9 +90,21 @@ Index privileges
     - `.internal.preview.alerts-security.alerts-<space-id>-*`
 
 {{kib}} privileges
-:   - {applies_to}`stack: ga 9.4+` `All` for the `Rules and Exceptions` feature and `All` for the `Alerts` feature
-    - {applies_to}`stack: ga =9.3` `All` for the `Rules, Alerts, and Exceptions` feature
-    - {applies_to}`stack: ga 9.0-9.2` `All` for the `Security` feature
+:   ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.4+
+    `All` for the `Rules and Exceptions` feature and `All` for the `Alerts` feature
+    :::
+
+    :::{applies-item} stack: ga =9.3
+    `All` for the `Rules, Alerts, and Exceptions` feature
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    `All` for the `Security` feature
+    :::
+    ::::
 
 ## Manage rules [detections-privileges-manage-rules]
 
@@ -95,9 +119,21 @@ Index privileges
     - `.items-<space-id>`
 
 {{kib}} privileges
-:   - {applies_to}`stack: ga 9.4+` `All` for the `Rules and Exceptions` feature and `All` for the `Alerts` feature
-    - {applies_to}`stack: ga =9.3` `All` for the `Rules, Alerts, and Exceptions` feature
-    - {applies_to}`stack: ga 9.0-9.2` `All` for the `Security` feature
+:   ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.4+
+    `All` for the `Rules and Exceptions` feature and `All` for the `Alerts` feature
+    :::
+
+    :::{applies-item} stack: ga =9.3
+    `All` for the `Rules, Alerts, and Exceptions` feature
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    `All` for the `Security` feature
+    :::
+    ::::
 
 ::::{note}
 To manage rules with actions and connectors, you need additional privileges for the `Actions and Connectors` feature (`Management` > `Actions and Connectors`):
@@ -140,10 +176,22 @@ Index privileges
     - `.items-<space-id>`
 
 {{kib}} privileges
-:   - {applies_to}`stack: ga 9.4+` `Read` for `Alerts`: View alerts, open alert flyouts, and view alert tables on pages and dashboards with alert-related flows.
-    - {applies_to}`stack: ga 9.4+` `All` for `Alerts`: Everything that `Read` provides, plus changing alert status, setting assignees, setting tags, and bulk actions on alerts.
-    - {applies_to}`stack: ga 9.3` `All` for the `Rules, Alerts, and Exceptions` feature to view alert management flows
-    - {applies_to}`stack: ga 9.0-9.2` `All` for the `Security` feature
+:   ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.4+
+    - `Read` for `Alerts`: View alerts, open alert flyouts, and view alert tables on pages and dashboards with alert-related flows.
+    - `All` for `Alerts`: Everything that `Read` provides, plus changing alert status, setting assignees, setting tags, and bulk actions on alerts.
+    :::
+
+    :::{applies-item} stack: ga =9.3
+    `All` for the `Rules, Alerts, and Exceptions` feature to view alert management flows
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    `All` for the `Security` feature
+    :::
+    ::::
 
 ::::{note}
 :applies_to: {stack: ga 9.5+, serverless: ga}
@@ -159,9 +207,21 @@ Index privileges
 :   None
 
 {{kib}} privileges
-:   - {applies_to}`stack: ga 9.4+` At least `Read` for the `Rules and Exceptions` feature and **Manage Exceptions** selected for the `Exceptions` sub-feature. Refer to [View and manage rules and exceptions separately](#rules-exceptions-subfeatures) for valid combinations of **Rules** and **Exceptions** access.
-    - {applies_to}`stack: ga =9.3` `All` for the `Rules, Alerts, and Exceptions` feature
-    - {applies_to}`stack: ga 9.0-9.2` `All` for the `Security` feature
+:   ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.4+
+    At least `Read` for the `Rules and Exceptions` feature and **Manage Exceptions** selected for the `Exceptions` sub-feature. Refer to [View and manage rules and exceptions separately](#rules-exceptions-subfeatures) for valid combinations of **Rules** and **Exceptions** access.
+    :::
+
+    :::{applies-item} stack: ga =9.3
+    `All` for the `Rules, Alerts, and Exceptions` feature
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    `All` for the `Security` feature
+    :::
+    ::::
 
 
 ## View and manage rules and exceptions separately [rules-exceptions-subfeatures]
@@ -199,9 +259,21 @@ Index privileges
     - `.items-<space-id>`
 
 {{kib}} privileges
-:   - {applies_to}`stack: ga 9.4+` `All` for the `Rules and Exceptions` feature and `All` for the `Alerts` feature
-    - {applies_to}`stack: ga =9.3` `All` for the `Rules, Alerts, and Exceptions` feature
-    - {applies_to}`stack: ga 9.0-9.2` `All` for the `Security` feature
+:   ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.4+
+    `All` for the `Rules and Exceptions` feature and `All` for the `Alerts` feature
+    :::
+
+    :::{applies-item} stack: ga =9.3
+    `All` for the `Rules, Alerts, and Exceptions` feature
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    `All` for the `Security` feature
+    :::
+    ::::
 
 ::::{important}
 To create the `.lists` and `.items` data streams in your space, visit the **{{siem-rules-ui}}** page for each appropriate space.

@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-autoscaling.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-stateless-autoscaling.html
 applies_to:
-  deployment:
+  orchestration:
     eck: ga
 products:
   - id: cloud-kubernetes

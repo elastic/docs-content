@@ -344,11 +344,11 @@ When creating or editing a visualization, you can customize several appearance o
 **Tick labels**
 :   Toggle whether to show or hide the tick labels on the vertical axis.
 
-**Sort order** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4`
+**Sort order** {applies_to}`stack: ga serverless, ga 9.4+`
 :   Control the sort order of the vertical axis values:
     - **Unsorted**: Use the default sort order (default).
       
-      {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` When the vertical axis uses numeric data, descending numeric order is used. Axes that use other data types, such as strings, are unaffected: their rows appear in the order the data is returned. You can still set the sort order manually.
+      {applies_to}`stack: ga serverless, ga 9.5+` When the vertical axis uses numeric data, descending numeric order is used. Axes that use other data types, such as strings, are unaffected: their rows appear in the order the data is returned. You can still set the sort order manually.
    
     - **Ascending**: Sort values in ascending order. Automatically detects whether to use numeric or alphabetical sorting based on the data type.
     - **Descending**: Sort values in descending order. Automatically detects whether to use numeric or alphabetical sorting based on the data type.
@@ -361,7 +361,7 @@ When creating or editing a visualization, you can customize several appearance o
 **Tick labels**
 :   Toggle whether to show or hide the tick labels on the horizontal axis.
 
-**Sort order** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4`
+**Sort order** {applies_to}`stack: ga serverless, ga 9.4+`
 :   Control the sort order of the horizontal axis values. Not available for time-based horizontal axes.
     - **Unsorted**: Use the default sort order (default).
     - **Ascending**: Sort values in ascending order. Automatically detects whether to use numeric or alphabetical sorting based on the data type.
@@ -383,8 +383,17 @@ When creating or editing a visualization, you can customize several appearance o
 **Width**
 :   Control the width of the legend panel. Select **Auto**, **Small**, **Medium**, **Large**, or **Extra large**. **Auto** sizes the legend to fit its labels, and the other options set a fixed width. The default and available options depend on your environment:
 
-    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **Auto** is the default.
-    - {applies_to}`stack: ga 9.0-9.5` **Medium** is the default. **Auto** is available in the interface only for charts whose width is already set to **Auto**, for example charts created with the API, or charts created before 8.3 that had no width set.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.6+ }
+    **Auto** is the default.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.5
+    **Medium** is the default. **Auto** is available in the interface only for charts whose width is already set to **Auto**, for example charts created with the API, or charts created before 8.3 that had no width set.
+    :::
+    ::::
 
 **Label truncation**
 :   Toggle whether to truncate long legend labels. When enabled, set the **Line limit** to control the maximum number of lines for each label (defaults to 1).

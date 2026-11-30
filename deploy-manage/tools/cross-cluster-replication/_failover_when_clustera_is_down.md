@@ -3,11 +3,7 @@ navigation_title: Failover when clusterA is down
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/_failover_when_clustera_is_down.html
 applies_to:
-  deployment:
-    eck:
-    ess:
-    ece:
-    self:
+  stack: '<9.0+, unavailable serverless'
 products:
   - id: elasticsearch
 ---

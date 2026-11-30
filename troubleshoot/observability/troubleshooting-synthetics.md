@@ -118,7 +118,7 @@ If a monitor on a {{private-location}} reports more results than its schedule al
 On a classic {{private-location}}, this happens when several {{agents}} are enrolled on the same agent policy, because each agent runs every monitor in the location. To fix it, either:
 
 * Unenroll all but one agent from the agent policy.
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Keep the agents enrolled and add an Enterprise license or trial. The location then becomes [scalable](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable) automatically and assigns each monitor to a single agent.
+* {applies_to}`stack: ga serverless, ga 9.6+` Keep the agents enrolled and add an Enterprise license or trial. The location then becomes [scalable](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable) automatically and assigns each monitor to a single agent.
 
 #### Scalable {{private-location}}s [synthetics-troubleshooting-duplicate-runs-scalable]
 ```{applies_to}

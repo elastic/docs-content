@@ -1,10 +1,9 @@
 ---
 navigation_title: Prebuilt rules in air-gapped environments
 applies_to:
-  deployment:
-    self: ga
-    ece: ga
-    eck: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ece, eck, self
 products:
   - id: security
 description: Learn how to install and update Elastic prebuilt detection rules in air-gapped environments using a self-hosted Package Registry or manual export and import.

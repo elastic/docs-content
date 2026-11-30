@@ -65,8 +65,17 @@ You can set cloud resource access roles at two levels:
 
 {{ech}} deployments and {{serverless-full}} projects each have a set of predefined cloud resource access roles available:
 
-* [{{ech}} predefined roles](#ech-predefined-roles)
-* [{{serverless-full}} predefined roles](#general-assign-user-roles-table)
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '' }
+[{{ech}} predefined roles](#ech-predefined-roles)
+:::
+
+:::{applies-item} stack: serverless
+[{{serverless-full}} predefined roles](#general-assign-user-roles-table)
+:::
+::::
 
 If you're using {{serverless-full}}, you can optionally [create custom roles in a project](/deploy-manage/users-roles/serverless-custom-roles.md). All custom roles grant the same access as the `Viewer` cloud resource access role with regards to {{ecloud}} privileges. To grant more {{ecloud}} privileges, assign more roles. Users receive a union of all their roles' privileges. To assign a custom role to users, go to **Cloud resource access** and select it from the list under the specific project it was created in.
 

@@ -22,7 +22,7 @@ This page covers:
 - [Moving and resizing panels](#resizing-containers)
 - [Customizing a panel's title, description, and border](#customize-panel-settings)
 - [Copying and duplicating panels](#duplicate-panels)
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` [Selecting several panels to copy, remove, or group them](#select-several-panels)
+- {applies_to}`stack: ga serverless, ga 9.7+` [Selecting several panels to copy, remove, or group them](#select-several-panels)
 
 ## Requirements [arrange-panels-requirements]
 
@@ -141,7 +141,7 @@ Users viewing the dashboard will find the section in the same state as when you 
 
 ![Collapsible sections](https://images.contentstack.io/v3/assets/bltefdd0b53724fa2ce/blt8c368aecdd095010/685e8fcb9c34ed3c353812a5/collapsible_panels.gif)
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To move several existing panels into a new section at once, refer to [Select several panels to copy, remove, or group them](#select-several-panels).
+{applies_to}`stack: ga serverless, ga 9.7+` To move several existing panels into a new section at once, refer to [Select several panels to copy, remove, or group them](#select-several-panels).
 
 ## Move and resize panels [resizing-containers]
 
@@ -191,7 +191,7 @@ A clear title and a cleaner header help viewers read a dashboard faster. You can
 
     * **Show title**: Turn off to hide the panel title.
     * **Title** and **Description**: Enter your own text. Select **Reset to default** to go back to the original text.
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` **Show panel border**: Turn off to remove the border from this panel, even if the dashboard shows borders by default.
+    * {applies_to}`stack: ga serverless, ga 9.4+` **Show panel border**: Turn off to remove the border from this panel, even if the dashboard shows borders by default.
 
 4. Select **Apply**.
 5. Save the dashboard.
@@ -222,7 +222,7 @@ Copy panels from one dashboard to another dashboard.
 
     ![Copy a panel to another dashboard](https://images.contentstack.io/v3/assets/bltefdd0b53724fa2ce/blt48304cb3cd1ee2e6/6753879eb7c4663812148d47/copy-to-dashboard-8.17.0.gif "")
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To copy several panels at once, refer to [Select several panels to copy, remove, or group them](#select-several-panels).
+{applies_to}`stack: ga serverless, ga 9.7+` To copy several panels at once, refer to [Select several panels to copy, remove, or group them](#select-several-panels).
 
 ## Select several panels to copy, remove, or group them [select-several-panels]
 ```{applies_to}

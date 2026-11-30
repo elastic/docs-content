@@ -14,15 +14,28 @@ Any time that you start an instance of {{es}}, you are starting a *node*. A coll
 
 Each node performs one or more roles and also acts as a [coordinating node](#coordinating-node). Roles control the behavior of the node in the cluster.
 
-:::{admonition} Managing node roles for your deployment type
+:::::{admonition} Managing node roles for your deployment type
 ECH, ECE, ECK, and self-managed clusters all use node roles. However, the way that you set or change them depends on your deployment type.
 
-* **Self-managed clusters**: Use the instructions on this page.
-* **ECK**: Following the instructions on this page, [add node role information to your spec](/deploy-manage/deploy/cloud-on-k8s/node-configuration.md) instead of `elasticsearch.yml`.
-* **ECH and ECE**: Add capacity to the matching instance type or tier in your deployment configuration:
-  * [ECE](/deploy-manage/deploy/cloud-enterprise/customize-deployment.md)
-  * [ECH](/deploy-manage/deploy/elastic-cloud/ec-customize-deployment-components.md)
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { self: '' }
+Use the instructions on this page.
 :::
+
+:::{applies-item} { eck: '' }
+Following the instructions on this page, [add node role information to your spec](/deploy-manage/deploy/cloud-on-k8s/node-configuration.md) instead of `elasticsearch.yml`.
+:::
+
+:::{applies-item} { ech: '', ece: '' }
+Add capacity to the matching instance type or tier in your deployment configuration:
+* [ECE](/deploy-manage/deploy/cloud-enterprise/customize-deployment.md)
+* [ECH](/deploy-manage/deploy/elastic-cloud/ec-customize-deployment-components.md)
+:::
+::::
+
+:::::
 
 
 ## Set node roles [set-node-roles]

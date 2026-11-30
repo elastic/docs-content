@@ -49,7 +49,7 @@ serverless:
   security: ga
 ```
 
-To start a conversation with a discovery as context, click **Add to chat** on a discovery on the **Attack Discovery** page. {applies_to}`stack: preview =9.4, ga 9.5+` {applies_to}`serverless: ga` Or, from the [**Attacks** view](/solutions/security/ai/attack-discovery/manage-discoveries-from-attacks-page.md), select **Take actions** → **Add to chat** on an attack.
+To start a conversation with a discovery as context, click **Add to chat** on a discovery on the **Attack Discovery** page. {applies_to}`stack: ga serverless, ga 9.5+, preview =9.4` Or, from the [**Attacks** view](/solutions/security/ai/attack-discovery/manage-discoveries-from-attacks-page.md), select **Take actions** → **Add to chat** on an attack.
 
 The [Elastic AI Agent](/explore-analyze/ai-features/agent-builder/builtin-agents-reference.md#elastic-ai-agent) can compile essential data and suggest next steps to help you plan an effective response. Ask it questions such as:
 
@@ -59,7 +59,7 @@ The [Elastic AI Agent](/explore-analyze/ai-features/agent-builder/builtin-agents
 
 The agent uses [Security skills](/solutions/security/ai/agent-builder/skills-use-cases.md) such as `alert-analysis`, `entity-analytics`, and `threat-hunting` to answer. To learn more about using {{agent-builder}} for {{esql}}, refer to [Generate, customize, and learn about {{esql}} queries](/solutions/security/ai/generate-customize-learn-about-esorql-queries.md).
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` You can also start in chat and have the agent run Attack Discovery for you, for example "Investigate lateral movement involving host-12 over the last 24 hours." Refer to [Run Attack Discovery from {{agent-builder}}](/solutions/security/ai/attack-discovery/run-attack-discovery-from-agent-builder.md).
+{applies_to}`stack: ga serverless, ga 9.5+` You can also start in chat and have the agent run Attack Discovery for you, for example "Investigate lateral movement involving host-12 over the last 24 hours." Refer to [Run Attack Discovery from {{agent-builder}}](/solutions/security/ai/attack-discovery/run-attack-discovery-from-agent-builder.md).
 
 ## Document the incident in a case [use-case-incident-reporting-agent-builder-case]
 
@@ -69,11 +69,11 @@ serverless:
   security: ga
 ```
 
-[Cases](/solutions/security/investigate/security-cases.md) centralize relevant details in one place for easy sharing with stakeholders. To add a discovery and its alerts to a case, select **Take action** → **Add to new case** or **Add to existing case** on the discovery. {applies_to}`stack: preview =9.4, ga 9.5+` {applies_to}`serverless: ga` Or, on the **Attacks** view, select **Take actions** → **Add to new case** or **Add to existing case** on the attack.
+[Cases](/solutions/security/investigate/security-cases.md) centralize relevant details in one place for easy sharing with stakeholders. To add a discovery and its alerts to a case, select **Take action** → **Add to new case** or **Add to existing case** on the discovery. {applies_to}`stack: ga serverless, ga 9.5+, preview =9.4` Or, on the **Attacks** view, select **Take actions** → **Add to new case** or **Add to existing case** on the attack.
 
 Ask the agent for an incident report, remediation steps, or a summary, then add them to the case.
 
-{applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` You can also ask the agent to create the case or add its findings to an existing one, for example "Add these remediation steps as a comment on the case for this attack." The agent uses the [`cases-management`](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#agent-builder-cases-management-skill) skill.
+{applies_to}`stack: preview serverless, preview 9.5+` You can also ask the agent to create the case or add its findings to an existing one, for example "Add these remediation steps as a comment on the case for this attack." The agent uses the [`cases-management`](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#agent-builder-cases-management-skill) skill.
 
 ## Translate incident information to a different language [use-case-incident-reporting-agent-builder-translate]
 

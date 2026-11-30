@@ -34,7 +34,7 @@ To go to the next match, press **Enter**. To go to the previous match, press **S
 $$$document-explorer-expand-documents$$$
 When you need every field of a result, open the document in the document flyout.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To filter or copy values in the table without opening the flyout, switch **View mode** to **JSON**. Refer to [View documents as JSON](document-explorer.md#document-explorer-view-mode).
+{applies_to}`stack: ga serverless, ga 9.6+` To filter or copy values in the table without opening the flyout, switch **View mode** to **JSON**. Refer to [View documents as JSON](document-explorer.md#document-explorer-view-mode).
 
 1. In the document table, select {icon}`maximize` **View details** (**Toggle dialog with details** in {{stack}} 9.5 and earlier) to show document details.
 
@@ -90,4 +90,4 @@ To use them, open **Discover** in classic mode and run a search that returns res
 
 - To compare several results side by side, refer to [Compare documents in Discover](compare-documents.md).
 - To copy a link to a document, refer to [Copy results and share links to documents in Discover](copy-and-share-documents.md).
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To see how common a log message is, refer to [classic mode](run-pattern-analysis-discover.md#find-similar-values-classic) or [{{esql}} mode](esql-results.md#find-similar-values-esql).
+- {applies_to}`stack: ga serverless, ga 9.6+` To see how common a log message is, refer to [classic mode](run-pattern-analysis-discover.md#find-similar-values-classic) or [{{esql}} mode](esql-results.md#find-similar-values-esql).

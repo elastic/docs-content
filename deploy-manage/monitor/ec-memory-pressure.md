@@ -3,9 +3,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-memory-pressure.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-memory-pressure.html
 applies_to:
-  deployment:
-    ess: all
-    ece: all
+  orchestration:
+    ech:
+    ece:
 products:
   - id: cloud-hosted
 ---

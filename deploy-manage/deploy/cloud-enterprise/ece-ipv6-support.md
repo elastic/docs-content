@@ -1,7 +1,7 @@
 ---
 navigation_title: IPv6 support
 applies_to:
-  deployment:
+  orchestration:
     ece: ga 4.2
 products:
   - id: cloud-enterprise

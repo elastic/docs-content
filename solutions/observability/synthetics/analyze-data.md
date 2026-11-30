@@ -23,9 +23,21 @@ To access this page, find `Synthetics` in the [global search field](/explore-ana
 
 This overview includes a snapshot of the current status of all monitors, plus:
 
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` A **Pings over time** chart covering the time range you select.
-* {applies_to}`stack: ga =9.5` Separate **Errors** and **Alerts** panels covering the time range you select.
-* {applies_to}`stack: ga 9.0-9.4` The number of errors that occurred over the last 6 hours, and the number of alerts over the last 12 hours.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.6+ }
+A **Pings over time** chart covering the time range you select.
+:::
+
+:::{applies-item} stack: ga =9.5
+Separate **Errors** and **Alerts** panels covering the time range you select.
+:::
+
+:::{applies-item} stack: ga 9.0-9.4
+The number of errors that occurred over the last 6 hours, and the number of alerts over the last 12 hours.
+:::
+::::
 
 All monitors created using projects or using the UI are listed with information about the location, current status, and duration average.
 
@@ -92,7 +104,7 @@ The **Overview** tab has information about the monitor availability, duration, a
 :screenshot:
 :::
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` For monitors that run on {{private-location}}s, the **Monitor details** panel also shows which {{agents}} run the monitor. If all the monitor's {{private-location}}s are [scalable](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable), the panel shows the **Assigned agent** that runs the monitor, or **Not yet assigned** if Synthetics hasn't assigned an agent yet. Otherwise, it shows the **Location agents**, which are all the agents enrolled on the location's agent policy.
+{applies_to}`stack: ga serverless, ga 9.6+` For monitors that run on {{private-location}}s, the **Monitor details** panel also shows which {{agents}} run the monitor. If all the monitor's {{private-location}}s are [scalable](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable), the panel shows the **Assigned agent** that runs the monitor, or **Not yet assigned** if Synthetics hasn't assigned an agent yet. Otherwise, it shows the **Location agents**, which are all the agents enrolled on the location's agent policy.
 
 ### History [synthetics-analyze-individual-monitors-history]
 

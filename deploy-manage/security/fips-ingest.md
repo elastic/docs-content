@@ -71,8 +71,17 @@ The Kerberos protocol is not supported for any output or input. This impacts [Fi
 
 This also limits the available `sasl.mechanism` values for Kafka connections, including the Kafka output, the {{filebeat}} Kafka input, and the {{metricbeat}} Kafka module:
 
-* {applies_to}`stack: ga 9.6+` `PLAIN`, `SCRAM-SHA-256`, and `SCRAM-SHA-512` are supported.
-* {applies_to}`stack: preview 9.1-9.2, ga 9.3-9.5` Only `PLAIN` is supported.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga 9.6+
+`PLAIN`, `SCRAM-SHA-256`, and `SCRAM-SHA-512` are supported.
+:::
+
+:::{applies-item} stack: preview 9.1-9.2, ga 9.3-9.5
+Only `PLAIN` is supported.
+:::
+::::
 
 
 ### APM Server [ingest-apm-limitations]
@@ -109,8 +118,18 @@ When you use {{agent}} and {{fleet-server}}, these limitations apply:
 * Some Elastic integrations are not FIPS compatible, as they depend on functionality that is not supported for FIPS configuration. In general, when using {{agent}} and {{fleet-server}}, the same restrictions listed previously for {{metricbeat}} and {{filebeat}} modules, inputs, and processors apply.
 * Agent upgrade artifact verification uses GPG signature checking, which is outside the validated FIPS module boundary.
 * Browser Synthetics monitors are not supported in FIPS mode.
-* {applies_to}`stack: ga 9.6+` Lightweight Synthetics monitors don't support NTLM authentication for HTTP monitors.
-* {applies_to}`stack: preview 9.1-9.2, ga 9.3-9.5` Lightweight Synthetics monitors are not supported, because {{heartbeat}} is not included in the {{agent}} FIPS build.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga 9.6+
+Lightweight Synthetics monitors don't support NTLM authentication for HTTP monitors.
+:::
+
+:::{applies-item} stack: preview 9.1-9.2, ga 9.3-9.5
+Lightweight Synthetics monitors are not supported, because {{heartbeat}} is not included in the {{agent}} FIPS build.
+:::
+::::
 
 #### {{agent}} configured as an OTel Collector [ingest-limitations-edot]
 

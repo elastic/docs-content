@@ -53,7 +53,7 @@ The **Schema** tab provides an overview of how fields are defined within your st
 **Classic streams**
 :   The **Schema** tab lists all fields found in the underlying index or index template. Each field shows its mapping status and type, either **Mapped** or **Unmapped**.
 
-**Wired streams** {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.2+`
+**Wired streams** {applies_to}`stack: { version: 'serverless, preview 9.2+', project: 'preview observability, preview security' }`
 :   The **Schema** tab determines field mappings by combining information from the current stream’s index and its parent streams. Fields with a type defined in a parent stream have the **Inherited** status. You can navigate to that parent stream to view or edit the mapping (except for fields defined in the root logs stream, which you can't modify).
 
     When you add a mapping to a wired stream, all of its child streams automatically inherit it.

@@ -30,7 +30,7 @@ For the privileges that each feature needs, refer to:
 
 - {{agent-builder}}: [Permissions and access control in {{agent-builder}}](/explore-analyze/ai-features/agent-builder/permissions.md)
 - Attack Discovery: [Attack Discovery privileges](/solutions/security/ai/attack-discovery/grant-access.md)
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6` {{alertzero}}: [{{alertzero}} privileges](/solutions/security/alertzero/alertzero-privileges.md)
+- {applies_to}`stack: preview serverless, preview 9.6+` {{alertzero}}: [{{alertzero}} privileges](/solutions/security/alertzero/alertzero-privileges.md)
 
 If your space still uses AI Assistant, refer to the requirements in [AI Assistant for Security](/solutions/security/ai/ai-assistant.md).
 

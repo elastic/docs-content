@@ -658,7 +658,7 @@ Use these APIs to create, list, update, and delete agents, and to track token co
 
 This example uses the [list agents API]({{kib-apis}}operation/operation-get-agent-builder-agents).
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The response doesn't include [hidden agents](agent-builder-agents.md#hidden-agents) by default. To include them, add `?include_hidden=true` to the request.
+{applies_to}`stack: ga serverless, ga 9.6+` The response doesn't include [hidden agents](agent-builder-agents.md#hidden-agents) by default. To include them, add `?include_hidden=true` to the request.
 
 ::::{tab-set}
 :group: api-examples
@@ -698,11 +698,11 @@ This example uses the [create an agent API]({{kib-apis}}operation/operation-post
 
 ::::
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` If you omit `access_control`, the agent is private: only you and administrators can view and edit it.
+{applies_to}`stack: ga serverless, ga 9.6+` If you omit `access_control`, the agent is private: only you and administrators can view and edit it.
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` You can't grant individual users access when you create an agent. On create, `access_control` accepts only `access_mode`, and including `entries` returns a validation error. To grant access, call `PUT /api/agent_builder/agents/{id}/access_control` after the agent exists.
+{applies_to}`stack: ga serverless, ga 9.5+` You can't grant individual users access when you create an agent. On create, `access_control` accepts only `access_mode`, and including `entries` returns a validation error. To grant access, call `PUT /api/agent_builder/agents/{id}/access_control` after the agent exists.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` To assign [connectors](connectors.md) to the agent, list their IDs in `configuration.connector_ids`. If you omit `connector_ids`, the agent can't run any connectors.
+{applies_to}`stack: preview serverless, preview 9.6+` To assign [connectors](connectors.md) to the agent, list their IDs in `configuration.connector_ids`. If you omit `connector_ids`, the agent can't run any connectors.
 
 ::::{tab-set}
 :group: api-examples
@@ -1029,7 +1029,7 @@ curl -X POST "${KIBANA_URL}/api/agent_builder/agents/elastic-ai-agent/consumptio
 
 Use these APIs to send messages to agents and manage conversation history.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The `input` parameter of the [send chat message API]({{kib-apis}}operation/operation-post-agent-builder-converse) and the [send chat message (streaming) API]({{kib-apis}}operation/operation-post-agent-builder-converse-async) accepts up to 100,000 characters. A request with a longer `input` returns a `400` error.
+{applies_to}`stack: ga serverless, ga 9.6+` The `input` parameter of the [send chat message API]({{kib-apis}}operation/operation-post-agent-builder-converse) and the [send chat message (streaming) API]({{kib-apis}}operation/operation-post-agent-builder-converse-async) accepts up to 100,000 characters. A request with a longer `input` returns a `400` error.
 
 **Example:** Chat with an agent
 
@@ -1066,7 +1066,7 @@ curl -X POST "${KIBANA_URL}/api/agent_builder/converse" \
 
 ::::
 
-**Example:** Chat as a service account $$$chat-as-a-service-account$$$ {applies_to}`stack: ga 9.6+` {applies_to}`serverless: unavailable`
+**Example:** Chat as a service account $$$chat-as-a-service-account$$$ {applies_to}`stack: unavailable serverless, ga 9.6+`
 
 This example calls the [send chat message API]({{kib-apis}}operation/operation-post-agent-builder-converse) as a user-managed service account. The account needs the privileges described in [Service accounts](permissions.md#service-accounts).
 
@@ -1229,7 +1229,7 @@ curl -X POST "${KIBANA_URL}/api/agent_builder/converse" \
 
 ::::
 
-**Example:** Create a conversation {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+**Example:** Create a conversation {applies_to}`stack: ga serverless, ga 9.6+`
 
 This example uses the [create a conversation API]({{kib-apis}}operation/operation-post-agent-builder-conversations).
 
@@ -1285,7 +1285,7 @@ The response includes the conversation's `access_control` and your `permissions`
 To share the conversation at creation time, include an `access_control` object with the same shape
 as the [update conversation access control](#update-conversation-access-control) example.
 
-**Example:** Add events to a conversation $$$add-conversation-events$$$ {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview`
+**Example:** Add events to a conversation $$$add-conversation-events$$$ {applies_to}`stack: preview serverless, preview 9.6+`
 
 This example uses the [add events to a conversation API]({{kib-apis}}operation/operation-post-agent-builder-conversations-conversation-id-add-events).
 
@@ -1450,7 +1450,7 @@ curl -X DELETE "${KIBANA_URL}/api/agent_builder/conversations/{conversation_id}"
 
 ::::
 
-**Example:** Update conversation access control $$$update-conversation-access-control$$$ {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+**Example:** Update conversation access control $$$update-conversation-access-control$$$ {applies_to}`stack: ga serverless, ga 9.6+`
 
 This example uses the [update conversation access control API]({{kib-apis}}operation/operation-put-agent-builder-conversations-conversation-id-access-control).
 

@@ -2,7 +2,7 @@
 navigation_title: Not enough capacity when expanding a deployment
 description: Learn why expanding a deployment, or creating a new one, in Elastic Cloud Hosted can show a not enough capacity message, and how to mitigate or contact support.
 applies_to:
-  deployment:
+  orchestration:
     ech: ga
 products:
   - id: cloud-hosted

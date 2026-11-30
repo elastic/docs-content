@@ -3,8 +3,7 @@ navigation_title: Solutions and use cases
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-getting-started-solutions.html
 applies_to:
-  stack: ga
-  serverless: ga
+  stack: 'ga serverless, ga <9.0+'
 products:
   - id: cloud-hosted
 description: Learn about Elastic solutions for search, observability, and security
@@ -36,5 +35,14 @@ Not sure which to choose? Start with the {{es}} solution for general-purpose sea
 
 ## About solutions and project types
 
-- On {{serverless-full}}, select a solution as your project type when creating a project.
-- On {{ech}}, ECE, ECK, and self-managed clusters, select a default solution view when creating a deployment, or configure per [space](/deploy-manage/manage-spaces.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: serverless
+Select a solution as your project type when creating a project.
+:::
+
+:::{applies-item} stack: <9.0+
+Select a default solution view when creating a deployment, or configure per [space](/deploy-manage/manage-spaces.md).
+:::
+::::

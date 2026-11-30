@@ -20,7 +20,7 @@ Edit an integration policy to update its configuration settings or the {{agent}}
 
 To edit or delete an integration policy, your role needs the `All` privilege for **Fleet** and **Integrations**.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` If you [customize sub-feature privileges for {{fleet}}](/reference/fleet/fleet-roles-privileges.md#fleet-roles-and-privileges-sub-features), the role needs the `All` privilege for **Agent policies**.
+{applies_to}`stack: ga serverless, ga 9.1+` If you [customize sub-feature privileges for {{fleet}}](/reference/fleet/fleet-roles-privileges.md#fleet-roles-and-privileges-sub-features), the role needs the `All` privilege for **Agent policies**.
 
 ## Edit an integration policy [edit-integration-policy]
 

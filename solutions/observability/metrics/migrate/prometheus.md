@@ -95,9 +95,9 @@ To confirm that samples are arriving, open **{{index-manage-app}}** using the [g
 
 After samples are in Elastic, explore and visualize the metrics in {{kib}}. Your existing Grafana dashboards can keep working while you migrate.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` In {{kib}}, run {{esql}} time-series queries over the migrated metrics, browse them in the **Discover** chart grid, and add charts to dashboards. For the query languages and the Discover workflow, refer to [Explore metrics](/solutions/observability/metrics/explore.md#metrics-query).
+{applies_to}`stack: ga serverless, ga 9.4+` In {{kib}}, run {{esql}} time-series queries over the migrated metrics, browse them in the **Discover** chart grid, and add charts to dashboards. For the query languages and the Discover workflow, refer to [Explore metrics](/solutions/observability/metrics/explore.md#metrics-query).
 
-{applies_to}`stack: ga 9.5+, preview =9.4` {applies_to}`serverless: ga` To keep using PromQL, query the metrics with the `PROMQL` {{esql}} command or the Prometheus-compatible API. If you use Grafana, point it at {{es}} as a Prometheus data source. Grafana treats {{es}} like any other Prometheus backend, so existing dashboards and template variables keep working as long as they use supported PromQL. For the data source URL and authentication, refer to [Use {{es}} as a Prometheus data source in Grafana](elasticsearch://reference/query-languages/promql/promql-grafana.md). For constructs {{es}} doesn't support, refer to [PromQL limitations](elasticsearch://reference/query-languages/promql/promql-limitations.md).
+{applies_to}`stack: ga serverless, ga 9.5+, preview =9.4` To keep using PromQL, query the metrics with the `PROMQL` {{esql}} command or the Prometheus-compatible API. If you use Grafana, point it at {{es}} as a Prometheus data source. Grafana treats {{es}} like any other Prometheus backend, so existing dashboards and template variables keep working as long as they use supported PromQL. For the data source URL and authentication, refer to [Use {{es}} as a Prometheus data source in Grafana](elasticsearch://reference/query-languages/promql/promql-grafana.md). For constructs {{es}} doesn't support, refer to [PromQL limitations](elasticsearch://reference/query-languages/promql/promql-limitations.md).
 ::::::
 
 ::::::{step} Recreate alerts

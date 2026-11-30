@@ -65,8 +65,19 @@ To create a new role with access to {{fleet}} and Integrations:
 2. Select **Create role**, then enter a **Role name**.
 3. Leave the {{es}} settings at their defaults, or refer to [Security privileges](elasticsearch://reference/elasticsearch/security-privileges.md) for descriptions of the available settings.
 4. In the {{kib}} section, select **Assign to space**. In the **Select spaces** field, select the spaces where the role needs access to {{fleet}} and Integrations.
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` You can grant {{fleet}} privileges in specific spaces. For how agent policies and integration assets behave across spaces, refer to [](/deploy-manage/manage-spaces-fleet.md).
-    * {applies_to}`stack: ga =9.0` {{fleet}} privileges apply to all spaces, so select **All Spaces**.
+
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: ga, stack: ga 9.1+ }
+    You can grant {{fleet}} privileges in specific spaces. For how agent policies and integration assets behave across spaces, refer to [](/deploy-manage/manage-spaces-fleet.md).
+    :::
+
+    :::{applies-item} stack: ga =9.0
+    {{fleet}} privileges apply to all spaces, so select **All Spaces**.
+    :::
+    ::::
+
 5. Expand the **Management** section, then choose the access level that you'd like the role to have with respect to {{fleet}} and integrations:
     1. To grant the role full access to use and manage {{fleet}} and integrations, set both the **Fleet** and **Integrations** privileges to `All`.
     2. To create a read-only user for {{fleet}} and Integrations, set both the **Fleet** and **Integrations** privileges to `Read`.
@@ -165,7 +176,7 @@ This table shows the set of available actions for the `read` or `all` privilege 
 | Agents | View-only access to {{agents}}, including:<br><br>* [View a list of all agents and their status](/reference/fleet/monitor-elastic-agent.md#view-agent-status)<br>* [Request agent diagnostic packages](/reference/fleet/monitor-elastic-agent.md#collect-agent-diagnostics) |Full access to manage {{agents}}, including:<br><br>* [Assign agents to a policy](/reference/fleet/agent-policy.md#apply-a-policy)<br>* [Perform upgrades](/reference/fleet/upgrade-elastic-agent.md)<br>* [Migrate agents to a new cluster](/reference/fleet/migrate-elastic-agent.md)<br>* [Unenroll agents from {{fleet}}](/reference/fleet/unenroll-elastic-agent.md)<br>* [Create and revoke enrollment tokens](/reference/fleet/fleet-enrollment-tokens.md) |
 | Agent policies | View-only access, including:<br><br>* Agent policies and settings<br>* The integrations associated with a policy, if the role also has `read` or `all` for **Integrations** | Full access to manage agent policies, including:<br><br>* [Create a policy](/reference/fleet/agent-policy.md#create-a-policy)<br>* [Edit or delete a policy](/reference/fleet/agent-policy.md#policy-main-settings)<br>* [Change the output of a policy](/reference/fleet/agent-policy.md#change-policy-output)<br>* [Configure agent monitoring](/reference/fleet/agent-policy.md#change-policy-enable-agent-monitoring)<br>* [Set the inactivity timeout](/reference/fleet/set-inactivity-timeout.md)<br><br>If the role also has `all` for **Integrations**:<br><br>* [Add an integration to a policy](/reference/fleet/agent-policy.md#add-integration)<br>* [Edit or delete an integration policy](/reference/fleet/agent-policy.md#policy-edit-or-delete)<br>* [Copy a policy](/reference/fleet/agent-policy.md#copy-policy) |
 | Settings | View-only access, including:<br><br>* Configured {{fleet}} hosts<br>* {{fleet}} output settings<br>* The location to download agent binaries | Full access to manage {{fleet}} settings, including:<br><br>* [Editing hosts](/reference/fleet/fleet-settings.md#fleet-server-hosts-setting)<br>* [Adding or editing outputs](/reference/fleet/fleet-settings.md#output-settings)<br>* [Update the location for downloading agent binaries](/reference/fleet/fleet-settings.md#fleet-agent-binary-download-settings) |
-| Generate reports {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Not available. This component has an `all` privilege only. | [Export the {{agent}}s list to a CSV file](/reference/fleet/export-agents-csv.md) from the **Agents** tab. The role also needs `read` or `all` for **Agents**. |
+| Generate reports {applies_to}`stack: ga serverless, ga 9.4+` | Not available. This component has an `all` privilege only. | [Export the {{agent}}s list to a CSV file](/reference/fleet/export-agents-csv.md) from the **Agents** tab. The role also needs `read` or `all` for **Agents**. |
 
 ## Privileges for integrations and integration policies [fleet-roles-and-privileges-integrations]
 

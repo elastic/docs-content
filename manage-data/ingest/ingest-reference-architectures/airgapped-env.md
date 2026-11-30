@@ -2,8 +2,9 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/ingest/current/airgapped-env.html
 applies_to:
-  deployment:
-    self: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga self
 products:
   - id: elastic-agent
 ---

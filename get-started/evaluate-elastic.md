@@ -5,9 +5,9 @@ products:
   - id: observability
   - id: security
 applies_to:
-  serverless:
-  deployment:
+  orchestration:
     ech: ga
+    serverless:
 description: Build a successful proof of concept during your Elastic trial. Learn how to define success criteria, choose the right deployment and use case, measure results, and prepare for production.
 ---
 

@@ -23,7 +23,7 @@ If you group results with [`STATS BY`](elasticsearch://reference/query-languages
   - Queries that use other grouping functions, such as `BUCKET` or `TBUCKET`, or that nest a function inside `CATEGORIZE`.
   - Queries where a later `KEEP` command drops the grouping field.
   - Queries whose data source is a subquery.
-  - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` Queries that use [`TS_INFO`](elasticsearch://reference/query-languages/esql/commands/ts-info.md) or [`METRICS_INFO`](elasticsearch://reference/query-languages/esql/commands/metrics-info.md). Their rows describe metrics and have no documents to expand.
+  - {applies_to}`stack: preview serverless, preview 9.5+` Queries that use [`TS_INFO`](elasticsearch://reference/query-languages/esql/commands/ts-info.md) or [`METRICS_INFO`](elasticsearch://reference/query-languages/esql/commands/metrics-info.md). Their rows describe metrics and have no documents to expand.
 
 ## View grouped results from a STATS query [esql-cascade-layout]
 
@@ -65,7 +65,7 @@ FROM kibana_sample_data_logs
 To run a pattern analysis without writing a query, refer to [](/explore-analyze/discover/run-pattern-analysis-discover.md).
 ::::
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To check how common one message is without grouping your results, refer to [](esql-results.md#find-similar-values-esql).
+{applies_to}`stack: ga serverless, ga 9.6+` To check how common one message is without grouping your results, refer to [](esql-results.md#find-similar-values-esql).
 
 ## Add sparklines to patterns [esql-cascade-pattern-sparkline]
 ```{applies_to}

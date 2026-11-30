@@ -3,10 +3,9 @@ navigation_title: Deploy on Elastic Cloud
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/add-fleet-server-cloud.html
 applies_to:
-  deployment:
-    ess: ga
-    ece: ga
-  serverless: unavailable
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga ech, ga ece
 products:
   - id: fleet
   - id: elastic-agent

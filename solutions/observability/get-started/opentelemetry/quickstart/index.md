@@ -7,11 +7,10 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-k8s-otel-edot.html
   - https://www.elastic.co/guide/en/serverless/current/monitor-k8s-otel-edot.html
 applies_to:
-  deployment:
-    ech: ga
-    self: ga
-  serverless:
-    observability: ga
+  stack:
+    version: <9.0+, serverless
+    deployment: ech, self
+    project: observability
 products:
   - id: cloud-hosted
   - id: cloud-serverless

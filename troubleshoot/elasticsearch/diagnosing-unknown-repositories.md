@@ -3,9 +3,9 @@ navigation_title: Unknown repositories
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/diagnosing-unknown-repositories.html
 applies_to:
-  deployment:
-    eck:
-    self:
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: eck, self
 products:
   - id: elasticsearch
 ---

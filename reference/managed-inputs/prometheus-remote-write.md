@@ -2,12 +2,10 @@
 navigation_title: "Managed Prometheus Remote Write endpoint"
 description: "Ingest Prometheus metrics into Elasticsearch using the Prometheus Remote Write protocol through the Elastic Cloud Managed Prometheus Remote Write endpoint."
 applies_to:
-  stack: ga 9.4+
-  serverless:
-    observability: ga
-    security: ga
-  deployment:
-    ech: ga
+  stack:
+    version: ga serverless, ga 9.4+
+    project: observability, security
+    deployment: ech
 products:
   - id: cloud-serverless
   - id: cloud-hosted
@@ -36,8 +34,19 @@ Direct ingest bypasses managed inputs and has no buffering or processing before 
 ## Prerequisites
 
 - A compatible Elastic environment:
-   - An {{serverless-full}} Observability or Security project
-   - {applies_to}`stack: 9.4+` An {{ech}} deployment
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} stack: serverless
+  An {{serverless-full}} Observability or Security project
+  :::
+
+  :::{applies-item} stack: 9.4+
+  An {{ech}} deployment
+  :::
+  ::::
+
 - An API key with the `event:write` privilege for the `apm` application. Refer to [Authentication](authentication-delivery-and-failure-handling.md#authentication) for the required key format and generation steps.
 
 ## Send Prometheus metrics through managed inputs
@@ -62,8 +71,19 @@ To find `<prometheus-endpoint>`:
 
 1. Log in to the {{ecloud}} Console.
 2. Do one of the following:
-   - **{{serverless-full}}**: Find your project and select **Manage**.
-   - **{{ech}}**: Find your deployment in **Hosted deployments** and select **Manage**.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} stack: serverless
+   Find your project and select **Manage**.
+   :::
+
+   :::{applies-item} stack: 9.4+
+   Find your deployment in **Hosted deployments** and select **Manage**.
+   :::
+   ::::
+
 3. In the **Application endpoints, cluster and component IDs** section, select **Prometheus**.
 4. Copy the **Prometheus** endpoint value.
 

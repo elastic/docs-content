@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-monitoring-ece-set-retention.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---
@@ -43,7 +43,7 @@ Index templates and data streams include a `<version>` tag as part of their name
 
 ## Customize retention using component templates [customize-retention-component-templates]
 ```{applies_to}
-deployment:
+orchestration:
   ece: ga 4.1+
 ```
 

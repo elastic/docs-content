@@ -1,6 +1,6 @@
 ---
 applies_to:
-  deployment:
+  orchestration:
     self: ga
 navigation_title: In self-managed
 description: Install Elasticsearch plugins on self-managed clusters with a Docker configuration file or the elasticsearch-plugin CLI, and place custom configuration files on each node.

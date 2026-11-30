@@ -2,7 +2,7 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-allow-x509-sha1.html
 applies_to:
-  deployment:
+  orchestration:
     ece: ga
 products:
   - id: cloud-enterprise

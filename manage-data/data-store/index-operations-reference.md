@@ -15,13 +15,13 @@ The following operations are available from the **Manage index** menu on the **{
 
 The following operations are available from the **Manage index** menu. Some operations are unavailable in {{serverless-full}} because data management tasks are handled automatically.
 
-**Show index overview** {applies_to}`stack: ga` {applies_to}`serverless: ga`
+**Show index overview** {applies_to}`stack: ga serverless, ga <9.0+`
 :   View an overview of the index, including its storage size, status, and aliases, as well as a sample API request to add new documents.
 
-**Show index settings** {applies_to}`stack: ga` {applies_to}`serverless: ga`
+**Show index settings** {applies_to}`stack: ga serverless, ga <9.0+`
 :   View a list of the currently configured [index settings](elasticsearch://reference/elasticsearch/index-settings/index.md). Turn on **Edit mode** to add or change settings.
 
-**Show index mapping** {applies_to}`stack: ga` {applies_to}`serverless: ga`
+**Show index mapping** {applies_to}`stack: ga serverless, ga <9.0+`
 :   View the [index mappings](/manage-data/data-store/mapping.md). From this page you can set up new mappings for the field types in your index.
 
 **Show index stats** {applies_to}`stack: ga`
@@ -45,11 +45,11 @@ The following operations are available from the **Manage index** menu. Some oper
 **Flush index** {applies_to}`stack: ga`
 :   Flush the index to permanently write all data currently in the transaction log to the Lucene index. Refer to the [flush index]({{es-apis}}operation/operation-indices-flush) API for details.
 
-**Delete index** {applies_to}`stack: ga` {applies_to}`serverless: ga`
+**Delete index** {applies_to}`stack: ga serverless, ga <9.0+`
 :   Delete an index including all of its documents, shards, and metadata. Refer to the [delete index]({{es-apis}}operation/operation-indices-delete) API for details.
 
 **Add lifecycle policy** {applies_to}`stack: ga`
 :   Add a lifecycle policy to manage how the index transitions over time. The policy governs how the index moves through phases (`hot`, `warm`, `cold`, `frozen`, and `delete`) and what actions are performed during each phase (for example, shrinking and downsampling). Refer to [{{ilm-cap}}](/manage-data/lifecycle/index-lifecycle-management.md) for details.
 
-**Convert to lookup index** {applies_to}`stack: preview 9.2` {applies_to}`serverless: preview`
+**Convert to lookup index** {applies_to}`stack: preview serverless, preview 9.2+`
 :   Convert the index to a lookup mode index that can be used with [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/processing-commands.md#esql-lookup-join) commands, so that data from the index can be added to {{esql}} query results. This option is available only for single shard indices with fewer than two billion documents. Refer to the {{es}} [`index.mode`](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#index-mode-setting) index setting for details.

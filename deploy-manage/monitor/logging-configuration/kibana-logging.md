@@ -41,8 +41,18 @@ The way that you access your logs differs depending on your deployment method.
 Access your logs using one of the following options: 
 
 * All orchestrated deployments: [](/deploy-manage/monitor/stack-monitoring.md)
-* {{ech}}: [Preconfigured logs and metrics](/deploy-manage/monitor/cloud-health-perf.md#ec-es-health-preconfigured)
-* {{ece}}: [Platform monitoring](/deploy-manage/monitor/orchestrators/ece-platform-monitoring.md)
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '' }
+[Preconfigured logs and metrics](/deploy-manage/monitor/cloud-health-perf.md#ec-es-health-preconfigured)
+:::
+
+:::{applies-item} { ece: '' }
+[Platform monitoring](/deploy-manage/monitor/orchestrators/ece-platform-monitoring.md)
+:::
+::::
 
 ### Self-managed deployments
 

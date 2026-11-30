@@ -5,8 +5,18 @@ To add the results of your Discover explorations to a dashboard in a way that pr
 This method allows you to add the result table of your Discover {{esql}} query to any dashboard.
 
 1. Save the {{esql}} query containing the variable control into a Discover session. If your Discover session contains several tabs:
-   - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` You can select which tab the panel displays after adding the session to a dashboard.
-   - {applies_to}`stack: ga 9.2-9.3` Only the first tab is imported to the dashboard.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.4+ }
+   You can select which tab the panel displays after adding the session to a dashboard.
+   :::
+
+   :::{applies-item} stack: ga 9.2-9.3
+   Only the first tab is imported to the dashboard.
+   :::
+   ::::
 
 1. Go to **Dashboards** and open or create one.
 
@@ -22,7 +32,7 @@ A new panel appears on the dashboard with the results of the query along with an
 :screenshot:
 :::
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` **Method 2: Adding the Discover visualization**
+{applies_to}`stack: ga serverless, ga 9.3+` **Method 2: Adding the Discover visualization**
 
 This method allows you to add the visualization of your Discover {{esql}} query to any dashboard.
 
@@ -38,7 +48,7 @@ This method allows you to add the visualization of your Discover {{esql}} query 
 
 The selected dashboard opens. It now includes a new panel that shows the visualization imported from Discover. Existing controls from the initial query in Discover are also added. You can find them at the top of the dashboard.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If the dashboard already has a control with the same variable name, saving the visualization updates that control instead of adding a second one. The control takes the selection and settings from Discover and keeps its position, whether it's pinned or unpinned. {{kib}} still adds the control from Discover as a second control in these cases:
+{applies_to}`stack: ga serverless, ga 9.6+` If the dashboard already has a control with the same variable name, saving the visualization updates that control instead of adding a second one. The control takes the selection and settings from Discover and keeps its position, whether it's pinned or unpinned. {{kib}} still adds the control from Discover as a second control in these cases:
 
 - The existing control is inside a collapsible section.
 - The existing control has a different type. For example, if one uses **Static values** and the other uses **Values from a query**.

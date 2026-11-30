@@ -3,8 +3,8 @@ navigation_title: Without a private Docker registry
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-install-offline-no-registry.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---

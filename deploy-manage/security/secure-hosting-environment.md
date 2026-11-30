@@ -1,8 +1,8 @@
 ---
 applies_to:
-  deployment:
-    ece: all
-    eck: all
+  orchestration:
+    ece:
+    eck:
 products:
   - id: cloud-enterprise
   - id: cloud-kubernetes

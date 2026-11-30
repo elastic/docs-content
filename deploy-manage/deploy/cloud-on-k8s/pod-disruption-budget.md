@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-pod-disruption-budget.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -21,7 +21,7 @@ In {{eck}} 3.1 and earlier, all clusters follow the [default PodDisruptionBudget
 ## Advanced rules (Enterprise license required)
 
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.2
 ```
 

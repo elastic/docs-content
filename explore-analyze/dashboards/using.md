@@ -35,7 +35,7 @@ This section shows the most common ways for you to filter dashboard data. For mo
 :applies_to: {"stack": "preview 9.5", "serverless": "preview"}
 On {{esql}} visualizations, {{esql}}-based Discover sessions, [custom panels](/explore-analyze/visualize/custom-panels.md) that have an {{esql}} query, and {{esql}}-powered [Vega and Vega-Lite panels](/explore-analyze/visualize/custom-visualizations-with-vega.md#vega-esql-queries) that use one `STATS` command, {icon}`bolt` **Fast mode** can return faster, estimated results. {{es}} still returns exact results when sampling would not speed up the query. Refer to [Use Fast mode](/explore-analyze/query-filter/languages/esql-kibana.md#esql-kibana-fast-mode-toggle).
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Panels where {{es}} applied approximation show a {icon}`bolt` badge in the panel header. Refer to [Interpret approximate results](/explore-analyze/query-filter/languages/esql-kibana.md#esql-kibana-approximation-columns).
+{applies_to}`stack: preview serverless, preview 9.6+` Panels where {{es}} applied approximation show a {icon}`bolt` badge in the panel header. Refer to [Interpret approximate results](/explore-analyze/query-filter/languages/esql-kibana.md#esql-kibana-approximation-columns).
 :::
 
 ### Filter dashboards using the KQL query bar [_filter_dashboards_using_the_kql_query_bar]
@@ -81,7 +81,7 @@ You can create filter pills by:
 Refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements) for an {{esql}} example.
 :::
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If a visualization reads from an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md), you can filter on a column that the view returns. You can also open a drilldown from the values in that column. A column that the view itself computes, such as an aggregation, isn't a field in the underlying {{es}} index. Filtering on it works in the visualization that reads the view, but by default it leaves panels that query the index directly with no results. The computed-field limit still applies to columns that the visualization's own query creates on top of the view.
+{applies_to}`stack: ga serverless, ga 9.6+` If a visualization reads from an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md), you can filter on a column that the view returns. You can also open a drilldown from the values in that column. A column that the view itself computes, such as an aggregation, isn't a field in the underlying {{es}} index. Filtering on it works in the visualization that reads the view, but by default it leaves panels that query the index directly with no results. The computed-field limit still applies to columns that the visualization's own query creates on top of the view.
 
 
 #### Add pills using the filter editor [_add_pills_using_the_filter_editor]

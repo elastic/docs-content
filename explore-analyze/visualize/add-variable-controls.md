@@ -13,7 +13,7 @@ products:
 
 Variable controls bind interactive controls to variables in your {{esql}} visualization queries. Unlike the standard [dashboard controls](dashboard-controls.md) that filter using data view fields, variable controls work directly with {{esql}} queries to enable dynamic filtering, grouping, and function selection.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6` To make a Vega visualization react to a variable control, refer to [Apply dashboard variable controls to {{esql}} data sources](custom-visualizations-with-vega.md#vega-esql-variable-controls).
+{applies_to}`stack: preview serverless, preview 9.6+` To make a Vega visualization react to a variable control, refer to [Apply dashboard variable controls to {{esql}} data sources](custom-visualizations-with-vega.md#vega-esql-variable-controls).
 
 :::{note}
 :applies_to: {"stack": "ga 9.0-9.1"}
@@ -36,7 +36,7 @@ To add variable controls to a dashboard, you need:
 Variable controls act as variables in your {{esql}} visualization queries. On the dashboard, they appear as options lists. A control's options can be:
 
 - Values or fields, either static or defined by a query.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.1` Functions.
+- {applies_to}`stack: preview serverless, preview 9.1+` Functions.
 
 You create a variable control while writing an {{esql}} query: the autocomplete suggests adding a control for field values, field names, function configuration, or function names.
 
@@ -143,13 +143,13 @@ serverless: preview
 After a variable control is on your dashboard, you can edit it, adjust its display, move it, or delete it. How you access these actions depends on whether the control is pinned:
 
 - **When pinned**, hover over the control to reveal its action icons.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` **When unpinned**, hover over the control to reveal its action icons, or open its panel menu, which adds standard panel actions such as **Duplicate** and **Copy to dashboard**.
+- {applies_to}`stack: ga serverless, ga 9.4+` **When unpinned**, hover over the control to reveal its action icons, or open its panel menu, which adds standard panel actions such as **Duplicate** and **Copy to dashboard**.
 
 | Action | Description |
 | --- | --- |
-| **Unpin** or **Pin to Dashboard** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` | Move the control between the top of the dashboard and the dashboard body. For details, refer to [Pinned and unpinned controls](dashboard-controls.md#pinned-unpinned-controls). |
+| **Unpin** or **Pin to Dashboard** {applies_to}`stack: ga serverless, ga 9.4+` | Move the control between the top of the dashboard and the dashboard body. For details, refer to [Pinned and unpinned controls](dashboard-controls.md#pinned-unpinned-controls). |
 | **Edit** | Change the control's query, label, and other settings in the control's flyout. You can't change the variable name after you save the control. You can also update a control by editing the {{esql}} query that references it. |
-| **Display settings** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` | For pinned controls, set the minimum width and whether the control expands to fill the available space. Resize an unpinned control by dragging it, like any other panel. In earlier versions, set the width directly in the control's settings when you add or edit it. |
+| **Display settings** {applies_to}`stack: ga serverless, ga 9.4+` | For pinned controls, set the minimum width and whether the control expands to fill the available space. Resize an unpinned control by dragging it, like any other panel. In earlier versions, set the width directly in the control's settings when you add or edit it. |
 | **Remove** or **Delete** | Delete the control from the dashboard. |
 
 :::{note}

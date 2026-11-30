@@ -1,10 +1,9 @@
 ---
 navigation_title: "EIS for {{ece}}, {{eck}}, and self-managed clusters"
 applies_to:
-  deployment:
-    self:
-    ece:
-    eck:
+  stack:
+    version: 9.3+, unavailable serverless
+    deployment: self, ece, eck
 products:
   - id: cloud-enterprise
   - id: cloud-kubernetes
@@ -167,8 +166,17 @@ Using Elastic {{infer-cap}} Service through Cloud Connect, you have access to al
 
 To use these models:
 
-- {applies_to}`stack: ga 9.3` You need [{{kib}} connectors](kibana://reference/connectors-kibana.md) (for LLMs) or [{{infer}} endpoints](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference). There are preconfigured {{infer}} endpoints for all models. For some LLMs, connectors need to be created manually.
-- {applies_to}`stack: ga 9.4+` Use the preconfigured {{infer}} endpoints or create custom endpoints as described in [](/explore-analyze/elastic-inference/eis.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga =9.3
+You need [{{kib}} connectors](kibana://reference/connectors-kibana.md) (for LLMs) or [{{infer}} endpoints](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference). There are preconfigured {{infer}} endpoints for all models. For some LLMs, connectors need to be created manually.
+:::
+
+:::{applies-item} stack: ga 9.4+
+Use the preconfigured {{infer}} endpoints or create custom endpoints as described in [](/explore-analyze/elastic-inference/eis.md).
+:::
+::::
 
 ### Embedding and rerank models
 

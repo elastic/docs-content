@@ -1,7 +1,7 @@
 ---
 navigation_title: Upgrade Elastic on a self-managed cluster
 applies_to:
-  deployment:
+  orchestration:
     self: ga
 products:
   - id: elasticsearch

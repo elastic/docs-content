@@ -3,11 +3,9 @@ navigation_title: Server logs
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/kibana-troubleshooting-kibana-server-logs.html
 applies_to:
-  deployment:
-    ess: all
-    ece: all
-    self: all
-    eck: all
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ech, ece, eck, self
 products:
   - id: kibana
 ---

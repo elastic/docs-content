@@ -42,8 +42,17 @@ To create the POST URL for PDF and PNG reports:
 1. Go to **Dashboards**, **Visualize Library**, or **Canvas**.
 2. Open the dashboard or visualization you want to view as a report, then get the POST URL:
 
-    * {applies_to}`stack: ga 9.1+` In the application menu, select **Export**, then **PDF** or **PNG**. In the export flyout, copy the POST URL.
-    * {applies_to}`stack: ga =9.0` In the application menu, select **Share** → **Export**, select the PDF or PNG option, then select **Copy POST URL**.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.1+
+    In the application menu, select **Export**, then **PDF** or **PNG**. In the export flyout, copy the POST URL.
+    :::
+
+    :::{applies-item} stack: ga =9.0
+    In the application menu, select **Share** → **Export**, select the PDF or PNG option, then select **Copy POST URL**.
+    :::
+    ::::
 
     For a **Canvas** workpad, select **Share** in the workpad toolbar, then **PDF reports**. Select **Advanced options**, then **Copy POST URL**.
 
@@ -55,8 +64,17 @@ To create the POST URL for CSV reports:
 2. Open the saved Discover session you want to share, so the POST URL keeps working. If the session has unsaved changes, the export flyout warns that the link might not be permanent.
 3. Copy the POST URL:
 
-    * {applies_to}`stack: ga 9.1+` Open the CSV export, as described in [Export Discover session results as CSV](/explore-analyze/discover/export-discover-session.md#export-discover-session-csv). In the export flyout, copy the POST URL.
-    * {applies_to}`stack: ga =9.0` Select **Share** → **Export** → **Copy POST URL**.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.1+
+    Open the CSV export, as described in [Export Discover session results as CSV](/explore-analyze/discover/export-discover-session.md#export-discover-session-csv). In the export flyout, copy the POST URL.
+    :::
+
+    :::{applies-item} stack: ga =9.0
+    Select **Share** → **Export** → **Copy POST URL**.
+    :::
+    ::::
 
 ### Use Watcher [use-watcher]
 
@@ -184,10 +202,9 @@ stack: ga 9.3+, preview 9.1-9.2
 serverless: ga
 ```
 
-Save time by setting up a recurring task that automatically generates reports and shares them on a schedule that you choose. Which report formats you can schedule depends on your deployment type:
+Save time by setting up a recurring task that automatically generates and shares reports. You can schedule CSV reports for Discover sessions.
 
-* {applies_to}`serverless: ga` CSV reports for Discover sessions
-* {applies_to}`stack: ga` CSV reports for Discover sessions, and PDF and PNG reports for dashboards and library visualizations
+{applies_to}`stack: <9.0+, unavailable serverless` You can also schedule PDF and PNG reports for dashboards and library visualizations.
 
 ### Prerequisites [scheduled-reports-reqs]
 
@@ -198,8 +215,17 @@ Save time by setting up a recurring task that automatically generates reports an
 * {applies_to}`stack: ga 9.1+` (Optional) If you schedule reports from remote clusters in a cross-cluster search environment, the appropriate cluster and index privileges on both the remote cluster and the local cluster. {{kib}} authenticates report generation requests with API keys, so the API key that authenticates your schedule needs these privileges. For more information and examples, refer to [Configure privileges for cross-cluster search](/explore-analyze/cross-cluster-search.md#configure-privileges-for-ccs).
 * Sharing reports outside of {{kib}} requires a default preconfigured email connector.
 
-   * {applies_to}`serverless: ga` {applies_to}`ech: ga` You don't need to set up a default preconfigured email connector. {{kib}} provides a built-in preconfigured email connector that uses SMTP to send emails. To view it, go to the **Connectors** page and find the `Elastic-Cloud-SMTP` connector.
-   * {applies_to}`self: ga` {applies_to}`ece: ga` {applies_to}`eck: ga` You must define a preconfigured email connector in `kibana.yml`, because you can't create one in the {{kib}} UI. Then set [`notifications.connectors.default.email`](kibana://reference/configuration-reference/general-settings.md#notifications-connectors-default-email) to the name of that connector. For the connector settings of your email service or provider, refer to [Email connectors](kibana://reference/connectors-kibana/pre-configured-connectors.md#preconfigured-email-configuration).
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} stack: { version: 'serverless, <9.0+', deployment: ech }
+   You don't need to set up a default preconfigured email connector. {{kib}} provides a built-in preconfigured email connector that uses SMTP to send emails. To view it, go to the **Connectors** page and find the `Elastic-Cloud-SMTP` connector.
+   :::
+
+   :::{applies-item} stack: { version: '<9.0+', deployment: 'self, ece, eck' }
+   You must define a preconfigured email connector in `kibana.yml`, because you can't create one in the {{kib}} UI. Then set [`notifications.connectors.default.email`](kibana://reference/configuration-reference/general-settings.md#notifications-connectors-default-email) to the name of that connector. For the connector settings of your email service or provider, refer to [Email connectors](kibana://reference/connectors-kibana/pre-configured-connectors.md#preconfigured-email-configuration).
+   :::
+   ::::
 
 * (Optional) To control who can receive email notifications from {{kib}}, add the [`xpack.actions.email.domain_allowlist` setting](kibana://reference/configuration-reference/alerting-settings.md) to your `kibana.yml` file. To learn more about configuring this setting, refer to [Notifications domain allowlist](../alerting/alerts/notifications-domain-allowlist.md).
 
@@ -216,7 +242,7 @@ Save time by setting up a recurring task that automatically generates reports an
 
 5. (Optional) To share generated reports outside of {{kib}}, turn on **Send by email** and enter a list of email addresses. Recipients receive emails with the generated reports attached, on the schedule that you set.
 
-   {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` (Optional) Enter additional details for email notifications:
+   {applies_to}`stack: ga serverless, ga 9.3+` (Optional) Enter additional details for email notifications:
 
     * **Cc**: Enter one or more email addresses. Recipients get a copy of the report, are included on all replies, and can see the other recipients' addresses.
     * **Bcc**: Enter one or more email addresses. Recipients get a copy of the report, but aren't included on replies and can't see the other recipients' addresses.
@@ -231,7 +257,7 @@ Save time by setting up a recurring task that automatically generates reports an
 
 A message confirms that the schedule is available on the **Reporting** page. From the **Reporting** page, select the **Schedules** tab to view details for the newly created schedule.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` From the **Schedules** tab, use the search field to find schedules.
+{applies_to}`stack: ga serverless, ga 9.3+` From the **Schedules** tab, use the search field to find schedules.
 
 ### Download generated reports [download-scheduled-reports]
 
@@ -243,14 +269,14 @@ From the **Schedules** tab on the **Reporting** page, you can manage a schedule 
 
 ::::{applies-switch}
 
-:::{applies-item} {serverless: ga, stack: ga 9.3+}
+:::{applies-item} stack: serverless, 9.3+
 * **Disable schedule**: Stop a schedule from generating future reports, but keep a record of it on the **Reporting** page.
 * **Enable schedule**: Restart a disabled schedule.
 * **Edit schedule config**: Change the configuration of an existing schedule.
 * **Delete schedule**: Permanently stop a schedule and remove its record from the **Reporting** page. You can't recover a deleted schedule.
 :::
 
-:::{applies-item} stack: ga 9.1-9.2
+:::{applies-item} stack: 9.1-9.2
 * **Disable schedule**: Permanently stop a schedule from generating reports, but keep a record of it on the **Reporting** page. To restart the schedule, create a new one.
 :::
 

@@ -3,9 +3,8 @@ navigation_title: Microsoft Entra ID
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-saml-sso-entra.html
 applies_to:
-  deployment:
-    ech: all
-  serverless: all
+  orchestration:
+    ecloud:
 products:
   - id: cloud-hosted
 ---

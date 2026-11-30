@@ -3,8 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-kibana-secure-settings.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-es-secure-settings.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -134,7 +134,7 @@ stringData:
 
 ### Update secure settings without a restart [k8s-es-secure-settings-hot-reload]
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5+
 ```
 

@@ -4,8 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-fips.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s_installation.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -17,8 +17,18 @@ The Federal Information Processing Standard (FIPS) Publication 140-2, (FIPS PUB 
 For the ECK operator, FIPS compatibility is ensured by:
 
 * Using FIPS approved / NIST recommended cryptographic algorithms.
-* {applies_to}`eck: ga 3.5+` Using Go's native [FIPS 140-3 cryptographic module](https://go.dev/doc/security/fips140). The build pins the Go Cryptographic Module at v1.0.0 ([CMVP Certificate #5247](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5247)), which is the certified version.
-* {applies_to}`eck: ga 3.0-3.4` Compiling the operator using the [BoringCrypto](https://github.com/golang/go/blob/dev.boringcrypto/README.boringcrypto.md) library for various cryptographic primitives.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} orchestration: { eck: 'ga 3.5+' }
+Using Go's native [FIPS 140-3 cryptographic module](https://go.dev/doc/security/fips140). The build pins the Go Cryptographic Module at v1.0.0 ([CMVP Certificate #5247](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5247)), which is the certified version.
+:::
+
+:::{applies-item} orchestration: { eck: 'ga 3.0-3.4' }
+Compiling the operator using the [BoringCrypto](https://github.com/golang/go/blob/dev.boringcrypto/README.boringcrypto.md) library for various cryptographic primitives.
+:::
+::::
 
 ::::{warning}
 Due to a build configuration issue, ECK operator images published between versions 2.9.0 and 3.3.1 use the standard Go cryptography library instead of BoringCrypto. Standard Go **does not use FIPS 140-2/3 validated cryptographic libraries**. Upgrade to version 3.3.2 or later to get images built using FIPS 140-2/3 validated cryptographic libraries.
@@ -66,7 +76,8 @@ kubectl patch sts elastic-operator -n elastic-system -p '{"spec":{"template":{"s
 ## Operator-managed {{es}} FIPS keystore password [k8s-fips-keystore-password]
 
 ```{applies_to}
-eck: ga 3.4
+orchestration:
+  eck: ga 3.4
 ```
 
 When FIPS mode is enabled in {{es}} (`xpack.security.fips_mode.enabled: true`), {{es}} requires a password-protected keystore. Starting with ECK 3.4.0 and {{es}} 9.4.0+, the operator automatically manages this for you by generating, storing, and configuring the {{es}} keystore password, eliminating the need for manual `podTemplate` overrides.

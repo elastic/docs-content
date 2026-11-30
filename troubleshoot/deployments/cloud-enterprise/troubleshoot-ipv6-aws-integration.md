@@ -1,8 +1,8 @@
 ---
 navigation_title: IPv6 integration on AWS
 applies_to:
-  deployment:
-    ece: ga 4.2
+  orchestration:
+    ece: ga 4.2+
 products:
   - id: cloud-enterprise
 ---

@@ -11,7 +11,7 @@ You can create controls that let users select multiple values. To do that:
     
     [`MV_CONTAINS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_contains.md) checks that _all_ subset values are present.
 
-    {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` If matching _any_ subset value is enough, use [`MV_INTERSECTS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_intersects.md) instead.
+    {applies_to}`stack: preview serverless, preview 9.4+` If matching _any_ subset value is enough, use [`MV_INTERSECTS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_intersects.md) instead.
     :::
 
 2. When defining the control, select the **Allow multiple selections** option.

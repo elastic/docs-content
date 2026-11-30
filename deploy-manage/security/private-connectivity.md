@@ -1,8 +1,8 @@
 ---
 applies_to:
-  deployment:
-    ess: ga
-  serverless: ga
+  orchestration:
+    ech: ga
+    serverless: ga
 products:
   - id: cloud-hosted
   - id: cloud-serverless

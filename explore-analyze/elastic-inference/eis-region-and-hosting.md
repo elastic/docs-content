@@ -37,7 +37,7 @@ For {{ech}} deployments and {{serverless-short}} projects, {{infer}} requests se
 
 {applies_to}`stack: ga 9.3+` For {{ece}}, {{eck}}, and self-managed clusters that use EIS through [Cloud Connect](/deploy-manage/cloud-connect.md), EIS routes all {{infer}} requests to the {{aws}} `us-east-1` (N. Virginia, US) region.
 
-{applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` If you configure [region preferences](#inference-region-preferences), EIS routes only within your allowed geographies or regions.
+{applies_to}`stack: ga serverless, ga 9.5+` If you configure [region preferences](#inference-region-preferences), EIS routes only within your allowed geographies or regions.
 
 Depending on the model being used, request processing can involve Elastic {{infer}} infrastructure and, in some cases, trusted third-party model providers. For example, ELSER and Jina requests are processed entirely within Elastic {{infer}} infrastructure. Other models, such as large language models or third-party embedding models, can involve additional processing by their respective model providers, which can operate in different cloud platforms or regions.
 
@@ -69,7 +69,7 @@ After you save a region policy:
 * Models that aren't available in any of your allowed locations become unavailable for use.
   To see where a model is available, whether or not your policy allows it, open its details and check **Region options** (or **Regions** in earlier versions).
 
-  {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` By default, the models list on the **Elastic Inference Service** page hides models that aren't available in your allowed locations. To show them, refer to [Show models that are hidden by default](eis.md#eis-display-options).
+  {applies_to}`stack: ga serverless, ga 9.6+` By default, the models list on the **Elastic Inference Service** page hides models that aren't available in your allowed locations. To show them, refer to [Show models that are hidden by default](eis.md#eis-display-options).
 * If a request targets a model that isn't available in your allowed locations, {{infer}} fails with a `403` error that includes:
 
   ```text

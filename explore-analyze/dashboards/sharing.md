@@ -31,7 +31,7 @@ If you're building an integration and want to package dashboards with it, refer 
 Share a direct link to a dashboard so that others can access it in {{kib}}.
 
 1. Open the dashboard, then select {icon}`share` **Share** in the application menu, and go to the **Link** tab.
-2. {applies_to}`stack: ga 9.1` {applies_to}`serverless: ga` If your current time range is relative, use the **Use absolute time range** switch to choose what the link captures:
+2. {applies_to}`stack: ga serverless, ga 9.1+` If your current time range is relative, use the **Use absolute time range** switch to choose what the link captures:
    - **Off** (default): the link uses a relative time range and always shows current data. For example, a "Last 7 days" view always shows the most recent 7 days when users open the link.
    - **On**: the link captures a fixed time period. For example, a "Last 7 days" view shared on January 7, 2025 always shows January 1-7, 2025, regardless of when users open the link.
 3. Select **Copy link**.
@@ -103,7 +103,7 @@ To see how the CSV file shows a missing value, which depends on your version and
 
 You can export a dashboard's configuration to recreate it in another space or instance, back it up, or version-control it.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To export only a supported panel's configuration, use [panel JSON export](#export-panel-json).
+{applies_to}`stack: ga serverless, ga 9.6+` To export only a supported panel's configuration, use [panel JSON export](#export-panel-json).
 
 $$$export-dashboard-json$$$ $$$export-ndjson$$$
 
@@ -121,7 +121,7 @@ Export the dashboard's JSON source in a format that the [{{kib}} dashboards API]
    - Select **Open in Console** to open {{kib}} Dev Tools Console with a Create dashboard API request pre-populated with the JSON source. This option is available if you have access to **Dev Tools**.
    - Select **Download JSON** to save the JSON source to a file.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To recreate the dashboard from a downloaded file, [import it from the **Dashboards** app](import-dashboards.md).
+{applies_to}`stack: ga serverless, ga 9.6+` To recreate the dashboard from a downloaded file, [import it from the **Dashboards** app](import-dashboards.md).
 
 ::::
 

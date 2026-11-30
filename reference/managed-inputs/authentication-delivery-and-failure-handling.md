@@ -3,9 +3,10 @@ navigation_title: Authentication, delivery, and failure handling
 description: Learn how managed inputs share authentication, buffering and delivery, failure handling, and how network security applies on Serverless and Elastic Cloud Hosted.
 type: overview
 applies_to:
-  serverless: ga
-  deployment:
-    ech: ga
+  stack:
+    version: 9.0+, serverless
+    deployment: ech
+    project: observability, security
 products:
   - id: cloud-serverless
   - id: cloud-hosted

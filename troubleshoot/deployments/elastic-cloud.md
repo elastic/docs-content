@@ -4,9 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/kibana-troubleshooting.html
   - https://www.elastic.co/guide/en/cloud/current/ec-monitoring-diagnose-resolve.html
 applies_to:
-  deployment:
-    ess: all
-  serverless: all
+  orchestration:
+    ecloud:
 products:
   - id: kibana
   - id: cloud-hosted

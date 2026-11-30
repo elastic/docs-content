@@ -4,8 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-configure-hosts-ubuntu-cloud.html
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-configure-hosts-ubuntu-onprem.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---
@@ -20,7 +20,7 @@ Use the steps on this page to prepare an Ubuntu server for {{ece}} (ECE): instal
 * [Configure the Docker daemon options](#ece-configure-docker-daemon-ubuntu)
 * [Verify the host configuration](#ece-verify-host-config-ubuntu)
 
-{applies_to}`ece: ga 4.2` If you need IPv6 egress from ECE containers, ensure the host has working dual-stack (IPv4 and IPv6) connectivity, and complete the optional Docker dual-stack steps in [Configure the Docker daemon options](#ece-ubuntu-ipv6-egress).
+{applies_to}`orchestration: { ece: 'ga 4.2' }` If you need IPv6 egress from ECE containers, ensure the host has working dual-stack (IPv4 and IPv6) connectivity, and complete the optional Docker dual-stack steps in [Configure the Docker daemon options](#ece-ubuntu-ipv6-egress).
 
 
 ## Install Docker on Ubuntu [ece-install-docker-ubuntu]
@@ -145,7 +145,7 @@ You must use XFS and have quotas enabled on all allocators, otherwise disk usage
     4. Set to 1 to prevent the host from swapping too early.
 
     ::::{note}
-    :applies_to: ece: ga 4.2
+    :applies_to: { orchestration: { ece: 'ga 4.2' } }
     If you need IPv6 egress from containers, also add `net.ipv6.conf.all.forwarding=1` to the same `sysctl` configuration.
     ::::
 
@@ -354,7 +354,7 @@ For more information, refer to the [Docker daemon configuration overview](https:
 
 ### Optional: Enable dual-stack networking for IPv6 egress [ece-ubuntu-ipv6-egress]
 ```{applies_to}
-deployment:
+orchestration:
   ece: ga 4.2
 ```
 

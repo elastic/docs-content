@@ -1,7 +1,7 @@
 ---
 description: Keep system clocks synchronized and free from large discontinuities.
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: elasticsearch

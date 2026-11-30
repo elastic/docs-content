@@ -48,7 +48,7 @@ Unless the remarks say otherwise, saved panels of the following types appear bot
 | [Lens](lens.md) visualizations | Lens visualizations based on an {{esql}} query are not supported. The **Save to library** action isn't available for them. |
 | [Maps](maps.md) |  |
 | [Links](link-panels.md) panels | You can't create them directly from the library. Instead, create the panel on a dashboard, then save it to the library. |
-| [Markdown](text-panels.md#markdown-library-reuse) panels {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Appear only when you add a panel from the library to a dashboard, not in the **Visualizations** tab. You can't create them directly from the library. Instead, create the panel on a dashboard, then save it to the library. |
+| [Markdown](text-panels.md#markdown-library-reuse) panels {applies_to}`stack: ga serverless, ga 9.4+` | Appear only when you add a panel from the library to a dashboard, not in the **Visualizations** tab. You can't create them directly from the library. Instead, create the panel on a dashboard, then save it to the library. |
 | [Discover sessions](../discover/use-sessions-in-dashboards.md#add-discover-session-from-library) | Appear only when you add a panel from the library to a dashboard, not in the **Visualizations** tab. You can't create them directly from the library. Instead, save the session in **Discover**, or create it on a dashboard and save it to the library. |
 | Vega visualizations |  |
 | Legacy visualizations: [aggregation-based](legacy-editors/aggregation-based.md), [TSVB](legacy-editors/tsvb.md), and [Timelion](legacy-editors/timelion.md) {applies_to}`serverless: unavailable` |  |
@@ -67,11 +67,23 @@ To browse your saved visualizations or build a new one, open the library. Where 
 
 The navigation you see depends on the solution view of your space: **Classic**, **Search**, **Observability**, or **Security**. To check the solution view of a space, refer to [Manage spaces](/deploy-manage/manage-spaces.md). In {{serverless-full}}, every project uses a solution view.
 
-- {applies_to}`serverless: ga` On the **Dashboards** page, select the **Visualizations** tab.
-- {applies_to}`stack: ga 9.4+` Open the library from one of these places:
-  - In a solution view, on the **Dashboards** page, select the **Visualizations** tab.
-  - In the Classic view, on the **Dashboards** page, select the **Visualizations** tab, or select **Visualize library** in the navigation menu.
-- {applies_to}`stack: ga 9.0-9.3` Select **Visualize library** in the navigation menu, or search for it in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} serverless: ga
+On the **Dashboards** page, select the **Visualizations** tab.
+:::
+
+:::{applies-item} stack: ga 9.4+
+Open the library from one of these places:
+- In a solution view, on the **Dashboards** page, select the **Visualizations** tab.
+- In the Classic view, on the **Dashboards** page, select the **Visualizations** tab, or select **Visualize library** in the navigation menu.
+:::
+
+:::{applies-item} stack: ga 9.0-9.3
+Select **Visualize library** in the navigation menu, or search for it in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+:::
+::::
 
 The library opens on the list of your saved visualizations.
 
@@ -82,8 +94,17 @@ To build a visualization before you add it to any dashboard, create it from the 
 1. [Open the library](#visualize-library-access).
 2. Select **Create visualization**:
 
-   - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` On the **Dashboards** page, select the arrow next to **Create dashboard**, then select **Create visualization**. For deployments using the Classic view, you can also select **Create visualization** on the **Visualize library** page.
-   - {applies_to}`stack: ga 9.0-9.4` Select **Create visualization**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.5+ }
+   On the **Dashboards** page, select the arrow next to **Create dashboard**, then select **Create visualization**. For deployments using the Classic view, you can also select **Create visualization** on the **Visualize library** page.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.4
+   Select **Create visualization**.
+   :::
+   ::::
 
 3. Select the type of visualization to build. For the steps to build each type, refer to its page:
 
@@ -109,8 +130,17 @@ To use a library panel on another dashboard, add it from the library. The new pa
 1. Open the dashboard and select **Edit**.
 2. Open the library picker:
 
-   - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.2+` Select **Add** → **From library**.
-   - {applies_to}`stack: ga 9.0-9.1` Select **Add from library**.
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.2+ }
+   Select **Add** → **From library**.
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.1
+   Select **Add from library**.
+   :::
+   ::::
 
 3. Select the panel to add.
 4. Save the dashboard.
@@ -143,6 +173,6 @@ The panel is now a dashboard panel. Edits you make from now on apply to this das
 ## Related pages [visualize-library-related]
 
 - [Create a dashboard from the {{kib}} UI](../dashboards/create-dashboard.md)
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` [Save and reuse Markdown panels across dashboards](text-panels.md#markdown-library-reuse)
+- {applies_to}`stack: ga serverless, ga 9.4+` [Save and reuse Markdown panels across dashboards](text-panels.md#markdown-library-reuse)
 - [Add a Discover session from the library](../discover/use-sessions-in-dashboards.md#add-discover-session-from-library)
 - [Add a links panel from the library](link-panels.md#add-links-panel-from-library)

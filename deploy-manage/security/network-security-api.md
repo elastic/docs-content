@@ -65,9 +65,21 @@ There are no specific requirements for other {{serverless-short}} project types,
 
 Learn more about these endpoints in the reference for your deployment type:
 
-* [{{ecloud}} API]({{cloud-apis}}group/endpoint-deploymentstrafficfilter)
-* [{{ece}} API]({{ece-apis}}group/endpoint-deploymentstrafficfilter)
-* [{{serverless-full}} API]({{cloud-serverless-apis}}operation/operation-createtrafficfilter)
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '' }
+[{{ecloud}} API]({{cloud-apis}}group/endpoint-deploymentstrafficfilter)
+:::
+
+:::{applies-item} { ece: '' }
+[{{ece}} API]({{ece-apis}}group/endpoint-deploymentstrafficfilter)
+:::
+
+:::{applies-item} stack: serverless
+[{{serverless-full}} API]({{cloud-serverless-apis}}operation/operation-createtrafficfilter)
+:::
+::::
 
 
 ## Terminology in the {{ecloud}} console and APIs

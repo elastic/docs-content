@@ -30,9 +30,9 @@ The following table shows the minimum privileges required for each activity. Hig
 | Create and manage cases | **Cases: All** |
 | Be assigned to cases | **Cases: All** (you must also log in at least once) |
 | Manage connectors and push cases externally | **Cases: All** + **{{connectors-feature}}: All** (under **Management**) |
-| Manage case templates and the field library {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` | **Cases: All** + **Manage templates** sub-feature privilege |
+| Manage case templates and the field library {applies_to}`stack: ga serverless, ga 9.5+` | **Cases: All** + **Manage templates** sub-feature privilege |
 | Add alerts to cases | **Cases: All** + alert privileges for your solution (refer to [Give access to add alerts to cases](#give-alerts-access) for more information) |
-| Report on case data in the spaces and solutions your Cases privilege covers, with the analytics indices {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` | **Cases: Read** |
+| Report on case data in the spaces and solutions your Cases privilege covers, with the analytics indices {applies_to}`stack: ga serverless, ga 9.5+` | **Cases: Read** |
 | Report on case data beyond the spaces and solutions your Cases privilege covers, with the analytics indices | **read** and **view_index_metadata** {{es}} index privileges (refer to [Give access to the case analytics indices](#give-analytics-access) for more information) |
 
 ## Create custom roles for cases [create-custom-roles]
@@ -64,7 +64,7 @@ When **Customize sub-feature privileges** is on for **Cases**, you can grant the
 | **Create comments & attachments** | Add comments to cases. |
 | **Re-open** | Re-open closed cases. |
 | **Assign users** | Assign users to cases. |
-| **Manage templates** {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` | Manage case templates. |
+| **Manage templates** {applies_to}`stack: ga serverless, ga 9.5+` | Manage case templates. |
 
 ## Give full access to manage cases and settings [give-full-access]
 

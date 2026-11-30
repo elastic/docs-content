@@ -3,7 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/index.html
   - https://www.elastic.co/guide/en/serverless/current/intro.html
 applies_to:
-  serverless:
+  orchestration:
+    serverless:
 products:
   - id: cloud-serverless
 type: overview

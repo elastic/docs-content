@@ -250,7 +250,7 @@ POST _inference/text_embedding/eis-jina-embeddings-v5-text-nano
 
 #### Multimodal embedding models [jina-omni-getting-started]
 
-{applies_to}`stack: ga 9.3+` {applies_to}`serverless: ga`
+{applies_to}`stack: ga serverless, ga 9.3+`
 
 The following examples use the `embedding` task type.
 

@@ -3,7 +3,7 @@ navigation_title: Configuration methods
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/setting-system-settings.html
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: elasticsearch

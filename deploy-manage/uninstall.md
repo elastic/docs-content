@@ -1,11 +1,11 @@
 ---
 applies_to:
-  deployment:
-    eck:
-    ess:
+  orchestration:
+    ech:
     ece:
+    eck:
+    serverless:
     self:
-  serverless:
 products:
   - id: elastic-stack
   - id: elasticsearch
@@ -26,9 +26,22 @@ Different Elastic environments require different uninstallation steps. Choose th
   * [Uninstall {{eck}} operator](/deploy-manage/uninstall/uninstall-elastic-cloud-on-kubernetes.md)
 
 * Delete an orchestrated deployment:
-  * [{{ech}} deployments](/deploy-manage/uninstall/delete-a-cloud-deployment.md#elastic-cloud-hosted)
-  * [Serverless projects](/deploy-manage/uninstall/delete-a-cloud-deployment.md#serverless)
-  * [{{ece}} deployments](/deploy-manage/uninstall/delete-a-cloud-deployment.md#ece)
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} orchestration: { ech: '' }
+  [{{ech}} deployments](/deploy-manage/uninstall/delete-a-cloud-deployment.md#elastic-cloud-hosted)
+  :::
+
+  :::{applies-item} orchestration: { serverless: '' }
+  [Serverless projects](/deploy-manage/uninstall/delete-a-cloud-deployment.md#serverless)
+  :::
+
+  :::{applies-item} orchestration: { ece: '' }
+  [{{ece}} deployments](/deploy-manage/uninstall/delete-a-cloud-deployment.md#ece)
+  :::
+  ::::
 
 :::{note}
 You can uninstall {{es}} nodes or {{kib}} instances on self-managed clusters, but step-by-step instructions are not currently available. For more details on the implications of removing {{es}} nodes, refer to [](/deploy-manage/maintenance/add-and-remove-elasticsearch-nodes.md).

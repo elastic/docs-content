@@ -39,7 +39,7 @@ Learn more about [Elastic Managed LLMs](kibana://reference/connectors-kibana/ela
 These deployments do not include a preconfigured model. To use {{agent-builder}}, you have two options:
 
 - [Connect to the Elastic {{infer-cap}} Service (EIS) using Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md) (recommended) {applies_to}`stack: ga 9.3+`
-- [Configure your own model](#use-additional-models) using an {{infer}} endpoint, or a Generative AI connector {applies_to}`stack: deprecated 9.5` {applies_to}`serverless: deprecated`
+- [Configure your own model](#use-additional-models) using an {{infer}} endpoint, or a Generative AI connector {applies_to}`stack: deprecated serverless, deprecated 9.5+`
 
 :::
 
@@ -49,7 +49,7 @@ These deployments do not include a preconfigured model. To use {{agent-builder}}
 
 Use the model selector in the chat interface to switch between available models. The selector displays all configured models, including preconfigured models (on {{ech}} and {{serverless-full}}) and any custom {{infer}} endpoints or connectors you set up.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The selector groups models as follows:
+{applies_to}`stack: ga serverless, ga 9.4+` The selector groups models as follows:
 
 - **Recommended**: the models {{agent-builder}} recommends by default. Refer to [Models recommended by default](#recommended-by-default).
 - **Other**: the other preconfigured models.
@@ -79,7 +79,7 @@ When you call an agent through the [Converse API](kibana-api.md#chat-and-convers
 
 Both parameters route the request to the same underlying model and are mutually exclusive. If you send both, the request fails with a `400` error. If you omit both, the request uses the default model for {{agent-builder}}, as set on the **Feature Settings** page.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` You can also pass `reasoning_level` to set how much reasoning the model does for that request. It accepts the same values as the [`reasoning-level` workflow step field](/explore-analyze/workflows/steps/ai-steps.md#ai-reasoning-level).
+{applies_to}`stack: preview serverless, preview 9.6+` You can also pass `reasoning_level` to set how much reasoning the model does for that request. It accepts the same values as the [`reasoning-level` workflow step field](/explore-analyze/workflows/steps/ai-steps.md#ai-reasoning-level).
 
 For an example request, refer to [Route a request to a specific model](kibana-api.md#chat-and-conversations).
 
@@ -113,7 +113,7 @@ To change which model is used by default:
 
 ::::
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The **Feature Settings** page also provides per-feature model configuration, allowing you to assign specific models to individual AI capabilities across your deployment. This enables more granular control over model selection.
+{applies_to}`stack: ga serverless, ga 9.4+` The **Feature Settings** page also provides per-feature model configuration, allowing you to assign specific models to individual AI capabilities across your deployment. This enables more granular control over model selection.
 
 For more information about these settings, refer to [](/explore-analyze/ai-features/manage-access-to-ai-assistant.md).
 
@@ -135,7 +135,7 @@ This routing is automatic and cannot be turned off. You do not need to configure
 - {{esql}} query generation
 - Conversation title generation
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` The fast model also selects the [skills](skills.md#how-skills-are-invoked) that are relevant to each message, but only when both of the following are true:
+{applies_to}`stack: preview serverless, preview 9.6+` The fast model also selects the [skills](skills.md#how-skills-are-invoked) that are relevant to each message, but only when both of the following are true:
 
 - The `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) is turned on.
 - A fast model is available that's different from the model the conversation uses.
@@ -182,7 +182,7 @@ There is no preconfigured fast model. To get one, [connect to EIS through Cloud 
 
 {applies_to}`stack: ga =9.6` EIS can replace the built-in lists for **Fast models** and **Main models** when it provides model capability and family metadata. Without that metadata, the built-in lists are used. While **Use recommended defaults** is on, **Fast models** shows the order in use.
 
-{applies_to}`stack: ga 9.7+` {applies_to}`serverless: ga` EIS doesn't change the built-in lists.
+{applies_to}`stack: ga serverless, ga 9.7+` EIS doesn't change the built-in lists.
 
 The following screenshot shows the **Main models** and **Fast models** lists on 9.7 and {{serverless-full}}, with **Use recommended defaults** turned on for both.
 
@@ -250,14 +250,24 @@ stack: ga 9.3-9.4, deprecated 9.5
 serverless: deprecated
 ```
 
-::::{important}
+:::::{important}
 Generative AI connectors are deprecated and will be removed in a future release. To connect a model provider, [add an {{infer}} endpoint](#add-an-inference-endpoint) instead.
 
 Availability of connectors depends on your deployment and version:
 
-- {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` You can no longer create connectors in the {{kib}} UI, but you can still create them through the API. Existing connectors continue to work, and the **Connectors** page hides them by default. To show them, refer to [Connectors](/deploy-manage/manage-connectors.md#connectors-list).
-- {applies_to}`stack: deprecated =9.5` Connectors are still available, but deprecated.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: deprecated, stack: deprecated 9.6+ }
+You can no longer create connectors in the {{kib}} UI, but you can still create them through the API. Existing connectors continue to work, and the **Connectors** page hides them by default. To show them, refer to [Connectors](/deploy-manage/manage-connectors.md#connectors-list).
+:::
+
+:::{applies-item} stack: deprecated =9.5
+Connectors are still available, but deprecated.
+:::
 ::::
+
+:::::
 
 To use additional models that aren't preconfigured, create a connector for your model provider.
 
@@ -285,7 +295,7 @@ To learn about preconfigured connectors, refer to [preconfigured connectors](kib
 You can create either an {{infer}} endpoint or a connector through the API:
 
 - Create an {{infer}} endpoint with the [{{infer}} APIs]({{es-apis}}group/endpoint-inference).
-- Create a connector with the [Connectors API]({{kib-apis}}/operation/operation-post-actions-connector-id). Works on all deployments. {applies_to}`stack: deprecated 9.5` {applies_to}`serverless: deprecated`
+- Create a connector with the [Connectors API]({{kib-apis}}/operation/operation-post-actions-connector-id). Works on all deployments. {applies_to}`stack: deprecated serverless, deprecated 9.5+`
 
 ### Connect a local LLM
 
@@ -322,7 +332,7 @@ The following models are known to work well with {{agent-builder}}. These catego
 | Balanced performance | - GPT-5.2 <br>- Claude Sonnet 4.6 <br>- Claude Sonnet 5 <br>- Claude Sonnet 5.5 <br>- GPT-5.6 Sol <br>- GPT-6 Sol | General-purpose agents requiring reliable tool orchestration and data retrieval and synthesis | Moderate cost. Suitable for real-time and interactive use. For {{esql}}-heavy dashboard generation, use an extended reasoning model. |
 | High throughput | - Claude Haiku 4.5 <br>- Gemini 3.0 Flash <br>- Gemini 3.5 Flash-Lite <br>- GPT-6 Luna | Latency-sensitive pipelines and high-concurrency scenarios with well-scoped tasks | Lower reasoning depth. Ideal for high-volume workloads with well-defined tasks. |
 
-{applies_to}`stack: preview =9.2, ga =9.3` {applies_to}`serverless: unavailable` On Stack 9.2 and 9.3, tool calls with Gemini 3.x models are not supported on a Google Vertex AI endpoint added in [External {{infer}}](/explore-analyze/elastic-inference/external.md). To troubleshoot this error, refer to [](troubleshooting/gemini-3-vertex-tool-calls.md).
+{applies_to}`stack: unavailable serverless, ga =9.3, preview =9.2` On Stack 9.2 and 9.3, tool calls with Gemini 3.x models are not supported on a Google Vertex AI endpoint added in [External {{infer}}](/explore-analyze/elastic-inference/external.md). To troubleshoot this error, refer to [](troubleshooting/gemini-3-vertex-tool-calls.md).
 
 :::{note}
 {{agent-builder}} automatically routes some low-effort tasks to a high-throughput model. Refer to [Fast model routing](#fast-model).

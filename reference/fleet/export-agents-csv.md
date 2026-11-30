@@ -18,8 +18,18 @@ Download the {{fleet}} **Agents** list as a CSV file to share or review it outsi
 
 You need the following privileges:
 
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` The **Generate reports** {{fleet}} sub-feature privilege, and at least `Read` access for **Agents**. Refer to [{{fleet}} privileges and available actions](/reference/fleet/fleet-roles-privileges.md#fleet-roles-and-privileges-sub-features-table).
-* {applies_to}`stack: ga 9.0-9.3` The `read` index privilege for the `.fleet-agents` index.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.4+ }
+The **Generate reports** {{fleet}} sub-feature privilege, and at least `Read` access for **Agents**. Refer to [{{fleet}} privileges and available actions](/reference/fleet/fleet-roles-privileges.md#fleet-roles-and-privileges-sub-features-table).
+:::
+
+:::{applies-item} stack: ga 9.0-9.3
+The `read` index privilege for the `.fleet-agents` index.
+:::
+::::
+
 * [Reporting privileges](/deploy-manage/kibana-reporting-configuration.md#grant-user-access), which let you view and download the generated report.
 
 ## Export the agents list [export-agents-csv-steps]
@@ -31,8 +41,19 @@ You need the following privileges:
    To export every agent that matches the current filters, use the checkbox in the table header, then click **Select everything on all pages**. The link appears when more selectable agents match the filters than fit on one page.
 
 4. From the **Actions** menu, select the export action:
-   * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` **Maintenance and diagnostics** → **Export _x_ agents as CSV**
-   * {applies_to}`stack: ga 9.0-9.2` **Export _x_ agents as CSV**
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} { serverless: ga, stack: ga 9.3+ }
+   **Maintenance and diagnostics** → **Export _x_ agents as CSV**
+   :::
+
+   :::{applies-item} stack: ga 9.0-9.2
+   **Export _x_ agents as CSV**
+   :::
+   ::::
+
 5. In the **Download table results as a CSV file** window, select the columns to include, then click **Download CSV**.
 
    By default, the export includes these columns: **Agent ID**, **Status**, **Host Name**, **Policy ID**, **Last Checkin Time**, and **Agent Version**.

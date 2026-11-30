@@ -37,7 +37,7 @@ Show me error and warning logs from logs-* for the last hour in a Discover table
 
 ## Start from Discover [discover-tables-from-discover]
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` If you start the conversation from **Discover** in {{esql}} mode, the [`discover-data-analysis`](builtin-skills-reference.md#agent-builder-discover-data-analysis-skill) skill can also show the current documents in a **Discover** table, even when the `agentBuilder:experimentalFeatures` setting is off. For details on starting a conversation from **Discover**, refer to [Analyze your data with AI](/explore-analyze/discover/analyze-discover-data-with-ai.md).
+{applies_to}`stack: preview serverless, preview 9.6+` If you start the conversation from **Discover** in {{esql}} mode, the [`discover-data-analysis`](builtin-skills-reference.md#agent-builder-discover-data-analysis-skill) skill can also show the current documents in a **Discover** table, even when the `agentBuilder:experimentalFeatures` setting is off. For details on starting a conversation from **Discover**, refer to [Analyze your data with AI](/explore-analyze/discover/analyze-discover-data-with-ai.md).
 
 ## Work with the table
 

@@ -104,7 +104,7 @@ Configure these settings by clicking **Advanced settings** in the **About rule**
 The `xpack.alerting.rules.run.alerts.max` [{{kib}} setting](kibana://reference/configuration-reference/alerting-settings.md) acts as a system-level limit on alerts per rule execution, and can supersede a security rule's **Max alerts per run** setting. If a rule's **Max alerts per run** value exceeds `xpack.alerting.rules.run.alerts.max`, the lower system setting takes precedence and the rule will not generate more alerts than it allows.
 ::::
 
-**MITRE ATT&CK® threats** (optional) {applies_to}`stack: ga 9.0-9.5` {applies_to}`serverless: unavailable`
+**MITRE ATT&CK® threats** (optional) {applies_to}`stack: unavailable serverless, ga 9.0-9.5`
 :   Add relevant [MITRE ATT&CK®](https://attack.mitre.org/) tactics, techniques, and sub-techniques from the ATT&CK version that {{elastic-sec}} supports. To update mappings after an upgrade, refer to [Remap detection rules to MITRE ATT&CK v19](/solutions/security/detect-and-alert/remap-mitre-attack.md).
 
 **Reference URLs** (optional)
@@ -126,7 +126,7 @@ The `xpack.alerting.rules.run.alerts.max` [{{kib}} setting](kibana://reference/c
 **Setup guide** (optional)
 :   Instructions on rule prerequisites such as required integrations, configuration steps, and anything else needed for the rule to work correctly.
 
-**Threat mappings** (optional) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+**Threat mappings** (optional) {applies_to}`stack: ga serverless, ga 9.6+`
 :   Map the rule to the tactics, techniques, and sub-techniques it detects. Mappings determine where the rule appears on the [MITRE coverage](/solutions/security/detect-and-alert/mitre-attack-coverage.md) page. You can use one or both frameworks:
 
     * [MITRE ATT&CK®](https://attack.mitre.org/): Attacks on enterprise IT systems.

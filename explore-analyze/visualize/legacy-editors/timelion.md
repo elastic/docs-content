@@ -98,8 +98,17 @@ $$$timelion-tutorial-create-time-series-visualizations$$$
 
 1. Select **Create visualization**:
 
-    * {applies_to}`stack: ga 9.5+` On the **Dashboards** page, select the arrow next to **Create dashboard**, then select **Create visualization**.
-    * {applies_to}`stack: ga 9.0-9.4` [Open the Visualize library](../visualize-library.md#visualize-library-access), then select **Create visualization**.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.5+
+    On the **Dashboards** page, select the arrow next to **Create dashboard**, then select **Create visualization**.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.4
+    [Open the Visualize library](../visualize-library.md#visualize-library-access), then select **Create visualization**.
+    :::
+    ::::
 
 2. In the **Legacy** tab, select **Aggregation-based**, then **Timelion**.
 3. Make sure the [time filter](../../query-filter/filtering.md) is **Last 7 days**.

@@ -1,8 +1,7 @@
 ---
 applies_to:
-  deployment:
-    ess: ga
-  serverless: ga
+  orchestration:
+    ecloud: ga
 products:
   - id: cloud-hosted
 description: Learn how to upgrade an existing Elastic Cloud trial to an AWS, Azure, or GCP marketplace subscription.

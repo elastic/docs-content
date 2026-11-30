@@ -20,8 +20,19 @@ The steps below show one example configuration, but you can use any model suppor
 ## Prerequisites
 
 * To connect {{kib}} to your model, the following [{{kib}} privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md):
-  * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` `Inference Endpoints: all` and `Advanced Settings: read`
-  * {applies_to}`stack: ga 9.0-9.4` `Actions and connectors: all`
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} { serverless: ga, stack: ga 9.5+ }
+  `Inference Endpoints: all` and `Advanced Settings: read`
+  :::
+
+  :::{applies-item} stack: ga 9.0-9.4
+  `Actions and connectors: all`
+  :::
+  ::::
+
 * Admin access to a sufficiently powerful server.
 
 ## Connect vLLM to {{kib}}
@@ -199,12 +210,23 @@ Create an OpenAI connector to link your Elastic deployment to your vLLM instance
 
 Setup is now complete. The model served by your vLLM container can now power Elastic's generative AI features.
 
-:::{note}
+:::::{note}
 To run a different model:
 * Stop the current container and run a new one with an updated `--model` parameter.
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Create a new {{infer}} endpoint with the new model ID.
-* {applies_to}`stack: ga 9.0-9.4` Update your {{kib}} connector's **Default model** parameter to match the new model ID.
+
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.5+ }
+Create a new {{infer}} endpoint with the new model ID.
 :::
+
+:::{applies-item} stack: ga 9.0-9.4
+Update your {{kib}} connector's **Default model** parameter to match the new model ID.
+:::
+::::
+
+:::::
 
 ## Next steps
 

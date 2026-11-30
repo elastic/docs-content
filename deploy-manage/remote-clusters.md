@@ -1,11 +1,6 @@
 ---
 applies_to:
-  deployment:
-    ece: ga
-    eck: ga
-    ess: ga
-    self: ga
-  serverless: unavailable
+  stack: 'ga <9.0+, unavailable serverless'
 products:
   - id: elasticsearch
   - id: cloud-hosted

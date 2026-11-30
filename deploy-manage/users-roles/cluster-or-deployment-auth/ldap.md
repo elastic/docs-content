@@ -100,9 +100,18 @@ To configure an `ldap` realm with user search:
 
 2. (Optional) To protect passwords, [encrypt communications between {{es}} and the LDAP server](../../../deploy-manage/users-roles/cluster-or-deployment-auth/ldap.md#tls-ldap).
 
-    * **For self-managed clusters and {{eck}} deployments**, clients and nodes that connect using SSL/TLS to the Active Directory server need to have the Active Directory server’s certificate or the server’s root CA certificate installed in their keystore or trust store.
+    ::::{applies-switch}
+    :display: list
 
-    * **For {{ece}} and {{ech}} deployments**, if your Domain Controller is configured to use LDAP over TLS and it uses a self-signed certificate or a certificate that is signed by your organization’s CA, you need to enable the deployment to trust this certificate.
+    :::{applies-item} { self: '', eck: '' }
+    Clients and nodes that connect using SSL/TLS to the Active Directory server need to have the Active Directory server’s certificate or the server’s root CA certificate installed in their keystore or trust store.
+    :::
+
+    :::{applies-item} { ece: '', ech: '' }
+    If your Domain Controller is configured to use LDAP over TLS and it uses a self-signed certificate or a certificate that is signed by your organization’s CA, you need to enable the deployment to trust this certificate.
+    :::
+    ::::
+
 3. Restart {{es}}.
 
 ### Set up LDAP with user DN templates
@@ -146,9 +155,18 @@ To configure an `ldap` realm with user DN templates:
 
 3. (Optional) To protect passwords, [encrypt communications between {{es}} and the LDAP server](../../../deploy-manage/users-roles/cluster-or-deployment-auth/ldap.md#tls-ldap).
 
-    * **For self-managed clusters and {{eck}} deployments**, clients and nodes that connect using SSL/TLS to the Active Directory server need to have the Active Directory server’s certificate or the server’s root CA certificate installed in their keystore or trust store.
+    ::::{applies-switch}
+    :display: list
 
-    * **For {{ece}} and {{ech}} deployments**, if your Domain Controller is configured to use LDAP over TLS and it uses a self-signed certificate or a certificate that is signed by your organization’s CA, you need to enable the deployment to trust this certificate.
+    :::{applies-item} { self: '', eck: '' }
+    Clients and nodes that connect using SSL/TLS to the Active Directory server need to have the Active Directory server’s certificate or the server’s root CA certificate installed in their keystore or trust store.
+    :::
+
+    :::{applies-item} { ece: '', ech: '' }
+    If your Domain Controller is configured to use LDAP over TLS and it uses a self-signed certificate or a certificate that is signed by your organization’s CA, you need to enable the deployment to trust this certificate.
+    :::
+    ::::
+
 4. Restart {{es}}.
 
 ## Step 2: Map LDAP groups to roles [mapping-roles-ldap]

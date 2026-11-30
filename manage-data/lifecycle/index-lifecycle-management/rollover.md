@@ -3,7 +3,7 @@ navigation_title: Index rollover and routing allocation
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/index-rollover.html
 applies_to:
-  stack: ga
+  stack: ga <9.0+, serverless
 products:
   - id: elasticsearch
 ---
@@ -31,6 +31,9 @@ Refer to [](/manage-data/lifecycle/index-lifecycle-management/ilm-tutorials.md) 
 :::
 
 ## How rollover works in {{ilm-init}}
+```{applies_to}
+stack: <9.0+, unavailable serverless
+```
 
 You define a rollover action in the hot phase of an index lifecycle policy. It will run when any of the configured conditions are met and the write index contains at least one document.
 You can configure the following rollover conditions:
@@ -68,6 +71,9 @@ For new projects, use data streams. Unlike aliases, they're simpler to manage by
 
 
 ### Rotating your indices with data streams [rollover-data-stream]
+```{applies_to}
+stack: <9.0+, unavailable serverless
+```
 
 We recommend using [data streams](../../data-store/data-streams.md) to manage time series data. When set up to use an {{ilm-init}} policy that includes rollover, a data stream manages the rotation of your indices without additional configuration.
 When targeting a data stream, each time the current write index reaches a specified age or size, a new backing index is generated (with an incremented number and timestamp), and it becomes the data stream's writing index.
@@ -94,6 +100,9 @@ Data streams are designed for append-only data, where the data stream name can b
 For more information about the data stream naming pattern, refer to the [Generation](../../data-store/data-streams.md#data-streams-generation) section of the Data streams page.
 
 ### Rotating your indices with aliases [rollover-with-aliases]
+```{applies_to}
+stack: <9.0+, unavailable serverless
+```
 
  Rotating indices with aliases requires additional configuration steps, including bootstrapping the initial index. For more details about this approach, refer to the [](../index-lifecycle-management/tutorial-time-series-without-data-streams.md) tutorial.
 

@@ -20,7 +20,7 @@ In {{stack}} 9.6 and later, and on {{serverless-short}}, the {{kib}} app is call
 
 Whichever option you use, profiles show up in the same stacktraces, flamegraphs, and functions views.
 
-* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` **OpenTelemetry profiling** is the recommended option for new deployments and the only option on {{obs-serverless}}. It uses the OpenTelemetry eBPF profiler with {{agent}}. Install the **OpenTelemetry Profiling** integration on your hosts and the data starts flowing, with no setup step in {{kib}}. For the host requirements and the deployment steps, refer to [Get started with OpenTelemetry profiling](get-started-with-otel-profiling.md).
+* {applies_to}`stack: preview serverless, preview 9.6+` **OpenTelemetry profiling** is the recommended option for new deployments and the only option on {{obs-serverless}}. It uses the OpenTelemetry eBPF profiler with {{agent}}. Install the **OpenTelemetry Profiling** integration on your hosts and the data starts flowing, with no setup step in {{kib}}. For the host requirements and the deployment steps, refer to [Get started with OpenTelemetry profiling](get-started-with-otel-profiling.md).
 * {applies_to}`serverless: unavailable` **Universal Profiling** uses Elastic's original profiling agent and backend. It requires a one-time setup in {{kib}} and isn't available on {{serverless-short}}. For the setup step and the agent installation, refer to [Get started with Universal Profiling](get-started-with-universal-profiling.md).
 
 ## Select a profiling schema [profiling-schema-selector]
@@ -54,8 +54,17 @@ The views below work the same way for every profiling option, except where a dif
 
 Find **Infrastructure** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md):
 
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: preview` Open **Profiling** and click **Stacktraces** to open the [stacktraces view](#profiling-stacktraces-intro).
-* {applies_to}`stack: ga 9.0-9.5` Open **Universal Profiling** and click **Stacktraces** to open the [stacktraces view](#profiling-stacktraces-intro).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: preview, stack: ga 9.6+ }
+Open **Profiling** and click **Stacktraces** to open the [stacktraces view](#profiling-stacktraces-intro).
+:::
+
+:::{applies-item} stack: ga 9.0-9.5
+Open **Universal Profiling** and click **Stacktraces** to open the [stacktraces view](#profiling-stacktraces-intro).
+:::
+::::
 
 ::::{note}
 Profiling currently only supports CPU profiling through stack sampling.
@@ -99,7 +108,7 @@ The stacktraces view shows graphs of stacktraces grouped by threads, traces, hos
 
 The different views on the stacktraces page show:
 
-* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` **Executables:** stacktraces grouped by executable name
+* {applies_to}`stack: preview serverless, preview 9.6+` **Executables:** stacktraces grouped by executable name
 * **Threads:** stacktraces grouped by the process' thread name
 * **Traces:** un-grouped stacktraces
 * **Hosts:** stacktraces grouped by machine’s hostname or IP address

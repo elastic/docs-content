@@ -43,7 +43,7 @@ Flow control steps define how a workflow runs. They control the order, structure
 * **Conditional logic** (`if`, `switch`): Run different steps based on values and predicates.
 * **Loops and iteration** (`foreach`, `while`): Process collections or repeat until a condition changes.
 * **Loop control** (`loop.break`, `loop.continue`): Exit early or skip to the next iteration.
-* {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` **Concurrency** (`parallel`): Run independent branches at the same time and collect their results.
+* {applies_to}`stack: preview serverless, preview 9.5+` **Concurrency** (`parallel`): Run independent branches at the same time and collect their results.
 * **Pauses and waits** (`wait`, `waitForInput`): Introduce timed pauses or pause for human input.
 
 These steps make workflows dynamic and responsive, allowing them to adapt in real time to data and conditions.
@@ -58,7 +58,7 @@ AI steps introduce reasoning and language understanding into workflows. Use them
 * Classify inputs into a fixed category set with [`ai.classify`](/explore-analyze/workflows/steps/ai-steps.md#ai-classify).
 * Summarize content with [`ai.summarize`](/explore-analyze/workflows/steps/ai-steps.md#ai-summarize).
 * Invoke an {{agent-builder}} agent as a step with [`ai.agent`](/explore-analyze/workflows/steps/ai-steps.md#ai-agent).
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Manage the [attachments](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-steps) and [metadata](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-metadata-steps) of {{agent-builder}} conversations.
+* {applies_to}`stack: ga serverless, ga 9.6+` Manage the [attachments](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-steps) and [metadata](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-metadata-steps) of {{agent-builder}} conversations.
 
 Refer to [](/explore-analyze/workflows/steps/ai-steps.md) for the complete AI-step catalog.
 

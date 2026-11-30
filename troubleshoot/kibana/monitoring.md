@@ -3,8 +3,9 @@ navigation_title: Monitoring
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/monitor-troubleshooting.html
 applies_to:
-  deployment:
-    self: all
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: self
 products:
   - id: kibana
 ---

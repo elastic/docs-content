@@ -1,6 +1,6 @@
 ---
 applies_to:
-  deployment:
+  orchestration:
     ech: ga
 products:
   - id: cloud-hosted

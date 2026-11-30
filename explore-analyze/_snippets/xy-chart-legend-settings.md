@@ -1,14 +1,23 @@
-:::{dropdown} Legend
+:::::{dropdown} Legend
 You can customize the way the legend is displayed and the data it shows. Select ![Legend icon](/explore-analyze/images/kibana-legend-icon.svg "") to open the **Legend** panel.
 
 Use **Visibility** and **Position** to control where the legend appears.
 
 For legends positioned outside the chart on the left or right, use **Width** to control the width of the legend panel. Select **Auto**, **Small**, **Medium**, **Large**, or **Extra large**. **Auto** sizes the legend to fit its labels, and the other options set a fixed width. The default depends on your environment:
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **Auto** is the default.
-- {applies_to}`stack: ga 9.0-9.5` **Medium** is the default.
+::::{applies-switch}
+:display: list
 
-**Layout** {applies_to}`stack: ga 9.4` {applies_to}`serverless: ga`
+:::{applies-item} { serverless: ga, stack: ga 9.6+ }
+**Auto** is the default.
+:::
+
+:::{applies-item} stack: ga 9.0-9.5
+**Medium** is the default.
+:::
+::::
+
+**Layout** {applies_to}`stack: ga serverless, ga 9.4+`
 :   For legends positioned outside the chart at the top or bottom, choose how series labels are arranged:
 
     - **List**: A compact layout that flows series labels to fit the available space. List is the default for new charts when the legend is at the top or bottom.
@@ -42,4 +51,4 @@ For legends positioned outside the chart on the left or right, use **Width** to 
 
 **Label truncation**
 :   For legends positioned inside the chart, outside on the side, or outside at the top or bottom with the **Grid** layout, choose whether to truncate long series labels and set the maximum number of lines for each label.
-:::
+:::::

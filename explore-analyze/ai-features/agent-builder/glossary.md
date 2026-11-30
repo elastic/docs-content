@@ -68,7 +68,7 @@ $$$agentbuilder-feature$$$
 :   The {{kib}} feature privilege that controls access to {{agent-builder}}. Assign `Read` or `All` to roles. For finer-grained control, pair `Read` with sub-feature privileges such as `Manage agents` and `Manage tools`. See [](permissions.md#kib-privileges).
 
 $$$ai-agent-step$$$
-`ai.agent` step {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview`
+`ai.agent` step {applies_to}`stack: preview serverless, preview 9.3+`
 :   A workflow step type that invokes an {{agent-builder}} agent as a reasoning engine within a workflow. Use it to summarize data, classify events, or make decisions in the middle of an automation. See [](agents-and-workflows.md#use-ai-agent-workflow-step).
 
 $$$ai-agent-button$$$
@@ -104,7 +104,7 @@ Chat history
 :   See [](#conversation-history).
 
 $$$connector$$$
-Connector {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`
+Connector {applies_to}`stack: preview serverless, preview 9.4+`
 :   A {{kib}} integration that enables {{agent-builder}} to communicate with an external service. See [](connectors.md#how-agents-use-connectors).
 
 $$$context-window$$$
@@ -149,7 +149,7 @@ $$$default-agent$$$
 Default agent {applies_to}`stack: ga 9.4+`
 :   The Elastic AI Agent, which is automatically created in each {{kib}} space and acts as the starting agent for new conversations. See [](builtin-agents-reference.md#elastic-ai-agent).
 
-    {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Not the same as the [](#space-default-agent).
+    {applies_to}`stack: ga serverless, ga 9.6+` Not the same as the [](#space-default-agent).
 
 $$$default-model$$$
 Default model
@@ -190,7 +190,7 @@ Flyout mode
 ## G
 
 $$$generative-ai-connector$$$
-Generative AI connector {applies_to}`stack: deprecated 9.5` {applies_to}`serverless: deprecated`
+Generative AI connector {applies_to}`stack: deprecated serverless, deprecated 9.5+`
 :   A {{kib}} connector that connects {{agent-builder}} to an LLM provider. The connector types are OpenAI (which also covers Azure OpenAI and OpenAI-compatible providers), Amazon Bedrock, Google Gemini, and AI Connector. Distinct from a [](#connector), which connects {{agent-builder}} to non-LLM external services. Deprecated in favor of the [](#inference-endpoint). See [](models.md#configure-a-connector).
 
 $$$genai-settings$$$
@@ -224,7 +224,7 @@ Input tokens
 ## K
 
 $$$kibana-request-step$$$
-`kibana.request` step {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview`
+`kibana.request` step {applies_to}`stack: preview serverless, preview 9.3+`
 :   A generic Workflows step. When `ai.agent` doesn't cover a scenario, you can use `kibana.request` to call {{agent-builder}} APIs from a workflow. See [](/explore-analyze/workflows/steps/kibana.md#kibana-request).
 
 ## M
@@ -238,7 +238,7 @@ MCP
 :   The [Model Context Protocol](https://modelcontextprotocol.io/), an open standard for connecting AI assistants to external tools and data sources. {{agent-builder}} both _exposes_ tools through an MCP server and _consumes_ tools from remote MCP servers as MCP tools. See [](mcp-server.md#mcp-server-endpoint).
 
 $$$mcp-connector$$$
-MCP connector {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`
+MCP connector {applies_to}`stack: preview serverless, preview 9.4+`
 :   A {{kib}} connector that points {{agent-builder}} at a remote MCP server so its tools can be imported as MCP tools. See [](connectors.md#add-a-connector).
 
 $$$mcp-server$$$
@@ -246,7 +246,7 @@ MCP server
 :   An endpoint that implements the Model Context Protocol. {{agent-builder}} both _exposes_ its own MCP server, making Elastic tools and agents available to external MCP clients such as Claude Desktop, Cursor, VS Code, or LangChain apps, and _consumes_ remote MCP servers through MCP connectors. See [](mcp-server.md#mcp-server-endpoint).
 
 $$$mcp-tool$$$
-MCP tool {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview`
+MCP tool {applies_to}`stack: preview serverless, preview 9.3+`
 :   A type of custom tool that proxies a tool exposed by a remote MCP server. Use MCP tools to give your agents access to capabilities provided by external services. See [](tools/mcp-tools.md#adding-mcp-tools).
 
 $$$model$$$
@@ -270,7 +270,7 @@ Output tokens
 ## P
 
 $$$plugin$$$
-Plugin {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`
+Plugin {applies_to}`stack: preview serverless, preview 9.4+`
 :   A reusable bundle of skills and supporting capabilities that can be assigned to an agent as a single unit. Plugins make it easier to share groups of related skills across agents. See [](plugins.md#install-a-plugin).
 
 $$$prompt-engineering$$$
@@ -302,7 +302,7 @@ Retrieval-Augmented Generation (RAG)
 ## S
 
 $$$sidebar-mode$$$
-Sidebar mode {applies_to}`stack: preview =9.3, ga 9.4+` {applies_to}`serverless: ga`
+Sidebar mode {applies_to}`stack: ga serverless, ga 9.4+, preview =9.3`
 :   The chat experience that opens as a persistent panel beside the page you're on, so you can chat with an agent without leaving your current {{kib}} workflow. Open it from the AI Agent button or with `cmd+;` / `ctrl+;`. See [](standalone-and-flyout-modes.md#sidebar-mode).
 
 $$$skill$$$
@@ -326,7 +326,7 @@ Space
 :   A {{kib}} space. Custom agents and custom tools are _space-aware_: they exist only in the space where they were created. The Elastic AI Agent is also space-aware. See [](/deploy-manage/manage-spaces.md) and [](permissions.md#space-scope).
 
 $$$space-default-agent$$$
-Space default agent {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+Space default agent {applies_to}`stack: ga serverless, ga 9.6+`
 :   The only agent that users without the privilege to create and edit agents can use in the {{agent-builder}} UI for a {{kib}} space. Users with the privilege set it. See [](agent-builder-agents.md#space-default-agent).
 
 $$$standalone-mode$$$
@@ -350,9 +350,9 @@ Tool
 ## W
 
 $$$workflow-tool$$$
-Workflow tool {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview`
+Workflow tool {applies_to}`stack: preview serverless, preview 9.3+`
 :   A type of custom tool that lets an agent trigger a workflow from a conversation and use its output. See [](/explore-analyze/workflows.md) and [](tools/workflow-tools.md#add-a-workflow-tool).
 
 $$$workflows$$$
 Workflows
-:   Elastic's native automation engine for declarative, event-driven automation defined in YAML. You can use {{agent-builder}} and workflows together in three ways: {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` [create workflows from Agent Chat](chat.md#create-skills-and-workflows-directly-from-chat), trigger existing workflows from agents through [workflow tools](tools/workflow-tools.md), and call agents from workflows through the [`ai.agent` and `kibana.request` steps](agents-and-workflows.md#approaches).
+:   Elastic's native automation engine for declarative, event-driven automation defined in YAML. You can use {{agent-builder}} and workflows together in three ways: {applies_to}`stack: ga serverless, ga 9.5+` [create workflows from Agent Chat](chat.md#create-skills-and-workflows-directly-from-chat), trigger existing workflows from agents through [workflow tools](tools/workflow-tools.md), and call agents from workflows through the [`ai.agent` and `kibana.request` steps](agents-and-workflows.md#approaches).

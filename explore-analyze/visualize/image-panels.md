@@ -22,8 +22,17 @@ You can upload images from your computer, select previously uploaded images, or 
 
 1. From your dashboard, open the panel menu.
 
-    * {applies_to}`serverless:` {applies_to}`stack: ga 9.2+` Select **Add** in the application menu and, if required, **New panel**.
-    * {applies_to}`stack: ga 9.0-9.1` Select **Add panel** in the application menu.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} { serverless: '', stack: ga 9.2+ }
+    Select **Add** in the application menu and, if required, **New panel**.
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.1
+    Select **Add panel** in the application menu.
+    :::
+    ::::
 
 2. Select **Image**. The **Add image** flyout appears and lets you add and configure the image you want to display.
 3. Add your image and configure the settings, and then click **Save**.

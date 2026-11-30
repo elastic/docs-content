@@ -1,7 +1,7 @@
 ---
 navigation_title: Set up IPv6 on {{aws}}
 applies_to:
-  deployment:
+  orchestration:
     ece: ga 4.2
 products:
   - id: cloud-enterprise

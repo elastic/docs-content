@@ -1,7 +1,7 @@
 ---
 navigation_title: Upgrade Elasticsearch running on Docker
 applies_to:
-  deployment:
+  orchestration:
     self: ga
 products:
   - id: elasticsearch

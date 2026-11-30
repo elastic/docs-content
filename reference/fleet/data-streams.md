@@ -98,7 +98,7 @@ When you install an integration, {{fleet}} creates default `@custom` component t
 * A data stream-level `@custom` component template for each data stream, named `<name_of_data_stream>@custom` (for example, `logs-system.application@custom`).
 * {applies_to}`stack: ga 9.1+` A package-level `@custom` component template for the integration, named `<package>@custom` (for example, `system@custom`).
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` You can also create a `<namespace>@custom` component template and enable [namespace index templates](/reference/fleet/data-streams-namespace-custom.md) so {{fleet}} applies that template to every data stream in the namespace.
+{applies_to}`stack: ga serverless, ga 9.5+` You can also create a `<namespace>@custom` component template and enable [namespace index templates](/reference/fleet/data-streams-namespace-custom.md) so {{fleet}} applies that template to every data stream in the namespace.
 
 In the component template chain, later entries take precedence. Among `@custom` templates, precedence from highest to lowest is: data stream, namespace (when present), package (when present), then data stream type.
 

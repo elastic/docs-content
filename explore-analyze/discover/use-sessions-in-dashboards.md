@@ -169,7 +169,7 @@ When editing a Discover session panel from a dashboard, you can save your change
 3. Make your changes in **Discover**.
 4. In the application menu, from the menu next to **Save and return**, select **Save as**.
 5. In the **Save Discover session** dialog, enter a **Title** for the new session, and optionally a **Description** and [**Tags**](../find-and-organize/tags.md).
-6. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5` In **Add to dashboard**, decide whether to also add the new session as a panel on a dashboard. The session is saved to the library in all cases.
+6. {applies_to}`stack: ga serverless, ga 9.5+` In **Add to dashboard**, decide whether to also add the new session as a panel on a dashboard. The session is saved to the library in all cases.
 
    - **Existing**: The session is also added as a new panel on a dashboard you select. The original panel stays as it is.
    - **New**: The session is also added as a panel on a new dashboard.
@@ -209,4 +209,4 @@ A Discover session panel displays one tab at a time. When the underlying session
 - [Save and manage Discover sessions](save-open-search.md)
 - [Create a dashboard](../dashboards/create-dashboard.md)
 - [Add variable controls to Discover queries](esql-variable-controls.md)
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` [Manage Discover sessions programmatically](manage-sessions-programmatically.md)
+- {applies_to}`stack: ga serverless, ga 9.6+` [Manage Discover sessions programmatically](manage-sessions-programmatically.md)

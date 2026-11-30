@@ -1,9 +1,8 @@
 ---
 navigation_title: Manage budgets and notifications
 applies_to:
-  deployment:
-    ech: ga
-  serverless: ga
+  orchestration:
+    ecloud: ga
 products:
   - id: cloud-hosted
   - id: cloud-serverless

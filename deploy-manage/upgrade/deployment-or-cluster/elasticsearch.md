@@ -1,6 +1,6 @@
 ---
 applies_to:
-  deployment:
+  orchestration:
     self: ga
 products:
   - id: elasticsearch

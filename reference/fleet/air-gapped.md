@@ -4,9 +4,9 @@ navigation_title: Air-gapped environments
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/air-gapped.html
 applies_to:
-  deployment:
-    ece: ga
-    self: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga ece, ga self
 products:
   - id: fleet
   - id: elastic-agent
@@ -408,7 +408,16 @@ To make binaries available in an air-gapped environment, you can host your own c
 
 For standalone {{agents}}, you can set the binary download location in the `agent.download` section of the [`elastic-agent.yml`](/reference/fleet/elastic-agent-reference-yaml.md) file, or run the [`elastic-agent upgrade`](/reference/fleet/agent-command-reference.md#elastic-agent-upgrade-command) command with the `--source-uri` flag. In the configuration file, set the location with one of these settings:
 
-* {applies_to}`stack: ga 9.6+` `sources`: A list of locations, which {{agent}} tries in order.
-* {applies_to}`stack: ga 9.0-9.5, deprecated 9.6+` `sourceURI`: A single location.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga 9.6+
+`sources`: A list of locations, which {{agent}} tries in order.
+:::
+
+:::{applies-item} stack: ga 9.0-9.5, deprecated 9.6+
+`sourceURI`: A single location.
+:::
+::::
 
 For details, refer to [Configure download settings for standalone {{agent}} upgrades](/reference/fleet/elastic-agent-standalone-download.md).

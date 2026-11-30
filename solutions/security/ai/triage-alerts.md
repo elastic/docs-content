@@ -33,7 +33,7 @@ This procedure uses the [Elastic AI Agent](/explore-analyze/ai-features/agent-bu
 * Ensure **AI Agent** is the chat experience for your space. Refer to [Switch to Agent Builder](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#switch-between-chat-experiences).
 * To include entity risk scores in the analysis, turn on [entity risk scoring](/solutions/security/advanced-entity-analytics/entity-risk-scoring.md).
 * To correlate alerts with {{elastic-sec}} Labs threat intelligence, install **Security labs** content from **GenAI Settings**. Refer to [Security labs content](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#security-labs-content).
-* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` To mask values such as email addresses, IP addresses, and host names before they're sent to the LLM, turn on anonymization, which is off by default. Anonymization masks values that match patterns. You can't select individual alert fields. For setup steps and requirements, refer to [Data anonymization](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#feature-differences-between-agent-builder-and-ai-assistant).
+* {applies_to}`stack: preview serverless, preview 9.6+` To mask values such as email addresses, IP addresses, and host names before they're sent to the LLM, turn on anonymization, which is off by default. Anonymization masks values that match patterns. You can't select individual alert fields. For setup steps and requirements, refer to [Data anonymization](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#feature-differences-between-agent-builder-and-ai-assistant).
 
 ### Triage a specific alert [triage-alerts-agent-builder-single]
 
@@ -54,7 +54,7 @@ This procedure uses the [Elastic AI Agent](/explore-analyze/ai-features/agent-bu
 6. Document the outcome. In the alert details flyout, click **Take action** → **Add to existing case** or **Add to new case**.
 7. Ask the agent for a report, for example "Generate a report about this incident, including timeline, impact, and response actions." Add the report to the case as a comment.
 
-   {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` You can ask the agent to add the report for you, for example "Add this report as a comment on the case for this alert." The agent uses the [`cases-management`](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#agent-builder-cases-management-skill) skill.
+   {applies_to}`stack: preview serverless, preview 9.5+` You can ask the agent to add the report for you, for example "Add this report as a comment on the case for this alert." The agent uses the [`cases-management`](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#agent-builder-cases-management-skill) skill.
 
 ### Triage multiple alerts [triage-alerts-agent-builder-multiple]
 

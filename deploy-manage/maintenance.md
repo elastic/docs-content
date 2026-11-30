@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-manage-kibana.html
 applies_to:
-  deployment:
-    ess:
+  orchestration:
+    ech:
     ece:
     self:
 products:

@@ -5,7 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-custom-bundles.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-custom-bundles.html
 applies_to:
-  deployment:
+  orchestration:
     ech: ga
 products:
   - id: cloud-hosted

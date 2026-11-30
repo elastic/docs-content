@@ -17,8 +17,17 @@ If you're using {{ecloud}}, this setting only applies to the Kibana UI of your s
 
 If you haven't saved a color mode preference, Kibana applies a default color mode:
 
-- {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` Kibana follows your operating system's color scheme, and **System** is pre-selected when you change your color mode.
-- {applies_to}`stack: ga 9.0-9.4` Kibana uses the light color mode.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { serverless: ga, stack: ga 9.5 }
+Kibana follows your operating system's color scheme, and **System** is pre-selected when you change your color mode.
+:::
+
+:::{applies-item} stack: ga 9.0-9.4
+Kibana uses the light color mode.
+:::
+::::
 
 ## Change your color mode preferences
 
@@ -34,7 +43,7 @@ If you haven't saved a color mode preference, Kibana applies a default color mod
     - **Light**: The light color mode of Kibana
     - **Dark**: The dark color mode of Kibana
     - **System**: Synchronizes Kibana's color mode with your system settings
-    - {applies_to}`serverless: unavailable` {applies_to}`stack: deprecated` **Space default**: Sets the color mode to the value of the [`theme:darkMode`](kibana://reference/advanced-settings.md#theme-darkmode) advanced setting for the space.
+    - {applies_to}`stack: unavailable serverless, deprecated <9.0+` **Space default**: Sets the color mode to the value of the [`theme:darkMode`](kibana://reference/advanced-settings.md#theme-darkmode) advanced setting for the space.
 
       :::{admonition} Deprecated
       The **Space default** option will be removed in a future version and automatically replaced with the System color mode.

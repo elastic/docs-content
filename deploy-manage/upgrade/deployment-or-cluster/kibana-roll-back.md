@@ -3,7 +3,7 @@ navigation_title: Roll back to a previous version
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/upgrade-migrations-rolling-back.html
 applies_to:
-  deployment:
+  orchestration:
     self: ga
 products:
   - id: kibana

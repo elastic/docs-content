@@ -4,8 +4,8 @@ description: Extend Kibana on Elastic Cloud Enterprise by including additional p
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-include-additional-kibana-plugin.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---

@@ -17,8 +17,17 @@ products:
 
 To create APM anomaly rules, you need the following:
 
-- {applies_to}`stack: ga` An [appropriate license](https://www.elastic.co/subscriptions), permissions to run [machine learning](/solutions/observability/apm/machine-learning.md#observability-apm-integrate-with-machine-learning-enable-anomaly-detection) jobs, and the permission for the [APM application](/solutions/observability/apm/secure-access-to-applications-ui.md).
-- {applies_to}`serverless: ga` The **Editor** role or higher for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga
+An [appropriate license](https://www.elastic.co/subscriptions), permissions to run [machine learning](/solutions/observability/apm/machine-learning.md#observability-apm-integrate-with-machine-learning-enable-anomaly-detection) jobs, and the permission for the [APM application](/solutions/observability/apm/secure-access-to-applications-ui.md).
+:::
+
+:::{applies-item} serverless: ga
+The **Editor** role or higher for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+:::
+::::
 
 :::{include} /solutions/_snippets/api-key-rules.md
 :::

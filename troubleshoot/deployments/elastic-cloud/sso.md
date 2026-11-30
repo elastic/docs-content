@@ -3,9 +3,8 @@ navigation_title: SAML single sign-on (SSO)
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-saml-sso.html
 applies_to:
-  deployment:
-    ess: all
-  serverless: all
+  orchestration:
+    ecloud:
 products:
   - id: cloud-hosted
 ---

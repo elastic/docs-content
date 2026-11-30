@@ -136,7 +136,7 @@ stack: preview =9.3, ga 9.4+
 
 How the documentation gets installed depends on your version and configuration:
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` {{kib}} installs the documentation automatically when it starts, if both of these are true. If the documentation is already installed, {{kib}} updates it instead.
+- {applies_to}`stack: ga serverless, ga 9.6+` {{kib}} installs the documentation automatically when it starts, if both of these are true. If the documentation is already installed, {{kib}} updates it instead.
   - [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md) is available.
   - **Use AI features** is turned on in **Feature Settings**.
 - In earlier versions, or if these conditions aren't met, you need to install the documentation from **GenAI Settings**.
@@ -152,7 +152,7 @@ The install takes a few minutes. When it finishes, the **Documentation** section
 
 Security labs content gives agents access to [Elastic Security Labs](https://www.elastic.co/security-labs) research and threat intelligence. To install it, follow the same steps as for Elastic documentation, and select **Install** next to **Security labs** instead.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` In {{elastic-sec}}, {{kib}} also installs Security labs content automatically:
+{applies_to}`stack: ga serverless, ga 9.6+` In {{elastic-sec}}, {{kib}} also installs Security labs content automatically:
 
 - In serverless {{elastic-sec}} projects, when {{kib}} starts, if EIS is available and **Use AI features** is turned on.
 - In any {{elastic-sec}} deployment, when a user with the **Agent Builder: All** privilege opens {{elastic-sec}}, **Use AI features** is turned on, and the content isn't installed yet.
@@ -165,7 +165,7 @@ serverless: ga
 
 Elastic's AI-powered features can use [EIS](/explore-analyze/elastic-inference/eis.md) and [External Inference](/explore-analyze/elastic-inference/external.md) models, as well as your custom [Generative AI connectors](kibana://reference/connectors-kibana/gen-ai-connectors.md).
 
-{applies_to}`stack: deprecated 9.5` {applies_to}`serverless: deprecated` Generative AI connectors are deprecated. Use {{infer}} endpoints for new models.
+{applies_to}`stack: deprecated serverless, deprecated 9.5+` Generative AI connectors are deprecated. Use {{infer}} endpoints for new models.
 
 To control the models used by each feature, go to **Feature Settings** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 
@@ -178,7 +178,7 @@ Available actions include:
 
 - Choose the **Global model**, which features use by default. {applies_to}`stack: ga =9.4` This setting is called **Default model**.
 - Add a model to a feature's list of assigned models.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Set how much a model reasons for a feature. For details, refer to [Set the reasoning effort for a model](#set-reasoning-effort).
+- {applies_to}`stack: ga serverless, ga 9.7+` Set how much a model reasons for a feature. For details, refer to [Set the reasoning effort for a model](#set-reasoning-effort).
 - Copy the list of assigned models across multiple features.
 - Reset all settings to their defaults.
 - Turn off feature-specific assigned models, which means all features can use only the default model.

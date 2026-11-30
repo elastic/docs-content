@@ -4,8 +4,8 @@ description: Create, update, enable, and delete Elastic Cloud Hosted plugins and
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-plugins-guide.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
 products:
   - id: cloud-hosted
 ---

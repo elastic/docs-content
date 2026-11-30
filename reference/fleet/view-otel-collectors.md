@@ -36,7 +36,7 @@ Each collector is automatically tagged with its service name. This is the **Serv
 Collectors support a smaller set of actions than {{agents}}. From the **Actions** menu on the collector's details page, or the actions menu in its row in the **Agents** list, you can select:
 
 * **View agent JSON**: View the collector's stored details as JSON.
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Remove collector**: Remove the collector from {{fleet}}. Refer to [Remove an OTel Collector from Fleet](/reference/fleet/remove-otel-collector.md).
+* {applies_to}`stack: preview serverless, preview 9.5+` **Remove collector**: Remove the collector from {{fleet}}. Refer to [Remove an OTel Collector from Fleet](/reference/fleet/remove-otel-collector.md).
 
 ## Open the collector details
 

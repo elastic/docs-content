@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-getting-started-accessing.html
 applies_to:
-  deployment:
-    ess:
+  orchestration:
+    ech:
 products:
   - id: cloud-hosted
 ---

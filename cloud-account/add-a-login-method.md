@@ -2,9 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-change-login-method.html
 applies_to:
-  serverless: all
-  deployment:
-    ess: all
+  orchestration:
+    ecloud:
 products:
   - id: cloud-hosted
 ---

@@ -3,8 +3,7 @@ navigation_title: "Run queries in the background"
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/search-sessions.html
 applies_to:
-  serverless: preview
-  stack: preview 9.2
+  stack: preview serverless, preview 9.2+, ga 9.0-9.1
 type: how-to
 products:
   - id: kibana
@@ -13,7 +12,7 @@ description: Send long-running Discover and dashboard queries to a background se
 
 # Run Discover and Dashboards queries in the background [background-search]
 
-If a query takes a long time to run, you can send it to the background and keep working in {{product.kibana}}. When the search finishes, you can open its results from **Discover** or **Dashboards**, or manage all your background searches from one list.
+{applies_to}`stack: serverless, 9.2+` If a query takes a long time to run, you can send it to the background and keep working in {{product.kibana}}. When the search finishes, you can open its results from **Discover** or **Dashboards**, or manage all your background searches from one list.
 
 ::::{important} - Background search replaces Search sessions
 
@@ -29,12 +28,12 @@ The background searches that you run are personal and only visible by you. To us
 
 :::::{applies-switch}
 
-::::{applies-item} { serverless: preview, stack: preview 9.2+ }
+::::{applies-item} stack: serverless, 9.2+
 
 To send searches to the background, and to view and interact with the list of background searches from the **Discover** and **Dashboards** apps, you need permissions for **Discover** and **Dashboard**, and for the **Store Background search** [sub-feature](../../deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-feature-privileges). The same sub-feature gives you access to the **Background Search** page in {{stack-manage-app}}.
 ::::
 
-::::{applies-item} stack: ga 9.0-9.1
+::::{applies-item} stack: 9.0-9.1
 
 In these versions, this feature is named **Search sessions**.
 * To save a session, you must have permissions for **Discover** and **Dashboard**, and the **Store Search Sessions** [sub-feature](../../deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-feature-privileges).
@@ -43,18 +42,18 @@ In these versions, this feature is named **Search sessions**.
 
 :::::
 
-If you don't see the **Send to background** button, an administrator might need to turn the feature on. Refer to [Enable background searches](#enable-background-searches).
+{applies_to}`stack: serverless, 9.2+` If you don't see the **Send to background** button, an administrator might need to turn the feature on. Refer to [Enable background searches](#enable-background-searches).
 
 
 ## Enable background searches
 
 :::::{applies-switch}
 
-::::{applies-item} { serverless: preview, stack: preview 9.3+ }
+::::{applies-item} stack: serverless, 9.3+
 This feature is enabled by default.
 ::::
 
-::::{applies-item} stack: preview =9.2
+::::{applies-item} stack: =9.2
 This feature is turned off by default. You can enable background searches by setting [`data.search.sessions.enabled`](kibana://reference/configuration-reference/search-sessions-settings.md) to `true` in the [`kibana.yml`](/deploy-manage/stack-settings.md) configuration file.
 
 :::{note} - Exception for search sessions users
@@ -62,7 +61,7 @@ If you already set `data.search.sessions.enabled` to `true` before you upgrade, 
 :::
 ::::
 
-::::{applies-item} stack: ga 9.0-9.1
+::::{applies-item} stack: 9.0-9.1
 This feature is named **Search sessions** and is turned off by default. If you already enabled it in a previous version, the setting stays in effect after an upgrade. You can enable search sessions by setting [`data.search.sessions.enabled`](kibana://reference/configuration-reference/search-sessions-settings.md) to `true` in the [`kibana.yml`](/deploy-manage/stack-settings.md) configuration file.
 ::::
 
@@ -71,6 +70,9 @@ This feature is named **Search sessions** and is turned off by default. If you a
 
 
 ## Send a search to the background
+```{applies_to}
+stack: serverless, 9.2+
+```
 
 You can send a search to the background only while it's running. Before the search starts, and after it completes, the **Send to background** button is unavailable.
 
@@ -95,6 +97,9 @@ When the search completes, a notification informs you, even if you have navigate
 Background searches expire after 7 days. Beyond that period, you must run the search again. You can change this default value by editing the [`data.search.sessions.defaultExpiration`](kibana://reference/configuration-reference/search-sessions-settings.md) setting.
 
 ## Reopen, inspect, or manage background searches
+```{applies_to}
+stack: serverless, 9.2+
+```
 
 Your background searches stay in a list until they expire. From the list, you can reopen a search to see its results, inspect or rename it, extend how long it's kept, or delete it.
 
@@ -112,7 +117,7 @@ Your background searches stay in a list until they expire. From the list, you ca
    - To rename it, select the {icon}`boxes_horizontal` **More actions** button, then select {icon}`pencil` **Edit name**. By default, background searches get default names that indicate their execution date and time.
    - To extend its current expiration date, select the {icon}`boxes_horizontal` **More actions** button, then select **Extend**. The new expiration is one more `data.search.sessions.defaultExpiration` period, which is 7 days by default. You can extend a search only while it's running or after it completes.
    - To inspect the details of a background search, select {icon}`boxes_horizontal` **More actions**, then select {icon}`document` **Inspect**. A flyout opens showing the configuration for that background search.
-     - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5` If you inspect a search from the **Background searches** flyout in **Discover** or **Dashboards**, the details open as a child flyout.
+     - {applies_to}`stack: preview serverless, preview 9.5+` If you inspect a search from the **Background searches** flyout in **Discover** or **Dashboards**, the details open as a child flyout.
    - To delete it, select the {icon}`boxes_horizontal` **More actions** button, then select {icon}`trash` **Delete**.
 
 **Result:** The list reflects the change you made, or the search opens in **Discover** or **Dashboards**.
@@ -123,6 +128,9 @@ Administrators can also see running background searches on the [Query activity](
 :::
 
 ## Background search limitations in dashboards [_limitations]
+```{applies_to}
+stack: serverless, 9.2+
+```
 
 Some visualization features don't fully support background searches. When you restore a dashboard, panels that use those features don't load right away. They send additional data requests, which can take a while, and the **Your background search is still running** warning appears. You can wait for the queries to finish, or come back to the dashboard later.
 

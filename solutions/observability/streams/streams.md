@@ -24,7 +24,7 @@ When an incident occurs, Streams gets you to answers faster. AI-powered detectio
 
 ## What you can do with Streams
 
-**Organize logs automatically** {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.2+`
+**Organize logs automatically** {applies_to}`stack: { version: 'serverless, preview 9.2+', project: 'preview observability, preview security' }`
 :   Streams uses AI to suggest partitions for your log data by source and component, without manual regex rules or pipeline configuration. Review the suggestions and accept the ones you want to create child streams that inherit the parent's configuration.
 
 **Get meaning from logs**
@@ -140,8 +140,8 @@ When documents fail during ingestion, Streams preserves them in a [failure store
 For more information on Streams components, review the following links:
 
 - [**Retention**](./configure-retention.md): Manage how your stream retains data and get insight into data ingestion and storage size.
-- [**Partitioning**](./organize-your-data.md): Route data into child streams. {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.2+`
+- [**Partitioning**](./organize-your-data.md): Route data into child streams. {applies_to}`stack: { version: 'serverless, preview 9.2+', project: 'preview observability, preview security' }`
 - [**Processing**](./parse-and-process.md): Parse and extract information from documents into dedicated fields.
 - [**Schema**](./map-fields.md): Manage field mappings.
 - [**Data quality**](./manage-data-quality.md): Get information about failed and degraded documents in your stream.
-- [**Knowledge Indicators**](./knowledge-indicators.md): Automatically extract structured facts about your environment from raw log data. {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.4+`
+- [**Knowledge Indicators**](./knowledge-indicators.md): Automatically extract structured facts about your environment from raw log data. {applies_to}`stack: { version: 'serverless, preview 9.4+', project: 'preview observability, preview security' }`

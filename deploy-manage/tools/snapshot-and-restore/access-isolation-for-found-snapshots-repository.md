@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-snapshot-repository-migration.html
 applies_to:
-  deployment:
-    ess:
+  orchestration:
+    ech:
 products:
   - id: cloud-hosted
 ---

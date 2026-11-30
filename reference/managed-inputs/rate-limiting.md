@@ -2,9 +2,10 @@
 navigation_title: Rate limiting
 description: Rate limiting for Elastic Cloud managed inputs.
 applies_to:
-  serverless: ga
-  deployment:
-    ech: ga
+  stack:
+    version: 9.0+, serverless
+    deployment: ech
+    project: observability, security
 products:
   - id: cloud-serverless
   - id: cloud-hosted
@@ -20,8 +21,17 @@ Rate limiting occurs when a managed input receives data faster than it can proce
 
 Rate limiting behavior differs by deployment type:
 
-- **{{ech}}**: Rate limits depend on your {{es}} cluster capacity. If your cluster can't keep up with incoming data, the endpoint starts rejecting requests with `429` errors.
-- **{{serverless-full}}**: Elastic manages scaling automatically. Rate limiting is rare and typically indicates a temporary event to protect our system.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} { ech: '' }
+**{{ech}}**: Rate limits depend on your {{es}} cluster capacity. If your cluster can't keep up with incoming data, the endpoint starts rejecting requests with `429` errors.
+:::
+
+:::{applies-item} stack: serverless
+**{{serverless-full}}**: Elastic manages scaling automatically. Rate limiting is rare and typically indicates a temporary event to protect our system.
+:::
+::::
 
 ## Identifying rate limiting [identifying-rate-limiting]
 

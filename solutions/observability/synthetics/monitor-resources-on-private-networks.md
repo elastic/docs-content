@@ -36,7 +36,7 @@ To grant access using IP, use [this list of egress IPs](https://manifest.synthet
 A {{private-location}} is classic or scalable depending on how many {{agents}} share its agent policy:
 
 * **Classic**: The agent policy runs on a single {{agent}}, and that agent runs every monitor assigned to the location.
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` **Scalable**: With an [Enterprise subscription]({{subscriptions}}) or an active trial, enroll multiple {{agents}} on the same agent policy. {{kib}} automatically distributes each monitor to exactly one agent, with failover when an agent becomes unhealthy. You don't need to turn on anything extra when you add the {{private-location}}. Refer to [Scale a {{private-location}} across multiple {{agents}}](#synthetics-private-location-scalable) for more information.
+* {applies_to}`stack: ga serverless, ga 9.6+` **Scalable**: With an [Enterprise subscription]({{subscriptions}}) or an active trial, enroll multiple {{agents}} on the same agent policy. {{kib}} automatically distributes each monitor to exactly one agent, with failover when an agent becomes unhealthy. You don't need to turn on anything extra when you add the {{private-location}}. Refer to [Scale a {{private-location}} across multiple {{agents}}](#synthetics-private-location-scalable) for more information.
 
 ::::{important}
 {{private-location}}s running through {{agent}} must have a direct connection to {{es}}. Do not configure any ingest pipelines, or output using Logstash as this will prevent Synthetics from working properly and [is not supported](/solutions/observability/synthetics/support-matrix.md).
@@ -58,8 +58,8 @@ When you create the agent policy:
 
 * Decide how many {{agents}} run the policy:
     * Run a classic {{private-location}} on a single {{agent}}. Classic {{private-location}}s do not distribute tests across {{agents}}, so running the same policy on more than one {{agent}} can produce duplicate or missing tests. To add capacity on one {{agent}}, refer to [Scaling {{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scaling).
-    * {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` To run tests on multiple {{agents}} that share one agent policy, use a [scalable {{private-location}}](#synthetics-private-location-scalable).
-* {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Create the agent policy in the same {{kib}} space as the {{private-location}}. Cross-space agent policies are not supported. To run monitors in more than one space, create a separate agent policy in each space.
+    * {applies_to}`stack: ga serverless, ga 9.6+` To run tests on multiple {{agents}} that share one agent policy, use a [scalable {{private-location}}](#synthetics-private-location-scalable).
+* {applies_to}`stack: ga serverless, ga 9.4+` Create the agent policy in the same {{kib}} space as the {{private-location}}. Cross-space agent policies are not supported. To run monitors in more than one space, create a separate agent policy in each space.
 
 ## Connect to the {{stack}} or your Observability Serverless project [synthetics-private-location-connect]
 
@@ -157,7 +157,7 @@ When the {{agent}} is running you can add a new {{private-location}} in the UI:
 1. Give your new location a unique _Location name_.
 1. Select the _Agent policy_ you created above. 
     
-    {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Only agent policies that exist in the **current space** are available for selection.
+    {applies_to}`stack: ga serverless, ga 9.4+` Only agent policies that exist in the **current space** are available for selection.
 1. (Optional) In _Tags_ select [tags](/explore-analyze/find-and-organize/tags.md) to assign to this location.
 1. (Optional) In _Spaces_ specify the [spaces](/deploy-manage/manage-spaces.md) where this location will be available.
 1. Click **Save**.
@@ -171,7 +171,7 @@ Using custom CAs for synthetics browser tests in private locations is not curren
 
 ## Monitor integration health [synthetics-private-location-health]
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga`
+{applies_to}`stack: ga serverless, ga 9.4+`
 
 Synthetics automatically detects when private location monitors have broken {{fleet}} integrations and surfaces health status in the UI with actionable recovery options. This can happen if an agent policy or {{fleet}} package policy is deleted after a monitor is configured, or if the referenced private location no longer exists.
 
@@ -262,7 +262,7 @@ Turning off **Rebalance private location shards** removes the agent assignment f
 
 By default, each {{agent}} in a {{private-location}} allows two simultaneous browser tests and an unlimited number of lightweight checks. If more than two browser tests are scheduled to run at the same time on one agent, some of them are delayed. You can change these limits using the environment variables `SYNTHETICS_LIMIT_{{TYPE}}`, where `{{TYPE}}` is one of `BROWSER`, `HTTP`, `TCP`, and `ICMP`, for the container running the {{agent}} Docker image.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` In a scalable {{private-location}}, these limits and the CPU and RAM requirements apply to each agent. To add capacity by adding agents instead of resources, refer to [Scale a {{private-location}} across multiple {{agents}}](#synthetics-private-location-scalable).
+{applies_to}`stack: ga serverless, ga 9.6+` In a scalable {{private-location}}, these limits and the CPU and RAM requirements apply to each agent. To add capacity by adding agents instead of resources, refer to [Scale a {{private-location}} across multiple {{agents}}](#synthetics-private-location-scalable).
 
 ### CPU and RAM requirements
 
@@ -275,7 +275,7 @@ Example: For a private location expected to run 2 concurrent browser monitors an
 
 ### Known limitations on vertical scaling
 
-- A single private location will not scale beyond 10,000 monitors. Exceeding this number will result in agent degradation and inconsistent execution, regardless of the resources allocated. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` In a scalable {{private-location}}, this limit applies per location, not per agent — adding more agents does not raise it.
+- A single private location will not scale beyond 10,000 monitors. Exceeding this number will result in agent degradation and inconsistent execution, regardless of the resources allocated. {applies_to}`stack: ga serverless, ga 9.6+` In a scalable {{private-location}}, this limit applies per location, not per agent — adding more agents does not raise it.
 
 - Many Synthetics monitors, or monitors with complex configurations, can cause the check-in payload to exceed the default 1 MiB `checkin_limit.max_body_byte_size` limit on {{fleet-server}}. When this happens, check-ins are rejected and agents appear offline or unhealthy in the Fleet UI even though monitors are executing successfully. To resolve this, increase the `server.limits.checkin_limit.max_body_byte_size` setting on your self-managed Fleet Server. Refer to [Advanced {{fleet-server}} options](/reference/fleet/fleet-server-scalability.md#fleet-server-configuration) for configuration details and an example.
 
