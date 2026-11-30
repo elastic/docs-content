@@ -29,7 +29,7 @@ steps:
         code: curl -fsSL https://elastic.co/start-local | sh -s -- --esonly
         language: sh
   - title: Ingest your data into Elasticsearch
-    description: Send documents to Elasticsearch using the APIs, ingest pipelines, connectors, or a language client.
+    description: Send documents to Elasticsearch using the APIs, ingest pipelines, content crawlers, or a language client.
     link: /manage-data/ingest.md
     link-label: Ingest your data
   - title: Search your data
@@ -341,7 +341,7 @@ links:
     url: beats://reference/index.md
   - label: Elastic Distributions of OpenTelemetry
     url: opentelemetry://reference/index.md
-  - label: Connectors
+  - label: Content crawlers
     url: elasticsearch://reference/search-connectors/index.md
 :::
 ::::

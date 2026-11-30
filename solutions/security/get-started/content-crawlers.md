@@ -42,7 +42,7 @@ On {{ech}}, Elastic managed content crawlers require {{stack}} version 9.1 or la
 
 ### Self-managed content crawlers
 Self-managed content crawlers run on your own infrastructure, independent of where your {{es}} instance is running. These content crawlers:
-- Require you to deploy the connector service (Python) on your infrastructure
+- Require you to deploy the content crawler (a Python service) on your infrastructure
 - Can send data to any {{es}} instance (managed or self-managed)
 - Can be customized
 
@@ -53,11 +53,11 @@ To learn about setup for self-managed content crawlers, refer to [Self-managed c
 1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers**.
 
    In {{stack}} 9.6 and earlier, search for **Content connectors**.
-1. Click **New Connector**.
-1. Under **Connector**, select your desired data source.
+1. Click **New Content Crawler**.
+1. Under **Content crawler**, select your desired data source.
 1. Under **Setup**, select your deployment method. 
 1. Under **Configure index & API key**, click **Generate configuration**. After a few seconds, this will create a new content crawler and a new index for its data, and display their names and IDs. You can click their names to view details about each. 
-1. Click **Next** to continue to the **Configuration** page. This is where you can select details related to your specific data source. For more information about configuring your selected data source, follow the link on the left to the **Connector reference**.
+1. Click **Next** to continue to the **Configuration** page. This is where you can select details related to your specific data source. For more information about configuring your selected data source, select the content crawler reference link for your data source, for example **GitHub content crawler reference**.
 1. When configuration is complete, click **Next**. The **Finish up** page appears. Here you can set up recurring content crawler syncs, run a manual sync, or use queries and dev tools to interact with your data. Each sync updates the data in the content crawler's {{es}} index. You can also manage the content crawler.
 
 

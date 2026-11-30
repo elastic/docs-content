@@ -52,7 +52,7 @@ To set up or use AI assistant, you need the following:
     :::{note}
     In {{ecloud}} or {{ece}}, if you have {{ml}} autoscaling enabled, {{ml}} nodes automatically start when using the knowledge base and AI Assistant. Therefore using these features incurs additional costs.
     :::
-  - If you want to use [content crawlers](elasticsearch://reference/search-connectors/index.md) to add external data to knowledge base: A self-deployed connector service
+  - If you want to use [content crawlers](elasticsearch://reference/search-connectors/index.md) to add external data to knowledge base: a self-managed content crawler
 
 ## Manage access to AI Assistant
 
@@ -172,10 +172,10 @@ To add external data to the knowledge base in {{kib}}:
 - Manage content crawlers through the Search Solution in {{kib}} (pre-9.0.0) or with the [Connector APIs]({{es-apis}}group/endpoint-connector).
 
 #### Knowledge base data sources
-By default, the AI Assistant queries all search connector indices. To customize which indices are used in the knowledge base, set the **Search connector index pattern** setting on the [AI Assistant Settings](#obs-ai-settings) page.
+By default, the AI Assistant queries all content crawler indices. To customize which indices are used in the knowledge base, set the **Search connector index pattern** setting on the [AI Assistant Settings](#obs-ai-settings) page.
 
 :::{note}
-You're not limited to search connector indices in the **Search connector index pattern setting**. You can specify any index pattern.
+You're not limited to content crawler indices in the **Search connector index pattern** setting. You can specify any index pattern.
 :::
 
 ##### Space awareness
@@ -515,7 +515,7 @@ The AI Assistant Settings page contains the following tabs:
 
 * **Settings**: Configures the main AI Assistant settings, which are explained directly within the interface.
 * **Knowledge base**: Manages [knowledge base entries](#obs-ai-kb-ui).
-* **Content crawlers**: Provides a link to the {{kib}} content crawlers UI for content crawler configuration. In {{stack}} 9.6 and earlier, this tab is named **Content connectors**.
+* **Content Crawlers**: Provides a link to the {{kib}} **Content crawlers** page for content crawler configuration. In {{stack}} 9.6 and earlier, this tab is named **Content Connectors**.
 
 ### Add Elastic documentation [obs-ai-product-documentation]
 
