@@ -42,8 +42,17 @@ To create the POST URL for PDF and PNG reports:
 1. Go to **Dashboards**, **Visualize Library**, or **Canvas**.
 2. Open the dashboard or visualization you want to view as a report, then get the POST URL:
 
-    * {applies_to}`stack: ga 9.1+` In the application menu, select **Export**, then **PDF** or **PNG**. In the export flyout, copy the POST URL.
-    * {applies_to}`stack: ga =9.0` In the application menu, select **Share** → **Export**, select the PDF or PNG option, then select **Copy POST URL**.
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga 9.1+
+    In the application menu, select **Export**, then **PDF** or **PNG**. In the export flyout, copy the POST URL.
+    :::
+
+    :::{applies-item} stack: ga =9.0
+    In the application menu, select **Share** → **Export**, select the PDF or PNG option, then select **Copy POST URL**.
+    :::
+    ::::
 
     For a **Canvas** workpad, select **Share** in the workpad toolbar, then **PDF reports**. Select **Advanced options**, then **Copy POST URL**.
 

@@ -209,8 +209,17 @@ You can force unenroll the agent to invalidate all API keys related to the agent
 1. In {{fleet}}, select **Agents**.
 2. Open the **Actions** menu next to the agent you want to unenroll, and then select:
 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` **Security and removal** → **Force unenroll**
-    * {applies_to}`stack: ga 9.0-9.2` **Force unenroll**
+    ::::{applies-switch}
+    :display: list
+
+    :::{applies-item} stack: ga serverless, ga 9.3+
+    **Security and removal** → **Force unenroll**
+    :::
+
+    :::{applies-item} stack: ga 9.0-9.2
+    **Force unenroll**
+    :::
+    ::::
 
 3. Select **Unenroll agent** to confirm.
 

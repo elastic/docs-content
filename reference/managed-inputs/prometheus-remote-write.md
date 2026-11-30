@@ -71,8 +71,19 @@ To find `<prometheus-endpoint>`:
 
 1. Log in to the {{ecloud}} Console.
 2. Do one of the following:
-   - **{{serverless-full}}**: Find your project and select **Manage**.
-   - **{{ech}}**: Find your deployment in **Hosted deployments** and select **Manage**.
+
+   ::::{applies-switch}
+   :display: list
+
+   :::{applies-item} stack: serverless
+   Find your project and select **Manage**.
+   :::
+
+   :::{applies-item} stack: 9.4+
+   Find your deployment in **Hosted deployments** and select **Manage**.
+   :::
+   ::::
+
 3. In the **Application endpoints, cluster and component IDs** section, select **Prometheus**.
 4. Copy the **Prometheus** endpoint value.
 
