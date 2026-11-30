@@ -2,7 +2,9 @@
 navigation_title: Cases
 applies_to:
   stack: ga 9.4+
-  serverless: ga
+  serverless:
+    observability: ga
+    security: ga
 description: Reference for the Cases action steps that let workflows create, query, update, attach content, push to external connectors, and manage the lifecycle of cases in any Cases-enabled app.
 products:
   - id: kibana
@@ -525,7 +527,9 @@ The `typeKey` must match one of the built-in observable type keys: `observable-t
 
 ```{applies_to}
 stack: ga 9.5+
-serverless: ga
+serverless:
+  observability: ga
+  security: ga
 ```
 
 Attach one or more items to a case in a single request. Use this when you need to add several attachment types together, such as a comment, an alert, and a dashboard, instead of chaining dedicated steps such as [`cases.addComment`](#cases-addcomment) or [`cases.addAlerts`](#cases-addalerts).
