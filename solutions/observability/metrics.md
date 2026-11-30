@@ -38,7 +38,7 @@ After metrics are in Elastic, use these pages to query, visualize, and control s
 [Explore metrics](/solutions/observability/metrics/explore.md)
 :   Query with Elasticsearch Query Language ({{esql}}) or PromQL.
 
-    {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Visualize your data in {{kib}} using **Discover**, the Infrastructure UI, or dashboards.
+    {applies_to}`stack: ga serverless, ga 9.4+` Visualize your data in {{kib}} using **Discover**, the Infrastructure UI, or dashboards.
 
     {applies_to}`stack: deprecated 9.4+, ga 9.0-9.3` Visualize your data in {{kib}} using **Metrics Explorer**, the Infrastructure UI, or dashboards.
 
@@ -49,18 +49,18 @@ After metrics are in Elastic, use these pages to query, visualize, and control s
 
 Keep Prometheus scraping and add Elastic as a `remote_write` target. Your scrape configurations don't change. On {{serverless-full}} and {{ech}}, send to the Managed Prometheus Remote Write endpoint. On self-managed {{stack}}, {{ece}}, and {{eck}}, send to the {{es}} `/_prometheus/api/v1/write` endpoint.
 
-{applies_to}`stack: ga 9.5+, preview =9.4` {applies_to}`serverless: ga` If you use Grafana, point its Prometheus data source at {{es}} and keep your PromQL dashboards. {{es}} runs a subset of PromQL, so check each dashboard and alert rule against the PromQL limitations before you switch it over.
+{applies_to}`stack: ga serverless, ga 9.5+, preview =9.4` If you use Grafana, point its Prometheus data source at {{es}} and keep your PromQL dashboards. {{es}} runs a subset of PromQL, so check each dashboard and alert rule against the PromQL limitations before you switch it over.
 
 Use these pages to add remote write, keep Grafana, and reuse PromQL:
 
-[Ingest Prometheus metrics with the Managed Prometheus Remote Write endpoint](/reference/managed-inputs/prometheus-remote-write.md) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+`
+[Ingest Prometheus metrics with the Managed Prometheus Remote Write endpoint](/reference/managed-inputs/prometheus-remote-write.md) {applies_to}`stack: ga serverless, ga 9.4+`
 :   The recommended remote write destination on {{serverless-full}} and {{ech}}.
 
 [Ingest Prometheus metrics with the {{es}} remote write endpoint](/manage-data/data-store/data-streams/tsds-ingest-prometheus-remote-write.md) {applies_to}`stack: ga 9.5+, preview =9.4`
 :   The {{es}} `/_prometheus/api/v1/write` endpoint for self-managed {{stack}}, {{ece}}, and {{eck}}.
 
-[Use {{es}} as a Prometheus data source in Grafana](elasticsearch://reference/query-languages/promql/promql-grafana.md) {applies_to}`stack: ga 9.5+, preview =9.4` {applies_to}`serverless: ga`
+[Use {{es}} as a Prometheus data source in Grafana](elasticsearch://reference/query-languages/promql/promql-grafana.md) {applies_to}`stack: ga serverless, ga 9.5+, preview =9.4`
 :   Point Grafana at {{es}} and keep your existing PromQL dashboards.
 
-[PromQL reference](elasticsearch://reference/query-languages/promql.md) {applies_to}`stack: ga 9.5+, preview =9.4` {applies_to}`serverless: ga`
+[PromQL reference](elasticsearch://reference/query-languages/promql.md) {applies_to}`stack: ga serverless, ga 9.5+, preview =9.4`
 :   Learn how {{es}} evaluates PromQL and which functions and constructs it supports.

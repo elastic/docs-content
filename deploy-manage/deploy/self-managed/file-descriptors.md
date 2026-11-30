@@ -2,7 +2,7 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/file-descriptors.html
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: elasticsearch

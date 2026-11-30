@@ -50,7 +50,7 @@ The schema you choose affects how you ingest, which metric names you query, and 
 | **Ingest using** | EDOT SDKs, any OTLP-compatible client, {{agent}} configured as an OTel Collector | {{agent}} integrations, {{metricbeat}} |
 | **Metric names** | OpenTelemetry semantic conventions (`system.cpu.utilization`) | ECS (`system.cpu.user.pct`) |
 | **Prebuilt dashboards** | OpenTelemetry content packs from the {{kib}} {{integrations}} UI | {{agent}} integration dashboards |
-| {applies_to}`stack: ga 9.5+, preview =9.4` {applies_to}`serverless: ga` **PromQL support** | Yes | Yes, when the integration stores data as a time series data stream (TSDS) |
+| {applies_to}`stack: ga serverless, ga 9.5+, preview =9.4` **PromQL support** | Yes | Yes, when the integration stores data as a time series data stream (TSDS) |
 | **Recommended for** | Default | Existing ECS integrations, dashboards, and alerts |
 
 Prometheus remote write isn't in the table because it isn't a schema you choose: metrics ingested that way always keep their Prometheus names.

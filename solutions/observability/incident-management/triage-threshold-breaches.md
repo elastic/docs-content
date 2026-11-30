@@ -3,6 +3,10 @@ navigation_title: Threshold breaches
 mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/triage-threshold-breaches.html
   - https://www.elastic.co/guide/en/serverless/current/observability-triage-threshold-breaches.html
+applies_to:
+  stack:
+    version: '<9.0+, serverless'
+    project: observability
 products:
   - id: observability
   - id: cloud-serverless

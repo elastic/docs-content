@@ -4,8 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-request-elasticsearch-endpoint.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-services.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---

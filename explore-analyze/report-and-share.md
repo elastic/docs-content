@@ -2,8 +2,7 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/reporting-getting-started.html
 applies_to:
-  stack: ga
-  serverless: ga
+  stack:
 products:
   - id: kibana
 ---
@@ -37,11 +36,23 @@ To be able to share objects or generate reports, you must have a role that allow
 
 You can share direct links to saved Discover sessions, dashboards, and visualizations. To do that, look for the {icon}`share` **Share** icon.
 
-{applies_to}`stack: ga 9.1` When applicable, you can choose to share the object using a relative or an absolute time range:
+{applies_to}`stack: serverless, 9.1+` When applicable, you can choose to share the object using a relative or an absolute time range:
 * **Relative time range**: The link shows current data. For example, if you share a "Last 7 days" view, users will see the most recent 7 days when they open the link.
-* **Absolute time range** (default): The link shows a fixed time period. For example, if you share a "Last 7 days" view on January 7, 2025, the link will always show that exact week of January 1-7, 2025, regardless of when users open the link.
+* **Absolute time range**: The link shows a fixed time period. For example, if you share a "Last 7 days" view on January 7, 2025, the link will always show that exact week of January 1-7, 2025, regardless of when users open the link.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To copy a link that reopens a specific document in **Discover**, refer to [Share a link to a document](discover/copy-and-share-documents.md#share-a-document-link).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: serverless, 9.2+
+If you're using a relative time range, turn on **Use absolute time range** to share a fixed period.
+:::
+
+:::{applies-item} stack: =9.1
+The link uses an absolute time range by default.
+:::
+::::
+
+{applies_to}`stack: serverless, 9.6+` To copy a link that reopens a specific document in **Discover**, refer to [Share a link to a document](discover/copy-and-share-documents.md#share-a-document-link).
 
 ::::{tip}
 When sharing an object with unsaved changes, you get a temporary link that might break in the future, for example in case of upgrade. Save the object to get a permanent link instead.
@@ -50,7 +61,7 @@ When sharing an object with unsaved changes, you get a temporary link that might
 
 To access the object shared with the link, users need to authenticate.
 
-Anonymous users can also access the link if you have configured [Anonymous authentication](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-authentication.md#anonymous-authentication) and your anonymous service account has privileges to access what you want to share.
+{applies_to}`stack: <9.0+, unavailable serverless` Anonymous users can also access the link if you have configured [Anonymous authentication](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-authentication.md#anonymous-authentication) and your anonymous service account has privileges to access what you want to share.
 
 
 ## Export as a file [manually-generate-reports]
@@ -67,8 +78,8 @@ Create and download PDF, PNG, or CSV reports of Discover sessions, dashboards, v
 * **CSV download** — Generate and download CSV files of Lens visualizations.
 * **Download as JSON** {applies_to}`serverless: unavailable` — Generate and download JSON files of **Canvas** workpads.
 * **Export JSON**
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+, preview 9.4-9.5` For a dashboard, export the JSON source in a format that the dashboards API can consume. Refer to [Export as dashboards API-compatible JSON](dashboards/sharing.md#export-dashboard-json).
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` For a Discover session, export the definition as JSON, not the query results, to inspect its definition or to use that JSON as the starting point for managing the session as code. This export copies or downloads the JSON from the open session. It does not queue a report. Refer to [Export a Discover session as JSON](discover/export-discover-session.md#export-discover-session-json).
+    * {applies_to}`stack: ga serverless, ga 9.6+, preview 9.4-9.5` For a dashboard, export the JSON source in a format that the dashboards API can consume. Refer to [Export as dashboards API-compatible JSON](dashboards/sharing.md#export-dashboard-json).
+    * {applies_to}`stack: serverless, 9.6+` For a Discover session, export the definition as JSON, not the query results, to inspect its definition or to use that JSON as the starting point for managing the session as code. This export copies or downloads the JSON from the open session. It does not queue a report. Refer to [Export a Discover session as JSON](discover/export-discover-session.md#export-discover-session-json).
 
 :::{tip}
 Several applications let you [schedule exports](report-and-share/automating-report-generation.md#schedule-report-generation).
@@ -80,22 +91,24 @@ Several applications let you [schedule exports](report-and-share/automating-repo
     ::::{applies-switch}
     :display: list
 
-    :::{applies-item} stack: ga 9.1+
+    :::{applies-item} stack: serverless, 9.1+
     In the application menu, select {icon}`download` **Export**, then select a file type.
     :::
 
-    :::{applies-item} stack: ga =9.0
+    :::{applies-item} stack: =9.0
     In the application menu, select **Share** → **Export** tab, then select a file type.
     :::
     ::::
 
-    In **Canvas**, select **Share** in the workpad toolbar, then **PDF reports** or **Download as JSON**.
+    {applies_to}`stack: <9.0+, unavailable serverless` In **Canvas**, select **Share** in the workpad toolbar, then **PDF reports** or **Download as JSON**.
 
     In **Discover**, look for the CSV export action in the actions available in the application menu. Depending on your version, this action can be called **Export** → **CSV**, **Export tab results** → **CSV**, or **Export** → **Tab results as CSV**, and can be nested under {icon}`ellipsis` **More** or {icon}`share` **Share**.
 
     Some export formats have specific considerations:
 
     :::{dropdown} PDF
+    :applies_to: stack: <9.0+, unavailable serverless
+
     * When a dashboard report includes a data table or Discover session, the PDF includes only the visible data.
     * For dashboard PDFs, turn on **Print format** (or **Optimize for printing**, depending on your {{stack}} version) to get a printer-friendly report that uses multiple A4 portrait pages and shows at most two visualizations per page. Use it for reports that you want to print or share, and for dashboards that are too tall or too wide for a standard PDF. If a dashboard is more than 16000 pixels tall or 14400 pixels wide, {{kib}} fails the report and suggests print format in the error message. The option appears in the export flyout and, when you [schedule exports](report-and-share/automating-report-generation.md#schedule-report-generation), in the schedule form.
     * For workpad PDFs, select **Full page layout** to create PDFs without the margins that surround the workpad.
@@ -103,7 +116,7 @@ Several applications let you [schedule exports](report-and-share/automating-repo
     :::
 
     :::{dropdown} CSV
-    * {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` When you export a Discover session whose {{esql}} query references a [variable control](/explore-analyze/discover/esql-variable-controls.md), the report uses the values currently selected in the controls. In earlier versions, these exports failed with an unknown query parameter error.
+    * {applies_to}`stack: serverless, 9.5+` When you export a Discover session whose {{esql}} query references a [variable control](/explore-analyze/discover/esql-variable-controls.md), the report uses the values currently selected in the controls. In earlier versions, these exports failed with an unknown query parameter error.
     * Certain [limitations apply](#csv-limitations).
     :::
 
@@ -112,7 +125,7 @@ Several applications let you [schedule exports](report-and-share/automating-repo
     ::::{note}
     To generate reports without exporting them by hand, use one of these methods:
 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+, preview 9.1-9.2` Schedule a recurring task in {{kib}} that generates reports on a repeating basis. Refer to [Automatically generate reports](report-and-share/automating-report-generation.md) to learn more.
+    * {applies_to}`stack: serverless, ga 9.3+, preview 9.1-9.2` Schedule a recurring task in {{kib}} that generates reports on a repeating basis. Refer to [Automatically generate reports](report-and-share/automating-report-generation.md) to learn more.
     * {applies_to}`serverless: unavailable` To generate the report from outside of {{kib}}, use the POST URL, then submit an HTTP `POST` request using a script.
     * {applies_to}`serverless: unavailable` Trigger reports from [{{watcher}}](report-and-share/automating-report-generation.md#use-watcher).
     ::::
@@ -120,6 +133,8 @@ Several applications let you [schedule exports](report-and-share/automating-repo
 Go to the **Reporting** page to access all of your reports. To find the page, navigate to **Stack Management** → **Alerts and Insights** → **Reporting** in the main menu, or use the [global search field](find-and-organize/find-apps-and-objects.md).
 
 ::::{note}
+:applies_to: { stack: { version: '<9.0+, unavailable serverless', deployment: 'ech, self' } }
+
 In self-managed installations and {{ech}} deployments, reports are stored in {{es}} and managed by the `kibana-reporting` {{ilm}} ({{ilm-init}}) policy. By default, the policy stores reports forever. To learn more about {{ilm-init}} policies, refer to the {{es}} [{{ilm-init}} documentation](/manage-data/lifecycle/index-lifecycle-management.md).
 ::::
 
@@ -184,6 +199,7 @@ serverless: unavailable
 
 ::::{note}
 :name: reporting-on-cloud-resource-requirements
+:applies_to: { stack: { version: '<9.0+', deployment: ech } }
 
 For {{ech}} deployments, {{kib}} instances require a minimum of 2 GB RAM to generate PDF or PNG reports. For large dashboards or dashboards showing panels with complex queries, we recommend a minimum of 4 GB RAM.
 
@@ -194,8 +210,7 @@ To change {{kib}} sizing, [edit the deployment](https://cloud.elastic.co?page=do
 
 ### Share workpads on a website [add-workpad-website]
 ```{applies_to}
-stack: beta
-serverless: unavailable
+stack: beta <9.0+
 ```
 
 Create and securely share static **Canvas** workpads on a website. To customize the behavior of the workpad on your website, you can choose to autoplay the pages or hide the workpad toolbar.
@@ -215,10 +230,6 @@ Create and securely share static **Canvas** workpads on a website. To customize 
 
 
 ### Embed code [embed-code]
-```{applies_to}
-stack: ga
-serverless: unavailable
-```
 
 Display your dashboards on an internal company website or personal web page with an iframe. To embed other {{kib}} objects, manually create the HTML code.
 

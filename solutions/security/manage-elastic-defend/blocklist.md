@@ -56,7 +56,7 @@ To add a blocklist entry:
     2. `Field`: Select a field to identify the application being blocked:
 
         * `Hash`: The MD5, SHA-1, or SHA-256 hash value of the application’s executable.
-        * {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` `File name`: The name of the application’s executable, without its directory path (for example, `setup.exe`).
+        * {applies_to}`stack: ga serverless, ga 9.6+` `File name`: The name of the application’s executable, without its directory path (for example, `setup.exe`).
         * `Path`: The full file path of the application’s executable.
         * `Signature`: (Windows only) The name of the application’s digital signer.
 
@@ -68,7 +68,7 @@ To add a blocklist entry:
 
         * `is one of`: Matches any of the values you enter. This is the only operator available for `Hash` conditions.
         * `is`: Matches one exact value. Available for `Signature` conditions only.
-        * {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` `matches`: Matches one value that can include wildcards, such as `C:\Program Files\*\setup.exe`. This operator is available for `Path` and `File name` conditions only. Available wildcards are `?` (match one character) and `*` (match zero or more characters).
+        * {applies_to}`stack: ga serverless, ga 9.6+` `matches`: Matches one value that can include wildcards, such as `C:\Program Files\*\setup.exe`. This operator is available for `Path` and `File name` conditions only. Available wildcards are `?` (match one character) and `*` (match zero or more characters).
 
             ::::{note}
             Blocklist entries don’t require escaping special characters. Enter paths and file names exactly as they appear on the host (for example, `C:\Windows\explorer.exe`).

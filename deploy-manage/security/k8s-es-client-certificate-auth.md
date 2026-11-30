@@ -1,7 +1,7 @@
 ---
 navigation_title: Elasticsearch client certificate authentication
 applies_to:
-  deployment:
+  orchestration:
     eck: ga 3.4
 products:
   - id: cloud-kubernetes
@@ -106,7 +106,7 @@ spec:
 ### APM Server [k8s-apm-custom-client-cert]
 
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5+
 ```
 
@@ -128,7 +128,7 @@ spec:
 ### Beats [k8s-beats-custom-client-cert]
 
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5+
 ```
 
@@ -150,7 +150,7 @@ spec:
 ### Enterprise Search [k8s-ent-search-custom-client-cert]
 
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5+
 ```
 
@@ -178,7 +178,7 @@ A bug in Enterprise Search's JRuby runtime can cause startup failures with some 
 ### Elastic Maps Server [k8s-maps-custom-client-cert]
 
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5+
 ```
 
@@ -200,7 +200,7 @@ spec:
 ### Logstash [k8s-logstash-custom-client-cert]
 
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5+
 ```
 
@@ -229,7 +229,7 @@ spec:
 ### Elastic Agent [k8s-agent-custom-client-cert]
 
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5+
 ```
 
@@ -253,7 +253,7 @@ For Fleet-managed {{agents}}, {{fleet-server}} automatically propagates the clie
 ### Fleet Server [k8s-fleet-server-es-custom-client-cert]
 
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5+
 ```
 

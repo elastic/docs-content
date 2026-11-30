@@ -19,8 +19,8 @@ products:
 ## Install integration assets [install-integration-assets]
 
 1. In {{kib}}, find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). On the **Browse integrations** tab, search for and select an integration. You can select a category to narrow your search.
-2. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If the integration is part of a collection, select the collection tile, then select the integration in the flyout.
-3. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If the **Add <integration>** page opens, select **View documentation** in the **New to this integration?** panel, then select **Integration details**.
+2. {applies_to}`stack: ga serverless, ga 9.6+` If the integration is part of a collection, select the collection tile, then select the integration in the flyout.
+3. {applies_to}`stack: ga serverless, ga 9.6+` If the **Add <integration>** page opens, select **View documentation** in the **New to this integration?** panel, then select **Integration details**.
 4. Select the **Settings** tab.
 5. Select **Install <integration>** to set up the {{kib}} and {{es}} assets. In the confirmation dialog, select **Install <integration>**.
 

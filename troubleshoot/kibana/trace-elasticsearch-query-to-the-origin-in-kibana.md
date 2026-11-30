@@ -3,11 +3,9 @@ navigation_title: Trace {{es}} query
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/kibana-troubleshooting-trace-query.html
 applies_to:
-  deployment:
-    ess: all
-    ece: all
-    self: all
-    eck: all
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ech, ece, eck, self
 products:
   - id: kibana
 ---

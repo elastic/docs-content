@@ -20,13 +20,13 @@ Elastic Workflows and {{agent-builder}} combine deterministic automation with co
 
 {{agent-builder}} and workflows work together in the following ways:
 
-* **Create workflows from Agent Chat**: {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Create and edit workflows by describing what you want [in plain language](/explore-analyze/workflows/authoring-techniques/use-natural-language.md). {{kib}} generates and updates the workflow YAML for you, so you can quickly build without memorizing step types or Liquid syntax. 
+* **Create workflows from Agent Chat**: {applies_to}`stack: ga serverless, ga 9.5+` Create and edit workflows by describing what you want [in plain language](/explore-analyze/workflows/authoring-techniques/use-natural-language.md). {{kib}} generates and updates the workflow YAML for you, so you can quickly build without memorizing step types or Liquid syntax.
 * **Use workflows from agents:**
-    * {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview` Trigger an existing workflow from a conversation with a [workflow tool](./tools/workflow-tools.md).
-    * {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Assign [pre-execution workflows](#pre-execution-workflows) that run before the agent starts reasoning.
-    * {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Assign [post-execution workflows](#post-execution-workflows) that run after the agent finishes responding.
-* **Use agents from workflows:** Invoke an agent from a workflow with the [`ai.agent` step](#use-ai-agent-workflow-step). To add context to a conversation without triggering an agent response, use the [conversation steps](#add-conversation-context-workflow) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`. To manage a conversation's attachments and metadata, use the [attachment and metadata steps](#manage-conversation-attachments-metadata-workflow) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`. For advanced API operations, use the [`kibana.request` step](#use-kibana-request-workflow-step).
-* **React to conversation activity:** {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` Run a workflow when an attachment is added, updated, or deleted, or when conversation metadata changes. For supported conversation templates, you can also run a workflow when a conversation gets new messages or other changes. Refer to [{{agent-builder}} triggers](/explore-analyze/workflows/triggers/event-driven-triggers.md#agent-builder-triggers).
+    * {applies_to}`stack: preview serverless, preview 9.3+` Trigger an existing workflow from a conversation with a [workflow tool](./tools/workflow-tools.md).
+    * {applies_to}`stack: ga serverless, ga 9.4+` Assign [pre-execution workflows](#pre-execution-workflows) that run before the agent starts reasoning.
+    * {applies_to}`stack: ga serverless, ga 9.6+` Assign [post-execution workflows](#post-execution-workflows) that run after the agent finishes responding.
+* **Use agents from workflows:** Invoke an agent from a workflow with the [`ai.agent` step](#use-ai-agent-workflow-step). To add context to a conversation without triggering an agent response, use the [conversation steps](#add-conversation-context-workflow) {applies_to}`stack: ga serverless, ga 9.6+`. To manage a conversation's attachments and metadata, use the [attachment and metadata steps](#manage-conversation-attachments-metadata-workflow) {applies_to}`stack: ga serverless, ga 9.6+`. For advanced API operations, use the [`kibana.request` step](#use-kibana-request-workflow-step).
+* **React to conversation activity:** {applies_to}`stack: preview serverless, preview 9.6+` Run a workflow when an attachment is added, updated, or deleted, or when conversation metadata changes. For supported conversation templates, you can also run a workflow when a conversation gets new messages or other changes. Refer to [{{agent-builder}} triggers](/explore-analyze/workflows/triggers/event-driven-triggers.md#agent-builder-triggers).
 
 ## Prerequisites [prerequisites]
 
@@ -149,7 +149,7 @@ Starting in 9.6, {{agent-builder}} also sends `conversation_id`. Before you upgr
 
 ### Workflow outputs [pre-execution-workflow-outputs]
 
-{{agent-builder}} reads the output of the last top-level step that ran, including a top-level step with an `if` condition. It doesn't merge outputs from multiple steps or loops. To return output fields reliably, end the workflow with a top-level [`data.set`](/explore-analyze/workflows/steps/data.md#data-set) step or a top-level [`workflow.output`](/explore-analyze/workflows/steps/composition.md#workflow-output) step {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`.
+{{agent-builder}} reads the output of the last top-level step that ran, including a top-level step with an `if` condition. It doesn't merge outputs from multiple steps or loops. To return output fields reliably, end the workflow with a top-level [`data.set`](/explore-analyze/workflows/steps/data.md#data-set) step or a top-level [`workflow.output`](/explore-analyze/workflows/steps/composition.md#workflow-output) step {applies_to}`stack: preview serverless, preview 9.4+`.
 
 The output can include these fields:
 
@@ -471,9 +471,9 @@ Set `agent-id` and other configuration keys at the top level of the step. Set in
 | `connector-id` | Top level | string | No | The Generative AI connector to use for model routing. Mutually exclusive with `inference-id`. Generative AI connectors are deprecated, so use `inference-id` for new workflows. |
 | `inference-id` | Top level | string | No | The {{infer}} endpoint ID to use for model routing. Mutually exclusive with `connector-id`. |
 | `create-conversation` | Top level | boolean | No | When `true`, persists the conversation so that follow-up steps or later requests can continue it. |
-| `public-conversation` {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | Top level | boolean | No | When `true`, makes the conversation this step creates public. Any user who can access the agent can read and continue the conversation and see it in their conversation list. Only applies when `create-conversation` is `true`. Defaults to `false` (private). Refer to [Conversation access control](/explore-analyze/ai-features/agent-builder/permissions.md#conversation-access-control). |
-| `ephemeral` {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | Top level | boolean | No | When `true`, the agent reads the conversation set in `conversation_id` but doesn't change it. Has no effect without `conversation_id`. Defaults to `false`. Can't be combined with `create-conversation: true`. Refer to [Example: Summarize a conversation without changing it](/explore-analyze/workflows/steps/ai-steps.md#ai-agent-ephemeral). |
-| `reasoning-level` {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` | Top level | string | No | How much reasoning the agent's model does before it responds, from `none` to `xhigh`. If omitted, the step uses the agent's default level, if it has one. Refer to [Reasoning level](/explore-analyze/workflows/steps/ai-steps.md#ai-reasoning-level). |
+| `public-conversation` {applies_to}`stack: ga serverless, ga 9.6+` | Top level | boolean | No | When `true`, makes the conversation this step creates public. Any user who can access the agent can read and continue the conversation and see it in their conversation list. Only applies when `create-conversation` is `true`. Defaults to `false` (private). Refer to [Conversation access control](/explore-analyze/ai-features/agent-builder/permissions.md#conversation-access-control). |
+| `ephemeral` {applies_to}`stack: ga serverless, ga 9.6+` | Top level | boolean | No | When `true`, the agent reads the conversation set in `conversation_id` but doesn't change it. Has no effect without `conversation_id`. Defaults to `false`. Can't be combined with `create-conversation: true`. Refer to [Example: Summarize a conversation without changing it](/explore-analyze/workflows/steps/ai-steps.md#ai-agent-ephemeral). |
+| `reasoning-level` {applies_to}`stack: preview serverless, preview 9.6+` | Top level | string | No | How much reasoning the agent's model does before it responds, from `none` to `xhigh`. If omitted, the step uses the agent's default level, if it has one. Refer to [Reasoning level](/explore-analyze/workflows/steps/ai-steps.md#ai-reasoning-level). |
 | `message` | `with` | string | Yes | The natural language prompt to send to the agent. Can include template variables to reference data from previous steps. |
 | `schema` | `with` | object | No | A JSON Schema object that defines the structure of the expected response. When provided, the agent returns structured data matching the schema instead of free-text. |
 | `conversation_id` | `with` | string | No | Continue an existing conversation by ID. |
@@ -492,7 +492,7 @@ A workflow can add events, such as notes, and user messages to an {{agent-builde
 
 Use these steps:
 
-- [`ai.conversation.create`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-create): Create a conversation and get its ID. To apply a built-in [conversation template](/explore-analyze/ai-features/agent-builder/chat.md#conversation-templates), set `template_id`. {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview`
+- [`ai.conversation.create`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-create): Create a conversation and get its ID. To apply a built-in [conversation template](/explore-analyze/ai-features/agent-builder/chat.md#conversation-templates), set `template_id`. {applies_to}`stack: preview serverless, preview 9.6+`
 - [`ai.conversation.add_event`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-add-event): Add an event, such as a note.
 - [`ai.conversation.add_user_message`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-add-user-message): Add a user message.
 
@@ -506,7 +506,7 @@ serverless: ga
 Workflows can read and update the attachments and metadata of {{agent-builder}} conversations:
 
 - **Attachments** are content, such as a runbook or a dashboard, that the agent can use as context. For example, a workflow can add a runbook to a conversation that an `ai.agent` step created.
-- **Metadata** is a set of structured fields, such as `status` and `severity`, that track the state of a conversation. For example, a workflow can mark an investigation as closed. Only conversations created from a template have metadata. To create one from a workflow, use [`ai.conversation.create`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-create) {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview`.
+- **Metadata** is a set of structured fields, such as `status` and `severity`, that track the state of a conversation. For example, a workflow can mark an investigation as closed. Only conversations created from a template have metadata. To create one from a workflow, use [`ai.conversation.create`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-create) {applies_to}`stack: preview serverless, preview 9.6+`.
 
 Use these steps:
 
@@ -524,7 +524,7 @@ Use the generic `kibana.request` step to interact with {{agent-builder}} APIs pr
 :::{dropdown} Example: List available agents
 This step retrieves a list of the agents available in {{agent-builder}}.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The list doesn't include [hidden agents](agent-builder-agents.md#hidden-agents). To include them, add `?include_hidden=true` to the `path`.
+{applies_to}`stack: ga serverless, ga 9.6+` The list doesn't include [hidden agents](agent-builder-agents.md#hidden-agents). To include them, add `?include_hidden=true` to the `path`.
 
 ```yaml
 name: list_agents

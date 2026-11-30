@@ -4,8 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-configure-hosts-rhel-centos-cloud.html
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-configure-hosts-rhel-centos-onprem.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---
@@ -26,11 +26,11 @@ Red Hat Enterprise Linux 8, 9, and 10, along with Rocky Linux 8 and 9, run {{ece
     * RHEL 8 and Rocky Linux 8: Podman 4 with CNI
     * RHEL 9: Podman 4 or Podman 5 with CNI
     * Rocky Linux 9: Podman 5 with CNI
-    * {applies_to}`ece: ga 4.2` RHEL 10: Podman 5 with Netavark
+    * {applies_to}`orchestration: { ece: 'ga 4.2' }` RHEL 10: Podman 5 with Netavark
 
 * Verify that required traffic is allowed. Check the [Networking prerequisites](ece-networking-prereq.md) for a list of ports that need to be open. The technical configuration depends on the underlying infrastructure. For example, for AWS, allowing traffic between hosts is implemented using security groups.
 
-* {applies_to}`ece: ga 4.2` If you need IPv6 egress from ECE containers, ensure the host has working dual-stack (IPv4 and IPv6) connectivity, and complete the optional Podman dual-stack steps [later in this guide](#ece-rhel-ipv6-egress).
+* {applies_to}`orchestration: { ece: 'ga 4.2' }` If you need IPv6 egress from ECE containers, ensure the host has working dual-stack (IPv4 and IPv6) connectivity, and complete the optional Podman dual-stack steps [later in this guide](#ece-rhel-ipv6-egress).
 
 ::::{include} /deploy-manage/deploy/_snippets/ece-supported-combinations.md
 ::::
@@ -82,7 +82,7 @@ Red Hat Enterprise Linux 8, 9, and 10, along with Rocky Linux 8 and 9, run {{ece
 4. Install Podman:
 
     ::::{note}
-    :applies_to: ece: ga 4.2
+    :applies_to: { orchestration: { ece: 'ga 4.2' } }
     RHEL 10 supports Podman 5 only. Use the Podman 5 steps in this section. Podman 4 is not a supported combination on RHEL 10.
     ::::
 
@@ -165,7 +165,7 @@ Red Hat Enterprise Linux 8, 9, and 10, along with Rocky Linux 8 and 9, run {{ece
             [...]
             ```
 
-    * {applies_to}`ece: ga 4.2` For RHEL 10: Keep the default Netavark backend. Do not install `containernetworking-plugins` and do not set `network_backend=cni`.
+    * {applies_to}`orchestration: { ece: 'ga 4.2' }` For RHEL 10: Keep the default Netavark backend. Do not install `containernetworking-plugins` and do not set `network_backend=cni`.
 
         1. If the `/etc/containers/containers.conf` file does not exist, copy the `/usr/share/containers/containers.conf` file to the `/etc/containers/` directory (for example, using `cp /usr/share/containers/containers.conf /etc/containers/`).
         2. If the file contains a `network_backend` setting (for example a leftover `cni` pin), remove that line so Podman uses the RHEL 10 default (Netavark).
@@ -363,7 +363,7 @@ Red Hat Enterprise Linux 8, 9, and 10, along with Rocky Linux 8 and 9, run {{ece
     4. Set to 1 to prevent the host from swapping too early.
 
     ::::{note}
-    :applies_to: ece: ga 4.2
+    :applies_to: { orchestration: { ece: 'ga 4.2' } }
     If you need IPv6 egress from containers, also add `net.ipv6.conf.all.forwarding=1` to the same `sysctl` configuration.
     ::::
 
@@ -426,7 +426,7 @@ Red Hat Enterprise Linux 8, 9, and 10, along with Rocky Linux 8 and 9, run {{ece
     ::::
 
 
-30. $$$ece-rhel-ipv6-egress$$$ {applies_to}`ece: ga 4.2` Optional: Enable dual-stack networking for IPv6 egress. Complete these steps only if ECE containers must reach IPv6 endpoints. Podman does not support configuring both IPv4 and IPv6 on the built-in default network through `containers.conf`, so create a dual-stack network and set it as the default for new containers.
+30. $$$ece-rhel-ipv6-egress$$$ {applies_to}`orchestration: { ece: 'ga 4.2' }` Optional: Enable dual-stack networking for IPv6 egress. Complete these steps only if ECE containers must reach IPv6 endpoints. Podman does not support configuring both IPv4 and IPv6 on the built-in default network through `containers.conf`, so create a dual-stack network and set it as the default for new containers.
 
     1. Create a dual-stack Podman network:
 
@@ -470,7 +470,7 @@ Red Hat Enterprise Linux 8, 9, and 10, along with Rocky Linux 8 and 9, run {{ece
         sudo systemctl status podman
         ```
 
-    2. {applies_to}`ece: ga 4.2` Optional: If you enabled dual-stack networking for IPv6 egress, verify both the default network configuration and outbound IPv6 connectivity from a container:
+    2. {applies_to}`orchestration: { ece: 'ga 4.2' }` Optional: If you enabled dual-stack networking for IPv6 egress, verify both the default network configuration and outbound IPv6 connectivity from a container:
 
         1. Confirm that the dual-stack network has both subnets:
 

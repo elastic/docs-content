@@ -3,8 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-orchestrating-elastic-stack-applications.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-update-deployment.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---

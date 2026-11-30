@@ -19,7 +19,7 @@ Use the **Errors** page in the Applications UI to identify the errors affecting 
 
 An error appears on the **Errors** page only when the APM agent or OpenTelemetry SDK in your service records it. For example, it records an unhandled exception, or an error that your code reports explicitly. If a request returns an HTTP 5xx status without an exception or a reported error, it doesn't appear on the **Errors** page. To track those failures, use the **Failed transaction rate** chart.
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` The page also lists OpenTelemetry exception logs that aren't recorded as APM errors. These logs aren't grouped and aren't included in the error charts. To learn why and how to review them, refer to [Review exceptions from OpenTelemetry logs](#apm-errors-from-logs).
+{applies_to}`stack: ga serverless, ga 9.5+` The page also lists OpenTelemetry exception logs that aren't recorded as APM errors. These logs aren't grouped and aren't included in the error charts. To learn why and how to review them, refer to [Review exceptions from OpenTelemetry logs](#apm-errors-from-logs).
 
 ## Investigate error groups [apm-error-groups]
 

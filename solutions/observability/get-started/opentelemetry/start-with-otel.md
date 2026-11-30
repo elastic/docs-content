@@ -146,7 +146,7 @@ Configure your EDOT SDKs and edge {{agent}} instances to use the OTLP exporter. 
   * Any OTel-compatible Collector
 * **Centrally managed log processing**: Elastic doesn't provide curated, centralized {{es}} ingest pipelines for OTel-native data. Process logs in the Collector instead, or define your own ingest pipeline. For dotted field names in user-defined pipelines, you can:
   * Use the [dot expander processor](elasticsearch://reference/enrich-processor/dot-expand-processor.md)
-  * {applies_to}`stack: ga 9.2+` {applies_to}`serverless: ga` Set `field_access_pattern` to [`flexible`](/manage-data/ingest/transform-enrich/ingest-pipelines.md#access-source-pattern-flexible)
+  * {applies_to}`stack: ga serverless, ga 9.2+` Set `field_access_pattern` to [`flexible`](/manage-data/ingest/transform-enrich/ingest-pipelines.md#access-source-pattern-flexible)
 
 Refer to [Limitations of {{edot}}](opentelemetry://reference/compatibility/limitations.md) for the full list.
 
@@ -165,7 +165,7 @@ If data is missing, refer to [Troubleshoot {{edot}}](/troubleshoot/ingest/opente
 * Explore [OpenTelemetry use cases](/solutions/observability/get-started/opentelemetry/use-cases/index.md) for Kubernetes and LLM observability.
 * Learn about [{{edot}} compared to the upstream OpenTelemetry distributions](opentelemetry://reference/compatibility/edot-vs-upstream.md).
 * Review the [{{edot}} feature compatibility matrix](opentelemetry://reference/compatibility/features.md).
-* {applies_to}`stack: preview 9.1+` {applies_to}`serverless: unavailable` Set up [central configuration for EDOT SDKs](opentelemetry://reference/central-configuration.md) to manage SDK settings from {{kib}}.
+* {applies_to}`stack: unavailable serverless, preview 9.1+` Set up [central configuration for EDOT SDKs](opentelemetry://reference/central-configuration.md) to manage SDK settings from {{kib}}.
 * Read about [data streams and the OTel-native data format](opentelemetry://reference/compatibility/data-streams.md) if you plan to write custom queries or build dashboards.
 
 ## Related pages [start-with-otel-related]

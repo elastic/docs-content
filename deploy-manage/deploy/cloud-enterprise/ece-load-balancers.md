@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-load-balancers.html
 applies_to:
-  deployment:
-    ece: ga all
+  orchestration:
+    ece: ga
 products:
   - id: cloud-enterprise
 ---
@@ -27,7 +27,7 @@ Use the following recommendations when configuring your load balancer:
 * **Load balancing algorithm**: Select an algorithm that distributes traffic evenly across all proxies, such as round robin or another comparable method. Proxies are constantly updated with internal routing information on how to direct requests to clusters on allocators hosting their nodes across zones. Proxies prefer cluster nodes in their local zone and route requests primarily to nodes in their own zone. 
 * **Network**: Use a network that is fast enough from a latency and throughput perspective to be considered local for the {{es}} clustering requirement. There shouldn't be a major advantage in "preferring local" from a load balancer perspective (rather than a proxy perspective), and it might lead to potential hot spotting on specific proxies, so it should be avoided.
 * **TCP timeout**: Use the default (or required) TCP timeout value from the cloud provider. Do not set a custom timeout on the load balancer.
-* **Dual-stack** {applies_to}`ece: ga 4.2` : If IPv6 clients must reach your deployments or the Cloud UI, the load balancer must accept IPv4 and IPv6. Refer to [IPv6 support](./ece-ipv6-support.md) for more information.
+* **Dual-stack** {applies_to}`orchestration: { ece: 'ga 4.2' }` : If IPv6 clients must reach your deployments or the Cloud UI, the load balancer must accept IPv4 and IPv6. Refer to [IPv6 support](./ece-ipv6-support.md) for more information.
 
 ## Port and mode configuration [ece-load-balancer-ports]
 
@@ -35,7 +35,7 @@ The following table describes the supported load balancer modes for each type of
 
 | Ports | Traffic type | Supported modes | Client IP mechanism | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| 9200/9243 | {{es}} HTTP | HTTP (L7) or TCP (L4) | • `X-Forwarded-For` (L7)<br><br>• Proxy Protocol v2 (L4) {applies_to}`ece: ga 4.2`<br><br>• Direct source IP preservation (L4) | At least one mechanism is required for IP filtering and client IP logging |
+| 9200/9243 | {{es}} HTTP | HTTP (L7) or TCP (L4) | • `X-Forwarded-For` (L7)<br><br>• Proxy Protocol v2 (L4) {applies_to}`orchestration: { ece: 'ga 4.2' }`<br><br>• Direct source IP preservation (L4) | At least one mechanism is required for IP filtering and client IP logging |
 | 9300/9343 | Transport client | TCP (L4) | Proxy Protocol v2 | Enable proxy protocol on the LB |
 | 9400 | CCS/CCR (TLS auth) | TCP (L4) | — | Do **not** enable proxy protocol |
 | 9443 | CCS/CCR (API key auth) | HTTP (L7) | `X-Forwarded-For` | Must send HTTP/1.1 traffic |

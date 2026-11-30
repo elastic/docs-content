@@ -2,8 +2,9 @@
 navigation_title: Self-managed
 description: Before following the quickstart guides to set up your Elastic OpenTelemetry deployment, make sure to install your self-managed Elastic Stack.
 applies_to:
-  deployment:
-    self: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: self
 products:
   - id: observability
   - id: edot-collector

@@ -2,23 +2,31 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/synthetics-role-read.html
 applies_to:
-  stack: ga
+  stack:
+    version: 'ga serverless, ga <9.0+'
+    project: observability
 products:
   - id: observability
 ---
 
 # Reader role [synthetics-role-read]
 
-For users who need to view and create visualizations that access Synthetics data, provide read access. You can grant two types of read access:
+For users who need to view and create visualizations that access Synthetics data, provide read access. On {{stack}}, you can grant two types of read access:
 
 * **General read access**: For most users, you can use [General read access](#synthetics-read-privileges-general), which grants read access to all {{kib}} apps and requires little configuration.
 * **Limited read access**: If you want to limit read access to the {{synthetics-app}} only, you can use [Limited read access](#synthetics-read-privileges-limited), which requires additional configuration.
 
 ## General read access [synthetics-read-privileges-general]
+```{applies_to}
+stack: 'ga <9.0+, unavailable serverless'
+```
 
 For users who only need to view results in {{kib}}, use the `viewer` [built-in role](elasticsearch://reference/elasticsearch/roles.md).
 
 ## Limited read access [synthetics-read-privileges-limited]
+```{applies_to}
+stack: 'ga <9.0+, unavailable serverless'
+```
 
 If you want to limit read access to the {{synthetics-app}} only, do *not* use the `viewer` [built-in role](elasticsearch://reference/elasticsearch/roles.md).
 
@@ -30,7 +38,7 @@ Instead, you can create a reader role, called something like `synthetics_reader_
 | [Index](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices) | `.alerts-observability.uptime.alerts-*`: `read` | Read-only access to synthetics alert indices. |
 | [Observability {{kib}} privileges](/solutions/observability/get-started/observability-kibana-privileges.md) | `Synthetics and Uptime`: `read` | Access to the {{synthetics-app}} in {{kib}}. |
 
-### Allow running tests and managing alert rules [synthetics-read-sub-feature-privileges]
+## Allow running tests and managing alert rules [synthetics-read-sub-feature-privileges]
 ```{applies_to}
 stack: ga 9.4+
 serverless: ga
@@ -47,4 +55,4 @@ In {{stack}}, these sub-feature privileges are available starting with versions 
 
 Under **All**, these checkboxes appear cleared, but **All** already allows running tests and managing rules. You only need these sub-features for roles with **Read**. For the complete list of privileges in this group, refer to [Synthetics and Uptime sub-feature privileges](/solutions/observability/get-started/observability-kibana-privileges.md#synthetics-and-uptime-sub-feature-privileges).
 
-You can't customize built-in roles. To add either privilege for a user who has [general read access](#synthetics-read-privileges-general) through the `viewer` role, assign that user an additional role that grants `Synthetics and Uptime`: `read` with the sub-feature privilege turned on.
+{applies_to}`stack: ga <9.0+, unavailable serverless` You can't customize built-in roles. To add either privilege for a user who has [general read access](#synthetics-read-privileges-general) through the `viewer` role, assign that user an additional role that grants `Synthetics and Uptime`: `read` with the sub-feature privilege turned on.

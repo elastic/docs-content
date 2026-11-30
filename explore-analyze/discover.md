@@ -34,7 +34,7 @@ If you need to find out why something happened, spot a trend, or check that your
 * Query your data in [{{esql}} mode](discover/use-esql.md) or in [classic mode](discover/use-classic-mode.md).
 * [Open Discover from a dashboard panel](dashboards/create-discover-drilldown.md) with a drilldown.
 * Run long queries in the [background](discover/background-search.md).
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.2` Keep [several explorations open side by side](discover/work-with-tabs.md) in tabs.
+* {applies_to}`stack: preview serverless, preview 9.2+` Keep [several explorations open side by side](discover/work-with-tabs.md) in tabs.
 
 **Understand your data**
 
@@ -44,8 +44,8 @@ If you need to find out why something happened, spot a trend, or check that your
 * Find patterns in your log data with [pattern analysis](discover/run-pattern-analysis-discover.md) in classic mode, or with an [{{esql}} query that groups by pattern](discover/inspect-grouped-stats.md).
 * Check [how the values of each field are distributed](discover/show-field-statistics.md) (classic mode only).
 * [Chart a field](discover/visualize-field.md) from the fields list (classic mode only).
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` [Detect change points](discover/detect-change-points.md) in a time series ({{esql}} mode only).
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` [Analyze your data with AI](discover/analyze-discover-data-with-ai.md) ({{esql}} mode only).
+* {applies_to}`stack: ga serverless, ga 9.5+` [Detect change points](discover/detect-change-points.md) in a time series ({{esql}} mode only).
+* {applies_to}`stack: preview serverless, preview 9.5+` [Analyze your data with AI](discover/analyze-discover-data-with-ai.md) ({{esql}} mode only).
 
 **Shape what your queries return and show**
 

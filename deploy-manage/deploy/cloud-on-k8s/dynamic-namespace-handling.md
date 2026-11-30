@@ -1,7 +1,7 @@
 ---
 navigation_title: Dynamic namespace handling
 applies_to:
-  deployment:
+  orchestration:
     eck: ga 3.5
 products:
   - id: cloud-kubernetes

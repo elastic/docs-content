@@ -293,4 +293,4 @@ After you’ve created your SLO, you can monitor it from the *SLOs* page in Obse
 
 * [Create an SLO burn rate rule](/solutions/observability/incident-management/create-an-slo-burn-rate-rule.md)
 * [Triage SLO burn rate breaches](/solutions/observability/incident-management/triage-slo-burn-rate-breaches.md)
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` [Create a composite SLO](/solutions/observability/incident-management/create-a-composite-slo.md)
+* {applies_to}`stack: preview serverless, preview 9.5+` [Create a composite SLO](/solutions/observability/incident-management/create-a-composite-slo.md)

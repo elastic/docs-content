@@ -1,7 +1,6 @@
 ---
 applies_to:
-  stack: ga 9.4+
-  serverless:
+  stack: serverless, 9.0+
 products:
   - id: kibana
 ---
@@ -14,7 +13,7 @@ You can use your own API keys to integrate with third-party model providers like
 {{kib}} provides interfaces for managing external {{infer}} models and endpoints.
 
 :::::{applies-switch}
-::::{applies-item} { stack: ga 9.4+, serverless: ga }
+::::{applies-item} stack: serverless, 9.4+
 Go to the **External {{infer}}** page by using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 
 :::{image} /explore-analyze/images/kibana-inference-external-ui.png
@@ -26,7 +25,7 @@ Go to the **External {{infer}}** page by using the navigation menu or the [globa
 To access **External {{infer}}**, you need the `Inference Endpoints: all` and `Advanced Settings: read` {{kib}} privileges.
 :::
 ::::
-::::{applies-item} stack: ga 9.0-9.3
+::::{applies-item} stack: 9.0-9.3
 Go to the **{{infer-cap}} endpoints** page by using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 
 :::{image} /explore-analyze/images/kibana-inference-endpoints-ui.png
@@ -55,4 +54,4 @@ Alternatively, you can use [{{infer}} APIs]({{es-apis}}group/endpoint-inference)
    For example, [create a JinaAI inference endpoint]({{es-apis}}operation/operation-inference-put-jinaai).
 1. Select **Save** to create the endpoint.
 
-{applies_to}`{ deployment: { self: ga, ece: ga, eck: ga } }` If your model provider uses a TLS certificate signed by a private or internal certificate authority, refer to [Trust a private certificate authority for external {{infer}} endpoints](/explore-analyze/elastic-inference/external-inference-private-ca.md).
+{applies_to}`{ stack: { version: '<9.0+, unavailable serverless', deployment: 'self, ece, eck' } }` If your model provider uses a TLS certificate signed by a private or internal certificate authority, refer to [Trust a private certificate authority for external {{infer}} endpoints](/explore-analyze/elastic-inference/external-inference-private-ca.md).

@@ -1,6 +1,7 @@
 ---
 applies_to:
-  serverless:
+  orchestration:
+    serverless:
 products:
   - id: cloud-serverless
 navigation_title: Serverless FAQ

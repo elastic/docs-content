@@ -1,7 +1,7 @@
 ---
 navigation_title: Pause orchestration
 applies_to:
-  deployment:
+  orchestration:
     eck: ga 3.5
 products:
   - id: cloud-kubernetes
@@ -18,8 +18,8 @@ ECK provides two annotations that affect reconciliation behavior:
 
 | Annotation | Availability | Effect |
 |---|---|---|
-| `eck.k8s.elastic.co/pause-orchestration: "true"` | {applies_to}`eck: ga 3.5+` | Pauses spec-driven changes only. Housekeeping continues. |
-| `eck.k8s.elastic.co/managed: "false"` | {applies_to}`eck: deprecated 3.5+` | Stops all reconciliation entirely. Deprecated in favor of `pause-orchestration`. |
+| `eck.k8s.elastic.co/pause-orchestration: "true"` | {applies_to}`orchestration: { eck: 'ga 3.5+' }` | Pauses spec-driven changes only. Housekeeping continues. |
+| `eck.k8s.elastic.co/managed: "false"` | {applies_to}`orchestration: { eck: 'deprecated 3.5+' }` | Stops all reconciliation entirely. Deprecated in favor of `pause-orchestration`. |
 
 The key difference is that `pause-orchestration` keeps certificate rotation, service reconciliation, user and secret management, and health monitoring running. This avoids cluster degradation during extended maintenance windows. The annotation is supported on all ECK-managed resource types: {{es}}, {{kib}}, {{apm-server}}, Enterprise Search, {{hosted-ems}}, {{ls}}, {{agent}}, {{beats}}, Elastic Package Registry, and AutoOps Agent Policy.
 

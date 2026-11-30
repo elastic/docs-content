@@ -456,7 +456,7 @@ gte(1, 2) // returns false
 gte([1, 2], 2) // returns false
 ```
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` More array comparisons:
+{applies_to}`stack: ga serverless, ga 9.5+` More array comparisons:
 
 ```js
 gte([1, 2], [1, 1]) // returns true
@@ -636,7 +636,7 @@ lte(1, 2) // returns true
 lte([1, 2], [1, 1]) // returns false
 ```
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` More array comparisons:
+{applies_to}`stack: ga serverless, ga 9.5+` More array comparisons:
 
 ```js
 lte([1, 2], 2) // returns true

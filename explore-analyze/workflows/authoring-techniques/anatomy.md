@@ -1,8 +1,7 @@
 ---
 navigation_title: Anatomy of a workflow
 applies_to:
-  stack: ga 9.4+
-  serverless: ga
+  stack: ga serverless, ga 9.4+, preview =9.3
 description: Reference for every top-level field in a workflow YAML definition, what it does, and the execution lifecycle that results.
 products:
   - id: kibana
@@ -320,7 +319,7 @@ When you invoke a workflow — manually, on schedule, or through a trigger — t
 
 | State | Meaning |
 |---|---|
-| `queued` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | The execution is in the concurrency backlog waiting for a slot to open. Distinct from `pending`. Appears in the execution view with a **Queued** status. Refer to [Concurrency control](/explore-analyze/workflows/authoring-techniques/settings.md#workflows-settings-concurrency). |
+| `queued` {applies_to}`stack: ga serverless, ga 9.5+` | The execution is in the concurrency backlog waiting for a slot to open. Distinct from `pending`. Appears in the execution view with a **Queued** status. Refer to [Concurrency control](/explore-analyze/workflows/authoring-techniques/settings.md#workflows-settings-concurrency). |
 | `pending` | The execution is scheduled and waiting to start. |
 | `running` | At least one step is executing. |
 | `waiting` | The workflow has paused on a [`wait`](/explore-analyze/workflows/steps/wait.md) step. Returns to `running` when the timer fires. |

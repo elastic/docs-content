@@ -2,8 +2,9 @@
 navigation_title: Kubernetes
 description: Learn how to set up Elastic Agent and EDOT SDKs in a Kubernetes environment with Elastic Cloud Hosted to collect metrics, logs, and traces using the Managed OTLP Endpoint.
 applies_to:
-  deployment:
-    ech: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ech
 products:
   - id: cloud-hosted
   - id: observability

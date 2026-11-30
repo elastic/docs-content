@@ -24,7 +24,7 @@ products:
 * [View the {{agent}} metrics dashboard](#view-agent-metrics)
 * [Change {{agent}} monitoring settings](#change-agent-monitoring)
 * [Send {{agent}} monitoring data to a remote {{es}} cluster](#external-elasticsearch-monitoring)
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` [Filter agent status changes by policy namespace](#filter-status-changes-by-namespace)
+* {applies_to}`stack: ga serverless, ga 9.6+` [Filter agent status changes by policy namespace](#filter-status-changes-by-namespace)
 * [Use {{agent}} out-of-the-box alert rules](#agent-out-of-the-box-alert-rules)
 * [Enable alerts and ML jobs based on {{fleet}} and {{agent}} status](#fleet-alerting)
 
@@ -314,7 +314,7 @@ The following data streams and fields are available:
     `fleet.agent.count`
     :   A count of agents on the specified version.
 
-`logs-elastic_agent.status_change` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+`
+`logs-elastic_agent.status_change` {applies_to}`stack: ga serverless, ga 9.3+`
 :   This data stream contains agent status changes (for example, `online`, `offline`, `updating`, `unenrolled`) and can be used to produce custom alerts. Some {{agent}} integrations also ship with [alerting rule templates](/reference/fleet/alerting-rule-templates.md) that use this data stream. It contains the following fields:
 
     `@timestamp`
@@ -332,7 +332,7 @@ The following data streams and fields are available:
     `policy_id`
     :   The policy the agent is enrolled in.
 
-    `policy_namespace` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+`
+    `policy_namespace` {applies_to}`stack: ga serverless, ga 9.6+`
     :   The namespace of the agent policy when the status change was recorded, or `default` if the agent has no policy or the policy can't be found. Refer to [Filter agent status changes by policy namespace](#filter-status-changes-by-namespace).
 
     `hostname`

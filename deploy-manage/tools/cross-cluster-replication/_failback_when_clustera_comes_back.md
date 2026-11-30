@@ -3,11 +3,7 @@ navigation_title: Failback when clusterA comes back
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/_failback_when_clustera_comes_back.html
 applies_to:
-  deployment:
-    eck:
-    ess:
-    ece:
-    self:
+  stack: '<9.0+, unavailable serverless'
 products:
   - id: elasticsearch
 ---

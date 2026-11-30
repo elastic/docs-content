@@ -4,7 +4,7 @@ description: Install Elasticsearch on Windows using the .zip archive, and option
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/zip-windows.html
 applies_to:
-  deployment:
+  orchestration:
     self: ga
 products:
   - id: elasticsearch

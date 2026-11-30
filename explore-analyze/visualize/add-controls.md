@@ -55,7 +55,7 @@ To add interactive Options list and Range slider controls, create the controls, 
 3. Choose how to populate the values available in the control:
 
     - **Select a field**: base the control on a [data view](../find-and-organize/data-views.md) field. The control offers the values found in that field.
-    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5` **Write a query**: populate the control with the results of an {{esql}} query. Use this for high-cardinality fields, where listing every value isn't practical, or when you want to filter or otherwise shape the values the control offers.
+    - {applies_to}`stack: ga serverless, ga 9.5+` **Write a query**: populate the control with the results of an {{esql}} query. Use this for high-cardinality fields, where listing every value isn't practical, or when you want to filter or otherwise shape the values the control offers.
 
     :::::{tab-set}
     ::::{tab-item} Select a field
@@ -89,7 +89,7 @@ To add interactive Options list and Range slider controls, create the controls, 
 
 5. Configure how the control looks and behaves. You can give it a clearer label, allow single or multiple selections, adjust how its search matches values, and set whether it [chains with other controls](dashboard-controls.md#controls-chaining). The available settings depend on the control type. For the complete list, refer to [Dashboard control settings](dashboard-control-settings.md).
 6. Select **Save** to add the control to the dashboard. The control appears right away in **Edit** mode, where you can test it and adjust its settings before viewers see it.
-7. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Choose where the control appears. New controls are pinned to the top of the dashboard by default, where they apply to all panels. To move a control into the dashboard body, hover over the control and select **Unpin**. To move it back, select **Pin to dashboard**. Once unpinned, you can move, resize, and arrange the control on the dashboard like any other panel, including placing it inside a [collapsible section](../dashboards/arrange-panels.md#collapsible-sections) to scope it to that section's panels. Placement changes which panels a control filters. For details, refer to [How controls affect the dashboard](dashboard-controls.md#controls-scope).
+7. {applies_to}`stack: ga serverless, ga 9.4+` Choose where the control appears. New controls are pinned to the top of the dashboard by default, where they apply to all panels. To move a control into the dashboard body, hover over the control and select **Unpin**. To move it back, select **Pin to dashboard**. Once unpinned, you can move, resize, and arrange the control on the dashboard like any other panel, including placing it inside a [collapsible section](../dashboards/arrange-panels.md#collapsible-sections) to scope it to that section's panels. Placement changes which panels a control filters. For details, refer to [How controls affect the dashboard](dashboard-controls.md#controls-scope).
 8. Save the dashboard. The control becomes a permanent part of it, and viewers can use it to filter the relevant panels.
 
 :::{note}
@@ -104,12 +104,12 @@ When a dashboard has more than one control, the controls interact:
 After adding a control to your dashboard, you can change its settings, clear its values, move it, adjust its width, or delete it. How you access these actions depends on whether the control is pinned:
 
 - **When pinned**, hover over the control to reveal its action icons.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` **When unpinned**, hover over the control to reveal its action icons, or open its panel menu, which adds standard panel actions such as **Duplicate** and **Copy to dashboard**.
+- {applies_to}`stack: ga serverless, ga 9.4+` **When unpinned**, hover over the control to reveal its action icons, or open its panel menu, which adds standard panel actions such as **Duplicate** and **Copy to dashboard**.
 
 | Action | Description |
 | --- | --- |
 | **Clear** | Clear the selected values without changing the control's settings. Available only when a value is selected. |
-| **Unpin** or **Pin to Dashboard** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` | Move the control between the top of the dashboard and the dashboard body. For details, refer to [Pinned and unpinned controls](dashboard-controls.md#pinned-unpinned-controls). |
+| **Unpin** or **Pin to Dashboard** {applies_to}`stack: ga serverless, ga 9.4+` | Move the control between the top of the dashboard and the dashboard body. For details, refer to [Pinned and unpinned controls](dashboard-controls.md#pinned-unpinned-controls). |
 | **Edit** | Change the control's field, type, query, and other settings in the **Edit control** flyout. For the full list, refer to [Dashboard control settings](dashboard-control-settings.md). |
-| **Display settings** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` | For pinned controls, set the minimum width and whether the control expands to fill the available space. Resize an unpinned control by dragging it, like any other panel. In earlier versions, set the width directly in the control's settings when you add or edit it. |
+| **Display settings** {applies_to}`stack: ga serverless, ga 9.4+` | For pinned controls, set the minimum width and whether the control expands to fill the available space. Resize an unpinned control by dragging it, like any other panel. In earlier versions, set the width directly in the control's settings when you add or edit it. |
 | **Remove** or **Delete** | Delete the control from the dashboard. |

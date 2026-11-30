@@ -41,7 +41,7 @@ For an alphabetical catalog of every step type, refer to the [Step type index](/
 | Look up a case | [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase), [`cases.findCases`](/explore-analyze/workflows/steps/cases.md#cases-findcases), [`cases.getCasesByAlertId`](/explore-analyze/workflows/steps/cases.md#cases-getcasesbyalertid) |
 | Change status, severity, or tags | [`cases.updateCase`](/explore-analyze/workflows/steps/cases.md#cases-updatecase) or the field-specific `set*` steps |
 | Attach alerts or observables | [`cases.addAlerts`](/explore-analyze/workflows/steps/cases.md#cases-addalerts), [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables) |
-| Attach comments, alerts, dashboards, and more | [`cases.addAttachments`](/explore-analyze/workflows/steps/cases.md#cases-addattachments) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` |
+| Attach comments, alerts, dashboards, and more | [`cases.addAttachments`](/explore-analyze/workflows/steps/cases.md#cases-addattachments) {applies_to}`stack: ga serverless, ga 9.5+` |
 | Add a comment | [`cases.addComment`](/explore-analyze/workflows/steps/cases.md#cases-addcomment) |
 | Close the case | [`cases.closeCase`](/explore-analyze/workflows/steps/cases.md#cases-closecase) |
 | Assign or unassign | [`cases.assignCase`](/explore-analyze/workflows/steps/cases.md#cases-assigncase), [`cases.unassignCase`](/explore-analyze/workflows/steps/cases.md#cases-unassigncase) |
@@ -71,7 +71,7 @@ The `kibana.*` case steps (`kibana.createCase`, `kibana.getCase`, `kibana.update
 | Multi-way dispatch on a value | [`switch`](/explore-analyze/workflows/steps/switch.md) |
 | Iterate over an array | [`foreach`](/explore-analyze/workflows/steps/foreach.md) |
 | Loop until a condition is false | [`while`](/explore-analyze/workflows/steps/while.md) |
-| Run independent work at the same time and use the results | [`parallel`](/explore-analyze/workflows/steps/parallel.md) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` |
+| Run independent work at the same time and use the results | [`parallel`](/explore-analyze/workflows/steps/parallel.md) {applies_to}`stack: preview serverless, preview 9.5+` |
 | Fan out to independent executions | [`workflow.executeAsync`](/explore-analyze/workflows/steps/composition.md) |
 | Exit or skip a loop iteration | [`loop.break`](/explore-analyze/workflows/steps/loop-break.md), [`loop.continue`](/explore-analyze/workflows/steps/loop-continue.md) |
 | Small conditional on a single step | Step-level `if:` field. Refer to the [Steps overview](/explore-analyze/workflows/steps.md). |
@@ -82,7 +82,7 @@ The `kibana.*` case steps (`kibana.createCase`, `kibana.getCase`, `kibana.update
 |---|---|
 | Fixed-duration pause | [`wait`](/explore-analyze/workflows/steps/wait.md) |
 | Pause for human input | [`waitForInput`](/explore-analyze/workflows/steps/wait-for-input.md). Refer to [Human-in-the-loop](/explore-analyze/workflows/authoring-techniques/human-in-the-loop.md). |
-| Pause for approve/reject | [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview`. Refer to [Human-in-the-loop](/explore-analyze/workflows/authoring-techniques/human-in-the-loop.md). |
+| Pause for approve/reject | [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview serverless, preview 9.5+`. Refer to [Human-in-the-loop](/explore-analyze/workflows/authoring-techniques/human-in-the-loop.md). |
 
 ### Transform data between steps [workflows-choose-transform]
 
@@ -117,7 +117,7 @@ serverless: ga
 
 | Intent | Step |
 |---|---|
-| Start a conversation without sending a message {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` | [`ai.conversation.create`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-create) |
+| Start a conversation without sending a message {applies_to}`stack: preview serverless, preview 9.6+` | [`ai.conversation.create`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-create) |
 | Add a note or a user message without an agent response | [`ai.conversation.add_event`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-add-event), [`ai.conversation.add_user_message`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-add-user-message) |
 | Give the agent extra context, such as a runbook or a dashboard | [`ai.attachment.add`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-add) |
 | Revise context you already added | [`ai.attachment.update`](/explore-analyze/workflows/steps/ai-steps.md#ai-attachment-update) |

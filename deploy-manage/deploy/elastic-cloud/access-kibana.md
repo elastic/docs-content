@@ -5,8 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-access-kibana.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-enable-kibana2.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
 products:
   - id: cloud-hosted
 ---

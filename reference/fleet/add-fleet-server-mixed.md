@@ -2,10 +2,9 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/add-fleet-server-mixed.html
 applies_to:
-  deployment:
-    ess: ga
-    ece: ga
-  serverless: unavailable
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga ech, ga ece
 products:
   - id: fleet
   - id: elastic-agent

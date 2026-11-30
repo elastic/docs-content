@@ -1,9 +1,9 @@
 ---
 navigation_title: Resilience in ECH and ECE
 applies_to:
-  deployment:
-    ess: all
-    ece: all
+  orchestration:
+    ech:
+    ece:
 products:
   - id: cloud-hosted
   - id: cloud-enterprise

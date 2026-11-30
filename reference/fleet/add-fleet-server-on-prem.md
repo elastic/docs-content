@@ -3,10 +3,9 @@ navigation_title: Deploy on-premises and self-managed
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/add-fleet-server-on-prem.html
 applies_to:
-  deployment:
-    ece: ga
-    self: ga
-  serverless: unavailable
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga ece, ga self
 products:
   - id: fleet
   - id: elastic-agent

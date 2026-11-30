@@ -15,7 +15,7 @@ description: Switch Discover between ES|QL and classic mode, and see what happen
 
 You can switch between the two modes at any time. When you move to {{esql}} mode, **Discover** converts your KQL or Lucene search into an {{esql}} query. When you move back to classic mode, you keep the data you were querying but start with an empty search.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.2` Each tab keeps its own mode, so tabs in the same **Discover** session can use different modes.
+{applies_to}`stack: preview serverless, preview 9.2+` Each tab keeps its own mode, so tabs in the same **Discover** session can use different modes.
 
 ## Before you begin
 
@@ -36,7 +36,7 @@ Discover opens in classic mode.
 :::
 ::::
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` Discover remembers the last query mode you used in your browser. New Discover sessions open in that mode, and a new tab opens in the same mode as the tab you opened it from.
+{applies_to}`stack: ga serverless, ga 9.4+` Discover remembers the last query mode you used in your browser. New Discover sessions open in that mode, and a new tab opens in the same mode as the tab you opened it from.
 
 The switch controls, and {{esql}} as the default mode, depend on the **Enable ES|QL** advanced setting (`enableESQL`), which is on by default. When you open **Discover** from a link or a saved session, it opens in the mode that the link or session uses.
 
@@ -46,8 +46,8 @@ When you switch from classic mode to {{esql}} mode, Discover builds an {{esql}} 
 
 - A KQL query becomes a `WHERE KQL("""<your query text>""")` clause, and a Lucene query becomes a `WHERE QSTR("""<your query text>""")` clause.
 - If the data view uses a time field and has no `@timestamp` field, the query also gets a `WHERE` condition on the time field that uses `?_tstart` and `?_tend`. These parameters hold the start and end of the time range, so the time range keeps applying.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` Active and pinned filters become `WHERE` clauses where possible. Discover leaves out filters that are turned off, and it drops filters that have no {{esql}} equivalent, such as scripted filters. Discover doesn't tell you which filters it dropped.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If the data view has a time field, Discover adds `SORT` on that field so the newest records appear first. The `SORT` comes right after the source command, before any converted `WHERE` conditions, which stay in the query.
+- {applies_to}`stack: ga serverless, ga 9.4+` Active and pinned filters become `WHERE` clauses where possible. Discover leaves out filters that are turned off, and it drops filters that have no {{esql}} equivalent, such as scripted filters. Discover doesn't tell you which filters it dropped.
+- {applies_to}`stack: ga serverless, ga 9.6+` If the data view has a time field, Discover adds `SORT` on that field so the newest records appear first. The `SORT` comes right after the source command, before any converted `WHERE` conditions, which stay in the query.
 - The source command and the row limit depend on your version:
 
   ::::{applies-switch}
@@ -73,11 +73,11 @@ To switch:
 2. Switch from either location:
 
    - {icon}`code` **Query in ES|QL** (**Try ES|QL** in earlier versions) in the application menu.
-   - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` **Switch to ES|QL** in the {icon}`boxes_vertical` contextual menu of the active Discover tab. This affects only that tab.
+   - {applies_to}`stack: ga serverless, ga 9.4+` **Switch to ES|QL** in the {icon}`boxes_vertical` contextual menu of the active Discover tab. This affects only that tab.
 
 **Result:** The tab changes to {{esql}} mode. If a KQL or Lucene query exists, Discover converts it and runs it.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` If the tab hasn't run a search yet, Discover shows recommended queries that you can run as a starting point.
+{applies_to}`stack: preview serverless, preview 9.6+` If the tab hasn't run a search yet, Discover shows recommended queries that you can run as a starting point.
 
 ## Switch to Discover's classic mode [revert-to-classic-mode]
 

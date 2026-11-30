@@ -3,8 +3,8 @@ navigation_title: Migrate from the CCS deployment template
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-migrate-ccs.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
 products:
   - id: cloud-hosted
 ---

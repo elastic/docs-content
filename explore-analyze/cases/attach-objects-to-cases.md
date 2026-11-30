@@ -36,9 +36,9 @@ In {{elastic-sec}}, you can also attach [events](/solutions/security/investigate
 | [Discover sessions](#cases-saved-objects) | Attach a saved Discover session to preserve search context. | Security, Observability, Stack Management | Security, Observability |
 | [Events](/solutions/security/investigate/security-cases.md#cases-add-events) | Attach host, network, or user events from Timeline. | Security | Security |
 | [Indicators](/solutions/security/investigate/indicators-of-compromise.md#attach-indicator-to-case) | Link threat intelligence indicators to document evidence of compromise. | Security | Security |
-| [Timelines](/solutions/security/investigate/security-cases.md#cases-timeline) | Attach a Timeline to preserve investigation context and share it with your team, as a link or a structured, filterable table {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview` | Security | Security |
-| [Entities](/solutions/security/investigate/security-cases.md#cases-add-entities) {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview` | Attach a host, user, or service entity to connect a case to what's under investigation. | Security | Security |
-| [Attacks](/solutions/security/investigate/security-cases.md#cases-add-attacks) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` | Attach an attack and its alerts so your team can review them together. | Security | Security |
+| [Timelines](/solutions/security/investigate/security-cases.md#cases-timeline) | Attach a Timeline to preserve investigation context and share it with your team, as a link or a structured, filterable table {applies_to}`stack: preview serverless, preview 9.5+` | Security | Security |
+| [Entities](/solutions/security/investigate/security-cases.md#cases-add-entities) {applies_to}`stack: preview serverless, preview 9.5+` | Attach a host, user, or service entity to connect a case to what's under investigation. | Security | Security |
+| [Attacks](/solutions/security/investigate/security-cases.md#cases-add-attacks) {applies_to}`stack: ga serverless, ga 9.6+` | Attach an attack and its alerts so your team can review them together. | Security | Security |
 
 ## Add alerts [add-case-alerts]
 

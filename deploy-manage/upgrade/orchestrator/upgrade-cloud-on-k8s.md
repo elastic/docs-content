@@ -2,7 +2,7 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-upgrading-eck.html
 applies_to:
-  deployment:
+  orchestration:
     eck: ga
 products:
   - id: cloud-kubernetes
@@ -136,7 +136,7 @@ If you have a very large {{es}} cluster or multiple {{stack}} deployments, this 
 
 :::::{applies-switch}
 
-::::{applies-item} eck: ga 3.5+
+::::{applies-item} orchestration: { eck: 'ga 3.5+' }
 Use [pause orchestration](/deploy-manage/deploy/cloud-on-k8s/k8s-pause-orchestration.md), which stops spec-driven changes while keeping housekeeping running:
 
 ```shell subs=true
@@ -162,7 +162,7 @@ kubectl annotate elasticsearch quickstart $RM_ANNOTATION
 ```
 ::::
 
-::::{applies-item} eck: ga 3.0-3.4
+::::{applies-item} orchestration: { eck: 'ga 3.0-3.4' }
 Use the `eck.k8s.elastic.co/managed` annotation:
 
 :::{warning}

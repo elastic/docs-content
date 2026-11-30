@@ -55,11 +55,11 @@ You can upload files, analyze their fields and metrics, and import their data in
 
        After you upload your files, you can inspect the data and make any necessary changes before importing it.
 
-       {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` To stop analysis of a file, select **Remove file**.
+       {applies_to}`stack: ga serverless, ga 9.3+` To stop analysis of a file, select **Remove file**.
 
     4. Select **Import**.
 
-       {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` While the import is in progress, select **Cancel** to stop it.
+       {applies_to}`stack: ga serverless, ga 9.3+` While the import is in progress, select **Cancel** to stop it.
 
     :::
 

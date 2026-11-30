@@ -2,7 +2,7 @@
 navigation_title: In ECE
 description: Extend Elasticsearch on Elastic Cloud Enterprise with built-in plugins, custom bundles, or additional Kibana plugins.
 applies_to:
-  deployment:
+  orchestration:
     ece:
 products:
   - id: cloud-enterprise

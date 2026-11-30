@@ -47,7 +47,7 @@ Describe a rule or paste its query into an {{agent-builder}} chat and ask valida
 - "What MITRE ATT&CK techniques does this rule cover, and are there gaps?"
 - "Is a 5-minute scheduling interval appropriate for this data source, or would a longer interval reduce noise without missing threats?"
 
-{applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` To avoid copying and pasting, attach a detection rule to the chat so the agent can read all its fields. Refer to [Create and refine detection rules in {{agent-builder}}](/solutions/security/ai/agent-builder/agent-builder.md#create-and-refine-detection-rules-in-agent-builder).
+{applies_to}`stack: ga serverless, ga 9.4+` To avoid copying and pasting, attach a detection rule to the chat so the agent can read all its fields. Refer to [Create and refine detection rules in {{agent-builder}}](/solutions/security/ai/agent-builder/agent-builder.md#create-and-refine-detection-rules-in-agent-builder).
 
 ### Use AI Assistant [validate-using-ai-assistant]
 

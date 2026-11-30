@@ -36,10 +36,10 @@ The Alerts page is your central hub for triaging and investigating detection ale
 | Filter by time | Use the date/time picker (default: last 24 hours) |
 | Change alert status | Click the **More actions** icon {icon}`boxes_horizontal` → select status, or use bulk selection |
 | Add to case | Click the **More actions** icon {icon}`boxes_horizontal` → **Add to case** |
-| Add to chat {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Select alerts → **Selected *x* alerts** → **Add to chat**. Requires {{agent-builder}}. |
+| Add to chat {applies_to}`stack: ga serverless, ga 9.5+` | Select alerts → **Selected *x* alerts** → **Add to chat**. Requires {{agent-builder}}. |
 | Investigate in Timeline | Click **Investigate in timeline** icon {icon}`timeline` |
 | Add exception | Click the **More actions** icon {icon}`boxes_horizontal` → **Add exception** |
-| CSV export {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | In the toolbar, select the option to export to CSV. Requires [reporting privileges](/deploy-manage/kibana-reporting-configuration.md#grant-user-access). |
+| CSV export {applies_to}`stack: ga serverless, ga 9.5+` | In the toolbar, select the option to export to CSV. Requires [reporting privileges](/deploy-manage/kibana-reporting-configuration.md#grant-user-access). |
 
 
 ## Filter alerts [detection-view-and-filter-alerts]
@@ -123,7 +123,7 @@ Group alerts by up to three fields, such as rule name, host, user, source IP, or
 | Sort fields | Sort by one or more columns |
 | Fields | Add or remove fields (including [runtime fields](/solutions/security/get-started/create-runtime-fields-in-elastic-security.md)) |
 | Full screen | Expand table to full screen |
-| Export to CSV {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Export filtered alerts and visible columns to a CSV file. Requires [reporting privileges](/deploy-manage/kibana-reporting-configuration.md#grant-user-access). |
+| Export to CSV {applies_to}`stack: ga serverless, ga 9.5+` | Export filtered alerts and visible columns to a CSV file. Requires [reporting privileges](/deploy-manage/kibana-reporting-configuration.md#grant-user-access). |
 
 ### View modes
 
@@ -146,8 +146,8 @@ Access actions from the **More actions** (**…**) menu in the Alerts table, or 
 |--------|-------------|
 | [Change status](#detection-alert-status) | Mark as open, acknowledged, or closed |
 | [Add to case](/explore-analyze/cases/attach-objects-to-cases.md) | Attach alert to a new or existing case |
-| {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` [Add to chat](#add-alerts-to-chat) | Send up to 100 selected alerts to {{agent-builder}} for triage |
-| {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` [Run a workflow from an alert](#run-workflow-from-alert) | Run an Elastic workflow for on-demand response or investigation |
+| {applies_to}`stack: ga serverless, ga 9.5+` [Add to chat](#add-alerts-to-chat) | Send up to 100 selected alerts to {{agent-builder}} for triage |
+| {applies_to}`stack: ga serverless, ga 9.4+` [Run a workflow from an alert](#run-workflow-from-alert) | Run an Elastic workflow for on-demand response or investigation |
 | [Add rule exception](#add-exception-from-alerts) | Prevent rule from generating similar alerts |
 | [Add {{elastic-endpoint}} exception](/solutions/security/manage-elastic-defend/elastic-endpoint-exceptions.md) | Prevent {{elastic-endpoint}} alerts for specific conditions |
 | [Apply alert tags](#apply-alert-tags) | Categorize alerts for filtering |
@@ -206,7 +206,7 @@ You can add your own closing reason options by updating the [`securitySolution:a
 
 The closing reason is stored in `kibana.alert.workflow_reason` and can be used for filtering. Reopening an alert removes this field.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` You can also set an alert closing reason when you [close an {{elastic-sec}} case with sync enabled](/solutions/security/investigate/security-cases.md#cases-set-closing-reason).
+{applies_to}`stack: ga serverless, ga 9.4+` You can also set an alert closing reason when you [close an {{elastic-sec}} case with sync enabled](/solutions/security/investigate/security-cases.md#cases-set-closing-reason).
 
 ### Add alerts to chat [add-alerts-to-chat]
 ```yaml {applies_to}

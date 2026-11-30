@@ -4,9 +4,9 @@ navigation_title: Air-gapped environments
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/air-gapped.html
 applies_to:
-  deployment:
-    ece: ga
-    self: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga ece, ga self
 products:
   - id: fleet
   - id: elastic-agent

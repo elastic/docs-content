@@ -48,4 +48,4 @@ You can perform the following data management tasks on the **Streams** page:
 * [manually adjust index settings](/solutions/observability/streams/advanced.md)
 * [manage and update field mappings](/solutions/observability/streams/map-fields.md)
 * [identify failed and degraded documents](/solutions/observability/streams/manage-data-quality.md)
-* [partition data into child streams](/solutions/observability/streams/organize-your-data.md) {applies_to}`stack: preview 9.2+` {applies_to}`serverless: preview`
+* [partition data into child streams](/solutions/observability/streams/organize-your-data.md) {applies_to}`stack: preview serverless, preview 9.2+`

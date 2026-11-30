@@ -3,8 +3,8 @@ navigation_title: Manage Integrations Server
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-manage-integrations-server.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
 products:
   - id: cloud-hosted
 ---

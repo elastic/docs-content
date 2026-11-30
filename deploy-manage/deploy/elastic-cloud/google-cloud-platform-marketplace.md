@@ -2,9 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-billing-gcp.html
 applies_to:
-  deployment:
-    ess: ga
-  serverless: ga
+  orchestration:
+    ecloud: ga
 navigation_title: Google Cloud Platform Marketplace
 products:
   - id: cloud-hosted

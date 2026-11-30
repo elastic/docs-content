@@ -555,7 +555,7 @@ serverless: ga
 ```
 When creating or editing a visualization, you can customize several appearance options. To do that, look for the {icon}`brush` icon.
 
-**Style template** {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga`
+**Style template** {applies_to}`stack: ga serverless, ga 9.5+`
 :   Apply a preset that sets the position and alignment of the primary metric, title, and secondary value in one step. Choose between:
 
     - **Top**: Primary value and title at the top, secondary value below. All elements are left-aligned.
@@ -585,7 +585,7 @@ When creating or editing a visualization, you can customize several appearance o
 :   Configure the icon and layout:
     - **Icon decoration**: Add an icon to the metric chart.
     - **Icon position**: Select **Left** or **Right**.
-    - {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` **Density**: Select **Compact** for tighter spacing, less padding, and smaller text, or **Default** for more spacing, more padding, and larger text. New metric charts use **Default**. Charts saved before this option was introduced use **Compact** until you change the setting.
+    - {applies_to}`stack: ga serverless, ga 9.5+` **Density**: Select **Compact** for tighter spacing, less padding, and smaller text, or **Default** for more spacing, more padding, and larger text. New metric charts use **Default**. Charts saved before this option was introduced use **Compact** until you change the setting.
 
 
 ## Metric chart examples

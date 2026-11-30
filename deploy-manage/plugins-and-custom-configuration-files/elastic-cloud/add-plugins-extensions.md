@@ -5,7 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-adding-plugins.html
   - https://www.elastic.co/guide/en/cloud/current/ec-adding-plugins.html
 applies_to:
-  deployment:
+  orchestration:
     ech: ga
 products:
   - id: cloud-hosted

@@ -2,7 +2,7 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-restful-api-authentication.html
 applies_to:
-  deployment:
+  orchestration:
     ece: ga
 products:
   - id: cloud-enterprise

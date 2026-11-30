@@ -1,7 +1,7 @@
 ---
 applies_to:
-  deployment:
-    ess:
+  orchestration:
+    ech:
     ece:
     self:
 products:

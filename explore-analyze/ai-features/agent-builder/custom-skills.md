@@ -146,7 +146,7 @@ Custom skills in your library are not available to your agents until you add the
 - If the agent already has skills, select **Add skill**. From there you can:
   - **Import from skill library**: Open the **Add skill from library** panel. Turn on the switch next to a skill to add it to this agent.
   - **Create a skill**: Open the **Create skill** flyout, save the skill, and add it to this agent. The skill is also saved to your library. This option appears only if you have permission to manage skills.
-- {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` If the agent has no skills at all, including no built-in skills, select **Add skills**. That opens the **Add skill from library** panel, where you turn on the switch next to a skill. To create a new skill instead, use **Manage components** → **Skills**.
+- {applies_to}`stack: ga serverless, ga 9.5+` If the agent has no skills at all, including no built-in skills, select **Add skills**. That opens the **Add skill from library** panel, where you turn on the switch next to a skill. To create a new skill instead, use **Manage components** → **Skills**.
 
 Built-in skill availability depends on your deployment type. Refer to [Built-in skills reference](builtin-skills-reference.md) for details.
 
@@ -185,7 +185,7 @@ Keep these rules in mind:
 - An update can change `name` but not `id`.
 - The API rejects more than 5 `tool_ids`, even if the API reference shows a higher maximum.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The UI and Agent Chat handle `id` and `name` differently:
+{applies_to}`stack: ga serverless, ga 9.6+` The UI and Agent Chat handle `id` and `name` differently:
 
 - The **Create a new skill** page and the **Create skill** flyout send the **Name** value as both `id` and `name`. Agent Chat **Create skill** posts the `id` and `name` stored on the draft. They're normally the same, but nothing requires it.
 - Skills created earlier keep their stored `id` and `name`. When those values differ, the skills library and skill details show `name`.

@@ -1,7 +1,7 @@
 ---
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
     ece: ga
 navigation_title: "Remote cluster filters"
 sub:

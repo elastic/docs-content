@@ -21,13 +21,13 @@ Create cases to collect and share information about security incidents and inves
 
 Beyond the [core case functionality](/explore-analyze/cases.md), {{elastic-sec}} lets you:
 
-* {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` [Set an alert closing reason when closing a case](#cases-set-closing-reason)
+* {applies_to}`stack: ga serverless, ga 9.4+` [Set an alert closing reason when closing a case](#cases-set-closing-reason)
 * [View case metrics](#cases-view-metrics)
 * [Attach events from Timeline](#cases-add-events)
 * [Add threat intelligence indicators](#cases-indicators)
 * [Attach Timelines to preserve investigation context](#cases-timeline)
-* {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview` [Attach entities under investigation](#cases-add-entities)
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` [Attach attacks from Attack Discovery](#cases-add-attacks)
+* {applies_to}`stack: preview serverless, preview 9.5+` [Attach entities under investigation](#cases-add-entities)
+* {applies_to}`stack: ga serverless, ga 9.6+` [Attach attacks from Attack Discovery](#cases-add-attacks)
 
 :::{agent-skill}
 :url: https://github.com/elastic/agent-skills/tree/main/skills/security/case-management

@@ -4,7 +4,7 @@ description: Install Elasticsearch on RPM-based systems like Red Hat and CentOS 
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html
 applies_to:
-  deployment:
+  orchestration:
     self: ga
 products:
   - id: elasticsearch

@@ -3,11 +3,7 @@ navigation_title: Uni-directional disaster recovery
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/ccr-disaster-recovery-uni-directional-tutorial.html
 applies_to:
-  deployment:
-    eck:
-    ess:
-    ece:
-    self:
+  stack: '<9.0+, unavailable serverless'
 products:
   - id: elasticsearch
 ---

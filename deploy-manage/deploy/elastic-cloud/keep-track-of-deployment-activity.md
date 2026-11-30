@@ -4,8 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-activity-page.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-activity-page.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
 products:
   - id: cloud-hosted
 ---

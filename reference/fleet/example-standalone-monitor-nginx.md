@@ -2,8 +2,9 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/example-standalone-monitor-nginx.html
 applies_to:
-  deployment:
-    ess: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga ech
 products:
   - id: fleet
   - id: elastic-agent

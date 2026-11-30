@@ -1,8 +1,8 @@
 ---
 applies_to:
-  deployment:
-    eck: ga 
-    self: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga eck, ga self
 products:
   - id: elasticsearch
   - id: cloud-kubernetes

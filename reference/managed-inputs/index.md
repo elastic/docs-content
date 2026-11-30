@@ -2,11 +2,10 @@
 navigation_title: Managed inputs
 description: Managed inputs are fully managed ingestion endpoints for sending data to Elastic Cloud.
 applies_to:
-  serverless:
-    observability: ga
-    security: ga
-  deployment:
-    ech: ga
+  stack:
+    version: 9.0+, serverless
+    deployment: ech
+    project: observability, security
 products:
   - id: cloud-serverless
   - id: observability

@@ -46,8 +46,17 @@ To manage spaces, you need the following role or equivalent privileges for your 
 
 The maximum number of spaces that you can have differs by deployment type:
 
-* {applies_to}`serverless:` Maximum of 100 spaces.
-* {applies_to}`stack:` Controlled by the `xpack.spaces.maxSpaces` setting. Default is 1000. View the [full list of Space settings](kibana://reference/configuration-reference/spaces-settings.md).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: serverless
+Maximum of 100 spaces.
+:::
+
+:::{applies-item} stack: <9.0+
+Controlled by the `xpack.spaces.maxSpaces` setting. Default is 1000. View the [full list of Space settings](kibana://reference/configuration-reference/spaces-settings.md).
+:::
+::::
 
 To create a space:
 

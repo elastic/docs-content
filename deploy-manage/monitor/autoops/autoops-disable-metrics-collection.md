@@ -69,7 +69,7 @@ Complete the following steps:
 
 ::::
 
-::::{applies-item} eck: ga 3.5
+::::{applies-item} orchestration: { eck: 'ga 3.5' }
 :sync: configure-collection-eck
 
 When using {{eck}}, configure data collection directly in the `AutoOpsAgentPolicy` resource using `spec.config` or `spec.configRef`. At most one of these fields can be set at a time.

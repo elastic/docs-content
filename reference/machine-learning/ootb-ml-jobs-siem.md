@@ -1250,7 +1250,7 @@ In the {{ml-app}} app, these configurations are available only when data exists 
 
 By default, when you create these jobs in the {{security-app}}, the job wizard uses a {{data-source}} that applies to multiple indices. If you use {{ml-app}} instead, create a similar [{{data-source}}](https://github.com/elastic/kibana/blob/main/x-pack/platform/plugins/shared/ml/server/models/data_recognizer/modules/security_network/manifest.json#L7) and select it in the job wizard so the results match.
 
-`dns_tunneling_ea` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga`
+`dns_tunneling_ea` {applies_to}`stack: ga serverless, ga 9.5+`
 :   Looks for unusual DNS activity that could indicate command-and-control or data exfiltration activity.
 
     **Supported integrations:** [{{elastic-defend}}](integration-docs://reference/endpoint/index.md), [Network Packet Capture](integration-docs://reference/network_traffic/index.md), [Packetbeat](beats://reference/packetbeat/index.md)
@@ -1305,7 +1305,7 @@ By default, when you create these jobs in the {{security-app}}, the job wizard u
 
     **Datafeed:** [code](https://github.com/elastic/kibana/blob/main/x-pack/platform/plugins/shared/ml/server/models/data_recognizer/modules/security_network/ml/datafeed_rare_destination_country.json)
 
-`rare_dns_question_ea` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga`
+`rare_dns_question_ea` {applies_to}`stack: ga serverless, ga 9.5+`
 :   Looks for unusual DNS activity that could indicate command-and-control activity.
 
     **Supported integrations:** [{{elastic-defend}}](integration-docs://reference/endpoint/index.md), [Network Packet Capture](integration-docs://reference/network_traffic/index.md), [Packetbeat](beats://reference/packetbeat/index.md)
@@ -1970,7 +1970,7 @@ The following Integrations use {{ml}} to analyze patterns of user and entity beh
 * [Domain Generation Algorithm Detection](integration-docs://reference/dga/index.md)
 * [Lateral Movement Detection](integration-docs://reference/lmd/index.md)
 * [Living off the Land Attack Detection](integration-docs://reference/problemchild/index.md)
-* {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` [Privileged Access Detection](integration-docs://reference/pad.md)
+* {applies_to}`stack: ga serverless, ga 9.4+` [Privileged Access Detection](integration-docs://reference/pad.md)
 
 ### Data Exfiltration Detection (DED)
 

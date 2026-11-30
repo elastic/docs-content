@@ -3,8 +3,9 @@ navigation_title: Authorization errors
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/security-trb-roles.html
 applies_to:
-  deployment:
-    self:
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: self
 products:
   - id: elasticsearch
 ---

@@ -1,8 +1,8 @@
 ---
 navigation_title: ECE orchestrator
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---

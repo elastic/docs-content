@@ -63,7 +63,7 @@ Change the appearance of the document table and its contents so the data that ma
 :screenshot:
 :::
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To inspect documents as a tree, set **View mode** to **JSON**. Refer to [View documents as JSON](#document-explorer-view-mode).
+{applies_to}`stack: ga serverless, ga 9.6+` To inspect documents as a tree, set **View mode** to **JSON**. Refer to [View documents as JSON](#document-explorer-view-mode).
 
 
 ### Manage the columns in the table [document-explorer-columns]
@@ -71,13 +71,13 @@ Change the appearance of the document table and its contents so the data that ma
 Choose which columns the table shows and how they're arranged, so the data that matters stands out:
 
 * To add a field as a column, select {icon}`plus` **Add field as column** next to it in the fields list, or drag it into the table. In {{esql}} mode, you can also return the fields you want with `KEEP` in your query. Refer to [Explore fields in Discover](explore-fields.md) and [Show specific columns in the results table](esql-results.md#esql-kibana-results-table).
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` By default, adding fields to the table replaces the **Summary** column. To keep it next to the fields you add, turn on **Pin summary** in the **Columns** menu.
+* {applies_to}`stack: ga serverless, ga 9.6+` By default, adding fields to the table replaces the **Summary** column. To keep it next to the fields you add, turn on **Pin summary** in the **Columns** menu.
 * To move a single column, drag its header and drop it to the position you want. You can also open the column's contextual options, and select **Move left** or **Move right**.
 * To move multiple columns, select **Columns**. In the pop-up, drag the column names to their new order.
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To set the column order from the fields list in the sidebar, drag a field in the **Selected fields** group to its new position. To use the keyboard instead, press {kbd}`tab` until you focus the field you want to move in the **Selected fields** group, then press {kbd}`space` or {kbd}`enter` to pick it up. Press {kbd}`up` or {kbd}`down` to move it, then press {kbd}`space` or {kbd}`enter` to drop it or {kbd}`esc` to cancel. Reordering isn't available while you search the list by field name or filter it by field type.
+* {applies_to}`stack: ga serverless, ga 9.6+` To set the column order from the fields list in the sidebar, drag a field in the **Selected fields** group to its new position. To use the keyboard instead, press {kbd}`tab` until you focus the field you want to move in the **Selected fields** group, then press {kbd}`space` or {kbd}`enter` to pick it up. Press {kbd}`up` or {kbd}`down` to move it, then press {kbd}`space` or {kbd}`enter` to drop it or {kbd}`esc` to cancel. Reordering isn't available while you search the list by field name or filter it by field type.
 * To resize a column, drag the right edge of the column header until the column is the width that you want.
 * To remove a single field from the table, select {icon}`cross` **Remove field from table** next to it in the fields list.
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To remove all the selected fields at once, select {icon}`undo` **Clear selected fields** next to the **Selected fields** count in the fields list. The **Selected fields** group lists the fields that the table shows as columns, and it appears after you add a field.
+* {applies_to}`stack: ga serverless, ga 9.6+` To remove all the selected fields at once, select {icon}`undo` **Clear selected fields** next to the **Selected fields** count in the fields list. The **Selected fields** group lists the fields that the table shows as columns, and it appears after you add a field.
 
   :::{image} /explore-analyze/images/kibana-discover-clear-selected-fields.png
   :alt: Selected fields group in the fields list with the Clear selected fields button next to the count of selected fields
@@ -94,7 +94,7 @@ Column widths are stored with a Discover session. When you add a Discover sessio
 
 ### Customize the table density [document-explorer-density]
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **Density** and the header and body row height apply to the column layout. They aren't available in **JSON** view.
+{applies_to}`stack: ga serverless, ga 9.6+` **Density** and the header and body row height apply to the column layout. They aren't available in **JSON** view.
 
 To fit more rows on screen, or to give each row more room, open **Display options** in the table toolbar and change **Density**.
 
@@ -239,7 +239,7 @@ Break down the chart by a field to see how the values of that field spread over 
 
 * Select the button that shows **No breakdown**, then select a field from the list that opens. Enter part of a field name to search the list, which shows only the fields you can break down by.
 * Select a field name in the fields list, then select {icon}`chart_bar_vertical_stack` **Add breakdown** in the field details.
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Drag a field from the fields list onto the chart. While you drag a field that the chart can break down by, the chart shows a drop zone. To use the keyboard instead, press {kbd}`tab` until you focus the field, then press {kbd}`space` or {kbd}`enter` to pick it up. Press {kbd}`left` or {kbd}`right` to reach the chart's drop zone, then press {kbd}`space` or {kbd}`enter` to drop the field.
+* {applies_to}`stack: ga serverless, ga 9.7+` Drag a field from the fields list onto the chart. While you drag a field that the chart can break down by, the chart shows a drop zone. To use the keyboard instead, press {kbd}`tab` until you focus the field, then press {kbd}`space` or {kbd}`enter` to pick it up. Press {kbd}`left` or {kbd}`right` to reach the chart's drop zone, then press {kbd}`space` or {kbd}`enter` to drop the field.
 
 :::{image} /explore-analyze/images/kibana-discover-chart-breakdown.png
 :alt: The Select breakdown field list opened from the Breakdown by button, with a search box and a list of fields

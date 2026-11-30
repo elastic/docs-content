@@ -218,7 +218,7 @@ Open classic streams from the following places in {{kib}}:
     1. From the **Documents** table, select the {icon}`expand` icon for a document to expand the details flyout.
     1. Under **Stream**, select the link to the stream (for example, `logs-generic.default`). The Streams UI opens filtered to the stream that contains the document.
 
-{applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.1+` You can also access Streams features using the Streams API. Refer to the [Streams API documentation]({{kib-apis}}group/endpoint-streams) for more information.
+{applies_to}`stack: { version: 'serverless, preview 9.1+', project: 'preview observability, preview security' }` You can also access Streams features using the Streams API. Refer to the [Streams API documentation]({{kib-apis}}group/endpoint-streams) for more information.
 
 ## Next steps [get-data-in-next-steps]
 

@@ -1,6 +1,6 @@
 ---
 applies_to:
-  deployment:
+  orchestration:
     self:
     ece:
     eck:

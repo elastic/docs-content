@@ -2,7 +2,8 @@
 navigation_title: Project connection details
 description: Find your Elasticsearch endpoint, Cloud ID, and API key so that clients and tools can connect to your Elastic Cloud Serverless project.
 applies_to:
-  serverless: ga
+  orchestration:
+    serverless: ga
 products:
   - id: cloud-serverless
 type: how-to

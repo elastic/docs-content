@@ -62,7 +62,7 @@ You can specify these increments with up to 20 decimal places for input and outp
 The **Color / Badge** field formatter lets you specify colors with ranges of values for a number field. Values in a range show in the text and background colors you set for that range. To set it up:
 
 * Select **Add color**, then enter a **Range** as `start:end`, such as `100:150`, and pick a text color and a background color. Both ends are included. If ranges overlap, the last matching one applies. To color another range, select **Add color** again.
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To control the decimal places, thousands separator, or other number format of a colored value, enter an [Elastic numeral pattern](/explore-analyze/numeral-formatting.md) in **Numeral.js format pattern (optional)**. For example, the pattern `0,0.00` formats 1234.5 as 1,234.50.
+* {applies_to}`stack: ga serverless, ga 9.6+` To control the decimal places, thousands separator, or other number format of a colored value, enter an [Elastic numeral pattern](/explore-analyze/numeral-formatting.md) in **Numeral.js format pattern (optional)**. For example, the pattern `0,0.00` formats 1234.5 as 1,234.50.
   * Color ranges still match the original value, not the formatted one. For example, the pattern `0.00` rounds 99.999 to 100.00, but the value still doesn't match a range that starts at 100.
   * If you leave the field empty, {{kib}} shows the value as stored.
 
@@ -119,7 +119,7 @@ When the formatter type is **Audio**, the `{{value}}` template string specifies 
 
 To pass values directly to the URL without encoding them, use the `{{rawValue}}` string.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` To insert a value into the [Rison](https://github.com/Nanonid/rison)-encoded state of a {{kib}} app URL, use the `{{risonValue}}` string in the URL template. Place it inside single quotes, for example `query:'{{risonValue}}'`. It escapes the value for Rison, then URL-encodes it, so that values containing `'` or `!` don't break the app state.
+{applies_to}`stack: ga serverless, ga 9.6+` To insert a value into the [Rison](https://github.com/Nanonid/rison)-encoded state of a {{kib}} app URL, use the `{{risonValue}}` string in the URL template. Place it inside single quotes, for example `query:'{{risonValue}}'`. It escapes the value for Rison, then URL-encodes it, so that values containing `'` or `!` don't break the app state.
 
 A **Label template** specifies a text string that appears instead of the raw URL. You can use the `{{value}}` template string in label templates. You can also use the `{{url}}` template string to display the formatted URL.
 

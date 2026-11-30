@@ -3,7 +3,7 @@ navigation_title: Manage trusted environments
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-edit-remove-trusted-environment.html
 applies_to:
-  deployment:
+  orchestration:
     ece: ga
 products:
   - id: cloud-enterprise

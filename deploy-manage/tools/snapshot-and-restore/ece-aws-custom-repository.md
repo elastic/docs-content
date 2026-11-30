@@ -1,6 +1,6 @@
 ---
 applies_to:
-  deployment:
+  orchestration:
     ece:
 navigation_title: AWS S3
 products:

@@ -1,7 +1,7 @@
 ---
 description: Requirements for the user account that runs the Elasticsearch service, including identity, kernel resource limits, and file ownership.
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: elasticsearch

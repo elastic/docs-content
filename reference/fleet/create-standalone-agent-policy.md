@@ -25,7 +25,7 @@ You don’t need {{fleet}} to perform the following steps, but on self-managed c
 1. Find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Search for and select the {{agent}} integration you want to use.
 
-    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If the integration is part of a collection, select the collection tile, then select the integration in the flyout.
+    {applies_to}`stack: ga serverless, ga 9.6+` If the integration is part of a collection, select the collection tile, then select the integration in the flyout.
 
 3. If the integration's **Overview** page opens, select **Add <integration>**.
 4. If the **Ready to add your first integration?** page opens, select **Add integration only (skip agent installation)**. You add {{agent}} after you save the integration.

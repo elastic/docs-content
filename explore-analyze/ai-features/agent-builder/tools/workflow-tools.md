@@ -79,7 +79,7 @@ Workflow tools have the following configuration settings:
   **Inputs**
   :   The parameters required by the workflow. These are automatically detected from the `inputs` section of the selected workflow's YAML definition. The agent tries to extract values for these inputs from the user's chat message.
   
-  **Require user confirmation** {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga`
+  **Require user confirmation** {applies_to}`stack: ga serverless, ga 9.5+`
   :   Controls whether the agent asks you to approve a call to this tool before it runs. Select **Never** (default) to run without a prompt, **Once** to prompt the first time the agent calls the tool in a conversation, or **Always** to prompt on every call. For details, refer to [Require confirmation before a tool runs](custom-tools.md#require-confirmation-before-a-tool-runs).
 
   **Labels** (Optional)

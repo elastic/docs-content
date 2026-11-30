@@ -64,7 +64,7 @@ Every execution begins with a trigger entry that shows how the run started, such
 To review past runs, select the **Executions** tab, then select each run to see detailed logs. Workflow runs can have the following statuses:
 
 - **Pending**: The run hasn't started yet.
-- **Queued**: The run is in the concurrency backlog waiting for a slot. For more information, refer to [Concurrency control](/explore-analyze/workflows/authoring-techniques/settings.md#workflows-settings-concurrency). {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` 
+- **Queued**: The run is in the concurrency backlog waiting for a slot. For more information, refer to [Concurrency control](/explore-analyze/workflows/authoring-techniques/settings.md#workflows-settings-concurrency). {applies_to}`stack: ga serverless, ga 9.5+`
 - **Running**: The run is executing at least one step.
 - **Waiting**: The run paused on a [`wait`](/explore-analyze/workflows/steps/wait.md) step, a [`waitForInput`](/explore-analyze/workflows/steps/wait-for-input.md) or [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) step, or while waiting for a child workflow to finish.
 - **Success**: The run finished successfully.

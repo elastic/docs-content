@@ -96,7 +96,7 @@ These steps describe how to set up {{fleet}} components to use a proxy.
 
         In this example, all {{agents}} enrolled in a policy that is configured to download from the chosen agent download source will now download from that source through the proxy server defined in `Proxy-A`. The {{agents}} use the TLS settings of the proxy instead of the TLS settings of the download source.
 
-        {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If an agent policy uses more than one download source, the proxy of the first source applies to all of them. For details, refer to [Fallback download sources](/reference/fleet/fleet-settings.md#agent-binary-multiple-sources).
+        {applies_to}`stack: ga serverless, ga 9.6+` If an agent policy uses more than one download source, the proxy of the first source applies to all of them. For details, refer to [Fallback download sources](/reference/fleet/fleet-settings.md#agent-binary-multiple-sources).
 
 
     ::::{warning}

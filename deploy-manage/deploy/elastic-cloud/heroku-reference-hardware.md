@@ -5,8 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-aws-instance-configuration.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-default-aws-configurations.html
 applies_to:
-  deployment:
-    ess:
+  orchestration:
+    ech:
 products:
   - id: cloud-hosted
 ---

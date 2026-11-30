@@ -53,7 +53,7 @@ The standalone [Threat Hunting Agent](/explore-analyze/ai-features/agent-builder
 
 :::
 
-:::{applies-item} { stack: preview =9.2, ga 9.3 }
+:::{applies-item} stack: { version: 'preview =9.3' }
 
 ## Threat Hunting agent [threat-hunting-agent-security]
 
@@ -111,15 +111,17 @@ Workflows are tightly integrated with Agent Builder functionalities:
 
 This section provides conceptual examples of what you can achieve with Agent Builder workflows. For specific examples of workflows, including complete annotated code samples, refer to the [elastic/workflows/security](https://github.com/elastic/workflows/tree/main/workflows/security) GitHub repo.
 
-:::{note}
-:applies_to: { stack: ga 9.4+, serverless: ga }
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: { version: 'ga serverless, ga 9.4+', project: security }
 These flows use the [Elastic AI Agent](/explore-analyze/ai-features/agent-builder/builtin-agents-reference.md#elastic-ai-agent) with the relevant [Security skills](skills-model.md) enabled.
 :::
 
-:::{note}
-:applies_to: { stack: preview =9.2, ga 9.3 }
+:::{applies-item} stack: { version: 'preview =9.3' }
 Substitute the standalone [Threat Hunting agent](/explore-analyze/ai-features/agent-builder/builtin-agents-reference.md#threat-hunting-agent) where the examples mention the agent.
 :::
+::::
 
 ### Example 1: Run Attack Discovery using a workflow
 

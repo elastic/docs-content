@@ -22,11 +22,11 @@ Instead, you can use {{ml}} models for ingest, search, and chat independently of
 
 * Your Elastic deployment or project comes with [Elastic Managed LLMs](https://www.elastic.co/docs/reference/kibana/connectors-kibana/elastic-managed-llm) by default. These can be used in Agent Builder, the AI Assistant, Attack Discovery, and Automatic Import. For the list of available models, refer to [Supported models](/explore-analyze/elastic-inference/eis-supported-models.md).
 
-* Search Playground also uses Elastic Managed LLMs. {applies_to}`stack: preview =9.0, beta 9.1-9.3, deprecated 9.4-9.5, removed 9.6+` {applies_to}`serverless: unavailable`
+* Search Playground also uses Elastic Managed LLMs. {applies_to}`stack: unavailable serverless, removed 9.6+, deprecated 9.4-9.5, beta 9.1-9.3, preview =9.0`
 
-* You can use [ELSER](/explore-analyze/machine-learning/nlp/ml-nlp-elser.md) to perform semantic search as a service (ELSER on EIS). {applies_to}`stack: preview =9.1, ga 9.2+` {applies_to}`serverless: ga`
+* You can use [ELSER](/explore-analyze/machine-learning/nlp/ml-nlp-elser.md) to perform semantic search as a service (ELSER on EIS). {applies_to}`stack: ga serverless, ga 9.2+, preview =9.1`
 
-* You can use the [`jina-embeddings-v3`](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md#jina-text-embeddings) multilingual dense vector embedding model to perform semantic search through the Elastic {{infer-cap}} Service. {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview`
+* You can use the [`jina-embeddings-v3`](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md#jina-text-embeddings) multilingual dense vector embedding model to perform semantic search through the Elastic {{infer-cap}} Service. {applies_to}`stack: preview serverless, preview 9.3+`
 
 ## Manage your models [manage-models]
 
@@ -61,10 +61,10 @@ Available actions include:
 - View endpoint details
 - Copy the inference endpoint ID
 - Delete endpoints
-- {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` [Region preferences](eis-region-and-hosting.md#inference-region-preferences) for where EIS processes {{infer}} requests
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` [Show or hide models](#eis-display-options) that are in preview, past end of life, or outside your region preferences
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` Find models available in specific geographies or regions with the **Region** filter on the toolbar. The filter doesn't change where EIS processes {{infer}} requests, which [region preferences](eis-region-and-hosting.md#inference-region-preferences) control. Models that are [hidden by default](#eis-display-options) stay hidden unless you show them.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` Find models by what they do with the **Model type** filter on the toolbar.
+- {applies_to}`stack: ga serverless, ga 9.5+` [Region preferences](eis-region-and-hosting.md#inference-region-preferences) for where EIS processes {{infer}} requests
+- {applies_to}`stack: ga serverless, ga 9.6+` [Show or hide models](#eis-display-options) that are in preview, past end of life, or outside your region preferences
+- {applies_to}`stack: ga serverless, ga 9.6+` Find models available in specific geographies or regions with the **Region** filter on the toolbar. The filter doesn't change where EIS processes {{infer}} requests, which [region preferences](eis-region-and-hosting.md#inference-region-preferences) control. Models that are [hidden by default](#eis-display-options) stay hidden unless you show them.
+- {applies_to}`stack: ga serverless, ga 9.6+` Find models by what they do with the **Model type** filter on the toolbar.
 
 :::{tip}
 :applies_to: { serverless: ga, stack: ga 9.6+ }

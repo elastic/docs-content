@@ -2,10 +2,10 @@
 navigation_title: OpenRouter Broadcast
 description: Send OpenTelemetry traces from OpenRouter Broadcast, one trace per chat completion request, to Elastic Observability through the Elastic Cloud Managed OTLP Endpoint.
 applies_to:
-  serverless:
-    observability: ga
-  deployment:
-    ech: ga
+  stack:
+    version: 9.0+, serverless
+    deployment: ech
+    project: observability
 products:
   - id: observability
   - id: cloud-serverless

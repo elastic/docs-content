@@ -29,7 +29,7 @@ To open **Discover**, find it in the navigation menu or use the [global search f
 In **Discover**, the data, a query, and a time range make up a session. You can save a session and reopen it later. The time range is stored only if you turn on **Store time with Discover session** when you save. The screen shows the following parts. You can [customize them](document-explorer.md) to fit your work, and some change automatically for certain kinds of data. Refer to [Context-aware experiences](#context-aware-discover).
 
 Tabs
-:   {applies_to}`serverless: preview` {applies_to}`stack: preview 9.2` A single session can have several tabs, each with its own exploration, such as a different query and time range. Refer to [Run multiple explorations with tabs](work-with-tabs.md).
+:   {applies_to}`stack: preview serverless, preview 9.2+` A single session can have several tabs, each with its own exploration, such as a different query and time range. Refer to [Run multiple explorations with tabs](work-with-tabs.md).
 
 Query editor or search bar and time range
 :   The top of **Discover** is where you define the data to explore and set the time range. In {{esql}} mode, you write your query in the editor. In classic mode, you select a data view, then search it with the search bar. Refer to the [two query modes](#query-modes).
@@ -53,7 +53,7 @@ Document flyout
 - [{{esql}} mode](use-esql.md): You write a query in [{{esql}}](elasticsearch://reference/query-languages/esql.md), the {{es}} query language. The query names the data to explore and can also filter it, calculate new fields, and summarize it. For example, `FROM kibana_sample_data_logs | WHERE bytes > 5000` returns the entries in the {{kib}} sample web logs that transferred more than 5,000 bytes.
 - [Classic mode](use-classic-mode.md): You select a [data view](../find-and-organize/data-views.md), which is a definition of the data to query, usually saved, such as all your web logs. You then search it with [Kibana Query Language (KQL)](../query-filter/languages/kql.md) or [Lucene](../query-filter/languages/lucene-query-syntax.md), two search syntaxes, and narrow the results with filters.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.2` Each tab keeps its own query, so one tab can run an {{esql}} query while another uses classic mode.
+{applies_to}`stack: preview serverless, preview 9.2+` Each tab keeps its own query, so one tab can run an {{esql}} query while another uses classic mode.
 
 :::{tip} - Not sure which mode to start with? We recommend {{esql}}
 {{esql}} mode lets you query your data sources directly, with optimized support for time series data through the [`TS`](elasticsearch://reference/query-languages/esql/commands/ts.md) and [`PROMQL`](elasticsearch://reference/query-languages/esql/commands/promql.md) commands. You can also transform the data right from the query, for example with the [`EVAL`](elasticsearch://reference/query-languages/esql/commands/eval.md) or [`STATS`](elasticsearch://reference/query-languages/esql/commands/processing-commands.md#esql-stats-by) commands. You don't need to set up a data view or a runtime field first. To get familiar with it, follow [Get started with {{esql}} in Discover](try-esql.md).
@@ -63,7 +63,7 @@ Document flyout
 
 **Discover** adapts to the kind of data you explore. When it recognizes your data, it switches to a tailored experience with columns, charts, and document details that suit that data. For example, log data opens with log-specific columns and details, and security alerts get color-coded row indicators. This is called a context-aware experience. When none applies, you get the default **Discover** experience, with all its core functionality for general-purpose data exploration.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` The active experience also shapes [AI-powered analysis](analyze-discover-data-with-ai.md): when you query logs, metrics, or traces, the AI agent receives guidance for that type of data. Refer to [How the analysis adapts to your data](analyze-discover-data-with-ai.md#context-aware-deep-analysis).
+{applies_to}`stack: preview serverless, preview 9.5+` The active experience also shapes [AI-powered analysis](analyze-discover-data-with-ai.md): when you query logs, metrics, or traces, the AI agent receives guidance for that type of data. Refer to [How the analysis adapts to your data](analyze-discover-data-with-ai.md#context-aware-deep-analysis).
 
 The experiences you can get depend on where you open **Discover** from, such as a project type or the [solution view](/deploy-manage/manage-spaces.md) of a space, and then on the data you query:
 

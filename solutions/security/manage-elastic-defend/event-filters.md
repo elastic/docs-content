@@ -32,7 +32,7 @@ By default, event filters are recognized globally across all hosts running {{ela
 
 ## Add an event filter [add-event-filter]
 
-Create event filters from the **Hosts** page or, depending on your version, from the **Artifacts** ({applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+`) or **Event filters** ({applies_to}`stack: ga 9.0-9.3`) page.
+Create event filters from the **Hosts** page or, depending on your version, from the **Artifacts** ({applies_to}`stack: ga serverless, ga 9.4+`) or **Event filters** ({applies_to}`stack: ga 9.0-9.3`) page.
 
 1. Do one of the following:
 

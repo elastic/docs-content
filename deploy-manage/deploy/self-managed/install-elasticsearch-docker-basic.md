@@ -1,6 +1,6 @@
 ---
 applies_to:
-  deployment:
+  orchestration:
     self:
 navigation_title: Single-node cluster
 sub:

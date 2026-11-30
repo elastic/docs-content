@@ -165,8 +165,17 @@ Some query types are resource-intensive, which can slow searches and affect clus
 
 {{es}} runs these queries by default. Whether you can block them depends on your deployment:
 
-* {applies_to}`serverless: ga` You can't block these queries. The `search.allow_expensive_queries` setting isn't configurable.
-* {applies_to}`stack: ga` To block these queries, set `search.allow_expensive_queries` to `false` with the [cluster update settings API]({{es-apis}}operation/operation-cluster-put-settings).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: serverless
+You can't block these queries. The `search.allow_expensive_queries` setting isn't configurable.
+:::
+
+:::{applies-item} stack: <9.0+
+To block these queries, set `search.allow_expensive_queries` to `false` with the [cluster update settings API]({{es-apis}}operation/operation-cluster-put-settings).
+:::
+::::
 
 For the full list of queries and the details of blocking them, refer to [Limit expensive queries](elasticsearch://reference/query-languages/querydsl.md#query-dsl-allow-expensive-queries) in the Query DSL reference.
 

@@ -3,9 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-account-user-settings.html
   - https://www.elastic.co/guide/en/serverless/current/general-user-profile.html
 applies_to:
-  serverless: ga
-  deployment:
-    ess: ga
+  orchestration:
+    ecloud: ga
 products:
   - id: cloud-hosted
   - id: cloud-serverless

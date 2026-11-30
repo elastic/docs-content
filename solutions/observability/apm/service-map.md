@@ -86,7 +86,7 @@ When you select an instrumented service node (circle shape), a **service flyout*
 :screenshot:
 :::
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` A **minimap** in the corner of the map lets you see where you are in a large architecture and quickly navigate to a different area.
+{applies_to}`stack: ga serverless, ga 9.4+` A **minimap** in the corner of the map lets you see where you are in a large architecture and quickly navigate to a different area.
 
 :::{image} /solutions/images/observability-apm-service-map.png
 :alt: Service map showing the controls panel with filters and presentation toggle, the map canvas with circle and diamond nodes, and the minimap in the bottom-right corner
@@ -139,7 +139,7 @@ You can create {{ml}} jobs to detect anomalous {{product.apm}} transaction metri
 
 To learn how to create a {{ml}} job, refer to [Integrate with {{ml}}](/solutions/observability/apm/machine-learning.md).
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Low transaction count anomalies also contribute to service-node anomaly scores. The environment's job must include the [low-count detector](/solutions/observability/apm/machine-learning.md#apm-ml-low-transaction-count).
+{applies_to}`stack: ga serverless, ga 9.6+` Low transaction count anomalies also contribute to service-node anomaly scores. The environment's job must include the [low-count detector](/solutions/observability/apm/machine-learning.md#apm-ml-low-transaction-count).
 
 ### Investigate anomalies [service-map-anomaly-investigate]
 

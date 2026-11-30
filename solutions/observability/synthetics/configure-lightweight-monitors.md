@@ -478,7 +478,7 @@ $$$monitor-http-password$$$
 
 $$$monitor-http-kerberos$$$
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` **`kerberos`**
+{applies_to}`stack: ga serverless, ga 9.6+` **`kerberos`**
 :   Type: object
 
     Authenticate with an endpoint protected by Kerberos, such as an intranet site behind Microsoft Active Directory. The monitor negotiates the ticket using SPNEGO (Simple and Protected GSSAPI Negotiation Mechanism).
@@ -551,7 +551,7 @@ $$$monitor-http-kerberos$$$
 
 $$$monitor-http-ntlm$$$
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` **`ntlm`**
+{applies_to}`stack: ga serverless, ga 9.6+` **`ntlm`**
 :   Type: object
 
     Authenticate with an endpoint that uses NT LAN Manager (NTLM), most often a Windows-integrated service.

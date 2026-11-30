@@ -110,7 +110,7 @@ Some options that can be particularly relevant for a  migration use case are:
 - `scroll` - Adjusts how long Elasticsearch keeps the scroll context alive.
 
 ### Field tracking options [field-tracking]
-{applies_to}`serverless: preview` {applies_to}`stack: preview`
+{applies_to}`stack: preview serverless, preview <9.0+`
 
 The {{es}} input plugin supports cursor-like pagination functionality, unlocking more advanced migration features, including the ability to resume migration tasks after a {{ls}} restart, and support for ongoing data migration over time. Tracking field options are:
 - `tracking_field` - Plugin records the value of a field for the last document retrieved in a run.

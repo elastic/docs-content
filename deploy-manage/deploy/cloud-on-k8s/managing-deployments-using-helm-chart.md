@@ -3,8 +3,8 @@ navigation_title: Elastic Stack Helm chart
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-stack-helm-chart.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -90,6 +90,7 @@ helm install eck-stack-with-apm-server elastic/eck-stack \
 ## AutoOps along with {{es}} [k8s-install-autoops-elasticsearch-helm]
 
 ```{applies_to}
+orchestration:
   eck: ga 3.3
 ```
 
@@ -108,6 +109,7 @@ To connect to AutoOps using the installation wizard, refer to [](../../monitor/a
 ## Package Registry along with {{es}} and {{kib}} [k8s-install-package-registry-elasticsearch-kibana-helm]
 
 ```{applies_to}
+orchestration:
   eck: ga 3.3
 ```
 

@@ -2,7 +2,8 @@
 description: "Audit, revoke, and delete OAuth client connections across an Elastic Cloud organization's serverless projects from a single organization-level view."
 type: how-to
 applies_to:
-  serverless: ga
+  orchestration:
+    serverless: ga
 products:
   - id: cloud-serverless
 ---

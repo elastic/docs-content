@@ -26,8 +26,8 @@ Agent Builder is the default for {{es}} solution users. {{product.observability}
 ::::
 
 - [AI Assistant](/explore-analyze/ai-features/ai-chat-experiences/ai-assistant.md) is Elastic's original AI chat. It's deprecated:
-  - {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: deprecated` {{obs-ai-assistant}}
-  - {applies_to}`stack: ga 9.0-9.5, deprecated 9.6+` {applies_to}`serverless: deprecated` AI Assistant for Security
+  - {applies_to}`stack: deprecated serverless, deprecated 9.4+, ga 9.0-9.3` {{obs-ai-assistant}}
+  - {applies_to}`stack: deprecated serverless, deprecated 9.6+, ga 9.0-9.5` AI Assistant for Security
 
   To switch to {{agent-builder}}, refer to [](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md).
 

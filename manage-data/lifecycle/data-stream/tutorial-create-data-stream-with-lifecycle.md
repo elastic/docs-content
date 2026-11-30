@@ -30,7 +30,7 @@ To follow these steps, you need:
 
   Refer to [Granting privileges for data streams and aliases](/deploy-manage/users-roles/cluster-or-deployment-auth/granting-privileges-for-data-streams-aliases.md).
 * {applies_to}`stack: ga 9.3+` {applies_to}`elasticsearch: unavailable` {applies_to}`vectordb: unavailable` The **All** [{{kib}} privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md) for the **Streams** feature.
-* {applies_to}`stack: ga 9.5+` {applies_to}`serverless: unavailable` A default snapshot repository and an [appropriate license]({{subscriptions}}) for {{search-snaps}} if you turn on frozen phase transitions. Refer to [Manage snapshot repositories](/deploy-manage/tools/snapshot-and-restore/manage-snapshot-repositories.md).
+* {applies_to}`stack: unavailable serverless, ga 9.5+` A default snapshot repository and an [appropriate license]({{subscriptions}}) for {{search-snaps}} if you turn on frozen phase transitions. Refer to [Manage snapshot repositories](/deploy-manage/tools/snapshot-and-restore/manage-snapshot-repositories.md).
 
 ## Create an index template [create-index-template-with-lifecycle]
 
@@ -51,7 +51,7 @@ Set the lifecycle on that template, in the same place you set mappings and index
 
 1. Turn on **Create data stream**.
 1. Select **Delete phase** (**Data retention** in earlier versions), and choose how long to retain your data, in days, hours, minutes, or seconds.
-1. {applies_to}`stack: ga 9.5+` {applies_to}`serverless: unavailable` Optional: Select the **Frozen phase** to choose when to move your data to {{search-snaps}}, in days, hours, minutes, or seconds. This period must be shorter than the delete phase. Refer to [](/manage-data/lifecycle/data-stream/dlm-searchable-snapshots.md).
+1. {applies_to}`stack: unavailable serverless, ga 9.5+` Optional: Select the **Frozen phase** to choose when to move your data to {{search-snaps}}, in days, hours, minutes, or seconds. This period must be shorter than the delete phase. Refer to [](/manage-data/lifecycle/data-stream/dlm-searchable-snapshots.md).
 1. In **Priority**, enter a value higher than `500` so it doesn't collide with built-in templates. Refer to [Avoid index pattern collisions](/manage-data/data-store/templates.md#avoid-index-pattern-collisions).
 1. Complete the rest of the wizard. On the **Review** page, click **Create template**. For the other wizard pages, refer to [Index templates](/manage-data/data-store/templates.md) and [Index fundamentals](/manage-data/data-store/index-basics.md).
 ::::

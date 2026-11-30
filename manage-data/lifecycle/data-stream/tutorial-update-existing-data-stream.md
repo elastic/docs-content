@@ -24,7 +24,7 @@ To follow these steps, you need:
 * A classic data stream. To create one, refer to [](/manage-data/lifecycle/data-stream/tutorial-create-data-stream-with-lifecycle.md).
 * The `manage_data_stream_lifecycle` [index privilege](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices) on the data stream and its backing indices.
 * To view and configure a failure store, the [required failure store permissions](/manage-data/data-store/data-streams/failure-store.md#required-permissions).
-* {applies_to}`stack: ga 9.5+` {applies_to}`serverless: unavailable` A default snapshot repository and an [appropriate license]({{subscriptions}}) for {{search-snaps}} if you turn on frozen phase transitions. Refer to [Manage snapshot repositories](/deploy-manage/tools/snapshot-and-restore/manage-snapshot-repositories.md).
+* {applies_to}`stack: unavailable serverless, ga 9.5+` A default snapshot repository and an [appropriate license]({{subscriptions}}) for {{search-snaps}} if you turn on frozen phase transitions. Refer to [Manage snapshot repositories](/deploy-manage/tools/snapshot-and-restore/manage-snapshot-repositories.md).
 
 ## Set a data stream's lifecycle [set-lifecycle]
 
@@ -135,7 +135,7 @@ For example:
 
     1. The retention period of this data stream is 30 days. {{es}} can delete data older than 30 days.
 
-* {applies_to}`stack: ga 9.5+` {applies_to}`serverless: unavailable` Optionally add `frozen_after` so older backing indices become partially mounted {{search-snaps}} on the frozen tier:
+* {applies_to}`stack: unavailable serverless, ga 9.5+` Optionally add `frozen_after` so older backing indices become partially mounted {{search-snaps}} on the frozen tier:
 
   ```console
   PUT _data_stream/my-data-stream-test/_lifecycle

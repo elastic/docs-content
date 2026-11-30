@@ -66,9 +66,9 @@ When you click **Run** {icon}`play` in the editor, the **Test workflow** dialog 
 
 - **Document**: Use a real document from {{es}}. Appears when the workflow has a [manual trigger](/explore-analyze/workflows/triggers/manual-triggers.md).
 - **Manual**: Type your own JSON.
-- **Historical**: Reuse the data from a previous run. {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga`
+- **Historical**: Reuse the data from a previous run. {applies_to}`stack: ga serverless, ga 9.5+`
 
-For [event-driven](/explore-analyze/workflows/triggers/event-driven-triggers.md) workflows, the dialog also includes an **Event** tab where you can pick a real event to test against. Refer to [Test a workflow with a real event](/explore-analyze/workflows/triggers/event-driven-triggers.md#event-driven-triggers-test). {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga`
+For [event-driven](/explore-analyze/workflows/triggers/event-driven-triggers.md) workflows, the dialog also includes an **Event** tab where you can pick a real event to test against. Refer to [Test a workflow with a real event](/explore-analyze/workflows/triggers/event-driven-triggers.md#event-driven-triggers-test). {applies_to}`stack: ga serverless, ga 9.5+`
 
 For [alert-triggered](/explore-analyze/workflows/triggers/alert-triggers.md) workflows, the dialog includes an **Alert** tab where you can pick a real alert to test against.
 

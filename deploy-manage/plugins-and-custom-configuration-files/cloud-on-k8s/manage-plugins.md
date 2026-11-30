@@ -2,8 +2,8 @@
 navigation_title: In ECK
 description: Choose how to install Elasticsearch plugins and custom configuration files on Elastic Cloud on Kubernetes.
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---

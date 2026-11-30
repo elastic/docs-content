@@ -3,8 +3,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-synthetics-settings.html
   - https://www.elastic.co/guide/en/observability/current/synthetics-settings.html
 applies_to:
-  stack: ga
-  serverless: ga
+  stack:
+    version: 'ga serverless, ga <9.0+'
+    project: observability
 products:
   - id: cloud-serverless
   - id: observability
@@ -61,7 +62,7 @@ In the **Alerting** tab on the **Monitor** Settings page, you can:
 
 In the **{{private-location}}s** tab, you can add and manage {{private-location}}s. After you [Set up {{fleet-server}} and {{agent}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-fleet-agent) and [Connect to the {{stack}} or your serverless Observability project](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-connect), this is where you add the {{private-location}} so you can specify it as the location for a monitor created using the Synthetics UI or a Synthetics project.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` When a private location has monitors with broken {{fleet}} integrations, a badge showing the count of unhealthy monitors appears in the location's row. Click the badge to open a popover listing the affected monitors. From the popover, use **Reset monitors** to bulk-reset all monitors at that location that have a `missing_package_policy` status. Monitors with other failure types are excluded and must be resolved manually. Refer to [Monitor integration health](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-health) for details on failure types and remediation steps.
+{applies_to}`stack: ga serverless, ga 9.4+` When a private location has monitors with broken {{fleet}} integrations, a badge showing the count of unhealthy monitors appears in the location's row. Click the badge to open a popover listing the affected monitors. From the popover, use **Reset monitors** to bulk-reset all monitors at that location that have a `missing_package_policy` status. Monitors with other failure types are excluded and must be resolved manually. Refer to [Monitor integration health](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-health) for details on failure types and remediation steps.
 
 ### Agents and health [synthetics-settings-private-locations-agents]
 ```{applies_to}
@@ -116,23 +117,21 @@ The tab also has these controls for the key you generate:
 - The **Elastic managed locations enabled** toggle controls whether your Synthetics monitors are permitted to run from Elastic's globally distributed, cloud-hosted testing infrastructure. If enabled, the key can push monitors to both Elastic-managed and private locations. If disabled, the key is restricted to private locations only.
 - The **Spaces** menu allows you to select the space where your API keys are available.
 
-## Remote clusters [synthetics-settings-remote-clusters]
-```{applies_to}
-stack: ga 9.5+
-serverless: unavailable
-```
+## View monitors from remote clusters or linked projects [synthetics-settings-remote-clusters]
 
+::::::{applies-switch}
+
+:::::{applies-item} stack: { version: 'ga serverless', project: observability }
+On {{serverless-full}}, after you [link projects](/deploy-manage/cross-project-search-config/cps-config-link-and-manage.md), you can view monitors from those projects without any additional configuration. Refer to [Monitors from linked projects](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-linked-monitors).
+:::::
+
+:::::{applies-item} stack: { version: 'ga 9.5+' }
 In the **Remote clusters** tab, you can configure {{ccs}} ({{ccs-init}}) settings so that Synthetics can include monitor data from remote {{es}} clusters alongside local monitors. {{ccs-init}} is off by default; on first save, the settings are anchored to the space you are currently in.
 
 These settings are stored as a single shared configuration — one per deployment, not a separate copy per space. Use the **Spaces** field to control which {{kib}} spaces it applies to.
 
 ::::{note}
 To edit these settings, you must have the **All** privilege for the **Synthetics and Uptime** feature in **{{stack-manage-app}}** → **Roles** → **{{kib}} privileges** → **{{observability}}**. Users with only the **Read** privilege see the form as read-only. For details, refer to [Observability {{kib}} privileges](/solutions/observability/get-started/observability-kibana-privileges.md).
-::::
-
-::::{admonition} View monitors from linked projects
-:applies_to: serverless: ga
-On {{serverless-full}}, after you [link projects](/deploy-manage/cross-project-search-config/cps-config-link-and-manage.md), you can view monitors from those projects without any additional configuration. Refer to [Monitors from linked projects](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-linked-monitors).
 ::::
 
 ### Source settings [synthetics-settings-remote-clusters-source]
@@ -151,6 +150,8 @@ Use the **Spaces** combo box to control which {{kib}} spaces can access these {{
 ::::{note}
 The **Spaces** field shows the current sharing configuration when you open the tab (your current space by default). Clearing the field and saving leaves that configuration unchanged, meaning it does not remove access from existing spaces. To update which spaces have access, select the new spaces explicitly.
 ::::
+:::::
+::::::
 
 ## Advanced [synthetics-settings-advanced]
 ```{applies_to}

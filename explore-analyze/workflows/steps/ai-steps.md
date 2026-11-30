@@ -19,9 +19,9 @@ AI steps let workflows call a large language model (LLM) for reasoning, classifi
 
 AI steps can also manage {{agent-builder}} conversations:
 
-- {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` Create a conversation.
-- {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Add notes and user messages to a conversation without triggering an agent response.
-- {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Read and update a conversation's attachments and metadata.
+- {applies_to}`stack: preview serverless, preview 9.6+` Create a conversation.
+- {applies_to}`stack: ga serverless, ga 9.6+` Add notes and user messages to a conversation without triggering an agent response.
+- {applies_to}`stack: ga serverless, ga 9.6+` Read and update a conversation's attachments and metadata.
 
 The `ai.prompt`, `ai.classify`, `ai.summarize`, and `ai.agent` steps reference a model by ID in the step. Configure a Generative AI connector in {{kib}} and pass its ID in `connector-id`. For [`ai.agent`](#ai-agent), you can instead pass an {{infer}} endpoint ID in `inference-id`.
 
@@ -80,16 +80,16 @@ For example, this step sets a high reasoning level for a custom agent:
 - [`ai.classify`](#ai-classify): Classify input into a fixed set of categories. {applies_to}`stack: ga 9.4+`
 - [`ai.summarize`](#ai-summarize): Generate a summary of the provided content. {applies_to}`stack: ga 9.4+`
 - [`ai.agent`](#ai-agent): Invoke an {{agent-builder}} agent as a workflow step. {applies_to}`stack: preview 9.3, ga 9.4+`
-- [`ai.conversation.create`](#ai-conversation-create): Create an empty {{agent-builder}} conversation. {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview`
-- [`ai.conversation.add_event`](#ai-conversation-add-event): Add an event, such as a note, to a conversation without triggering an agent response. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
-- [`ai.conversation.add_user_message`](#ai-conversation-add-user-message): Add a user message to a conversation without triggering an agent response. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
-- [`ai.conversation.metadata.read`](#ai-conversation-metadata-read): Read the metadata of a conversation. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
-- [`ai.conversation.metadata.patch`](#ai-conversation-metadata-patch): Update the metadata of a conversation. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
-- [`ai.attachment.add`](#ai-attachment-add): Add an attachment to a conversation. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
-- [`ai.attachment.update`](#ai-attachment-update): Update an attachment in a conversation. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
-- [`ai.attachment.delete`](#ai-attachment-delete): Delete an attachment from a conversation. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
-- [`ai.attachment.read`](#ai-attachment-read): Read the content of an attachment. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
-- [`ai.attachment.list`](#ai-attachment-list): List the attachments in a conversation. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+- [`ai.conversation.create`](#ai-conversation-create): Create an empty {{agent-builder}} conversation. {applies_to}`stack: preview serverless, preview 9.6+`
+- [`ai.conversation.add_event`](#ai-conversation-add-event): Add an event, such as a note, to a conversation without triggering an agent response. {applies_to}`stack: ga serverless, ga 9.6+`
+- [`ai.conversation.add_user_message`](#ai-conversation-add-user-message): Add a user message to a conversation without triggering an agent response. {applies_to}`stack: ga serverless, ga 9.6+`
+- [`ai.conversation.metadata.read`](#ai-conversation-metadata-read): Read the metadata of a conversation. {applies_to}`stack: ga serverless, ga 9.6+`
+- [`ai.conversation.metadata.patch`](#ai-conversation-metadata-patch): Update the metadata of a conversation. {applies_to}`stack: ga serverless, ga 9.6+`
+- [`ai.attachment.add`](#ai-attachment-add): Add an attachment to a conversation. {applies_to}`stack: ga serverless, ga 9.6+`
+- [`ai.attachment.update`](#ai-attachment-update): Update an attachment in a conversation. {applies_to}`stack: ga serverless, ga 9.6+`
+- [`ai.attachment.delete`](#ai-attachment-delete): Delete an attachment from a conversation. {applies_to}`stack: ga serverless, ga 9.6+`
+- [`ai.attachment.read`](#ai-attachment-read): Read the content of an attachment. {applies_to}`stack: ga serverless, ga 9.6+`
+- [`ai.attachment.list`](#ai-attachment-list): List the attachments in a conversation. {applies_to}`stack: ga serverless, ga 9.6+`
 
 Where a step's fields go, and how they're named, depends on the step:
 
@@ -109,7 +109,7 @@ Liquid expressions in these top-level fields aren't evaluated, so use a literal 
 :::
 ::::
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` `ai.prompt` and `ai.agent` also accept a top-level `reasoning-level` field. Refer to [Reasoning level](#ai-reasoning-level).
+{applies_to}`stack: preview serverless, preview 9.6+` `ai.prompt` and `ai.agent` also accept a top-level `reasoning-level` field. Refer to [Reasoning level](#ai-reasoning-level).
 
 :::{include} ../_snippets/schema-location-legend.md
 :::
@@ -125,7 +125,7 @@ Call an LLM with a prompt. Supports optional structured output through a JSON Sc
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `connector-id` | top level | string | No | The Generative AI connector to use. If omitted, the step uses the default model described at the start of this page. |
-| `reasoning-level` {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` | top level | string | No | How much reasoning the model does before it responds: `none`, `minimal`, `low`, `medium`, `high`, or `xhigh`. If omitted, the model uses its own default. Refer to [Reasoning level](#ai-reasoning-level). |
+| `reasoning-level` {applies_to}`stack: preview serverless, preview 9.6+` | top level | string | No | How much reasoning the model does before it responds: `none`, `minimal`, `low`, `medium`, `high`, or `xhigh`. If omitted, the model uses its own default. Refer to [Reasoning level](#ai-reasoning-level). |
 | `prompt` | `with` | string | Yes | Prompt text. Supports Liquid templating. |
 | `systemPrompt` | `with` | string | No | System prompt sent before the user prompt. |
 | `schema` | `with` | object | No | JSON Schema for structured output. |
@@ -182,10 +182,10 @@ Classify input into one of a fixed set of categories. Optionally includes a rati
 |---|---|---|---|---|
 | `connector-id` | top level | string | No | Generative AI connector to use. |
 | `input` | `with` | string, array, or object | Yes | Input to classify. |
-| `categories` | `with` | array of string or object | Yes | Allowed categories. At least one required. Each entry is a plain category-name string. {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Each entry can also be an object with `name` and `description`. |
+| `categories` | `with` | array of string or object | Yes | Allowed categories. At least one required. Each entry is a plain category-name string. {applies_to}`stack: ga serverless, ga 9.5+` Each entry can also be an object with `name` and `description`. |
 | `instructions` | `with` | string | No | Guidance for the classifier. |
 | `allowMultipleCategories` | `with` | boolean | No | Allow the output to include more than one category. |
-| `fallbackCategory` | `with` | string or object | No | Category returned when the model can't confidently choose. Accepts a plain string. {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Can also accept an object with `name` and `description`. |
+| `fallbackCategory` | `with` | string or object | No | Category returned when the model can't confidently choose. Accepts a plain string. {applies_to}`stack: ga serverless, ga 9.5+` Can also accept an object with `name` and `description`. |
 | `includeRationale` | `with` | boolean | No | Include the model's reasoning in the output. |
 | `temperature` | `with` | number (0–1) | No | Model temperature. |
 
@@ -282,15 +282,15 @@ Invoke an {{agent-builder}} agent as a workflow step. Useful when you want a mul
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `agent-id` | top level | string | No | Agent to invoke. Defaults to the built-in Elastic AI Agent. |
-| `connector-id` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.5+` | top level | string | No | Generative AI connector. Mutually exclusive with `inference-id`. Generative AI connectors are deprecated, so use `inference-id` for new workflows. |
+| `connector-id` {applies_to}`stack: deprecated serverless, deprecated 9.5+` | top level | string | No | Generative AI connector. Mutually exclusive with `inference-id`. Generative AI connectors are deprecated, so use `inference-id` for new workflows. |
 | `inference-id` | top level | string | No | Inference endpoint ID. Mutually exclusive with `connector-id`. |
 | `create-conversation` | top level | boolean | No | When `true`, persist the conversation for follow-up steps or later reference. |
-| `public-conversation` {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | top level | boolean | No | When `true`, make the conversation this step creates public. Any user who can access the agent can read and continue the conversation and see it in their conversation list. Only applies when `create-conversation` is `true`. Defaults to `false` (private). Refer to [Conversation access control](/explore-analyze/ai-features/agent-builder/permissions.md#conversation-access-control). |
-| `ephemeral` {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | top level | boolean | No | When `true`, the agent uses the history, attachments, and metadata of the conversation set in `conversation_id` as context but doesn't change it. The run doesn't answer a conversation that's [awaiting your input](/explore-analyze/ai-features/agent-builder/chat.md#track-conversation-status), and it runs the agent's [pre-execution workflows](/explore-analyze/ai-features/agent-builder/agents-and-workflows.md#pre-execution-workflows) but not its post-execution workflows. The [user who authorizes the run](/explore-analyze/workflows/authorization.md#workflows-authorization-user) must own the conversation, be a member of it, or the conversation must be public, and must be able to use its agent. Otherwise, the step fails. Has no effect without `conversation_id`. Can't be combined with `create-conversation: true`. The editor doesn't flag this combination, but the step fails at run time. Defaults to `false`. Refer to [Example: Summarize a conversation without changing it](#ai-agent-ephemeral). |
-| `reasoning-level` {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` | top level | string | No | How much reasoning the agent's model does before it responds: `none`, `minimal`, `low`, `medium`, `high`, or `xhigh`. If omitted, the step uses the agent's default level, if it has one. Refer to [Reasoning level](#ai-reasoning-level). |
+| `public-conversation` {applies_to}`stack: ga serverless, ga 9.6+` | top level | boolean | No | When `true`, make the conversation this step creates public. Any user who can access the agent can read and continue the conversation and see it in their conversation list. Only applies when `create-conversation` is `true`. Defaults to `false` (private). Refer to [Conversation access control](/explore-analyze/ai-features/agent-builder/permissions.md#conversation-access-control). |
+| `ephemeral` {applies_to}`stack: ga serverless, ga 9.6+` | top level | boolean | No | When `true`, the agent uses the history, attachments, and metadata of the conversation set in `conversation_id` as context but doesn't change it. The run doesn't answer a conversation that's [awaiting your input](/explore-analyze/ai-features/agent-builder/chat.md#track-conversation-status), and it runs the agent's [pre-execution workflows](/explore-analyze/ai-features/agent-builder/agents-and-workflows.md#pre-execution-workflows) but not its post-execution workflows. The [user who authorizes the run](/explore-analyze/workflows/authorization.md#workflows-authorization-user) must own the conversation, be a member of it, or the conversation must be public, and must be able to use its agent. Otherwise, the step fails. Has no effect without `conversation_id`. Can't be combined with `create-conversation: true`. The editor doesn't flag this combination, but the step fails at run time. Defaults to `false`. Refer to [Example: Summarize a conversation without changing it](#ai-agent-ephemeral). |
+| `reasoning-level` {applies_to}`stack: preview serverless, preview 9.6+` | top level | string | No | How much reasoning the agent's model does before it responds: `none`, `minimal`, `low`, `medium`, `high`, or `xhigh`. If omitted, the step uses the agent's default level, if it has one. Refer to [Reasoning level](#ai-reasoning-level). |
 | `message` | `with` | string | Yes | User message to send to the agent. |
 | `schema` | `with` | object | No | JSON Schema for structured output. |
-| `conversation_id` | `with` | string | No | Continue an existing conversation by ID. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` With `ephemeral: true`, the conversation is read and not updated. |
+| `conversation_id` | `with` | string | No | Continue an existing conversation by ID. {applies_to}`stack: ga serverless, ga 9.6+` With `ephemeral: true`, the conversation is read and not updated. |
 | `attachments` | `with` | array | No | Attachments to provide to the agent. Each attachment has `{ id?, type, data?, origin?, hidden? }`. |
 
 **Output shape:**
@@ -299,7 +299,7 @@ Invoke an {{agent-builder}} agent as a workflow step. Useful when you want a mul
 |---|---|---|
 | `message` | string | Always. Text response, or a string representation when `schema` is provided. |
 | `structured_output` | any | Present when `schema` is provided. |
-| `conversation_id` | string | Present when the step creates or updates a conversation. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Omitted when `ephemeral` is `true`, even if `conversation_id` was provided. |
+| `conversation_id` | string | Present when the step creates or updates a conversation. {applies_to}`stack: ga serverless, ga 9.6+` Omitted when `ephemeral` is `true`, even if `conversation_id` was provided. |
 
 :::{important}
 Use `connector-id` **or** `inference-id`, not both. The schema rejects a step that sets both.

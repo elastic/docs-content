@@ -115,7 +115,7 @@ serverless: ga
 
 A full-text runtime search can appear anywhere in the query, and supports the same options as a search on an indexed field when it searches `text`. With `METADATA _score`, it contributes to the relevance score, but not with BM25, because an expression has no index statistics.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` `KNN` also uses runtime search on `dense_vector` expressions, such as the embeddings that the [`DENSE_VECTOR` command](elasticsearch://reference/query-languages/esql/commands/dense-vector.md) generates. It runs an exact search that compares the query vector with the vector in every row, instead of an approximate search in a vector index. Unlike a full-text runtime search, `KNN` can't appear just anywhere in the query: it needs a `LIMIT` after it.
+{applies_to}`stack: preview serverless, preview 9.6+` `KNN` also uses runtime search on `dense_vector` expressions, such as the embeddings that the [`DENSE_VECTOR` command](elasticsearch://reference/query-languages/esql/commands/dense-vector.md) generates. It runs an exact search that compares the query vector with the vector in every row, instead of an approximate search in a vector index. Unlike a full-text runtime search, `KNN` can't appear just anywhere in the query: it needs a `LIMIT` after it.
 
 {applies_to}`stack: preview =9.5` In 9.5, only `MATCH` and the match operator support runtime search, with the same placement restrictions as a search on an indexed field. They don't support options and don't contribute to `_score`.
 
@@ -137,7 +137,7 @@ For migrating queries from other Kibana interfaces, the `KQL` function preserves
 
 The [`KNN` function](elasticsearch://reference/query-languages/esql/functions-operators/dense-vector-functions/knn.md) finds the k nearest vectors to a query vector, as measured by a similarity metric. It performs approximate search on indexed `dense_vector` or `semantic_text` fields.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` On `dense_vector` expressions that are not backed by an index, `KNN` runs an exact search instead. Refer to [Runtime search on expressions](#match-on-expressions).
+{applies_to}`stack: preview serverless, preview 9.6+` On `dense_vector` expressions that are not backed by an index, `KNN` runs an exact search instead. Refer to [Runtime search on expressions](#match-on-expressions).
 
 Use `KNN` for vector similarity search use cases, such as finding semantically similar documents or implementing recommendation systems based on vector embeddings.
 

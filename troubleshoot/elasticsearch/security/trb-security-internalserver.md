@@ -3,8 +3,9 @@ navigation_title: Kibana internal server error
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/trb-security-internalserver.html
 applies_to:
-  deployment:
-    self:
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: self
 products:
   - id: elasticsearch
 ---

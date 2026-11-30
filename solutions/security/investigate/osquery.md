@@ -36,7 +36,7 @@ To use Osquery, you must add the [Osquery manager integration](manage-integratio
 
 To use **Osquery Manager**, you must be assigned to a role with the following privileges:
 
-* {applies_to}`stack: removed 9.2` {applies_to}`serverless: removed` `Read` privileges for the `logs-osquery_manager.result*` index.
+* {applies_to}`stack: removed serverless, removed 9.2+` `Read` privileges for the `logs-osquery_manager.result*` index.
 * {{kib}} privileges for **Osquery Manager**. The `All` privilege enables you to run, schedule, and save queries. `Read` enables you to view live and scheduled query results, but you cannot run live queries or edit.
 
 
@@ -132,7 +132,7 @@ You can also create a custom pack with one or more queries. For example, when cr
 
 You can run packs as live queries or schedule packs to run for one or more agent policies. When scheduled, queries in the pack are run for all agents in those policies.
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` The schedule is set at the pack level and inherited by all queries in the pack. Individual queries can override the pack schedule.
+{applies_to}`stack: ga serverless, ga 9.5+` The schedule is set at the pack level and inherited by all queries in the pack. Individual queries can override the pack schedule.
 
 ### Create or edit a pack
 
@@ -264,10 +264,10 @@ To save a query:
 
         * The frequency to run the query.
         
-            {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` This frequency applies when the query is added to a pack that uses an **Interval** schedule. If the pack uses a **Date & time** schedule, the query inherits the [pack schedule](#osquery-set-pack-schedule) instead.
+            {applies_to}`stack: ga serverless, ga 9.5+` This frequency applies when the query is added to a pack that uses an **Interval** schedule. If the pack uses a **Date & time** schedule, the query inherits the [pack schedule](#osquery-set-pack-schedule) instead.
         * The minimum [version of Osquery](https://github.com/osquery/osquery/releases) required to run the query.
         * The operating system required to run the query. For information about supported platforms per table, refer to the [Osquery schema](https://osquery.io/schema).
-        * {applies_to}`stack: beta` {applies_to}`serverless: beta` The result type, which controls how scheduled pack results are logged. **Snapshot** (the default) logs a full point-in-time result set for each run. **Differential** logs only rows added or removed since the last run. **Differential (Ignore removals)** logs only added rows. For more information, refer to Osquery [snapshot logs](https://osquery.readthedocs.io/en/stable/deployment/logging/#snapshot-logs) and [differential logs](https://osquery.readthedocs.io/en/stable/deployment/logging/#differential-logs).
+        * {applies_to}`stack: beta serverless, beta <9.0+` The result type, which controls how scheduled pack results are logged. **Snapshot** (the default) logs a full point-in-time result set for each run. **Differential** logs only rows added or removed since the last run. **Differential (Ignore removals)** logs only added rows. For more information, refer to Osquery [snapshot logs](https://osquery.readthedocs.io/en/stable/deployment/logging/#snapshot-logs) and [differential logs](https://osquery.readthedocs.io/en/stable/deployment/logging/#differential-logs).
 
 3. Click **Test configuration** to test the query and any mapped fields:
 

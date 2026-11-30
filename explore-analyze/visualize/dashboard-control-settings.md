@@ -43,7 +43,7 @@ Set these in the control's editor: when you add the control, or later by hoverin
 
     {applies_to}`stack: ga 9.0-9.3` In these versions, this is set once for the whole dashboard in the same control settings dialog, applying to all controls.
 
-**Always load all results** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+`
+**Always load all results** {applies_to}`stack: ga serverless, ga 9.6+`
 :   Options list only. By default, a large data set can return a partial list, and the control shows **Some values might be missing**. Turn this option on to load the full list. The list takes longer to load.
 
 **Ignore timeout for results** {applies_to}`stack: ga 9.0-9.5`
@@ -82,7 +82,7 @@ Set these in the control's editor: when you add the control, or later by hoverin
 **Label**
 :   Overwrite the default variable name with a clearer label.
 
-**Selections** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3`
+**Selections** {applies_to}`stack: preview serverless, preview 9.3+`
 :   Let viewers select a single value (default) or multiple values.
 
 ### Display settings [variable-display-settings]

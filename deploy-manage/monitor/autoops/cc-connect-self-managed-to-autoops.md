@@ -30,13 +30,13 @@ Ensure your system meets the following requirements before proceeding:
 
 * Your cluster is on a [supported {{es}} version](https://www.elastic.co/support/eol) (7.17.x or later).
 * The agent you install for the connection is allowed to send metrics to {{ecloud}}.
-* {applies_to}`eck: ga 3.3` To install {{agent}} using ECK, your ECK operator is on version 3.3.0 or later.
-* {applies_to}`eck: ga 3.3.1` The instance of {{agent}} you install meets the version requirements for your license type:
+* {applies_to}`orchestration: { eck: 'ga 3.3' }` To install {{agent}} using ECK, your ECK operator is on version 3.3.0 or later.
+* {applies_to}`orchestration: { eck: 'ga 3.3.1' }` The instance of {{agent}} you install meets the version requirements for your license type:
   * **Basic license**: 9.2.4 or later.
   * **Enterprise license**: 9.2.1 or later.
 
 :::{important}
-:applies_to: { eck: ga 3.3.1 }
+:applies_to: { orchestration: { eck: 'ga 3.3.1' } }
 If your ECK-managed cluster's license is downgraded, you must upgrade {{agent}} accordingly to avoid your `AutoOpsAgentPolicy` resource becoming invalid.
 :::
 
@@ -108,7 +108,7 @@ Select one of the following methods to install {{agent}}:
 * **{{k8s}}**
 * **Docker**
 * **Linux**
-* {applies_to}`eck: ga 3.3`  **{{eck}} (ECK)**
+* {applies_to}`orchestration: { eck: 'ga 3.3' }`  **{{eck}} (ECK)**
 
 :::{note}
 :applies_to: { eck: }
@@ -271,7 +271,8 @@ It might take a few minutes for your cluster details to be validated and the fir
 ::::{tab-item} ECK
 :sync: installation-ECK
 ```{applies_to}
-eck: ga 3.3
+orchestration:
+  eck: ga 3.3
 ```
 1. Copy the YAML manifest. 
 2. (Optional) Paste it into a text editor and change the values of the following variables:
@@ -326,7 +327,8 @@ After your setup is complete, the **Open AutoOps** button is displayed in the wi
 ::::{tab-item} ECK
 :sync: launch-eck
 ```{applies_to}
-eck: ga 3.3
+orchestration:
+  eck: ga 3.3
 ```
 The agent detects which {{es}} clusters to monitor based on the correct `resourceSelector` label. The `resourceSelector` uses standard {{k8s}} [label selectors](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors) to match the clusters. 
 
@@ -386,7 +388,7 @@ Complete the following steps to disconnect your cluster from your Cloud organiza
 5. Enter the cluster’s name in the field that is displayed and then select **Disconnect cluster**.
 
 :::{tip}
-:applies_to: { eck: ga 3.3 }
+:applies_to: { orchestration: { eck: 'ga 3.3' } }
 If your chosen installation method is ECK, you can also disconnect a cluster by removing your `resourceSelector` label from it. Run the following command:
 ```js
   kubectl -n {{namespace}} label elasticsearch <elasticsearch_cluster_name> autoops-

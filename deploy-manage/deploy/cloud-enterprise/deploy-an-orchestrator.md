@@ -1,7 +1,7 @@
 ---
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 navigation_title: Install an orchestrator
 products:
   - id: cloud-enterprise

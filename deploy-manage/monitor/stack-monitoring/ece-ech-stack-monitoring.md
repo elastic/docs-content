@@ -10,9 +10,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-monitoring-setup.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-restrictions-monitoring.html
 applies_to:
-  deployment:
-    ece: all
-    ess: all
+  orchestration:
+    ece:
+    ech:
 products:
   - id: cloud-enterprise
   - id: cloud-hosted

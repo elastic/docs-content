@@ -3,9 +3,9 @@ navigation_title: Migrate to {{ilm-init}} (self-managed and ECK)
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/ilm-with-existing-indices.html
 applies_to:
-  deployment:
-    self: ga
-    eck: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga eck, ga self
 products:
   - id: elasticsearch
 ---

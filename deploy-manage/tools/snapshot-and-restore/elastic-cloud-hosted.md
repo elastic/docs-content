@@ -4,8 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-custom-repository.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-custom-repository.html
 applies_to:
-  deployment:
-    ess:
+  orchestration:
+    ech:
 products:
   - id: cloud-hosted
 ---

@@ -3,8 +3,9 @@ navigation_title: Password setup failures
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/trb-security-setup.html
 applies_to:
-  deployment:
-    self:
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: self
 products:
   - id: elasticsearch
 ---

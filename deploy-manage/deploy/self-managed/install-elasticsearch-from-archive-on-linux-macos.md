@@ -4,7 +4,7 @@ description: Install Elasticsearch on Linux or macOS by downloading and extracti
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/targz.html
 applies_to:
-  deployment:
+  orchestration:
     self: ga
 products:
   - id: elasticsearch

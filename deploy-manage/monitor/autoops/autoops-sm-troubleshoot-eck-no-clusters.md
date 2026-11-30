@@ -1,6 +1,6 @@
 ---
 applies_to:
-  deployment:
+  orchestration:
     eck: ga 3.3
 navigation_title: Connected clusters not appearing with ECK
 products:
@@ -130,7 +130,8 @@ If any errors in the logs mention "authorization" or "unauthorized connection", 
 ## Verify {{agent}} version meets license requirements
 
 ```{applies_to}
-eck: ga 3.3.1
+orchestration:
+  eck: ga 3.3.1
 ```
 
 The minimum required {{agent}} version for the ECK installation method depends on your license type. If the agent version is below the minimum for your license, the `AutoOpsAgentPolicy` resource enters the `Invalid` phase.

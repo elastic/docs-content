@@ -3,10 +3,9 @@ navigation_title: Active Directory account lockout
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/trouble-shoot-active-directory.html
 applies_to:
-  deployment:
-    eck:
-    ece:
-    self:
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ece, eck, self
 products:
   - id: elasticsearch
 ---

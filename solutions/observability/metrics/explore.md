@@ -25,8 +25,8 @@ Pick a language based on what you ingested and what you want to do:
 
 | If you want to | Use |
 |---|---|
-| Run time-series queries over OpenTelemetry (OTel) or Prometheus remote write metrics, including counters, rates, and time buckets | {applies_to}`stack: ga 9.4+, preview 9.2-9.3` {applies_to}`serverless: ga` [{{esql}} with time-series (TS) mode](#metrics-query-esql-ts) |
-| Reuse existing Prometheus query expressions or Grafana dashboards | {applies_to}`stack: ga 9.5+, preview =9.4` {applies_to}`serverless: ga` [PromQL](#metrics-query-promql) |
+| Run time-series queries over OpenTelemetry (OTel) or Prometheus remote write metrics, including counters, rates, and time buckets | {applies_to}`stack: ga serverless, ga 9.4+, preview 9.2-9.3` [{{esql}} with time-series (TS) mode](#metrics-query-esql-ts) |
+| Reuse existing Prometheus query expressions or Grafana dashboards | {applies_to}`stack: ga serverless, ga 9.5+, preview =9.4` [PromQL](#metrics-query-promql) |
 
 ### {{esql}} for metrics [metrics-query-esql]
 
@@ -80,7 +80,7 @@ If you use Grafana, point its built-in Prometheus data source at the {{es}} `/_p
 
 The UI you use to explore time-series metrics depends on your deployment and {{stack}} version.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Use **Discover** in {{kib}} to explore time-series metrics data, apply filters, and run {{esql}} queries. In Discover, run a `TS` query in {{esql}} mode to open a chart grid of available metrics. You can search, filter, break metrics down by dimension, and add charts to a dashboard. For the Discover metrics workflow, refer to [Explore metrics data with Discover in {{kib}}](/solutions/observability/infra-and-hosts/discover-metrics.md).
+{applies_to}`stack: ga serverless, ga 9.4+` Use **Discover** in {{kib}} to explore time-series metrics data, apply filters, and run {{esql}} queries. In Discover, run a `TS` query in {{esql}} mode to open a chart grid of available metrics. You can search, filter, break metrics down by dimension, and add charts to a dashboard. For the Discover metrics workflow, refer to [Explore metrics data with Discover in {{kib}}](/solutions/observability/infra-and-hosts/discover-metrics.md).
 
 {applies_to}`stack: deprecated 9.4+, ga 9.0-9.3` Use **Metrics Explorer** to create time-series visualizations of your metrics, chart them against related metrics, and break them down by the field of your choice. For the Metrics Explorer workflow, refer to [Explore infrastructure metrics over time](/solutions/observability/infra-and-hosts/explore-infrastructure-metrics-over-time.md).
 

@@ -5,9 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/general-sign-up-trial.html
   - https://www.elastic.co/guide/en/cloud/current/ec-getting-started-existing-email.html
 applies_to:
-  deployment:
-    ess: ga
-  serverless: ga
+  orchestration:
+    ecloud: ga
 products:
   - id: cloud-hosted
   - id: cloud-serverless

@@ -4,8 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-fips.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s_installation.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -76,7 +76,8 @@ kubectl patch sts elastic-operator -n elastic-system -p '{"spec":{"template":{"s
 ## Operator-managed {{es}} FIPS keystore password [k8s-fips-keystore-password]
 
 ```{applies_to}
-eck: ga 3.4
+orchestration:
+  eck: ga 3.4
 ```
 
 When FIPS mode is enabled in {{es}} (`xpack.security.fips_mode.enabled: true`), {{es}} requires a password-protected keystore. Starting with ECK 3.4.0 and {{es}} 9.4.0+, the operator automatically manages this for you by generating, storing, and configuring the {{es}} keystore password, eliminating the need for manual `podTemplate` overrides.

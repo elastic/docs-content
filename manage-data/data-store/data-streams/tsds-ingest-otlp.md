@@ -2,10 +2,9 @@
 navigation_title: "OTLP/HTTP endpoint"
 description: "How OpenTelemetry metrics sent to the Elasticsearch OTLP/HTTP endpoint are stored in time series data streams."
 applies_to:
-  deployment:
-    self: ga 9.2
-    ece: ga
-    eck: ga
+  stack:
+    version: 9.2+, unavailable serverless
+    deployment: ece, eck, self
 products:
   - id: elasticsearch
 ---

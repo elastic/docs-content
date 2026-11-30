@@ -1,6 +1,6 @@
 ---
 applies_to:
-  deployment:
+  orchestration:
     eck: preview 3.1
 products:
   - id: cloud-kubernetes

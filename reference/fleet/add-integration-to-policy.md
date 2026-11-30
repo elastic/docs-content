@@ -20,14 +20,14 @@ Add an integration to one or more [{{agent}} policies](/reference/fleet/agent-po
 
 To add an integration to an {{agent}} policy, your role needs the `All` privilege for **Fleet** and **Integrations**.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` If you [customize sub-feature privileges for {{fleet}}](/reference/fleet/fleet-roles-privileges.md#fleet-roles-and-privileges-sub-features), the role needs the `All` privilege for **Agent policies**.
+{applies_to}`stack: ga serverless, ga 9.1+` If you [customize sub-feature privileges for {{fleet}}](/reference/fleet/fleet-roles-privileges.md#fleet-roles-and-privileges-sub-features), the role needs the `All` privilege for **Agent policies**.
 
 ## Add an integration [add-integration-to-policy-steps]
 
 1. In {{kib}}, find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Search for and select an integration. You can select a category to narrow your search.
 
-    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If the integration is part of a collection, select the collection tile, then select the integration in the flyout.
+    {applies_to}`stack: ga serverless, ga 9.6+` If the integration is part of a collection, select the collection tile, then select the integration in the flyout.
 
 3. Open the **Add <integration>** page:
 

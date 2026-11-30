@@ -194,7 +194,7 @@ You can create dashboard drilldowns that include the specified time range for **
 6. Click **Save and return**.
 7. In the application menu, select **Save as**, then make sure **Store time with dashboard** is deselected.
 
-    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` **Save as** is in the menu that opens from the arrow next to **Save**.
+    {applies_to}`stack: ga serverless, ga 9.3+` **Save as** is in the menu that opens from the arrow next to **Save**.
 
 ::::
 

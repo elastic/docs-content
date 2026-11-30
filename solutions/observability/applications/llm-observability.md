@@ -1,6 +1,10 @@
 ---
 navigation_title: LLM and agentic AI observability
 description: Monitor the performance, usage, and cost of LLM and agentic AI applications with Elastic Observability. Collect metrics, logs, and traces, and analyze prompts and responses in prebuilt dashboards.
+applies_to:
+  stack:
+    version: '<9.0+, serverless'
+    project: observability
 products:
   - id: observability
   - id: apm

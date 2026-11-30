@@ -17,7 +17,7 @@ You can add tags to {{agent}} during enrollment or later in {{fleet}}, then use 
 
 Tags are useful for capturing information that is specific to the installation environment, such as machine type, location, operating system, or environment. Tags can be any information that helps you filter and perform operations on {{agent}}s with the same attributes.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` You can also add the tags to the data that {{agent}}s collect, so you can filter it by tag in Discover, dashboards, alerting rules, and detection rules. Refer to [Include agent tags in events](/reference/fleet/agent-policy.md#agent-policy-include-agent-tags).
+{applies_to}`stack: ga serverless, ga 9.6+` You can also add the tags to the data that {{agent}}s collect, so you can filter it by tag in Discover, dashboards, alerting rules, and detection rules. Refer to [Include agent tags in events](/reference/fleet/agent-policy.md#agent-policy-include-agent-tags).
 
 :::{note}
 You can't add, remove, rename, or delete tags in {{fleet}} for agents enrolled in a [hosted agent policy](/reference/fleet/agent-policy.md#agent-policy-types), such as the {{ecloud}} agent policy.
@@ -45,7 +45,7 @@ To manage tags in {{fleet}}:
     | --- | --- |
     | Create a tag | In the search field, enter the tag name, then select **Create a new tag "<tag name>"**. The new tag is checked, which shows that it's added to the selected agents. |
     | Add or remove a tag | Select a tag to add it to or remove it from the selected agents. The tags shown with each agent's host name in the **Host** column update to match. |
-    | Rename a tag | Hover over the tag and select the tag options icon {icon}`ellipsis`. Enter a new name and press **Enter**. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` You can also select **Save**. The tag is renamed for all agents that have it, including agents that aren't selected. |
+    | Rename a tag | Hover over the tag and select the tag options icon {icon}`ellipsis`. Enter a new name and press **Enter**. {applies_to}`stack: ga serverless, ga 9.5+` You can also select **Save**. The tag is renamed for all agents that have it, including agents that aren't selected. |
     | Delete a tag | Hover over the tag, select the tag options icon {icon}`ellipsis`, then select **Delete tag**. The tag is removed from all agents that have it, including agents that aren't selected. |
 
 
@@ -82,7 +82,7 @@ For more information about running {{agent}} in containers, refer to the guides 
 
 On the **Agents** tab in {{fleet}}, select the tags you want from the **Tags** filter. You can also use a KQL query in the search bar, such as `fleet-agents.tags : "production"`.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` To find agents that don't have any tags, select **No tags** in the **Tags** filter.
+{applies_to}`stack: ga serverless, ga 9.1+` To find agents that don't have any tags, select **No tags** in the **Tags** filter.
 
 :::{image} images/agent-tags.png
 :alt: Tags filter on the Fleet Agents tab

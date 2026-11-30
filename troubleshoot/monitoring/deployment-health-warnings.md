@@ -4,8 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-deployment-no-op.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-deployment-no-op.html
 applies_to:
-  deployment:
-    ess: all
+  orchestration:
+    ech:
 products:
   - id: cloud-hosted
 ---

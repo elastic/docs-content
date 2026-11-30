@@ -39,13 +39,13 @@ The query can also use the following commands. If it uses any other command, **D
 
 - `LIMIT`
 - `SORT`
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` `WHERE`
+- {applies_to}`stack: ga serverless, ga 9.4+` `WHERE`
 
 To visualize your metrics data as charts:
   - The data stream needs its **Index mode** set to **Time series**. Open **Index Management** using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Data Streams** tab to find your data stream's index mode.
   - The metric must be a time series metric. Gauge, counter, and histogram metrics are supported.
 
-    {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Histogram metrics are charted using the 95th percentile by default. Supported field types are [`tdigest`](elasticsearch://reference/elasticsearch/mapping-reference/t-digest.md) and [`exponential_histogram`](elasticsearch://reference/elasticsearch/mapping-reference/exponential-histogram.md).
+    {applies_to}`stack: ga serverless, ga 9.4+` Histogram metrics are charted using the 95th percentile by default. Supported field types are [`tdigest`](elasticsearch://reference/elasticsearch/mapping-reference/t-digest.md) and [`exponential_histogram`](elasticsearch://reference/elasticsearch/mapping-reference/exponential-histogram.md).
 
     Metrics stored as the legacy [`histogram`](elasticsearch://reference/elasticsearch/mapping-reference/histogram.md) field type are also charted, but their percentiles are calculated assuming T-Digest encoding. If the histogram was encoded differently, the chart shows a warning that the values might be approximate.
 
@@ -78,7 +78,7 @@ Use the search function to find and visualize specific metric data:
 :screenshot:
 :::
 
-**Sort the metrics grid** {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+**Sort the metrics grid** {applies_to}`stack: ga serverless, ga 9.6+`
 :   Choose a sort order for the metrics grid:
     - **Alphabetically** (default)
     - **Recently explored**: Metrics you've interacted with, for example through **View details** or **Copy to dashboard**, appear first, the most recent first.
@@ -87,7 +87,7 @@ Use the search function to find and visualize specific metric data:
 
 Break down your metrics by dimensions to find metrics that contain those dimensions and identify which values in those dimensions contribute the most to each metric.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` You can break down by up to five dimensions at a time. Each chart shows a separate line for every combination of the selected dimension values.
+{applies_to}`stack: ga serverless, ga 9.4+` You can break down by up to five dimensions at a time. Each chart shows a separate line for every combination of the selected dimension values.
 
 The **Dimensions** control shows a badge with the number of selected dimensions. Select **Clear selection** to deselect them all. If you select five dimensions, you must deselect a dimension before you can add another.
 
@@ -124,7 +124,7 @@ Select specific values to focus on within the dimension. You can select up to 10
 
 :::::
 
-**Change how metrics are aggregated** {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+**Change how metrics are aggregated** {applies_to}`stack: ga serverless, ga 9.6+`
 :   Select **Edit grid of metrics** ({icon}`pencil`) in the toolbar to open the **Configuration** flyout, where you can change the default aggregation for each metric type. Select **Apply and close** to update every metric of that type in the current Discover tab.
     - **Counter**: average, sum (default), minimum, and maximum
     - **Gauge**: average (default), sum, minimum, and maximum

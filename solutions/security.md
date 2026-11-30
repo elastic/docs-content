@@ -54,7 +54,7 @@ A separate feature, cloud native vulnerability management (CNVM), scans your Lin
 
 It also sends process, file, and network activity to {{elastic-sec}}, where prebuilt rules and {{ml}} can find threats in it.
 
-{applies_to}`serverless: beta` {applies_to}`stack: beta 9.3` For Kubernetes containers, Defend for Containers alerts on drift and can block process and file operations that match your policy.
+{applies_to}`stack: beta serverless, beta 9.3+` For Kubernetes containers, Defend for Containers alerts on drift and can block process and file operations that match your policy.
 
 [Learn more about cloud workload protection →](/solutions/security/manage/manage-cloud-workload-protection.md)
 
@@ -64,14 +64,14 @@ It also sends process, file, and network activity to {{elastic-sec}}, where preb
 
 With AI features, you can:
 
-* **Migrate from another SIEM:** [Automatic Migration](/solutions/security/get-started/automatic-migration.md) translates your existing detection rules and dashboards into {{elastic-sec}}, so you don't rebuild your detection content by hand. Supported SIEMs and asset types vary by deployment type and version. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+, preview =9.0`
+* **Migrate from another SIEM:** [Automatic Migration](/solutions/security/get-started/automatic-migration.md) translates your existing detection rules and dashboards into {{elastic-sec}}, so you don't rebuild your detection content by hand. Supported SIEMs and asset types vary by deployment type and version. {applies_to}`stack: ga serverless, ga 9.1+, preview =9.0`
 * **Bring in data that has no integration:** [Automatic Import](/explore-analyze/ai-features/automatic-import.md) builds a custom integration from a sample of your logs.
-* **Write and tune detection rules:** [Security skills](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#security-skills) in {{agent-builder}} draft {{esql}} rules from a plain-language description of what you want to detect. Depending on your version, they also suggest prebuilt rules for the integrations you already have, and find out why a rule is noisy. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+`
+* **Write and tune detection rules:** [Security skills](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#security-skills) in {{agent-builder}} draft {{esql}} rules from a plain-language description of what you want to detect. Depending on your version, they also suggest prebuilt rules for the integrations you already have, and find out why a rule is noisy. {applies_to}`stack: ga serverless, ga 9.4+`
 * **Get through alert volume:** [Attack Discovery](/solutions/security/ai/attack-discovery/index.md) groups related alerts into attacks and maps them to MITRE ATT&CK®, so you triage one attack instead of each alert in it.
-* **Investigate and respond:** [{{agent-builder}}](/solutions/security/ai/agent-builder/agent-builder.md) answers questions about your alerts and data, and writes {{esql}} queries for you. With [Workflows](/explore-analyze/workflows.md), custom agents can also isolate hosts, create cases, and send notifications, so you can automate routine response steps. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+, preview 9.3`
+* **Investigate and respond:** [{{agent-builder}}](/solutions/security/ai/agent-builder/agent-builder.md) answers questions about your alerts and data, and writes {{esql}} queries for you. With [Workflows](/explore-analyze/workflows.md), custom agents can also isolate hosts, create cases, and send notifications, so you can automate routine response steps. {applies_to}`stack: ga serverless, ga 9.4+, preview =9.3`
 
-  {applies_to}`stack: ga 9.0-9.5, deprecated 9.6+` {applies_to}`serverless: deprecated` [AI Assistant](/solutions/security/ai/ai-assistant.md) also answers questions about your alerts and writes {{esql}} queries. It's deprecated in favor of {{agent-builder}}. To switch, refer to [](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md).
-* **Keep endpoint protection working:** [Automatic Troubleshooting](/solutions/security/manage-elastic-defend/automatic-troubleshooting.md) finds issues that stop {{elastic-defend}} from protecting your hosts, such as conflicts with third-party antivirus software. {applies_to}`serverless: ga` {applies_to}`stack: ga 9.2+, preview 9.0-9.1`
+  {applies_to}`stack: deprecated serverless, deprecated 9.6+, ga 9.0-9.5` [AI Assistant](/solutions/security/ai/ai-assistant.md) also answers questions about your alerts and writes {{esql}} queries. It's deprecated in favor of {{agent-builder}}. To switch, refer to [](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md).
+* **Keep endpoint protection working:** [Automatic Troubleshooting](/solutions/security/manage-elastic-defend/automatic-troubleshooting.md) finds issues that stop {{elastic-defend}} from protecting your hosts, such as conflicts with third-party antivirus software. {applies_to}`stack: ga serverless, ga 9.2+, preview 9.0-9.1`
 
 :::{note}
 :applies_to: {serverless: preview, stack: unavailable}

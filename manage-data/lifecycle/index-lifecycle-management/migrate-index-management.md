@@ -4,9 +4,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-migrate-index-management.html
   - https://www.elastic.co/guide/en/cloud/current/ec-migrate-index-management.html
 applies_to:
-  deployment:
-    ece: ga
-    ess: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga ech, ga ece
 products:
   - id: cloud-enterprise
   - id: cloud-hosted

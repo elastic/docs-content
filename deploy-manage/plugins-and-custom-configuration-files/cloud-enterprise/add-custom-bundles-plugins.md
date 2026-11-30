@@ -4,7 +4,7 @@ description: Add custom Elasticsearch plugins and configuration files to ECE dep
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-add-custom-bundle-plugin.html
 applies_to:
-  deployment:
+  orchestration:
     ece:
 products:
   - id: cloud-enterprise

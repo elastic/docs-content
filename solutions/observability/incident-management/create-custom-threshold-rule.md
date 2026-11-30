@@ -245,7 +245,7 @@ For more information on creating connectors, refer to [Connectors](/deploy-manag
 
 
 :::::{dropdown} Action frequency
-After you select a connector, you must set the action frequency. You can choose to create a summary of alerts on each check interval or on a custom interval. Alternatively, you can set the action frequency such that you choose how often the action runs (for example, at each check interval, only when the alert status changes, or at a custom action interval). In this case, you must also select the specific threshold condition that affects when actions run: `Alert`, {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` `Warning`, `No Data`, or `Recovered`.
+After you select a connector, you must set the action frequency. You can choose to create a summary of alerts on each check interval or on a custom interval. Alternatively, you can set the action frequency such that you choose how often the action runs (for example, at each check interval, only when the alert status changes, or at a custom action interval). In this case, you must also select the specific threshold condition that affects when actions run: `Alert`, {applies_to}`stack: ga serverless, ga 9.5+` `Warning`, `No Data`, or `Recovered`.
 
 :::{image} /solutions/images/serverless-custom-threshold-run-when.png
 :alt: Configure when a rule is triggered

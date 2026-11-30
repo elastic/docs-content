@@ -3,9 +3,9 @@ navigation_title: Compare Cloud Hosted and Serverless
 mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/elasticsearch-differences.html
 applies_to:
-  serverless:
-  deployment:
-    ess:
+  stack:
+    version: '<9.0+, serverless'
+    deployment: ech
 products:
   - id: cloud-serverless
 ---

@@ -1,7 +1,7 @@
 ---
 navigation_title: Upgrade on {{ece}}
 applies_to:
-  deployment:
+  orchestration:
     ece: ga
 products:
   - id: kibana

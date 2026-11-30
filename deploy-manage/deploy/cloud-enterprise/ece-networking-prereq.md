@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-networking-prereq.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---
@@ -23,7 +23,7 @@ To secure your ECE deployment, configure your firewall rules as follows:
 :::::{note}
 The port requirements in this page apply independently of the IP family. In a dual-stack environment, the inbound ports listed here still receive IPv4 traffic, because client traffic reaches the ECE hosts over IPv4. Allow IPv6 in your firewalls, security controls, and routing policies for outbound traffic if you need IPv6 egress.
 
-{applies_to}`ece: ga 4.2` To learn to what extent ECE can be integrated into dual-stack networks, refer to [IPv6 support](./ece-ipv6-support.md).
+{applies_to}`orchestration: { ece: 'ga 4.2' }` To learn to what extent ECE can be integrated into dual-stack networks, refer to [IPv6 support](./ece-ipv6-support.md).
 :::::
 
 * [Inbound traffic](#ece-inbound)
@@ -84,7 +84,7 @@ Open these ports for outbound traffic:
 Outbound traffic must also permit connections to the [snapshot repositories](../../tools/snapshot-and-restore/cloud-enterprise.md) you intend to use. Ports depend on the snapshot repository type. Refer to the external supported providers to confirm the exact list of ports.
 ::::
 
-{applies_to}`ece: ga 4.2` If IPv6 egress is required, host and container networking must also be configured accordingly, with dual-stack interfaces and container runtime IPv6 support. Refer to [IPv6 egress](./ece-ipv6-support.md#ece-ipv6-egress).
+{applies_to}`orchestration: { ece: 'ga 4.2' }` If IPv6 egress is required, host and container networking must also be configured accordingly, with dual-stack interfaces and container runtime IPv6 support. Refer to [IPv6 egress](./ece-ipv6-support.md#ece-ipv6-egress).
 
 ## Container communication on the same host [ece-container-communication-on-same-host]
 
@@ -96,7 +96,7 @@ The following ports need to be open for containers communicating with the host o
 | 2180 | ZooKeeper admin port | All roles |
 | 2375 | Docker admin port | All roles |
 | 2191-2199 | Debug ports | Director |
-| 2898-2908, 3191-3201, 3898-3908 | {applies_to}`ece: ga 4.3` Reserved for ZooKeeper. Published by the ZooKeeper container but not in use. Not required between hosts. | Director |
+| 2898-2908, 3191-3201, 3898-3908 | {applies_to}`orchestration: { ece: 'ga 4.3' }` Reserved for ZooKeeper. Published by the ZooKeeper container but not in use. Not required between hosts. | Director |
 | 5000-5010 | Java Virtual Machine (JVM)/debug ports | All roles |
 | 8080-8084 | Health/monitoring ports | All roles |
 | 9000, 9043 | Internal proxy use | Proxy |

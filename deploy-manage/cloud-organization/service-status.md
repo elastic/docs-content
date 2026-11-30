@@ -8,9 +8,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-heroku/current/echservice_status_api.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/echsubscribe_to_individual_regionscomponents.html
 applies_to:
-  deployment:
-    ess: all
-  serverless: all
+  orchestration:
+    ech:
+    serverless:
 products:
   - id: cloud-hosted
   - id: cloud-serverless

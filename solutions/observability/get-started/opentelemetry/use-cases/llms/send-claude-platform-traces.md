@@ -2,10 +2,10 @@
 navigation_title: Claude Platform
 description: Send OpenTelemetry traces from the Claude Platform, including Messages API requests and Claude Managed Agents sessions, to Elastic Observability through the Elastic Cloud Managed OTLP Endpoint.
 applies_to:
-  serverless:
-    observability: ga
-  deployment:
-    ech: ga
+  stack:
+    version: 9.0+, serverless
+    deployment: ech
+    project: observability
 products:
   - id: observability
   - id: cloud-serverless

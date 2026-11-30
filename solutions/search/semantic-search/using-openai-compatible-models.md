@@ -112,7 +112,7 @@ Exposing a local endpoint to the internet can introduce security risks. Anyone w
    The response should be similar to the previous one.
 
 ## Connect the local LLM to Agent Builder
-{applies_to}`stack: preview =9.2, ga 9.3+` {applies_to}`serverless: ga`
+{applies_to}`stack: ga serverless, ga 9.3+, preview =9.2`
 
 You can connect your locally hosted LLM to Elastic using the [OpenAI connector](kibana://reference/connectors-kibana/openai-action-type.md), provided that your model is compatible with the OpenAI API format.
 

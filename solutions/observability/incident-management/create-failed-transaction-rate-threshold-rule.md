@@ -4,8 +4,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-failed-transaction-rate-threshold-rule.html
   - https://www.elastic.co/guide/en/serverless/current/observability-create-failed-transaction-rate-threshold-alert-rule.html
 applies_to:
-  stack: ga
-  serverless: ga
+  stack:
+    version: 'ga serverless, ga <9.0+'
+    project: observability
 products:
   - id: observability
   - id: cloud-serverless
@@ -24,8 +25,17 @@ You can create a failed transaction rate threshold rule to alert you when the ra
 
 To create failed transaction rate threshold rules, you need the following:
 
-- {applies_to}`stack: ga` An [appropriate license](https://www.elastic.co/subscriptions).
-- {applies_to}`serverless: ga` The **Editor** role or higher for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: { version: 'ga serverless', project: observability }
+The **Editor** role or higher for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+:::
+
+:::{applies-item} stack: ga <9.0+
+An [appropriate license](https://www.elastic.co/subscriptions).
+:::
+::::
 
 :::{include} /solutions/_snippets/api-key-rules.md
 :::

@@ -151,7 +151,7 @@ From the Rules table, fill gaps for multiple rules using the **Fill gaps** bulk 
        ::::{applies-switch}
        :display: list
 
-       :::{applies-item} stack: ga 9.3+
+       :::{applies-item} stack: { version: 'ga serverless, ga 9.3+', project: security }
        Use the **Gap fill status** filter in the Rules table to find rules with the `Unfilled` gap status{applies_to}`stack: ga 9.4+`{applies_to}`serverless: ga` (or `Error` if automatic gap fill has exhausted retries and you want to try manual fills), then select **Bulk actions** > **Fill gaps**.
        :::
 

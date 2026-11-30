@@ -2,11 +2,10 @@
 navigation_title: Troubleshooting
 description: Resolve common issues when sending data to the Elastic Cloud Managed OTLP Endpoint.
 applies_to:
-  serverless:
-    observability: ga
-    security: ga
-  deployment:
-    ech: ga
+  stack:
+    version: 9.0+, serverless
+    deployment: ech
+    project: observability, security
 products:
   - id: cloud-serverless
   - id: observability

@@ -2,7 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/regions.html
 applies_to:
-  serverless:
+  orchestration:
+    serverless:
 products:
   - id: cloud-serverless
 navigation_title: Regions

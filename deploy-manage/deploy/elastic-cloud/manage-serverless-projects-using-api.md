@@ -2,7 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/security-project-settings.html
 applies_to:
-  serverless: ga
+  orchestration:
+    serverless: ga
 navigation_title: Manage projects with API
 ---
 
@@ -18,7 +19,7 @@ On this page, you can find examples of how to create and manage serverless proje
 - [Listing regions where projects can be created](#general-manage-project-with-api-list-available-regions)
 
 :::{tip}
-:applies_to: serverless: preview
+:applies_to: { orchestration: { serverless: preview } }
 For a command-line workflow, use the [Elastic CLI](cli://index.md) to run supported project operations. For an example of how to connect the CLI to {{ecloud}} and manage projects, follow [Connect to {{ecloud}} with the Elastic CLI](cli://cli/manage-elastic-cloud.md).
 :::
 

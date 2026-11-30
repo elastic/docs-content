@@ -2,11 +2,7 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/_perform_update_or_delete_by_query.html
 applies_to:
-  deployment:
-    eck:
-    ess:
-    ece:
-    self:
+  stack: '<9.0+, unavailable serverless'
 products:
   - id: elasticsearch
 ---

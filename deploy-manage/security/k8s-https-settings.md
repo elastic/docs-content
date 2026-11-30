@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-custom-http-certificate.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-kibana-http-configuration.html
 applies_to:
-  deployment:
+  orchestration:
     eck:
 products:
   - id: cloud-kubernetes

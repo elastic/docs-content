@@ -3,8 +3,8 @@ navigation_title: Apply configuration settings
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-operator-config.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -195,6 +195,7 @@ LOG_VERBOSITY=2 METRICS_PORT=6060 NAMESPACES="ns1,ns2,ns3" ./elastic-operator ma
 ## Reduce operator memory usage with label-based discovery
 
 ```{applies_to}
+orchestration:
   eck: ga 3.5
 ```
 

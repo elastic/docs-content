@@ -1,7 +1,7 @@
 ---
 navigation_title: Upgrade on {{eck}}
 applies_to:
-  deployment:
+  orchestration:
     eck: ga
 products:
   - id: kibana

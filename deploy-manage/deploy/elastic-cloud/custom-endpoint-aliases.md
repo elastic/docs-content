@@ -3,8 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-regional-deployment-aliases.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-regional-deployment-aliases.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
 products:
   - id: cloud-hosted
 navigation_title: Custom endpoint aliases

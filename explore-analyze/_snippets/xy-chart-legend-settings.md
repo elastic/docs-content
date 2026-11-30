@@ -17,7 +17,7 @@ For legends positioned outside the chart on the left or right, use **Width** to 
 :::
 ::::
 
-**Layout** {applies_to}`stack: ga 9.4` {applies_to}`serverless: ga`
+**Layout** {applies_to}`stack: ga serverless, ga 9.4+`
 :   For legends positioned outside the chart at the top or bottom, choose how series labels are arranged:
 
     - **List**: A compact layout that flows series labels to fit the available space. List is the default for new charts when the legend is at the top or bottom.

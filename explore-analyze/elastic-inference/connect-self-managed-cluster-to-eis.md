@@ -1,10 +1,9 @@
 ---
 navigation_title: "EIS for {{ece}}, {{eck}}, and self-managed clusters"
 applies_to:
-  deployment:
-    self:
-    ece:
-    eck:
+  stack:
+    version: 9.3+, unavailable serverless
+    deployment: self, ece, eck
 products:
   - id: cloud-enterprise
   - id: cloud-kubernetes

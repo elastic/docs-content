@@ -5,6 +5,10 @@ description: Collect, manage, search, and analyze logs with Elastic Observabilit
 mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/logs-checklist.html
   - https://www.elastic.co/guide/en/serverless/current/observability-log-monitoring.html
+applies_to:
+  stack:
+    version: '<9.0+, serverless'
+    project: observability
 products:
   - id: observability
   - id: cloud-serverless

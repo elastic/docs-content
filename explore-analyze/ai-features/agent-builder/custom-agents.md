@@ -92,7 +92,7 @@ stack: ga 9.4+
 
 Optionally enable the **Enable Elastic capabilities** toggle to automatically assign all Elastic-built [tools](tools/builtin-tools-reference.md), [skills](builtin-skills-reference.md), and plugins to your agent. This toggle is disabled by default for custom agents.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` This toggle doesn't assign [connectors](connectors.md). You assign connectors after you save the agent.
+{applies_to}`stack: preview serverless, preview 9.6+` This toggle doesn't assign [connectors](connectors.md). You assign connectors after you save the agent.
 
 For more information, refer to [Elastic capabilities](agent-builder-agents.md#elastic-capabilities).
 
@@ -194,9 +194,9 @@ Switch to the **Tools** tab to assign [tools](tools.md) to your agent.
 
 Select the combination of built-in and custom tools available to the agent, based on your use case.
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` You can only assign existing tools on this tab. To create a tool for this agent, save the agent first, then follow [Create and attach a tool](tools/custom-tools.md#create-and-attach-a-tool).
+{applies_to}`stack: ga serverless, ga 9.5+` You can only assign existing tools on this tab. To create a tool for this agent, save the agent first, then follow [Create and attach a tool](tools/custom-tools.md#create-and-attach-a-tool).
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` You don't need to assign the [HTTP API tools](tools/builtin-tools-reference.md#http-api-tools). Every agent has them automatically.
+{applies_to}`stack: ga serverless, ga 9.6+` You don't need to assign the [HTTP API tools](tools/builtin-tools-reference.md#http-api-tools). Every agent has them automatically.
 
 :::::
 
@@ -270,9 +270,9 @@ From the **Agents** page, you can perform various actions on custom agents:
 - **Edit**: Modify the agent's settings, instructions, tools, or appearance.
 - **Clone**: Create a copy of the agent as a starting point for a new agent.
 - **Delete**: Remove the agent from your workspace.
-- {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` **Set as space default**: Make the agent the [space default agent](agent-builder-agents.md#space-default-agent). You need the **Create and edit agents** privilege. This action isn't available for hidden agents.
+- {applies_to}`stack: ga serverless, ga 9.6+` **Set as space default**: Make the agent the [space default agent](agent-builder-agents.md#space-default-agent). You need the **Create and edit agents** privilege. This action isn't available for hidden agents.
 
-The actions menu for a custom agent includes these options, plus **Manage access** {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` for agents whose access you can change:
+The actions menu for a custom agent includes these options, plus **Manage access** {applies_to}`stack: ga serverless, ga 9.5+` for agents whose access you can change:
 
 :::{image} images/chat-edit-clone-delete.png
 :screenshot:
@@ -305,14 +305,14 @@ Every agent has one of three access control levels:
 **Shared**
 :   Anyone can view. Only the owner or an administrator can edit.
 
-    {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Users you grant access to can also edit.
+    {applies_to}`stack: ga serverless, ga 9.5+` Users you grant access to can also edit.
 
 **Private**
 :   Only the owner or an administrator can view and edit.
 
-    {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Users you grant access to can also view it, and edit it if you give them **Editor** or **Manager**.
+    {applies_to}`stack: ga serverless, ga 9.5+` Users you grant access to can also view it, and edit it if you give them **Editor** or **Manager**.
 
-    {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` A **Private** agent can't be the [space default agent](agent-builder-agents.md#space-default-agent).
+    {applies_to}`stack: ga serverless, ga 9.6+` A **Private** agent can't be the [space default agent](agent-builder-agents.md#space-default-agent).
 
 :::{image} images/agent-access-control-levels.png
 :screenshot:
@@ -322,7 +322,7 @@ Every agent has one of three access control levels:
 
 Whatever the level, only the owner or an administrator can change it. For everyone else, the setting is read-only.
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` A user you give **Manager** access can also change the level.
+{applies_to}`stack: ga serverless, ga 9.5+` A user you give **Manager** access can also change the level.
 
 Who can delete an agent:
 
@@ -340,7 +340,7 @@ Anyone who can edit the agent, which on a **Public** agent means anyone.
 
 To grant access to individual users, refer to [Per-agent access controls](#per-agent-access-controls).
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The new default applies to new agents only. Agents that already exist keep the level they have, and agents created before access control existed are **Public**.
+{applies_to}`stack: ga serverless, ga 9.6+` The new default applies to new agents only. Agents that already exist keep the level they have, and agents created before access control existed are **Public**.
 
 Most built-in agents don't have an access control level at all. They're always available to everyone who can use {{agent-builder}}. The **Elastic AI Agent** is the exception: it does have a level, which is always **Public** and can't be changed, even by an administrator.
 
@@ -365,7 +365,7 @@ Each user you add gets one of three access levels. These are separate from the a
 :   Can find, view, and run the agent.
 
 **Editor**
-:   Everything a **User** can do, plus editing the agent's configuration, except its {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` [auto-approved APIs](#auto-approve-api-operations-optional).
+:   Everything a **User** can do, plus editing the agent's configuration, except its {applies_to}`stack: ga serverless, ga 9.6+` [auto-approved APIs](#auto-approve-api-operations-optional).
 
 **Manager**
 :   Everything an **Editor** can do, plus deleting the agent and managing who has access to it.

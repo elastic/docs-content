@@ -87,13 +87,25 @@ stack: ga 9.5+
 serverless: ga
 ```
 
-:::{admonition} Requirements
+:::::{admonition} Requirements
 This preference is available on:
 
-* {applies_to}`serverless: ga` {{serverless-full}} projects
-* {applies_to}`stack: ga 9.6+` Self-managed deployments, {{ece}}, {{eck}}, and {{ech}}
-* {applies_to}`stack: ga =9.5` Self-managed deployments, {{ece}}, and {{eck}}. It is not available on {{ech}}.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: ga serverless
+{{serverless-full}} projects
 :::
+
+:::{applies-item} stack: ga 9.6+
+Self-managed deployments, {{ece}}, {{eck}}, and {{ech}}
+:::
+
+:::{applies-item} stack: { version: 'ga =9.5', deployment: 'self, ece, eck' }
+Self-managed deployments, {{ece}}, and {{eck}}. It is not available on {{ech}}.
+:::
+::::
+:::::
 
 This personal preference is on by default. It controls whether {{kib}} opens your last space when you log in.
 

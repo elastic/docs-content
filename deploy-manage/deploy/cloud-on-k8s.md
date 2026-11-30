@@ -6,8 +6,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-supported.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s_learn_more_about_eck.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -75,7 +75,7 @@ ECK is compatible with the following {{k8s}} distributions and related technolog
 
 ::::{applies-switch}
 
-:::{applies-item} eck: ga 3.4+
+:::{applies-item} orchestration: { eck: 'ga 3.4+' }
 
 * {{k8s}} 1.31-1.36
 * OpenShift 4.16-4.22
@@ -83,7 +83,7 @@ ECK is compatible with the following {{k8s}} distributions and related technolog
 * Helm: {{eck_helm_minimum_version}}+
   :::
 
-:::{applies-item} eck: ga =3.3
+:::{applies-item} orchestration: { eck: 'ga =3.3' }
 
 * {{k8s}} 1.31-1.35
 * OpenShift 4.16-4.20
@@ -91,7 +91,7 @@ ECK is compatible with the following {{k8s}} distributions and related technolog
 * Helm: {{eck_helm_minimum_version}}+
 :::
 
-:::{applies-item} eck: ga =3.2
+:::{applies-item} orchestration: { eck: 'ga =3.2' }
 
 * {{k8s}} 1.30-1.34
 * OpenShift 4.15-4.20
@@ -99,7 +99,7 @@ ECK is compatible with the following {{k8s}} distributions and related technolog
 * Helm: {{eck_helm_minimum_version}}+
 :::
 
-:::{applies-item} eck: ga =3.1
+:::{applies-item} orchestration: { eck: 'ga =3.1' }
 
 * {{k8s}} 1.29-1.33
 * OpenShift 4.15-4.19
@@ -107,7 +107,7 @@ ECK is compatible with the following {{k8s}} distributions and related technolog
 * Helm: {{eck_helm_minimum_version}}+
 :::
 
-:::{applies-item} eck: ga =3.0
+:::{applies-item} orchestration: { eck: 'ga =3.0' }
 
 * {{k8s}} 1.28-1.32
 * OpenShift 4.14-4.18
@@ -127,7 +127,7 @@ ECK is compatible with the following {{stack}} applications:
 
 ::::{applies-switch}
 
-:::{applies-item} eck: ga 3.3+
+:::{applies-item} orchestration: { eck: 'ga 3.3+' }
 * {{es}}, {{kib}}, APM Server: 8+, 9+
 * Enterprise Search: 8+
 * Beats: 8+, 9+
@@ -136,7 +136,7 @@ ECK is compatible with the following {{stack}} applications:
 * Logstash: 8.12+, 9+
 :::
 
-:::{applies-item} eck: ga 3.0-3.2
+:::{applies-item} orchestration: { eck: 'ga 3.0-3.2' }
 * {{es}}, {{kib}}, APM Server: 7.17+, 8+, 9+
 * Enterprise Search: 7.7+, 8+
 * Beats: 7.17+, 8+, 9+

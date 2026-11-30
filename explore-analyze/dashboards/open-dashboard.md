@@ -64,7 +64,7 @@ To discard all unsaved changes at once, use [Reset changes](#reset-the-dashboard
 
 When editing a dashboard, you can revert any changes you’ve made since the last save using the **Reset**/**Reset changes** button.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To step back through your changes one at a time instead, refer to [Undo and redo dashboard changes](#undo-redo-dashboard).
+{applies_to}`stack: ga serverless, ga 9.6+` To step back through your changes one at a time instead, refer to [Undo and redo dashboard changes](#undo-redo-dashboard).
 
 ::::{note}
 To go back to an earlier saved version, refer to [Restore an earlier version of a dashboard](#restore-dashboard-version).

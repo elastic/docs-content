@@ -67,7 +67,7 @@ PUT semantic-embeddings
 1. The name of the field to contain the generated embeddings.
 2. The field to contain the embeddings is a `semantic_text` field. Since no `inference_id` is provided, the default {{infer}} endpoint is used.
 
-   {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` In this example, [`.jina-embeddings-v5-text-small`](/explore-analyze/elastic-inference/eis.md#jina-embeddings-v5-on-eis) is used, which is the default on {{ech}} and {{serverless-short}}.
+   {applies_to}`stack: ga serverless, ga 9.4+` In this example, [`.jina-embeddings-v5-text-small`](/explore-analyze/elastic-inference/eis.md#jina-embeddings-v5-on-eis) is used, which is the default on {{ech}} and {{serverless-short}}.
 
    The default varies by {{stack}} version and deployment type. For details, refer to [Use default endpoints](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints).
 
@@ -115,7 +115,7 @@ curl -X PUT "${ELASTICSEARCH_URL}/semantic-embeddings" \
 1. The name of the field to contain the generated embeddings.
 2. The field to contain the embeddings is a `semantic_text` field. Since no `inference_id` is provided, the default {{infer}} endpoint is used.
 
-   {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` In this example, [`.jina-embeddings-v5-text-small`](/explore-analyze/elastic-inference/eis.md#jina-embeddings-v5-on-eis) is used, which is the default on {{ech}} and {{serverless-short}}.
+   {applies_to}`stack: ga serverless, ga 9.4+` In this example, [`.jina-embeddings-v5-text-small`](/explore-analyze/elastic-inference/eis.md#jina-embeddings-v5-on-eis) is used, which is the default on {{ech}} and {{serverless-short}}.
 
    The default varies by {{stack}} version and deployment type. For details, refer to [Use default endpoints](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints).
 

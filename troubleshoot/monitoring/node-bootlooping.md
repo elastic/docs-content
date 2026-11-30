@@ -5,10 +5,10 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-config-change-errors.html
   - https://www.elastic.co/guide/en/cloud/current/ec-config-change-errors.html
 applies_to:
-  deployment:
-    ece: all
-    ess: all
-    eck: all
+  orchestration:
+    ech:
+    ece:
+    eck:
 products:
   - id: cloud-enterprise
   - id: cloud-hosted

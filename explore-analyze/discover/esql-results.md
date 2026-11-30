@@ -127,15 +127,15 @@ If the query has no `KEEP`, `STATS`, or `PROMQL` command, the table shows a **Su
 When a query without `KEEP`, `STATS`, or `PROMQL` returns five or fewer columns, **Discover** shows each column individually instead of the **Summary** column.
 :::
 
-{applies_to}`stack: ga` {applies_to}`serverless: unavailable` To hide the time field, enable [**Hide 'Time' column** (`doc_table:hideTimeColumn`)](kibana://reference/advanced-settings.md#kibana-discover-settings).
+{applies_to}`stack: unavailable serverless, ga <9.0+` To hide the time field, enable [**Hide 'Time' column** (`doc_table:hideTimeColumn`)](kibana://reference/advanced-settings.md#kibana-discover-settings).
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To inspect each result as an expandable tree of its fields instead of columns, set **View mode** to **JSON** in **Display options**. Refer to [View documents as JSON](document-explorer.md#document-explorer-view-mode).
+{applies_to}`stack: ga serverless, ga 9.6+` To inspect each result as an expandable tree of its fields instead of columns, set **View mode** to **JSON** in **Display options**. Refer to [View documents as JSON](document-explorer.md#document-explorer-view-mode).
 
 ### Add a column from the fields list
 
 Add a field from the [fields list in the sidebar](explore-fields.md) to show it as its own column. The query stays the same.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` When the query has no `KEEP`, `STATS`, or `PROMQL` command, the time field stays the first column after you add other fields. CSV exports from **Discover** and from Discover session panels on dashboards also include the time field.
+{applies_to}`stack: ga serverless, ga 9.5+` When the query has no `KEEP`, `STATS`, or `PROMQL` command, the time field stays the first column after you add other fields. CSV exports from **Discover** and from Discover session panels on dashboards also include the time field.
 
 ### Return specific fields with `KEEP`
 
@@ -178,7 +178,7 @@ To see which words matched a full-text search, add a command or function that hi
 
 Discover highlights matches for:
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The [`HIGHLIGHT`](elasticsearch://reference/query-languages/esql/commands/highlight.md) command. It writes the matches to new columns named `highlight_` plus the field name, and Discover highlights those columns. If you set your own `prefix`, `pre_tags`, or `post_tags`, the matches in the resulting columns stay highlighted.
+- {applies_to}`stack: ga serverless, ga 9.6+` The [`HIGHLIGHT`](elasticsearch://reference/query-languages/esql/commands/highlight.md) command. It writes the matches to new columns named `highlight_` plus the field name, and Discover highlights those columns. If you set your own `prefix`, `pre_tags`, or `post_tags`, the matches in the resulting columns stay highlighted.
 
   For example, this query returns a `highlight_title` column in which Hobbit is highlighted:
 
@@ -188,7 +188,7 @@ Discover highlights matches for:
   | KEEP title, highlight_title
   ```
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` The [`TOP_SNIPPETS`](elasticsearch://reference/query-languages/esql/functions-operators/search-functions/top-snippets.md) function with its `highlight` option set to `true`. Discover highlights the matches in the column that holds the snippets, including when you set your own `pre_tag` and `post_tag`.
+- {applies_to}`stack: preview serverless, preview 9.5+` The [`TOP_SNIPPETS`](elasticsearch://reference/query-languages/esql/functions-operators/search-functions/top-snippets.md) function with its `highlight` option set to `true`. Discover highlights the matches in the column that holds the snippets, including when you set your own `pre_tag` and `post_tag`.
 
   For example, this query returns a `snippets` column in which _rabbit_ and _hole_ are highlighted:
 
@@ -248,7 +248,7 @@ FROM kibana_sample_data_ecommerce
 To keep the chart or the table, use one of these options:
 
 - **Save the Discover session.** [Save and manage Discover sessions](save-open-search.md) explains the options.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` **Save the table to a dashboard.** [Customize the table](document-explorer.md#document-explorer-customize) explains how to configure it before you [save it](use-sessions-in-dashboards.md#save-table-to-dashboard).
+- {applies_to}`stack: ga serverless, ga 9.4+` **Save the table to a dashboard.** [Customize the table](document-explorer.md#document-explorer-customize) explains how to configure it before you [save it](use-sessions-in-dashboards.md#save-table-to-dashboard).
 - **Save the chart to a dashboard.** [Change the chart type and display options](../visualize/esorql.md#_edit_and_add_from_discover) explains how to configure it before you [save it](use-sessions-in-dashboards.md#add-discover-visualization-esql).
 
 ## Cancel a query and partial results [cancel-query-in-discover]
@@ -278,7 +278,7 @@ Partial results appear when an {{esql}} query times out or when you cancel it.
   :::
   ::::
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` You cancel the query.
+- {applies_to}`stack: ga serverless, ga 9.3+` You cancel the query.
 :::::
 
 ## Next steps

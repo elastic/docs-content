@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-stack-config-policy.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -82,13 +82,13 @@ Each `StackConfigPolicy` must define the following fields under `spec`:
 
 The following fields are optional. They control policy targeting, priority, and variable substitution.
 
-* {applies_to}`eck: ga 3.3+` `weight`: An integer that determines the priority of this policy when multiple policies target the same resource. Refer to [Policy priority and weight](#k8s-stack-config-policy-priority-weight) for details.
+* {applies_to}`orchestration: { eck: 'ga 3.3+' }` `weight`: An integer that determines the priority of this policy when multiple policies target the same resource. Refer to [Policy priority and weight](#k8s-stack-config-policy-priority-weight) for details.
 
 * `namespace`: The namespace of the `StackConfigPolicy` resource, used to identify the {{es}} clusters and {{kib}} instances to which the policy applies. If it equals the operator namespace, the policy applies to all namespaces managed by the operator. Otherwise, the policy applies only to the namespace where the policy is defined.
 
 * `resourceSelector`: A [label selector](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) to identify the {{es}} clusters and {{kib}} instances to which the policy applies in combination with the namespace(s). If `resourceSelector` is not defined, the policy applies to all {{es}} clusters and {{kib}} instances in the namespace(s).
 
-* {applies_to}`eck: ga 3.5` `variablesFrom`: A list of ConfigMaps or Secrets whose keys become substitution variables available as `${VAR}` expressions in the `elasticsearch` and `kibana` spec fields. Refer to [Variable substitution](#k8s-stack-config-policy-variable-substitution) for details.
+* {applies_to}`orchestration: { eck: 'ga 3.5' }` `variablesFrom`: A list of ConfigMaps or Secrets whose keys become substitution variables available as `${VAR}` expressions in the `elasticsearch` and `kibana` spec fields. Refer to [Variable substitution](#k8s-stack-config-policy-variable-substitution) for details.
 
 
 ## {{es}} settings [es-settings]
@@ -110,7 +110,7 @@ The following fields are available under `StackConfigPolicy.spec.elasticsearch`:
 | `indexTemplates.composableIndexTemplates` | Configure [index templates](/manage-data/data-store/templates.md#index-templates) to define settings, mappings, and aliases that can be applied automatically to new indices.<br><br>[Specifics for index and component templates](#templates-specifics) | [Named resources map](#syntax-types)<br><br>[Index template API]({{es-apis}}operation/operation-indices-put-index-template) |
 | `indexTemplates.componentTemplates` | Configure [component templates](/manage-data/data-store/templates.md#component-templates), reusable building-blocks to define settings, mappings, and aliases for new indices.<br><br>[Specifics for index and component templates](#templates-specifics) | [Named resources map](#syntax-types)<br><br>[Component template API]({{es-apis}}operation/operation-cluster-put-component-template) |
 | `securityRoleMappings` | Configure [role mappings](/deploy-manage/users-roles/cluster-or-deployment-auth/mapping-users-groups-to-roles.md) to associate roles to users based on rules. | [Named resources map](#syntax-types)<br><br>[Role mapping API]({{es-apis}}operation/operation-security-put-role-mapping) |
-| `securityRoles` {applies_to}`eck: ga 3.5+` | Define custom {{es}} roles that are merged into the [mounted `roles.yml` file](/deploy-manage/users-roles/cluster-or-deployment-auth/defining-roles.md#roles-management-file).<br><br>[Specifics for security roles](#k8s-stack-config-policy-specifics-security-roles) | [Named resources map](#syntax-types)<br><br>[Security role API]({{es-apis}}operation/operation-security-put-role) |
+| `securityRoles` {applies_to}`orchestration: { eck: 'ga 3.5+' }` | Define custom {{es}} roles that are merged into the [mounted `roles.yml` file](/deploy-manage/users-roles/cluster-or-deployment-auth/defining-roles.md#roles-management-file).<br><br>[Specifics for security roles](#k8s-stack-config-policy-specifics-security-roles) | [Named resources map](#syntax-types)<br><br>[Security role API]({{es-apis}}operation/operation-security-put-role) |
 
 ### Specifics for secret mounts [k8s-stack-config-policy-specifics-secret-mounts]
 
@@ -157,7 +157,7 @@ spec:
 
 ### Specifics for security roles [k8s-stack-config-policy-specifics-security-roles]
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5
 ```
 
@@ -227,7 +227,7 @@ spec:
           min_count: 1
           max_count: 20
 ```
-1. {applies_to}`eck: ga 3.3+` Optional: determines priority when multiple policies target the same resource
+1. {applies_to}`orchestration: { eck: 'ga 3.3+' }` Optional: determines priority when multiple policies target the same resource
 
 ### Role mappings, ingest pipelines, {{ilm-init}}, and index templates
 
@@ -318,7 +318,7 @@ spec:
 
 ### Define custom {{es}} roles through a policy [k8s-stack-config-policy-security-roles-example]
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5
 ```
 
@@ -458,7 +458,7 @@ Important events are also reported through {{k8s}} events, such as when you don'
 
 ## Policy priority and weight [k8s-stack-config-policy-priority-weight]
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.3+
 ```
 
@@ -513,7 +513,7 @@ In this example, clusters labeled with both `env: production` and `tier: critica
 
 ## Variable substitution [k8s-stack-config-policy-variable-substitution]
 ```{applies_to}
-deployment:
+orchestration:
   eck: ga 3.5
 ```
 

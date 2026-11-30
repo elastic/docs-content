@@ -1,7 +1,7 @@
 ---
 navigation_title: How IP filtering rules work in ECE
 applies_to:
-  deployment:
+  orchestration:
     ece: ga
 products:
   - id: cloud-enterprise

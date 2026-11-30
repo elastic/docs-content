@@ -27,12 +27,12 @@ Workflows include the following flow-control step types. Use this table to under
 | Iterate over an array | [`foreach`](#foreach) |
 | Loop until a condition is false | [`while`](#while) |
 | Multi-way dispatch on a value | [`switch`](#switch) |
-| Run independent work at the same time | [`parallel`](#parallel) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` |
+| Run independent work at the same time | [`parallel`](#parallel) {applies_to}`stack: preview serverless, preview 9.5+` |
 | Pause for a fixed duration | [`wait`](#wait) |
 | Exit a loop early | [`loop.break`](#loop-break) |
 | Skip to the next loop iteration | [`loop.continue`](#loop-continue) |
 | Pause for human input (human-in-the-loop) | [`waitForInput`](#waitforinput) |
-| Pause for approve/reject (human-in-the-loop) | [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` |
+| Pause for approve/reject (human-in-the-loop) | [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview serverless, preview 9.5+` |
 
 Use [`parallel`](#parallel) to run independent work inside the current workflow and collect the results. For fan-out across separate workflow executions that the parent doesn't wait for, use [`workflow.executeAsync`](/explore-analyze/workflows/steps/composition.md#workflow-executeasync).
 

@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-users-and-roles.html
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-rotate-credentials.html
 applies_to:
-  deployment:
+  orchestration:
     eck:
 products:
   - id: cloud-kubernetes
@@ -74,7 +74,7 @@ The following command regenerates auto-generated credentials of **all** {{stack}
 
 ::::{applies-switch}
 
-:::{applies-item} eck: ga 3.2+
+:::{applies-item} orchestration: { eck: 'ga 3.2+' }
 
 ```sh
 kubectl delete secret -l eck.k8s.elastic.co/credentials=true
@@ -82,7 +82,7 @@ kubectl delete secret -l eck.k8s.elastic.co/credentials=true
 
 :::
 
-:::{applies-item} eck: ga 3.0-3.1
+:::{applies-item} orchestration: { eck: 'ga 3.0-3.1' }
 
 ```sh
 kubectl delete secret -l eck.k8s.elastic.co/credentials=true,common.k8s.elastic.co/type!=kibana
@@ -94,6 +94,7 @@ kubectl delete secret -l eck.k8s.elastic.co/credentials=true,common.k8s.elastic.
 
 ### Control the length of auto-generated passwords
 ```{applies_to}
+orchestration:
   eck: ga 3.2
 ```
 

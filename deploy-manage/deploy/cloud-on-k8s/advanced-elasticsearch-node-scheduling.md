@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-advanced-node-scheduling.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -15,7 +15,7 @@ products:
 * [Define {{es}} nodes roles](#k8s-define-elasticsearch-nodes-roles)
 * [Pod affinity and anti-affinity](#k8s-affinity-options)
 * [Topology spread constraints and availability zone awareness](#k8s-availability-zone-awareness)
-  * [Zone awareness using the `zoneAwareness` field](#k8s-zone-awareness) {applies_to}`eck: ga 3.4`
+  * [Zone awareness using the `zoneAwareness` field](#k8s-zone-awareness) {applies_to}`orchestration: { eck: 'ga 3.4' }`
   * [Manual zone awareness configuration](#k8s-zone-awareness-manual)
 * [Hot-warm topologies](#k8s-hot-warm-topologies)
 
@@ -207,7 +207,8 @@ Production clusters should distribute {{es}} nodes and shard replicas across fai
 ### Zone awareness using the `zoneAwareness` field [k8s-zone-awareness]
 
 ```{applies_to}
-eck: ga 3.4
+orchestration:
+  eck: ga 3.4
 ```
 
 The `zoneAwareness` field on NodeSets is the recommended way to set up availability zone awareness. Instead of manually configuring topology spread constraints, downward node labels, environment variables, and {{es}} allocation awareness settings, you add a single `zoneAwareness` field and ECK handles the rest.

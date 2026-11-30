@@ -4,8 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-configure-settings.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-configure.html
 applies_to:
-  deployment:
-    ess: ga
+  orchestration:
+    ech: ga
 navigation_title: Configure
 products:
   - id: cloud-hosted

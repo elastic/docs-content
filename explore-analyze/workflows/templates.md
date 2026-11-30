@@ -24,4 +24,4 @@ Workflow templates are pre-built workflows that you can use as a starting point.
 You can get templates in two ways:
 
 - **On GitHub**: [Browse](https://github.com/elastic/workflows/) the available templates and examples in the public GitHub repository to find one that matches your use case. Refer to the readme to get started.
-- **In the Template library** {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview`: Browse and add curated, out-of-the-box templates directly in {{kib}}, without leaving the Workflows app or starting from a blank editor. Refer to [](/explore-analyze/workflows/templates/start-from-a-template.md) to get started.
+- **In the Template library** {applies_to}`stack: preview serverless, preview 9.5+`: Browse and add curated, out-of-the-box templates directly in {{kib}}, without leaving the Workflows app or starting from a blank editor. Refer to [](/explore-analyze/workflows/templates/start-from-a-template.md) to get started.

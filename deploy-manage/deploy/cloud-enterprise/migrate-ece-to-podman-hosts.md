@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-enterprise/current/ece-migrate-to-podman.html
 applies_to:
-  deployment:
-    ece: all
+  orchestration:
+    ece:
 products:
   - id: cloud-enterprise
 ---
@@ -42,7 +42,7 @@ Using Docker or Podman as container runtime is a configuration local to the host
     * RHEL 8 and Rocky Linux 8: Podman 4 with CNI
     * RHEL 9: Podman 4 or Podman 5 with CNI
     * Rocky Linux 9: Podman 5 with CNI
-    * {applies_to}`ece: ga 4.2` RHEL 10: Podman 5 with Netavark
+    * {applies_to}`orchestration: { ece: 'ga 4.2' }` RHEL 10: Podman 5 with Netavark
 4. Verify that required traffic from the host added in step 3 is allowed to the primary ECE VM(s). Check the [Networking prerequisites](ece-networking-prereq.md) and [Google Cloud Platform (GCP)](/deploy-manage/deploy/cloud-enterprise/prepare-environment.md) guidelines for a list of ports that need to be open. The technical configuration highly depends on the underlying infrastructure.
 
     **Example** For AWS, allowing traffic between hosts is implemented using security groups.
@@ -112,7 +112,7 @@ Using Docker or Podman as container runtime is a configuration local to the host
 4. Install Podman:
 
     ::::{note}
-    :applies_to: ece: ga 4.2
+    :applies_to: { orchestration: { ece: 'ga 4.2' } }
     RHEL 10 supports Podman 5 only. Use the Podman 5 steps in this section. Podman 4 is not a supported combination on RHEL 10.
     ::::
 
@@ -196,7 +196,7 @@ Using Docker or Podman as container runtime is a configuration local to the host
             [...]
             ```
 
-    * {applies_to}`ece: ga 4.2` For RHEL 10: Keep the default Netavark backend. Do not install `containernetworking-plugins` and do not set `network_backend=cni`.
+    * {applies_to}`orchestration: { ece: 'ga 4.2' }` For RHEL 10: Keep the default Netavark backend. Do not install `containernetworking-plugins` and do not set `network_backend=cni`.
 
         1. If the `/etc/containers/containers.conf` file does not exist, copy the `/usr/share/containers/containers.conf` file to the `/etc/containers/` directory (for example, using `cp /usr/share/containers/containers.conf /etc/containers/`).
         2. If the file contains a `network_backend` setting (for example a leftover `cni` pin), remove that line so Podman uses the RHEL 10 default (Netavark).

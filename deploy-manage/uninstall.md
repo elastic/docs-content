@@ -1,11 +1,11 @@
 ---
 applies_to:
-  deployment:
-    eck:
-    ess:
+  orchestration:
+    ech:
     ece:
+    eck:
+    serverless:
     self:
-  serverless:
 products:
   - id: elastic-stack
   - id: elasticsearch
@@ -30,15 +30,15 @@ Different Elastic environments require different uninstallation steps. Choose th
   ::::{applies-switch}
   :display: list
 
-  :::{applies-item} { ech: '' }
+  :::{applies-item} orchestration: { ech: '' }
   [{{ech}} deployments](/deploy-manage/uninstall/delete-a-cloud-deployment.md#elastic-cloud-hosted)
   :::
 
-  :::{applies-item} stack: serverless
+  :::{applies-item} orchestration: { serverless: '' }
   [Serverless projects](/deploy-manage/uninstall/delete-a-cloud-deployment.md#serverless)
   :::
 
-  :::{applies-item} { ece: '' }
+  :::{applies-item} orchestration: { ece: '' }
   [{{ece}} deployments](/deploy-manage/uninstall/delete-a-cloud-deployment.md#ece)
   :::
   ::::

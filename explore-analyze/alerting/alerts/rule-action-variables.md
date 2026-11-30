@@ -68,22 +68,22 @@ If the rule’s action frequency is a summary of alerts, it passes the following
 
     **Properties of the alerts.all.data objects**:
 
-    `kibana.alert.end` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.end` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Datetime stamp of alert end.
 
-    `kibana.alert.flapping` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.flapping` {applies_to}`stack: preview serverless, preview <9.0+`
     :   A flag on the alert that indicates whether the alert status is changing repeatedly.
 
-    `kibana.alert.instance.id` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.instance.id` {applies_to}`stack: preview serverless, preview <9.0+`
     :   ID of the source that generates the alert.
 
-    `kibana.alert.reason` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.reason` {applies_to}`stack: preview serverless, preview <9.0+`
     :   The reason of the alert (generated with the rule conditions).
 
-    `kibana.alert.start` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.start` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Datetime stamp of alert start.
 
-    `kibana.alert.status` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.status` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Alert status (for example, active or OK).
 
 `alerts.new.count`
@@ -94,22 +94,22 @@ If the rule’s action frequency is a summary of alerts, it passes the following
 
     **Properties of the alerts.new.data objects**:
 
-    `kibana.alert.end` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.end` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Datetime stamp of alert end.
 
-    `kibana.alert.flapping` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.flapping` {applies_to}`stack: preview serverless, preview <9.0+`
     :   A flag on the alert that indicates whether the alert status is changing repeatedly.
 
-    `kibana.alert.instance.id` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.instance.id` {applies_to}`stack: preview serverless, preview <9.0+`
     :   ID of the source that generates the alert.
 
-    `kibana.alert.reason` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.reason` {applies_to}`stack: preview serverless, preview <9.0+`
     :   The reason of the alert (generated with the rule conditions).
 
-    `kibana.alert.start` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.start` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Datetime stamp of alert start.
 
-    `kibana.alert.status` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.status` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Alert status (for example, active or OK).
 
 `alerts.ongoing.count`
@@ -120,22 +120,22 @@ If the rule’s action frequency is a summary of alerts, it passes the following
 
     **Properties of the alerts.ongoing.data objects**:
 
-    `kibana.alert.end` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.end` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Datetime stamp of alert end.
 
-    `kibana.alert.flapping` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.flapping` {applies_to}`stack: preview serverless, preview <9.0+`
     :   A flag on the alert that indicates whether the alert status is changing repeatedly.
 
-    `kibana.alert.instance.id` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.instance.id` {applies_to}`stack: preview serverless, preview <9.0+`
     :   ID of the source that generates the alert.
 
-    `kibana.alert.reason` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.reason` {applies_to}`stack: preview serverless, preview <9.0+`
     :   The reason of the alert (generated with the rule conditions).
 
-    `kibana.alert.start` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.start` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Datetime stamp of alert start.
 
-    `kibana.alert.status` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.status` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Alert status (for example, active or OK).
 
 `alerts.recovered.count`
@@ -146,22 +146,22 @@ If the rule’s action frequency is a summary of alerts, it passes the following
 
     **Properties of the alerts.recovered.data objects**:
 
-    `kibana.alert.end` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.end` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Datetime stamp of alert end.
 
-    `kibana.alert.flapping` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.flapping` {applies_to}`stack: preview serverless, preview <9.0+`
     :   A flag on the alert that indicates whether the alert status is changing repeatedly.
 
-    `kibana.alert.instance.id` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.instance.id` {applies_to}`stack: preview serverless, preview <9.0+`
     :   ID of the source that generates the alert.
 
-    `kibana.alert.reason` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.reason` {applies_to}`stack: preview serverless, preview <9.0+`
     :   The reason of the alert (generated with the rule conditions).
 
-    `kibana.alert.start` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.start` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Datetime stamp of alert start.
 
-    `kibana.alert.status` {applies_to}`stack: preview` {applies_to}`serverless: preview`
+    `kibana.alert.status` {applies_to}`stack: preview serverless, preview <9.0+`
     :   Alert status (for example, active or OK).
 
 ### Action frequency: For each alert [alert-action-variables]

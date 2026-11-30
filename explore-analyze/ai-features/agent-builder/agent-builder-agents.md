@@ -96,10 +96,10 @@ The **Agents** page provides a centralized view of your agents. From this page y
 - Filter agents by labels using the **Labels** dropdown
 - Create new agents using the **New agent** button
 - Start chatting with an agent or perform other actions:
-    - **Built-in agents**: You can **chat** or **clone** built-in agents. They cannot be edited or deleted. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` If you have the privilege to create and edit agents, you can also set a built-in agent as the space default.
+    - **Built-in agents**: You can **chat** or **clone** built-in agents. They cannot be edited or deleted. {applies_to}`stack: ga serverless, ga 9.6+` If you have the privilege to create and edit agents, you can also set a built-in agent as the space default.
     - **Custom agents**: You can **chat**, **edit**, **clone**, or **delete** custom agents.
 
-      The actions menu for a custom agent also includes **Manage access** {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` if you can change the agent's access. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` It also includes **Set as space default**.
+      The actions menu for a custom agent also includes **Manage access** {applies_to}`stack: ga serverless, ga 9.5+` if you can change the agent's access. {applies_to}`stack: ga serverless, ga 9.6+` It also includes **Set as space default**.
 
       The menu looks like this:
 
@@ -108,7 +108,7 @@ The **Agents** page provides a centralized view of your agents. From this page y
       :alt: Actions menu for a custom agent showing Chat, Edit, Clone, Manage access, Set as space default, and Delete
       :width: 130px
       :::
-- {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Set an agent as the [space default agent](#space-default-agent)
+- {applies_to}`stack: ga serverless, ga 9.6+` Set an agent as the [space default agent](#space-default-agent)
 
 ### Set a default agent for a space [space-default-agent]
 
@@ -215,13 +215,13 @@ The **Enable Elastic capabilities** toggle controls whether an agent is automati
 
 This toggle is available for all agents, both built-in and custom.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The toggle doesn't affect the [HTTP API tools](tools/builtin-tools-reference.md#http-api-tools), which every agent has.
+{applies_to}`stack: ga serverless, ga 9.6+` The toggle doesn't affect the [HTTP API tools](tools/builtin-tools-reference.md#http-api-tools), which every agent has.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` This toggle doesn't assign [connectors](connectors.md), but it includes the `connector-discovery` skill that agents need to find their assigned connectors. You assign connectors to each agent separately, and agents start with none, including the built-in **Elastic AI Agent**. For details, refer to [Assign connectors to an agent](connectors.md#assign-connectors-to-an-agent).
+{applies_to}`stack: preview serverless, preview 9.6+` This toggle doesn't assign [connectors](connectors.md), but it includes the `connector-discovery` skill that agents need to find their assigned connectors. You assign connectors to each agent separately, and agents start with none, including the built-in **Elastic AI Agent**. For details, refer to [Assign connectors to an agent](connectors.md#assign-connectors-to-an-agent).
 
 ### Default settings
 
-- **Built-in agents**: Elastic capabilities are **enabled** by default. Disable if you want to limit the agent to the tools and skills you assign. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The agent keeps the HTTP API tools.
+- **Built-in agents**: Elastic capabilities are **enabled** by default. Disable if you want to limit the agent to the tools and skills you assign. {applies_to}`stack: ga serverless, ga 9.6+` The agent keeps the HTTP API tools.
 - **Custom agents**: Elastic capabilities are **disabled** by default. Enable if you want the agent to have access to all current and future Elastic-built tools, skills, and plugins.
 
 To review which tools and skills are active, open the agent's **Tools** or **Skills** tab after enabling the toggle. Elastic-provided items are marked with a lock icon.

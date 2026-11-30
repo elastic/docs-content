@@ -46,7 +46,7 @@ $$$agent-builder-graph-creation-skill$$$ `graph-creation` {applies_to}`stack: ga
 $$$agent-builder-dashboard-management-skill$$$ $$$agent-builder-dashboards-skill$$$ `dashboards` {applies_to}`stack: preview =9.4, ga 9.5+`
 :   Composes and updates in-memory {{kib}} dashboards. Use when a user asks to find, create, or modify a dashboard, add or remove panels, or edit existing panel visualizations.
 
-    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` This skill was previously named `dashboard-management`. 
+    {applies_to}`stack: ga serverless, ga 9.6+` This skill was previously named `dashboard-management`.
        - If a custom agent that doesn't have **Elastic capabilities** turned on lists `dashboard-management`, change it to `dashboards`. Otherwise, the agent stops loading the skill without reporting an error. To retrieve the skill through the API, use `GET /api/agent_builder/skills/dashboards`.
        - If you created a custom skill with the ID `dashboards` before the rename, the built-in skill takes precedence over it. To keep using your custom skill, re-create it with a different ID.
 
@@ -55,19 +55,19 @@ $$$agent-builder-dashboard-management-skill$$$ $$$agent-builder-dashboards-skill
 
     :::
 
-$$$agent-builder-discover-data-analysis-skill$$$ `discover-data-analysis` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-discover-data-analysis-skill$$$ `discover-data-analysis` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Analyzes {{esql}} query results in {{kib}} **Discover**, identifying patterns, trends, and anomalies by running aggregation queries against the full dataset. The skill receives the current query, columns, sample rows, and time range as an attachment, then runs 2 to 3 focused aggregation queries, renders an inline visualization for the main finding, and proposes drill-down queries. When the active [context-aware experience](/explore-analyze/discover/discover-get-started.md#context-aware-discover) is for logs, metrics, or traces, the skill receives shape-specific guidance. For example, it uses the {{esql}} `TS` source command for time series metrics.
 
-    {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` If you ask to see the documents in a **Discover** table, the skill can also show them in the conversation. Refer to [Discover tables in chat](agent-builder-discover-tables.md).
+    {applies_to}`stack: preview serverless, preview 9.6+` If you ask to see the documents in a **Discover** table, the skill can also show them in the conversation. Refer to [Discover tables in chat](agent-builder-discover-tables.md).
 
     :::{dropdown} Assigned tools
-    `platform.core.generate_esql`, `platform.core.execute_esql`, `platform.core.search`, `platform.core.list_indices`, `platform.core.product_documentation`, `platform.core.create_visualization`, `platform.core.create_discover_session` {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview`
+    `platform.core.generate_esql`, `platform.core.execute_esql`, `platform.core.search`, `platform.core.list_indices`, `platform.core.product_documentation`, `platform.core.create_visualization`, `platform.core.create_discover_session` {applies_to}`stack: preview serverless, preview 9.6+`
 
     :::
 
     **How to activate:** Activates from the [standard activation methods](skills.md#how-skills-are-invoked) when the conversation is started from a Discover session tab that is in {{esql}} mode and has loaded results. The current query, columns, sample rows, and time range are automatically attached to the conversation, so the agent has the context it needs to run the analysis. Refer to [Analyze your data with AI](/explore-analyze/discover/analyze-discover-data-with-ai.md) for the full workflow.
 
-$$$agent-builder-discover-session-skill$$$ `discover-session` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
+$$$agent-builder-discover-session-skill$$$ `discover-session` {applies_to}`stack: experimental serverless, experimental 9.6+`
 :   Shows {{es}} documents, events, or logs as an interactive **Discover** table in the conversation. Use it to see the matching rows rather than a chart or an aggregation. The skill generates an {{esql}} query and creates or updates a **Discover** table that renders inline in chat. Requests for charts, metrics, or trends go to [`visualization-creation`](#agent-builder-visualization-creation-skill). Unlike [`discover-data-analysis`](#agent-builder-discover-data-analysis-skill), this skill doesn't need a conversation started from **Discover**. For the full workflow, refer to [Discover tables in chat](agent-builder-discover-tables.md).
 
     :::{dropdown} Assigned tools
@@ -77,7 +77,7 @@ $$$agent-builder-discover-session-skill$$$ `discover-session` {applies_to}`stack
 
     **Prerequisites:** The `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) must be turned on for the skill to appear.
 
-$$$agent-builder-traces-skill$$$ `agent-builder-traces` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-traces-skill$$$ `agent-builder-traces` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Answers questions about {{agent-builder}} OpenTelemetry (OTel) traces and activity, including token usage, model and provider breakdowns, conversation and agent latency, tool-call volume, and error rates, and can help build dashboards from that trace data. The skill queries the {{agent-builder}} OTel traces with {{esql}} and is part of the default Elastic AI Agent.
 
     :::{dropdown} Assigned tools
@@ -87,7 +87,7 @@ $$$agent-builder-traces-skill$$$ `agent-builder-traces` {applies_to}`stack: prev
 
     **Prerequisites:** Controlled by the `agentBuilder:tracing:enabled` [advanced setting](kibana://reference/advanced-settings.md#kibana-general-settings), which is on by default.
 
-$$$agent-builder-connector-discovery-skill$$$ `connector-discovery` {applies_to}`stack: preview 9.6` {applies_to}`serverless: preview`
+$$$agent-builder-connector-discovery-skill$$$ `connector-discovery` {applies_to}`stack: preview serverless, preview 9.6+`
 :   Looks up [connectors](connectors.md) and their sub-actions, and runs the connectors assigned to the agent. Use when a request involves an external service, such as creating a GitHub issue or sending a Slack message, or when a user asks what the agent can connect to. Agents need this skill to find their connectors. **Enable Elastic capabilities** includes it. If the toggle is off, assign the skill to the agent yourself.
 
     :::{dropdown} Assigned tools
@@ -100,19 +100,19 @@ $$$agent-builder-context-engine-skills$$$
 
 These skills help agents plan an AI index, configure its sources and automations, evaluate how well its KIs support questions, and retrieve KIs while answering them.
 
-$$$agent-builder-analyze-and-improve-skill$$$ `analyze-and-improve` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
+$$$agent-builder-analyze-and-improve-skill$$$ `analyze-and-improve` {applies_to}`stack: experimental serverless, experimental 9.6+`
 :   Evaluates what an AI index should contain, selects a Knowledge Indicator (KI) generation strategy, and diagnoses gaps in existing KIs. It directs source and automation changes instead of editing generated KIs directly.
 
-$$$agent-builder-ai-index-sources-skill$$$ `ai-index-sources` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
+$$$agent-builder-ai-index-sources-skill$$$ `ai-index-sources` {applies_to}`stack: experimental serverless, experimental 9.6+`
 :   Selects and configures the {{es}} indices or connectors that supply an AI index. It can inspect mappings and sample data, build {{esql}} source queries, and distinguish a source coverage problem from an automation problem.
 
-$$$agent-builder-ai-index-automations-skill$$$ `ai-index-automations` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
+$$$agent-builder-ai-index-automations-skill$$$ `ai-index-automations` {applies_to}`stack: experimental serverless, experimental 9.6+`
 :   Reads, drafts, validates, and pilots the Elastic Workflows that generate and refresh KIs. It includes Workflow templates for common generation strategies.
 
-$$$agent-builder-context-engine-signals-skill$$$ `context-engine-signals` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
+$$$agent-builder-context-engine-signals-skill$$$ `context-engine-signals` {applies_to}`stack: experimental serverless, experimental 9.6+`
 :   Examines retrieval signals to determine which KI retrievals succeeded, returned no useful context, or led an agent to query source data.
 
-$$$agent-builder-ki-retrieval-skill$$$ `ki-retrieval` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
+$$$agent-builder-ki-retrieval-skill$$$ `ki-retrieval` {applies_to}`stack: experimental serverless, experimental 9.6+`
 :   Retrieves existing KIs from an AI index with keyword, semantic, or hybrid {{esql}} search. Use it at question-answering time rather than to generate KIs.
 
     When {{context-engine}} is enabled, this hidden skill is available automatically to any agent with at least one assigned AI index. It does not appear in the Skills library or on the agent's **Skills** tab. The retrieval tools become available when the agent loads the skill.
@@ -121,7 +121,7 @@ For the relationship between these skills, AI indices, automations, and KIs, ref
 
 ### Cases
 
-$$$agent-builder-cases-management-skill$$$ `cases-management` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-cases-management-skill$$$ `cases-management` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Manages investigation and incident cases across {{elastic-sec}}, {{observability}}, and Stack Management. Covers creating, updating, searching, and enriching cases with comments, alerts, events, and observables such as indicators of compromise.
 
     :::{dropdown} Assigned tools
@@ -131,7 +131,7 @@ $$$agent-builder-cases-management-skill$$$ `cases-management` {applies_to}`stack
 
     :::
 
-$$$agent-builder-cases-analytics-skill$$$ `cases-analytics` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-cases-analytics-skill$$$ `cases-analytics` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Answers reporting questions about [cases](/explore-analyze/cases.md) by querying the [case analytics indices](/explore-analyze/cases/case-analytics-indices.md) with {{esql}}. Use it to:
 
     - Report on case volume and trends, closure rate, time to resolve, and time in status.
@@ -224,7 +224,7 @@ $$$agent-builder-action-policy-authoring-skill$$$ `action-policy-authoring` {app
 
 ### Anomaly detection
 
-$$$agent-builder-anomaly-detection-skill$$$ `anomaly-detection` {applies_to}`serverless: experimental` {applies_to}`stack: experimental 9.6`
+$$$agent-builder-anomaly-detection-skill$$$ `anomaly-detection` {applies_to}`stack: experimental serverless, experimental 9.6+`
 :   Use this skill to work with {{ml}} {{anomaly-jobs}} from within a conversation:
 
     * **Create:** Set up jobs by describing your data and goal. The skill explores your data, asks about your goal in everyday language, tests a setup on your historical data, and creates real-time jobs after you approve the results. For the full workflow, refer to [Create {{anomaly-jobs}} with AI in chat](/explore-analyze/machine-learning/anomaly-detection/ml-jobs-from-agent-builder.md).
@@ -241,7 +241,7 @@ $$$agent-builder-anomaly-detection-skill$$$ `anomaly-detection` {applies_to}`ser
 
 ### Streams and significant events
 
-$$$agent-builder-streams-management-skill$$$ `streams-management` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga`
+$$$agent-builder-streams-management-skill$$$ `streams-management` {applies_to}`stack: ga serverless, ga 9.5+`
 :   Explores and manages {{es}} streams. Use when a user mentions streams, stream names such as `logs.ecs` or `logs.otel`, data quality, processing pipelines, or ingestion failures. The skill can inspect stream definitions, schema, quality, lifecycle, and documents, and can modify processing, retention, partitions, field mappings, the failure store, and descriptions. This skill replaces the earlier `streams-exploration` skill and adds the ability to modify stream configuration.
 
     :::{dropdown} Assigned tools
@@ -309,7 +309,7 @@ $$$agent-builder-streams-gap-detection-skill$$$ `streams-gap-detection` {applies
 
 ### Workflows
 
-$$$agent-builder-workflow-authoring-skill$$$ `workflow-authoring` {applies_to}`stack: ga 9.5+, preview =9.4` {applies_to}`serverless: ga`
+$$$agent-builder-workflow-authoring-skill$$$ `workflow-authoring` {applies_to}`stack: ga serverless, ga 9.5+, preview =9.4`
 :   Provides Elastic Workflows knowledge and discovery, covering YAML syntax, Liquid templating, trigger event schemas, step and connector inspection, validation error debugging, and execution debugging. Use this skill when a user asks how workflows work, requests advanced syntax help, debugs an execution, or asks to inspect the step, connector, or example libraries. This skill is not required to create, edit, or run workflows: the agent calls the workflow generation and execution tools directly.
 
     :::{dropdown} Assigned tools
@@ -329,7 +329,7 @@ $$$agent-builder-workflow-authoring-skill$$$ `workflow-authoring` {applies_to}`s
 
 ### Agent and skill authoring
 
-$$$agent-builder-skill-management-skill$$$ `skill-management` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga`
+$$$agent-builder-skill-management-skill$$$ `skill-management` {applies_to}`stack: ga serverless, ga 9.5+`
 :   Creates, views, and edits custom {{agent-builder}} skills from a chat description. Use when a user asks to create, build, generate, design, view, or edit a skill, capability, or expertise area for an agent. Built-in skills are read-only and can't be loaded into a skill card for viewing or editing from chat. For the editing steps, refer to [Edit a custom skill from Agent Chat](custom-skills.md#edit-a-skill-from-chat).
 
     :::{dropdown} Assigned tools
@@ -337,7 +337,7 @@ $$$agent-builder-skill-management-skill$$$ `skill-management` {applies_to}`stack
 
     :::
 
-$$$agent-builder-connector-authoring-skill$$$ `connector-authoring` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-connector-authoring-skill$$$ `connector-authoring` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Sets up a {{kib}} connector from chat. Use when a user wants to add, connect, set up, or integrate an external system such as GitHub, Slack, PagerDuty, or Notion so the agent can act on it. Also use when a user mentions giving the agent access to a tool, repository, or data source, even if they do not use the word connector.
 
     :::{dropdown} Assigned tools
@@ -347,7 +347,7 @@ $$$agent-builder-connector-authoring-skill$$$ `connector-authoring` {applies_to}
 
     {applies_to}`stack: preview =9.5` **Prerequisites:** The `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) must be turned on for the skill to appear.
 
-    {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` This skill adds the connector to the connectors library. If you can edit the agent in the conversation, {{kib}} also assigns the connector to it. For the required privileges and what happens when {{kib}} can't assign it, refer to [Assign a connector from chat](connectors.md#assign-a-connector-from-chat).
+    {applies_to}`stack: preview serverless, preview 9.6+` This skill adds the connector to the connectors library. If you can edit the agent in the conversation, {{kib}} also assigns the connector to it. For the required privileges and what happens when {{kib}} can't assign it, refer to [Assign a connector from chat](connectors.md#assign-a-connector-from-chat).
 
 ## Observability skills
 ```{applies_to}
@@ -363,7 +363,7 @@ $$$agent-builder-observability-investigation-skill$$$ `observability.investigati
 
     :::
 
-$$$agent-builder-observability-rca-skill$$$ `observability.rca` {applies_to}`stack: removed 9.6+, preview 9.4-9.5` {applies_to}`serverless: removed`
+$$$agent-builder-observability-rca-skill$$$ `observability.rca` {applies_to}`stack: removed serverless, removed 9.6+, preview 9.4-9.5`
 :   Performs structured root cause analysis for incidents, outages, errors, and service degradations. Use when a user asks why something is broken, failing, or slow, when an alert fires or an SLA is breached, when they need to understand what happened during an outage or performance regression, or when they need to trace a cascading failure across services. After this skill's removal, the [`observability.investigation`](#agent-builder-observability-investigation-skill) skill handles these questions.
 
     :::{dropdown} Assigned tools
@@ -373,7 +373,7 @@ $$$agent-builder-observability-rca-skill$$$ `observability.rca` {applies_to}`sta
 
     **Prerequisites:** The `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) must be turned on for the skill to appear.
 
-$$$agent-builder-observability-service-map-skill$$$ `observability.service-map` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-observability-service-map-skill$$$ `observability.service-map` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Shows a service map when a user asks to see or visualize a service map, service topology, or service dependencies in an APM or observability context. Use for questions about how services connect or their upstream and downstream dependencies.
 
     :::{dropdown} Assigned tools
@@ -422,7 +422,7 @@ $$$agent-builder-entity-analytics-skill$$$ `entity-analytics` {applies_to}`stack
 
     **Prerequisites:** [Entity risk scoring](/solutions/security/advanced-entity-analytics/entity-risk-scoring.md) enabled and the [entity store](/solutions/security/advanced-entity-analytics/entity-store.md) populated.
 
-$$$agent-builder-entity-analytics-leads-skill$$$ `entity-analytics-leads` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-entity-analytics-leads-skill$$$ `entity-analytics-leads` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Surfaces AI-generated threat hunting leads for security entities. Use when a user asks to review, list, show, triage, dismiss, or generate threat hunting leads, or wants to find proactive threat hunting opportunities surfaced from entity data.
 
     :::{dropdown} Assigned tools
@@ -486,7 +486,7 @@ $$$agent-builder-detection-rule-edit-skill$$$ `detection-rule-edit` {applies_to}
 
     **How to activate:** This skill is attachment-driven and activates when a rule attachment is present in the conversation. You can start a rule attachment from the rule creation form, the rule details page, or by asking the agent to "create a detection rule" in chat. The skill creates the attachment and renders an **Apply to creation** or **Update rule** button so you can save the change to the rule form.
 
-$$$agent-builder-recommend-prebuilt-rules-skill$$$ `recommend-prebuilt-rules` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-recommend-prebuilt-rules-skill$$$ `recommend-prebuilt-rules` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Discovers and recommends Elastic prebuilt detection rules to install on the deployment. Handles install recommendations and browse or coverage questions about the installable catalog, filtered by tag, MITRE technique, rule type, integration, or keyword. This is a read-only skill.
 
     :::{dropdown} Assigned tools
@@ -496,7 +496,7 @@ $$$agent-builder-recommend-prebuilt-rules-skill$$$ `recommend-prebuilt-rules` {a
 
     **Prerequisites:** The `dexAiSkillRecommendPrebuiltRules` {{elastic-sec}} [experimental feature flag](kibana://reference/configuration-reference/security-solution-settings.md#experimental-features) must be enabled.
 
-$$$agent-builder-find-security-rules-skill$$$ `find-security-rules` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-find-security-rules-skill$$$ `find-security-rules` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Discovers, lists, ranks, and counts {{elastic-sec}} detection rules. Filters by tag, MITRE technique, severity, rule type, name, or enabled state. This is a read-only skill.
 
     :::{dropdown} Assigned tools
@@ -506,7 +506,7 @@ $$$agent-builder-find-security-rules-skill$$$ `find-security-rules` {applies_to}
 
     **Prerequisites:** The `dexAiSkillFindRules` {{elastic-sec}} [experimental feature flag](kibana://reference/configuration-reference/security-solution-settings.md#experimental-features) must be enabled.
 
-$$$agent-builder-pci-compliance-skill$$$ `pci-compliance` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-pci-compliance-skill$$$ `pci-compliance` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Runs PCI DSS v4.0.1 compliance assessments with violation detection, confidence scoring, data quality preflight checks, and visual audit reporting. Use when a user asks about PCI compliance, PCI DSS requirements, compliance audits, or cardholder data security.
 
     :::{dropdown} Assigned tools
@@ -516,7 +516,7 @@ $$$agent-builder-pci-compliance-skill$$$ `pci-compliance` {applies_to}`stack: pr
 
     **Prerequisites:** The `pciComplianceAgentBuilder` {{elastic-sec}} [experimental feature flag](kibana://reference/configuration-reference/security-solution-settings.md#experimental-features) must be enabled.
 
-$$$agent-builder-automatic-troubleshooting-skill$$$ `automatic_troubleshooting` {applies_to}`stack: ga 9.5+, preview =9.4` {applies_to}`serverless: ga`
+$$$agent-builder-automatic-troubleshooting-skill$$$ `automatic_troubleshooting` {applies_to}`stack: ga serverless, ga 9.5+, preview =9.4`
 :   Diagnoses [{{elastic-defend}}](/solutions/security/configure-elastic-defend.md) endpoint configuration issues such as endpoints not reporting, policy response failures, agent enrollment problems, or incompatible antivirus software. Queries endpoint data, inspects package configuration, and produces structured findings with specific endpoint IDs and remediation steps.
 
     :::{dropdown} Assigned tools
@@ -528,7 +528,7 @@ $$$agent-builder-automatic-troubleshooting-skill$$$ `automatic_troubleshooting` 
 
     {applies_to}`stack: preview =9.4` In this version, the `automaticTroubleshootingSkill` [experimental feature flag](kibana://reference/configuration-reference/security-solution-settings.md#experimental-features) must be enabled for the skill to appear.
 
-$$$agent-builder-elastic-defend-policy-management-skill$$$ `elastic-defend-policy-management` {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+$$$agent-builder-elastic-defend-policy-management-skill$$$ `elastic-defend-policy-management` {applies_to}`stack: ga serverless, ga 9.6+`
 :   Helps you decide how to configure [{{elastic-defend}}](/solutions/security/configure-elastic-defend.md) integration policies. Explains what a policy setting does and which values it accepts, compares policies with each other or with a preset baseline, lists policies and whether any endpoints use them, and reports how many endpoints haven't yet applied the latest policy revision. Assesses the impact of a proposed change and offers guidance on moving from detect to prevent and on staged rollouts. After you confirm, it can also apply a change to a single policy.
 
     :::{dropdown} Assigned tools
@@ -540,7 +540,7 @@ $$$agent-builder-elastic-defend-policy-management-skill$$$ `elastic-defend-polic
     - [{{elastic-defend}}](/solutions/security/configure-elastic-defend.md) installed, with at least one integration policy in the current space.
     - The **{{elastic-defend}} Policy Management** [sub-feature privilege](/solutions/security/configure-elastic-defend/elastic-defend-feature-privileges.md) with **Read** access to list, read, and compare policies, and **All** access to apply a change. Reporting which policies endpoints use, reporting how many endpoints haven't applied the latest policy revision, assessing a change, and applying a change also require the **Security** privilege.
 
-$$$agent-builder-endpoint-response-actions-skill$$$ `endpoint-response-actions` {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+$$$agent-builder-endpoint-response-actions-skill$$$ `endpoint-response-actions` {applies_to}`stack: ga serverless, ga 9.6+`
 :   Looks up and runs [response actions](/solutions/security/endpoint-response-actions.md) on hosts enrolled in [{{elastic-defend}}](/solutions/security/configure-elastic-defend.md). Hosts enrolled in third-party endpoint protection systems aren't included. The skill can:
 
     - List enrolled endpoints, check a host's status and whether it's isolated, and look up the status and output of a response action that was already sent.
@@ -640,7 +640,7 @@ serverless:
 $$$agent-builder-search-elasticsearch-onboarding-skill$$$ `search.elasticsearch-onboarding` {applies_to}`stack: ga 9.4+`
 :   Guides developers through building a complete search experience on {{es}}, from understanding requirements and designing an index mapping to generating and testing API snippets in Dev Tools. Use for end-to-end onboarding rather than a single narrow API answer.
 
-$$$agent-builder-search-elasticsearch-tutorial-skill$$$ `search.elasticsearch-tutorial` {applies_to}`stack: preview 9.5` {applies_to}`serverless: preview`
+$$$agent-builder-search-elasticsearch-tutorial-skill$$$ `search.elasticsearch-tutorial` {applies_to}`stack: preview serverless, preview 9.5+`
 :   Runs a topic-driven, hands-on {{es}} tutorial in the {{kib}} Dev Console. Use when a user asks you to walk them through, teach, or give a tutorial on an {{es}} or {{kib}} search concept such as mappings, analyzers, bool queries, `semantic_text`, kNN, reciprocal rank fusion (RRF), aggregations, ingest pipelines, or {{esql}}. Tutorials use sample data on isolated resources, present each step as a snippet to run in Dev Tools, and end with cleanup and pointers to documentation.
 
 $$$agent-builder-search-keyword-search-skill$$$ `search.keyword-search` {applies_to}`stack: ga 9.4+`

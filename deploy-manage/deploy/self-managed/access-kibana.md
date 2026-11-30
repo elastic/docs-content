@@ -3,7 +3,7 @@ navigation_title: Access {{kib}}
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/access.html
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: kibana

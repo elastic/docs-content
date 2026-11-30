@@ -68,7 +68,7 @@ If you close a tab by mistake, you can get it back. **Discover** keeps the last 
 1. Open the **Tabs menu** at the end of the tab bar.
 2. In the **Recently closed** list, select the tab to restore.
 
-   {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4` Tabs that close together appear as one group in the **Tabs menu**. Tabs close together when you use **Close other tabs** or **Close tabs to the right**, start a new session, or open another **Discover** session. Expand a group to restore a specific tab, or restore all tabs in the group at once. If restoring a group would exceed the 25-tab limit, **Discover** restores the first tabs in the group, up to the remaining capacity, and shows a warning.
+   {applies_to}`stack: preview serverless, preview 9.4+` Tabs that close together appear as one group in the **Tabs menu**. Tabs close together when you use **Close other tabs** or **Close tabs to the right**, start a new session, or open another **Discover** session. Expand a group to restore a specific tab, or restore all tabs in the group at once. If restoring a group would exceed the 25-tab limit, **Discover** restores the first tabs in the group, up to the remaining capacity, and shows a warning.
 
 **Result:** The tab reappears in the tab bar.
 

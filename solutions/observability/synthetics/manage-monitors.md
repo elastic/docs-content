@@ -105,7 +105,7 @@ Alternatively, you can temporarily disable a monitor by updating the monitor’s
 
 ## Recover unhealthy monitors [manage-monitors-health]
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga`
+{applies_to}`stack: ga serverless, ga 9.4+`
 
 Synthetics automatically detects when a monitor has a broken {{fleet}] integration — for example, if an agent policy or {{fleet}} package policy is deleted after the monitor was configured — and surfaces health status directly in the UI.
 

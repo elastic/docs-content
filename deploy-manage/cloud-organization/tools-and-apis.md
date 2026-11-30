@@ -5,9 +5,8 @@ mapped_pages:
 products:
   - id: cloud-hosted
 applies_to:
-  deployment:
-    ech: ga
-  serverless: ga
+  orchestration:
+    ecloud: ga
 ---
 
 # Tools and APIs for your Cloud organization [ec-work-with-apis]

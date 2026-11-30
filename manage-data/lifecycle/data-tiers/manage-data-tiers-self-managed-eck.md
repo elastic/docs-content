@@ -2,9 +2,9 @@
 navigation_title: Manage data tiers in self-managed and ECK
 description: "Assign or remove Elasticsearch data tier roles on self-managed hosts (elasticsearch.yml) or on Elastic Cloud on Kubernetes (ECK node set config)."
 applies_to:
-  deployment:
-    self: ga
-    eck: ga
+  stack:
+    version: <9.0+, unavailable serverless
+    deployment: ga eck, ga self
 type: how-to
 products:
   - id: elasticsearch

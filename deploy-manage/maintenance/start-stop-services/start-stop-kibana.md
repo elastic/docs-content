@@ -2,7 +2,7 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/start-stop.html
 applies_to:
-  deployment:
+  orchestration:
     self:
 products:
   - id: kibana

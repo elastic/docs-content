@@ -114,14 +114,14 @@ Concurrency is scoped by the evaluated `key` within a {{kib}} space. Runs from d
 | `key` | Liquid string | Expression that resolves to a group identifier. Executions in the same space with the same evaluated key belong to the same concurrency group, even across workflows. |
 | `strategy` | string | How to handle a new execution when the concurrency group already has `max` runs in progress: `queue`, `drop`, or `cancel-in-progress`. Set this field explicitly. Refer to [Choosing a concurrency strategy](#workflows-settings-concurrency-choose). |
 | `max` | number | Maximum concurrent executions per group. Defaults to `1` when omitted. |
-| `queue-size` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | number | Only applies when `strategy` is `queue`. Maximum backlog depth before new runs are skipped. Defaults to `100`. |
-| `queue-ttl` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | duration |  Only applies when `strategy` is `queue`. Maximum time a run stays queued before it's skipped. Defaults to `24h`. |
+| `queue-size` {applies_to}`stack: ga serverless, ga 9.5+` | number | Only applies when `strategy` is `queue`. Maximum backlog depth before new runs are skipped. Defaults to `100`. |
+| `queue-ttl` {applies_to}`stack: ga serverless, ga 9.5+` | duration |  Only applies when `strategy` is `queue`. Maximum time a run stays queued before it's skipped. Defaults to `24h`. |
 
 ### Choosing a concurrency strategy [workflows-settings-concurrency-choose]
 
 | Use | When |
 |---|---|
-| `queue` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | You want every trigger to run eventually, just not all at once. Later runs wait their turn until a slot opens. Cap the backlog with `queue-size` and `queue-ttl`. |
+| `queue` {applies_to}`stack: ga serverless, ga 9.5+` | You want every trigger to run eventually, just not all at once. Later runs wait their turn until a slot opens. Cap the backlog with `queue-size` and `queue-ttl`. |
 | `drop` | The ongoing execution is doing valid work you don't want to interrupt. The new trigger would have done the same thing anyway, so skipping it is fine. |
 | `cancel-in-progress` | The new trigger carries fresher information than the ongoing one. You'd rather have the new one complete than the old one. |
 

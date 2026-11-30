@@ -5,9 +5,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-password-reset.html
   - https://www.elastic.co/guide/en/cloud-heroku/current/ech-password-reset.html
 applies_to:
-  deployment:
+  orchestration:
     ece:
-    ess:
+    ech:
 products:
   - id: cloud-enterprise
   - id: cloud-hosted

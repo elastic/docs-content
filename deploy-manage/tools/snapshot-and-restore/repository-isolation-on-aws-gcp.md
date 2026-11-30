@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-snapshot-repository-aws-gcp-migration.html
 applies_to:
-  deployment:
-    ess:
+  orchestration:
+    ech:
 products:
   - id: cloud-hosted
 navigation_title: AWS and GCP

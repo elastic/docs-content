@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-managing-compute-resources.html
 applies_to:
-  deployment:
-    eck: all
+  orchestration:
+    eck:
 products:
   - id: cloud-kubernetes
 ---
@@ -302,6 +302,7 @@ For the container name, use the name of the Beat in lower case. For example `fil
 ### Set compute resources for Elastic AutoOps Agent [k8s-compute-resources-autoops-agent]
 
 ```{applies_to}
+orchestration:
   eck: ga 3.3
 ```
 
@@ -340,7 +341,7 @@ If `resources` is not defined in the specification of an object, then the operat
 | --- | --- | --- |
 | APM Server | `512Mi` | `512Mi` |
 | {{es}} | `2Gi` | `2Gi` |
-| {{kib}} | {applies_to}`eck: ga 3.4` `2Gi`<br>{applies_to}`eck: ga 3.0-3.3` `1Gi` | {applies_to}`eck: ga 3.4` `2Gi`<br>{applies_to}`eck: ga 3.0-3.3` `1Gi` |
+| {{kib}} | {applies_to}`orchestration: { eck: 'ga 3.4' }` `2Gi`<br>{applies_to}`orchestration: { eck: 'ga 3.0-3.3' }` `1Gi` | {applies_to}`orchestration: { eck: 'ga 3.4' }` `2Gi`<br>{applies_to}`orchestration: { eck: 'ga 3.0-3.3' }` `1Gi` |
 | Beat | `300Mi` | `300Mi` |
 | Elastic Agent | `400Mi` | `400Mi` |
 | Elastic Maps Server | `200Mi` | `200Mi` |
@@ -349,7 +350,7 @@ If `resources` is not defined in the specification of an object, then the operat
 | AutoOps Agent | `400Mi` | `400Mi` |
 
 ::::{note}
-:applies_to: eck: ga 3.0-3.3
+:applies_to: { orchestration: { eck: 'ga 3.0-3.3' } }
 
 The default 1 Gi {{kib}} memory limit is sufficient for core functionality. However, Platinum and Enterprise features such as Security detection rules, reporting, workflows, and Agent Builder can require additional memory. For these use cases, we recommend increasing the memory limit to at least 2 Gi per {{kib}} instance to avoid service interruptions.
 ::::
