@@ -165,8 +165,8 @@ steps:
 ## Cases triggers
 
 ```{applies_to}
-stack: ga 9.6+, preview =9.5
 serverless: ga
+stack: ga 9.6+, preview =9.5
 ```
 
 Cases triggers fire when cases change. Use them to react to case lifecycle events without polling the Cases API.
@@ -355,8 +355,8 @@ triggers:
 ### `cases.attachmentsDeleted` [cases-attachmentsdeleted-trigger]
 
 ```{applies_to}
-stack: ga 9.6+
 serverless: ga
+stack: ga 9.6+
 ```
 
 Fires when attachments are deleted from a case, once per attachment type in the operation. It fires after the delete succeeds, for a single delete, a delete-all, and a bulk file delete. Deleting a whole case doesn't fire it. The attachments are already gone when the workflow runs, so the payload carries identifiers only.
@@ -396,8 +396,8 @@ triggers:
 ### `cases.extendedFieldsUpdated` [cases-extendedfieldsupdated-trigger]
 
 ```{applies_to}
-stack: ga 9.6+
 serverless: ga
+stack: ga 9.6+
 ```
 
 Fires when one or more extended field values change on a case. The payload lists the keys that changed, not their values. To read the current values, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step to the workflow.
@@ -433,11 +433,17 @@ triggers:
 ### `cases.observablesAdded` [cases-observablesadded-trigger]
 
 ```{applies_to}
-stack: ga 9.6+
 serverless: ga
+stack: ga 9.6+
 ```
 
-Fires after new observables are saved to a case: when a user adds them in the UI or through the API, when alert or event attachments are added to a case that has observable extraction turned on, and when a [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables) step runs. Only newly saved observables appear in the payload. When every submitted observable is already on the case, nothing fires. The payload doesn't include observable values. To read them, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step to the workflow.
+Fires after new observables are saved to a case. Observables reach a case in three ways, and each one fires the trigger:
+
+- A user adds them in the UI or through the API.
+- Alert or event attachments are added to a case that has observable extraction turned on.
+- A [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables) step runs.
+
+Only newly saved observables appear in the payload. When every submitted observable is already on the case, nothing fires. The payload doesn't include observable values. To read them, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step to the workflow.
 
 A `cases.addObservables` step fires this trigger again. To stop a workflow that adds observables from running itself, set `on.workflowEvents: ignore`. Refer to [Filter workflow-generated events](#event-driven-triggers-workflow-events).
 
