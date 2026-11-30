@@ -76,7 +76,7 @@ Add your {{kib}} MCP server URL and API key to your MCP client, such as Claude D
 
    If you use a custom {{kib}} space, use the endpoint for that space instead. Refer to [](/explore-analyze/ai-features/agent-builder/mcp-server.md#mcp-server-endpoint).
 
-2. **Test the connection outside your client.** In [MCP Inspector](https://github.com/modelcontextprotocol/inspector), connect to your MCP server URL over HTTP (the `streamable-http` transport option in the UI, or `--transport http` in the CLI), and add an `Authorization` header with the value `ApiKey <your-api-key>`.
+2. **Test the connection outside your client.** In [MCP Inspector](https://github.com/modelcontextprotocol/inspector), select the **Streamable HTTP** transport (or use `--transport http` in the CLI), connect to your MCP server URL, and add an `Authorization` custom header with the value `ApiKey <your-api-key>`.
 
 3. **Add the server to your client's configuration.** Use your client's documentation for the exact format. The following example is for reference only:
 
