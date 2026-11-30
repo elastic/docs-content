@@ -274,7 +274,7 @@ $$$glossary-ems$$$ Elastic Maps Service (EMS)
 :   A service that provides basemap tiles, shape files, and other key features that are essential for visualizing geospatial data.
 
 $$$glossary-elastic-platform$$$ Elastic platform
-:   The [{{stack}}](#glossary-elastic-stack) plus other foundational products that the Elastic [solutions](/solutions/index.md) run on and that you can build on.
+:   The [{{stack}}](#glossary-elastic-stack) plus other foundational products, such as the [Elastic {{infer-cap}} Service](/explore-analyze/elastic-inference/eis.md), that the Elastic [solutions](/solutions/index.md) run on and that you can build on.
 
     You can run the Elastic platform on {{ecloud}} or on your own infrastructure. To compare options, refer to [](/deploy-manage/deploy.md).
 
@@ -295,7 +295,7 @@ $$$glossary-elasticsearch$$$ {{es}}
     Depending on the context, "{{es}}" can also refer to the following:
   - A [project type](/solutions/elasticsearch-solution-project.md) on {{serverless-full}} that is designed for general-purpose search use cases.
   - A [solution](/solutions/elasticsearch-solution-project.md) in other Elastic deployment types. Each [space](#glossary-space) has its own [solution view](#glossary-solution-view).
-  - A cluster that you install and manage yourself. The {{es}} docs call this a [self-managed](/deploy-manage/deploy/self-managed.md) deployment.
+  - A cluster that you install and manage yourself. The Elastic docs call this a [self-managed](/deploy-manage/deploy/self-managed.md) deployment.
 
     To browse all {{es}} documentation, go to the [{{es}} documentation hub](/products/elasticsearch.md).
 

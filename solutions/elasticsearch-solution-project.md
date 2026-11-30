@@ -27,14 +27,9 @@ Not sure which deployment type is right for you? Use the following resources to 
 ::::
 
 ::::{admonition} Looking for something else?
-This section describes the UI tools for building search applications that come with the {{es}} solution and project type.
+This section describes the UI tools for building search applications that come with the {{es}} solution and project type. They are built on top of {{es}}, the core search and analytics engine in the Elastic platform.
 
-- For an overview of the Elastic platform, go to [](/get-started/index.md).
-- To build search experiences with {{es}}, from basic queries to AI-powered search, go to [](/solutions/search.md).
-- To look up {{es}} settings and configuration options, go to the [{{es}} reference](elasticsearch://reference/elasticsearch/index.md).
-- For details about {{es}} API endpoints, go to the [Elastic API documentation]({{apis}}).
-
-To browse all {{es}} documentation, go to the [{{es}} documentation hub](/products/elasticsearch.md).
+For documentation about {{es}} as a product and engine, go to [Related pages](#related-pages) or the [{{es}} documentation hub](/products/elasticsearch.md).
 ::::
 
 
@@ -60,8 +55,9 @@ Ready to start using the {{es}} solution? Refer to [Get started](/solutions/elas
 
 For a deeper understanding of search concepts and techniques, refer to the [Search use case](/solutions/search.md) documentation.
 
-## Related pages
+## Related pages [related-pages]
 
-* [Search use case documentation](/solutions/search.md)
-* [{{es}} reference documentation](elasticsearch://reference/elasticsearch/index.md)
-* [{{es}} API documentation]({{es-apis}})
+- For an overview of the Elastic platform, go to [](/get-started/index.md).
+- To build search experiences with {{es}}, from basic queries to AI-powered search, go to [](/solutions/search.md).
+- To look up {{es}} settings and configuration options, go to the [{{es}} reference](elasticsearch://reference/elasticsearch/index.md).
+- For details about {{es}} API endpoints, go to the [Elastic API documentation]({{apis}}).
