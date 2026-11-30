@@ -223,12 +223,18 @@ To see why they're failing, correlate with logs. Find **Discover** in the naviga
 
 The `ERROR` log lines, `Pricing service lookup failed for item [mug]: service not enabled`, point to the cause: the application's pricing lookup is turned off.
 
-To fix it, stop the application on its host (press Ctrl+C) and restart it with the pricing lookup turned on:
+To fix it, stop the traffic generator from [Step 3](#_step_3_generate_traffic) and the application itself (press Ctrl+C in each terminal), then restart the application with the pricing lookup turned on:
 
 ```bash
 OTEL_SERVICE_NAME=java-monitor-demo \
 PRICING_SERVICE_ENABLED=true \
   java -javaagent:./elastic-otel-javaagent-<version>.jar -jar build/libs/java-monitor-demo-1.0.0.jar
+```
+
+Once it's back up, restart the traffic generator too, so there's new traffic to confirm the fix against:
+
+```bash
+bash scripts/generate-traffic.sh localhost:8080
 ```
 
 **Result:** within a few request cycles, `/error` starts returning `200` instead of `503`. Back in the Applications UI, **GET /error**'s failed transaction rate drops to zero, and in Discover, the `ERROR` log lines stop appearing.
