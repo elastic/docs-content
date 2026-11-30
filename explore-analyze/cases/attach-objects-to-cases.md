@@ -44,7 +44,7 @@ In {{elastic-sec}}, you can also attach [events](/solutions/security/investigate
 
 Escalate alerts and track them in a single place by attaching them to cases. 
 
-To add alerts, select **More actions (…)** on a single alert or use the **Bulk actions** menu for multiple alerts, then select **Add to case** (or **Add to new case** or **Add to existing case**, depending on your {{stack}} version). You can add up to 1,000 alerts to a case.
+To add alerts to a new or existing case, select **More actions (…)** on a single alert, or select multiple alerts and use the **Selected** menu. You can add up to 1,000 alerts to a case.
 
 After adding alerts, you can review them under **Alerts** on the case's **Attachments** tab. Alerts are organized from oldest to newest, and you can select **View details** to inspect individual alerts.
 

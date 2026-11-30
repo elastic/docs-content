@@ -43,7 +43,7 @@ To create a template:
    A template can have up to 200 custom fields. Refer to [Limits](yaml-template-schema-reference.md#case-templates-field-library-limits) for this and other template and field library size limits.
    :::
 
-3. On the **Configuration** tab, enter a template name. Optionally add a description, tags, case settings, and an external connector. The case settings are **Sync detections** or **Sync alerts** (depending on your {{stack}} version) and **Extract observables** ({{elastic-sec}} only).
+3. On the **Configuration** tab, enter a template name. Optionally add a description, tags, case settings, and an external connector. Case settings control whether cases created from the template sync alert statuses with the case status and whether they extract observables ({{elastic-sec}} only).
 
 4. Select **Create**. The template is enabled by default so it's available when creating a case.
 
