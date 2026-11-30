@@ -45,14 +45,13 @@ Constants declared at the top of the workflow. Evaluated once at workflow load. 
 ```yaml
 consts:
   threshold: 70
-  slack_channel: "#soc-oncall"
 
 steps:
   - name: notify
-    type: slack.postMessage
+    type: slack
+    connector-id: "soc-oncall-slack"
     with:
-      channel: "{{ consts.slack_channel }}"
-      text: "Threshold {{ consts.threshold }} exceeded."
+      message: "Threshold {{ consts.threshold }} exceeded."
 ```
 
 ### `steps.<name>.output` [workflows-ctx-step-output]
@@ -124,11 +123,17 @@ Metadata about the current workflow execution.
 | `execution.id` | Execution ID. |
 | `execution.startedAt` | ISO timestamp of start. |
 | `execution.isTestRun` | `true` if run from the editor's **Test** button. |
-| `execution.executedBy` | UID of the user or system that invoked the workflow. |
+| `execution.executedBy` | Identifier of the user or service account associated with the run. |
+| `execution.effectiveIdentity.type` {applies_to}`stack: ga 9.6+` | Identity type. Set to `service_account` when the workflow runs as a user-managed service account. |
+| `execution.effectiveIdentity.id` {applies_to}`stack: ga 9.6+` | ID of the user-managed service account that authorizes the workflow. |
 | `execution.triggeredBy` | Which trigger initiated this execution, such as `manual` or `scheduled`. For more values, refer to [the list after this table](#workflows-ctx-execution-triggeredby). |
 | `execution.url` | Deep link to the execution view in {{kib}}. |
 | `execution.compositionDepth` | 0 for a top-level invocation. Increments by 1 for each [`workflow.execute`](/explore-analyze/workflows/steps/composition.md#workflow-execute) level. |
 | `execution.parentWorkflowId` | ID of the parent workflow, if this is a composed child execution. |
+
+:::{note}
+In {{kib}} execution details, the **Triggered by** field displays `execution.executedBy`. The `execution.triggeredBy` variable identifies the trigger type.
+:::
 
 $$$workflows-ctx-execution-triggeredby$$$
 `execution.triggeredBy` values include:
@@ -255,10 +260,10 @@ Base URL of the {{kib}} instance. Useful for building deep links in notification
 
 ```yaml
 - name: notify
-  type: slack.postMessage
+  type: slack
+  connector-id: "soc-slack"
   with:
-    channel: "#soc"
-    text: |
+    message: |
       Case created: <{{ kibanaUrl }}/app/security/cases/{{ steps.create_case.output.case.id }}|Open in {{kib}}>
 ```
 
