@@ -1,4 +1,6 @@
 redirects:
+  # related to https://github.com/elastic/docs-content/pull/9209
+  'solutions/security/get-started/content-connectors.md': 'solutions/security/get-started/content-crawlers.md'
   # related to https://github.com/elastic/docs-content/pull/9392
   'explore-analyze/ai-features/claude-plugin.md': 'explore-analyze/ai-features/agent-plugins/claude-plugin.md'
   # related to https://github.com/elastic/docs-content/pull/9157

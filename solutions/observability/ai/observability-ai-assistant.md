@@ -52,7 +52,7 @@ To set up or use AI assistant, you need the following:
     :::{note}
     In {{ecloud}} or {{ece}}, if you have {{ml}} autoscaling enabled, {{ml}} nodes automatically start when using the knowledge base and AI Assistant. Therefore using these features incurs additional costs.
     :::
-  - If you want to use [connectors](elasticsearch://reference/search-connectors/index.md) to add external data to knowledge base: A self-deployed connector service
+  - If you want to use [content crawlers](elasticsearch://reference/search-connectors/index.md) to add external data to knowledge base: A self-deployed connector service
 
 ## Manage access to AI Assistant
 
@@ -135,7 +135,7 @@ Adding data such as Runbooks, GitHub issues, internal documentation, and Slack m
 Add data to the knowledge base with one or more of the following methods:
 
 * [Use the knowledge base UI](#obs-ai-kb-ui) available at [AI Assistant Settings](#obs-ai-settings) page.
-* [Use connectors](#obs-ai-search-connectors)
+* [Use content crawlers](#obs-ai-search-connectors)
 
 You can also add information to the knowledge base by asking the AI Assistant to remember something while chatting (for example, "remember this for next time"). The assistant will create a summary of the information and add it to the knowledge base.
 
@@ -159,14 +159,17 @@ To add external data to the knowledge base in {{kib}}:
         }
         ```
 
-### Use connectors [obs-ai-search-connectors]
+### Use content crawlers [obs-ai-search-connectors]
 
-[Connectors](elasticsearch://reference/search-connectors/index.md) index content from external sources like GitHub, Confluence, Google Drive, Jira, S3, Teams, and Slack to improve the AI Assistant's responses.
+:::{include} /solutions/_snippets/content-crawlers-rename-note.md
+:::
+
+[Content crawlers](elasticsearch://reference/search-connectors/index.md) index content from external sources like GitHub, Confluence, Google Drive, Jira, S3, Teams, and Slack to improve the AI Assistant's responses.
 
 #### Requirements and limitations
 
-- For {{stack}} 9.0.0+ or {{serverless-short}}, connectors must be [self-managed](elasticsearch://reference/search-connectors/self-managed-connectors.md).
-- Manage connectors through the Search Solution in {{kib}} (pre-9.0.0) or with the [Connector APIs]({{es-apis}}group/endpoint-connector).
+- For {{stack}} 9.0.0+ or {{serverless-short}}, content crawlers must be [self-managed](elasticsearch://reference/search-connectors/self-managed-connectors.md).
+- Manage content crawlers through the Search Solution in {{kib}} (pre-9.0.0) or with the [Connector APIs]({{es-apis}}group/endpoint-connector).
 
 #### Knowledge base data sources
 By default, the AI Assistant queries all search connector indices. To customize which indices are used in the knowledge base, set the **Search connector index pattern** setting on the [AI Assistant Settings](#obs-ai-settings) page.
@@ -183,16 +186,16 @@ Field names in custom indices have no specific requirements. Any `semantic_text`
 
 #### Setup process:
 
-1. **Create a connector**
+1. **Create a content crawler**
 
    **Use the UI**:
 
-   - Search for **Content crawlers** {applies_to}`stack: ga 9.7+` {applies_to}`serverless: ga` or **Content connectors** {applies_to}`stack: ga 9.0-9.6` in the global search field.
-   - Create a connector for your data source (example: [GitHub connector](elasticsearch://reference/search-connectors/es-connectors-github.md))
-   - If your Space lacks the Search solution, either create the connector from a different space or change your space **Solution view** to `Classic`
+   - Use the global search field to find **Content crawlers**. In {{stack}} 9.6 and earlier, search for **Content connectors**.
+   - Create a content crawler for your data source (example: [GitHub content crawler](elasticsearch://reference/search-connectors/es-connectors-github.md))
+   - If your Space lacks the Search solution, either create the content crawler from a different space or change your space **Solution view** to `Classic`
 
    **Use the API**:
-    - Create a connector using the [Connector APIs]({{es-apis}}group/endpoint-connector)
+    - Create a content crawler using the [Connector APIs]({{es-apis}}group/endpoint-connector)
 
 2. **Create embeddings** (choose one method):
    - [`semantic_text` field](#obs-ai-search-connectors-semantic-text): Recommended workflow which handles model setup automatically. Allows the use of any available ML model (Elser, e5, or custom models).
@@ -202,7 +205,7 @@ Field names in custom indices have no specific requirements. Any `semantic_text`
 
 To create the embeddings needed by the AI Assistant using a [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field type:
 
-1. Open the previously created connector, and select the **Mappings** tab.
+1. Open the previously created content crawler, and select the **Mappings** tab.
 2. Select **Add field**.
 3. Under **Field type**, select **Semantic text**.
 4. Under **Reference field**, select the field you want to use for model inference.
@@ -210,7 +213,7 @@ To create the embeddings needed by the AI Assistant using a [`semantic_text`](el
 6. Add the field to your mapping by selecting **Add field**.
 7. Sync the data by selecting **Full Content** from the **Sync** menu.
 
-The AI Assistant will now query the connector you’ve set up using the model you’ve selected. Check that the AI Assistant is using the index by asking it something related to the indexed data.
+The AI Assistant will now query the content crawler you’ve set up using the model you’ve selected. Check that the AI Assistant is using the index by asking it something related to the indexed data.
 
 #### Option 2: Use machine learning pipelines to create embeddings [obs-ai-search-connectors-ml-embeddings]
 
@@ -218,7 +221,7 @@ This is a more complex method that requires you to set up the ELSER model and in
 
 To create the embeddings needed by the AI Assistant (weights and tokens into a sparse vector field) using an **ML Inference Pipeline**:
 
-1. Open the previously created connector on the page for managing connectors, and select the **Pipelines** tab.
+1. Open the previously created content crawler on the **Content crawlers** page, and select the **Pipelines** tab.
 2. Select **Copy and customize** under `Unlock your custom pipelines`.
 3. Select **Add Inference Pipeline** under `Machine Learning Inference Pipelines`.
 4. Select the **ELSER (Elastic Learned Sparse EncodeR)** ML model to add the necessary embeddings to the data.
@@ -229,7 +232,7 @@ After creating the pipeline, complete the following steps:
 
 1. Sync the data.
 
-    Once the pipeline is set up, perform a **Full Content Sync** of the connector. The inference pipeline will process the data as follows:
+    Once the pipeline is set up, perform a **Full Content Sync** of the content crawler. The inference pipeline will process the data as follows:
 
     * As data comes in, ELSER is applied to the data, and embeddings (weights and tokens into a [sparse vector field](elasticsearch://reference/query-languages/query-dsl/query-dsl-sparse-vector-query.md)) are added to capture semantic meaning and context of the data.
     * When you look at the ingested documents, you can see the embeddings are added to the `predicted_value` field in the documents.
@@ -512,7 +515,7 @@ The AI Assistant Settings page contains the following tabs:
 
 * **Settings**: Configures the main AI Assistant settings, which are explained directly within the interface.
 * **Knowledge base**: Manages [knowledge base entries](#obs-ai-kb-ui).
-* {applies_to}`stack: ga 9.7+` {applies_to}`serverless: ga` **Content crawlers** {applies_to}`stack: ga 9.0-9.6` **Content connectors**: Provides a link to the {{kib}} connectors UI for connectors configuration.
+* **Content crawlers**: Provides a link to the {{kib}} content crawlers UI for content crawler configuration. In {{stack}} 9.6 and earlier, this tab is named **Content connectors**.
 
 ### Add Elastic documentation [obs-ai-product-documentation]
 
