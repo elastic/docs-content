@@ -380,7 +380,7 @@ Set a case's category.
 
 ### `cases.setCustomField` [cases-setcustomfield]
 
-{applies_to}`stack: deprecated 9.6+` Deprecated. Custom fields are deprecated in favor of extended fields. Use [`cases.setExtendedFields`](#cases-setextendedfields) instead.
+{applies_to}`stack: deprecated 9.6+` Deprecated. Use [`cases.setExtendedFields`](#cases-setextendedfields) instead.
 
 Set a single custom-field value on a case. The `field_name` parameter is the system-set custom-field identifier (a UUID-style string), not the human-readable label you see in the UI.
 
@@ -404,8 +404,8 @@ Set a single custom-field value on a case. The `field_name` parameter is the sys
 ### `cases.setExtendedFields` [cases-setextendedfields]
 
 ```{applies_to}
-stack: ga 9.5+
 serverless: ga
+stack: ga 9.5+
 ```
 
 Set one or more extended field values on a case in a single request. Provided fields are merged into the case's existing extended fields, and unlisted fields are left unchanged. The server rejects unknown keys and values that don't match the field definition.
@@ -635,11 +635,11 @@ Output: `{ attachments: array }`.
 ### `cases.deleteAttachments` [cases-deleteattachments]
 
 ```{applies_to}
-stack: ga 9.6+
 serverless: ga
+stack: ga 9.6+
 ```
 
-Delete one or more attachments from a case in a single request. The step checks every ID first: if any attachment isn't on the case, it fails and deletes nothing. Each deletion is recorded in the case activity.
+Delete one or more attachments from a case in a single request. The step checks every ID first: If any attachment isn't on the case, it fails and deletes nothing. Each deletion is recorded in the case activity.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
@@ -647,7 +647,7 @@ Delete one or more attachments from a case in a single request. The step checks 
 | `ids` | `with` | `string[]` | Yes | 1 to 100 attachment IDs. Use each attachment's own `id` from `cases.getAllAttachments`, not its `attachmentId`, which points to the alert, event, or saved object the attachment references. |
 | `include_related` | `with` | boolean | No | Also delete the attachments that the deleted ones brought to the case, such as the alerts of an attack. Defaults to `true`. |
 
-Output: `{ case_id: string, ids: string[] }`, where `ids` lists the deleted attachment IDs.
+The step returns `{ case_id: string, ids: string[] }`, where `ids` lists the deleted attachment IDs.
 
 ```yaml
 - name: get_attachments

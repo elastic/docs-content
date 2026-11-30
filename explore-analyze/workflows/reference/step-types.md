@@ -40,7 +40,7 @@ Every step type available for Elastic Workflows, ordered alphabetically. Use thi
 | [`cases.closeCase`](/explore-analyze/workflows/steps/cases.md#cases-closecase) | Cases | Close a case. |
 | [`cases.createCase`](/explore-analyze/workflows/steps/cases.md#cases-createcase) | Cases | Create a case. |
 | [`cases.createCaseFromTemplate`](/explore-analyze/workflows/steps/cases.md#cases-createcasefromtemplate) | Cases | Create a case from a template. |
-| [`cases.deleteAttachments`](/explore-analyze/workflows/steps/cases.md#cases-deleteattachments) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | Cases | Delete one or more attachments from a case. |
+| [`cases.deleteAttachments`](/explore-analyze/workflows/steps/cases.md#cases-deleteattachments) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` | Cases | Delete one or more attachments from a case. |
 | [`cases.deleteCases`](/explore-analyze/workflows/steps/cases.md#cases-deletecases) | Cases | Delete one or more cases. |
 | [`cases.deleteObservable`](/explore-analyze/workflows/steps/cases.md#cases-deleteobservable) | Cases | Delete an observable from a case. |
 | [`cases.findCases`](/explore-analyze/workflows/steps/cases.md#cases-findcases) | Cases | Search for cases. |
@@ -54,7 +54,7 @@ Every step type available for Elastic Workflows, ordered alphabetically. Use thi
 | [`cases.setCategory`](/explore-analyze/workflows/steps/cases.md#cases-setcategory) | Cases | Set a case's category. |
 | [`cases.setCustomField`](/explore-analyze/workflows/steps/cases.md#cases-setcustomfield) {applies_to}`stack: deprecated 9.6+` | Cases | Set a custom field on a case. Deprecated. Use `cases.setExtendedFields`. |
 | [`cases.setDescription`](/explore-analyze/workflows/steps/cases.md#cases-setdescription) | Cases | Update a case's description. |
-| [`cases.setExtendedFields`](/explore-analyze/workflows/steps/cases.md#cases-setextendedfields) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Cases | Set one or more extended field values on a case. |
+| [`cases.setExtendedFields`](/explore-analyze/workflows/steps/cases.md#cases-setextendedfields) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | Cases | Set one or more extended field values on a case. |
 | [`cases.setSeverity`](/explore-analyze/workflows/steps/cases.md#cases-setseverity) | Cases | Set a case's severity. |
 | [`cases.setStatus`](/explore-analyze/workflows/steps/cases.md#cases-setstatus) | Cases | Set a case's status. |
 | [`cases.setTitle`](/explore-analyze/workflows/steps/cases.md#cases-settitle) | Cases | Update a case's title. |
