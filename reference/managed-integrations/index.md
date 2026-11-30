@@ -3,8 +3,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/security/current/agentless-integrations.html
 description: Elastic Managed integrations let you ingest data from cloud sources into Elastic Cloud with no collectors to deploy or maintain.
 applies_to:
-  stack: ga 9.5+, preview 9.0-9.4
-  serverless: ga
+  stack:
+    version: ga serverless, ga 9.5+, preview 9.0-9.4
+    deployment: ech
 products:
   - id: elastic-agent
   - id: fleet
@@ -71,8 +72,17 @@ The collector for each {{managed-integration}} writes documents directly to your
 
 Where the collector runs, and how its data reaches your cluster, depends on your deployment type:
 
-* **{{serverless-full}} projects**: The collector runs in the same [region](/deploy-manage/deploy/elastic-cloud/regions.md) as your project. It processes the data it collects and writes it to your project over Elastic's internal network, so the data stays within that region.
-* **{{ech}} deployments**: The collector runs on Elastic-managed infrastructure that isn't necessarily in the same region as your deployment. Data typically travels over Elastic's internal network, but if your deployment is in a [region that isn't served by {{serverless-full}}](/deploy-manage/deploy/elastic-cloud/regions.md), it might traverse the public internet to reach your deployment. {{fedramp-mod}} deployments are an exception. Their collectors run inside the FedRAMP Moderate environment, in the same region as the deployment, and data stays within that environment.
+::::{applies-switch}
+:display: list
+
+:::{applies-item} stack: serverless
+The collector runs in the same [region](/deploy-manage/deploy/elastic-cloud/regions.md) as your project. It processes the data it collects and writes it to your project over Elastic's internal network, so the data stays within that region.
+:::
+
+:::{applies-item} stack: { version: '9.0+', deployment: ech }
+The collector runs on Elastic-managed infrastructure that isn't necessarily in the same region as your deployment. Data typically travels over Elastic's internal network, but if your deployment is in a [region that isn't served by {{serverless-full}}](/deploy-manage/deploy/elastic-cloud/regions.md), it might traverse the public internet to reach your deployment. {{fedramp-mod}} deployments are an exception. Their collectors run inside the FedRAMP Moderate environment, in the same region as the deployment, and data stays within that environment.
+:::
+::::
 
 ## Manage and monitor {{managed-integrations}} [managed-integrations-management]
 
