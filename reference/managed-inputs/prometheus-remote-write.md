@@ -34,8 +34,19 @@ Direct ingest bypasses managed inputs and has no buffering or processing before 
 ## Prerequisites
 
 - A compatible Elastic environment:
-   - {applies_to_alternative}`stack: serverless` An {{serverless-full}} Observability or Security project
-   - {applies_to_alternative}`stack: 9.4+` An {{ech}} deployment
+
+  ::::{applies-switch}
+  :display: list
+
+  :::{applies-item} stack: serverless
+  An {{serverless-full}} Observability or Security project
+  :::
+
+  :::{applies-item} stack: 9.4+
+  An {{ech}} deployment
+  :::
+  ::::
+
 - An API key with the `event:write` privilege for the `apm` application. Refer to [Authentication](authentication-delivery-and-failure-handling.md#authentication) for the required key format and generation steps.
 
 ## Send Prometheus metrics through managed inputs
