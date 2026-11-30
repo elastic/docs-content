@@ -48,8 +48,9 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 #### General [elastic-observability-9.6.0-features-general]
 
-* Returns you to **Add data** instead of the Integrations catalog when you leave **Browse all**, {{product.apm}}, **Upload a file**, Synthetics, or Automatic Import from the {{observability}} **Add data** page [#286493]({{kib-pull}}286493).
 * Enables the Kubernetes connector for workflows [#280854]({{kib-pull}}280854).
+* Adds a redesigned {{observability}} **Add data** page that opens by default. It recommends OpenTelemetry collection methods when an integration offers more than one, and returns you to **Add data** when you leave an integration [#298674]({{kib-pull}}298674) [#288925]({{kib-pull}}288925) [#286493]({{kib-pull}}286493).
+* Adds Supabase and Vercel endpoints to the **OpenTelemetry** tab of the {{observability}} **Add data** API endpoints section, each with its own API key. The endpoints show only when the {{motlp}} is available [#281279]({{kib-pull}}281279) [#281955]({{kib-pull}}281955).
 
 #### Infrastructure [elastic-observability-9.6.0-features-infrastructure]
 
@@ -75,6 +76,8 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Adds a confirmation modal in Synthetics **Alerting defaults** settings when disabling an active default status or TLS rule. Custom synthetics rules are not affected [#287914]({{kib-pull}}287914).
 * Reduces the size of Synthetics agent policies by omitting monitor fields whose values match the Heartbeat defaults [#280600]({{kib-pull}}280600).
 * Improves Synthetics performance by bounding remote monitor latest-state queries to a run timestamp window [#274333]({{kib-pull}}274333).
+* Shows the Synthetics **Can run tests manually** and **Can manage rules** sub-feature privileges as included when Synthetics is set to **All** in the role editor [#302481]({{kib-pull}}302481).
+* Shows error text when the **Locations**, **URL**, or **Host** field is left empty on the Synthetics **Create monitor** page [#305091]({{kib-pull}}305091).
 
 ### Fixes [elastic-observability-9.6.0-fixes]
 
@@ -94,6 +97,8 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes custom threshold and metric threshold rules dropping alert context fields when source data uses flat dotted keys (for example, `"host.hostname": "host1"`) instead of nested objects [#277354]({{kib-pull}}277354).
 * Fixes duplicate {{product.apm}} {{anomaly-detect}} alerts by filtering ML results on `event.ingested` (result write time) instead of the anomaly bucket time [#275289]({{kib-pull}}275289).
 * Fixes a race that creates the SLO summary temporary index with the wrong `service.name` mapping, causing new SLOs to be missing from filters [#286871]({{kib-pull}}286871).
+* Fixes grouped metric threshold and custom threshold rules not alerting when a group stops reporting data if the rule's check interval is much longer than its time window [#303559]({{kib-pull}}303559).
+* Fixes the SLO burn rate rule missing alerts for grouped SLOs with more than 1,000 instances [#306568]({{kib-pull}}306568).
 
 #### {{product.apm}} [elastic-observability-9.6.0-fixes-apm]
 
@@ -120,6 +125,11 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes the {{product.apm}} data check timing out on large deployments and incorrectly showing the onboarding screen as if no {{product.apm}} data exists [#296846]({{kib-pull}}296846).
 * Fixes the {{product.apm}} agent configuration tutorial page exposing the APM Server secret token to users without APM write permissions [#283942]({{kib-pull}}283942).
 * Fixes a {{esql}} `verification_exception` when using the **View in Discover** link from the {{product.apm}} traces flyout on indices where `transaction.id` is unmapped [#278294]({{kib-pull}}278294).
+* Fixes {{product.apm}} links to Discover failing with a fatal error when the KQL filter contains double quotes, backslashes, escaped spaces, or wildcards by escaping the filter as an {{esql}} string literal [#302893]({{kib-pull}}302893).
+* Fixes {{product.apm}} trace and dependency requests failing with a 500 error when a trace error or dependency span document is missing a required field [#302557]({{kib-pull}}302557), [#302541]({{kib-pull}}302541).
+* Fixes an `Embeddable has been destroyed` error on the {{product.apm}} service **Dashboards** and **Metrics** tabs [#302552]({{kib-pull}}302552).
+* Fixes the {{product.apm}} service **Metrics** tab intermittently showing "Runtime metrics are not available for this Agent / SDK type" instead of the service's runtime dashboards by resolving the telemetry SDK fields across the selected time range [#303994]({{kib-pull}}303994).
+* Fixes the {{product.apm}} telemetry task repeatedly failing with version conflicts when a run exceeds its timeout [#303081]({{kib-pull}}303081).
 
 #### Discover [elastic-observability-9.6.0-fixes-discover]
 
@@ -139,6 +149,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes the Inventory rule flyout showing OpenTelemetry instead of Elastic System Integration for existing Hosts and Kubernetes Pods rules saved without a schema, matching how the rules are evaluated [#300058]({{kib-pull}}300058).
 * Fixes **Switch schema** in the **Infrastructure Inventory** and **Hosts** empty states, which now switches the schema in place instead of opening a broken documentation link [#299642]({{kib-pull}}299642).
 * Fixes a 500 error when hovering over AWS RDS instances in the **Infrastructure Inventory** map tooltip, caused by unquoted ARN identifiers containing `:` characters being misinterpreted as KQL field-value separators [#288209]({{kib-pull}}288209).
+* Fixes the Infrastructure **Inventory** page resetting the selected date to the current time when opened from a link or bookmark with a specific date, so the selected date and its hosts stay in view [#304536]({{kib-pull}}304536).
 
 #### Streams [elastic-observability-9.6.0-fixes-streams]
 
@@ -163,6 +174,11 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes an error loading maintenance window status on the Synthetics monitors overview for users with read-only access [#281894]({{kib-pull}}281894).
 * Fixes Synthetics remote monitor Cross-Cluster Search queries to correctly scope to the target cluster [#278141]({{kib-pull}}278141).
 * Fixes `retest_on_failure: false` being ignored when updating an existing Synthetics monitor through the API [#277701]({{kib-pull}}277701).
+* Fixes `FormatDate` returning shifted times for Synthetics monitor status rule alerts on non-UTC Kibana servers by adding `context.timestamp`, the time of the last check as an ISO 8601 string [#302776]({{kib-pull}}302776).
+* Fixes saving Synthetics **Alerting defaults** settings removing actions [#305594]({{kib-pull}}305594).
+* Fixes manual Synthetics test runs on Elastic managed locations being allowed through the API without the **Elastic managed locations** sub-feature privilege by enforcing the privilege on the server [#302483]({{kib-pull}}302483).
+* Fixes the Synthetics monitors API ignoring an explicit `namespace` when creating a monitor [#277720]({{kib-pull}}277720).
+* Fixes slow daily Synthetics private location clean up on large deployments, and bumps every private location's agent policy even when a {{fleet}} delete fails partway [#294989]({{kib-pull}}294989).
 
 ## 9.5.7 [elastic-observability-9.5.7-release-notes]
 
