@@ -20,11 +20,11 @@ products:
 
 Elastic's content crawlers allow you to extract, transform, index, and sync data from third-party applications including GitHub, Jira, Teams, Google Drive, Slack, email, and more ([view all content crawlers](elasticsearch://reference/search-connectors/index.md)).
 
-## Managed vs self-managed content crawlers
+## Managed versus self-managed content crawlers [managed-vs-self-managed-connectors]
 
 Content crawlers are available in two deployment options: you can run them yourself or let Elastic run them within your managed deployment on {{ecloud}}.
 
-### Elastic managed content crawlers
+### Elastic managed content crawlers [elastic-managed-connectors]
 ```yaml {applies_to}
 deployment:
     ech: preview
@@ -40,7 +40,7 @@ Elastic managed content crawlers are deployed within your managed Elastic enviro
 
 On {{ech}}, Elastic managed content crawlers require {{stack}} version 9.1 or later.
 
-### Self-managed content crawlers
+### Self-managed content crawlers [self-managed-connectors]
 Self-managed content crawlers run on your own infrastructure, independent of where your {{es}} instance is running. These content crawlers:
 - Require you to deploy the content crawler (a Python service) on your infrastructure
 - Can send data to any {{es}} instance (managed or self-managed)
@@ -61,7 +61,7 @@ To learn about setup for self-managed content crawlers, refer to [Self-managed c
 1. When configuration is complete, click **Next**. The **Finish up** page appears. Here you can set up recurring content crawler syncs, run a manual sync, or use queries and dev tools to interact with your data. Each sync updates the data in the content crawler's {{es}} index. You can also manage the content crawler.
 
 
-## Manage a content crawler 
+## Manage a content crawler [manage-a-connector]
 
 To manage an existing content crawler:
 
