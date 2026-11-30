@@ -99,8 +99,8 @@ Minimum schedule interval: **1 minute**. Refer to [Triggers](/explore-analyze/wo
 | Manage alerts | `security.setAlertStatus`, `security.setAlertTags`, `security.assignAlert` (preferred); `kibana.SetAlertsStatus`, `kibana.SetAlertTags` (PascalCase) |
 | Manage attacks | `security.setAttackStatus`, `security.setAttackTags`, `security.assignAttack` |
 | Enable or disable detection rules | `security.enableRule`, `security.disableRule` |
-| Add exceptions {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | `security.createRuleException`, `security.createExceptionListItem` |
-| Manage notes {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` | `security.createNote`, `security.getNotes`, `security.updateNote`, `security.deleteNote` |
+| Add exceptions {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` | `security.createRuleException`, `security.createExceptionListItem` |
+| Manage notes {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` | `security.createNote`, `security.getNotes`, `security.updateNote`, `security.deleteNote` |
 | Manage asset criticality | `entityStore.updateAssetCriticality` |
 | Call an API | `http` (with optional `connector-id`) |
 | Call a service | `<connector>` or `<connector>.<action>` (for example, `slack`, `jira.pushToService`) |

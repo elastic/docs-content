@@ -1,8 +1,8 @@
 ---
 navigation_title: Exceptions
 applies_to:
-  stack: ga 9.6+
   serverless: ga
+  stack: ga 9.6+
 description: Reference for the security.createRuleException and security.createExceptionListItem action steps that let workflows add exception items to detection rules and exception lists in Elastic Security.
 products:
   - id: kibana
@@ -40,7 +40,7 @@ Both exceptions steps share the same conventions.
 
 Fields mapped as `nested` in {{es}}, such as most Endpoint objects, can't be targeted from these steps. Manage those exceptions in the {{elastic-sec}} UI.
 
-**Idempotent runs with `item_id`.** Without `item_id`, every run creates a new exception item, so a retry, a scheduled trigger, or a loop produces duplicates. Provide `item_id` whenever the workflow might run more than once for the same exception. When an item with that `item_id` already exists on the target list, the step skips creation and returns the existing item, or updates it when `overwrite` is `true`, keeping the item's existing comments. `overwrite` requires `item_id`. If the `item_id` exists on a different list, the step fails rather than touching that item.
+**Re-run safely with `item_id`.** Without `item_id`, every run creates a new exception item, so a retry, a scheduled trigger, or a loop produces duplicates. Provide `item_id` whenever the workflow might run more than once for the same exception. When an item with that `item_id` already exists on the target list, the step skips creation and returns the existing item, or updates it when `overwrite` is `true`, keeping the item's existing comments. `overwrite` requires `item_id`. If the `item_id` exists on a different list, the step fails and leaves that item unchanged.
 
 **Temporary exceptions.** Set `expire_time` to an ISO 8601 datetime to make the exception stop applying after that time.
 
@@ -66,7 +66,7 @@ Add an exception item to a detection rule's own default exception list. The list
 | `name` | `with` | string | Yes | Exception item name. |
 | `description` | `with` | string | Yes | Exception item description. Can be empty. |
 | `entries` | `with` | array | Yes | One to 100 conditions. Refer to [Shared conventions](#workflows-exceptions-conventions). |
-| `item_id` | `with` | string | No | Stable identifier that makes repeated runs idempotent. |
+| `item_id` | `with` | string | No | Stable identifier, so that a re-run updates or skips this item instead of creating a duplicate. |
 | `overwrite` | `with` | boolean | No | When `true`, update the existing item with this `item_id` instead of skipping it. Requires `item_id`. Defaults to `false`. |
 | `os_types` | `with` | `string[]` | No | Operating systems the exception applies to: `linux`, `macos`, or `windows`. |
 | `tags` | `with` | `string[]` | No | Tags for the item. |
@@ -100,7 +100,7 @@ Add an exception item to an existing exception list. Adding to a shared list aff
 | `name` | `with` | string | Yes | Exception item name. |
 | `description` | `with` | string | Yes | Exception item description. Can be empty. |
 | `entries` | `with` | array | Yes | One to 100 conditions. Refer to [Shared conventions](#workflows-exceptions-conventions). |
-| `item_id` | `with` | string | No | Stable identifier that makes repeated runs idempotent. |
+| `item_id` | `with` | string | No | Stable identifier, so that a re-run updates or skips this item instead of creating a duplicate. |
 | `overwrite` | `with` | boolean | No | When `true`, update the existing item with this `item_id` instead of skipping it. Requires `item_id`. Defaults to `false`. |
 | `os_types` | `with` | `string[]` | No | Operating systems the exception applies to: `linux`, `macos`, or `windows`. |
 | `tags` | `with` | `string[]` | No | Tags for the item. |

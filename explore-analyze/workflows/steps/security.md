@@ -53,8 +53,8 @@ Refer to [Detection rules action steps](/explore-analyze/workflows/steps/detecti
 ## Exceptions
 
 ```{applies_to}
-stack: ga 9.6+
 serverless: ga
+stack: ga 9.6+
 ```
 
 Exceptions steps add exception items to a detection rule or to an exception list, with optional idempotency through `item_id`.
@@ -69,8 +69,8 @@ Refer to [Exceptions action steps](/explore-analyze/workflows/steps/exceptions.m
 ## Notes
 
 ```{applies_to}
-stack: preview 9.6+
 serverless: preview
+stack: preview 9.6+
 ```
 
 Notes steps manage notes on alerts, attacks, and other documents.

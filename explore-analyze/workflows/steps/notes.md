@@ -1,8 +1,8 @@
 ---
 navigation_title: Notes
 applies_to:
-  stack: preview 9.6+
   serverless: preview
+  stack: preview 9.6+
 description: Reference for the security.createNote, security.getNotes, security.updateNote, and security.deleteNote action steps that let workflows manage notes on alerts, attacks, and documents in Elastic Security.
 products:
   - id: kibana
@@ -27,17 +27,17 @@ Use notes steps for patterns like:
 
 All four notes steps share the same conventions.
 
+**Privileges.** The identity running the workflow needs the **Notes** feature privilege under **Security** in {{kib}}: Read for `security.getNotes`, and all for the other three steps.
+
 **All parameters live under `with`.**
 
 **Notes attach to a document by its {{es}} `_id`.** `document_id` is the `_id` of an alert, an attack, or any other document, so one step covers every object type. These steps don't create or manage Timeline notes.
 
-**Markdown and length.** The `text` of a note supports Markdown and can be up to 60,000 characters. A document can carry up to 100 notes, so a workflow that creates notes in a loop can hit that limit.
+**Markdown and length.** The `text` of a note supports Markdown and can be up to 60,000 characters. A document can carry up to 100 notes, so a workflow that creates notes in a loop might hit that limit.
 
 **Chain steps with `note_id`.** Step outputs use `snake_case` field names. Use `steps.<name>.output.note_id` from `security.createNote`, or `foreach.item.note_id` over `security.getNotes` output, in a later update or delete step.
 
 **Parameter names differ between steps.** Create and get take `document_id`. Update takes `note_id`, `document_id`, and `text`. Delete takes `ids`, which accepts one note ID or an array.
-
-**Privileges.** The identity running the workflow needs the **Notes** feature privilege under **Security** in {{kib}}: read for `security.getNotes`, and all for the other three steps.
 
 :::{include} ../_snippets/schema-location-legend.md
 :::
@@ -62,7 +62,7 @@ Create a note on an alert, attack, or document. The returned `note_id` identifie
 | `text` | `with` | string | Yes | The note text. Markdown is supported. 1 to 60,000 characters. |
 | `document_id` | `with` | string | Yes | The {{es}} `_id` of the alert, attack, or document to attach the note to. |
 
-Output: `{ success: boolean, note_id: string, message: string }`.
+The step returns `{ success: boolean, note_id: string, message: string }`.
 
 ```yaml
 - name: create_note
@@ -80,7 +80,7 @@ Retrieve every note attached to an alert, attack, or document.
 |---|---|---|---|---|
 | `document_id` | `with` | string | Yes | The {{es}} `_id` of the alert, attack, or document. |
 
-Output: `{ success: boolean, total_count: number, notes: array }`. Each entry in `notes` has `note_id`, `text`, `document_id`, `timeline_id`, `created_by`, `created`, `updated_by`, `updated`, and `version`. The `created` and `updated` values are Epoch timestamps in milliseconds. Any field can be `null`.
+The step returns `{ success: boolean, total_count: number, notes: array }`. Each entry in `notes` has `note_id`, `text`, `document_id`, `timeline_id`, `created_by`, `created`, `updated_by`, `updated`, and `version`. The `created` and `updated` values are Epoch timestamps in milliseconds. Any field might be `null`.
 
 ```yaml
 - name: get_notes
@@ -108,7 +108,7 @@ Replace the text of an existing note. The note keeps its document, and its Timel
 | `document_id` | `with` | string | Yes | The {{es}} `_id` of the alert, attack, or document the note is attached to. |
 | `text` | `with` | string | Yes | The new note text. Replaces the existing text. Markdown is supported. 1 to 60,000 characters. |
 
-Output: `{ success: boolean, note_id: string, message: string }`.
+The step returns `{ success: boolean, note_id: string, message: string }`.
 
 ```yaml
 - name: update_note
@@ -127,7 +127,7 @@ Delete one or more notes by note ID. Unlike the other notes steps, this step doe
 |---|---|---|---|---|
 | `ids` | `with` | `string \| string[]` | Yes | One note ID, or an array of note IDs. |
 
-Output: `{ success: boolean, message: string }`. The message includes the number of deleted notes.
+The step returns `{ success: boolean, message: string }`. The message includes the number of deleted notes.
 
 ```yaml
 - name: get_notes
