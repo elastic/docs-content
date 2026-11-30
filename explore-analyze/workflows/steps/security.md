@@ -57,7 +57,7 @@ serverless: ga
 stack: ga 9.6+
 ```
 
-Exceptions steps add exception items to a detection rule or to an exception list, with optional idempotency through `item_id`.
+Exceptions steps add exception items to a detection rule or to an exception list. A stable `item_id` lets a workflow re-run without creating duplicates.
 
 Use them to:
 
@@ -79,7 +79,7 @@ Use them to:
 
 * Create, retrieve, update, and delete notes (`security.createNote`, `security.getNotes`, `security.updateNote`, `security.deleteNote`)
 
-Refer to [Notes action steps](/explore-analyze/workflows/steps/notes.md) for shared conventions, parameters, output fields, and YAML examples.
+Refer to [Notes action steps](/explore-analyze/workflows/steps/notes.md) for shared conventions, parameters, and YAML examples.
 
 ## Related
 

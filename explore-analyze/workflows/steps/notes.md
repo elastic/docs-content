@@ -3,7 +3,7 @@ navigation_title: Notes
 applies_to:
   serverless: preview
   stack: preview 9.6+
-description: Reference for the security.createNote, security.getNotes, security.updateNote, and security.deleteNote action steps that let workflows manage notes on alerts, attacks, and documents in Elastic Security.
+description: Manage notes on alerts, attacks, and documents from a workflow with the security.createNote, security.getNotes, security.updateNote, and security.deleteNote action steps in Elastic Security.
 products:
   - id: kibana
   - id: cloud-serverless
@@ -15,7 +15,7 @@ products:
 
 # Notes action steps [workflows-notes-steps]
 
-Notes action steps let workflows create, read, update, and delete [notes](/solutions/security/investigate/notes.md) on alerts, attacks, and other {{es}} documents in {{elastic-sec}}. Use these named steps instead of a generic [`kibana.request`](/explore-analyze/workflows/steps/kibana.md#kibana-request) call to the notes API.
+Notes action steps let workflows create, read, update, and delete [notes](/solutions/security/investigate/notes.md) on alerts, [attacks](/solutions/security/ai/attack-discovery/manage-discoveries-from-attacks-page.md), and other {{es}} documents in {{elastic-sec}}. Use these named steps instead of a generic [`kibana.request`](/explore-analyze/workflows/steps/kibana.md#kibana-request) call to the notes API.
 
 Use notes steps for patterns like:
 
@@ -27,17 +27,17 @@ Use notes steps for patterns like:
 
 All four notes steps share the same conventions.
 
-**Privileges.** The identity running the workflow needs the **Notes** feature privilege under **Security** in {{kib}}: Read for `security.getNotes`, and all for the other three steps.
+**Privileges.** The user whose privileges authorize the run needs the **Notes** feature privilege under **Security** in {{kib}}: **Read** for `security.getNotes`, and **All** for the other three steps. To find out which user that is, refer to [Whose privileges authorize a run](/explore-analyze/workflows/authorization.md#workflows-authorization-user).
 
 **All parameters live under `with`.**
 
-**Notes attach to a document by its {{es}} `_id`.** `document_id` is the `_id` of an alert, an attack, or any other document, so one step covers every object type. These steps don't create or manage Timeline notes.
+**Notes attach to a document by its {{es}} `_id`.** `document_id` is the `_id` of an alert, an attack, or any other document, so one step covers every object type. These steps don't create or manage [Timeline](/solutions/security/investigate/timeline.md) notes.
 
-**Markdown and length.** The `text` of a note supports Markdown and can be up to 60,000 characters. A document can carry up to 100 notes, so a workflow that creates notes in a loop might hit that limit.
+**Markdown and length.** The `text` of a note supports Markdown and can be up to 60,000 characters. A document can carry up to 100 notes, so a workflow that creates notes in a loop might reach that limit.
 
 **Chain steps with `note_id`.** Step outputs use `snake_case` field names. Use `steps.<name>.output.note_id` from `security.createNote`, or `foreach.item.note_id` over `security.getNotes` output, in a later update or delete step.
 
-**Parameter names differ between steps.** Create and get take `document_id`. Update takes `note_id`, `document_id`, and `text`. Delete takes `ids`, which accepts one note ID or an array.
+**Parameter names differ between steps.** `security.createNote` and `security.getNotes` take `document_id`. `security.updateNote` takes `note_id`, `document_id`, and `text`. `security.deleteNote` takes `ids`, which accepts one note ID or an array.
 
 :::{include} ../_snippets/schema-location-legend.md
 :::
@@ -59,10 +59,10 @@ Create a note on an alert, attack, or document. The returned `note_id` identifie
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `text` | `with` | string | Yes | The note text. Markdown is supported. 1 to 60,000 characters. |
+| `text` | `with` | string | Yes | The note text. Supports Markdown. 1 to 60,000 characters. |
 | `document_id` | `with` | string | Yes | The {{es}} `_id` of the alert, attack, or document to attach the note to. |
 
-The step returns `{ success: boolean, note_id: string, message: string }`.
+The step returns `{ success: boolean, note_id: string, message: string }`. `note_id` and `message` are present when the step succeeds.
 
 ```yaml
 - name: create_note
@@ -80,7 +80,7 @@ Retrieve every note attached to an alert, attack, or document.
 |---|---|---|---|---|
 | `document_id` | `with` | string | Yes | The {{es}} `_id` of the alert, attack, or document. |
 
-The step returns `{ success: boolean, total_count: number, notes: array }`. Each entry in `notes` has `note_id`, `text`, `document_id`, `timeline_id`, `created_by`, `created`, `updated_by`, `updated`, and `version`. The `created` and `updated` values are Epoch timestamps in milliseconds. Any field might be `null`.
+The step returns `{ success: boolean, total_count: number, notes: array }`. Each entry in `notes` has `note_id`, `text`, `document_id`, `timeline_id`, `created_by`, `created`, `updated_by`, `updated`, and `version`. The `created` and `updated` values are Unix epoch timestamps in milliseconds. Any field might be `null`.
 
 ```yaml
 - name: get_notes
@@ -90,7 +90,7 @@ The step returns `{ success: boolean, total_count: number, notes: array }`. Each
 
 - name: print_notes
   type: foreach
-  foreach: "${{ steps.get_notes.output.notes | json }}"
+  foreach: "${{ steps.get_notes.output.notes }}"
   steps:
     - name: print_note
       type: console
@@ -100,15 +100,15 @@ The step returns `{ success: boolean, total_count: number, notes: array }`. Each
 
 ### `security.updateNote` [security-updatenote]
 
-Replace the text of an existing note. The note keeps its document, and its Timeline association if it has one. The step fails if the note isn't on the given document.
+Replace the text of an existing note. The note keeps its document and its Timeline association if it has one. The step fails if the note isn't on the given document.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `note_id` | `with` | string | Yes | The ID of the note to update. |
-| `document_id` | `with` | string | Yes | The {{es}} `_id` of the alert, attack, or document the note is attached to. |
-| `text` | `with` | string | Yes | The new note text. Replaces the existing text. Markdown is supported. 1 to 60,000 characters. |
+| `document_id` | `with` | string | Yes | The {{es}} `_id` of the alert, attack, or document that holds the note. |
+| `text` | `with` | string | Yes | The new note text. Replaces the existing text. Supports Markdown. 1 to 60,000 characters. |
 
-The step returns `{ success: boolean, note_id: string, message: string }`.
+The step returns `{ success: boolean, note_id: string, message: string }`. `note_id` and `message` are present when the step succeeds.
 
 ```yaml
 - name: update_note
@@ -130,7 +130,7 @@ Delete one or more notes by note ID. Unlike the other notes steps, this step doe
 The step returns `{ success: boolean, message: string }`. The message includes the number of deleted notes.
 
 ```yaml
-- name: get_notes
+- name: list_notes
   type: security.getNotes
   with:
     document_id: "{{ event.alerts[0]._id }}"
@@ -138,7 +138,7 @@ The step returns `{ success: boolean, message: string }`. The message includes t
 - name: delete_notes
   type: security.deleteNote
   with:
-    ids: "${{ steps.get_notes.output.notes | map: 'note_id' }}"
+    ids: "${{ steps.list_notes.output.notes | map: 'note_id' }}"
 ```
 
 ## Related

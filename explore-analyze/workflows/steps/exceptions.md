@@ -3,7 +3,7 @@ navigation_title: Exceptions
 applies_to:
   serverless: ga
   stack: ga 9.6+
-description: Reference for the security.createRuleException and security.createExceptionListItem action steps that let workflows add exception items to detection rules and exception lists in Elastic Security.
+description: Add exception items to detection rules and shared exception lists from a workflow with the security.createRuleException and security.createExceptionListItem action steps in Elastic Security.
 products:
   - id: kibana
   - id: cloud-serverless
@@ -27,20 +27,22 @@ Use exceptions steps for patterns like:
 
 Both exceptions steps share the same conventions.
 
-**All parameters live under `with`.**
+**Privileges.** The user whose privileges authorize the run needs the privileges described in [Exception privileges](/solutions/security/detect-and-alert/add-manage-exceptions.md#exception-privileges). To find out which user that is, refer to [Whose privileges authorize a run](/explore-analyze/workflows/authorization.md#workflows-authorization-user).
 
-**Entries.** `entries` is an array of conditions, and all of them must match for the exception to apply. Create separate items for alternative conditions. Each entry combines a `field` with an `operator`:
+**All parameters live under `with`.** There are no top-level fields specific to these steps.
+
+**Entries.** `entries` is an array of conditions, and all must match for the exception to apply. Create separate items for alternative conditions. Each entry combines a `field` with an `operator`. For how each operator matches, and the field types and escaping it needs, refer to [Configure exception conditions](/solutions/security/detect-and-alert/add-manage-exceptions.md#configure-exception-conditions).
 
 | Operator | Operand |
 |---|---|
 | `is`, `is_not`, `matches`, `does_not_match` | A single `value`. The match operators support `*` and `?` wildcards. |
 | `is_one_of`, `is_not_one_of` | A `values` array. |
 | `exists`, `does_not_exist` | None. |
-| `is_in_list`, `is_not_in_list` | A value list, as `list.id` and `list.type`. A value-list entry can't be combined with other entry types in the same item. |
+| `is_in_list`, `is_not_in_list` | A [value list](/solutions/security/detect-and-alert/create-manage-value-lists.md), as `list.id` and `list.type`. An item can't mix a value-list entry with other entry types. |
 
-Fields mapped as `nested` in {{es}}, such as most Endpoint objects, can't be targeted from these steps. Manage those exceptions in the {{elastic-sec}} UI.
+These steps can't target fields mapped as `nested` in {{es}}, such as most {{elastic-endpoint}} objects. Manage those exceptions in the {{elastic-sec}} UI.
 
-**Re-run safely with `item_id`.** Without `item_id`, every run creates a new exception item, so a retry, a scheduled trigger, or a loop produces duplicates. Provide `item_id` whenever the workflow might run more than once for the same exception. When an item with that `item_id` already exists on the target list, the step skips creation and returns the existing item, or updates it when `overwrite` is `true`, keeping the item's existing comments. `overwrite` requires `item_id`. If the `item_id` exists on a different list, the step fails and leaves that item unchanged.
+**Re-run safely with `item_id`.** Without `item_id`, every run creates a new exception item, so a retry, a scheduled trigger, or a loop produces duplicates. Provide `item_id` whenever the workflow might run more than once for the same exception. When an item with that `item_id` already exists on the target list, the step skips creation and returns the existing item. When `overwrite` is `true`, the step updates the item instead and keeps its existing comments. `overwrite` requires `item_id`. If the `item_id` exists on a different list, the step fails and leaves that item unchanged.
 
 **Temporary exceptions.** Set `expire_time` to an ISO 8601 datetime to make the exception stop applying after that time.
 
@@ -58,14 +60,14 @@ Jump to either step:
 
 ### `security.createRuleException` [security-createruleexception]
 
-Add an exception item to a detection rule's own default exception list. The list is created if the rule doesn't have one yet, and the exception affects only that rule.
+Add an exception item to a detection rule's own default exception list. The step creates the list if the rule doesn't have one yet, and the exception affects only that rule.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `rule_id` | `with` | string | Yes | The rule's `id` (UUID), for example `kibana.alert.rule.uuid` on an alert. Not the rule's `rule_id`. |
+| `rule_id` | `with` | string | Yes | The rule's `id`, for example `kibana.alert.rule.uuid` on an alert. Not the rule's `rule_id`. |
 | `name` | `with` | string | Yes | Exception item name. |
 | `description` | `with` | string | Yes | Exception item description. Can be empty. |
-| `entries` | `with` | array | Yes | One to 100 conditions. Refer to [Shared conventions](#workflows-exceptions-conventions). |
+| `entries` | `with` | array | Yes | 1 to 100 conditions. Refer to [Shared conventions](#workflows-exceptions-conventions). |
 | `item_id` | `with` | string | No | Stable identifier, so that a re-run updates or skips this item instead of creating a duplicate. |
 | `overwrite` | `with` | boolean | No | When `true`, update the existing item with this `item_id` instead of skipping it. Requires `item_id`. Defaults to `false`. |
 | `os_types` | `with` | `string[]` | No | Operating systems the exception applies to: `linux`, `macos`, or `windows`. |
@@ -91,15 +93,15 @@ Add an exception item to a detection rule's own default exception list. The list
 
 ### `security.createExceptionListItem` [security-createexceptionlistitem]
 
-Add an exception item to an existing exception list. Adding to a shared list affects every rule the list is linked to. The step fails if the list doesn't exist.
+Add an exception item to an existing exception list. Adding to a shared list affects every rule that uses the list. The step fails if the list doesn't exist.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `list_id` | `with` | string | Yes | The target list's `list_id`. |
-| `namespace_type` | `with` | string | No | `single` for a list in the current space, or `agnostic` for a space-agnostic list. Defaults to `single`. |
+| `namespace_type` | `with` | string | No | `single` for a list in the current [space](/deploy-manage/manage-spaces.md), or `agnostic` for a list shared across spaces. Defaults to `single`. |
 | `name` | `with` | string | Yes | Exception item name. |
 | `description` | `with` | string | Yes | Exception item description. Can be empty. |
-| `entries` | `with` | array | Yes | One to 100 conditions. Refer to [Shared conventions](#workflows-exceptions-conventions). |
+| `entries` | `with` | array | Yes | 1 to 100 conditions. Refer to [Shared conventions](#workflows-exceptions-conventions). |
 | `item_id` | `with` | string | No | Stable identifier, so that a re-run updates or skips this item instead of creating a duplicate. |
 | `overwrite` | `with` | boolean | No | When `true`, update the existing item with this `item_id` instead of skipping it. Requires `item_id`. Defaults to `false`. |
 | `os_types` | `with` | `string[]` | No | Operating systems the exception applies to: `linux`, `macos`, or `windows`. |
@@ -129,7 +131,7 @@ Both steps return the created or existing item.
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | `string` | The item's saved object ID. |
+| `id` | `string` | The item's unique ID in {{kib}}. |
 | `item_id` | `string` | The item's `item_id`. |
 | `list_id` | `string` | The list the item is on. For `security.createRuleException`, the rule's default list. |
 | `namespace_type` | `string` | `single` or `agnostic`. Always `single` for a rule's default list. |
