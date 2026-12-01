@@ -10,6 +10,10 @@ products:
 
 # Increase virtual memory [vm-max-map-count]
 
+::::{note}
+This is only relevant for Linux.
+::::
+
 {{es}} uses a [`mmapfs`](elasticsearch://reference/elasticsearch/index-settings/store.md#mmapfs) directory by default to store its indices, which relies on memory-mapped files. As a result, the default operating system limit for the maximum number of memory mappings per process (`vm.max_map_count`) must be adequately high. If this limit is too low, the node might fail to start or encounter out-of-memory errors.
 
 
@@ -22,7 +26,9 @@ If you installed {{es}} from the [RPM](/deploy-manage/deploy/self-managed/instal
 * {applies_to}`stack: ga 9.6+` The package sets the value to `1048576`, so you don't need to change anything unless you want a different value.
 * {applies_to}`stack: ga 9.0-9.5` The package sets the value to `262144`, which is lower than the recommended `1048576`. To use `1048576`, you must override the packaged value, as described in [Persist the value across reboots and upgrades](#vm-max-map-count-persist).
 
-If you installed {{es}} from an archive (`.tar.gz`), the value is not set, so you must configure it yourself in all versions.
+If you installed {{es}} from an archive (`.tar.gz`) on Linux, the value is not set, so you must configure it yourself in all versions.
+
+If you run {{es}} in Docker, set `vm.max_map_count` on the host. Refer to [Set `vm.max_map_count`](/deploy-manage/deploy/self-managed/install-elasticsearch-docker-prod.md#_set_vm_max_map_count).
 
 
 
@@ -70,7 +76,7 @@ systemd-analyze cat-config sysctl.d
 ```
 ::::
 
-::::{tab-item} Archive or other installation
+::::{tab-item} Archive or non-systemd installation
 If you installed {{es}} from an archive (`.tar.gz`), or on a system that doesn't use systemd, no packaged sysctl file exists, so there's nothing to override your value.
 
 1. Persist the value by updating the `vm.max_map_count` setting in `/etc/sysctl.conf`:
