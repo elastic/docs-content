@@ -195,7 +195,7 @@ The syntax slightly differs so that it stays inline: `` {applies_to}`ech: ga` {a
 
 When your content has requirements that span multiple [dimensions](/contribute-docs/how-to/cumulative-docs/guidelines.md), choose one dimension as the primary for the page-level `applies_to` frontmatter, and document secondary dimension information as requirements, prerequisites, or in tagged sections.
 
-In limited circumstances, a page tags more than one dimension at the page level. Refer to [Pages that span dimensions](/contribute-docs/how-to/cumulative-docs/guidelines.md#pages-that-span-dimensions).
+Overview pages that disambiguate which features are available in which contexts can tag keys from more than one dimension at the page level. Refer to [Overview pages and dimensions](/contribute-docs/how-to/cumulative-docs/guidelines.md#overview-pages-and-dimensions).
 
 #### Example: A stack/serverless feature with deployment-specific requirements
 
@@ -283,9 +283,9 @@ The Cloud Connect service adds functionality to your cluster.
 ...
 ```
 
-#### Example: A disambiguation page [primary-dimension-disambiguation]
+#### Example: An overview page that disambiguates a feature [primary-dimension-disambiguation]
 
-A disambiguation page describes a feature and its equivalents in other contexts, and routes readers to the page for their context. For example, the [API keys](https://www.elastic.co/docs/deploy-manage/api-keys) page points readers to the type of API key that applies to them. Tag the keys for each context that the page points to:
+An overview page that disambiguates a feature describes the feature and its equivalents in other contexts, and routes readers to the page for their context. For example, the [API keys](https://www.elastic.co/docs/deploy-manage/api-keys) page points readers to the type of API key that applies to them. Tag the keys for each context that the page points to:
 
 ```markdown
 ---

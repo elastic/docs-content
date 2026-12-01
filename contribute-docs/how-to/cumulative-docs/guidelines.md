@@ -71,7 +71,7 @@ For background on the deployment types and stack flavors these dimensions map to
 
 Most pages focus on one primary context, so you should tag the primary dimension at the page level. For example, a page about a Kibana feature would use the Stack/Serverless dimension, while a page about configuring cluster settings would use the Deployment dimension, and a page about organization settings would use the Cloud dimension.
 
-In limited circumstances, a page that describes more than one context can tag keys from more than one dimension at the page level. Refer to [Pages that span dimensions](#pages-that-span-dimensions).
+Overview pages that disambiguate which features are available in which contexts can tag keys from more than one dimension at the page level. Refer to [Overview pages and dimensions](#overview-pages-and-dimensions).
 
 ### Dimension usage tips
 
@@ -80,15 +80,9 @@ In limited circumstances, a page that describes more than one context can tag ke
 * If your content has nuances specific to another dimension, determine the "primary" dimension for the page level `applies_to` frontmatter, and then add the secondary dimension information as requirements, or as tagged sections later on the page. 
 * To determine the primary dimension of a page, consider what the main focus of the page is, what most of the content relates to, and what context users will primarily identify with when they arrive at the page. For example, if a page is primarily about a Kibana feature but mentions deployment-specific configuration, use the Stack/Serverless dimension as primary. Refer to [Cumulative docs example scenarios](/contribute-docs/how-to/cumulative-docs/example-scenarios.md#primary-dimension) for an example.
 
-### Pages that span dimensions
+### Overview pages and dimensions
 
-A page can tag keys from more than one dimension at the page level when it describes more than one primary context. Use the following table to decide which tags a page needs.
-
-| The page is about | Tag |
-| --- | --- |
-| A feature in one dimension, with a section that depends on another. | No change. Tag the primary dimension at the page level, and add the other dimension's keys to that section. |
-| A feature in one dimension, limited by another dimension. For example, a feature is offered in {{ech}} only, but requires a specific {{stack}} version for compatibility. Another example is a Cloud Connect feature, such as connecting an ECE, ECK, or self-managed cluster to AutoOps, which requires an {{ecloud}} account. | No change. Tag the primary dimension at the page level, and add availability information in the page body as a requirement. |
-| A disambiguation page for a feature and its equivalents in other contexts, such as [API keys](https://www.elastic.co/docs/deploy-manage/api-keys). | The keys for each context the page points to, at page level. |
+Only overview pages that disambiguate which features are available in which contexts can tag more than one dimension at the page level. These pages route readers to the version of a feature for their context, such as [API keys](https://www.elastic.co/docs/deploy-manage/api-keys) and [Users and roles](https://www.elastic.co/docs/deploy-manage/users-roles). Tag the keys for each context that the page points to.
 
 ## General guidelines
 
@@ -204,7 +198,7 @@ refer to [](reference.md#key).
   This is _mandatory_ for all pages.
 * **Use only one dimension at the page level.**
   Choose the Cloud dimension, the Stack/Serverless dimension, the Deployment dimension, or the Product dimension.
-  Limited exceptions apply. See [Dimensions](#dimensions) for more information.
+  Overview pages that disambiguate which features are available in which contexts are the only exception. See [Overview pages and dimensions](#overview-pages-and-dimensions) for more information.
 * **Determine if section or inline applicability information is necessary.**
   This _depends on the situation_.
   * For example, if a portion of a page is applicable to a different context than what was specified at the page level,

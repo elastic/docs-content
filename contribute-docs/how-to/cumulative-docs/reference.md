@@ -31,7 +31,7 @@ The `applies_to` keys fall into four dimensions:
 Use one dimension at the page level.  `serverless` can appear in both the Stack/Serverless and Deployment dimensions. [Learn more](/contribute-docs/how-to/cumulative-docs/guidelines.md#dimensions).
 
 :::{note}
-In [limited circumstances](/contribute-docs/how-to/cumulative-docs/guidelines.md#pages-that-span-dimensions), pages that span dimensions can tag keys from more than one dimension.
+[Overview pages that disambiguate which features are available in which contexts](/contribute-docs/how-to/cumulative-docs/guidelines.md#overview-pages-and-dimensions) can tag keys from more than one dimension at the page level.
 :::
 
 ## Key reference
