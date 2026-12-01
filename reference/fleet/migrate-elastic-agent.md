@@ -19,6 +19,18 @@ For a seamless migration, we advise that you create an identical agent policy in
 This guide takes you through the steps to migrate your {{agent}}s by snapshotting a source cluster and restoring it on a target cluster. These instructions assume that you have an {{ecloud}} deployment, but they can be applied to on-premise clusters as well.
 
 
+## Encrypted saved objects and the {{kib}} encryption key [migrate-elastic-agent-encryption]
+
+{{fleet}} stores some sensitive settings, such as the uninstall tokens of tamper-protected agents, as encrypted saved objects. {{kib}} can read them only with the encryption key they were encrypted with, which is set by `xpack.encryptedSavedObjects.encryptionKey`.
+
+* If your target is an {{ecloud}} deployment, you don't need to provide the encryption key yourself.
+* If your target is a self-managed cluster, configure the same `xpack.encryptedSavedObjects.encryptionKey` in the target {{kib}} before you restore the snapshot. Otherwise, {{fleet}} might not be able to decrypt these objects. Refer to [Secure saved objects](/deploy-manage/security/secure-saved-objects.md) for details, including how to keep old keys as decryption-only keys.
+
+The {{agent}}s themselves don't depend on this key. They only need to reach the same {{fleet-server}} endpoint and use the same API keys.
+
+Because the snapshot captures {{fleet}} at a point in time, any policies, agents, or settings created after the snapshot are not present in the restored cluster.
+
+
 ## Take a snapshot of the source cluster [migrate-elastic-agent-take-snapshot]
 
 Refer to the full [Snapshot and restore](/deploy-manage/tools/snapshot-and-restore.md) documentation for full details. In short, to create a new snapshot in an {{ecloud}} deployment:
@@ -170,7 +182,7 @@ To reset the {{ecloud}} {{agent}} policy:
 
 
 ::::{note}
-After running the command, a warning message may appear in {{fleet}} indicating that {{fleet-server}} is not healthy. As well, the {{agent}} associated with the {{ecloud}} agent policy may disappear from the list of agents. To remedy this, you can restart {{integrations-server}}:
+After running the command, a warning message typically appears in {{fleet}} indicating that {{fleet-server}} is not healthy. As well, the {{agent}} associated with the {{ecloud}} agent policy might disappear from the list of agents. To remedy this, restart {{integrations-server}}:
 
 1. From the {{kib}} menu, select **Manage this deployment**.
 2. In the deployment menu, select **Integrations Server**.
