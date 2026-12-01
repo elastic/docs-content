@@ -36,7 +36,7 @@ Everyone who uses {{nightshift}} needs the **nightshift**: **Read** privilege. A
 | **nightshift**: **Read** | View the home page, investigations, and proposed actions |
 | **nightshift**: **All**, **Agent Builder**: **All**, permission to run workflows, and read access to connectors | Start an investigation |
 | **nightshift**: **All** | Mark a proposed action as applied or declined |
-| Access to **Agent Builder** | Open an investigation in chat |
+| Access to **Agent Builder** | Open an investigation in chat. Investigations are public conversations, so anyone with read access to the {{nightshift}} agent can read them. |
 | **nightshift**: **Read** | View the **Knowledge** page |
 | **nightshift**: **All** | Archive, restore, or delete entries on the **Knowledge** page |
 
@@ -70,7 +70,7 @@ Add the privileges for each task the admin does.
 | --- | --- | --- |
 | `nightshift_agent` | Investigations, their sandbox tools, and chats with the investigation agent, including `@Elastic` in Slack | Read and write the Wiki, Memory, and decision trees. Use {{nightshift}} and **Agent Builder**. Run the connectors in the space. |
 | `nightshift_automations` | Automation workflows | Read alerts and alerting rules. Start investigations. Use **Agent Builder**. Run the connectors in the space. |
-| `nightshift-relay-agent-builder-<ID>` | Nothing on its own. The Slack relay uses it to pass each `@Elastic` mention to the {{nightshift}} agent, which then runs as `nightshift_agent`, and to forward messages from connected public channels to automations. {{kib}} creates it when an admin connects Slack and deletes it when an admin with the `manage_security` cluster privilege disconnects the workspace. | Holds the `_nightshift_agent` role, and only the Slack relay can use it. Its privileges are capped by those of the admin who connected Slack. Refer to [Elastic app for Slack](./slack-app.md#nightshift-slack-app-identity). |
+| `nightshift-relay-agent-builder-<ID>` | Nothing on its own. The [Slack relay](./slack-app.md#nightshift-slack-app-how) uses it to pass each `@Elastic` mention to the {{nightshift}} agent, which then runs as `nightshift_agent`, and to forward messages from connected public channels to automations. {{kib}} creates it when an admin connects Slack and deletes it when an admin with the `manage_security` cluster privilege disconnects the workspace. | Holds the `_nightshift_agent` role, and only the Slack relay can use it. Its privileges are capped by those of the admin who connected Slack. Refer to [Elastic app for Slack](./slack-app.md#nightshift-slack-app-identity). |
 
 Investigations reach your data and code through the connectors in the space, with the credentials stored in each connector. The access you give a connector matters. A read-only API key or a token for selected repositories limits what every investigation can read. Detection reads the data that your detection sources select.
 
