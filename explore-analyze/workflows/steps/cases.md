@@ -134,7 +134,6 @@ Create a case with a title, description, severity, tags, and optional assignees.
 | `category` | `with` | string | No | Case category. |
 | `customFields` | `with` | array | No | Custom field values. |
 | `settings` | `with` | object | No | Case settings, for example `syncAlerts`. |
-| `template` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | `with` | object | No | [Case template](/explore-analyze/cases/manage-case-templates.md) to create the case from, as `{ id, version }`. The template's defaults fill in any field you don't set. If you omit `version`, the case uses the latest version of the template. |
 
 ```yaml
 - name: create_case
@@ -149,24 +148,17 @@ Create a case with a title, description, severity, tags, and optional assignees.
 
 ### `cases.createCaseFromTemplate` [cases-createcasefromtemplate]
 
-Create a case from a case template. Useful when a team has pre-defined case shapes (default title, description, tags, severity) for common scenarios.
+Create a case from a configured case template. Useful when a team has pre-defined case shapes (default title, description, tags, severity) for common scenarios.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `owner` | `with` | string | Yes | Case owner: `securitySolution`, `observability`, or `cases`. Must match the owner of the template. |
 | `case_template_id` | `with` | string | Yes | ID of the template to apply. |
 | `overwrites` | `with` | object | No | Fields to override on the templated case, for example `title`, `tags`. |
-
-How the step finds the template depends on your version:
-
-- {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` The step first looks for a [case template](/explore-analyze/cases/manage-case-templates.md) with this ID. To find template IDs, use the [Get all case templates]({{kib-apis}}operation/operation-getcasetemplatesdefaultspace) API. If no case template matches, the step looks for a legacy template with this key, so workflows written for earlier versions keep working. If the case template has no default title, set `overwrites.title`. If it has no default description, set `overwrites.description`.
-- {applies_to}`stack: ga =9.4` The step uses the template with this key from the case settings for the owner.
 
 ```yaml
 - name: create_from_template
   type: cases.createCaseFromTemplate
   with:
-    owner: "securitySolution"
     case_template_id: "malware-triage-template"
     overwrites:
       title: "Malware: {{ event.alerts[0].host.name }}"
@@ -174,18 +166,19 @@ How the step finds the template depends on your version:
 
 ### `cases.getCase` [cases-getcase]
 
-Retrieve a complete case object by ID. To get the case's comments and other attachments, use [`cases.getAllAttachments`](#cases-getallattachments).
+Retrieve a complete case object by ID. Optionally include comments and attachments in the response.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | Case ID. |
-| `include_comments` {applies_to}`stack: deprecated 9.5+, ga =9.4` {applies_to}`serverless: deprecated` | `with` | boolean | No | Whether to include comments and attachments in the response. Defaults to `false`. Use [`cases.getAllAttachments`](#cases-getallattachments) instead. |
+| `include_comments` | `with` | boolean | Yes | Whether to include comments and attachments in the response. |
 
 ```yaml
 - name: fetch_case
   type: cases.getCase
   with:
     case_id: "{{ inputs.case_id }}"
+    include_comments: true
 ```
 
 ### `cases.getCases` [cases-getcases]
@@ -305,8 +298,6 @@ Update one case's fields. Changes go inside a required `updates` object. Pass th
       severity: "critical"
       tags: ["escalated"]
 ```
-
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` To switch the case to another [case template](/explore-analyze/cases/manage-case-templates.md), set `updates.template` to `{ id, version }` and include both values. To remove the template from the case, set `updates.template` to `null`.
 
 :::{important}
 Update fields must sit inside the `updates` object, not at the top level of `with`. `updates: { status: open }` is valid; `with: { status: open, case_id: ... }` is not.
@@ -533,6 +524,7 @@ Add observables (indicators of compromise such as IPs, file hashes, domains, or 
 The `typeKey` must match one of the built-in observable type keys: `observable-type-ipv4`, `observable-type-ipv6`, `observable-type-url`, `observable-type-domain`, or `observable-type-file-hash`. Use `observable-type-file-hash` for all hash algorithms (MD5, SHA-1, SHA-256, and so on).
 
 ### `cases.addAttachments` [cases-addattachments]
+
 ```{applies_to}
 stack: ga 9.5+
 serverless: ga
@@ -614,6 +606,7 @@ Output: `{ attachments: array }`.
 ```
 
 ### `cases.deleteAttachments` [cases-deleteattachments]
+
 ```{applies_to}
 stack: ga 9.6+
 serverless: ga
@@ -725,6 +718,7 @@ Remove an observable from a case.
 | `observable_id` | `with` | string | Yes | Observable ID. |
 
 ### `cases.bulkDeleteObservables` [cases-bulkdeleteobservables]
+
 ```{applies_to}
 stack: ga 9.6+
 serverless: ga
