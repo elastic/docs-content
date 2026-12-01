@@ -10,7 +10,7 @@ products:
 
 # Minimum lifecycles for {{tsds}}
 
-When you create a {{tsds}} ({{tsds-init}}) without a data stream lifecycle, {{es}} adds a minimum lifecycle and turns it on.
+When you create a {{tsds}} ({{tsds-init}}) without a data stream lifecycle, {{es}} adds a minimum lifecycle.
 A minimum lifecycle performs only the operations a data stream needs to stay healthy: rollover and tail merging.
 
 ## Requirements
@@ -32,16 +32,15 @@ A minimum lifecycle applies in the following conditions:
 A minimum lifecycle includes the following operations:
 
 * The data stream backing indices are [rolled over](/manage-data/lifecycle/index-lifecycle-management/rollover.md) whenever they grow beyond the size, age, or number of documents defined in [`cluster.lifecycle.default.rollover`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#cluster-lifecycle-default-rollover).
-* After a roll over, a tail merge operation occurs to balance indexing and search performance on the most recent rolled-over data.
+* After a roll over, a tail merge operation occurs to improve the storage footprint and search performance on the most recent rolled-over data.
 
 For more information about these operations, refer to [](/manage-data/lifecycle/data-stream.md#data-streams-lifecycle-how-it-works).
 
 The minimum lifecycle doesn't provide downsampling, move data to {{search-snaps}}, or delete data (even if you configure global retention settings such as [`data_streams.lifecycle.retention.default`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#data-streams-lifecycle-retention-default) and [`data_streams.lifecycle.retention.max`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#data-streams-lifecycle-retention-max)).
-To turn on those features, replace the minimum lifecycle with your own configured lifecycle.
+To turn on those features, you can configure your own lifecycle.
 Refer to [](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md).
 
 A data stream with a lifecycle that is explicitly turned off keeps that configuration and the minimum lifecycle does not apply.
-If you want an existing {{tsds}} with a configured lifecycle to revert to the minimum lifecycle, use the [delete lifecycle API]({{es-apis}}operation/operation-indices-delete-data-lifecycle).
 
 <!--
 TBD: How does the minimum data lifecycle feature overlap with wired streams?
