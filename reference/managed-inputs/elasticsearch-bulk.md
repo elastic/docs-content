@@ -187,13 +187,13 @@ The endpoint returns HTTP `200` when it can parse the whole request, and sets `e
 | `403` | `security_exception` | The target isn't allowed. Refer to [Limitations](#limitations) for allowed targets. The document isn't enqueued, and the other documents in the request are still processed. The HTTP status stays `200` even if every document is `403`. |
 | `503` | `unavailable` | The document is valid and its target is allowed, but the endpoint failed to enqueue the group it belongs to. Retry this item. |
 
-A group can contain a `403` item and a `503` item. The forbidden item stays `403` when the allowed documents in that group cannot be enqueued. For allowed targets, refer to [Limitations](#limitations).
+A single response can mix `201`, `403`, and `503` items. Groups are enqueued independently: a group that fails to enqueue returns `503` for its items, while the other groups in the same request stay enqueued and their items stay `201`. A `403` item keeps that status even when the endpoint fails to enqueue the rest of its group. Retry only the `503` items. Resending the whole request duplicates the documents that the endpoint already enqueued.
 
-{{product.elastic-agent}} drops a `403` item and logs a warning. {{product.logstash}} retries a `403` item until you change that behavior. Refer to the {{product.logstash}} example in [](#configure-your-shipper-and-send-data).
+How your shipper handles failed items depends on the shipper:
 
-Retry items with status `503`. A shipper that treats HTTP `200` as success for every document does not resend them. {{product.logstash}} retries an item `503`. When you enable the dead letter queue, {{product.logstash}} sends an item `400` there. Otherwise it drops the item.
-
-One request can mix these results. The endpoint can accept the first group and fail a later group. The first group stays accepted. Its items stay `201`. The failed group returns item `503`.
+- Items with status `503`: Standalone {{product.elastic-agent}} and {{product.logstash}} retry them. If you use another shipper, make sure it retries these items instead of treating HTTP `200` as success for every document.
+- Items with status `403`: {{product.elastic-agent}} drops the document and logs a warning. {{product.logstash}} retries it indefinitely unless you change that behavior. Refer to the {{product.logstash}} example in [](#configure-your-shipper-and-send-data).
+- Items with status `400`: {{product.elastic-agent}} drops the document, or sends it to the dead letter index if you configured one. {{product.logstash}} sends it to the dead letter queue if that's enabled, and drops it otherwise.
 
 ### Request errors [bulk-request-errors]
 
