@@ -51,7 +51,7 @@ products:
           - Serverless
         tag: Metrics
       - title: Native Prometheus and PromQL
-        description: Query Prometheus metrics with PromQL in Elasticsearch, generally available.
+        description: Query Prometheus metrics with PromQL in Elasticsearch. Generally available.
         link: elasticsearch://reference/query-languages/promql.md
         availability:
           - '9.5'
