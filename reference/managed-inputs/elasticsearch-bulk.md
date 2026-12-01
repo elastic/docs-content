@@ -204,15 +204,15 @@ Some failures reject the whole HTTP request. The response body has no `items` li
 | A line is not valid JSON | `400` | `x_content_parse_exception` |
 | The action is not `create`, or the target is missing | `400` | `bad_request` |
 
-A group the endpoint already accepted stays accepted. The endpoint drops documents that are not yet in an accepted group. The HTTP status stays `400`. Some examples for different scenarios:
+A group the endpoint already enqueued stays enqueued. The endpoint drops documents that aren't yet in a complete group. The HTTP status stays `400`. The following examples show the result for different requests:
 
-| Body | Accepted documents | Response |
+| Body | Enqueued documents | Response |
 | --- | --- | --- |
-| Fewer than 256 valid documents, then a line that is not JSON | The endpoint accepts no documents | HTTP `400`. |
-| 256 valid documents, then a line that is not JSON | The endpoint keeps those 256 | HTTP `400`. The body has no `items` list. |
-| 257 valid documents, then a line that is not JSON | The endpoint keeps the first 256 and drops document 257 | HTTP `400`. A retry sends the first 256 again. |
+| Fewer than 256 documents, then a line that isn't JSON | The endpoint enqueues no documents | HTTP `400` |
+| 256 documents, then a line that isn't JSON | The endpoint keeps those 256 | HTTP `400` |
+| 257 documents, then a line that isn't JSON | The endpoint keeps the first 256 and drops document 257 | HTTP `400`. A retry sends the first 256 again. |
 
-Direct {{es}} also returns HTTP `400` with no `items` list for a line that is not JSON. On this endpoint, a full group of 256 can already be accepted before that error.
+Direct {{es}} also returns HTTP `400` with no `items` list for a line that isn't JSON. On this endpoint, a full group of 256 can already be enqueued before that error.
 
 :::{warning}
 A client that retries this HTTP `400` resends the whole request, and the endpoint stores the documents it already enqueued a second time. {{es}} bulk clients don't retry a `400`. {{product.logstash}} retries every HTTP status other than `200`, so it resends the request.
