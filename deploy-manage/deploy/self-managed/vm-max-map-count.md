@@ -15,12 +15,14 @@ products:
 
 The recommended `vm.max_map_count` value is `1048576` or higher. If the operating system's default value is lower than `1048576`, configure the `vm.max_map_count` parameter to `1048576`.
 
-If you installed {{es}} from the [RPM](/deploy-manage/deploy/self-managed/install-elasticsearch-with-rpm.md) or [Debian](/deploy-manage/deploy/self-managed/install-elasticsearch-with-debian-package.md) package on a `systemd`-based distribution, the {{es}} package sets `vm.max_map_count` for you. `systemd` applies the packaged value at every boot, and the package applies it again every time you install or upgrade {{es}}:
+## Default virtual memory values
+
+If you installed {{es}} from the [RPM](/deploy-manage/deploy/self-managed/install-elasticsearch-with-rpm.md) or [Debian](/deploy-manage/deploy/self-managed/install-elasticsearch-with-debian-package.md) package on a `systemd`-based distribution, the {{es}} package sets `vm.max_map_count` for you. `systemd` applies the packaged value at every boot, and the package applies it again every time you install or upgrade {{es}}. The value depends on your {{stack}} version:
 
 * {applies_to}`stack: ga 9.6+` The package sets the value to `1048576`, so you don't need to change anything unless you want a different value.
-* In versions earlier than 9.6, the package sets the value to `262144`, which is lower than the recommended `1048576`. To use `1048576`, you must override the packaged value, as described in [Persist the value across reboots and upgrades](#vm-max-map-count-persist).
+* {applies_to}`stack: ga 9.0-9.5` The package sets the value to `262144`, which is lower than the recommended `1048576`. To use `1048576`, you must override the packaged value, as described in [Persist the value across reboots and upgrades](#vm-max-map-count-persist).
 
-If you installed {{es}} from an archive (`.tar.gz`), no package sets the value, so you must configure it yourself in all versions.
+If you installed {{es}} from an archive (`.tar.gz`), the value is not set, so you must configure it yourself in all versions.
 
 
 
