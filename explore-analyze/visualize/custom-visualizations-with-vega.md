@@ -125,7 +125,7 @@ To keep the chart, select **Apply and close** or **Save and return** (depending 
 :::::::{dropdown} Create this chart using the API
 :applies_to: { serverless: ga, stack: "ga 9.7+" }
 
-This example saves the line chart from this tutorial to the library as a **Vega** visualization.
+This example saves the line chart from this tutorial to the library as a **Vega** visualization. If you built the chart on a dashboard, you can instead select **Save to library** in its [panel menu](visualize-library.md#save-to-visualize-library).
 
 :::{include} ../_snippets/api-payload-version-note.md
 :::
@@ -698,7 +698,7 @@ To keep the chart, select **Apply and close** or **Save and return** (depending 
 :::::::{dropdown} Create this chart using the API
 :applies_to: { serverless: ga, stack: "ga 9.7+" }
 
-This example saves the stacked area chart from this tutorial to the library as a **Vega** visualization.
+This example saves the stacked area chart from this tutorial to the library as a **Vega** visualization. If you built the chart on a dashboard, you can instead select **Save to library** in its [panel menu](visualize-library.md#save-to-visualize-library).
 
 :::{include} ../_snippets/api-payload-version-note.md
 :::
@@ -1488,7 +1488,7 @@ To keep the chart, select **Apply and close** or **Save and return** (depending 
 :::::::{dropdown} Create this chart using the API
 :applies_to: { serverless: ga, stack: "ga 9.7+" }
 
-This example saves the area chart from this tutorial to the library as a **Vega** visualization.
+This example saves the area chart from this tutorial to the library as a **Vega** visualization. If you built the chart on a dashboard, you can instead select **Save to library** in its [panel menu](visualize-library.md#save-to-visualize-library).
 
 :::{include} ../_snippets/api-payload-version-note.md
 :::
