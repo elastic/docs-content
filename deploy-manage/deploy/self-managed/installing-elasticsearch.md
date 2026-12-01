@@ -7,8 +7,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/configuring-stack-security.html
 applies_to:
-  deployment:
-    self:
+  stack: experimental 9.0-9.4, ga 9.5+
 products:
   - id: elasticsearch
 ---

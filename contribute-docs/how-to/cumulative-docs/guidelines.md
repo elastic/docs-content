@@ -58,17 +58,18 @@ refer to [the applies_to syntax guide](https://elastic.github.io/docs-builder/sy
 
 ## Dimensions
 
-The `applies_to` keys fall into three dimensions based on the products and user contexts being documented on the page:
+The `applies_to` keys fall into four dimensions based on the products and user contexts being documented on the page:
 
 | Dimension | Description | Values |
 | --- | --- | --- |
+| Cloud | Represents {{ecloud}}, the level for account, organization, authentication, and billing that sits above {{ech}}, {{serverless-short}}, and deployments connected through Cloud Connect. Use when your content is primarily about a feature that works the same whatever the reader has deployed. `cloud` takes a lifecycle but no version. | `cloud` |
 | Stack/Serverless | Represents the version or "flavor" of the core Elastic platform. Use when your content is primarily about features, functionality, or workflows that vary based on which version of the Elastic platform users are running.<br><br>Also use for deployment, configuration, or management tasks that are available or consistent across deployment types (these are often built into Elasticsearch - see tips). | `stack`, `serverless` |
 | Deployment | Represents how the Elastic platform is deployed and orchestrated. Use when your content is primarily about deployment, configuration, or management tasks that differ based on how users have deployed Elasticsearch and Kibana, or a deployment-specific tutorial for a stack task. | `deployment` (with subkeys: `ece`, `eck`, `ech`, `self`), `serverless` |
 | Product | Represents software outside the core Elastic platform that has its own versioning scheme. Use when your content is primarily about features or functionality specific to these standalone products. | `product` (with subkeys, including those for APM agents, EDOT SDKs, and client libraries) |
 
 For background on the deployment types and stack flavors these dimensions map to, and additional guidance on writing content that varies by deployment type, refer to [](/contribute-docs/how-to/deployment-types/index.md).
 
-Most pages focus on one primary context, so you should only use keys from one dimension at the page level. For example, a page about a Kibana feature would use the Stack/Serverless dimension, while a page about configuring cluster settings would use the Deployment dimension.
+Most pages focus on one primary context, so you should tag the primary dimension at the page level. For example, a page about a Kibana feature would use the Stack/Serverless dimension, while a page about configuring cluster settings would use the Deployment dimension, and a page about organization settings would use the Cloud dimension. Pages that span two dimensions are the exception. Refer to [Combine Cloud with other dimensions](#combine-cloud-with-other-dimensions).
 
 ### Dimension usage tips
 
@@ -76,6 +77,19 @@ Most pages focus on one primary context, so you should only use keys from one di
 :::
 * If your content has nuances specific to another dimension, determine the "primary" dimension for the page level `applies_to` frontmatter, and then add the secondary dimension information as requirements, or as tagged sections later on the page. 
 * To determine the primary dimension of a page, consider what the main focus of the page is, what most of the content relates to, and what context users will primarily identify with when they arrive at the page. For example, if a page is primarily about a Kibana feature but mentions deployment-specific configuration, use the Stack/Serverless dimension as primary. Refer to [Cumulative docs example scenarios](/contribute-docs/how-to/cumulative-docs/example-scenarios.md#primary-dimension) for an example.
+
+### Combine Cloud with other dimensions
+
+The Cloud dimension sits above the deployment types, so some pages depend on both. Use the following table to decide which tags a page needs.
+
+| The page is about | Tag |
+| --- | --- |
+| The console, organization, authentication, or billing | `cloud`. Add `ech` or `serverless` to a section only where it differs. |
+| A feature inside a deployment or project | `stack`, `deployment`, or `serverless`, as before. Add `cloud` to a section that depends on the Cloud layer. |
+| A Cloud Connect feature that reaches ECE, ECK, or self-managed deployments | `cloud` plus the `deployment` key for the connected type, in the same block. |
+| A disambiguation page for a Cloud-level feature and its equivalents, such as [API keys](https://www.elastic.co/docs/deploy-manage/api-keys) | `cloud` plus the `deployment` keys, at page level. |
+
+Replace the `ech` plus `serverless` pair with `cloud` only when the feature belongs to the account, organization, authentication, or billing and works the same whatever the reader has deployed. In that case, replace the pair instead of adding `cloud` next to it. Keep `ech` and `serverless` when the feature configures or manages a specific deployment or project, or when its lifecycle differs between the two. Pages about the pricing of a single product keep that product's own tags.
 
 ## General guidelines
 
@@ -188,8 +202,8 @@ refer to [](reference.md#key).
 
 * **Always include page-level product and deployment model applicability information**.
   This is _mandatory_ for all pages.
-* **Use only one dimension at the page level.**
-  Choose either the Stack/Serverless dimension, the Deployment dimension, or the Product dimension.
+* **Use the primary dimension at the page level.**
+  Choose the Cloud dimension, the Stack/Serverless dimension, the Deployment dimension, or the Product dimension. Pages that span the Cloud and Deployment dimensions are the exception. See [Combine Cloud with other dimensions](#combine-cloud-with-other-dimensions).
   See [Dimensions](#dimensions) for more information.
 * **Determine if section or inline applicability information is necessary.**
   This _depends on the situation_.

@@ -25,6 +25,8 @@ The supported deployment types differ by where the {{stack}} runs and how much o
 | {{eck}} (ECK) | On {{k8s}} |
 | {{serverless-full}} | On {{ecloud}}, fully managed (platform and stack lifecycle handled by Elastic) |
 
+{{ecloud}} is not a deployment type. It is the layer above {{ech}}, {{serverless-short}}, and deployments connected through [Cloud Connect](/deploy-manage/cloud-connect.md), and it provides account, organization, authentication, and billing. Use the `cloud` key in `applies_to` for features at this layer. Refer to [](/contribute-docs/how-to/cumulative-docs/guidelines.md#dimensions).
+
 For a user-facing overview, refer to [](/get-started/deployment-options.md). For the full user-facing deployment documentation, refer to [](/deploy-manage/index.md).
 
 ### Deployments in detail

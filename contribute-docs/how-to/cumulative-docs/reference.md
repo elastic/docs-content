@@ -19,15 +19,16 @@ This page provides minimal reference information on the `applies_to` directive. 
 
 ## Dimensions
 
-The `applies_to` keys fall into three dimensions:
+The `applies_to` keys fall into four dimensions:
 
 | Dimension | Values |
 | --- | --- |
+| Cloud | `cloud` |
 | Stack/Serverless | `stack`, `serverless` |
 | Deployment | `deployment` (with subkeys: `ece`, `eck`, `ech`, `self`), `serverless` |
 | Product | `product` (with subkeys, including those for APM agents, EDOT SDKs, and client libraries) |
 
-Use only one dimension at the page level. `serverless` can appear in both the Stack/Serverless and Deployment dimensions. [Learn more](/contribute-docs/how-to/cumulative-docs/guidelines.md#dimensions).
+Use the primary dimension at the page level. `cloud` can share a block with `deployment` keys on pages that span both. `serverless` can appear in both the Stack/Serverless and Deployment dimensions. `cloud` takes a lifecycle but no version. [Learn more](/contribute-docs/how-to/cumulative-docs/guidelines.md#dimensions).
 
 ## Key reference
 
