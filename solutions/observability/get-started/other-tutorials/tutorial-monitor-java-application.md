@@ -38,7 +38,7 @@ You need:
 - The sample application source, `java-monitor-demo`.
 
 :::{note}
-This tutorial uses a small Spring Boot application built for this tutorial, with three endpoints, so you can see a normal request, a slow request, and a failing request side by side in your data. Get the source from [TODO: link to the published `java-monitor-demo` sample, for example under `elastic/observability-contrib`].
+This tutorial uses a small Spring Boot application built for this tutorial, with three endpoints, so you can see a normal request, a slow request, and a failing request side by side in your data. Get the source from [`java-monitor-demo`](https://github.com/elastic/elastic-otel-java/tree/main/examples/java-monitor-demo).
 :::
 
 ::::::{stepper}
