@@ -4,7 +4,6 @@ description: Troubleshooting guide for new backing indices that still use the de
 type: troubleshooting
 applies_to:
   stack: ga 9.6+
-  serverless: unavailable
 products:
   - id: elasticsearch
 ---
