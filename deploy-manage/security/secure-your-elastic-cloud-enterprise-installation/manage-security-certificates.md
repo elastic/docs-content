@@ -10,7 +10,7 @@ products:
 
 # Manage security certificates [ece-manage-certificates]
 
-During installation, {{ece}} generates temporary certificates so that you can connect to your installation securely. To connect securely, you must first download and trust the CA certificates generated during installation before issuing any requests to ECE. 
+During installation, {{ece}} generates certificates signed by its own CA so that you can connect to your installation securely. To connect securely, you must first download and trust the CA certificates generated during installation before issuing any requests to ECE. 
 
 ::::{warning}
 The generated certificates are intended to get you started. As part of [preparing your installation for production](../../deploy/cloud-enterprise/post-installation-steps.md), you should create and upload your own Cloud UI, proxy, and Adminconsole certificates, signed either by a public CA or by your organization's own CA, as described in the following sections.
