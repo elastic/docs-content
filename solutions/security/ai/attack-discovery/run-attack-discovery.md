@@ -22,7 +22,7 @@ Attack Discovery uses a [large language model (LLM)](/explore-analyze/ai-feature
 | Run Attack Discovery on demand or on a schedule. | [**Attack Discovery** page](/solutions/security/ai/attack-discovery/run-from-attack-discovery-page.md) | ✅ (9.0–9.5 only) | ❌ |
 
 :::{note}
-Attack Discovery isn't available with a {{stack}} Basic, Gold, or Platinum subscription, or in {{serverless-short}} Security Analytics Essentials projects.
+Attack Discovery isn't available with an {{stack}} Basic, Gold, or Platinum subscription, or in {{serverless-short}} Security Analytics Essentials projects.
 :::
 
 :::{dropdown} Run Attack Discovery in Elastic AI SOC Engine (EASE) projects

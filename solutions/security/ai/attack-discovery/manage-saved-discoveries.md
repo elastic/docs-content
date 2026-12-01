@@ -20,7 +20,7 @@ Attack Discovery saves findings automatically after each run. From there you can
 | Update status, share findings, run bulk actions, and search discoveries. | [**Attack Discovery** page](/solutions/security/ai/attack-discovery/manage-discoveries-from-attack-discovery-page.md) | ✅ (9.1–9.5 only) | ❌ |
 
 :::{note}
-Attack Discovery isn't available with a {{stack}} Basic, Gold, or Platinum subscription, or in {{serverless-short}} Security Analytics Essentials projects.
+Attack Discovery isn't available with an {{stack}} Basic, Gold, or Platinum subscription, or in {{serverless-short}} Security Analytics Essentials projects.
 :::
 
 :::{dropdown} Manage discoveries in Elastic AI SOC Engine (EASE) projects

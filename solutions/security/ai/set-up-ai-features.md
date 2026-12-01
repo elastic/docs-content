@@ -103,11 +103,11 @@ To run Attack Discovery from a workflow or from {{agent-builder}}, turn on the [
 ### Use the Attacks view or the Attack Discovery page [set-up-ai-attacks-view]
 
 ```{applies_to}
-stack: preview =9.4, ga =9.5
+stack: preview =9.4, ga =9.5, removed 9.6+
 serverless: unavailable
 ```
 
-The **Enable alerts and attacks alignment** [advanced setting](kibana://reference/advanced-settings.md#kibana-siem-settings) turns the **Attacks** view on or off. After you change it, reload {{kib}}.
+The [`securitySolution:enableAlertsAndAttacksAlignment`](kibana://reference/advanced-settings.md#kibana-siem-settings) advanced setting turns the **Attacks** view on or off. After you change it, reload {{kib}}.
 
 ::::{applies-switch}
 
