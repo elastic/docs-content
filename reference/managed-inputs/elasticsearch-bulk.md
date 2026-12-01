@@ -232,7 +232,7 @@ For how long undelivered data can stay in the buffer, and what happens to it aft
 
 Because indexing happens asynchronously, indexing failures such as mapping conflicts aren't reported in the bulk response, and the endpoint doesn't provide client-side visibility into them. To confirm your data was indexed, verify that documents landed in the destination data stream and use [Data Set Quality](/solutions/observability/data-set-quality-monitoring.md) to monitor indexing issues. For more detail on how indexing errors are handled, refer to [Indexing errors and the failure store](authentication-delivery-and-failure-handling.md#failure-store).
 
-Under load, the endpoint can respond with HTTP `429` or HTTP `503`. It can return those same statuses when it cannot accept more data. Retry these HTTP statuses with backoff. Queue data locally during the rejection. An enqueue failure inside a parsed `_bulk` request is an item `503` in an HTTP `200` response. Refer to [Delivery behavior](#delivery-behavior). For how rate limiting works and how it differs between {{serverless-full}} and {{ech}}, refer to [Managed inputs rate limiting](rate-limiting.md).
+Under load, or when the service can't accept more data, the endpoint can respond with `429 Too Many Requests` or `503 Service Unavailable`. Configure your shipper to retry these responses with backoff and to queue data locally during transient rejections. The endpoint can also report `503` for individual items inside an HTTP `200` response when it can't enqueue part of a request. Refer to [Delivery behavior](#delivery-behavior). For how rate limiting works and how it differs between {{serverless-full}} and {{ech}}, refer to [Managed inputs rate limiting](rate-limiting.md).
 
 ## Limitations [limitations]
 
