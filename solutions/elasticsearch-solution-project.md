@@ -17,13 +17,6 @@ navigation_title: Elasticsearch solution
 
 The {{es}} solution and serverless project type provide specialized UI tools that help you build search-powered applications faster. These tools build on top of core {{es}} [search capabilities](/solutions/search.md) that are available across all deployment types, solutions, and project types.
 
-These UI affordances are exclusive to the {{es}} solution and serverless project type.
-
-::::{tip}
-Not sure which deployment type is right for you? Use the following resources to help you decide:
-
-- Read the Elastic [deployment types overview](/deploy-manage/deploy.md)
-- Compare [{{serverless-short}} and {{ech}}](/deploy-manage/deploy/deployment-comparison.md) and their [pricing models](/deploy-manage/cloud-organization/billing.md)
 Depending on your [deployment type](/deploy-manage/deploy.md), you access these tools in one of two ways:
 
 - **{{es}} solution** (in {{stack}} deployments): The search-focused view in {{kib}}, separate from {{observability}} and {{elastic-sec}}, though you can still switch between solutions in the same deployment.
