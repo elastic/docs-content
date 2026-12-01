@@ -36,7 +36,7 @@ products:
           - '9.6'
           - Serverless
         tag: ES|QL
-      - title: Document extraction on EIS
+      - title: Document extraction 
         description: Convert PDFs, images, and web pages into Markdown with the document_extraction inference task type to prepare them for search and RAG. Available on Elastic Cloud and on self-managed clusters via Elastic Inference Service (EIS) with Cloud Connect. Technical preview.
         link: /explore-analyze/elastic-inference/eis.md#document-extraction-on-eis
         availability:
