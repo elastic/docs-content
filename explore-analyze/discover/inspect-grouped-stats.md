@@ -1,8 +1,8 @@
 ---
 navigation_title: Inspect grouped STATS
 applies_to:
-  serverless: preview
-  stack: preview 9.4
+  serverless: ga
+  stack: ga 9.7+, preview 9.4-9.6
 products:
   - id: kibana
 type: how-to
@@ -65,6 +65,8 @@ FROM kibana_sample_data_logs
 To run a pattern analysis without writing a query, refer to [](/explore-analyze/discover/run-pattern-analysis-discover.md).
 ::::
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To check how common one message is without grouping your results, refer to [](esql-results.md#find-similar-values-esql).
+
 ## Add sparklines to patterns [esql-cascade-pattern-sparkline]
 ```{applies_to}
 serverless: preview
@@ -100,9 +102,29 @@ Select the {icon}`boxes_vertical` actions button on any group row to:
 
 If the grouping field isn't filterable, **Filter in** and **Filter out** are unavailable.
 
+## Find a value in a group [find-value-in-group]
+```{applies_to}
+serverless: ga
+stack: ga 9.7
+```
+
+To find a value in the documents of one group, expand the group, select **Find in table** in the group's table toolbar, and enter your text. **Discover** highlights the matches in that group and moves to each one as you step through them. To move between matches with the keyboard, refer to [](inspect-documents.md#in-table-search).
+
+As you scroll through the group's documents, the group's row title and its toolbar stay in view. You can start a new search without scrolling back to the start of the group.
+
+## Compare documents in a group [compare-documents-in-group]
+```{applies_to}
+serverless: preview
+stack: preview 9.6
+```
+
+If two documents in a group look almost the same, you can compare their field values side by side to see what differs, without leaving the grouped results. To do so, expand the group and select the checkboxes of two or more documents. Then open the **Selected** menu in the group's table toolbar and select **Compare selected**. The comparison replaces the group's table. To bring the table back with your selection intact, select **Exit comparison mode**.
+
+For the comparison settings and how **Discover** highlights differences, refer to [Compare documents in Discover](compare-documents.md).
+
 ## Opt out of grouped results [opt-out-of-the-grouped-layout]
 
-If you prefer the flat results table, you can switch grouped results off. When grouped results are active, Discover replaces the regular results table toolbar with a **Group by** button that carries a {icon}`flask` badge and shows the number of active groupings. Discover preselects the grouping field from your `STATS BY` clause. To go back to the flat results table and the regular toolbar, open the **Group by** menu and select **none**. The **Group by** button stays in the toolbar of the flat table. To bring the grouping back, open the menu again and select the grouping field.
+If you prefer the flat results table, you can switch grouped results off. When grouped results are active, Discover replaces the regular results table toolbar with a **Group by** option that shows the number of active groupings. Discover preselects the grouping field from your `STATS BY` clause. To go back to the flat results table and the regular toolbar, open the **Group by** menu and select **none**. The **Group by** button stays in the toolbar of the flat table. To bring the grouping back, open the menu again and select the grouping field.
 
 ## Related pages
 
