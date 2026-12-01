@@ -481,13 +481,13 @@ serverless:
 stack: preview 9.6+
 ```
 
-{{elastic-sec}} triggers run a workflow when someone updates detection alerts, attack discoveries, or other data during triage. For example, you can notify your team when someone tags an alert as escalated. These triggers are separate from the [alert lifecycle triggers](#alert-episode-lifecycle-triggers-event-driven), which fire when someone acts on an alert in {{alerting-v2-system}}.
+{{elastic-sec}} triggers run a workflow when someone triages detection alerts and attacks, such as changing an alert's status or adding a note to it. For example, you can create a case when someone acknowledges an attack. These triggers are separate from the [alert lifecycle triggers](#alert-episode-lifecycle-triggers-event-driven), which fire when someone acts on an alert in {{alerting-v2-system}}.
 
 ### `security.alertStatusChanged` [security-alertstatuschanged-trigger]
 
 Fires after the status of one or more detection alerts changes. If you change the status of many alerts at once, the workflow runs one time for the whole change, not once for each alert. The trigger doesn't fire if nothing changes, for example if the alerts already have that status.
 
-If someone changes an attack discovery's status and applies the change to its related alerts, this trigger fires for those alerts. This includes workflows that set `update_related_alerts` in the [attack triage steps](/explore-analyze/workflows/steps/attack-triage.md). If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached alerts.
+If someone changes an attack's status and applies the change to its related alerts, this trigger fires for those alerts. This includes workflows that set `update_related_alerts` in the [attack triage steps](/explore-analyze/workflows/steps/attack-triage.md). If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached alerts.
 
 The event contains these fields:
 
@@ -511,7 +511,7 @@ triggers:
 
 Fires after the tags on one or more detection alerts change. If you change the tags on many alerts at once, the workflow runs one time for the whole change, not once for each alert. The trigger doesn't fire if nothing changes, for example if the alerts already have the tags you add.
 
-If someone changes an attack discovery's tags and applies the change to its related alerts, this trigger fires for those alerts. This includes workflows that set `update_related_alerts` in the [attack triage steps](/explore-analyze/workflows/steps/attack-triage.md).
+If someone changes an attack's tags and applies the change to its related alerts, this trigger fires for those alerts. This includes workflows that set `update_related_alerts` in the [attack triage steps](/explore-analyze/workflows/steps/attack-triage.md).
 
 The event contains these fields:
 
@@ -535,7 +535,7 @@ triggers:
 
 Fires after the assignees of one or more detection alerts change. If you change the assignees of many alerts at once, the workflow runs one time for the whole change, not once for each alert. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the alerts.
 
-If someone changes an attack discovery's assignees and applies the change to its related alerts, this trigger fires for those alerts. This includes workflows that set `update_related_alerts` in the [attack triage steps](/explore-analyze/workflows/steps/attack-triage.md).
+If someone changes an attack's assignees and applies the change to its related alerts, this trigger fires for those alerts. This includes workflows that set `update_related_alerts` in the [attack triage steps](/explore-analyze/workflows/steps/attack-triage.md).
 
 The event contains these fields:
 
@@ -557,20 +557,20 @@ triggers:
 
 ### `security.attackStatusChanged` [security-attackstatuschanged-trigger]
 
-Fires after the status of one or more attack discoveries changes. If you change the status of many attack discoveries at once, the workflow runs one time for the whole change, not once for each attack discovery. The trigger doesn't fire if nothing changes, for example if the attack discoveries already have that status.
+Fires after the status of one or more attacks changes. If you change the status of many attacks at once, the workflow runs one time for the whole change, not once for each attack. The trigger doesn't fire if nothing changes, for example if the attacks already have that status.
 
-If you also change the status of the attack discoveries' related alerts, [`security.alertStatusChanged`](#security-alertstatuschanged-trigger) fires too, for those alerts. If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached attack discoveries.
+If you also change the status of the attacks' related alerts, [`security.alertStatusChanged`](#security-alertstatuschanged-trigger) fires too, for those alerts. If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached attacks.
 
 The event contains these fields:
 
 | Field | Contains |
 |---|---|
-| `event.attackIds` | The `_id` of each attack discovery that changed, up to 10,000. Use these IDs to look up the attack discoveries, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
-| `event.status` | The status every attack discovery in the event now has. Possible values are `open`, `acknowledged`, and `closed`. It might also be `in-progress`, an older value that {{elastic-sec}} treats the same as `acknowledged`. |
-| `event.previousStatuses` | Each attack discovery's status before the change, as a list of `{ "id": "<attack discovery ID>", "previousStatus": "<status>" }` entries. Compare `previousStatus` with `event.status`, for example to find attack discoveries that someone reopened. |
-| `event.truncated` | `true` if more than 10,000 attack discoveries changed. In that case, `event.attackIds` doesn't list every attack discovery. Search for the attack discoveries instead, for example for those with the new `kibana.alert.workflow_status` and a recent `kibana.alert.workflow_status_updated_at`. |
+| `event.attackIds` | The `_id` of each attack that changed, up to 10,000. Use these IDs to look up the attacks, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
+| `event.status` | The status every attack in the event now has. Possible values are `open`, `acknowledged`, and `closed`. It might also be `in-progress`, an older value that {{elastic-sec}} treats the same as `acknowledged`. |
+| `event.previousStatuses` | Each attack's status before the change, as a list of `{ "id": "<attack ID>", "previousStatus": "<status>" }` entries. Compare `previousStatus` with `event.status`, for example to find attacks that someone reopened. |
+| `event.truncated` | `true` if more than 10,000 attacks changed. In that case, `event.attackIds` doesn't list every attack. Search for the attacks instead, for example for those with the new `kibana.alert.workflow_status` and a recent `kibana.alert.workflow_status_updated_at`. |
 
-For example, run the workflow only when someone closes attack discoveries:
+For example, run the workflow only when someone closes attacks:
 
 ```yaml
 triggers:
@@ -581,18 +581,18 @@ triggers:
 
 ### `security.attackTagsChanged` [security-attacktagschanged-trigger]
 
-Fires after the tags on one or more attack discoveries change. If you change the tags on many attack discoveries at once, the workflow runs one time for the whole change, not once for each attack discovery. The trigger doesn't fire if nothing changes, for example if the attack discoveries already have the tags you add.
+Fires after the tags on one or more attacks change. If you change the tags on many attacks at once, the workflow runs one time for the whole change, not once for each attack. The trigger doesn't fire if nothing changes, for example if the attacks already have the tags you add.
 
-If you also change the tags on the attack discoveries' related alerts, [`security.alertTagsChanged`](#security-alerttagschanged-trigger) fires too, for those alerts.
+If you also change the tags on the attacks' related alerts, [`security.alertTagsChanged`](#security-alerttagschanged-trigger) fires too, for those alerts.
 
 The event contains these fields:
 
 | Field | Contains |
 |---|---|
-| `event.attackIds` | The `_id` of each attack discovery that changed, up to 10,000. Use these IDs to look up the attack discoveries, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
-| `event.tagsAdded` | Tags that this change added to at least one attack discovery. Tags that every attack discovery already had aren't listed. |
-| `event.tagsRemoved` | Tags that this change removed from at least one attack discovery. Tags that no attack discovery had aren't listed. |
-| `event.truncated` | `true` if the event is incomplete. This happens when more than 10,000 attack discoveries changed, when one change adds or removes more than 100 tags, or when a tag is longer than 256 characters. In that case, search the attack discoveries on the `kibana.alert.workflow_tags` field instead of relying on the event. |
+| `event.attackIds` | The `_id` of each attack that changed, up to 10,000. Use these IDs to look up the attacks, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
+| `event.tagsAdded` | Tags that this change added to at least one attack. Tags that every attack already had aren't listed. |
+| `event.tagsRemoved` | Tags that this change removed from at least one attack. Tags that no attack had aren't listed. |
+| `event.truncated` | `true` if the event is incomplete. This happens when more than 10,000 attacks changed, when one change adds or removes more than 100 tags, or when a tag is longer than 256 characters. In that case, search the attacks on the `kibana.alert.workflow_tags` field instead of relying on the event. |
 
 For example, run the workflow only when someone adds the `escalated` tag:
 
@@ -605,20 +605,20 @@ triggers:
 
 ### `security.attackAssigneesChanged` [security-attackassigneeschanged-trigger]
 
-Fires after the assignees of one or more attack discoveries change. If you change the assignees of many attack discoveries at once, the workflow runs one time for the whole change, not once for each attack discovery. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the attack discoveries.
+Fires after the assignees of one or more attacks change. If you change the assignees of many attacks at once, the workflow runs one time for the whole change, not once for each attack. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the attacks.
 
-If you also change the assignees of the attack discoveries' related alerts, [`security.alertAssigneesChanged`](#security-alertassigneeschanged-trigger) fires too, for those alerts.
+If you also change the assignees of the attacks' related alerts, [`security.alertAssigneesChanged`](#security-alertassigneeschanged-trigger) fires too, for those alerts.
 
 The event contains these fields:
 
 | Field | Contains |
 |---|---|
-| `event.attackIds` | The `_id` of each attack discovery that changed, up to 10,000. Use these IDs to look up the attack discoveries, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
-| `event.assigneesAdded` | User profile IDs of the users this change assigned to at least one attack discovery. These are profile IDs, not usernames, so a condition that filters on a user must match the profile ID. |
-| `event.assigneesRemoved` | User profile IDs of the users this change unassigned from at least one attack discovery. These are profile IDs, not usernames. |
-| `event.truncated` | `true` if the event is incomplete. This happens when more than 10,000 attack discoveries changed, when one change assigns or unassigns more than 100 users, or when a user profile ID is longer than 256 characters. In that case, search the attack discoveries on the `kibana.alert.workflow_assignee_ids` field instead of relying on the event. |
+| `event.attackIds` | The `_id` of each attack that changed, up to 10,000. Use these IDs to look up the attacks, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
+| `event.assigneesAdded` | User profile IDs of the users this change assigned to at least one attack. These are profile IDs, not usernames, so a condition that filters on a user must match the profile ID. |
+| `event.assigneesRemoved` | User profile IDs of the users this change unassigned from at least one attack. These are profile IDs, not usernames. |
+| `event.truncated` | `true` if the event is incomplete. This happens when more than 10,000 attacks changed, when one change assigns or unassigns more than 100 users, or when a user profile ID is longer than 256 characters. In that case, search the attacks on the `kibana.alert.workflow_assignee_ids` field instead of relying on the event. |
 
-For example, run the workflow only when someone assigns attack discoveries to a specific user:
+For example, run the workflow only when someone assigns attacks to a specific user:
 
 ```yaml
 triggers:
