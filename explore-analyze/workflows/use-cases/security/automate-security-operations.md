@@ -44,7 +44,7 @@ Step-by-step guides for building the most common security automation workflows:
 - [Managed workflows](/explore-analyze/workflows/managed-workflows.md): Elastic-shipped workflows that power product features.
 - [Alert analysis workflow](/explore-analyze/workflows/use-cases/security/automate-security-operations/alert-analysis-workflow.md): Configure the managed workflow for AI alert classification.
 - [Alert triggers](/explore-analyze/workflows/triggers/alert-triggers.md): Configure a detection or alerting rule to invoke a workflow.
-- [Cases action steps](/explore-analyze/workflows/steps/cases.md): Step types for working with {{elastic-sec}} cases.
+- [Cases action steps](/explore-analyze/workflows/steps/cases.md): Create, update, and manage {{elastic-sec}} cases from a workflow.
 - [{{kib}} action steps](/explore-analyze/workflows/steps/kibana.md): Reference for alert-management and other {{kib}} API actions.
 - [AI steps](/explore-analyze/workflows/steps/ai-steps.md): Reference for `ai.prompt`, `ai.classify`, `ai.summarize`, and `ai.agent` steps.
 - [Human-in-the-loop](/explore-analyze/workflows/authoring-techniques/human-in-the-loop.md): Pause for reviewer approval before destructive actions.

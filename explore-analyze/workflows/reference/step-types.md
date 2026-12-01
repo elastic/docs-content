@@ -30,38 +30,38 @@ Every step type available for Elastic Workflows, ordered alphabetically. Use thi
 | [`ai.conversation.metadata.read`](/explore-analyze/workflows/steps/ai-steps.md#ai-conversation-metadata-read) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | AI | Read the metadata of an {{agent-builder}} conversation. |
 | [`ai.prompt`](/explore-analyze/workflows/steps/ai-steps.md#ai-prompt) | AI | Prompt a model, optionally with structured output. |
 | [`ai.summarize`](/explore-analyze/workflows/steps/ai-steps.md#ai-summarize) | AI | Summarize content with an LLM. |
-| [`cases.addAlerts`](/explore-analyze/workflows/steps/cases.md#cases-addalerts) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Attach detection alerts to a case. |
-| [`cases.addAttachments`](/explore-analyze/workflows/steps/cases.md#cases-addattachments) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Cases | Attach several attachment types to a case in one request. |
-| [`cases.addComment`](/explore-analyze/workflows/steps/cases.md#cases-addcomment) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Add a comment to a case. |
-| [`cases.addEvents`](/explore-analyze/workflows/steps/cases.md#cases-addevents) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Attach events to a case. |
-| [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Add observables (IPs, hashes, domains) to a case. |
-| [`cases.addTags`](/explore-analyze/workflows/steps/cases.md#cases-addtags) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Add tags to a case. |
-| [`cases.assignCase`](/explore-analyze/workflows/steps/cases.md#cases-assigncase) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Assign a case to one or more users. |
-| [`cases.bulkDeleteObservables`](/explore-analyze/workflows/steps/cases.md#cases-bulkdeleteobservables) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | Cases | Delete several observables from a case. |
-| [`cases.closeCase`](/explore-analyze/workflows/steps/cases.md#cases-closecase) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Close a case. |
-| [`cases.createCase`](/explore-analyze/workflows/steps/cases.md#cases-createcase) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Create a case. |
-| [`cases.createCaseFromTemplate`](/explore-analyze/workflows/steps/cases.md#cases-createcasefromtemplate) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Create a case from a template. |
-| [`cases.deleteAttachments`](/explore-analyze/workflows/steps/cases.md#cases-deleteattachments) {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | Cases | Delete one or more attachments from a case. |
-| [`cases.deleteCases`](/explore-analyze/workflows/steps/cases.md#cases-deletecases) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Delete one or more cases. |
-| [`cases.deleteObservable`](/explore-analyze/workflows/steps/cases.md#cases-deleteobservable) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Delete an observable from a case. |
-| [`cases.findCases`](/explore-analyze/workflows/steps/cases.md#cases-findcases) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Search for cases. |
-| [`cases.findSimilarCases`](/explore-analyze/workflows/steps/cases.md#cases-findsimilarcases) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Find cases similar to a given case. |
-| [`cases.getAllAttachments`](/explore-analyze/workflows/steps/cases.md#cases-getallattachments) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | List every attachment on a case. |
-| [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Fetch a case by ID. |
-| [`cases.getCases`](/explore-analyze/workflows/steps/cases.md#cases-getcases) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Fetch multiple cases by ID. |
-| [`cases.getCasesByAlertId`](/explore-analyze/workflows/steps/cases.md#cases-getcasesbyalertid) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Find cases containing a specific alert. |
-| [`cases.pushCases`](/explore-analyze/workflows/steps/cases.md#cases-pushcases) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Push one or more cases to their configured external connector. |
-| [`cases.removeTags`](/explore-analyze/workflows/steps/cases.md#cases-removetags) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Remove tags from a case. |
-| [`cases.setCategory`](/explore-analyze/workflows/steps/cases.md#cases-setcategory) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Set a case's category. |
-| [`cases.setCustomField`](/explore-analyze/workflows/steps/cases.md#cases-setcustomfield) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Set a custom field on a case. |
-| [`cases.setDescription`](/explore-analyze/workflows/steps/cases.md#cases-setdescription) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Update a case's description. |
-| [`cases.setSeverity`](/explore-analyze/workflows/steps/cases.md#cases-setseverity) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Set a case's severity. |
-| [`cases.setStatus`](/explore-analyze/workflows/steps/cases.md#cases-setstatus) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Set a case's status. |
-| [`cases.setTitle`](/explore-analyze/workflows/steps/cases.md#cases-settitle) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Update a case's title. |
-| [`cases.unassignCase`](/explore-analyze/workflows/steps/cases.md#cases-unassigncase) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Remove assignees from a case. |
-| [`cases.updateCase`](/explore-analyze/workflows/steps/cases.md#cases-updatecase) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Update one case's fields. |
-| [`cases.updateCases`](/explore-analyze/workflows/steps/cases.md#cases-updatecases) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Bulk update multiple cases. |
-| [`cases.updateObservable`](/explore-analyze/workflows/steps/cases.md#cases-updateobservable) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Update an observable. |
+| [`cases.addAlerts`](/explore-analyze/workflows/steps/cases.md#cases-addalerts) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Attach detection alerts to a case. |
+| [`cases.addAttachments`](/explore-analyze/workflows/steps/cases.md#cases-addattachments) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | Cases | Attach comments, alerts, dashboards, and other items to a case. |
+| [`cases.addComment`](/explore-analyze/workflows/steps/cases.md#cases-addcomment) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Add a comment to a case. |
+| [`cases.addEvents`](/explore-analyze/workflows/steps/cases.md#cases-addevents) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Attach events to a case. |
+| [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables) {applies_to}`serverless: { security: ga }` {applies_to}`stack: ga 9.4+` | Cases | Add observables (IPs, hashes, domains) to a case. |
+| [`cases.addTags`](/explore-analyze/workflows/steps/cases.md#cases-addtags) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Add tags to a case. |
+| [`cases.assignCase`](/explore-analyze/workflows/steps/cases.md#cases-assigncase) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Assign a case to one or more users. |
+| [`cases.bulkDeleteObservables`](/explore-analyze/workflows/steps/cases.md#cases-bulkdeleteobservables) {applies_to}`serverless: { security: ga }` {applies_to}`stack: ga 9.6+` | Cases | Delete several observables from a case. |
+| [`cases.closeCase`](/explore-analyze/workflows/steps/cases.md#cases-closecase) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Close a case. |
+| [`cases.createCase`](/explore-analyze/workflows/steps/cases.md#cases-createcase) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Create a case. |
+| [`cases.createCaseFromTemplate`](/explore-analyze/workflows/steps/cases.md#cases-createcasefromtemplate) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Create a case from a template. |
+| [`cases.deleteAttachments`](/explore-analyze/workflows/steps/cases.md#cases-deleteattachments) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` | Cases | Delete one or more attachments from a case. |
+| [`cases.deleteCases`](/explore-analyze/workflows/steps/cases.md#cases-deletecases) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Delete one or more cases. |
+| [`cases.deleteObservable`](/explore-analyze/workflows/steps/cases.md#cases-deleteobservable) {applies_to}`serverless: { security: ga }` {applies_to}`stack: ga 9.4+` | Cases | Delete an observable from a case. |
+| [`cases.findCases`](/explore-analyze/workflows/steps/cases.md#cases-findcases) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Search for cases. |
+| [`cases.findSimilarCases`](/explore-analyze/workflows/steps/cases.md#cases-findsimilarcases) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Find cases similar to a given case. |
+| [`cases.getAllAttachments`](/explore-analyze/workflows/steps/cases.md#cases-getallattachments) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | List every attachment on a case. |
+| [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Get a case by its UUID. |
+| [`cases.getCases`](/explore-analyze/workflows/steps/cases.md#cases-getcases) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Get several cases by their UUIDs. |
+| [`cases.getCasesByAlertId`](/explore-analyze/workflows/steps/cases.md#cases-getcasesbyalertid) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Find cases containing a specific alert. |
+| [`cases.pushCases`](/explore-analyze/workflows/steps/cases.md#cases-pushcases) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Push one or more cases to their configured external connector. |
+| [`cases.removeTags`](/explore-analyze/workflows/steps/cases.md#cases-removetags) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Remove tags from a case. |
+| [`cases.setCategory`](/explore-analyze/workflows/steps/cases.md#cases-setcategory) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Set a case's category. |
+| [`cases.setCustomField`](/explore-analyze/workflows/steps/cases.md#cases-setcustomfield) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Set a custom field on a case. |
+| [`cases.setDescription`](/explore-analyze/workflows/steps/cases.md#cases-setdescription) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Update a case's description. |
+| [`cases.setSeverity`](/explore-analyze/workflows/steps/cases.md#cases-setseverity) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Set a case's severity. |
+| [`cases.setStatus`](/explore-analyze/workflows/steps/cases.md#cases-setstatus) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Set a case's status. |
+| [`cases.setTitle`](/explore-analyze/workflows/steps/cases.md#cases-settitle) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Update a case's title. |
+| [`cases.unassignCase`](/explore-analyze/workflows/steps/cases.md#cases-unassigncase) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Remove assignees from a case. |
+| [`cases.updateCase`](/explore-analyze/workflows/steps/cases.md#cases-updatecase) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Update one case's fields. |
+| [`cases.updateCases`](/explore-analyze/workflows/steps/cases.md#cases-updatecases) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Bulk update multiple cases. |
+| [`cases.updateObservable`](/explore-analyze/workflows/steps/cases.md#cases-updateobservable) {applies_to}`serverless: { security: ga }` {applies_to}`stack: ga 9.4+` | Cases | Update an observable. |
 | [`console`](/explore-analyze/workflows/steps/external-systems-apps.md) | HTTP and console | Log a message to the workflow execution view. |
 | [`data.aggregate`](/explore-analyze/workflows/steps/data.md#data-aggregate) | Data | Group and aggregate a collection. |
 | [`data.concat`](/explore-analyze/workflows/steps/data.md#data-concat) | Data | Concatenate arrays. |
@@ -127,7 +127,7 @@ Because the available connector steps depend on which connectors your deployment
 
 ## Deprecated step types [workflows-deprecated-steps]
 
-Deprecated step types still work in existing workflows but can't be used in new ones. They're hidden from autocomplete and the **Actions menu**, and the YAML editor shows a deprecation warning with a replacement suggestion on hover. 
+Deprecated step types still work in existing workflows, but you can't use them in new ones. They don't appear in autocomplete or the **Actions menu**, and the YAML editor shows a deprecation warning with a suggested replacement on hover.
 
 Refer to the [migration guide](/explore-analyze/workflows/authoring-techniques/migrate-from-9-3.md) for Cases replacement details. For AI connector steps, replace them with [`ai.prompt`](/explore-analyze/workflows/steps/ai-steps.md#ai-prompt) (or another [AI step](/explore-analyze/workflows/steps/ai-steps.md) such as `ai.classify`, `ai.summarize`, or `ai.agent` when that better matches the task).
 

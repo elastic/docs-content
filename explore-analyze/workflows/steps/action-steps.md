@@ -40,7 +40,7 @@ Refer to [](/explore-analyze/workflows/steps/kibana.md) for more information.
 
 ## Cases
 
-Cases actions provide step types for creating, querying, updating, and managing the lifecycle of cases in {{elastic-sec}}, {{observability}}, or {{stack-manage-app}}. Use Cases actions to:
+Cases actions manage cases in {{elastic-sec}}, {{observability}}, or {{stack-manage-app}}. Use Cases actions to:
 
 * Create cases with a full schema or from a template
 * Attach alerts, events, observables, and comments

@@ -143,6 +143,6 @@ Refer to [Migrate workflows from 9.3 to 9.4](/explore-analyze/workflows/authorin
 ## Related
 
 - [Security action steps](/explore-analyze/workflows/steps/security.md): Named `security.*` steps for {{elastic-sec}}, including [Alert triage](/explore-analyze/workflows/steps/alert-triage.md) and [Attack triage](/explore-analyze/workflows/steps/attack-triage.md) for status, assignee, and tag management.
-- [Cases action steps](/explore-analyze/workflows/steps/cases.md): Step types for working with cases. Use these instead of the deprecated Case aliases above.
+- [Cases action steps](/explore-analyze/workflows/steps/cases.md): Create, update, and manage cases. Use these steps instead of the [deprecated case aliases](#deprecated-aliases).
 - [Streams action steps](/explore-analyze/workflows/steps/streams.md): Observability Streams operations.
 - [Elasticsearch action steps](/explore-analyze/workflows/steps/elasticsearch.md): For {{es}} API calls.
