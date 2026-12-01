@@ -75,7 +75,7 @@ Instead, create a separate unmanaged historical {{tsds-init}}, load the data, th
 :::{note}
 :applies_to: stack: ga 9.6+
 A {{tsds-init}} that has no lifecycle configuration isn't unmanaged.
-The minimum data stream lifecycle](/manage-data/lifecycle/data-stream/dlm-default-lifecycle.md) rolls it over and tail merges it while you load data.
+The minimum data stream lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md) rolls it over and tail merges it while you load data.
 To prevent this activity, explicitly turn off the lifecycle in the index template, as shown in the following step.
 :::
 
