@@ -50,6 +50,8 @@ You can run {{infer}} using either the [Elastic {{infer-cap}} Service (EIS)](/ex
 
 ### Option 1: Use Elastic {{infer-cap}} Service (recommended)
 
+Create the `semantic-embeddings` index using the default {{infer}} endpoint on EIS:
+
 ::::{tab-set}
 :group: client
 
@@ -112,6 +114,8 @@ Relying on the default {{infer}} endpoint is convenient for getting started, but
 :::
 
 ### Option 2: Use {{ml}} nodes
+
+Create the `semantic-embeddings` index using the preconfigured `.elser-2-elasticsearch` endpoint on your {{ml}} nodes:
 
 ::::{tab-set}
 :group: client
