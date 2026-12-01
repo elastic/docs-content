@@ -1,6 +1,6 @@
 % Steps to receive alerts in Universal Alerting from any source that can send a webhook.
 
-1. Create an **Inbound Webhook** connector. When you save it, {{kib}} generates a **Webhook URL** and an **Ingest token** for the connector and shows them in the flyout. Copy both before you close the flyout, because {{kib}} doesn't show the token again. If you lose the token, open the connector and select **Rotate ingest token** to get a new one. For more information, refer to [Inbound Webhook connector](kibana://reference/connectors-kibana/inbound-webhook-action-type.md).
+1. Create an [**Inbound Webhook** connector](kibana://reference/connectors-kibana/inbound-webhook-action-type.md). When you save it, {{kib}} generates a **Webhook URL** and an **Ingest token** for the connector and shows them in the flyout. Copy both before you close the flyout, because {{kib}} doesn't show the token again. If you lose the token, open the connector and select **Rotate ingest token** to get a new one.
 2. Open **Workflows** from the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). If you already have workflows, select **Create workflow**. Then select **Start manually** to open the editor with a sample workflow.
 
 3. Replace the sample workflow with the following one:
@@ -27,7 +27,7 @@
    The `inboundWebhook.received` trigger runs this workflow for each request that your connector receives, and the `alerting.create_alert` step turns each request into an alert. Replace each placeholder, such as `<connector-id>`, with a value from your connector or from the source, as the following annotations describe:
 
    1. Replace `<connector-id>` with the value in your connector's **Connector ID** field. You can also remove `"<connector-id>"`, press {kbd}`ctrl+space`, and select the connector from the list. To run the workflow for every Inbound Webhook connector in the space, select **All connectors of this type** from that list, which sets the value to `"*"`.
-   2. Replace `<source-name>` with a name for the source, such as `zabbix`. Use the same name for every alert from this source. The name appears in the **Source** column on the **Alerts** page and can't start with `elastic`.
+   2. Replace `<source-name>` with a name for the source, such as `zabbix`. Every alert that the workflow creates gets this name in the **Source** column on the **Alerts** page. The name can't start with `elastic`.
    3. Replace `<alert-id-field>` with the field that identifies the alert. Requests with the same `fingerprint` update the same alert, so use a field whose value stays the same while a problem lasts. If no single field identifies the alert, replace `fingerprint` with `fingerprint_fields`, a list of fields in `data` whose values together identify it. The step also accepts `rule_id`, the source's own rule ID, as a last resort. It fails if you set none of the three. Alerts from different sources or spaces stay separate, even when their fingerprints match.
    4. Replace `<status-field>` with the field that holds the alert's state, and `<resolved-value>` with the value that marks the problem as resolved. `active` opens the alert, or updates it if it's already open, and `inactive` closes it. If the source reports the problem again after the alert closes, a new alert opens. If you leave out `alert_status`, the step uses `active`. The step also accepts `pending` and `recovering`.
    5. Replace `<severity-field>` with the field that holds the alert's severity. The value must be `info`, `low`, `medium`, `high`, or `critical`. Any other value, including an empty one, makes the step fail, so map the source's values when they differ. The `default` filter sets `info` when the request has no severity. If the source never sends one, remove this line.
@@ -51,14 +51,17 @@
    For that body, `<alert-id-field>` is `id`, `<status-field>` is `state`, `<severity-field>` is `severity`, `<rule-name-field>` is `name`, and `<url-field>` is `url`. `<resolved-value>` is the value of `state` that marks the problem as resolved, such as `resolved`. If the source sends several alerts in one request, use a [`foreach` step](/explore-analyze/workflows/steps/foreach.md) to create an alert for each one.
 
 4. Select **Save**. The workflow sets `enabled: true`, so it runs for each request as soon as you save it.
-5. In the source that sends the alerts, such as a monitoring tool or another cluster, set up a webhook with these values:
+5. In the source that sends the alerts, such as a monitoring tool, set up a webhook with these values:
 
    - **URL**: The **Webhook URL** that you copied in step 1.
    - **Method**: Use `POST`.
    - **Body**: The alert as JSON, with a `Content-Type: application/json` header.
    - **Authentication**: An `Authorization: Bearer <ingest-token>` header, where `<ingest-token>` is the **Ingest token** that you copied from the connector in step 1. If the source can't set headers, add `?token=<ingest-token>` to the end of the URL instead. Prefer the header, because URLs and logs can expose the token.
 
+   :::{important}
    Protect the ingest token like a password. Anyone who has it can start the connector's workflows.
+   :::
+
 6. To check that the connector and the workflow work, have the source send an alert. Then open the workflow and select **Executions** to see its [execution history](/explore-analyze/workflows/authoring-techniques/monitor-workflows.md#workflows-execution-history). Each request that {{kib}} accepts starts a run:
 
    - If the run succeeded, the alert is on the [**Alerts** page](/explore-analyze/alerting/esql/alerts/view-and-manage-alerts.md).

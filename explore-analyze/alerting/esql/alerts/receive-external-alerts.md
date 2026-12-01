@@ -25,13 +25,15 @@ The [managed workflow](/explore-analyze/workflows/managed-workflows.md) **Datado
 
 The managed workflow creates one alert for each monitor and scope, which is the group that triggered it, such as a host. A monitor that fires for two hosts creates two alerts. Transitions that start with `Recovered` close the alert, and every other transition opens it or keeps it open. The alerts have no severity, but their data includes the monitor's priority as `priority`.
 
+You don't need to create or turn on the **Datadog alert translation** workflow. {{kib}} installs this managed workflow automatically, so the setup only involves the connector and the webhook.
+
 To receive alerts from Datadog:
 
 1. Set up a Datadog connector to [receive events](kibana://reference/connectors-kibana/datadog-action-type.md#datadog-inbound-events).
 2. In Datadog, [create a webhook](kibana://reference/connectors-kibana/datadog-action-type.md#datadog-inbound-webhook) that sends monitor alerts to {{kib}}, then add it to your monitors.
 3. To check the setup, trigger a monitor or send a test from the Datadog webhook integration. An alert appears on the **Alerts** page, with the title of the Datadog event in the **Rule** column. If no alert appears, [check the response](kibana://reference/connectors-kibana/datadog-action-type.md#datadog-inbound-confirm) that Datadog received from {{kib}}.
 
-After setup, {{kib}} creates or updates an alert each time Datadog sends one. You don't receive alerts that fired before you added the webhook.
+After setup, the **Datadog alert translation** workflow creates or updates an alert each time Datadog sends one. You don't receive alerts that fired before you added the webhook.
 
 ## Receive alerts from other sources [receive-alerts-other-sources]
 

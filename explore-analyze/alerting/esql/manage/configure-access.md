@@ -29,7 +29,7 @@ The following table shows the minimum privileges for each activity. Higher privi
 | Triage alerts | **Alerts: All** (under **{{alerting-v2-system-short}}**) |
 | Configure notifications | **Action Policies: All** (under **{{alerting-v2-system-short}}**) + **Workflows: Read** (under **Analytics** → **Workflows**) |
 | Create rules and action policies with {{agent-builder}} | **{{agent-builder}}: Read** (under **Analytics**) + the privileges to [save what the agent creates](#alerting-agent-builder-privileges) |
-| {applies_to}`{serverless: {observability: experimental}, stack: experimental 9.6+}` Receive alerts from external sources | **{{connectors-feature}}: All** (under **{{manage-app}}**) + **Alerts: All** (under **{{alerting-v2-system-short}}**) + **Workflows: All** (under **Analytics** → **Workflows**) for sources other than Datadog. Refer to [Receive alerts from external sources](#alerting-external-alerts-privileges). |
+| {applies_to}`{serverless: {observability: experimental}, stack: experimental 9.6+}` Receive alerts from external sources | **{{connectors-feature}}: All** (under **{{manage-app}}**) + **Alerts: All** (under **{{alerting-v2-system-short}}**). For sources other than Datadog, you also need **Workflows: All** (under **Analytics** → **Workflows**). Refer to [Receive alerts from external sources](#alerting-external-alerts-privileges). |
 | Query `.rule-events` and `.alert-actions` in Discover | **Discover: Read** (under **Analytics** → **Discover**) + **Alerts: Read** (Elasticsearch `read` access is bundled automatically) |
 | Query `.kibana-event-log-*` in Discover | **Discover: Read** (under **Analytics** → **Discover**) + custom role with `read` index privilege on `.kibana-event-log-*` |
 
