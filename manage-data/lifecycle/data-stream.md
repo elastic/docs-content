@@ -40,7 +40,11 @@ Note the availability of data stream lifecycle to ensure that it's applicable fo
 
 In intervals configured by [`data_streams.lifecycle.poll_interval`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#data-streams-lifecycle-poll-interval), {{es}} goes over each data stream and performs the following steps:
 
-1. Checks if the data stream has a data stream lifecycle configured, skipping any indices not part of a managed data stream. {applies_to}`stack: ga 9.6` A {{tsds}} without a lifecycle is managed by the [minimum data stream lifecycle](#minimum-data-stream-lifecycle), which runs only steps 2 (roll over) and 3 (tail merge).
+1. Checks if the data stream has a data stream lifecycle configured, skipping any indices not part of a managed data stream.
+
+   * {applies_to}`serverless: ga` All data streams have a lifecycle.
+   * {applies_to}`stack: ga 9.6+` A {{tsds}} without a lifecycle is managed by the [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md), which runs only steps 2 (roll over) and 3 (tail merge).
+
 2. Rolls over the write index of the data stream, if it fulfills the conditions defined by [`cluster.lifecycle.default.rollover`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#cluster-lifecycle-default-rollover).
 3. After an index is not the write index anymore (that is, the data stream has been rolled over), automatically tail merges the index. Data stream lifecycle runs a merge operation that only targets the long tail of small segments instead of the whole shard. As the segments are organised into tiers of exponential sizes, merging the long tail of small segments is only a fraction of the cost of force merging to a single segment. The small segments would usually hold the most recent data so tail merging will focus the merging resources on the higher-value data that is most likely to keep being queried.
 4. If [downsampling]({{es-apis}}operation/operation-indices-put-data-lifecycle) is configured it will run all the configured downsampling rounds. {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` Data stream lifecycle limits concurrent downsampling per data stream using the [`data_streams.lifecycle.downsampling.max_indices_in_progress`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#data-streams-lifecycle-downsampling-max-indices-in-progress) cluster setting (default `10`). For details, refer to [Downsample with a data stream lifecycle](/manage-data/data-store/data-streams/run-downsampling.md#downsample-with-a-data-stream-lifecycle).
@@ -70,6 +74,7 @@ The following tutorials help you set up and manage data streams with data stream
 Updating the data stream lifecycle of an existing data stream is different from updating the settings or the mapping, because it is applied on the data stream level and not on the individual backing indices.
 ::::
 
+<!-- Remove after content is moved to separate pages
 ## Minimum data stream lifecycle [minimum-data-stream-lifecycle]
 
 ```{applies_to}
@@ -147,3 +152,4 @@ To check whether the minimum lifecycle manages a data stream or an index, use th
 * [Get data stream API]({{es-apis}}operation/operation-indices-get-data-stream): returns `"minimum_lifecycle_enabled": true` and `"next_generation_managed_by": "Data stream lifecycle"` for the data stream.
 * [Get data stream lifecycle API]({{es-apis}}operation/operation-indices-get-data-lifecycle): returns `"minimum_lifecycle_enabled": true` for the data stream.
 * [Explain data stream lifecycle API]({{es-apis}}operation/operation-indices-explain-data-lifecycle): returns `"minimum_lifecycle_enabled": true` for each index the minimum lifecycle manages. For indices that no lifecycle manages, the response includes an `unmanaged_reason` field when {{es}} can determine why. The [{{ilm-init}} explain API]({{es-apis}}operation/operation-ilm-explain-lifecycle) includes the same field.
+-->
