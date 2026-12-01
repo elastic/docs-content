@@ -79,10 +79,10 @@ systemd-analyze cat-config sysctl.d
 ::::{tab-item} Archive or non-systemd installation
 If you installed {{es}} from an archive (`.tar.gz`), or on a system that doesn't use systemd, no packaged sysctl file exists, so there's nothing to override your value.
 
-1. Persist the value by updating the `vm.max_map_count` setting in `/etc/sysctl.conf`:
+1. Persist the value in a file under `/etc/sysctl.d/`, for example `/etc/sysctl.d/elasticsearch.conf`. Some distributions, such as Debian 13, no longer read `/etc/sysctl.conf` at boot:
 
     ```sh
-    echo "vm.max_map_count=1048576" | sudo tee -a /etc/sysctl.conf
+    echo "vm.max_map_count=1048576" | sudo tee /etc/sysctl.d/elasticsearch.conf
     ```
 
 2. Apply the change immediately, without rebooting:
