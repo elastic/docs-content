@@ -177,7 +177,7 @@ curl -X PUT "${ELASTICSEARCH_URL}/semantic-embeddings" \
 
 With your index mapping in place, you can add some data. When you index a document, {{es}} automatically chunks long text into smaller passages, sends them to the configured {{infer}} endpoint to generate vector embeddings, and stores the embeddings internally with the document.
 
-Automatic chunking works out of the box using your endpoint's default settings, so no extra configuration is required for this tutorial. If your content needs custom chunk boundaries, you can override [`chunking_settings`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-reference.md#chunking-behavior) per field in the mapping (supporting `sentence`, `word`, and `recursive` strategies), or turn off automatic chunking with `"strategy": "none"` and [index pre-chunked arrays of strings](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-ingestions.md#pre-chunking).
+Automatic chunking works out of the box using your endpoint's default settings, so no extra configuration is required for this tutorial. If your content needs custom chunk boundaries, you can override [`chunking_settings`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-reference.md#chunking-behavior) per field in the mapping, or turn off automatic chunking with `"strategy": "none"` and [index pre-chunked arrays of strings](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-ingestions.md#pre-chunking).
 % TODO: Link to the chunking decision guide once https://github.com/elastic/docs-content-internal/issues/1769 lands.
 
 Use the [`_bulk` API]({{es-apis}}operation/operation-bulk) to ingest a few sample documents:
