@@ -44,8 +44,8 @@ Fires when any workflow execution reaches the `failed` terminal state. Use this 
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `workflows.failed`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. The trigger fires only when the condition matches. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `workflows.failed`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.workflow.isErrorHandler : false`. The query can use any field in the event payload. |
 
 ```yaml
 triggers:
@@ -54,7 +54,7 @@ triggers:
 
 ### Filter the events that fire the trigger
 
-Use `on.condition` to narrow which failed executions trigger the handler. The value is a KQL predicate evaluated against the `event` payload.
+To run the handler only for some failures, add a KQL query to `on.condition`. The query can use any field in the event payload.
 
 {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` On every event-driven trigger, a condition can be up to 2,000 characters.
 
@@ -173,10 +173,10 @@ stack: ga 9.6+, preview =9.5
 
 Cases triggers fire when cases change. Use them to react to case lifecycle events without polling the Cases API.
 
-**Shared payload.** Every cases trigger event includes:
+Every cases trigger event includes:
 
-- `event.caseId` — The case ID, the alphanumeric identifier that is unique to each case.
-- `event.owner` — The solution that owns the case. It can be `securitySolution` for {{elastic-sec}} cases, `observability` for {{observability}} cases, or `cases` for Stack cases.
+- `event.caseId`: The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers), not the numeric ID that appears after the case name. Use it to identify the case in case steps and the cases API.
+- `event.owner`: The solution that owns the case. It can be `securitySolution` for {{elastic-sec}} cases, `observability` for {{observability}} cases, or `cases` for Stack cases.
 
 Use `event.owner` in `on.condition` to filter by solution. For example, a workflow that only fires for {{elastic-sec}} cases:
 
@@ -197,14 +197,14 @@ Fires when a case is created.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `cases.caseCreated`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.caseCreated`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
 
 | Field | Contains |
 |---|---|
-| `event.caseId` | The new case's ID. |
+| `event.caseId` | The new case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
 
 #### Example
@@ -230,14 +230,14 @@ This trigger also fires when a case's status changes; the dedicated [`cases.case
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `cases.caseUpdated`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.caseUpdated`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
 
 | Field | Contains |
 |---|---|
-| `event.caseId` | The updated case's ID. |
+| `event.caseId` | The updated case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers).  |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
 | `event.updatedFields` | Array of field names that changed in this update. |
 
@@ -260,14 +260,14 @@ Fires when a case's status changes.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `cases.caseStatusUpdated`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.caseStatusUpdated`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
 
 | Field | Contains |
 |---|---|
-| `event.caseId` | The case ID. |
+| `event.caseId` |  The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
 | `event.previousStatus` | The previous status (`open`, `in-progress`, or `closed`). |
 | `event.status` | The current status (`open`, `in-progress`, or `closed`). |
@@ -289,24 +289,24 @@ Fires when attachments are added to a case. If attachments of multiple types are
 
 Adding a comment fires both this trigger (with `event.attachmentType: "comment"`) and the dedicated [`cases.commentsAdded`](#cases-commentsadded-trigger) trigger. Both exist because users don't always think of comments as attachments.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` Adding alerts or events to a case that [extracts observables automatically](/explore-analyze/cases/attach-objects-to-cases.md#cases-auto-extract-observables) also fires [`cases.observablesAdded`](#cases-observablesadded-trigger).
+{applies_to}`serverless: { security: ga }` {applies_to}`stack: ga 9.6+` Adding alerts or events to a case that [extracts observables automatically](/explore-analyze/cases/attach-objects-to-cases.md#cases-auto-extract-observables) also fires [`cases.observablesAdded`](#cases-observablesadded-trigger).
 
 #### Schema
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `cases.attachmentsAdded`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.attachmentsAdded`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
 
 | Field | Contains |
 |---|---|
-| `event.caseId` | The case ID. |
+| `event.caseId` | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
 | `event.ids` | {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The `id` of each added attachment. All the attachments have the type in `event.attachmentType`. To read one, pass its ID as `commentId` to the [get case comment or alert API]({{kib-apis}}operation/operation-getcasecommentdefaultspace). These IDs identify the attachments, not the alerts or events they reference. |
 | `event.attachmentIds` | {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` Use `event.ids`, which has the same values. The event includes both fields. |
-| `event.attachmentType` | The type of attachments added. Common values are `"comment"`, `"security.alert"`, `"observability.alert"`, `"stack.alert"`, and `"security.event"`. If you add alerts or events with the add case comment API and type `alert` or `event`, the value is `"alert"` or `"event"`. To match an alert however someone added it, include both values, for example `event.attachmentType: "security.alert" or event.attachmentType: "alert"`. |
+| `event.attachmentType` | The type of attachments added, for example `"comment"`, `"security.alert"`, `"observability.alert"`, `"stack.alert"`, or `"security.event"`. For alerts and events added through the [add case comment or alert API]({{kib-apis}}operation/operation-addcasecommentdefaultspace), the value is `"alert"` or `"event"`. |
 
 #### Examples
 
@@ -336,14 +336,14 @@ Fires when comments are added to a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `cases.commentsAdded`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.commentsAdded`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
 
 | Field | Contains |
 |---|---|
-| `event.caseId` | The case ID. |
+| `event.caseId` |  The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
 | `event.commentIds` | Array of comment IDs added in this operation. |
 
@@ -373,14 +373,14 @@ The attachments are already gone when the workflow runs, so the event includes o
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `cases.attachmentsDeleted`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.attachmentsDeleted`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
 
 | Field | Contains |
 |---|---|
-| `event.caseId` | The case's `id`. To read the case, pass it to a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step. |
+| `event.caseId` |  The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). To read the case, pass it to a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step. |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
 | `event.ids` | The `id` of each deleted attachment, the same value that the case comment APIs use as `commentId`. All the attachments have the type in `event.attachmentType`. These IDs identify the attachments, not the alerts or events they referenced. |
 | `event.attachmentIds` | {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` Use `event.ids`, which has the same values. The event includes both fields. |
@@ -411,24 +411,22 @@ serverless: ga
 stack: ga 9.6+
 ```
 
-Fires after the value of one or more extended fields on a case changes. Extended fields are the fields that [case templates](/explore-analyze/cases/manage-case-templates.md) and the [field library](/explore-analyze/cases/create-case-field-library.md) add to a case. The event lists which fields changed, not their new values. To read the current values, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step to the workflow.
+Fires after the value of one or more extended fields on a case changes. Extended fields are the fields that [case templates](/explore-analyze/cases/manage-case-templates.md) and the [field library](/explore-analyze/cases/create-case-field-library.md) add to a case. The event names the fields that changed but not their values. To read the values, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step.
 
-The trigger fires for every change to an extended field, including a change made through a custom field that's linked to a field library entry. For that kind of change, [`cases.caseUpdated`](#cases-caseupdated-trigger) lists only `customFields` in `event.updatedFields`, so use this trigger to catch every extended field change.
-
-When a workflow changes extended fields, this trigger runs other workflows that listen for it. By default, it doesn't run the workflow that made the change again. To ignore changes that any workflow makes, set `on.workflowEvents: ignore`. Refer to [Filter workflow-generated events](#event-driven-triggers-workflow-events).
+Changes that workflows make also fire this trigger. By default, a workflow doesn't run again for a change that it made. To skip all changes that workflows make, set [`on.workflowEvents`](#event-driven-triggers-workflow-events) to `ignore`.
 
 #### Schema
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `cases.extendedFieldsUpdated`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.extendedFieldsUpdated`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
 
 | Field | Contains |
 |---|---|
-| `event.caseId` | The case's `id`. To read the case, pass it to a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step. |
+| `event.caseId` | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). To read the case, pass it to a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step. |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
 | `event.changedFields` | The keys in the case's `extended_fields` whose values changed, in alphabetical order. Keys use the format `<name>_as_<type>`, for example `priority_as_keyword` for a field named `priority`. To list the keys a case accepts, use the [get case fields API]({{kib-apis}}operation/operation-getcaseapplicablefieldsdefaultspace). |
 
@@ -446,11 +444,12 @@ triggers:
 ### `cases.observablesAdded` [cases-observablesadded-trigger]
 
 ```{applies_to}
-serverless: ga
+serverless:
+  security: ga
 stack: ga 9.6+
 ```
 
-Fires after a case gets new observables, in any of these ways:
+Fires after an {{elastic-sec}} or {{stack-manage-app}} case gets new observables, in any of these ways:
 
 - Someone adds them in the UI or through the API.
 - Someone adds alerts or events to a case that [extracts observables automatically](/explore-analyze/cases/attach-objects-to-cases.md#cases-auto-extract-observables). This also fires [`cases.attachmentsAdded`](#cases-attachmentsadded-trigger).
@@ -458,21 +457,21 @@ Fires after a case gets new observables, in any of these ways:
 
 The event lists only observables that are new to the case. If none are new, the trigger doesn't fire. If every observable that you add by hand or with a `cases.addObservables` step is already on the case, the request fails. The event doesn't include observable values. To read them, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step to the workflow.
 
-When a workflow adds observables with a `cases.addObservables` step, this trigger runs other workflows that listen for it. By default, it doesn't run the workflow that added them again. To ignore observables that any workflow adds, set `on.workflowEvents: ignore`. Refer to [Filter workflow-generated events](#event-driven-triggers-workflow-events).
+Observables that a workflow adds with a `cases.addObservables` step also fire this trigger. By default, a workflow doesn't run again for observables that it added. To skip all observables that workflows add, set [`on.workflowEvents`](#event-driven-triggers-workflow-events) to `ignore`.
 
 #### Schema
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `cases.observablesAdded`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.observablesAdded`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
 
 | Field | Contains |
 |---|---|
-| `event.caseId` | The case's `id`. To read the case, pass it to a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step. |
-| `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
+| `event.caseId` |  The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). To read the case, pass it to a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step. |
+| `event.owner` | The case owner (`securitySolution` or `cases`). |
 | `event.observableIds` | The `id` of each new observable, in the order {{kib}} saved them. Each ID matches an entry's `id` in the case's `observables`. |
 | `event.observableTypeKeys` | The `typeKey` of each new observable, in the same order as `event.observableIds`. Built-in types use readable keys such as `observable-type-ipv4`. Custom observable types use a generated ID as their key. If one request adds several observables of the same type, the key appears once for each. |
 
@@ -506,8 +505,8 @@ Fires when an entity's asset criticality level is assigned or cleared.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `entityStore.entityAssetCriticalityUpdated`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `entityStore.entityAssetCriticalityUpdated`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.criticalityLevel: "high_impact"`. The query can use any field in the event payload. |
 
 #### Event payload
 
@@ -554,8 +553,8 @@ Fires when an entity's risk score changes.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `entityStore.entityRiskScoreChanged`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `entityStore.entityRiskScoreChanged`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.score >= 70`. The query can use any field in the event payload. |
 
 #### Event payload
 
@@ -681,8 +680,8 @@ For bulk operations (bulk enable, bulk disable, bulk delete), one trigger event 
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | One of: `alerting.ruleCreated`, `alerting.ruleUpdated`, `alerting.ruleDeleted`, `alerting.ruleEnabled`, `alerting.ruleDisabled`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. The trigger fires only when the condition matches. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `alerting.ruleCreated`, `alerting.ruleUpdated`, `alerting.ruleDeleted`, `alerting.ruleEnabled`, or `alerting.ruleDisabled`. To react to more than one, add a trigger for each. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.rule.spaceId: "production"`. The query can use any field in the event payload. |
 
 ```yaml
 triggers:
@@ -819,8 +818,8 @@ Fires when an attachment is added to a conversation. `event.currentVersion` is `
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `ai.attachmentAdded`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.attachmentAdded`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.attachmentType: "esql"`. The query can use any field in the event payload. |
 
 #### Event payload
 
@@ -849,8 +848,8 @@ Fires when a new content version of an attachment is stored. `event.currentVersi
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `ai.attachmentUpdated`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.attachmentUpdated`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.source: "http_api"`. The query can use any field in the event payload. |
 
 #### Event payload
 
@@ -886,8 +885,8 @@ Fires when an attachment is soft-deleted or permanently deleted while it's still
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `ai.attachmentDeleted`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.attachmentDeleted`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.hardDelete: true`. The query can use any field in the event payload. |
 
 #### Event payload
 
@@ -923,8 +922,8 @@ The payload has no `event.source` field. To skip changes made by workflows, use 
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `ai.conversation.metadataUpdated`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.conversation.metadataUpdated`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.changedFields: "decision"`. The query can use any field in the event payload. |
 
 #### Event payload
 
@@ -966,8 +965,8 @@ This trigger doesn't fire for:
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Must be `ai.conversation.updated`. |
-| `condition` | `on` | KQL string | No | Optional KQL predicate evaluated against the `event` payload. |
+| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.conversation.updated`. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.eventTypes: "user_message"`. The query can use any field in the event payload. |
 
 #### Event payload
 
