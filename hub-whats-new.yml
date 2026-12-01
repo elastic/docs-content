@@ -21,37 +21,34 @@ products:
       label: Upgrade Elasticsearch
       url: /deploy-manage/upgrade/deployment-or-cluster.md
     items:
+      - title: Vector database project type
+        description: Run vector workloads on a Serverless project with vector-tuned defaults, inference access, and pricing built for embeddings.
+        link: /solutions/vector-database.md
+        availability:
+          - Serverless
+        tag: Vector search
+        featured: true
+      - title: Cross-project search
+        description: Query data across several Serverless projects without moving or copying it, from Discover, ES|QL, dashboards, and alerting. Generally available.
+        link: /explore-analyze/cross-project-search.md
+        availability:
+          - Serverless
+        tag: Search
       - title: ES|QL Data Federation
-        description: Query Parquet, CSV, TSV, and NDJSON files in Amazon S3 with ES|QL, without ingesting them into Elasticsearch. Technical preview.
+        description: Query files in external cloud storage with ES|QL, without ingesting them into Elasticsearch. Technical preview.
         link: elasticsearch://reference/query-languages/esql/esql-data-federation.md
         availability:
-          - '9.6'
           - Serverless
         tag: ES|QL
-        featured: true
-      - title: Flattened fields in ES|QL
-        description: Read flattened fields in ES|QL and extract sub-fields by key with FIELD_EXTRACT, for data such as OpenTelemetry attributes. Generally available.
-        link: elasticsearch://reference/query-languages/esql/esql-flattened-fields.md
+      - title: Columnar index mode
+        description: Store each field once in a column store, with no inverted index by default, for a smaller footprint. Technical preview.
+        link: /manage-data/data-store/columnar.md
         availability:
-          - '9.6'
+          - '9.5'
           - Serverless
-        tag: ES|QL
-      - title: Document extraction
-        description: Convert PDFs, images, and web pages into Markdown with Elastic Inference Service (EIS), to prepare them for search and RAG. Technical preview.
-        link: /explore-analyze/elastic-inference/eis.md#document-extraction-on-eis
-        availability:
-          - '9.6'
-          - Serverless
-        tag: Inference
-      - title: Metric exemplars
-        description: Store exemplars sent to the OTLP and Prometheus remote write endpoints, so you can trace a metric back to the request that produced it. Generally available.
-        link: /manage-data/ingest/otlp-endpoint.md#metric-exemplars
-        availability:
-          - '9.6'
-          - Serverless
-        tag: Metrics
+        tag: Storage
       - title: Native Prometheus and PromQL
-        description: Query Prometheus metrics with PromQL in Elasticsearch. Generally available.
+        description: Query Prometheus metrics with PromQL in Elasticsearch, generally available.
         link: elasticsearch://reference/query-languages/promql.md
         availability:
           - '9.5'
