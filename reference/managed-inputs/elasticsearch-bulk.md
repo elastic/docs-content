@@ -178,7 +178,7 @@ The Managed {{es}} _bulk endpoint doesn't accept a request as a single unit. It 
 
 ### Item results in an HTTP `200` response [bulk-item-results]
 
-The endpoint returns HTTP `200` when it can parse the request. It sets `errors` to `true` when any item failed. HTTP `200` does not make a client retry the request. Read each item.
+The endpoint returns HTTP `200` when it can parse the whole request, and sets `errors` to `true` if any item failed. Most clients treat HTTP `200` as success and don't retry the request, so check the status of each item.
 
 | Item status | `error.type` | Meaning |
 | --- | --- | --- |
