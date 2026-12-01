@@ -35,7 +35,7 @@ For more about how hosted agents export telemetry, refer to [Export hosted agent
 ::::{step} Store the API key in a Foundry connection
 Create the connection before you deploy the agent, so the agent can read the key when it starts.
 
-1. In the Foundry portal, open **Manage** → **Project details** → **Connections**, then select **Add connection** and choose **Custom keys**.
+1. In the Foundry portal, go to **Manage** → **Project details** → **Connections**, then select **Add connection** → **Custom keys**.
 2. In **Key name**, enter `otlp_headers`.
 3. In **Key value**, enter `Authorization=ApiKey <your-api-key>` (the word `ApiKey`, a space, then the encoded key).
 4. Select **Is Secret**.
