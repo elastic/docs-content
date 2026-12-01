@@ -281,16 +281,16 @@ These APIs do not change the [failure store lifecycle](/manage-data/data-store/d
 
 You can use the [explain API]({{es-apis}}operation/operation-indices-explain-data-lifecycle) to get lifecycle information for each backing index.
 
-:::{tip}
+To remove a lifecycle, use the [delete data stream lifecycles API]({{es-apis}}operation/operation-indices-delete-data-lifecycle).
+
+::::{tip}
 :applies_to: {"stack": "ga 9.6+"}
-Use the [delete lifecycle API]({{es-apis}}operation/operation-indices-delete-data-lifecycle) when you want an existing {{tsds}} to use the [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-default-lifecycle.md#minimum-data-stream-lifecycle).
-:::
+If you remove the lifecycle from a {{tsds}}, it reverts to the [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md).
+::::
 
 ## Related pages [update-data-stream-lifecycle-related]
 
 * [](/manage-data/lifecycle/data-stream.md)
-* [](/manage-data/lifecycle/data-stream/dlm-default-lifecycle.md)
 * [](/manage-data/data-store/data-streams.md)
 * [](/manage-data/lifecycle/index-lifecycle-management.md)
-* [](/deploy-manage/users-roles/cluster-or-deployment-auth/granting-privileges-for-data-streams-aliases.md)
 * [](/manage-data/data-store/data-streams/manage-data-stream.md)
