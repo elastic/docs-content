@@ -24,7 +24,12 @@ Not sure which deployment type is right for you? Use the following resources to 
 
 - Read the Elastic [deployment types overview](/deploy-manage/deploy.md)
 - Compare [{{serverless-short}} and {{ech}}](/deploy-manage/deploy/deployment-comparison.md) and their [pricing models](/deploy-manage/cloud-organization/billing.md)
-::::
+Depending on your [deployment type](/deploy-manage/deploy.md), you access these tools in one of two ways:
+
+- **{{es}} solution** (in {{stack}} deployments): The search-focused view in {{kib}}, separate from {{observability}} and {{elastic-sec}}, though you can still switch between solutions in the same deployment.
+- **{{es}} project** (in [{{serverless-full}}](/deploy-manage/deploy/elastic-cloud/serverless.md)): The same search-focused UI in a dedicated project without {{observability}} or {{elastic-sec}}.
+
+Not sure which to choose? Compare [{{serverless-short}} and {{ech}}](/deploy-manage/deploy/deployment-comparison.md) and their [pricing models](/deploy-manage/cloud-organization/billing.md).
 
 ::::{admonition} Looking for something else?
 For documentation about {{es}}, the core search and analytics engine that these tools are built on, go to [Related pages](#related-pages) or the [{{es}} documentation hub](/products/elasticsearch.md).
