@@ -36,7 +36,7 @@ Everyone who uses {{nightshift}} needs the **nightshift**: **Read** privilege. A
 | **nightshift**: **Read** | View the home page, investigations, and proposed actions |
 | **nightshift**: **All**, **Agent Builder**: **All**, permission to run workflows, and read access to connectors | Start an investigation |
 | **nightshift**: **All** | Mark a proposed action as applied or declined |
-| Access to **Agent Builder** | Open an investigation in chat |
+| Access to **Agent Builder** | Open an investigation in chat. Investigations are public conversations, so anyone with read access to the {{nightshift}} agent can read them. |
 | **nightshift**: **Read** | View the **Knowledge** page |
 | **nightshift**: **All** | Archive, restore, or delete entries on the **Knowledge** page |
 
