@@ -44,7 +44,7 @@ Setting up the app takes the following roles:
 
 `@Elastic` doesn't act as the person who mentions it. Slack users aren't matched to Elastic users, and they don't need an Elastic account. Every answer in Slack comes from what the {{nightshift}} service accounts and the connectors in the space can reach. Refer to [Privileges that {{nightshift}} runs with](./privileges.md#nightshift-privileges-accounts).
 
-As a result, everyone in a connected channel can read what {{nightshift}} can read, including guests and people who were added to the channel later. Connect only the channels whose members should see that data. If only certain people should see some data, put that data in a separate project with its own {{nightshift}} setup.
+As a result, everyone in a connected channel can read what {{nightshift}} can read, including guests and people who were added to the channel later. Connect only the channels whose members should see that data. For who else can read investigations, refer to [Your data and {{nightshift}}](./cost-and-models.md#nightshift-data). If only certain people should see some data, put that data in a separate project with its own {{nightshift}} setup.
 
 When an admin connects Slack, {{kib}} creates a service account for the Slack connection, named `nightshift-relay-agent-builder-<ID>`. The relay uses the account for two calls to your project: passing each mention to the {{nightshift}} agent, and forwarding messages from connected public channels so that automations can match them. The agent runs as the `nightshift_agent` account, so the Slack connection doesn't change what an answer can read.
 
@@ -113,15 +113,15 @@ Slack shows these permissions when you install the app. `@Elastic` uses them onl
 | `app_mentions:read` | Yes | Receive messages that mention `@Elastic`. |
 | `assistant:write` | Yes | Show its progress in the thread while it works on an answer. |
 | `channels:history` | Yes | Read the thread that a mention is in, receive messages in connected public channels for automations, and let investigations read recent messages in a connected public channel. |
-| `channels:read` | Yes | List the public channels it has been invited to, so admins can pick one in {{kib}}. Check that it's a member of a channel before an admin connects it. |
+| `channels:read` | Yes | List the public channels it has been invited to, so admins can pick one in {{kib}}. Check that it's a member of a channel before an admin connects it, and notice when it's removed from one. |
 | `chat:write` | Yes | Post and update answers, investigation status, and results in threads. |
 | `im:history` | Yes | Receive direct messages, only so that it can reply that they aren't supported. |
 | `reactions:write` | Yes | Add a `:warning:` reaction when your project refuses a message or can't be reached. |
 | `users:read` | Yes | Show people's display names instead of Slack user IDs in the context that it sends to your project. It doesn't read email addresses. |
 | `groups:history` | No | In private channels that it's invited to, read the thread that a mention is in. |
-| `groups:read` | No | Check that it's a member of a private channel before an admin connects it. |
+| `groups:read` | No | Check that it's a member of a private channel before an admin connects it, and notice when it's removed from one. |
 
-The app also subscribes to these Slack events: `app_mention`, `message.channels`, `message.groups`, `message.im`, `member_joined_channel`, `app_home_opened`, and `app_uninstalled`. Slack sends `message.groups` only when private channel access is allowed. The relay drops private channel messages that don't mention `@Elastic`.
+The app also subscribes to these Slack events: `app_mention`, `message.channels`, `message.groups`, `message.im`, `member_joined_channel`, `app_home_opened`, `app_uninstalled`, `channel_left`, `channel_archive`, `channel_deleted`, `group_left`, `group_archive`, and `group_deleted`. The last six let the relay disconnect a channel when `@Elastic` leaves it, or when the channel is archived or deleted. Slack sends `message.groups` only when private channel access is allowed. The relay drops private channel messages that don't mention `@Elastic`.
 
 ## What `@Elastic` reads from Slack [nightshift-slack-app-reads]
 
@@ -154,6 +154,8 @@ The following table lists where Slack data is kept, what's kept there, and for h
 | Models through EIS | The Slack messages in a thread are sent to the model along with the rest of the investigation. | Refer to [What it sends to models](./cost-and-models.md#nightshift-data). |
 | Slack | The messages that `@Elastic` posts. | Your Slack workspace's retention settings. |
 
+The Slack app has token rotation enabled, so its bot token expires every 12 hours and the relay refreshes it automatically. The token and its refresh token are stored encrypted.
+
 The relay runs in a single AWS region, `us-east-1`, during Tech Preview. Slack events for every project pass through it, regardless of the project's region. If your organization requires Slack data to stay in a specific region, check whether this meets your requirements before you connect Slack.
 
 To learn how Elastic processes personal data, including the Data Processing Addendum and GDPR, refer to the [Elastic Trust Center](https://www.elastic.co/trust).
@@ -167,7 +169,9 @@ To learn how Elastic processes personal data, including the Data Processing Adde
 :   On the {{nightshift}} **Settings** page, on the **General** tab, navigate to the **Slack channels** section, and select {icon}`ellipsis` →  **Disconnect workspace**. This disconnects every channel for this project. Other Elastic projects connected to the same workspace aren't affected. When the last project disconnects, the relay revokes the bot token and deletes the installation.
 
 **Remove the app from Slack**
-:   When a Slack admin removes the app from the workspace, the relay deletes the installation and every channel connection for every project connected to the workspace.
+:   When a Slack admin removes the app from the workspace, the relay deletes the installation and every channel connection for every project connected to the workspace. To use the app again, reinstall it and reconnect your channels.
+
+The relay also disconnects a channel when `@Elastic` is removed from it, or when the channel is archived or deleted. To reconnect it, invite `@Elastic` back and [connect the channel](./investigation/set-up.md#nightshift-set-up-slack) again.
 
 Disconnecting doesn't delete conversations or investigations from your project, or the messages that `@Elastic` already posted in Slack.
 
