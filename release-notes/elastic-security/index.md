@@ -389,6 +389,8 @@ The 9.5.7 release contains fixes for potential security vulnerabilities. Check o
 
 * Adds the `POST /api/entity_analytics/watchlists/{watchlist_id}/entity_source/{id}/_update_api_key` API, which replaces the API key that syncs a watchlist's index entity source with a key granted from the calling user [#303648]({{kib-pull}}303648).
 * Adds the `POST /api/security/entity_store/update_api_key` API, which replaces the API key that the entity store tasks run with by a key granted from the calling user [#303566]({{kib-pull}}303566).
+* Adds a `--force` option to the `get-file` response action for {{elastic-defend}} on Windows, which retrieves a file that the operating system has locked. The option is also available through the `parameters.force` field of the get file API [#303948]({{kib-pull}}303948).
+* Adds support for retrieving multiple files with one `get-file` response action for {{elastic-defend}}. In the response console, use `--path` more than once. In the API, use the new `parameters.paths` field [#304019]({{kib-pull}}304019).
 * Reduces {{elastic-defend}} CPU usage on Windows during video calls.
 * Populates `process.ai_agent.name` and `process.ai_agent.is_descendant` on {{elastic-defend}} file, network, and DNS events on Linux, so you can attribute activity to AI agent tools and their descendant processes.
 
