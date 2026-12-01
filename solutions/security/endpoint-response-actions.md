@@ -199,11 +199,17 @@ Terminate a process. You must include one of the following parameters to identif
 * `--pid` : A process ID (PID) representing the process to terminate.
 * `--entityId` : An entity ID representing the process to terminate.
 
+You can also use this optional parameter:
+
+* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` `--kill-descendants` : ({{elastic-defend}} hosts only) Also terminate all descendant processes of the target process (the processes it started, and the processes those started in turn). Requires {{agent}} 9.6 or later on the host.
+
 Predefined role (in {{serverless-short}}): **Tier 3 analyst**, **SOC manager**, or **Endpoint operations analyst**
 
 Required privilege (in {{stack}}) or custom role privilege (in {{serverless-short}}): **Process Operations**
 
 Example: `kill-process --pid 123 --comment "Terminate suspicious process"`
+
+Example: `kill-process --pid 123 --kill-descendants --comment "Terminate suspicious process and its descendant processes"`
 
 ::::{note}
 For SentinelOne-enrolled hosts, you must use the parameter `--processName` to identify the process to terminate. `--pid` and `--entityId` are not supported.
@@ -291,8 +297,9 @@ Example: `release --comment "Release host, everything looks OK"`
 ### `runscript` [runscript]
 
 ::::{note}
-:applies_to: stack: ga 9.0-9.3
-This response action is supported only for hosts enrolled in [third-party endpoint protection systems](/solutions/security/endpoint-response-actions/third-party-response-actions.md).
+This response action is supported for:
+  - {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` [{{elastic-defend}}](/solutions/security/configure-elastic-defend.md) hosts and hosts enrolled in [third-party endpoint protection systems](/solutions/security/endpoint-response-actions/third-party-response-actions.md)
+  - {applies_to}`stack: ga 9.0-9.3` Hosts enrolled in third-party endpoint protection systems only
 ::::
 
 Run a script on a host. 
@@ -391,7 +398,7 @@ Example: `runscript --script="copy.sh" --inputParams="~/logs/log.txt /tmp/log.ba
 
 ### `scan` [_scan]
 
-Scan a specific file or directory on the host for malware. This uses the [malware protection settings](/solutions/security/configure-elastic-defend/configure-an-integration-policy-for-elastic-defend.md#malware-protection) (such as **Detect** or **Prevent** options, or enabling the blocklist) as configured in the host’s associated {{elastic-defend}} integration policy. Use these parameters:
+Scan a specific file or directory on the host for malware. This uses the [malware protection settings](/solutions/security/configure-elastic-defend/configure-an-integration-policy-for-elastic-defend.md#malware-protection) (such as the protection level and whether the blocklist is enabled) as configured in the host’s associated {{elastic-defend}} integration policy. Use these parameters:
 
 * `--path` : (Required) The absolute path to a file or directory to be recursively scanned.
 
