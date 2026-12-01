@@ -22,7 +22,7 @@ To access the Cloud UI in a web browser:
     Starting with ECE 3.7.0, the Cloud UI requires HTTPS on port 12443. Ensure this port is open in your network policies.
     :::
 
-    Secure access through the HTTPS protocol is available with the certificates {{ece}} generated during installation. Because they are signed by ECE's own CA, your browser shows a security warning. The generated certificates are intended to get you started: for production use, add [your own TLS/SSL certificates](../../security/secure-your-elastic-cloud-enterprise-installation/manage-security-certificates.md). If you are on AWS and can't access the Cloud UI, [check if the URL points to a private IP address](../../../troubleshoot/deployments/cloud-enterprise/common-issues.md#ece-aws-private-ip).
+    Secure access through the HTTPS protocol is available with the certificates {{ece}} generated during installation. Because {{ece}} signs them with its own CA, your browser shows a security warning. The generated certificates are intended to get you started: for production use, add [your own TLS/SSL certificates](../../security/secure-your-elastic-cloud-enterprise-installation/manage-security-certificates.md). If you are on AWS and can't access the Cloud UI, [check if the URL points to a private IP address](../../../troubleshoot/deployments/cloud-enterprise/common-issues.md#ece-aws-private-ip).
 
 2. Log in as user `admin` with the credentials provided.
 3. On your first login, agree to the software license agreement to continue. You can opt out of sharing some basic usage statistics with Elastic. [Here is what we collect.](statistics-collected-by-cloud-enterprise.md)
