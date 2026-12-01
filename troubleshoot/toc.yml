@@ -53,6 +53,8 @@ toc:
               - file: elasticsearch/diagnosing-invalid-repositories.md
           - file: elasticsearch/repeated-snapshot-failures.md
       - file: elasticsearch/troubleshooting-searches.md
+        children:
+          - file: elasticsearch/troubleshooting-search-relevance.md
       - file: elasticsearch/data-lifecycle.md
         children:
           - file: elasticsearch/start-ilm.md
@@ -112,6 +114,7 @@ toc:
       - file: kibana/maps.md
       - file: kibana/graph.md
       - file: kibana/discover-dashboards-no-data-screen.md
+      - file: kibana/discover-empty-fields.md
       - file: kibana/migration-failures.md
       - file: kibana/capturing-diagnostics.md
   - file: observability.md
@@ -141,6 +144,7 @@ toc:
           - file: observability/apm-agent-ruby/apm-ruby-agent.md
           - file: observability/apm-agent-rum-js/apm-real-user-monitoring-javascript-agent.md
       - file: observability/amazon-data-firehose.md
+      - file: observability/troubleshoot-opentelemetry-profiling.md
       - file: observability/troubleshoot-your-universal-profiling-agent-deployment.md
         children:
           - file: observability/troubleshoot-your-universal-profiling-agent-deployment/troubleshoot-universal-profiling-backend.md
@@ -149,6 +153,7 @@ toc:
           - file: observability/troubleshooting-infrastructure-monitoring/understanding-no-results-found-message.md
           - file: observability/troubleshooting-infrastructure-monitoring/kubernetes-pods-docker-containers-empty-otel.md
       - file: observability/troubleshoot-service-level-objectives-slos.md
+      - file: observability/search-capacity.md
   - file: security.md
     children:
       - file: security/detection-rules.md
@@ -181,6 +186,7 @@ toc:
               - file: ingest/opentelemetry/edot-sdks/nodejs/index.md
               - file: ingest/opentelemetry/edot-sdks/php/index.md
               - file: ingest/opentelemetry/edot-sdks/python/index.md
+              - file: ingest/opentelemetry/edot-sdks/react-native/index.md
               - file: ingest/opentelemetry/edot-sdks/enable-debug-logging.md
               - file: ingest/opentelemetry/edot-sdks/missing-app-telemetry.md
               - file: ingest/opentelemetry/edot-sdks/proxy.md
