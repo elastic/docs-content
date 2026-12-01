@@ -29,7 +29,7 @@ To complete this tutorial, you need a running {{es}} cluster with one of the fol
     - Enabled by default on {{ech}} and {{serverless-short}}.
     - [Available for self-managed clusters](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md).
     - On {{serverless-full}}, use an [{{es}} {{vectordb}} project](/solutions/vector-database.md) ([start a free 14-day trial](https://cloud.elastic.co/serverless-registration?onboarding_token=vector)).
-- **[{{ml}} nodes](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#ml-node-role):** Models hosted in your cluster.
+- **[{{ml-cap}} nodes](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#ml-node-role):** Models hosted in your cluster.
     - On {{serverless-full}}, this option requires an [{{es}} project](/solutions/elasticsearch-solution-project.md).
 - **Other [{{infer-cap}} API](/explore-analyze/elastic-inference/inference-api.md) services:** To use an external provider instead of EIS, create an {{infer}} endpoint first with the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put).
 
