@@ -34,6 +34,8 @@ To follow these steps, you need data that your query can turn into a location, s
 
 4. To preview the layer on the map, select **Search** or **Run query** (depending on your {{stack}} version) in the query editor. If the editor shows an error, refer to [](#maps-esql-layer-query) for what the query must return.
 
+   % TODO: Remove the next paragraph once https://github.com/elastic/kibana/issues/308519 is fixed, and check the fix version first.
+
    The layer uses the query that last ran. If you change the query and select **Add and continue** without running it again, the layer keeps the previous query.
 
 5. To choose which data the layer loads, keep or turn off the three switches that follow the query, such as **Dynamically filter for data in the visible map area**. Refer to [](#maps-esql-layer-narrow).
