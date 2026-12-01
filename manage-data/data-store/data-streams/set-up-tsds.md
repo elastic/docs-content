@@ -91,14 +91,14 @@ The structure of a {{tsds}} is defined by an index template. Create an index tem
 - **Data stream object:** The template must include `"data_stream": {}`.
 - **Time series mode:** Set `index.mode: time_series`.
 - **Field mappings:** Define at least one dimension field and typically one or more metric fields:
-    - **Dimensions:** To define a dimension, set `time_series_dimension` to `true`. For details, refer to [Dimensions](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-dimension). 
-        - To define dimensions dynamically, you can use a pass-through object. For details, refer to [Defining sub-fields as time series dimensions](elasticsearch://reference/elasticsearch/mapping-reference/passthrough.md#passthrough-dimensions).
-    - **Metrics:** To define a metric, use the `time_series_metric` mapping parameter. For details, refer to [Metrics](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-metric).
-    - **Timestamp** (optional): Define a `date` or `date_nanos` mapping for the `@timestamp` field. If you don't specify a mapping, {{es}} maps `@timestamp` as a `date` field with default options.
-    - {applies_to}`serverless: unavailable` {applies_to}`stack: ga` **Lifecycle management**: If you're using {{stack}}, define a lifecycle to enable automatic rollover and prevent indices from growing too large.
-        - Add a `lifecycle` object and specify `"enabled": true`. 
-        - If you created an ILM policy in [step 1](#tsds-ilm-policy), reference it in the settings with `index.lifecycle.name`.
-    - **Settings** (optional): Define any relevant index settings, such as [`index.number_of_replicas`](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#dynamic-index-number-of-replicas), for the data stream's backing indices.
+  - **Dimensions:** To define a dimension, set `time_series_dimension` to `true`. For details, refer to [Dimensions](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-dimension).
+    - To define dimensions dynamically, you can use a pass-through object. For details, refer to [Defining sub-fields as time series dimensions](elasticsearch://reference/elasticsearch/mapping-reference/passthrough.md#passthrough-dimensions).
+  - **Metrics:** To define a metric, use the `time_series_metric` mapping parameter. For details, refer to [Metrics](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-metric).
+  - **Timestamp** (optional): Define a `date` or `date_nanos` mapping for the `@timestamp` field. If you don't specify a mapping, {{es}} maps `@timestamp` as a `date` field with default options.
+- **Lifecycle management**: Define a lifecycle to manage retention and storage and to prevent indices from growing too large.
+  - {applies_to}`stack: ga 9.6+` If you omit a data stream lifecycle and an {{ilm-init}} policy, the [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md) rolls over and tail merges the stream. Configure an explicit data stream lifecycle for retention, downsampling, or frozen {{search-snaps}}.
+  - {applies_to}`serverless: ga` All data streams have a data stream lifecycle and you can update the configuration.
+- **Settings** (optional): Define any relevant index settings, such as [`index.number_of_replicas`](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#dynamic-index-number-of-replicas), for the data stream's backing indices.
 - **Priority:** Set the priority higher than `200` to avoid [collisions](/manage-data/data-store/templates.md#avoid-index-pattern-collisions) with built-in templates.
 
 **Example index template PUT request:**
@@ -147,12 +147,12 @@ PUT _index_template/my-weather-sensor-index-template
 }
 ```
 
-1. {{stack}} only
-2. {{stack}} only, enabled by default in {{serverless-short}}
+1. {applies_to}`stack: ga` If you created an {{ilm-init}} policy, reference it in the `index.lifecycle.name` setting.
+2. {applies_to}`serverless: ga`{applies_to}`stack: ga` Turn on lifecycle management. This setting applies to both data stream lifecycles and {{ilm-init}}.
 
 :::{important}
-:applies_to: stack: ga
-Without lifecycle management enabled, a {{tsds}} can grow into very large indices that never roll over. This can lead to performance issues. Always configure lifecycle management for {{stack}} production deployments.
+:applies_to: {"stack": "ga 9.0-9.5"}
+Without lifecycle management enabled, a {{tsds}} can grow into very large indices that never roll over. This can lead to performance issues. Always configure lifecycle management for production deployments.
 :::
 
 :::{dropdown} Component templates (optional)
