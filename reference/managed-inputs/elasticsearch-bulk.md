@@ -160,7 +160,7 @@ outputs:
 
 If your shipper uses the `index`, `update`, or `delete` action, switch to `create`. Refer to [Limitations](#limitations) for more information.
 
-To confirm your setup is working, check that your shipper reports successful (`2xx`) responses, with no authentication errors and no documents rejected with a `403` status. Then open **Discover** and verify that new documents are landing in your target data stream.
+To confirm your setup is working, check that your shipper reports `200` responses with `errors: false`, or with no items that report a `400`, `403`, or `503` status, and no authentication errors. Then open **Discover** and verify that new documents are landing in your target data stream.
 
 If documents don't appear, they might have failed during asynchronous indexing. These errors aren't reported in the bulk response, so use [Data Set Quality](/solutions/observability/data-set-quality-monitoring.md) to monitor and triage indexing issues. For more details, refer to [Indexing errors and the failure store](authentication-delivery-and-failure-handling.md#failure-store).
 
@@ -191,7 +191,7 @@ A group can contain a `403` item and a `503` item. The forbidden item stays `403
 
 {{product.elastic-agent}} drops a `403` item and logs a warning. {{product.logstash}} retries a `403` item until you change that behavior. Refer to the {{product.logstash}} example in [](#configure-your-shipper-and-send-data).
 
-Retry items with status `503`. A shipper that treats HTTP `200` as success for every document does not resend them. {{product.logstash}} retries an item `503`. When you enable the dead letter queue, {{product.logstash}} sends an item `400` there. Otherwise it drops the item.
+Retry items with status `503`. A shipper that treats HTTP `200` as success for every document doesn't resend them. {{product.logstash}} retries an item `503`. When you enable the dead letter queue, {{product.logstash}} sends an item `400` there. Otherwise it drops the item.
 
 One request can mix these results. The endpoint can accept the first group and fail a later group. The first group stays accepted. Its items stay `201`. The failed group returns item `503`.
 
