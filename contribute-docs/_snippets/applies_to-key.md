@@ -1,6 +1,6 @@
 `applies_to` accepts the following keys in this structure.
 
-* `cloud`: Applies to [Elastic Cloud](https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud), the layer for account, organization, authentication, and billing that is shared by {{ech}}, {{serverless-short}}, and deployments connected through Cloud Connect. Takes a lifecycle but no version, and has no subkeys.
+* `cloud`: Applies to the managed [Elastic Cloud](https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud) service.
 * `serverless`: Applies to [Elastic Cloud Serverless](https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud/serverless).
   * `security`: Applies to Serverless [security projects](https://www.elastic.co/docs/solutions/security/get-started#create-sec-serverless-project).
   * `elasticsearch`: Applies to Serverless [search projects](https://www.elastic.co/docs/solutions/search/serverless-elasticsearch-get-started).

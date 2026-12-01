@@ -28,7 +28,11 @@ The `applies_to` keys fall into four dimensions:
 | Deployment | `deployment` (with subkeys: `ece`, `eck`, `ech`, `self`), `serverless` |
 | Product | `product` (with subkeys, including those for APM agents, EDOT SDKs, and client libraries) |
 
-Use the primary dimension at the page level. `cloud` can share a block with `deployment` keys on pages that span both. `serverless` can appear in both the Stack/Serverless and Deployment dimensions. `cloud` takes a lifecycle but no version. [Learn more](/contribute-docs/how-to/cumulative-docs/guidelines.md#dimensions).
+Use one dimension at the page level.  `serverless` can appear in both the Stack/Serverless and Deployment dimensions. [Learn more](/contribute-docs/how-to/cumulative-docs/guidelines.md#dimensions).
+
+:::{note}
+In [limited circumstances](/contribute-docs/how-to/cumulative-docs/guidelines.md#pages-that-span-dimensions), pages that span dimensions can tag keys from more than one dimension.
+:::
 
 ## Key reference
 

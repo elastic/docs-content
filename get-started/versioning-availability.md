@@ -66,10 +66,10 @@ cloud: ga
 ```
 
 This means the feature is:
-* Available in {{ecloud}}, the layer for account, organization, authentication, and billing
+* Available in [{{ecloud}}](/deploy-manage/deploy/elastic-cloud.md)
 * Generally Available (GA)
 
-The Elastic Cloud badge applies to that layer only. It does not mean that a feature is available on every deployment type. The Cloud layer is unversioned, so the badge shows a lifecycle but no version.
+The Elastic Cloud badge marks features of {{ecloud}} itself, such as organization and billing settings. {{ecloud}} is unversioned, so the badge shows a lifecycle but no version.
 
 #### Elastic Cloud Enterprise example
 
