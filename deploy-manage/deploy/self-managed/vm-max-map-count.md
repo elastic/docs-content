@@ -98,6 +98,10 @@ If you installed {{es}} from an archive (`.tar.gz`), or on a system that doesn't
     ```
 ::::
 
+::::{tab-item} Docker
+Set `vm.max_map_count` on the host, not in the container. Refer to [Set `vm.max_map_count`](/deploy-manage/deploy/self-managed/install-elasticsearch-docker-prod.md#_set_vm_max_map_count).
+::::
+
 ::::::
 
 ## Check how many memory mappings {{es}} is using
