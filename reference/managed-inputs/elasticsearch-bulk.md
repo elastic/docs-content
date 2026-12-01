@@ -178,7 +178,7 @@ The Managed {{es}} _bulk endpoint doesn't accept a request as a single unit. It 
 
 ### Item results in an HTTP `200` response [bulk-item-results]
 
-The endpoint returns HTTP `200` when it can parse the request. It sets `errors` to `true` when any item failed. HTTP `200` does not make a client retry the request. Read each item.
+The endpoint returns HTTP `200` when it can parse the whole request, and sets `errors` to `true` if any item failed. Most clients treat HTTP `200` as success and don't retry the request, so check the status of each item.
 
 | Item status | `error.type` | Meaning |
 | --- | --- | --- |
@@ -187,13 +187,13 @@ The endpoint returns HTTP `200` when it can parse the request. It sets `errors` 
 | `403` | `security_exception` | The target isn't allowed. Refer to [Limitations](#limitations) for allowed targets. The document isn't enqueued, and the other documents in the request are still processed. The HTTP status stays `200` even if every document is `403`. |
 | `503` | `unavailable` | The document is valid and its target is allowed, but the endpoint failed to enqueue the group it belongs to. Retry this item. |
 
-A group can contain a `403` item and a `503` item. The forbidden item stays `403` when the allowed documents in that group cannot be enqueued. For allowed targets, refer to [Limitations](#limitations).
+A single response can mix `201`, `403`, and `503` items. Groups are enqueued independently: a group that fails to enqueue returns `503` for its items, while the other groups in the same request stay enqueued and their items stay `201`. A `403` item keeps that status even when the endpoint fails to enqueue the rest of its group. Retry only the `503` items. Resending the whole request duplicates the documents that the endpoint already enqueued.
 
-{{product.elastic-agent}} drops a `403` item and logs a warning. {{product.logstash}} retries a `403` item until you change that behavior. Refer to the {{product.logstash}} example in [](#configure-your-shipper-and-send-data).
+How your shipper handles failed items depends on the shipper:
 
-Retry items with status `503`. A shipper that treats HTTP `200` as success for every document doesn't resend them. {{product.logstash}} retries an item `503`. When you enable the dead letter queue, {{product.logstash}} sends an item `400` there. Otherwise it drops the item.
-
-One request can mix these results. The endpoint can accept the first group and fail a later group. The first group stays accepted. Its items stay `201`. The failed group returns item `503`.
+- **Status `503`:** Standalone {{product.elastic-agent}} retries the item up to `max_retries` (the default is `3`), then drops it. {{product.logstash}} retries the item until it succeeds. Configure any other shipper to retry these items. A shipper that treats HTTP `200` as success for every document doesn't resend them.
+- **Status `403`:** Standalone {{product.elastic-agent}} drops the document and logs the failure. {{product.logstash}} retries the document until you change that behavior. Refer to the {{product.logstash}} example in [](#configure-your-shipper-and-send-data).
+- **Status `400`:** Standalone {{product.elastic-agent}} drops the document and logs the failure. {{product.logstash}} sends the document to the dead letter queue when that queue is enabled, and drops it otherwise.
 
 ### Request errors [bulk-request-errors]
 
@@ -204,15 +204,15 @@ Some failures reject the whole HTTP request. The response body has no `items` li
 | A line is not valid JSON | `400` | `x_content_parse_exception` |
 | The action is not `create`, or the target is missing | `400` | `bad_request` |
 
-A group the endpoint already accepted stays accepted. The endpoint drops documents that are not yet in an accepted group. The HTTP status stays `400`. Some examples for different scenarios:
+A group the endpoint already enqueued stays enqueued. The endpoint drops documents that aren't yet in a complete group. The HTTP status stays `400`. The following examples show the result for different requests:
 
-| Body | Accepted documents | Response |
+| Body | Enqueued documents | Response |
 | --- | --- | --- |
-| Fewer than 256 valid documents, then a line that is not JSON | The endpoint accepts no documents | HTTP `400`. |
-| 256 valid documents, then a line that is not JSON | The endpoint keeps those 256 | HTTP `400`. The body has no `items` list. |
-| 257 valid documents, then a line that is not JSON | The endpoint keeps the first 256 and drops document 257 | HTTP `400`. A retry sends the first 256 again. |
+| Fewer than 256 documents, then a line that isn't JSON | The endpoint enqueues no documents | HTTP `400` |
+| 256 documents, then a line that isn't JSON | The endpoint keeps those 256 | HTTP `400` |
+| 257 documents, then a line that isn't JSON | The endpoint keeps the first 256 and drops document 257 | HTTP `400`. A retry sends the first 256 again. |
 
-Direct {{es}} also returns HTTP `400` with no `items` list for a line that is not JSON. On this endpoint, a full group of 256 can already be accepted before that error.
+Direct {{es}} also returns HTTP `400` with no `items` list for a line that isn't JSON. On this endpoint, a full group of 256 can already be enqueued before that error.
 
 :::{warning}
 A client that retries this HTTP `400` resends the whole request, and the endpoint stores the documents it already enqueued a second time. {{es}} bulk clients don't retry a `400`. {{product.logstash}} retries every HTTP status other than `200`, so it resends the request.
@@ -232,7 +232,7 @@ For how long undelivered data can stay in the buffer, and what happens to it aft
 
 Because indexing happens asynchronously, indexing failures such as mapping conflicts aren't reported in the bulk response, and the endpoint doesn't provide client-side visibility into them. To confirm your data was indexed, verify that documents landed in the destination data stream and use [Data Set Quality](/solutions/observability/data-set-quality-monitoring.md) to monitor indexing issues. For more detail on how indexing errors are handled, refer to [Indexing errors and the failure store](authentication-delivery-and-failure-handling.md#failure-store).
 
-Under load, the endpoint can respond with HTTP `429` or HTTP `503`. It can return those same statuses when it cannot accept more data. Retry these HTTP statuses with backoff. Queue data locally during the rejection. An enqueue failure inside a parsed `_bulk` request is an item `503` in an HTTP `200` response. Refer to [Delivery behavior](#delivery-behavior). For how rate limiting works and how it differs between {{serverless-full}} and {{ech}}, refer to [Managed inputs rate limiting](rate-limiting.md).
+Under load, or when the service can't accept more data, the endpoint can respond with `429 Too Many Requests` or `503 Service Unavailable`. Configure your shipper to retry these responses with backoff and to queue data locally during transient rejections. The endpoint can also report `503` for individual items inside an HTTP `200` response when it can't enqueue part of a request. Refer to [Delivery behavior](#delivery-behavior). For how rate limiting works and how it differs between {{serverless-full}} and {{ech}}, refer to [Managed inputs rate limiting](rate-limiting.md).
 
 ## Limitations [limitations]
 
