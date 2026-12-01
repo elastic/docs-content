@@ -19,14 +19,19 @@ This tutorial walks you through setting up semantic search using the [`semantic_
 - Ingest documents that are automatically chunked and converted to vector embeddings
 - Query your data using semantic search with both Query DSL and {{esql}}
 
-`semantic_text` is the recommended way to set up [semantic search](../semantic-search.md) in the {{stack}}. It handles chunking and {{infer}} at ingestion time with sensible defaults, so you don't need to configure embedding models manually or build {{infer}} ingest pipelines.
+`semantic_text` is the recommended way to set up semantic search in the {{stack}}. It handles chunking and {{infer}} at ingestion time with sensible defaults, so you don't need to configure embedding models manually or build {{infer}} ingest pipelines.
 
 ## Requirements [semantic-text-requirements]
 
-- A running {{es}} cluster:
-    - **Using [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md) (recommended):** Managed {{infer}}, enabled by default on {{ech}} and {{serverless-short}} and [available for self-managed clusters](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md). On {{serverless-full}}, use an [{{es}} {{vectordb}} project](/solutions/vector-database.md) (new users can [sign up for a free 14-day trial](https://cloud.elastic.co/serverless-registration?onboarding_token=vector)).
-    - **Using [{{ml}} nodes](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#ml-node-role):** Models hosted in your cluster. On {{serverless-full}}, this option requires an [{{es}} project](/solutions/elasticsearch-solution-project.md).
-- To use an external provider or another service supported by the [{{infer-cap}} API](/explore-analyze/elastic-inference/inference-api.md) instead of EIS, create an {{infer}} endpoint first with the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put).
+To complete this tutorial, you need a running {{es}} cluster with one of the following {{infer}} options:
+
+- **[Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md) (recommended):** Managed {{infer}}.
+    - Enabled by default on {{ech}} and {{serverless-short}}.
+    - [Available for self-managed clusters](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md).
+    - On {{serverless-full}}, use an [{{es}} {{vectordb}} project](/solutions/vector-database.md) ([start a free 14-day trial](https://cloud.elastic.co/serverless-registration?onboarding_token=vector)).
+- **[{{ml}} nodes](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#ml-node-role):** Models hosted in your cluster.
+    - On {{serverless-full}}, this option requires an [{{es}} project](/solutions/elasticsearch-solution-project.md).
+- **Other [{{infer-cap}} API](/explore-analyze/elastic-inference/inference-api.md) services:** To use an external provider instead of EIS, create an {{infer}} endpoint first with the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put).
 
 :::{tip}
 To run the `curl` examples in this tutorial, set the following environment variables:
