@@ -117,7 +117,7 @@ On the Streams Map, a destination whose credential is rejected shows a **Failure
 Pick a destination type and create it:
 
 * [Write to Elasticsearch in your project](destinations/elasticsearch.md#streams-es-destination-create): Write to the project you're in, and choose how data streams are named and what the destination is allowed to write to.
-* [Write to Elasticsearch in another project or deployment](destinations/remote-elasticsearch.md#streams-remote-es-create): Write to another Elastic Cloud deployment with an API key you supply.
+* [Write to Elasticsearch in another project or deployment](destinations/remote-elasticsearch.md#streams-remote-es-create): Write to another Elastic Cloud project or deployment with an API key you supply.
 * [Write to Amazon S3](destinations/s3.md#streams-s3-destination-create): Write newline-delimited JSON to a bucket you own.
 
 ## Related pages [streams-destinations-related]

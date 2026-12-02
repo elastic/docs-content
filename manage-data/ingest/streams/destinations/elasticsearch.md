@@ -100,7 +100,7 @@ The data streams a destination writes to are ordinary {{es}} data streams. Manag
 ## Related pages [streams-es-destination-related]
 
 * [Destinations](../destinations.md): Compare the destination types, manage destinations, and learn what happens to data a destination can't store.
-* [Remote Elasticsearch destination](remote-elasticsearch.md): Write to another Elastic Cloud deployment with an API key you supply.
+* [Remote Elasticsearch destination](remote-elasticsearch.md): Write to another Elastic Cloud project or deployment with an API key you supply.
 * [Amazon S3 destination](s3.md): Write newline-delimited JSON to a bucket you own instead of indexing it.
 * [Privileges and API keys](../security.md#streams-security-local): Learn what the destination's API key can do and why the **Admin** role is needed to create one.
 * [Monitor streams](../monitor-streams.md): Read the destination's rate, write duration, and index list on the Streams Map.
