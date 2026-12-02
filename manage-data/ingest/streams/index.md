@@ -2,10 +2,7 @@
 navigation_title: Streams
 description: Manage how data gets into Elastic. Ingest, process, and route data before it reaches Elasticsearch, or manage existing data streams as classic streams.
 applies_to:
-  serverless:
-    elasticsearch: preview
-    observability: ga
-    security: ga
+  serverless: ga
   stack: preview =9.1, ga 9.2+
 products:
   - id: kibana
@@ -20,7 +17,7 @@ Streams is the part of {{kib}} where you manage how data gets into Elastic and w
 
 Streams has two sets of capabilities. They differ in when they act on your data:
 
-* {applies_to}`serverless: preview` **Before data reaches {{es}}.** Keep your shippers as they are and point them at a source. Streams processes and routes the data on infrastructure that Elastic manages, then delivers it to {{es}}, to an Amazon S3 bucket you own, or to both. You build the whole path on the Streams Map.
+* **Before data reaches {{es}}.** Keep your shippers as they are and point them at a source. Streams processes and routes the data on infrastructure that Elastic manages, then delivers it to {{es}}, to an Amazon S3 bucket you own, or to both. You build the whole path on the Streams Map.
 * **After data reaches {{es}}.** You manage existing data streams in {{es}}. You parse and process their data with ingest pipelines, set retention, and check data quality. These are classic streams.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
@@ -75,7 +72,7 @@ Use this table to decide which side of Streams a task belongs to:
 :::{table}
 :widths: 3-5-4
 
-| Aspect | Before data reaches {{es}} (Streams Map) {applies_to}`serverless: preview` | After data reaches {{es}} (classic streams) |
+| Aspect | Before data reaches {{es}} (Streams Map) | After data reaches {{es}} (classic streams) |
 | --- | --- | --- |
 | What you work with | Sources, pipelines (lists of processors), routers, and destinations | Classic streams |
 | Processing runs in | OpenTelemetry Collectors that Elastic manages | {{es}} ingest pipelines, as data is indexed |
