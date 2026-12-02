@@ -45,7 +45,7 @@ TO-DO: Add link [minimal default lifecycle](/manage-data/lifecycle/data-stream/d
 
 The unmodified `metrics` policy only rolled the write index over.
 It did not delete or downsample data, so those actions are unchanged.
-Data stream lifecycle takes over rollover, and tail merging starts.
+The minimum data stream lifecycle takes over rollover and tail merging starts.
 
 ## Resolution
 
