@@ -213,7 +213,7 @@ Click an entity's name in the finding to open the entity details flyout. Review 
 ::::{tab-item} Discover with ES|QL queries
 :sync: esql
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` Query the entity store for the entities mentioned in the discovery. Replace the entity names with the actual hostnames or usernames from the finding, and `default` with your space ID:
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` Query the entity store for the entities mentioned in the discovery. Replace the entity names with the hostnames or usernames from the finding, and `default` with your space ID:
 
 ```esql
 FROM entities-latest-default
