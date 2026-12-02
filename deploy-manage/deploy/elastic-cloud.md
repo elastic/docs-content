@@ -29,10 +29,15 @@ For more details on the available sign up options and trial information, go to [
 
 Some of the unique benefits of {{ecloud}} include:
 
+**For your deployments and projects:**
+
 - Regular updates and improvements automatically deployed or made available.
 - Built-in security, including encryption at rest.
-- Central management of billing and licensing.
 - Built-in tools for monitoring and scaling your {{ecloud}} resources.
+
+**For your organization:**
+
+- Central management of billing and licensing.
 - Central management of users, roles, and authentication, including integration with SSO providers.
 
 For more information, refer to [](/deploy-manage/cloud-organization.md).
@@ -54,7 +59,7 @@ You can have multiple {{ech}} deployments and {{serverless-full}} projects in th
 | **Backups** | Projects automatically backed up by Elastic. | Your responsibility with Snapshot & Restore. |
 | **Data retention** | Editable on data streams. | Index Lifecycle Management. |
 
-For more information about the differences between {{ech}} and {{serverless-short}}, refer to [](deploy-manage/deploy/elastic-cloud/differences-from-other-elasticsearch-offerings.md).
+For more information about the differences between {{ech}} and {{serverless-short}}, refer to [](elastic-cloud/differences-from-other-elasticsearch-offerings.md).
 
 ## APIs
 

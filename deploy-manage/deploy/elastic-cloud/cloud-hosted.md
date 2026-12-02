@@ -17,7 +17,7 @@ products:
 
 It is also formerly known as {{es}} Service.
 
-{{ech}} allows you to manage one or more instances of the {{stack}} through **deployments**. These deployments are hosted on {{ecloud}}, through the cloud provider and regions of your choice. Deployments belong to an {{ecloud}} [organization](/deploy-manage/cloud-organization.md), where users, roles, and billing are managed.
+{{ech}} allows you to manage one or more instances of the {{stack}} through **deployments**. These deployments are hosted on [{{ecloud}}](/deploy-manage/deploy/elastic-cloud.md), through the cloud provider and regions of your choice. Deployments belong to an {{ecloud}} [organization](/deploy-manage/cloud-organization.md), where users, roles, and billing are managed.
 
 A **hosted deployment** helps you manage an {{es}} cluster and instances of other Elastic products, like {{kib}} or APM instances, in one place. Spin up, scale, upgrade, and delete your {{stack}} products without having to manage each one separately. In a deployment, everything works together.
 

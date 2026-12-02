@@ -13,7 +13,7 @@ products:
 
 An organization is the umbrella for a group of {{ecloud}} resources, users, and account settings. Every organization has a unique identifier.
 
-Organization-level features are distinct from the features inside of {{ecloud}} resources like deployments and projects. Settings at one level can affect the other. For example, the roles that you assign in your organization control what users can access in each deployment or project, or manage as a cloud connect service.
+Organization-level features are distinct from the features inside of {{ecloud}} resources like deployments and projects. Settings at one level can affect the other. For example, the roles that you assign in your organization control what users can access in each deployment or project, or manage as a cloud connected service.
 
 When you [sign up for {{ecloud}}](/deploy-manage/deploy/elastic-cloud/create-an-organization.md), you have the option to create a new organization. You also can be [added to an existing organization](/deploy-manage/users-roles/cloud-organization/manage-users.md#ec-invite-users).
 
