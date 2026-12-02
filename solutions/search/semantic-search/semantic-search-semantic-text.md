@@ -149,7 +149,7 @@ curl -X PUT "${ELASTICSEARCH_URL}/semantic-embeddings" \
 ```
 :::
 
-:::{note}
+:::{tip}
 For production environments, explicitly specify `inference_id` because the default endpoint can change across versions and deployments. Refer to [Potential issues when mixing embedding models across indices](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoint-considerations).
 :::
 
