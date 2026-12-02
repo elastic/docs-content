@@ -10,27 +10,29 @@ products:
 
 # How Streams works
 
-Data enters Streams at a source and lands in a destination. On the way, a pipeline can shape it and a router can branch it. A stream is any path from a source to a destination. The same model applies to logs, metrics, and traces, and to JSON documents sent with the {{es}} bulk API.
+Data enters Streams at a source and lands in a destination. On the way, a pipeline can shape it and a router can branch it. A stream is any path from a source to a destination, and you build it on the Streams Map, where each of these is a node. The same model applies to logs, metrics, and traces, and to JSON documents sent with the {{es}} bulk API.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
 
 | Component | What it is | Where it runs |
 | --- | --- | --- |
-| Source | The endpoint your shippers send to. Accepts OpenTelemetry Protocol (OTLP), Prometheus Remote Write, or {{es}} bulk requests, with its own API keys. | Your project's ingest host, managed by Elastic |
-| Pipeline | A sequence of processors that change records or drop them. | Elastic-managed OpenTelemetry Collectors |
-| Router | A list of routing rules with conditions that decide which destination a record goes to, and whether it's moved or copied. | Elastic-managed OpenTelemetry Collectors |
-| Destination | Where data lands and the credentials used to write it. | {{es}}, in the project you're in or in a remote Elastic Cloud deployment, or an Amazon S3 bucket you own |
+| [Source](../sources.md) | The endpoint your shippers send to. Accepts OpenTelemetry Protocol (OTLP), Prometheus Remote Write, or {{es}} bulk requests, with its own API keys. | Your project's ingest host, managed by Elastic |
+| [Pipeline](../process-data.md) | A sequence of processors that change records or drop them. | Elastic-managed OpenTelemetry Collectors |
+| [Router](../route-data.md) | A list of routing rules with conditions that decide which destination a record goes to, and whether it's moved or copied. | Elastic-managed OpenTelemetry Collectors |
+| [Destination](../destinations.md) | Where data lands and the credentials used to write it. | {{es}}, in the project you're in or in a remote Elastic Cloud deployment, or an Amazon S3 bucket you own |
 
 Everything between the source and the destination runs before the data reaches {{es}}. That's the point of the model. You can drop, reshape, and route records before they're indexed, and you can send them somewhere other than {{es}}.
 
+## The Streams Map [streams-how-map]
+
+The Streams Map is where you build streams. Every source, pipeline, router, and destination is a node, and the connections between them show where data goes. You add a pipeline or a router on a connection, on the path the data takes.
+
+Changes to connections and routers run only after you select **Save changes**, and changes to processors only after you select **Save and apply** in the **Processing** panel. The **Sources** and **Destinations** tabs next to the Map list the same sources and destinations as tables. Refer to [Streams Map](../streams-map.md).
+
 ## Sources [streams-how-sources]
 
-A source is how data enters Streams. Create a source for each kind of traffic you want to manage separately, choose its type and which signals it accepts, and point your shippers at it.
-
-A source is one of three types. An **OTLP endpoint** source accepts logs, metrics, and traces, a **Prometheus Remote Write** source accepts metrics, and a **Managed _bulk** source accepts JSON documents sent with the {{es}} bulk API. OpenTelemetry Collectors, Prometheus, and applications that build bulk requests keep sending in the format they use today. The processing and routing that you'd otherwise configure in each shipper, you configure once in Streams.
-
-Each source has its own API keys, which allow writing to that source and nothing else, and its own endpoint URLs that carry the source ID. Different shippers writing to the same source share everything downstream of it, so use separate sources for data that needs to be kept apart.
+A source is how data enters Streams. Create a source for each kind of traffic you want to manage separately, choose its type and which signals it accepts, and point your shippers at it. Each source has its own API keys, which allow writing to that source and nothing else, and its own endpoint URLs. Different shippers writing to the same source share everything downstream of it, so use separate sources for data that needs to be kept apart. Refer to [Ingest data through sources](../sources.md).
 
 ## Pipelines and processors [streams-how-pipelines]
 
@@ -46,31 +48,15 @@ A Streams pipeline isn't an {{es}} ingest pipeline. Both change records, but the
 | Language | OpenTelemetry Transformation Language (OTTL) | Ingest processors and Painless |
 | Data model | OTLP: resource, scope, and record | The {{es}} document |
 
-The two aren't exclusive. An ingest pipeline attached to a data stream still runs when Streams hands the record to {{es}}, after any processing on the Streams Map. Processing that must run inside {{es}}, such as the parsing in integration pipelines, stays there. Processing you add to a classic stream is an ingest pipeline and isn't shown on the Map.
+The two aren't exclusive. An ingest pipeline attached to a data stream still runs when Streams hands the record to {{es}}, after any processing on the Streams Map. Processing that must run inside {{es}}, such as the parsing in integration pipelines, stays there. Processing you add to a classic stream is an ingest pipeline and isn't shown on the Map. Refer to [Process data](../process-data.md) and [Processors](../processors/index.md).
 
 ## Routers and routing rules [streams-how-routers]
 
-A router holds an ordered list of rules. Each rule has an optional condition and a target, which is the destination or pipeline it's connected to on the Streams Map. Records are checked against the rules from top to bottom, and the first match decides where a record goes.
-
-A rule either moves matching records to its target, taking them off the main path, or copies them, so the same record continues to the next rule as well. A rule without a condition catches everything that hasn't matched yet. Records that match nothing are dropped, and the routing panel warns you when that can happen.
-
-Copy rules are how you store the same data in two places, for example the complete record in S3 and a filtered subset in {{es}}.
+A router holds an ordered list of rules. Each rule has an optional condition and a target, the destination or pipeline it's connected to on the Map. Records are checked from top to bottom, and the first match decides where a record goes. A rule either moves matching records to its target or copies them, so the same record continues to the next rule as well, which is how you store the same data in two places. A rule without a condition catches everything that hasn't matched yet, and records that match nothing are dropped. Refer to [Route data](../route-data.md).
 
 ## Destinations [streams-how-destinations]
 
-A destination is where data lands and the credentials used to write it.
-
-* A **Local Elasticsearch** destination writes to the project you're working in, with an API key that Streams creates and scopes to the destination's write patterns. Its writing mode, **Automatic** or **Fixed index per signal**, decides which data stream each record is written to, so one destination node on the Streams Map can stand for many data streams.
-* A **Remote Elasticsearch** destination writes to another Elastic Cloud deployment, with an endpoint and API key that you provide.
-* An **Amazon S3** destination writes newline-delimited JSON objects to a bucket you own, with an access key pair that you provide.
-
-Whatever a destination can't store is dropped, and a failing destination doesn't stop the rest of the stream. Refer to [Destinations](../destinations.md).
-
-## The Streams Map [streams-how-map]
-
-The Streams Map is where you build streams. Every source, pipeline, router, and destination is a node, and the connections between them show where data goes. You add a pipeline or a router on a connection, on the path the data takes.
-
-Changes to connections and routers run only after you select **Save changes**, and changes to processors only after you select **Save and apply** in the **Processing** panel. The **Sources** and **Destinations** tabs next to the Map list the same sources and destinations as tables. Refer to [Streams Map](../streams-map.md).
+A destination is where data lands and the credentials used to write it. A **Local Elasticsearch** destination writes to the project you're working in, with a key that Streams creates. A **Remote Elasticsearch** destination writes to another Elastic Cloud project or deployment, and an **Amazon S3** destination writes newline-delimited JSON to a bucket you own, both with credentials you provide. One {{es}} destination can write to many data streams. Whatever a destination can't store is dropped, and a failing destination doesn't stop the rest of the stream. Refer to [Write data to destinations](../destinations.md).
 
 ## What Elastic runs for you [streams-how-elastic-runs]
 
