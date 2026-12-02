@@ -74,88 +74,7 @@ To generate API keys, search for `API keys` in the [global search bar](/explore-
 
 ## Create the index mapping [semantic-text-index-mapping]
 
-Create a destination index with a [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field. This field stores the vector embeddings that the {{infer}} endpoint generates from your input text.
-
-You can run {{infer}} using either the [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md) or your own [{{ml}} nodes](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#ml-node-role). Choose one of the following options to create the index.
-
-### Option 1: Use Elastic {{infer-cap}} Service (recommended)
-
-Create the `semantic-embeddings` index using the default {{infer}} endpoint on EIS:
-
-::::{tab-set}
-:group: client
-
-:::{tab-item} Console
-:sync: console
-
-```console
-PUT semantic-embeddings
-{
-  "mappings": {
-    "properties": {
-      "content": { <1>
-        "type": "semantic_text" <2>
-      }
-    }
-  }
-}
-```
-
-1. The name of the field to contain the generated embeddings.
-2. The field to contain the embeddings is a `semantic_text` field. Because no `inference_id` is provided, the default {{infer}} endpoint is used.
-
-   {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` In this example, [`.jina-embeddings-v5-text-small`](/explore-analyze/elastic-inference/eis.md#jina-embeddings-v5-on-eis) is used, which is the default on {{ech}} and {{serverless-short}}.
-
-   The default varies by {{stack}} version and deployment type. For details, refer to [Use default endpoints](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints).
-
-:::
-
-:::{tab-item} curl
-:sync: curl
-
-```bash
-curl -X PUT "${ELASTICSEARCH_URL}/semantic-embeddings" \
-     -H "Content-Type: application/json" \
-     -H "Authorization: ApiKey ${API_KEY}" \
-     -d '{
-       "mappings": {
-         "properties": {
-           "content": { <1>
-             "type": "semantic_text" <2>
-           }
-         }
-       }
-     }'
-```
-
-1. The name of the field to contain the generated embeddings.
-2. The field to contain the embeddings is a `semantic_text` field. Because no `inference_id` is provided, the default {{infer}} endpoint is used.
-
-   {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` In this example, [`.jina-embeddings-v5-text-small`](/explore-analyze/elastic-inference/eis.md#jina-embeddings-v5-on-eis) is used, which is the default on {{ech}} and {{serverless-short}}.
-
-   The default varies by {{stack}} version and deployment type. For details, refer to [Use default endpoints](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints).
-
-:::
-
-::::
-
-:::{dropdown} Example response
-```console-result
-{
-  "acknowledged": true,
-  "shards_acknowledged": true,
-  "index": "semantic-embeddings"
-}
-```
-:::
-
-:::{tip}
-For production environments, explicitly specify `inference_id` because the default endpoint can change across versions and deployments. Refer to [Potential issues when mixing embedding models across indices](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoint-considerations).
-:::
-
-### Option 2: Use {{ml}} nodes
-
-Create the `semantic-embeddings` index by explicitly setting `inference_id` to `.elser-2-elasticsearch`, the preconfigured ELSER endpoint for {{ml}} nodes:
+Create the `semantic-embeddings` index with a [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field. This field stores the vector embeddings that the {{infer}} endpoint generates from your input text:
 
 ::::{tab-set}
 :group: client
@@ -170,7 +89,7 @@ PUT semantic-embeddings
     "properties": {
       "content": { <1>
         "type": "semantic_text", <2>
-        "inference_id": ".elser-2-elasticsearch" <3>
+        "inference_id": ".jina-embeddings-v5-text-small" <3>
       }
     }
   }
@@ -178,8 +97,8 @@ PUT semantic-embeddings
 ```
 
 1. The name of the field to contain the generated embeddings.
-2. The field to contain the embeddings is a `semantic_text` field.
-3. The `.elser-2-elasticsearch` preconfigured {{infer}} endpoint for the `elasticsearch` service. To use a different {{infer}} service, create an {{infer}} endpoint first with the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put) and specify it in `inference_id`.
+2. Configures `content` as a `semantic_text` field for automatic chunking and embedding generation.
+3. {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The {{infer}} endpoint ID. This example uses [`.jina-embeddings-v5-text-small`](/explore-analyze/elastic-inference/eis.md#jina-embeddings-v5-on-eis) on EIS; refer to [Choose an {{infer}} endpoint](#semantic-text-inference-endpoint) for other options.
 
 :::
 
@@ -195,7 +114,7 @@ curl -X PUT "${ELASTICSEARCH_URL}/semantic-embeddings" \
          "properties": {
            "content": { <1>
              "type": "semantic_text", <2>
-             "inference_id": ".elser-2-elasticsearch" <3>
+             "inference_id": ".jina-embeddings-v5-text-small" <3>
            }
          }
        }
@@ -203,8 +122,8 @@ curl -X PUT "${ELASTICSEARCH_URL}/semantic-embeddings" \
 ```
 
 1. The name of the field to contain the generated embeddings.
-2. The field to contain the embeddings is a `semantic_text` field.
-3. The `.elser-2-elasticsearch` preconfigured {{infer}} endpoint for the `elasticsearch` service. To use a different {{infer}} service, create an {{infer}} endpoint first with the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put) and specify it in `inference_id`.
+2. Configures `content` as a `semantic_text` field for automatic chunking and embedding generation.
+3. {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The {{infer}} endpoint ID. This example uses [`.jina-embeddings-v5-text-small`](/explore-analyze/elastic-inference/eis.md#jina-embeddings-v5-on-eis) on EIS; refer to [Choose an {{infer}} endpoint](#semantic-text-inference-endpoint) for other options.
 
 :::
 
@@ -219,6 +138,17 @@ curl -X PUT "${ELASTICSEARCH_URL}/semantic-embeddings" \
 }
 ```
 :::
+
+### Choose an {{infer}} endpoint [semantic-text-inference-endpoint]
+
+The example explicitly sets `inference_id` to `.jina-embeddings-v5-text-small` on EIS. Specifying `inference_id` is recommended for production because the [default {{infer}} endpoint](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints) can change across versions and deployments. Refer to [Potential issues when mixing embedding models across indices](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoint-considerations).
+
+To use a different endpoint, adjust `inference_id` for your setup:
+
+- Omit `inference_id` to use your deployment's default endpoint (`.jina-embeddings-v5-text-small` on {{ech}} 9.4+ and {{serverless-short}}).
+- For {{stack}} 9.3 on EIS, use `.elser-2-elastic`.
+- For {{ml}} nodes, use `.elser-2-elasticsearch` or `.multilingual-e5-small-elasticsearch`.
+- For external {{infer}} or custom models, create an endpoint with the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put) and use its ID here.
 
 ## Ingest data [semantic-text-load-data]
 
@@ -466,7 +396,7 @@ POST /_query?format=txt
 }
 ```
 
-1. Returns the relevance score of each document.
+1. Uses [`METADATA _score`](../esql-for-search.md#esql-for-search-scoring) to include the relevance score of each document.
 2. Uses the [match (`:`) operator](elasticsearch://reference/query-languages/esql/functions-operators/operators.md#esql-match-operator) to run semantic search on the `content` `semantic_text` field.
 3. Sorts by descending score so the most relevant results appear first.
 4. Limits the results to 1000 documents.
