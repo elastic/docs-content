@@ -70,7 +70,7 @@ You can add exceptions from several places in the UI:
     :screenshot:
     :::
 
-* **Alerts table**: Find **Alerts** in the navigation menu, go to the alert, click the **More Actions** menu {icon}`boxes_horizontal`, and select **Add rule exception**.
+* **Alerts table**: Find **Alerts** in the navigation menu, go to the alert, click the **More actions** menu ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version), and select **Add rule exception**.
 * **Alert details flyout**: Click **View details** on an alert, then click **Take action** → **Add rule exception**.
 * **Shared Exception Lists page**: Find **Shared exception lists** in the navigation menu, click **Create shared exception list** → **Create exception item**.
 

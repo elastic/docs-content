@@ -1,4 +1,5 @@
 ---
+description: Find out which prebuilt rules turn Elastic Defend detections into Elastic Security alerts, how those alerts get their names, and which fields identify the behavior rule behind an alert.
 mapped_pages:
   - https://www.elastic.co/guide/en/security/current/endpoint-protection-rules.html
   - https://www.elastic.co/guide/en/serverless/current/endpoint-protection-rules.html
