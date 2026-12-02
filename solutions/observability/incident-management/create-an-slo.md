@@ -67,7 +67,7 @@ When defining a Custom Query SLI, set the following fields:
 * **Index:** The data view or index pattern you want to base the SLI on. For example, `service-logs`.
 * **Timestamp field:** The timestamp field used by the index.
 * **Query filter:** A KQL filter to specify relevant criteria by which to filter the index documents.
-* **Good query:** The query yielding events that are considered good or successful. For example, `nested.field.response.latency <= 100 and nested.field.env : “production”`.
+* **Good query:** The query yielding events that are considered good or successful. For example, `nested.field.response.latency <= 100 and nested.field.env : “production”`. A condition on a field that the index doesn't have matches no events. If **Good query** depends on one, every event counts as bad, and the SLO drops to **Violated** with no error. Before you save the SLO, check that **SLI preview** shows the values you expect.
 * **Total query:** The query yielding all events to take into account for computing the SLI. For example, `nested.field.env : “production”`.
 * **Group by:** The field used to group the data based on the values of the specific field. For example, you could group by the `url.domain` field, which would create individual SLOs for each value of the selected field.
 
@@ -276,7 +276,7 @@ After setting your objectives, give your SLO a name, a short description, and ad
 
 ## SLO burn rate alert rule [slo-alert-checkbox]
 
-When you use the UI to create an SLO, a default SLO burn rate alert rule is created automatically. The burn rate rule will use the default configuration and no connector. You must configure a connector if you want to receive alerts for SLO breaches.
+When you create an SLO in the UI, {{kib}} also creates a default SLO burn rate rule. The rule uses the [default windows](/solutions/observability/incident-management/create-an-slo-burn-rate-rule.md#slo-burn-rate-default-windows) and has no connector. You must configure a connector if you want to receive alerts for SLO breaches.
 
 For more information about configuring the rule, see [Create an SLO burn rate rule](/solutions/observability/incident-management/create-an-slo-burn-rate-rule.md).
 
