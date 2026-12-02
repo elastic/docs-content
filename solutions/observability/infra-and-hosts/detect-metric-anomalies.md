@@ -78,7 +78,7 @@ After creating {{ml}} jobs, you cannot change the settings. You can recreate the
 
 The **Anomalies** table displays a list of each single metric {{anomaly-detect}} job for the specific host or Kubernetes pod. By default, anomaly jobs are sorted by time to show the most recent job.
 
-Along with each anomaly job and the node name, detected anomalies with a severity score equal to 50 or higher are listed. These scores represent a severity of "warning" or higher in the selected time period. The **summary** value represents the increase between the actual value and the expected ("typical") value of the metric in the anomaly record result.
+Along with each anomaly job and the node name, the table lists the anomalies in the selected time period. By default, it shows anomalies with a severity score of 50 or higher, which {{kib}} labels [major or critical](/explore-analyze/machine-learning/anomaly-detection/ml-ad-view-results.md#ml-ad-severity). To change this minimum, set **Minimum severity score** in the **Machine Learning** section of the [infrastructure settings](/solutions/observability/infra-and-hosts/configure-settings.md). The **summary** value represents the increase between the actual value and the expected ("typical") value of the metric in the anomaly record result.
 
 To drill down and analyze the metric anomaly, select **Actions** → **Open in Anomaly Explorer** to view the Anomaly Explorer. You can also select **Actions** → **Show in Inventory** to view the host or Kubernetes pods Inventory page, filtered by the specific metric.
 

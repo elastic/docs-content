@@ -123,6 +123,8 @@ If you are using {{ece}} or {{ech}}, `xpack.ml.max_model_memory_limit` is set to
 
 For each {{anomaly-job}}, you can optionally specify a dedicated index to store the {{anomaly-detect}} results. As {{anomaly-jobs}} may produce a large amount of results (for example, jobs with many time series, small bucket span, or with long running period), it is recommended to use a dedicated results index by choosing the **Use dedicated index** option in {{kib}} or specifying the `results_index_name` via the [Create {{anomaly-jobs}} API]({{es-apis}}operation/operation-ml-put-job).
 
+The name of a dedicated results index starts with `.ml-anomalies-custom-`, followed by the name you specify. Jobs without a dedicated index store their results in the shared index, whose name starts with `.ml-anomalies-shared`.
+
 ### {{dfeeds-cap}} [ml-ad-datafeeds]
 
 If you create {{anomaly-jobs}} in {{kib}}, you *must* use {{dfeeds}} to retrieve data from {{es}} for analysis. When you create an {{anomaly-job}}, you select a {{data-source}} and {{kib}} configures the {{dfeed}} for you under the covers.
@@ -311,9 +313,9 @@ For more information, see [Customizing detectors with custom rules](ml-configuri
 
 To ensure resilience in the event of a system failure, snapshots of the {{ml}} model for each {{anomaly-job}} are saved to an internal index within the {{es}} cluster. The amount of time necessary to save these snapshots is proportional to the size of the model in memory. By default, snapshots are captured approximately every 3 to 4 hours. You can change this interval (`background_persist_interval`) when you create or update a job.
 
-To reduce the number of snapshots consuming space on your cluster, at the end of each day, old snapshots are automatically deleted. The age of each snapshot is calculated relative to the timestamp of the most recent snapshot. By default, if there are snapshots over one day older than the newest snapshot, they are deleted except for the first snapshot each day. As well, all snapshots over ten days older than the newest snapshot are deleted. You can change these retention settings (`daily_model_snapshot_retention_after_days` and `model_snapshot_retention_days`) when you create or update a job. If you want to exempt a specific snapshot from this clean up, use {{kib}} or the [update model snapshots API]({{es-apis}}operation/operation-ml-update-model-snapshot) to set `retain` to `true`.
+To reduce the number of snapshots consuming space on your cluster, at the end of each day, old snapshots are automatically deleted. The age of each snapshot is calculated relative to the timestamp of the most recent snapshot. By default, if there are snapshots over one day older than the newest snapshot, they are deleted except for the first snapshot each day. As well, all snapshots over ten days older than the newest snapshot are deleted. You can change these retention settings (`daily_model_snapshot_retention_after_days` and `model_snapshot_retention_days`) when you create or update a job. If you want to exempt a specific snapshot from this clean up, edit the snapshot in {{kib}} and select **Retain snapshot during automatic snapshot cleanup process**. On {{stack}} deployments, you can also set `retain` to `true` with the [update model snapshots API]({{es-apis}}operation/operation-ml-update-model-snapshot).
 
-You can see the list of model snapshots for each job with the [get model snapshots API]({{es-apis}}operation/operation-ml-get-model-snapshots) or in the **Model snapshots** tab on the **Job Management** page in {{kib}}:
+You can see the list of model snapshots for each job in the **Model snapshots** tab on the **Job Management** page in {{kib}}, or on {{stack}} deployments with the [get model snapshots API]({{es-apis}}operation/operation-ml-get-model-snapshots):
 
 :::{image} /explore-analyze/images/machine-learning-ml-model-snapshots.png
 :alt: Example screenshot with a list of model snapshots
@@ -321,7 +323,7 @@ You can see the list of model snapshots for each job with the [get model snapsho
 :::
 
 ::::{tip}
-There are situations other than system failures where you might want to [revert]({{es-apis}}operation/operation-ml-revert-model-snapshot) to using a specific model snapshot. The {{ml-features}} react quickly to anomalous input and new behaviors in data. Highly anomalous input increases the variance in the models and {{ml}} analytics must determine whether it is a new step-change in behavior or a one-off event. In the case where you know this anomalous input is a one-off, it might be appropriate to reset the model state to a time before this event. For example, after a Black Friday sales day you might consider reverting to a saved snapshot. If you know about such events in advance, however, you can use [calendars and scheduled events](/explore-analyze/machine-learning/anomaly-detection/ml-ad-run-jobs.md#ml-ad-calendars) to avoid impacting your model.
+There are situations other than system failures where you might want to [revert](/explore-analyze/machine-learning/anomaly-detection/ml-reverting-model-snapshot.md) to using a specific model snapshot. The {{ml-features}} react quickly to anomalous input and new behaviors in data. Highly anomalous input increases the variance in the models and {{ml}} analytics must determine whether it is a new step-change in behavior or a one-off event. In the case where you know this anomalous input is a one-off, it might be appropriate to reset the model state to a time before this event. For example, after a Black Friday sales day you might consider reverting to a saved snapshot. If you know about such events in advance, however, you can use [calendars and scheduled events](/explore-analyze/machine-learning/anomaly-detection/ml-ad-run-jobs.md#ml-ad-calendars) to avoid impacting your model.
 ::::
 
 ## Close the job [ml-ad-close-job]

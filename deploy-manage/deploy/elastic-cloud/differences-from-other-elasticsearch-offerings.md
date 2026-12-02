@@ -241,6 +241,10 @@ Index management
 * Recovery and stats operations
 * Force merge operations
 
+Machine learning
+:   * {{anomaly-detect-cap}} results operations: Get buckets, get categories, get influencers, and get records. Get overall buckets is available.
+* All {{anomaly-detect}} model snapshot operations
+
 When attempting to use an unavailable API, you'll receive this error:
 
 ```json
