@@ -21,6 +21,8 @@ This tutorial walks you through setting up semantic search using the [`semantic_
 
 `semantic_text` is the recommended way to set up semantic search in the {{stack}}. It handles chunking and {{infer}} at ingestion time with sensible defaults, so you don't need to configure embedding models manually or build {{infer}} ingest pipelines.
 
+If you want to try full-text, semantic, and hybrid search together—or manage your own vector fields and ingest pipelines instead—refer to [Related pages](#semantic-text-further-examples).
+
 ## Requirements [semantic-text-requirements]
 
 To complete this tutorial, you need a running {{es}} cluster with one of the following {{infer}} options:
@@ -463,7 +465,9 @@ If you use a model other than [`.jina-embeddings-v5-text-small`](/explore-analyz
 
 :::
 
-## Related pages [semantic-text-further-examples]
+## Next steps [semantic-text-next-steps]
+
+To go deeper with `semantic_text`, configure custom chunking, or expand into hybrid search, explore these resources:
 
 - [Semantic text field type](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md): Overview of `semantic_text` and an extended mapping example.
     - [Set up and configure `semantic_text` fields](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md): Configure {{infer}} endpoints and learn about default endpoint considerations across versions.
@@ -473,3 +477,11 @@ If you use a model other than [`.jina-embeddings-v5-text-small`](/explore-analyz
 - [](../hybrid-semantic-text.md): Combine semantic search on `semantic_text` with lexical search on a `text` field.
 - [](../vector/vector-storage-for-semantic-search.md): Reduce memory usage and optimize search performance for dense vector embeddings, including quantization strategies such as [BBQ](elasticsearch://reference/elasticsearch/mapping-reference/bbq.md).
 - [](../vector/knn/troubleshoot-knn-search.md): Troubleshoot kNN searches that fail or return unexpected results. `semantic_text` stores embeddings internally, so a missing vector in `_source` does not mean indexing failed.
+
+## Related pages [semantic-text-further-examples]
+
+If you want a different starting point or semantic search workflow, refer to these pages:
+
+- [](../get-started/quickstarts.md): Tour full-text, semantic, and hybrid search together on a sample dataset.
+- [](../semantic-search.md): Compare all semantic search workflows in {{es}} (`semantic_text`, {{infer-cap}} API, and manual model deployment).
+- [](semantic-search-inference.md): Manage `dense_vector` or `sparse_vector` mappings and {{infer}} ingest pipelines directly with the {{infer-cap}} API.
