@@ -44,14 +44,7 @@ Where you can use each side depends on your project or deployment type:
 serverless: preview
 ```
 
-A stream is the path that data follows into Elastic, from a source to a destination. It's made of four kinds of building blocks:
-
-* A **source** is the endpoint your shippers send to. It accepts OpenTelemetry Protocol (OTLP), Prometheus Remote Write, or {{es}} bulk requests, so OpenTelemetry Collectors, Prometheus, and applications that send bulk requests keep sending in the format they use today.
-* A **pipeline** is a list of processors that change each record or drop it.
-* A **router** decides which destination a record goes to, and whether it's moved there or copied.
-* A **destination** is where the data is stored. It can be {{es}} in this project or in another {{ecloud}} deployment, or an Amazon S3 bucket you own.
-
-You build and edit streams on the **Streams Map**, where each building block is a node and the connections between them show where data goes. Pipelines and routers run in OpenTelemetry Collectors that Elastic operates, so there's nothing for you to install or scale, and the data is already processed by the time it reaches a destination.
+A stream is the path that data follows into Elastic, from a source that your shippers send to, through pipelines that process the records and routers that decide where they go, to a destination that stores them. You build the path on the **Streams Map**, and the processing and routing run in OpenTelemetry Collectors that Elastic operates, so there's nothing for you to install or scale.
 
 Processing and routing data before it reaches {{es}} lets you:
 
