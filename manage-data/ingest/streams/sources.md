@@ -1,5 +1,5 @@
 ---
-navigation_title: Sources
+navigation_title: Ingest data through sources
 description: Learn what a source is in Streams, which source types and signals exist, how endpoints and API keys are issued, and how to point a shipper at a source.
 applies_to:
   serverless: preview
@@ -10,7 +10,7 @@ products:
 
 # Ingest data through sources
 
-A source is how data enters Streams. It's an endpoint of a given type, with its own API keys, that your shippers send to. Everything connected downstream of a source on the Streams Map, the pipelines, routers, and destinations, applies to all the data that enters through it. Create a separate source for each kind of traffic you want to process or route differently.
+A source is how data enters Streams. It's an endpoint of a given type, with its own API keys, that your shippers send to. Everything connected downstream of a source on the Streams Map, the pipelines, routers, and destinations, applies to all the data that enters through it. Create a separate source for each kind of traffic you want to process or route differently. This page covers what every source type shares. Each type's page covers creating the source and configuring the shipper.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
@@ -47,15 +47,13 @@ For what a source key can and can't do, refer to [Privileges and API keys](secur
 
 You create a source from the **Source** button in the toolbar at the bottom of the [Streams Map](streams-map.md), or from **Add source** on the **Sources** tab, which opens the same dialog. You need the **Admin** role. Refer to [Privileges and API keys](security.md#streams-security-view-edit).
 
-The dialog asks for the **Source type**, which defaults to **Managed _bulk**, and a **Source name**, neither of which can be changed later, and for an OTLP endpoint source, the **Signals** it accepts. Streams saves the source when you select **Continue**, generates its API key, and shows the key once with the endpoint URLs and configuration snippets for common senders. The source then appears on the Map.
+The dialog asks for the **Source type**, which defaults to **Managed _bulk**, a **Source name**, and, for an OTLP endpoint source, the **Signals** it accepts. Streams saves the source when you select **Continue**, generates its API key, and shows the source on the Map.
 
 Before you send data, connect the source to a destination and select **Save changes**. A source that isn't connected to anything still accepts records, and nothing on the Map tells you they went nowhere. Don't count on them being discarded: during the preview, they can be delivered later, when you connect a destination.
 
-For the steps and the fields of each type, refer to [OTLP source](sources/otlp.md#streams-otlp-source-create), [Prometheus Remote Write source](sources/prometheus-remote-write.md#streams-prw-source-create), or [Managed _bulk source](sources/elasticsearch-bulk.md#streams-bulk-source-create).
-
 ## Manage sources [streams-sources-manage]
 
-The **Sources** tab in **Streams** lists every source as a row, with its **Name**, its **Type**, and the **Destinations** its data is sent to, or **Not connected** if it isn't connected to anything yet. Use the tab to find a source, inspect it, manage its API keys, or delete it:
+The **Sources** tab in **Streams** lists every source as a row. Use the tab to find a source, inspect it, manage its API keys, or delete it:
 
 * **Find a source**: Type in the search field to filter the list, or open **Type** and select one or more source types. Select the {icon}`refresh` **Refresh** icon to reload the list.
 * **See a source on the Map**: Select {icon}`waypoint` **Show on map** in its row. The [Streams Map](streams-map.md) opens with the search set to the source's name, so you see the source and everything connected to it.
@@ -73,11 +71,16 @@ Each row of the **Sources** table has these columns:
 | **Type** | **OTLP endpoint**, **Prometheus Remote Write**, or **Managed _bulk**. |
 | **Destinations** | The destinations the source's data reaches, through any pipelines and routers on the way, or **Not connected** if the source isn't connected to anything yet. |
 
+## Next steps [streams-sources-next]
+
+Pick a source type and create it:
+
+* [Ingest OpenTelemetry data with an OTLP source](sources/otlp.md#streams-otlp-source-create): Send OpenTelemetry logs, metrics, and traces from a collector, an SDK, or the Kubernetes Operator.
+* [Ingest metrics with a Prometheus Remote Write source](sources/prometheus-remote-write.md#streams-prw-source-create): Send metrics from Prometheus or Grafana Alloy.
+* [Ingest documents with a Managed _bulk source](sources/elasticsearch-bulk.md#streams-bulk-source-create): Send JSON documents with the {{es}} bulk API from a script or application.
+
 ## Related pages [streams-sources-related]
 
-* [OTLP source](sources/otlp.md): Send OpenTelemetry logs, metrics, and traces from a collector, an SDK, or the Kubernetes Operator.
-* [Prometheus Remote Write source](sources/prometheus-remote-write.md): Send metrics from Prometheus or Grafana Alloy.
-* [Managed _bulk source](sources/elasticsearch-bulk.md): Send JSON documents with the {{es}} bulk API from a script or application.
 * [Streams Map](streams-map.md): Connect a source to pipelines, routers, and destinations, and save the result.
 * [Privileges and API keys](security.md): Learn what a source key can do and how to rotate and revoke keys.
 * [Streams limitations](limitations.md#streams-limitations-sources): Check which shippers and protocols sources don't support.

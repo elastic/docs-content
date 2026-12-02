@@ -1,5 +1,5 @@
 ---
-navigation_title: Destinations
+navigation_title: Write data to destinations
 description: Learn what a destination is in Streams, which types exist, how their credentials are created or supplied, and what happens to data a destination can't store.
 applies_to:
   serverless: preview
@@ -10,7 +10,7 @@ products:
 
 # Write data to destinations
 
-A destination is where a stream ends. It's the place data is written to, together with the credentials used to write it. Every stream needs at least one. A record reaches a destination after it has passed through the pipelines and routers between the source and the destination, and the same record can reach several destinations when a router copies it.
+A destination is where a stream ends. It's the place data is written to, together with the credentials used to write it. Every stream needs at least one. A record reaches a destination after it has passed through the pipelines and routers between the source and the destination, and the same record can reach several destinations when a router copies it. Where a stream ends is also where you decide what's indexed and what's kept elsewhere, for example the complete record in an Amazon S3 bucket you control and only a subset in {{es}}.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
@@ -44,8 +44,6 @@ You create a destination from the **Destination** button in the toolbar at the b
 The dialog walks through where the data will live, the connection or storage fields of that type, how its documents are written for an {{es}} destination, and, under **Destination details**, a **Name** that can't be changed later and must be unique among the destinations that accept the same signals. Streams saves the destination when you select **Create destination**, and it appears on the Map with **No source** under its name.
 
 Connect a source, pipeline, or router to it and select **Save changes**. The node then shows your description, if you entered one, or what the destination writes to, and **Data not flowing in** until the first records arrive, then a rate and a write duration. Refer to [Monitor streams](monitor-streams.md).
-
-For the steps and the fields of each type, refer to [Local Elasticsearch destination](destinations/elasticsearch.md#streams-es-destination-create), [Remote Elasticsearch destination](destinations/remote-elasticsearch.md#streams-remote-es-create), or [Amazon S3 destination](destinations/s3.md#streams-s3-destination-create).
 
 ## Manage destinations [streams-destinations-manage]
 
@@ -114,11 +112,16 @@ A destination that can't store a record, because the target index is outside the
 
 On the Streams Map, a destination whose credential is rejected shows a **Failures** badge, and the destination's details chart every failed record for the time range you pick. Other causes, such as a mapping conflict in {{es}}, aren't shown on the node. To find out whether data is being stored, refer to [Delivery failures](monitor-streams.md#streams-monitor-failures) and [What isn't reported](monitor-streams.md#streams-monitor-not-reported). For what Streams doesn't guarantee, refer to [Streams limitations](limitations.md#streams-limitations-data).
 
+## Next steps [streams-destinations-next]
+
+Pick a destination type and create it:
+
+* [Write to Elasticsearch in your project](destinations/elasticsearch.md#streams-es-destination-create): Write to the project you're in, and choose how data streams are named and what the destination is allowed to write to.
+* [Write to Elasticsearch in another project or deployment](destinations/remote-elasticsearch.md#streams-remote-es-create): Write to another Elastic Cloud deployment with an API key you supply.
+* [Write to Amazon S3](destinations/s3.md#streams-s3-destination-create): Write newline-delimited JSON to a bucket you own.
+
 ## Related pages [streams-destinations-related]
 
-* [Local Elasticsearch destination](destinations/elasticsearch.md): Write to the project you're in, and choose how data streams are named and what the destination is allowed to write to.
-* [Remote Elasticsearch destination](destinations/remote-elasticsearch.md): Write to another Elastic Cloud deployment with an API key you supply.
-* [Amazon S3 destination](destinations/s3.md): Write newline-delimited JSON to a bucket you own.
 * [Streams Map](streams-map.md): Connect sources, pipelines, and routers to destinations, and save the result.
 * [Route data](route-data.md): Send different records to different destinations, or copy a record to more than one.
 * [Privileges and API keys](security.md#streams-security-destinations): Learn how destination credentials are created or stored and which role can create destinations.
