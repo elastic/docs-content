@@ -276,7 +276,7 @@ PUT _index_template/my-data-stream-test-template
 ```
 
 :::{note}
-These APIs do not change the [failure store lifecycle](/manage-data/data-store/data-streams/failure-store.md#manage-failure-store-lifecycle).
+These APIs don't change the [failure store lifecycle](/manage-data/data-store/data-streams/failure-store.md#manage-failure-store-lifecycle).
 :::
 
 You can use the [explain API]({{es-apis}}operation/operation-indices-explain-data-lifecycle) to get lifecycle information for each backing index.
