@@ -39,6 +39,7 @@ Here’s a list of integrations for various behavioral detection use cases:
 * [Lateral Movement Detection](https://docs.elastic.co/en/integrations/lmd)
 * [Living off the Land Attack Detection](https://docs.elastic.co/en/integrations/problemchild)
 * [Network Beaconing Identification](https://docs.elastic.co/en/integrations/beaconing)
+* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` [Privileged Access Detection](integration-docs://reference/pad.md)
 
 To learn more about {{ml}} jobs enabled by these integrations, refer to [](/reference/machine-learning/ootb-ml-jobs-siem.md).
 

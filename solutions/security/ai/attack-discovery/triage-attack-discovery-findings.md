@@ -213,7 +213,19 @@ Click an entity's name in the finding to open the entity details flyout. Review 
 ::::{tab-item} Discover with ES|QL queries
 :sync: esql
 
-Query the risk score index for the entities mentioned in the discovery. Replace the entity names with the actual hostnames or usernames from the finding:
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` Query the entity store for the entities mentioned in the discovery. Replace the entity names with the actual hostnames or usernames from the finding, and `default` with your space ID:
+
+```esql
+FROM entities-latest-default
+| WHERE (entity.type == "Host" AND host.name IN ("dc-prod-01", "ws-dev-12"))
+    OR user.name IN ("admin-jsmith", "svc-backup")
+| KEEP entity.type, entity.name, host.name, user.name,
+       entity.risk.calculated_level, entity.risk.calculated_score_norm
+```
+
+Each row is one entity with its latest risk level and score. User entities also store the `host.name` of the host they were seen on, so the query matches host names on host entities only.
+
+{applies_to}`stack: ga 9.1-9.3` Query the risk score index for the entities mentioned in the discovery. Replace the entity names with the actual hostnames or usernames from the finding:
 
 ```esql
 FROM risk-score.risk-score-latest-default

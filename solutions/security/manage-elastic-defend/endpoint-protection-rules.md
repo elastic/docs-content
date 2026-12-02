@@ -25,6 +25,8 @@ When endpoint protection rules are triggered, {{elastic-endpoint}} alerts are di
 * Malware Prevention Alert
 * Malware Detection Alert
 
+On a malicious behavior alert, `rule.name` and `rule.id` identify the {{elastic-endpoint}} behavior rule that detected the activity. Elastic publishes the logic of these behavior rules in the [`elastic/protections-artifacts`](https://github.com/elastic/protections-artifacts/tree/main/behavior/rules) repository. To identify the prebuilt rule that created the detection alert, use `kibana.alert.rule.uuid` or `kibana.alert.rule.rule_id`.
+
 
 ## Endpoint Security rule [endpoint-sec-rule]
 
