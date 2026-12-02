@@ -52,6 +52,12 @@ The API supports any panel type that has a defined schema:
 
 Panel types without a defined schema, such as Maps, aren't supported yet and return an error on write.
 
+When you read a dashboard that has such panels, the `GET` response leaves them out. It also leaves out any dashboard setting that fails validation, such as the time range or the tags, or resets it to its default. The `warnings` field of the response lists each panel and setting that the response left out or reset.
+
+Because `PUT` replaces the whole dashboard, sending a `GET` response back saves the dashboard without those panels and settings. Before you send it back, check its `warnings` field. If the field lists any panels, edit that dashboard in {{kib}} instead. If it lists only settings, set the values you want for them in the request body.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To get the panels and settings back after you sent such a response, restore the previous version from the dashboard's [version history](open-dashboard.md#restore-dashboard-version), if it has one.
+
 Dashboard requests are subject to [panel limits](arrange-panels.md#dashboard-panel-limits): up to 1,000 top-level items (panels and sections combined), 1,000 panels per section, and 100 pinned controls. The total number of panels, sections, and pinned controls across the dashboard also can't exceed 1,000. Requests that exceed these limits are rejected with a validation error.
 
 Refer to the [Dashboards API reference](https://www.elastic.co/docs/api/kibana/group/endpoint-dashboards) for the full request schema, panel types, and authentication requirements. For panel sizing and layout guidance when specifying grid coordinates by hand, refer to [Organize dashboard panels](arrange-panels.md#dashboard-grid-layout).
