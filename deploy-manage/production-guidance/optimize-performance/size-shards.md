@@ -142,7 +142,7 @@ Once a source index’s data is copied into its destination index, the source in
 See this [fixing shard sizes video](https://www.youtube.com/watch?v=sHyNYnwbYro) for an example troubleshooting walkthrough.
 
 
-### Master-eligible nodes should have at least 1GB of heap per 3000 indices [shard-count-recommendation]
+### Master-eligible nodes should have at least 1GiB of heap per 3000 indices [shard-count-recommendation]
 
 The number of indices a master node can manage is proportional to its heap size. The exact amount of heap memory needed for each index depends on various factors such as the size of the mapping and the number of shards per index.
 
@@ -161,6 +161,19 @@ You can use the [cat shards API]({{es-apis}}operation/operation-cat-shards) to c
 ```console
 GET _cat/shards?v=true
 ```
+
+
+### Data nodes and master-eligible nodes should have at least 1GiB of heap per 70 different snapshots retained for each index [snapshot-retention-recommendation]
+
+When {{es}} takes a snapshot of a shard, the node to which the primary is allocated holds in memory a record of every file in every existing snapshot of that shard. When deleting snapshots, the elected master node loads the same data shard-by-shard. The memory needed grows with the number of snapshots of this shard containing different data. Retaining an excessive number of different snapshots of the same shard can overload data nodes and the elected master during snapshot operations. As a general guideline, retain no more than 70 different snapshots per GiB of heap for each index in each snapshot repository.
+
+This guideline only counts _different_ snapshots of each index. Once you have stopped writing to an index after rollover, later snapshots will not be different from ones already taken and do not consume any significant extra heap space so do not count towards this limit. The limit applies to each index separately. It is common for most indices to remain unchanged between snapshots with only the newer ones experiencing changes to their contents.
+
+For example, with hourly snapshots, if your indices all roll over every 3 weeks or less then {{es}} will only take at most 3×7×24=504 different snapshots of each index. This applies even if you keep those indices in the cluster for a long time and include them in many more future snapshots, as long as their contents only change very occasionally after the first 504 snapshots. If your data and master-eligible nodes all have at least 504÷70=7.2GiB of heap, they will be able to manage 504 different snapshots per index.
+
+Be particularly careful with snapshot retention on long-lived indices that are subject to constant write traffic. If every snapshot captures different contents of such an index then every snapshot counts towards this limit. For example, if you have an index which changes constantly and you wish to retain a week's worth of hourly snapshots together with a year's worth of daily snapshots then your data and master-eligible nodes should all have at least (7×24+366)÷70=7.63GiB of heap.
+
+This rule defines a conservative guideline and not a hard limit. {{es}} does not enforce it, and it will not stop a node from running out of heap if you exceed it.
 
 
 ### Add enough nodes to stay within the cluster shard limits [shard-count-per-node-recommendation]
