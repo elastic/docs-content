@@ -98,26 +98,26 @@ $$$agent-builder-connector-discovery-skill$$$ `connector-discovery` {applies_to}
 $$$agent-builder-context-engine-skills$$$
 ### {{context-engine}}
 
-These skills help agents plan an AI index, configure its sources and automations, evaluate how well its KIs support questions, and retrieve KIs while answering them.
+These skills help agents plan an AI index, configure its sources and automations, evaluate how well its knowledge documents support questions, and retrieve knowledge documents while answering them.
 
 $$$agent-builder-analyze-and-improve-skill$$$ `analyze-and-improve` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
-:   Evaluates what an AI index should contain, selects a Knowledge Indicator (KI) generation strategy, and diagnoses gaps in existing KIs. It directs source and automation changes instead of editing generated KIs directly.
+:   Evaluates what an AI index should contain, selects a knowledge document generation strategy, and diagnoses gaps in existing knowledge documents. It directs source and automation changes instead of editing generated knowledge documents directly.
 
 $$$agent-builder-ai-index-sources-skill$$$ `ai-index-sources` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
 :   Selects and configures the {{es}} indices or connectors that supply an AI index. It can inspect mappings and sample data, build {{esql}} source queries, and distinguish a source coverage problem from an automation problem.
 
 $$$agent-builder-ai-index-automations-skill$$$ `ai-index-automations` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
-:   Reads, drafts, validates, and pilots the Elastic Workflows that generate and refresh KIs. It includes Workflow templates for common generation strategies.
+:   Reads, drafts, validates, and pilots the Elastic Workflows that generate and refresh knowledge documents. It includes Workflow templates for common generation strategies.
 
 $$$agent-builder-context-engine-signals-skill$$$ `context-engine-signals` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
-:   Examines retrieval signals to determine which KI retrievals succeeded, returned no useful context, or led an agent to query source data.
+:   Examines retrieval signals to determine which knowledge document retrievals succeeded, returned no useful context, or led an agent to query source data.
 
 $$$agent-builder-ki-retrieval-skill$$$ `ki-retrieval` {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental`
-:   Retrieves existing KIs from an AI index with keyword, semantic, or hybrid {{esql}} search. Use it at question-answering time rather than to generate KIs.
+:   Retrieves existing knowledge documents from an AI index with keyword, semantic, or hybrid {{esql}} search. Use it at question-answering time rather than to generate knowledge documents.
 
     When {{context-engine}} is enabled, this hidden skill is available automatically to any agent with at least one assigned AI index. It does not appear in the Skills library or on the agent's **Skills** tab. The retrieval tools become available when the agent loads the skill.
 
-For the relationship between these skills, AI indices, automations, and KIs, refer to [{{context-engine}} concepts](/explore-analyze/ai-features/context-engine/concepts.md).
+For the relationship between these skills, AI indices, automations, and knowledge documents, refer to [{{context-engine}} concepts](/explore-analyze/ai-features/context-engine/concepts.md).
 
 ### Cases
 
