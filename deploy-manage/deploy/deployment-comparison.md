@@ -13,6 +13,8 @@ products:
 
 This reference provides detailed comparisons of features and capabilities across Elastic's deployment options: [fully self-managed clusters](/deploy-manage/deploy/self-managed.md), [{{ece}}](/deploy-manage/deploy/cloud-enterprise.md) (ECE), [{{eck}}](/deploy-manage/deploy/cloud-on-k8s.md) (ECK), [{{ech}}](/deploy-manage/deploy/elastic-cloud/cloud-hosted.md) (ECH), and [{{serverless-full}}](/deploy-manage/deploy/elastic-cloud/serverless.md). For a high-level overview of deployment types and guidance on choosing between them, refer to the [Deploy and manage overview](../deploy.md).
 
+{{ech}} and {{serverless-short}} both run on [{{ecloud}}](/deploy-manage/deploy/elastic-cloud.md), which provides the organization, user management, and billing that they share. ECE, ECK, and self-managed clusters can use {{ecloud}} services through [Cloud Connect](/deploy-manage/cloud-connect.md).
+
 For more details about feature availability in {{serverless-short}}, refer to [](elastic-cloud/differences-from-other-elasticsearch-offerings.md#elasticsearch-differences-serverless-feature-categories).
 
 ## Security

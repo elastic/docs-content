@@ -11,9 +11,11 @@ products:
 
 # {{ecloud}} [intro]
 
-{{ecloud}} allows you to centrally manage [hosted deployments](elastic-cloud/cloud-hosted.md) of the {{stack}} and [serverless projects](elastic-cloud/serverless.md) for your Observability, Security, and Search use cases. 
+{{ecloud}} is Elastic's managed cloud service. When you sign up at [cloud.elastic.co](https://cloud.elastic.co/registration), you get an {{ecloud}} organization.
 
-These hosted deployments and serverless projects are hosted on {{ecloud}}, through the cloud provider and regions of your choice, and are tied to your organization account.
+From your organization, you can create [{{ech}} deployments](elastic-cloud/cloud-hosted.md) and [{{serverless-full}} projects](elastic-cloud/serverless.md) for your Observability, Security, and Search use cases. Elastic hosts and manages them for you on the cloud provider and region of your choice. You can also connect clusters that you run yourself to services that Elastic runs on {{ecloud}}, such as AutoOps, through [Cloud Connect](/deploy-manage/cloud-connect.md).
+
+{{ecloud}} is the layer that sits above all of these. Your users, authentication, and billing are managed once, in your organization, and apply to every deployment, project, and connected service.
 
 You can check the operational status of {{ecloud}} at any time from [status.elastic.co](https://status.elastic.co/). If you are on a FedRAMP High deployment, use the [FedRAMP High status page](https://ela.st/fedramphighstatus) instead. You must log in to view this page.
 
