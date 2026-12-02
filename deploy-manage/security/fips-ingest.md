@@ -117,8 +117,8 @@ This also limits the available `sasl.mechanism` values for Kafka connections, in
 * The [Add Cloud Metadata processor](beats://reference/auditbeat/add-cloud-metadata.md) does not support the Azure Virtual Machine provider.
 * The [File Integrity module](beats://reference/auditbeat/auditbeat-module-file_integrity.md) and the [System `process` dataset](beats://reference/auditbeat/auditbeat-dataset-system-process.md) do not support the `md5`, `sha1`, and `blake2b_*` values in `hash_types`, and the default value is `sha256` instead of `sha1`. If you configure an unsupported hash type, the module fails to start. `xxh64` is still allowed, but it is not a cryptographic hash.
 * The [File Integrity module](beats://reference/auditbeat/auditbeat-module-file_integrity.md) `file_parsers` setting does not populate the `import_hash`, `imphash`, `symhash`, and `go_import_hash` fields for ELF, Mach-O, and PE files. The other fields depend on the version:
-  * Starting in 9.5.8 and 9.6.0, all other fields are available.
-  * In 9.1–9.4 and 9.5.0–9.5.7, the `imports` and `go_imports` lists and their entropy fields (`imports_names_entropy`, `imports_names_var_entropy`, `go_imports_names_entropy`, and `go_imports_names_var_entropy`) are not available either. Only the `sections` fields and `go_stripped` are populated.
+  * {applies_to}`stack: ga 9.6+` All other fields are available.
+  * {applies_to}`stack: ga 9.1-9.5` Only the `sections` fields and `go_stripped` are populated. The `imports` and `go_imports` lists and their entropy fields (`imports_names_entropy`, `imports_names_var_entropy`, `go_imports_names_entropy`, and `go_imports_names_var_entropy`) are not available.
 * The [System `socket` dataset](beats://reference/auditbeat/auditbeat-dataset-system-socket.md) does not populate `network.community_id`.
 
 ### {{agent}} and {{fleet-server}} [ingest-limitations-agent]
