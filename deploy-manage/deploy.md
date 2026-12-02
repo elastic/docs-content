@@ -52,7 +52,7 @@ If you want to focus on using Elastic products rather than managing infrastructu
 - **{{serverless-full}}**: Zero operational overhead, automatic scaling and updates, latest features
 - **{{ech}}**: Balance of control and managed operations, choice of resources and regions
 
-Both of these options use [{{ecloud}}](/deploy-manage/deploy/elastic-cloud.md) as the orchestration platform. {{ecloud}} also provides the console, organization, user management, and billing that your hosted deployments and serverless projects share. It runs the [Cloud Connect](/deploy-manage/cloud-connect.md) services that self-hosted clusters can use.
+Both of these options use [{{ecloud}}](/deploy-manage/deploy/elastic-cloud.md) as the orchestration platform. In {{ecloud}}, your hosted deployments and serverless projects can belong to the same [organization](/deploy-manage/cloud-organization.md), where you centrally manage shared settings like user access, security, and billing.
 
 #### Self-hosted options
 
