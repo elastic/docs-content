@@ -88,6 +88,7 @@ Each line is one condition. Put them in the same block to drop a record that mat
 
 ## Related pages [streams-filter-related]
 
+* [Processors](index.md): See every processor you can add and the fields they share.
 * [Process data](../process-data.md): Learn how pipelines run and how to add and manage processors.
 * [Fields and conditions](../fields-and-conditions.md): Learn what each location means, how to refer to fields in OTTL, and how to write conditions.
 * [Route data](../route-data.md): Keep unwanted data by sending it to a cheaper destination instead of dropping it.

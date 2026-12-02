@@ -45,6 +45,7 @@ Promote an environment name that a shipper records on each log to the resource, 
 
 ## Related pages [streams-move-fields-related]
 
+* [Processors](index.md): See every processor you can add and the fields they share.
 * [Process data](../process-data.md): Learn how pipelines run and how to add and manage processors.
 * [Fields and conditions](../fields-and-conditions.md): Learn what each location means, how to refer to fields in OTTL, and how to write conditions.
 * [Rename fields](rename-fields.md): Change a field's name without moving it.

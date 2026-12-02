@@ -36,34 +36,14 @@ Both change records, but they run in different places and on different terms:
 
 The two aren't exclusive. An ingest pipeline attached to a data stream still runs when Streams hands the record to {{es}}, after any processing on the Streams Map. Processing that must run inside {{es}}, such as the parsing in integration pipelines, stays there. Processing you add to a classic stream is an ingest pipeline and isn't shown on the Map.
 
-## Available processors [streams-process-available]
-
-The list in the **Processing** panel comes from the Streams backend, so it can change without a {{kib}} release. It currently includes:
-
-* [Add fields](processors/add-fields.md): add named fields to a record's body, resource, scope, attributes, or metadata, with a fixed value or an OTTL expression, optionally when a condition holds.
-* [Delete fields](processors/delete-fields.md): remove named fields from a location.
-* [Filter](processors/filter.md): drop records that match an OTTL condition.
-* [Move fields](processors/move-fields.md): move a field from one location to another, with the same or a new name.
-* [Rename fields](processors/rename-fields.md): give a field a new name in the same location.
-* [Set](processors/set.md): write to any field by its OTTL path, including fields of the record itself such as a log's severity or a span's name.
-* [Transform](processors/transform.md): run OTTL statements of your choice, for anything the other processors don't cover.
-
-Each processor in the **Processor** list carries a status badge from the backend unless it's stable. During the private preview, every processor is **Experimental**: new and still evolving, supported on a best-effort basis, and subject to change. Hover over the badge to read what a status means.
-
-There are no parsing processors, such as Grok, Dissect, or JSON, and no enrichment processors, such as GeoIP. Refer to [Streams limitations](limitations.md#streams-limitations-processing).
-
-Every processor except Filter and Transform takes an optional **Condition**, an OTTL condition that must hold for the processor to act on a record. Without one, the processor acts on every record of the selected signals. To learn what each **Location** means, how to refer to fields, and how to write conditions, refer to [Fields and conditions](fields-and-conditions.md).
-
-If the list is empty, or the panel says it can't edit the processing, refer to [Troubleshooting](troubleshooting.md#streams-troubleshoot-processor-list).
-
 ## Add a pipeline and a processor [streams-process-add]
 
 To add a pipeline, you need the **Admin** role.
 
 1. On the Streams Map, hover over the connection where the processing should run, select the {icon}`plus_circle` plus icon that appears on it, then select **Add processing**. A pipeline node appears on the connection and the **Processing** panel opens.
-1. Select **Add processor**, then pick a processor from the **Processor** list.
+1. Select **Add processor**, then pick a processor from the **Processor** list. For what each processor does and the fields its form has, refer to [Processors](processors/index.md).
 1. Under **Signals**, choose which of **Logs**, **Metrics**, **Traces**, and **Documents** the processor applies to. Only the signals the pipeline carries are offered. A processor that doesn't support a signal can't be applied to it. When the pipeline carries a single signal, there's no **Signals** field, and the processor applies to that signal.
-1. Configure the processor and select **Create**. The settings differ per processor and are described on the pages listed under [Available processors](#streams-process-available). The processor appears as a card with a one-line summary of its configuration and a badge for each signal it applies to, with the Documents signal shown as **Docs**. Hover over the summary to read it in full when it's cut short.
+1. Configure the processor and select **Create**. The settings differ per processor and are described on each processor's page under [Processors](processors/index.md). The processor appears as a card with a one-line summary of its configuration and a badge for each signal it applies to, with the Documents signal shown as **Docs**. Hover over the summary to read it in full when it's cut short.
 1. Select **Save and apply**. It stays disabled while a processor form is open, with the hint **Create, update or cancel the processor you are editing first.**
 
 When you create a processor, Streams checks its configuration against the backend first. A processor with errors can't be created, and one with warnings asks you to **Continue anyway**. If the backend can't be reached, the processor is created unchecked and the panel says **Some processors could not be checked**.
@@ -91,6 +71,7 @@ If you select **Cancel**, close the panel with the {icon}`cross` icon, or select
 
 ## Related pages [streams-process-related]
 
+* [Processors](processors/index.md): See every processor you can add, what each one does, and the fields they share.
 * [Route data](route-data.md): Add a router to send records to different destinations by condition, or to copy them to more than one.
 * [Fields and conditions](fields-and-conditions.md): Learn what each location means, how to refer to fields in OTTL, and how to write conditions.
 * [Work with the Streams Map](streams-map.md): Learn how to read the Map, add nodes on connections, connect them, and save your changes.

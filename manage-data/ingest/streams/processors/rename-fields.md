@@ -45,6 +45,7 @@ Align a shipper's attribute names with OpenTelemetry semantic conventions:
 
 ## Related pages [streams-rename-fields-related]
 
+* [Processors](index.md): See every processor you can add and the fields they share.
 * [Process data](../process-data.md): Learn how pipelines run and how to add and manage processors.
 * [Fields and conditions](../fields-and-conditions.md): Learn what each location means, how to refer to fields in OTTL, and how to write conditions.
 * [Add fields](add-fields.md) and [Set](set.md): Write new fields or new values instead of renaming existing fields.

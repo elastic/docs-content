@@ -152,6 +152,8 @@ toc:
               - file: ingest/streams/destinations/remote-elasticsearch.md
               - file: ingest/streams/destinations/s3.md
           - file: ingest/streams/process-data.md
+          - file: ingest/streams/route-data.md
+          - file: ingest/streams/processors/index.md
             children:
               - file: ingest/streams/processors/add-fields.md
               - file: ingest/streams/processors/delete-fields.md
@@ -160,7 +162,6 @@ toc:
               - file: ingest/streams/processors/rename-fields.md
               - file: ingest/streams/processors/set.md
               - file: ingest/streams/processors/transform.md
-          - file: ingest/streams/route-data.md
           - file: ingest/streams/fields-and-conditions.md
           - file: ingest/streams/monitor-streams.md
           - file: ingest/streams/security.md
