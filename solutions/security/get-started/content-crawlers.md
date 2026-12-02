@@ -1,7 +1,7 @@
 ---
 applies_to:
-  stack: 
-  serverless:
+  stack: ga
+  serverless: ga
 products:
   - id: security
   - id: elasticsearch
