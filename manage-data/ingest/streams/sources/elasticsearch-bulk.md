@@ -64,7 +64,7 @@ The source supports only part of the bulk API. Requests and documents must follo
 * **Actions**: only `create`. Requests that use `index`, `update`, or `delete` are rejected with `400 Bad Request`, and nothing in the request is accepted.
 * **Index names**: each document's `_index`, or the `<target>` in the path for documents without one, must start with `logs-`, `metrics-`, or `traces-`. A document with another index name gets a `403` status in its response item, while the rest of the request is accepted and the response is `200 OK`. Check `errors` and the status of each item.
 * **Requests**: `POST` bulk requests only. The source has no `GET` routes.
-* **Shippers**: The Logstash {{es}} output checks the server with a `GET` request before sending and fails at that check, so it can't send to a source, and shippers that check the server the same way, such as Beats and standalone {{agent}}, are expected to fail there too. Fleet-managed {{agent}} can't be pointed at a source either. Those shippers can keep using the project's existing managed `_bulk` endpoint, whose data isn't processed or routed by Streams. Refer to [Ingest data with the Managed {{es}} _bulk endpoint](opentelemetry://reference/managed-inputs/elasticsearch-bulk.md).
+* **Shippers**: The Logstash {{es}} output checks the server with a `GET` request before sending and fails at that check, so it can't send to a source, and shippers that check the server the same way, such as Beats and standalone {{agent}}, are expected to fail there too. Fleet-managed {{agent}} can't be pointed at a source either. Those shippers can keep using the project's existing managed `_bulk` endpoint, whose data isn't processed or routed by Streams. Refer to [Ingest data with the Managed {{es}} _bulk endpoint](/reference/managed-inputs/elasticsearch-bulk.md).
 * **Responses**: the response echoes the `_index` you requested, even when a destination in Fixed mode writes the document somewhere else.
 * **Unmatched documents**: a document that matches no routing rule on the Streams Map is dropped. Refer to [Route data](../route-data.md).
 
@@ -87,5 +87,5 @@ How a destination handles documents depends on its type:
 * [Sources](../sources.md): Compare the source types and manage sources and their API keys.
 * [OTLP source](otlp.md): Send OpenTelemetry logs, metrics, and traces instead of bulk documents.
 * [Prometheus Remote Write source](prometheus-remote-write.md): Send Prometheus metrics instead of bulk documents.
-* [Ingest data with the Managed {{es}} _bulk endpoint](opentelemetry://reference/managed-inputs/elasticsearch-bulk.md): Learn about the project's shared bulk endpoint, which Logstash, Beats, and standalone {{agent}} can use.
+* [Ingest data with the Managed {{es}} _bulk endpoint](/reference/managed-inputs/elasticsearch-bulk.md): Learn about the project's shared bulk endpoint, which Logstash, Beats, and standalone {{agent}} can use.
 * [Troubleshoot Streams](../troubleshooting.md): Find out what a `401` or `403` response from a source endpoint means.

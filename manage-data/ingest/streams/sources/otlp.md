@@ -15,7 +15,7 @@ An **OTLP endpoint** source accepts OpenTelemetry Protocol (OTLP) data over HTTP
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
 
-An OTLP source is different from your project's [{{motlp}}](opentelemetry://reference/managed-inputs/managed-otlp-endpoint.md). The {{motlp}} is a single shared endpoint that writes straight to {{es}}, and the data sent to it doesn't appear on the Streams Map. An OTLP source has its own URL and API keys, and its data goes through the pipelines, routers, and destinations you connect to it on the Map.
+An OTLP source is different from your project's [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md). The {{motlp}} is a single shared endpoint that writes straight to {{es}}, and the data sent to it doesn't appear on the Streams Map. An OTLP source has its own URL and API keys, and its data goes through the pipelines, routers, and destinations you connect to it on the Map.
 
 ## Before you begin [streams-otlp-source-prereqs]
 
@@ -102,5 +102,5 @@ Processors in a pipeline see the OTLP data model, which has resource attributes,
 * [Build your first stream](../get-started/build-your-first-stream.md): Follow an end-to-end walkthrough that sends OTLP logs to an {{es}} destination.
 * [Prometheus Remote Write source](prometheus-remote-write.md): Send Prometheus metrics instead of OTLP.
 * [Managed _bulk source](elasticsearch-bulk.md): Send JSON documents with the {{es}} bulk API instead of OTLP.
-* [{{motlp}}](opentelemetry://reference/managed-inputs/managed-otlp-endpoint.md): Learn about the project's shared OTLP endpoint and OTLP client configuration in detail.
+* [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md): Learn about the project's shared OTLP endpoint and OTLP client configuration in detail.
 * [Troubleshoot Streams](../troubleshooting.md): Fix `404`, `401`, and `403` responses and gRPC connection failures.

@@ -15,7 +15,7 @@ A **Prometheus Remote Write** source accepts metrics from a Prometheus server, G
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
 
-A Prometheus Remote Write source is different from your project's shared [Managed Prometheus Remote Write endpoint](opentelemetry://reference/managed-inputs/prometheus-remote-write.md), which writes straight to {{es}}. The source has its own URL and API keys, and its data goes through whatever you connect to it on the Streams Map.
+A Prometheus Remote Write source is different from your project's shared [Managed Prometheus Remote Write endpoint](/reference/managed-inputs/prometheus-remote-write.md), which writes straight to {{es}}. The source has its own URL and API keys, and its data goes through whatever you connect to it on the Streams Map.
 
 ## Before you begin [streams-prw-source-prereqs]
 
@@ -83,5 +83,5 @@ Because the metrics are stored as OpenTelemetry metrics, they don't have the sam
 * [Sources](../sources.md): Compare the source types and manage sources and their API keys.
 * [OTLP source](otlp.md): Send OpenTelemetry logs, metrics, and traces instead of Prometheus metrics.
 * [Managed _bulk source](elasticsearch-bulk.md): Send JSON documents with the {{es}} bulk API instead.
-* [Managed Prometheus Remote Write endpoint](opentelemetry://reference/managed-inputs/prometheus-remote-write.md): Learn about the project's shared Prometheus endpoint, which writes straight to {{es}}.
+* [Managed Prometheus Remote Write endpoint](/reference/managed-inputs/prometheus-remote-write.md): Learn about the project's shared Prometheus endpoint, which writes straight to {{es}}.
 * [Troubleshoot Streams](../troubleshooting.md): Fix `404`, `401`, and `403` responses from a source endpoint.
