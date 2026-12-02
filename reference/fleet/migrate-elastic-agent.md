@@ -182,7 +182,7 @@ To reset the {{ecloud}} {{agent}} policy:
 
 
 ::::{note}
-After running the command, a warning message typically appears in {{fleet}} indicating that {{fleet-server}} is not healthy. As well, the {{agent}} associated with the {{ecloud}} agent policy might disappear from the list of agents. To remedy this, restart {{integrations-server}}:
+After you run the command, {{fleet}} typically shows a warning that {{fleet-server}} is not healthy, and the {{agent}} associated with the {{ecloud}} agent policy might disappear from the list of agents. To fix this, restart {{integrations-server}}:
 
 1. From the {{kib}} menu, select **Manage this deployment**.
 2. In the deployment menu, select **Integrations Server**.
