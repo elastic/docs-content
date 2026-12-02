@@ -12,13 +12,13 @@ products:
 
 After you upgrade, new backing indices of a {{tsds}} ({{tsds-init}}) that still uses the deprecated `metrics` [{{ilm}}](/manage-data/lifecycle/index-lifecycle-management.md) ({{ilm-init}}) policy stop being managed by {{ilm-init}}.
 The policy stays attached, but [data stream lifecycle](/manage-data/lifecycle/data-stream.md) manages those new indices instead.
-This applies only to the deprecated `metrics` policy, not to the current `metrics@lifecycle` policy.
+This applies only to the deprecated `metrics` and only when it has not been modified.
 Use this page to confirm that is what happened and, if you want {{ilm-init}} to keep managing the indices, put them back under {{ilm-init}}.
 
 ## Symptoms
 
 - The deprecated `metrics` {{ilm-init}} policy is still attached to the data stream or its backing indices but the [{{ilm-init}} explain API]({{es-apis}}operation/operation-ilm-explain-lifecycle) does not show {{ilm-init}} managing a new backing index.
-- The [explain data stream lifecycle API]({{es-apis}}operation/operation-indices-explain-data-lifecycle) shows data stream lifecycle or the minimum lifecycle managing that index.
+- The [explain data stream lifecycle API]({{es-apis}}operation/operation-indices-explain-data-lifecycle) shows data stream lifecycle managing that index, using either the minimum lifecycle or the configured one if defined.
 - Older backing indices remain managed by {{ilm-init}}.
 
 <!--
@@ -30,7 +30,7 @@ TO-DO: Add link to [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-de
 {{es}} defaults [`index.lifecycle.prefer_ilm`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#index-lifecycle-prefer-ilm) to `false` on a new backing index only when all the following are true:
 
 - The index is a backing index of a {{tsds-init}}. Other data streams and standalone indices are not affected.
-- The template resolves [`index.lifecycle.name`](elasticsearch://reference/elasticsearch/configuration-reference/index-lifecycle-management-settings.md#index-lifecycle-name) to the deprecated policy named `metrics`. Streams that use `metrics@lifecycle` are not affected.
+- The template resolves [`index.lifecycle.name`](elasticsearch://reference/elasticsearch/configuration-reference/index-lifecycle-management-settings.md#index-lifecycle-name) to the deprecated policy named `metrics`. 
 - That policy is still the pre-installed one: version 1, `managed: true`, and a single hot phase whose only action is rollover at 50GB or 30 days. A custom policy, a modified `metrics` policy, or any later policy version stays under {{ilm-init}}.
 - Nothing in the index template, the data stream settings, or the create index request sets [`index.lifecycle.prefer_ilm`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#index-lifecycle-prefer-ilm). An explicit value always takes precedence.
 - The [`data_streams.lifecycle.prefer_by_default.metrics_enabled`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#data-streams-lifecycle-prefer-by-default-metrics-enabled) cluster setting is `true`.
@@ -38,7 +38,7 @@ TO-DO: Add link to [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-de
 Existing backing indices stay under {{ilm-init}}.
 The switch happens the next time {{es}} creates a backing index, which is the next rollover after the upgrade.
 If the data stream already has its own data stream lifecycle, that lifecycle manages the new index.
-If it doesn't, the minimal default lifecycle does.
+If it doesn't, the minimum lifecycle does.
 <!--
 TO-DO: Add link [minimal default lifecycle](/manage-data/lifecycle/data-stream/dlm-default-lifecycle.md)
 -->
