@@ -110,7 +110,12 @@ A source is identified by its URL path, which gRPC requests don't carry. Sources
 
 **Cause**
 
-The destination refuses the records because of the credential. **Authentication** means the credential isn't recognized: the API key was invalidated or expired, or the AWS access key doesn't exist or its secret is wrong. **Authorization** means it's recognized but not allowed to write where the records are headed: the key lacks `create_doc` or `auto_configure` on the target data stream, the record targets an index outside a Local Elasticsearch destination's write patterns, or the bucket policy denies `s3:PutObject`. Refer to [Delivery failures](monitor-streams.md#streams-monitor-failures).
+The destination refuses the records because of the credential. The class tells you why:
+
+* **Authentication** means the credential isn't recognized: the API key was invalidated or expired, or the AWS access key doesn't exist or its secret is wrong.
+* **Authorization** means it's recognized but not allowed to write where the records are headed: the key lacks `create_doc` or `auto_configure` on the target data stream, the record targets an index outside a Local Elasticsearch destination's write patterns, or the bucket policy denies `s3:PutObject`.
+
+Refer to [Delivery failures](monitor-streams.md#streams-monitor-failures).
 
 **Resolution**
 
@@ -171,7 +176,12 @@ A copy rule without a condition was added above the **Default** rule. The panel 
 
 **Cause**
 
-The state counts the records that reached the destination in the last 15 minutes, including records that {{es}} rejected. **Data not flowing in** after a rate means that nothing has reached the destination for 15 minutes, so the problem is on the path before the destination, not in {{es}}. If the source node upstream shows **Waiting for data...** too, the shippers stopped sending or their requests are refused; if it shows **Live**, the records are lost between the source and the destination. A destination that refuses records because of its credential doesn't show **Data not flowing in**. It shows a **Failures** badge instead.
+The state counts the records that reached the destination in the last 15 minutes, including records that {{es}} rejected. **Data not flowing in** after a rate means that nothing has reached the destination for 15 minutes, so the problem is on the path before the destination, not in {{es}}. The source node upstream tells you where:
+
+* If it shows **Waiting for data...** too, the shippers stopped sending or their requests are refused.
+* If it shows **Live**, the records are lost between the source and the destination.
+
+A destination that refuses records because of its credential doesn't show **Data not flowing in**. It shows a **Failures** badge instead.
 
 **Resolution**
 

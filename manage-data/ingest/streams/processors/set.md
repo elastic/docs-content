@@ -23,7 +23,10 @@ The **Set** processor writes a value to a field addressed by its path. It covers
 **Operations**
 :   One row per field to write. Each row has:
 
-    * **Target**: what the path is relative to. With **Location** chosen in the first selector, pick **Record** (the default), **Body** (logs only), **Resource**, **Scope**, **Attributes**, **Metadata** (metrics and documents only), or **Document** (documents only). Only the locations that exist for the processor's signals are offered, and they're portable across signals. To address a field through an explicit OTTL context instead, such as **Log**, **Span**, or **Data point**, choose **Context** and pick one. To write a full OTTL path, choose **Not set**.
+    * **Target**: what the path is relative to, chosen in the row's first selector:
+      * **Location**: pick **Record** (the default), **Body** (logs only), **Resource**, **Scope**, **Attributes**, **Metadata** (metrics and documents only), or **Document** (documents only). Only the locations that exist for the processor's signals are offered, and they're portable across signals.
+      * **Context**: address a field through an explicit OTTL context instead, such as **Log**, **Span**, or **Data point**.
+      * **Not set**: write a full OTTL path.
     * **Path**: the field's path within the location, or a full OTTL path when no location is set. The field suggests the paths known for the chosen location or context, such as `attributes["key"]`, `event_name`, or `trace_id.string`; select one or type your own.
     * **Value**: a literal value, with its type selected from **String**, **Integer**, **Number**, **Boolean**, or **Null**. To use an OTTL expression evaluated in the applicable context instead, choose **OTTL value** in the selector next to **Value** and enter the expression there. A field takes one or the other.
     * **Action**: **Upsert** writes unconditionally. **Update** writes only when the field already exists. **Insert** writes only when the field is absent.

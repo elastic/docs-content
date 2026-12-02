@@ -26,7 +26,9 @@ Everything between the source and the destination runs before the data reaches {
 
 ## Sources [streams-how-sources]
 
-A source is how data enters Streams. Create a source for each kind of traffic you want to manage separately, choose its type and which signals it accepts, and point your shippers at it. A source is one of three types. An **OTLP endpoint** source accepts logs, metrics, and traces, a **Prometheus Remote Write** source accepts metrics, and a **Managed _bulk** source accepts JSON documents sent with the {{es}} bulk API. OpenTelemetry Collectors, Prometheus, and applications that build bulk requests keep sending in the format they use today. The processing and routing that you'd otherwise configure in each shipper, you configure once in Streams.
+A source is how data enters Streams. Create a source for each kind of traffic you want to manage separately, choose its type and which signals it accepts, and point your shippers at it.
+
+A source is one of three types. An **OTLP endpoint** source accepts logs, metrics, and traces, a **Prometheus Remote Write** source accepts metrics, and a **Managed _bulk** source accepts JSON documents sent with the {{es}} bulk API. OpenTelemetry Collectors, Prometheus, and applications that build bulk requests keep sending in the format they use today. The processing and routing that you'd otherwise configure in each shipper, you configure once in Streams.
 
 Each source has its own API keys, which allow writing to that source and nothing else, and its own endpoint URLs that carry the source ID. Different shippers writing to the same source share everything downstream of it, so use separate sources for data that needs to be kept apart.
 
@@ -38,7 +40,9 @@ A Streams pipeline isn't an {{es}} ingest pipeline. It runs outside the cluster,
 
 ## Routers and routing rules [streams-how-routers]
 
-A router holds an ordered list of rules. Each rule has an optional condition and a target, which is the destination or pipeline it's connected to on the Streams Map. Records are checked against the rules from top to bottom, and the first match decides where a record goes. A rule either moves matching records to its target, taking them off the main path, or copies them, so the same record continues to the next rule as well. A rule without a condition catches everything that hasn't matched yet. Records that match nothing are dropped, and the routing panel warns you when that can happen.
+A router holds an ordered list of rules. Each rule has an optional condition and a target, which is the destination or pipeline it's connected to on the Streams Map. Records are checked against the rules from top to bottom, and the first match decides where a record goes.
+
+A rule either moves matching records to its target, taking them off the main path, or copies them, so the same record continues to the next rule as well. A rule without a condition catches everything that hasn't matched yet. Records that match nothing are dropped, and the routing panel warns you when that can happen.
 
 Copy rules are how you store the same data in two places, for example the complete record in S3 and a filtered subset in {{es}}.
 
@@ -54,7 +58,9 @@ Whatever a destination can't store is dropped, and a failing destination doesn't
 
 ## The Streams Map [streams-how-map]
 
-The Streams Map is where you build streams. Every source, pipeline, router, and destination is a node, and the connections between them show where data goes. You add a pipeline or a router on a connection, on the path the data takes. Changes to connections and routers run only after you select **Save changes**, and changes to processors only after you select **Save and apply** in the **Processing** panel. The **Sources** and **Destinations** tabs next to the Map list the same sources and destinations as tables. Refer to [Work with the Streams Map](../streams-map.md).
+The Streams Map is where you build streams. Every source, pipeline, router, and destination is a node, and the connections between them show where data goes. You add a pipeline or a router on a connection, on the path the data takes.
+
+Changes to connections and routers run only after you select **Save changes**, and changes to processors only after you select **Save and apply** in the **Processing** panel. The **Sources** and **Destinations** tabs next to the Map list the same sources and destinations as tables. Refer to [Work with the Streams Map](../streams-map.md).
 
 ## What Elastic runs for you [streams-how-elastic-runs]
 

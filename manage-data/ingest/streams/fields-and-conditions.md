@@ -35,7 +35,13 @@ When a processor form asks where a field lives, you pick a **Location** and give
 | **Metadata** | The metadata of the current record, for records that have it, such as a metric's `unit` or `description`. On records without metadata, its attributes. Offered when the processor's **Signals** include metrics or documents. |
 | **Record** | The complete current record: a log record, span, or data point. Available in Set, Delete fields, Move fields, and Rename fields, where the path can reach fields such as a log's `severity_text`. |
 
-In the [Set](processors/set.md) processor, the row is labeled **Target**, and its first selector decides what the path is relative to. Keep **Location** and pick one from the table. Choose **Context** instead to address a field through an explicit OTTL context, such as **Resource**, **Scope**, **Log**, **Span**, **Span event**, **Metric**, or **Data point**. Choose **Not set** to write a full OTTL path, for example `log.severity_text` or `datapoint.attributes["host.name"]`. Locations are portable across signals, so prefer them unless you need something only a context exposes.
+In the [Set](processors/set.md) processor, the row is labeled **Target**, and its first selector decides what the path is relative to:
+
+* **Location**: pick one from the table.
+* **Context**: address a field through an explicit OTTL context, such as **Resource**, **Scope**, **Log**, **Span**, **Span event**, **Metric**, or **Data point**.
+* **Not set**: write a full OTTL path, for example `log.severity_text` or `datapoint.attributes["host.name"]`.
+
+Locations are portable across signals, so prefer them unless you need something only a context exposes.
 
 The [Filter](processors/filter.md) and [Transform](processors/transform.md) processors have no **Location**. Each of their blocks has a **Context** instead, under **Advanced** next to the block's **Error mode**. Leave it as **None** to let Streams infer the context from what you write.
 

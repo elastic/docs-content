@@ -26,7 +26,9 @@ Access to the Streams Map, the **Sources** tab, and the **Destinations** tab is 
 
 The privilege is granted per {{kib}} space, but a project has one Streams configuration shared by all spaces. A role that grants **All** in any space can change the project's streams.
 
-Creating a source or a Local Elasticsearch destination also needs {{es}} privileges of your own, because Streams creates their API keys as the signed-in user. The **Admin** predefined role has the **All** privilege and those {{es}} privileges, so use it to build and change streams. The **Viewer** predefined role has the **Read** privilege. What you see about a destination's indices depends on your own {{es}} privileges. The statistics and the list of indices are read from the collector's metrics in `metrics-streams.otel-default`. Without `read` on it, the destination panel says **You don't have permission to view this destination's indices** and **Could not load delivery failures**, and the nodes on the Map show **Could not load stats.** With that privilege but none on the indices themselves, the list is empty, because indices you can't view are left out.
+Creating a source or a Local Elasticsearch destination also needs {{es}} privileges of your own, because Streams creates their API keys as the signed-in user. The **Admin** predefined role has the **All** privilege and those {{es}} privileges, so use it to build and change streams. The **Viewer** predefined role has the **Read** privilege.
+
+What you see about a destination's indices depends on your own {{es}} privileges. The statistics and the list of indices are read from the collector's metrics in `metrics-streams.otel-default`. Without `read` on it, the destination panel says **You don't have permission to view this destination's indices** and **Could not load delivery failures**, and the nodes on the Map show **Could not load stats.** With that privilege but none on the indices themselves, the list is empty, because indices you can't view are left out.
 
 If you build a custom role that can edit streams without being an **Admin**, give it the following in addition to **Streams V2: All**:
 

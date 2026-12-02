@@ -47,7 +47,8 @@ Streams encrypts the API key when you save it, and never shows it again. The des
 
 Before the destination is saved, Streams checks the endpoint and the key, so that a typo or an unsupported cluster doesn't silently drop data later:
 
-1. The endpoint must be an `https://` URL without credentials, a query, or a fragment. Otherwise the dialog says **Enter a valid https:// URL without credentials, a query, or a fragment.** Its host must end in `.elastic.cloud`, `.elastic-cloud.com`, or `.cloud.es.io`. Anything else, including a self-managed cluster or a lookalike host, is rejected with **Remote Elasticsearch destinations must use an https:// Elastic Cloud endpoint on .elastic.cloud, .elastic-cloud.com or .cloud.es.io. Copy the endpoint from your Elastic Cloud console.** before any request goes out.
+1. The endpoint must be an `https://` URL without credentials, a query, or a fragment. Otherwise the dialog says **Enter a valid https:// URL without credentials, a query, or a fragment.**
+1. The host must end in `.elastic.cloud`, `.elastic-cloud.com`, or `.cloud.es.io`. Anything else, including a self-managed cluster or a lookalike host, is rejected with **Remote Elasticsearch destinations must use an https:// Elastic Cloud endpoint on .elastic.cloud, .elastic-cloud.com or .cloud.es.io. Copy the endpoint from your Elastic Cloud console.** before any request goes out.
 1. Streams sends an empty Prometheus remote write request to the endpoint with your key. Nothing is indexed. The response decides the outcome:
    * Success: the destination is saved.
    * The cluster has no Prometheus remote write endpoint: rejected with **does not support Prometheus remote write. The remote cluster must run Elasticsearch 9.5.0 or later.** This is how a deployment older than 9.5.0 is detected.

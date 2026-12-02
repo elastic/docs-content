@@ -20,14 +20,22 @@ Prefer [Add fields](add-fields.md), [Set](set.md), [Rename fields](rename-fields
 ## Configuration [streams-transform-config]
 
 **Default error mode**
-:   What happens when a statement fails. This setting applies to every block that doesn't set its own **Error mode**. **Propagate** stops and reports the error. **Ignore** logs the error and carries on with the next statement. **Silent** carries on with the next statement without logging the error. Leave it as **None** to use the OpenTelemetry Collector's own default, which is **Propagate**.
+:   What happens when a statement fails. This setting applies to every block that doesn't set its own **Error mode**:
+
+    * **Propagate** stops and reports the error.
+    * **Ignore** logs the error and carries on with the next statement.
+    * **Silent** carries on with the next statement without logging the error.
+    * **None** uses the OpenTelemetry Collector's own default, which is **Propagate**.
 
 **Configurations**
 :   One or more blocks of statements. Each block has:
 
     * **Conditions**: optional OTTL conditions, one per row. When present, the block's statements run only on records that match any of them.
     * **Statements**: a list of OTTL statements, one per row, run in order.
-    * **Advanced**: a collapsed section with three settings, which opens by itself when one of them has an error. **Error mode** overrides the default error mode for this block, and **None** means the default applies. **Context** is the OTTL context the statements are written in, such as **Log**, **Span**, or **Resource**. Leave it as **None** to infer the context from the statements. **Shared cache** is off by default. Turn it on to share the OTTL cache between all blocks that have it turned on, so a later block can use a value an earlier one stored.
+    * **Advanced**: a collapsed section with three settings, which opens by itself when one of them has an error.
+      * **Error mode** overrides the default error mode for this block. **None** means the default applies.
+      * **Context** is the OTTL context the statements are written in, such as **Log**, **Span**, or **Resource**. Leave it as **None** to infer the context from the statements.
+      * **Shared cache** is off by default. Turn it on to share the OTTL cache between all blocks that have it turned on, so a later block can use a value an earlier one stored.
 
     Select **Add item** under **Conditions** or **Statements** to add a row, or select the minus icon to remove one. Select **Add item** below the last block to add another block.
 

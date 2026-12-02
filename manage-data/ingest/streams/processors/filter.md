@@ -24,13 +24,20 @@ A Filter processor acts on live data as soon as you select **Save and apply**, a
 ## Configuration [streams-filter-config]
 
 **Default error mode**
-:   What happens when evaluating a condition fails, for example because a function receives a value of the wrong type. This setting applies to every block that doesn't set its own **Error mode**. **Propagate** stops and reports the error, and the payload is dropped. **Ignore** logs the error and carries on with the next condition. **Silent** carries on with the next condition without logging the error. Leave it as **None** to use the OpenTelemetry Collector's own default, which is **Propagate**.
+:   What happens when evaluating a condition fails, for example because a function receives a value of the wrong type. This setting applies to every block that doesn't set its own **Error mode**:
+
+    * **Propagate** stops and reports the error, and the payload is dropped.
+    * **Ignore** logs the error and carries on with the next condition.
+    * **Silent** carries on with the next condition without logging the error.
+    * **None** uses the OpenTelemetry Collector's own default, which is **Propagate**.
 
 **Configurations**
 :   One or more blocks of conditions. A record is dropped when it matches any condition of any block. Each block has:
 
     * **Conditions**: a list of OTTL conditions, one per row. Matching any of them drops the record. Select **Add item** to add a condition, drag a row by its handle to reorder, or select the minus icon to remove it.
-    * **Advanced**: a collapsed section with two settings, which opens by itself when one of them has an error. **Error mode** overrides the default error mode for this block, and **None** means the default applies. **Context** is the OTTL context the conditions are written in, such as **Log**, **Span**, or **Resource**. Leave it as **None** to infer the context from the conditions.
+    * **Advanced**: a collapsed section with two settings, which opens by itself when one of them has an error.
+      * **Error mode** overrides the default error mode for this block. **None** means the default applies.
+      * **Context** is the OTTL context the conditions are written in, such as **Log**, **Span**, or **Resource**. Leave it as **None** to infer the context from the conditions.
 
     Select **Add item** below the last block to add another block.
 

@@ -28,7 +28,9 @@ You create the destination on the Streams Map, and it exists as soon as you save
 1. Under **Destination details**, enter a **Name** and, optionally, a **Description**. The name can't be changed later and must be unique among the destinations that accept the same signals.
 1. Select **Create destination**.
 
-The destination appears on the Map with **No source** under its name. Connect a source, pipeline, or router to it and select **Save changes**. The node then shows your description or, if you didn't enter one, **Auto** in Automatic mode or the data stream you named or how many there are in Fixed mode, together with the number of indices and data streams it wrote to in the selected time range. It shows **Data not flowing in** until the first records arrive, then a rate and a write duration. Refer to [Monitor streams](../monitor-streams.md).
+The destination appears on the Map with **No source** under its name. Connect a source, pipeline, or router to it and select **Save changes**.
+
+The node then shows your description or, if you didn't enter one, **Auto** in Automatic mode or the data stream you named or how many there are in Fixed mode, together with the number of indices and data streams it wrote to in the selected time range. It shows **Data not flowing in** until the first records arrive, then a rate and a write duration. Refer to [Monitor streams](../monitor-streams.md).
 
 ## Automatic writing [streams-es-destination-auto]
 
@@ -38,7 +40,9 @@ In **Automatic** mode, each record chooses its own data stream, within the desti
 
 For each record, in order:
 
-1. If the record names a target, that target is used. For a document from a Managed _bulk source, the target is the `_index` in its bulk `create` action, which the source has already checked starts with `logs-`, `metrics-`, or `traces-`. For an OTLP or Prometheus record, the target is built from the record's signal and its `data_stream.dataset` and `data_stream.namespace` attributes as `<signal>-<dataset>.otel-<namespace>`. The `.otel` suffix marks data streams that hold OpenTelemetry-formatted documents, and Streams adds it for you. A log record with `data_stream.dataset` set to `demo` and `data_stream.namespace` set to `audit` goes to `logs-demo.otel-audit`.
+1. If the record names a target, that target is used.
+   * For a document from a Managed _bulk source, the target is the `_index` in its bulk `create` action, which the source has already checked starts with `logs-`, `metrics-`, or `traces-`.
+   * For an OTLP or Prometheus record, the target is built from the record's signal and its `data_stream.dataset` and `data_stream.namespace` attributes as `<signal>-<dataset>.otel-<namespace>`. The `.otel` suffix marks data streams that hold OpenTelemetry-formatted documents, and Streams adds it for you. A log record with `data_stream.dataset` set to `demo` and `data_stream.namespace` set to `audit` goes to `logs-demo.otel-audit`.
 1. Otherwise the record goes to the default data stream for its signal, such as `logs-generic.otel-default` for OTLP logs.
 1. If the resulting name falls outside the destination's write patterns, {{es}} rejects the write and the record is dropped. It isn't redirected into an allowed pattern.
 
@@ -48,7 +52,10 @@ Processors in a pipeline upstream of the destination can set or change the `data
 
 Write patterns bound what the destination's API key can write to. By default they're `logs-*-*`, `metrics-*-*`, and `traces-*-*`, one per signal, which is every data stream named `<signal>-<dataset>-<namespace>`. For documents from a Managed _bulk source, the defaults are `logs-*`, `metrics-*`, and `traces-*`, so a document can go to any index whose name starts with one of those prefixes. They don't route data. A pattern of `logs-billing.otel-*` lets a record targeting `logs-billing.otel-prod` through and drops one targeting `logs-checkout.otel-prod`.
 
-To narrow them, turn on **Use custom index names with * as a wildcard** and enter one pattern for each signal the destination should accept. A signal whose field you leave empty isn't sent to this destination. For **Logs**, **Metrics**, and **Traces**, enter one full pattern that starts with the signal prefix, for example `logs-billing.otel-*`. Remember the `.otel` suffix that Automatic mode adds to the dataset of OTLP and Prometheus records. A pattern of `logs-billing-*` doesn't match `logs-billing.otel-prod`, so those records are dropped. For **Documents**, enter one or more full patterns, each starting with `logs-`, `metrics-`, or `traces-`.
+To narrow them, turn on **Use custom index names with * as a wildcard** and enter one pattern for each signal the destination should accept. A signal whose field you leave empty isn't sent to this destination. The pattern's form depends on the signal:
+
+* For **Logs**, **Metrics**, and **Traces**, enter one full pattern that starts with the signal prefix, for example `logs-billing.otel-*`. Remember the `.otel` suffix that Automatic mode adds to the dataset of OTLP and Prometheus records. A pattern of `logs-billing-*` doesn't match `logs-billing.otel-prod`, so those records are dropped.
+* For **Documents**, enter one or more full patterns, each starting with `logs-`, `metrics-`, or `traces-`.
 
 Patterns follow these rules:
 
@@ -67,7 +74,12 @@ You don't type the data stream name. You enter a dataset and a namespace, and St
 * **One name for all signals**: one **Dataset for all OTel signals** and one **Namespace for all OTel signals**, applied to logs, metrics, and traces as `<signal>-<dataset>.otel-<namespace>`. A dataset of `audit` and a namespace of `prod` write logs to `logs-audit.otel-prod`, metrics to `metrics-audit.otel-prod`, and traces to `traces-audit.otel-prod`. The field shows the names as you type.
 * **Name each signal**: a dataset and a namespace per signal. Leave a signal's dataset empty to not send that signal to this destination. The dialog notes that unnamed signals are ignored and skipped.
 
-The namespace defaults to `default`. Dataset and namespace must be lowercase and can't contain `-`, spaces, or `\ / * ? " < > | , # :`. The dataset can't end in `.otel` or `.prometheus`, because Streams adds those for you, and is at most 95 bytes. The namespace is at most 100 bytes. Names can't be built from field values, so templated index names aren't supported.
+Dataset and namespace follow these rules:
+
+* Both must be lowercase and can't contain `-`, spaces, or `\ / * ? " < > | , # :`.
+* The dataset can't end in `.otel` or `.prometheus`, because Streams adds those for you, and is at most 95 bytes.
+* The namespace defaults to `default` and is at most 100 bytes.
+* Names can't be built from field values, so templated index names aren't supported.
 
 Metrics from a Prometheus Remote Write source don't share the `.otel` data stream. They're written to `metrics-<dataset>.prometheus-<namespace>`, which the dialog also shows, and which matches the Prometheus index templates.
 
@@ -75,7 +87,9 @@ Documents from a Managed _bulk source have their own field in both choices, labe
 
 ## The destination's API key [streams-es-destination-api-key]
 
-When you create the destination, Streams creates an {{es}} API key for it that grants `create_doc` and `auto_configure` on the write patterns, or, in Fixed mode, on the data streams you named, limited to what you yourself can do. A fixed metrics data stream covers both its `.otel-` and its `.prometheus-` name. If your account can't write to those targets, the dialog reports **Could not create an API key for this destination** and nothing is saved. Streams stores the key encrypted, and you never see it. Deleting the destination invalidates it. Refer to [Privileges and API keys](../security.md#streams-security-destinations).
+When you create the destination, Streams creates an {{es}} API key for it that grants `create_doc` and `auto_configure` on the write patterns, or, in Fixed mode, on the data streams you named, limited to what you yourself can do. A fixed metrics data stream covers both its `.otel-` and its `.prometheus-` name. If your account can't write to those targets, the dialog reports **Could not create an API key for this destination** and nothing is saved.
+
+Streams stores the key encrypted, and you never see it. Deleting the destination invalidates it. Refer to [Privileges and API keys](../security.md#streams-security-destinations).
 
 ## Find and manage the data streams [streams-es-destination-data-streams]
 

@@ -92,7 +92,15 @@ Use this table to decide which side of Streams a task belongs to:
 
 You can use both. An {{es}} destination writes to ordinary data streams, and an ingest pipeline attached to a data stream still runs when the data arrives. From a destination, you can open each data stream it wrote to and view its overview and retention.
 
-Nothing is migrated between the two. Classic streams keep working as before and don't appear on the Map. To open a classic stream, select the **Classic Streams** tab, which lists everything the Streams list showed before, including [wired streams](/solutions/observability/streams/get-data-in.md#get-data-in-wired). Which tab you land on depends on your privileges. With the Streams privilege as well as the Streams V2 privilege, Streams opens on **Classic Streams**, and a **New Streams experience** callout offers **Try the new experience** to open the Map. With the Streams V2 privilege alone, Streams opens on the Map and the **Classic Streams** tab is hidden. With the Streams privilege alone, you see the Streams list without tabs. Refer to [Privileges and API keys](security.md#streams-security-view-edit).
+Nothing is migrated between the two. Classic streams keep working as before and don't appear on the Map. To open a classic stream, select the **Classic Streams** tab, which lists everything the Streams list showed before, including [wired streams](/solutions/observability/streams/get-data-in.md#get-data-in-wired).
+
+Which tab you land on depends on your privileges:
+
+* With the Streams privilege as well as the Streams V2 privilege, Streams opens on **Classic Streams**, and a **New Streams experience** callout offers **Try the new experience** to open the Map.
+* With the Streams V2 privilege alone, Streams opens on the Map and the **Classic Streams** tab is hidden.
+* With the Streams privilege alone, you see the Streams list without tabs.
+
+Refer to [Privileges and API keys](security.md#streams-security-view-edit).
 
 ## Learn more [streams-learn-more]
 
