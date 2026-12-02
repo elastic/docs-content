@@ -84,6 +84,10 @@ Observables are discrete pieces of data relevant to an investigation, such as IP
 
 You can view and manage a case's observables in the **Observables** section of its **Attachments** tab or in the **Observables** tab (depending on your {{stack}} version). Each case supports up to 50 observables.
 
+If you manage cases through the [Cases API]({{kib-apis}}group/endpoint-cases), you can read a case's observables in the `observables` field of the API responses, but the API can't add, edit, or delete them.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` To add, edit, or delete observables from a workflow, use the [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables), [`cases.updateObservable`](/explore-analyze/workflows/steps/cases.md#cases-updateobservable), and [`cases.deleteObservable`](/explore-analyze/workflows/steps/cases.md#cases-deleteobservable) workflow steps.
+
 ### Manually add an observable [cases-manual-add-observable]
 
 1. In the **Observables** section, select **Add observable**.
@@ -135,6 +139,7 @@ To set auto-extraction in advance for new cases:
 * For every new case in the space, turn **Extract observables** on or off in the [case settings](/explore-analyze/cases/configure-case-settings.md#cases-extract-observables-default). It's on by default.
 * For cases created from a template, go to the template's **Configuration** tab and turn **Extract observables** on or off. If you apply the template to an existing case, the case switches to the template's setting. If the template doesn't set one, auto-extraction turns off. For details, refer to [Create case templates](/explore-analyze/cases/create-case-templates.md).
 * For cases that a detection rule creates, set **Auto-extract observables** to **On** or **Off** in the rule's [Cases action](kibana://reference/connectors-kibana/cases-action-type.md#cases-connector-configuration). To use the template or space setting instead, keep the default option.
+* For {{elastic-sec}} cases that you create with the Cases API, set `settings.extractObservables` to `true` or `false` in the request. If the request leaves it out, the case uses its template's **Extract observables** setting. If the case has no template, or the template doesn't set one, the case uses the space setting.
 
 :::
 
@@ -144,6 +149,7 @@ To set auto-extraction in advance for new cases:
 
 * For cases created from a template, go to the template's **Configuration** tab and turn **Extract observables** on or off. It's on by default. If you apply the template to an existing case, the case switches to the template's setting. If the template doesn't set one, auto-extraction turns off. For details, refer to [Create case templates](/explore-analyze/cases/create-case-templates.md).
 * For cases that a detection rule creates, select a template in the rule's [Cases action](kibana://reference/connectors-kibana/cases-action-type.md#cases-connector-configuration). The case uses the template's **Extract observables** setting. If you don't select a template, auto-extraction is on.
+* For {{elastic-sec}} cases that you create with the Cases API, set `settings.extractObservables` to `true` in the request. If the request leaves it out, the case uses its template's **Extract observables** setting. If the case has no template, or the template doesn't set one, the case doesn't extract observables.
 
 :::
 
