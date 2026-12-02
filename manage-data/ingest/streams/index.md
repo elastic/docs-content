@@ -58,7 +58,7 @@ serverless: preview
 
 A stream is the path that data follows into Elastic, from a source that your shippers send to, through pipelines that process the records and routers that decide where they go, to a destination that stores them. You build the path on the **Streams Map**, and the processing and routing run in OpenTelemetry Collectors that Elastic operates, so there's nothing for you to install or scale.
 
-To begin, go to [Get started](get-started/index.md). Read [How Streams works](get-started/how-streams-work.md) to learn the model, then follow [Build your first stream](get-started/build-your-first-stream.md) to try it. Before you send production data, read the [limitations](limitations.md).
+To begin, follow [Build your first stream](get-started/build-your-first-stream.md). [How Streams works](get-started/how-streams-work.md) explains the model behind it. Before you send production data, read the [limitations](limitations.md).
 
 ## Classic streams: Manage data streams in {{es}} [streams-classic]
 

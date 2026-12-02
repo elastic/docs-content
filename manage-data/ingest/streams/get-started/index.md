@@ -17,8 +17,8 @@ Use Streams to create managed data pipelines that process and route your data be
 
 Choose where to start:
 
-* [How Streams works](how-streams-work.md): Learn the four building blocks of a stream, where each one runs, and how they appear on the Streams Map. Start here if you want to understand the model before you use the UI.
-* [Build your first stream](build-your-first-stream.md): Create a source, connect it to an {{es}} destination, send test records with `curl`, and add a processor. Start here if you'd rather learn by doing.
+* [Build your first stream](build-your-first-stream.md): Create a source, connect it to an {{es}} destination, send test records with `curl`, and add a processor. Start here to learn by doing.
+* [How Streams works](how-streams-work.md): Learn the four building blocks of a stream, where each one runs, and how they appear on the Streams Map. Read it if you want to understand the model before you use the UI.
 
 Before you send data you rely on, read [Streams limitations](../limitations.md).
 
