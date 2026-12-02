@@ -36,7 +36,17 @@ Each source has its own API keys, which allow writing to that source and nothing
 
 A pipeline is an ordered list of processors. Each processor does one thing to every record that passes through it, such as adding or renaming fields, setting a field's value, dropping records that match a condition, or running statements in the OpenTelemetry Transformation Language (OTTL). Conditions are OTTL expressions over the record and its resource and scope attributes.
 
-A Streams pipeline isn't an {{es}} ingest pipeline. It runs outside the cluster, before data reaches any destination, and applies to every destination downstream of it. An ingest pipeline runs in {{es}} at index time. The two can be used together. Refer to [How a Streams pipeline differs from an ingest pipeline](../process-data.md#streams-process-vs-ingest).
+A Streams pipeline isn't an {{es}} ingest pipeline. Both change records, but they run in different places and on different terms:
+
+| Aspect | Streams pipeline | {{es}} ingest pipeline |
+| --- | --- | --- |
+| Runs in | Elastic-managed OpenTelemetry Collectors, outside the cluster | The {{es}} cluster |
+| Runs when | Before data reaches any destination | At index time, on data already headed for an index |
+| Applies to | Every destination downstream of it, including Amazon S3 and remote deployments | Only the data stream it's attached to |
+| Language | OpenTelemetry Transformation Language (OTTL) | Ingest processors and Painless |
+| Data model | OTLP: resource, scope, and record | The {{es}} document |
+
+The two aren't exclusive. An ingest pipeline attached to a data stream still runs when Streams hands the record to {{es}}, after any processing on the Streams Map. Processing that must run inside {{es}}, such as the parsing in integration pipelines, stays there. Processing you add to a classic stream is an ingest pipeline and isn't shown on the Map.
 
 ## Routers and routing rules [streams-how-routers]
 

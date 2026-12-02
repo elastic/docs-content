@@ -10,7 +10,7 @@ products:
 
 # Process data before it reaches Elasticsearch
 
-A pipeline is an ordered list of processors that runs on every record passing through it. You add a pipeline on a connection of the Streams Map, between a source and whatever comes next, and the processing runs in Elastic-managed OpenTelemetry Collectors. By the time a record reaches a destination, it has already been changed, and a record a processor dropped never arrives anywhere. Nothing changes in your shippers or in {{es}}.
+A pipeline is an ordered list of processors that runs on every record passing through it. You add a pipeline on a connection of the Streams Map, between a source and whatever comes next, and the processing runs in Elastic-managed OpenTelemetry Collectors. By the time a record reaches a destination, it has already been changed, and a record a processor dropped never arrives anywhere. Nothing changes in your shippers or in {{es}}. A Streams pipeline isn't an {{es}} ingest pipeline, and the two can be used together. Refer to [Pipelines and processors](get-started/how-streams-work.md#streams-how-pipelines).
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
@@ -21,20 +21,6 @@ Use a pipeline to:
 * Drop records you don't want to pay to store, such as debug logs or health-check requests.
 * Remove or change fields before they're indexed, including sensitive fields that shouldn't reach any destination.
 * Set the `data_stream.dataset` or `data_stream.namespace` attributes that decide which data stream a record lands in.
-
-## How a Streams pipeline differs from an ingest pipeline [streams-process-vs-ingest]
-
-Both change records, but they run in different places and on different terms:
-
-| Aspect | Streams pipeline | {{es}} ingest pipeline |
-| --- | --- | --- |
-| Runs in | Elastic-managed OpenTelemetry Collectors, outside the cluster | The {{es}} cluster |
-| Runs when | Before data reaches any destination | At index time, on data already headed for an index |
-| Applies to | Every destination downstream of it, including Amazon S3 and remote deployments | Only the data stream it's attached to |
-| Language | OpenTelemetry Transformation Language (OTTL) | Ingest processors and Painless |
-| Data model | OTLP: resource, scope, and record | The {{es}} document |
-
-The two aren't exclusive. An ingest pipeline attached to a data stream still runs when Streams hands the record to {{es}}, after any processing on the Streams Map. Processing that must run inside {{es}}, such as the parsing in integration pipelines, stays there. Processing you add to a classic stream is an ingest pipeline and isn't shown on the Map.
 
 ## Add a pipeline and a processor [streams-process-add]
 
