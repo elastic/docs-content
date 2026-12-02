@@ -134,7 +134,7 @@ The `kafka` output supports the following settings, grouped by category. Many of
     * `PLAIN` for SASL/PLAIN.
     * `SCRAM-SHA-256` for SCRAM-SHA-256.
     * `SCRAM-SHA-512` for SCRAM-SHA-512.
-    * {applies_to}`stack: ga 9.6+` `OAUTHBEARER` for SASL/OAUTHBEARER, which authenticates with an OAuth 2.0 access token. Requires the [OAuth 2.0 settings](#output-kafka-oauth2-settings), and can't be combined with `username` and `password`.
+    * {applies_to}`stack: ga 9.6+` `OAUTHBEARER` for SASL/OAUTHBEARER, which authenticates with an OAuth 2.0 access token. Can't be combined with `username` and `password`. To get the token from your authorization server, use the [OAuth 2.0 settings](#output-kafka-oauth2-settings).
 
     If `sasl.mechanism` is not set, `PLAIN` is used if `username` and `password` are provided. Otherwise, SASL authentication isn't used.
 
@@ -311,11 +311,11 @@ outputs:
 `auth.bearertoken.wait_for_token_file`
 :   (boolean) Optional. Whether {{agent}} waits until it reads the token file before it starts sending data. Requires `filename` and `retry_on_failure.enabled: true`.
 
-    When this setting is `true`, none of the inputs that run as Beat receivers send data while {{agent}} waits, including inputs that use other outputs.
+    When this setting is `true`, the inputs that run as Beat receivers don't send data while {{agent}} waits.
 
-    With the default `retry_on_failure.max_retries` of `0`, {{agent}} waits until the file exists. If you set `max_retries` and the file still doesn't exist after that many checks, the inputs that run as Beat receivers don't start, and {{agent}} tries again later.
+    With the default `retry_on_failure.max_retries` of `0`, {{agent}} waits until the file exists. If you set `max_retries` and the file still doesn't exist after that many checks, the inputs that run as Beat receivers don't start.
 
-    When this setting is `false`, {{agent}} checks for the file in the background. Only authentication to Kafka fails until the file is read.
+    When this setting is `false`, {{agent}} checks for the file in the background, and only authentication to Kafka fails until the file is read. If you set `max_retries` and the file still doesn't exist after that many checks, {{agent}} stops checking for the file, and authentication to Kafka keeps failing. To recover, restart {{agent}}.
 
     **Default:** `false`
 
