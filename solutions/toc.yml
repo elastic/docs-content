@@ -154,6 +154,7 @@ toc:
                 children:
                   - file: send-claude-platform-traces.md
                   - file: send-openrouter-broadcast-traces.md
+                  - file: send-microsoft-foundry-hosted-agent-telemetry.md
               - file: observability/get-started/opentelemetry/use-cases/upstream-collector/index.md
           - file: observability/get-started/other-tutorials/index.md
             children:
@@ -711,6 +712,7 @@ toc:
                   - file: security/manage-elastic-defend/event-filters.md
                   - file: security/manage-elastic-defend/host-isolation-exceptions.md
                   - file: security/manage-elastic-defend/blocklist.md
+                  - file: security/manage-elastic-defend/custom-yara-signatures.md
                   - file: security/manage-elastic-defend/exception-types-and-syntax.md
               - file: security/manage-elastic-defend/endpoint-protection-rules.md
               - file: security/manage-elastic-defend/elastic-endpoint-self-protection-features.md
