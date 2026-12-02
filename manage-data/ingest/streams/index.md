@@ -35,6 +35,21 @@ Where you can use each side depends on your project or deployment type:
 | {{ech}} deployments | Not available | Available |
 | Self-managed, {{ece}}, {{eck}} deployments | Not available | Available |
 
+## What you can do with Streams [streams-what-you-can-do]
+
+Before data reaches {{es}}, use the Streams Map to:
+
+* Drop or reshape data before it's indexed, so you store only what you need.
+* Keep the complete record in storage you control, such as Amazon S3, and index only a subset in {{es}}.
+* Configure processing and routing once, in Streams, instead of in each shipper.
+* See every source, pipeline, router, and destination in one place, and change them there.
+
+After data reaches {{es}}, use classic streams to:
+
+* Parse and process the data of an existing data stream with an ingest pipeline.
+* Set how long each data stream keeps its data.
+* Check the quality of the data and find what failed to index.
+
 ## Streams Map: Ingest, process, and route data before it reaches {{es}} [streams-map-before-elasticsearch]
 
 ```{applies_to}
@@ -42,13 +57,6 @@ serverless: preview
 ```
 
 A stream is the path that data follows into Elastic, from a source that your shippers send to, through pipelines that process the records and routers that decide where they go, to a destination that stores them. You build the path on the **Streams Map**, and the processing and routing run in OpenTelemetry Collectors that Elastic operates, so there's nothing for you to install or scale.
-
-Processing and routing data before it reaches {{es}} lets you:
-
-* Drop or reshape data before it's indexed, so you store only what you need.
-* Keep the complete record in storage you control, such as Amazon S3, and index only a subset in {{es}}.
-* Configure processing and routing once, in Streams, instead of in each shipper.
-* See every source, pipeline, router, and destination in one place, and change them there.
 
 To begin, go to [Get started](get-started/index.md). Read [How Streams works](get-started/how-streams-work.md) to learn the model, then follow [Build your first stream](get-started/build-your-first-stream.md) to try it. Before you send production data, read the [limitations](limitations.md).
 
@@ -61,7 +69,7 @@ serverless:
 stack: preview =9.1, ga 9.2+
 ```
 
-Classic streams work on data after it reaches {{es}}. A classic stream is an existing data stream that you manage from Streams. You add processing that runs as an {{es}} ingest pipeline, set retention, and check data quality.
+Classic streams work on data after it reaches {{es}}. A classic stream is an existing data stream that you manage from Streams.
 
 For the full documentation, refer to [Streams](/solutions/observability/streams/streams.md).
 
