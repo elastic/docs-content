@@ -42,7 +42,7 @@ https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/prometheus-rem
 https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/elasticsearch/<source-id>/_bulk
 ```
 
-Streams derives the source ID from the name you enter. It lowercases the name and replaces each run of other characters with a hyphen, so `My OTLP source` becomes `my-otlp-source`. If another source already has that ID, Streams adds a number to the end. Copy the URLs from the source rather than constructing them.
+Streams derives the source ID from the name you enter. It lowercases the name and replaces each run of other characters with a hyphen, so `Payments OTLP source` becomes `payments-otlp-source`. A name that another source already has, ignoring case, is rejected with **A source with this name already exists.** If a different name produces an ID that's already taken, such as `app_logs` after `app logs`, Streams adds `-2`, `-3`, and so on to the end. Copy the URLs from the source rather than constructing them.
 
 For what a source key can and can't do, refer to [Privileges and API keys](security.md#streams-security-source-keys).
 
@@ -50,7 +50,7 @@ For what a source key can and can't do, refer to [Privileges and API keys](secur
 
 You create a source from the **Source** button in the toolbar at the bottom of the [Streams Map](streams-map.md), or from **Add source** on the **Sources** tab, which opens the same dialog. You need the **Admin** role. Refer to [Privileges and API keys](security.md#streams-security-view-edit).
 
-The dialog asks for the **Source type** and a **Source name**, neither of which can be changed later, and for an OTLP endpoint source, the **Signals** it accepts. Streams saves the source when you select **Continue**, generates its API key, and shows the key once with the endpoint URLs and configuration snippets for common senders. The source then appears on the Map. Before you send data, connect the source to a destination and select **Save changes**. A source that isn't connected to anything accepts records and drops them.
+The dialog asks for the **Source type**, which defaults to **Managed _bulk**, and a **Source name**, neither of which can be changed later, and for an OTLP endpoint source, the **Signals** it accepts. Streams saves the source when you select **Continue**, generates its API key, and shows the key once with the endpoint URLs and configuration snippets for common senders. The source then appears on the Map. Before you send data, connect the source to a destination and select **Save changes**. A source that isn't connected to anything still accepts records, and nothing on the Map tells you they went nowhere. Don't count on them being discarded: during the preview, they can be delivered later, when you connect a destination.
 
 For the steps and the fields of each type, refer to [OTLP source](sources/otlp.md#streams-otlp-source-create), [Prometheus Remote Write source](sources/prometheus-remote-write.md#streams-prw-source-create), or [Managed _bulk source](sources/elasticsearch-bulk.md#streams-bulk-source-create).
 
@@ -58,11 +58,11 @@ For the steps and the fields of each type, refer to [OTLP source](sources/otlp.m
 
 The **Sources** tab in **Streams** lists every source as a row, with its **Name**, its **Type**, and the **Destinations** its data is sent to, or **Not connected** if it isn't connected to anything yet. Use the tab to find a source, inspect it, manage its API keys, or delete it:
 
-* **Find a source**: Type in the search field to filter the list, or open **Type** and select one or more source types. Select **Refresh** to reload the list.
+* **Find a source**: Type in the search field to filter the list, or open **Type** and select one or more source types. Select the {icon}`refresh` **Refresh** icon to reload the list.
 * **See a source on the Map**: Select {icon}`waypoint` **Show on map** in its row. The [Streams Map](streams-map.md) opens with the search set to the source's name, so you see the source and everything connected to it.
 * **Open a source**: Select its name. The details list the destinations it's connected to and its endpoint URLs, each with a copy button. An OTLP endpoint source has one URL for each signal it accepts, and a Managed _bulk source has one with and one without a target index in the path.
-* **Manage its API keys**: Under **API key**, select **Generate key** to create a new key, for example after a key is lost or needs rotating. The key is shown once. More than one key can be valid at a time, so you can switch senders over before you delete the old key. Select **Delete** next to a key to revoke it. Applications using that key can no longer send data.
-* **Delete a source**: Open the **Source actions** menu in its row and select **Delete**, or select **Delete source** under **Danger area** in its details, then confirm. To delete several sources at once, select their checkboxes and select **Delete selected sources**. The deletion is saved immediately. It removes the source from the Map and invalidates its keys.
+* **Manage its API keys**: Under **API key**, select **Generate key** to create a new key, for example after a key is lost or needs rotating. The key is shown once, with the **Send data using** snippets filled in with it. More than one key can be valid at a time, so you can switch senders over before you delete the old key. Select **Delete** next to a key, then confirm with **Delete API key**, to revoke it. Applications using that key can no longer send data.
+* **Delete a source**: Open the **Source actions** menu in its row and select **Delete**, or select **Delete source** at the bottom of its details, then confirm. To delete several sources at once, select their checkboxes and select the **Delete** button above the list, which counts the selected sources, such as **Delete 2 selected sources**, then confirm. The deletion is saved immediately. It removes the source from the Map and invalidates its keys.
 * **Add a source**: Select **Add source**. It opens the same dialog as **Source** on the Map. Refer to [Create a source](#streams-sources-create).
 
 Each row of the **Sources** table has these columns:

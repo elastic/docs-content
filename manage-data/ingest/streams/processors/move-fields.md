@@ -28,7 +28,7 @@ To change a field's name without moving it, use [Rename fields](rename-fields.md
 **Fields**
 :   One row per move. Each row has a *from* line and a *to* line:
 
-    * **Location**: where the field lives now. **Attributes** (the default), **Record**, **Body** (logs only), **Resource**, **Scope**, or **Metadata**, or **Document** when the pipeline carries documents from a Managed _bulk source.
+    * **Location**: where the field lives now. **Attributes** (the default), **Record**, **Body** (logs only), **Resource**, **Scope**, **Metadata** (metrics and documents only), or **Document** (documents only). Only the locations that exist for the processor's signals are offered.
     * **Name**: the field's current name within the location, such as `env`. To reach a key inside a nested map, start the name with a bracket, such as `["labels"]["tier"]`. With **Record**, the name is an OTTL path from the record instead, such as `attributes["env"]`.
     * **New location**: where the value goes, from the same list of locations. It defaults to **Attributes**.
     * **New name**: the name to give the field in its new location, in the same form as **Name**.
@@ -36,7 +36,7 @@ To change a field's name without moving it, use [Rename fields](rename-fields.md
     Select **Add item** to add another move.
 
 **Signals**
-:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default.
+:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default. When the pipeline carries one signal, the field isn't shown.
 
 ## Example [streams-move-fields-example]
 

@@ -28,14 +28,14 @@ You create the destination on the Streams Map, and it exists as soon as you save
 1. Select **Destination** in the toolbar at the bottom of the Map.
 1. Under **Where will this destination's data live?**, select **Local Elasticsearch**.
 1. Under **How should its documents be written?**, select **Automatic** or **Fixed index per signal**, and complete the fields for that mode. The next two sections explain each.
-1. Under **Destination details**, enter a **Name** and, optionally, a **Description**. The name must be unique among your destinations and can't be changed later.
+1. Under **Destination details**, enter a **Name** and, optionally, a **Description**. The name can't be changed later and must be unique among the destinations that accept the same signals.
 1. Select **Create destination**.
 
-The destination appears on the Map showing **Auto**, or in Fixed mode the index you named or how many there are, and the number of indices and data streams that match its write patterns. Connect a source, pipeline, or router to it and select **Save changes**. The node shows **Data not flowing in** until the first records arrive, then a rate and a write duration. Refer to [Monitor streams](../monitor-streams.md).
+The destination appears on the Map with **No source** under its name. Connect a source, pipeline, or router to it and select **Save changes**. The node then shows your description or, if you didn't enter one, **Auto** in Automatic mode or the data stream you named or how many there are in Fixed mode, together with the number of indices and data streams it wrote to in the selected time range. It shows **Data not flowing in** until the first records arrive, then a rate and a write duration. Refer to [Monitor streams](../monitor-streams.md).
 
 ## Automatic writing [streams-es-destination-auto]
 
-In **Automatic** mode, each record chooses its own data stream, within the destination's write patterns. Keep this mode unless you have a reason not to. It's how the project's existing endpoints behave, and it keeps OpenTelemetry and integration data in the data streams that dashboards and other features expect. The Map and the destination's details call it **Auto**.
+In **Automatic** mode, each record chooses its own data stream, within the destination's write patterns. Keep this mode unless you have a reason not to. It's how the project's existing endpoints behave, and it keeps OpenTelemetry and integration data in the data streams that dashboards and other features expect. The Map calls it **Auto**.
 
 ### How Automatic mode picks a data stream [streams-es-destination-auto-data-stream]
 
@@ -51,11 +51,11 @@ Processors in a pipeline upstream of the destination can set or change the `data
 
 Write patterns bound what the destination's API key can write to. By default they're `logs-*-*`, `metrics-*-*`, and `traces-*-*`, one per signal, which is every data stream named `<signal>-<dataset>-<namespace>`. For documents from a Managed _bulk source, the defaults are `logs-*`, `metrics-*`, and `traces-*`, so a document can go to any index whose name starts with one of those prefixes. They don't route data. A pattern of `logs-billing.otel-*` lets a record targeting `logs-billing.otel-prod` through and drops one targeting `logs-checkout.otel-prod`.
 
-To narrow them, turn on **Use custom index names with * as a wildcard** and enter one pattern for each signal the destination should accept. A signal whose field you leave empty isn't sent to this destination. For **Logs**, **Metrics**, and **Traces**, the signal prefix is fixed, so you enter the remainder, for example `billing.otel-*` to allow `logs-billing.otel-*`. Remember the `.otel` suffix that Automatic mode adds to the dataset of OTLP and Prometheus records. A pattern of `billing-*` doesn't match `logs-billing.otel-prod`, so those records are dropped. For **Documents**, enter one or more full patterns, each starting with `logs-`, `metrics-`, or `traces-`.
+To narrow them, turn on **Use custom index names with * as a wildcard** and enter one pattern for each signal the destination should accept. A signal whose field you leave empty isn't sent to this destination. For **Logs**, **Metrics**, and **Traces**, enter one full pattern that starts with the signal prefix, for example `logs-billing.otel-*`. Remember the `.otel` suffix that Automatic mode adds to the dataset of OTLP and Prometheus records. A pattern of `logs-billing-*` doesn't match `logs-billing.otel-prod`, so those records are dropped. For **Documents**, enter one or more full patterns, each starting with `logs-`, `metrics-`, or `traces-`.
 
 Patterns follow these rules:
 
-* A pattern for logs, metrics, or traces keeps the `<signal>-<dataset>-<namespace>` shape, so the remainder you enter has exactly one `-` between the dataset part and the namespace part. Use `*` as a wildcard in either part.
+* A pattern for logs, metrics, or traces keeps the `<signal>-<dataset>-<namespace>` shape, with exactly one `-` between the dataset part and the namespace part after the signal prefix. Use `*` as a wildcard in either part. The dialog rejects anything else, for example with **Must follow logs-<dataset>-<namespace>. The dataset and namespace cannot contain "-".**
 * Patterns must be lowercase and can't contain `\ / ? " < > | , # :` or spaces.
 * A destination can have at most 32 write patterns across all signals.
 
@@ -74,7 +74,7 @@ The namespace defaults to `default`. Dataset and namespace must be lowercase and
 
 Metrics from a Prometheus Remote Write source don't share the `.otel` data stream. They're written to `metrics-<dataset>.prometheus-<namespace>`, which the dialog also shows, and which matches the Prometheus index templates.
 
-Documents from a Managed _bulk source have their own field, **Documents index**, in both choices. Enter any index or data stream name. It's used as entered, with no signal prefix added, and it replaces the `_index` in each request. The request's `_index` must still start with `logs-`, `metrics-`, or `traces-` to pass the source, and the bulk response echoes it, not the index the destination wrote to. Leave the field blank to not send documents to this destination.
+Documents from a Managed _bulk source have their own field in both choices, labeled **Documents**. Enter any index or data stream name. It's used as entered, with no signal prefix added, and it replaces the `_index` in each request. The request's `_index` must still start with `logs-`, `metrics-`, or `traces-` to pass the source, and the bulk response echoes it, not the index the destination wrote to. Leave the field blank to not send documents to this destination.
 
 ## The destination's API key [streams-es-destination-api-key]
 
@@ -82,7 +82,7 @@ When you create the destination, Streams creates an {{es}} API key for it that g
 
 ## Find and manage the data streams [streams-es-destination-data-streams]
 
-The destination node on the Streams Map shows how many indices and data streams in the project match the destination's write patterns, and the **Destinations** tab lists them. The list is based on the patterns, so it also includes data streams that other shippers write to. Select an index to open its read-only **Overview** and **Retention** tabs. Refer to [View the details of an index](../destinations.md#streams-destinations-index).
+The destination node on the Streams Map shows how many indices and data streams the destination wrote to in the selected time range, and the **Destinations** tab lists them. The list comes from the collector's metrics, so a data stream that other shippers write to is listed only if this destination also wrote to it. Select an index to open its read-only **Overview** and **Retention** tabs. Refer to [View the details of an index](../destinations.md#streams-destinations-index).
 
 The data streams a destination writes to are ordinary {{es}} data streams. Manage their retention, mappings, ingest pipelines, and data quality where you do today, as [classic streams](/solutions/observability/streams/streams.md) in Streams or in **Stack Management**. An ingest pipeline attached to a data stream still runs when Streams hands the data to {{es}}, after any processing you added on the Map.
 

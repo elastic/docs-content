@@ -28,16 +28,14 @@ Prefer [Add fields](add-fields.md), [Set](set.md), [Rename fields](rename-fields
 **Configurations**
 :   One or more blocks of statements. Each block has:
 
-    * **Error mode**: overrides the default error mode for this block. **None** means the default applies.
-    * **Context**: the OTTL context the statements are written in, such as **Log**, **Span**, or **Resource**. Leave it as **None** to infer the context from the statements.
     * **Conditions**: optional OTTL conditions, one per row. When present, the block's statements run only on records that match any of them.
     * **Statements**: a list of OTTL statements, one per row, run in order.
-    * **Shared cache**: off by default. Turn it on to share the OTTL cache between all blocks that have it turned on, so a later block can use a value an earlier one stored.
+    * **Advanced**: a collapsed section with three settings, which opens by itself when one of them has an error. **Error mode** overrides the default error mode for this block, and **None** means the default applies. **Context** is the OTTL context the statements are written in, such as **Log**, **Span**, or **Resource**. Leave it as **None** to infer the context from the statements. **Shared cache** is off by default. Turn it on to share the OTTL cache between all blocks that have it turned on, so a later block can use a value an earlier one stored.
 
     Select **Add item** under **Conditions** or **Statements** to add a row, or select the minus icon to remove one. Select **Add item** below the last block to add another block.
 
 **Signals**
-:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default.
+:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default. When the pipeline carries one signal, the field isn't shown.
 
 ## Writing statements [streams-transform-statements]
 

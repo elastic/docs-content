@@ -28,13 +28,13 @@ To drop whole records instead of fields, use [Filter](filter.md).
 **Fields**
 :   One row per location. Each row has:
 
-    * **Location**: where the fields live. **Attributes** (the default), **Record**, **Body** (logs only), **Resource**, **Scope**, or **Metadata**, or **Document** when the pipeline carries documents from a Managed _bulk source.
-    * **Names**: one or more field names within the location, such as `env`. To reach a key inside a nested map, start the name with a bracket, such as `["labels"]["tier"]`. With **Record**, each name is an OTTL path from the record instead, such as `attributes["env"]`.
+    * **Location**: where the fields live. **Attributes** (the default), **Record**, **Body** (logs only), **Resource**, **Scope**, **Metadata** (metrics and documents only), or **Document** (documents only). Only the locations that exist for the processor's signals are offered.
+    * **Names**: one or more field names within the location, such as `env`. Each name suggests the keys known for the location; select one or type your own, and select **Add item** inside the row for another name. To reach a key inside a nested map, start the name with a bracket, such as `["labels"]["tier"]`. With **Record**, each name is an OTTL path from the record instead, such as `attributes["env"]`.
 
     Select **Add item** to add another location.
 
 **Signals**
-:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default.
+:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default. When the pipeline carries one signal, the field isn't shown.
 
 ## Example [streams-delete-fields-example]
 

@@ -46,7 +46,7 @@ These terms appear throughout the Streams documentation. For how they fit togeth
 :   A writing mode of an {{es}} destination in which every record of a signal is written to one data stream, named from a dataset and a namespace that you enter as `<signal>-<dataset>.otel-<namespace>`. The UI calls it **Fixed index per signal**. To learn more, refer to [Local Elasticsearch destination](destinations/elasticsearch.md#streams-es-destination-fixed).
 
 **Location**
-:   The part of a record that a processor reads or writes: **Body**, **Resource**, **Scope**, **Attributes**, **Metadata**, **Record**, or, for documents from a Managed _bulk source, **Document**. Locations mean the same thing for logs, metrics, and traces, so you don't have to pick an OTTL context. To learn more, refer to [Fields and conditions](fields-and-conditions.md#streams-fields-locations).
+:   The part of a record that a processor reads or writes: **Body**, **Resource**, **Scope**, **Attributes**, **Metadata**, **Record**, or, for documents from a Managed _bulk source, **Document**. Locations mean the same thing for logs, metrics, and traces, so you don't have to pick an OTTL context. A processor offers only the locations that exist for the signals it applies to. To learn more, refer to [Fields and conditions](fields-and-conditions.md#streams-fields-locations).
 
 **Move rule**
 :   The default kind of routing rule. It sends matching records to its destination and takes them off the path, so no rule below it sees them. The first matching move rule wins. Selected with **Route data exclusively** in the routing panel. To learn more, refer to [Route data](route-data.md).
@@ -79,7 +79,7 @@ These terms appear throughout the Streams documentation. For how they fit togeth
 :   Software that collects data and sends it to a source, such as an OpenTelemetry Collector, {{agent}} in OpenTelemetry mode, or Prometheus. Where a page says *sender* instead, it means anything that makes the request, which also covers an OpenTelemetry SDK inside your application or a test tool. To learn more, refer to [Sources](sources.md).
 
 **Signal**
-:   The kind of data a record is: logs, metrics, traces, or documents. Documents are the JSON documents sent to a Managed _bulk source, and that source type carries nothing else. Sources accept only the signals you select for them, and destinations can treat each signal differently.
+:   The kind of data a record is: logs, metrics, traces, or documents. Documents are the JSON documents sent to a Managed _bulk source, and that source type carries nothing else. The routing panel and the processor cards shorten the name to **Docs**. Sources accept only the signals you select for them, and destinations can treat each signal differently.
 
 **Source**
 :   The entry point for data into Streams: an endpoint of a given type, with its own API key, that your shippers send to. Source types are OTLP endpoint, Prometheus Remote Write, and Managed _bulk. To learn more, refer to [Sources](sources.md).

@@ -28,15 +28,15 @@ Add fields works on fields you name within a location, such as an attribute or a
 **Fields**
 :   One row per field to write. Each row has:
 
-    * **Location**: where the field lives. **Attributes** (the default), **Body** (logs only), **Resource**, **Scope**, or **Metadata**, or **Document** when the pipeline carries documents from a Managed _bulk source.
-    * **Name**: the field's name within the location, such as `deployment.environment.name`. To reach a key inside a nested map, add the inner keys in brackets, such as `department["name"]` in the body.
-    * **Value**: a literal value, with its type selected from **String**, **Integer**, **Number**, **Boolean**, or **Null**. To use an OTTL expression evaluated for each record instead, such as `Concat([attributes["host.name"], attributes["service.name"]], "/")`, select **Use OTTL value** and enter it in **OTTL value**. A field takes one or the other.
+    * **Location**: where the field lives. **Attributes** (the default), **Body** (logs only), **Resource**, **Scope**, **Metadata** (metrics and documents only), or **Document** (documents only). Only the locations that exist for the processor's signals are offered.
+    * **Name**: the field's name within the location, such as `deployment.environment.name`. To reach a key inside a nested map, start the name with a bracket, such as `["department"]["name"]` in the body.
+    * **Value**: a literal value, with its type selected from **String**, **Integer**, **Number**, **Boolean**, or **Null**. To use an OTTL expression evaluated for each record instead, such as `Concat([attributes["host.name"], attributes["service.name"]], "/")`, choose **OTTL value** in the selector next to **Value** and enter the expression there. A field takes one or the other.
     * **Action**: **Upsert** writes unconditionally. **Update** writes only when the field already exists. **Insert** writes only when the field is absent.
 
     Select **Add item** to add another field. Drag a field by its handle to reorder, or select the minus icon to remove it.
 
 **Signals**
-:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default.
+:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default. When the pipeline carries one signal, the field isn't shown.
 
 ## Examples [streams-add-fields-examples]
 

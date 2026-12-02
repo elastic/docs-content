@@ -109,7 +109,7 @@ A source is identified by its URL path, which gRPC requests don't carry. Sources
 
 * A destination node on the Streams Map shows a red **Failures** badge.
 * Hovering over the badge shows **Authentication** or **Authorization** with a percentage and a rate.
-* The destination's **Delivery failures** panel lists an **Error type** such as `security_exception`, or for Amazon S3 a code such as `InvalidAccessKeyId` or `AccessDenied`.
+* The destination's **Delivery** panel lists an **Error type** such as `security_exception`, or for Amazon S3 a code such as `InvalidAccessKeyId` or `AccessDenied`.
 
 **Cause**
 
@@ -127,9 +127,10 @@ Records that failed are dropped after the retry window and aren't recovered. Ref
 
 **Symptoms**
 
-* The dialog says **Remote Elasticsearch destinations must use an https:// Elastic Cloud endpoint on .elastic.cloud, .elastic-cloud.com or .cloud.es.io.**
+* The dialog says **Enter a valid https:// URL without credentials, a query, or a fragment.**
+* The dialog says **Remote Elasticsearch destinations must use an https:// Elastic Cloud endpoint on .elastic.cloud, .elastic-cloud.com or .cloud.es.io. Copy the endpoint from your Elastic Cloud console.**
 * The dialog says **<host> does not support Prometheus remote write. The remote cluster must run Elasticsearch 9.5.0 or later.**
-* The dialog says **<host> rejected the API key (HTTP 401)** or **The API key is not allowed to write to <host> (HTTP 403).**
+* The dialog says **<host> rejected the API key (HTTP 401). Check that the key is valid and has not expired.** or **The API key is not allowed to write to <host> (HTTP 403).**
 * The dialog says **<host> refused the request (HTTP 403). Check the deployment's traffic filters and the API key's privileges.**
 * The destination is created, but a **Could not verify the remote cluster** warning appears.
 
@@ -139,7 +140,8 @@ When you save a Remote Elasticsearch destination, Streams checks the endpoint an
 
 **Resolution**
 
-1. For the endpoint message, copy the {{es}} endpoint from the {{ecloud}} console. Self-managed clusters and other domains aren't accepted.
+1. For the URL message, make sure the endpoint starts with `https://` and has nothing after the host and port.
+1. For the Elastic Cloud endpoint message, copy the {{es}} endpoint from the {{ecloud}} console. Self-managed clusters and other domains aren't accepted.
 1. For the Prometheus remote write message, upgrade the remote deployment to 9.5.0 or later, or use a {{serverless-short}} project.
 1. For `401`, create a new API key on the remote deployment and paste its **Encoded** value.
 1. For **The API key is not allowed to write**, grant the key `create_doc` and `auto_configure` on the data streams the destination writes to, including the `metrics-*.prometheus-*` names.
@@ -187,7 +189,7 @@ If the destination shows a rate but the data isn't in **Discover**, the records 
 
 **Symptoms**
 
-* The destination's panel says **No sources are connected to this destination yet. Connect one on the Map to start sending data.**
+* On the **Destinations** tab, the destination's expanded row says **No sources are connected to this destination yet. Connect one on the Map to start sending data.**, and its panel on the Streams Map says **No sources are connected to this destination yet. Connect one to start sending data.** Only a Local Elasticsearch destination shows the message.
 * On the Streams Map, the line under the destination's name reads **No source**, and the node shows **Data not flowing in**.
 
 **Cause**

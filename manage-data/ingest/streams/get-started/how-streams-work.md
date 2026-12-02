@@ -61,7 +61,7 @@ The Streams Map is where you build streams. Every source, pipeline, router, and 
 
 ## What Elastic runs for you [streams-how-elastic-runs]
 
-Streams is a managed Elastic Cloud service. The buffer that absorbs bursts and the OpenTelemetry Collectors that run your pipelines and routers are deployed, patched, and scaled by Elastic as part of {{serverless-full}}. They sit outside {{es}}, so processing and routing finish before data reaches your project, and none of that work uses the compute that indexes and serves your searches.
+Streams is a managed Elastic Cloud service. The buffer that absorbs bursts and the OpenTelemetry Collectors that run your pipelines and routers are deployed, patched, and scaled by Elastic as part of {{serverless-full}}. There's no queue or collector for you to run or size. They sit outside {{es}}, so processing and routing finish before data reaches your project, and none of that work uses the compute that indexes and serves your searches.
 
 When you change a pipeline or a router on the Streams Map and save, the collectors pick up the change. There's nothing to restart or redeploy, and your shippers keep pointing at the same source throughout.
 

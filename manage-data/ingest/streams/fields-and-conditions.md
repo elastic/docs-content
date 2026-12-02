@@ -26,21 +26,21 @@ A document from a [Managed _bulk source](sources/elasticsearch-bulk.md) is a rec
 
 ## Locations in processor forms [streams-fields-locations]
 
-When a processor form asks where a field lives, you pick a **Location** and give the field's **Name** or **Path** within it. The default is **Attributes** in Add fields, Delete fields, Move fields, and Rename fields, and **Record** in Set. Each location stands for one part of the record:
+When a processor form asks where a field lives, you pick a **Location** and give the field's **Name** or **Path** within it. The default is **Attributes** in Add fields, Delete fields, Move fields, and Rename fields, and **Record** in Set. A processor offers only the locations that exist for the signals you selected for it, so **Body** disappears when logs aren't selected, and a processor that applies to documents alone has no **Record**. Each location stands for one part of the record:
 
 | Location | What it is |
 | --- | --- |
 | **Body** | The log record body. For structured logs, a key inside it such as `message`. Logs only. |
-| **Document** | A field of a document from a Managed _bulk source, by its key, such as `order.status`. A dotted key is one key, not a path into nested objects. Offered when the pipeline carries documents. |
+| **Document** | A field of a document from a Managed _bulk source, by its key, such as `order.status`. A dotted key is one key, not a path into nested objects. Offered when the processor's **Signals** include documents. |
 | **Resource** | Resource-level fields shared by all records from the same source, such as `service.name` or `deployment.environment.name`. |
 | **Scope** | Instrumentation scope fields, such as the library name and version. |
 | **Attributes** | The current record's attributes, for example `http.request.method` on a log record or span. |
-| **Metadata** | Metadata that travels with a batch of data through the pipeline, for all signals. It isn't sent to the destination with each record. |
+| **Metadata** | The metadata of the current record, for records that have it, such as a metric's `unit` or `description`. On records without metadata, its attributes. Offered when the processor's **Signals** include metrics or documents. |
 | **Record** | The complete current record: a log record, span, or data point. Available in Set, Delete fields, Move fields, and Rename fields, where the path can reach fields such as a log's `severity_text`. |
 
-In the [Set](processors/set.md) processor you can instead select **Use Context** next to **Location** and choose an explicit OTTL context, such as **Resource**, **Scope**, **Log**, **Span**, **Span event**, **Metric**, or **Data point**, or select **Leave unset** and write a full OTTL path, for example `log.severity_text` or `datapoint.attributes["host.name"]`. Locations are portable across signals, so prefer them unless you need something only a context exposes.
+In the [Set](processors/set.md) processor, the row is labeled **Target**, and its first selector decides what the path is relative to. Keep **Location** and pick one from the table. Choose **Context** instead to address a field through an explicit OTTL context, such as **Resource**, **Scope**, **Log**, **Span**, **Span event**, **Metric**, or **Data point**. Choose **Not set** to write a full OTTL path, for example `log.severity_text` or `datapoint.attributes["host.name"]`. Locations are portable across signals, so prefer them unless you need something only a context exposes.
 
-The [Filter](processors/filter.md) and [Transform](processors/transform.md) processors have no **Location**. Each of their blocks has a **Context** instead. Leave it as **None** to let Streams infer the context from what you write.
+The [Filter](processors/filter.md) and [Transform](processors/transform.md) processors have no **Location**. Each of their blocks has a **Context** instead, under **Advanced** next to the block's **Error mode**. Leave it as **None** to let Streams infer the context from what you write.
 
 ## Refer to fields in OTTL [streams-fields-paths]
 

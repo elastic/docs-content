@@ -40,7 +40,7 @@ Each step builds on the one before it, so follow them in order:
 
 Everything in this tutorial happens on the Streams Map. To open it, find **Streams** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Map** tab.
 
-The Map opens with a toolbar at the bottom that has **Source** and **Destination** buttons for adding nodes, and **Undo**, **Redo**, and zoom controls. Once you've added nodes, the Map shows every source, pipeline, router, and destination in your project as connected nodes, and a stream is any path from a source to a destination.
+The Map opens with a toolbar at the bottom that has **Undo** and **Redo** buttons and the **Source** and **Destination** buttons for adding nodes, and zoom controls in the bottom-left corner. Once you've added nodes, the Map shows every source, pipeline, router, and destination in your project as connected nodes, and a stream is any path from a source to a destination.
 :::::
 
 :::::{step} Create a source
@@ -170,7 +170,7 @@ A `200` response with an empty body means the source accepted the records. Where
 
 Within a minute of the first request, you can see the data in two places:
 
-1. On the Map, the source node switches from **Waiting for data...** to **Live** with the rate of accepted records, and the destination node switches from **Data not flowing in** to a rate and the average time a write took. Statistics refresh every 30 seconds and cover the last 15 minutes, so a short delay after the first request is normal, and a single `curl` request shows as `<0.01/s`. The index count next to the state is the number of indices and data streams in the project that match the destination's write patterns, not what this stream wrote, so it can be high before your data arrives.
+1. On the Map, the source node switches from **Waiting for data...** to **Live** with the rate of accepted records, and the destination node switches from **Data not flowing in** to a rate and the average time a write took. Statistics refresh every 30 seconds and cover the last 15 minutes, so a short delay after the first request is normal, and a single `curl` request shows as `<0.01/s`. An index count appears next to the state once the destination has written somewhere. It's the number of indices and data streams this destination wrote to in the selected time range.
 1. Go to **Discover**, select **Query in ES|QL** in the application menu if the editor isn't in {{esql}} mode yet, then paste the following query and select **Run**. In Automatic mode, a record that carries `data_stream.dataset` and `data_stream.namespace` attributes lands in `logs-<dataset>.otel-<namespace>`, and a record without them, like the ones in this tutorial, lands in the default data stream for its signal. Refer to [How Auto mode picks a data stream](../destinations/elasticsearch.md#streams-es-destination-auto-data-stream).
 
    ```esql

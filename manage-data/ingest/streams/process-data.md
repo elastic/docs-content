@@ -65,11 +65,11 @@ To add a pipeline, you need the **Admin** role.
 
 1. On the Streams Map, hover over the connection where the processing should run, select the {icon}`plus_circle` plus icon that appears on it, then select **Add processing**. A pipeline node appears on the connection and the **Processing** panel opens.
 1. Select **Add processor**, then pick a processor from the **Processor** list.
-1. Under **Signals**, choose which of **Logs**, **Metrics**, **Traces**, and **Documents** the processor applies to. Only the signals the pipeline carries are offered. A processor that doesn't support a signal can't be applied to it.
-1. Configure the processor and select **Create**. The settings differ per processor and are described on the pages listed under [Available processors](#streams-process-available). The processor appears as a card that summarizes its configuration.
-1. Select **Save and apply**.
+1. Under **Signals**, choose which of **Logs**, **Metrics**, **Traces**, and **Documents** the processor applies to. Only the signals the pipeline carries are offered. A processor that doesn't support a signal can't be applied to it. When the pipeline carries a single signal, there's no **Signals** field, and the processor applies to that signal.
+1. Configure the processor and select **Create**. The settings differ per processor and are described on the pages listed under [Available processors](#streams-process-available). The processor appears as a card with a one-line summary of its configuration and a badge for each signal it applies to, with the Documents signal shown as **Docs**. Hover over the summary to read it in full when it's cut short.
+1. Select **Save and apply**. It stays disabled while a processor form is open, with the hint **Create, update or cancel the processor you are editing first.**
 
-When you create a processor, Streams checks its configuration against the backend first. A processor with errors can't be created, and one with warnings asks you to **Continue anyway**.
+When you create a processor, Streams checks its configuration against the backend first. A processor with errors can't be created, and one with warnings asks you to **Continue anyway**. If the backend can't be reached, the processor is created unchecked and the panel says **Some processors could not be checked**.
 
 :::{warning}
 Saved processing applies to live data immediately. There's no way to test a processor against sample data first, so add processors one at a time, start with one whose effect is easy to spot, and check the result in **Discover** before adding the next. A processor that drops records or deletes fields takes effect on data your shippers are sending right now.
@@ -77,20 +77,20 @@ Saved processing applies to live data immediately. There's no way to test a proc
 
 ## Manage the processors in a pipeline [streams-process-manage]
 
-To open a pipeline, select its node on the Streams Map. In the **Processing** panel, each processor is a card, and processors run top to bottom. On the Map, the pipeline node shows the records per second that reach it and the time a record spends in it, for the saved pipeline. Until data flows through it, the node reads **No data**.
+To open a pipeline, select its node on the Streams Map. In the **Processing** panel, each processor is a card, and processors run top to bottom. On the Map, the pipeline node shows the records per second that reach it and the time a record spends in it, for the saved pipeline. The node shows no figures until the first measurement arrives, and **No data** when a measurement has neither a rate nor a duration.
 
 From the panel, you can:
 
 - **Add a processor**: Select {icon}`processor` **Create processor** below the last card.
-- **Edit a processor**: Open the {icon}`boxes_vertical` **Step context menu** on its card and select **Edit**. Change the configuration, then select **Update**.
+- **Edit a processor**: Open the {icon}`ellipsis` **Step context menu** on its card and select **Edit**. Change the configuration, then select **Update**.
 - **Duplicate a processor**: Open the **Step context menu** and select **Duplicate**. The copy appears below the original.
-- **Reorder processors**: Open the **Step context menu** and select **Move up** or **Move down**, or drag a card by the {icon}`grab` handle before its name.
-- **Delete a processor**: Open the **Step context menu** and select **Delete**.
+- **Reorder processors**: Open the **Step context menu** and select **Move up** or **Move down**, or drag a card by the {icon}`drag_vertical` handle before its name.
+- **Delete a processor**: Open the **Step context menu** and select **Delete**, then confirm with **Delete processor**. The same button is at the bottom of the processor's form while you edit it.
 - **Delete the whole pipeline**: Select the {icon}`trash` **Delete all processors** icon in the panel header and confirm. When you save, the pipeline node disappears from the Map.
 
-None of these changes run until you select **Save and apply**. Until then, new and changed processors are marked **Unsaved**. Select **Cancel** to drop the unsaved changes and keep the last saved pipeline.
+None of these changes run until you select **Save and apply**. Until then, new and changed processors are marked **Unsaved**, and the form of a processor you're editing keeps its **Create** or **Update**, **Cancel**, and **Delete processor** buttons in view while you scroll.
 
-If you close the panel with the {icon}`cross` icon or select outside it while you have unsaved changes, Streams asks whether to discard them. Select **Keep editing** to return to the panel, or **Discard changes** to drop them.
+If you select **Cancel**, close the panel with the {icon}`cross` icon, or select outside it while you have unsaved changes, Streams asks **Discard unsaved processing changes?**. Select **Keep editing** to return to the panel, or **Discard changes** to drop them and keep the last saved pipeline.
 
 ## Related pages [streams-process-related]
 

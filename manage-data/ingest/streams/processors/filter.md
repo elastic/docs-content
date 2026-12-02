@@ -32,14 +32,13 @@ A Filter processor acts on live data as soon as you select **Save and apply**, a
 **Configurations**
 :   One or more blocks of conditions. A record is dropped when it matches any condition of any block. Each block has:
 
-    * **Error mode**: overrides the default error mode for this block. **None** means the default applies.
-    * **Context**: the OTTL context the conditions are written in, such as **Log**, **Span**, or **Resource**. Leave it as **None** to infer the context from the conditions.
     * **Conditions**: a list of OTTL conditions, one per row. Matching any of them drops the record. Select **Add item** to add a condition, drag a row by its handle to reorder, or select the minus icon to remove it.
+    * **Advanced**: a collapsed section with two settings, which opens by itself when one of them has an error. **Error mode** overrides the default error mode for this block, and **None** means the default applies. **Context** is the OTTL context the conditions are written in, such as **Log**, **Span**, or **Resource**. Leave it as **None** to infer the context from the conditions.
 
     Select **Add item** below the last block to add another block.
 
 **Signals**
-:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default.
+:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default. When the pipeline carries one signal, the field isn't shown.
 
 ## Writing conditions [streams-filter-conditions]
 

@@ -42,10 +42,10 @@ These limitations affect whether, and how many times, a record reaches its desti
 
 The Streams Map tells you whether data flows, but not much more:
 
-* Statistics are limited to throughput in records per second and, on pipeline and destination nodes, an average duration. Among failures, only a destination's authentication and authorization failures are reported, as a **Failures** badge and a **Delivery failures** panel. Records a processor dropped, records that matched no routing rule, and requests a source refused aren't counted, and other destination rejections appear only as **Other failures** in the delivery chart.
+* Statistics are limited to throughput in records per second and, on pipeline and destination nodes, an average duration. Among failures, only a destination's authentication and authorization failures are reported, as a **Failures** badge and in the **Delivery** section of the destination's panel. Records a processor dropped, records that matched no routing rule, and requests a source refused aren't counted, and other destination rejections appear only as **Other failures** in the delivery chart.
 * There's no end-to-end latency figure for a stream.
-* Router nodes show no statistics. A source that isn't connected to any destination accepts records and drops them; its node shows **Live**, and nothing on the Map tells you the records went nowhere.
-* The indices listed for a Local Elasticsearch destination are the ones that match its write patterns, not the ones the stream has written to.
+* Router nodes show no statistics. A source that isn't connected to any destination still accepts records; its node shows **Live**, and nothing on the Map tells you the records went nowhere. Whether they're discarded or delivered later, once you connect a destination, isn't guaranteed either way during the preview.
+* The indices listed for a Local Elasticsearch destination come from the collector's metrics for the selected time range. A destination whose collector hasn't reported yet lists none, and a data stream that rejected every record isn't listed.
 * There's no alerting on stream health.
 
 For what the Map does show and how to read it, refer to [Monitor streams](monitor-streams.md).
@@ -81,7 +81,7 @@ For what the processors do, refer to [Process data](process-data.md).
 These limitations affect what a router can do with a record:
 
 * Each routing rule sends to one target. The Map lets you draw one line from a rule. The configuration itself allows several targets, but there's no way to set them in the UI.
-* A copy rule needs a condition. Only one rule, the **Default** move rule, can have none, and it's always last. The routing panel accepts a copy rule without a condition, but **Save changes** then fails.
+* A copy rule needs a condition. Only one rule, the **Default** move rule, can have none, and it's always last. The routing panel accepts a copy rule without a condition, but **Save changes** then fails. That includes the copy rule the panel adds on its own when you add routing on a connection from a pipeline that feeds other destinations. Refer to [Add a router](route-data.md#streams-route-add).
 * Rules can't be named. On the Streams Map, each rule is labeled by its position, **rule 1**, **rule 2**, and so on, and the label changes when you reorder the rules.
 * Deleting a destination deletes every routing rule whose only target it was, without listing the rules in the confirmation. Refer to [Route data](route-data.md#streams-route-edit).
 * Records that match no rule are dropped. The number of unmatched records isn't shown.

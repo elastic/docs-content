@@ -28,14 +28,14 @@ To move a field between locations, such as from the record's attributes to the r
 **Fields**
 :   One row per rename. Each row has:
 
-    * **Location**: where the field lives. **Attributes** (the default), **Record**, **Body** (logs only), **Resource**, **Scope**, or **Metadata**, or **Document** when the pipeline carries documents from a Managed _bulk source.
+    * **Location**: where the field lives. **Attributes** (the default), **Record**, **Body** (logs only), **Resource**, **Scope**, **Metadata** (metrics and documents only), or **Document** (documents only). Only the locations that exist for the processor's signals are offered.
     * **Name**: the field's current name within the location, such as `env`. With **Record**, the name is a path from the record instead. Select one of the suggested paths, such as `attributes["key"]`, `body["key"]`, or `trace_state["key"]`, and replace `key` with the field's name, or type a path.
     * **New name**: the name to give it, in the same form as **Name**.
 
     Select **Add item** to add another rename.
 
 **Signals**
-:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default.
+:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default. When the pipeline carries one signal, the field isn't shown.
 
 ## Example [streams-rename-fields-example]
 

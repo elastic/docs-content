@@ -26,15 +26,15 @@ The **Set** processor writes a value to a field addressed by its path. It covers
 **Operations**
 :   One row per field to write. Each row has:
 
-    * **Location**: the base of the path. **Record** (the default), **Body** (logs only), **Resource**, **Scope**, **Attributes**, or **Metadata**, or **Document** when the pipeline carries documents from a Managed _bulk source. Locations are portable across signals. To address a field through an explicit OTTL context instead, such as **Log**, **Span**, or **Data point**, select **Use Context** and pick the context. To write a full OTTL path, select **Leave unset**.
+    * **Target**: what the path is relative to. With **Location** chosen in the first selector, pick **Record** (the default), **Body** (logs only), **Resource**, **Scope**, **Attributes**, **Metadata** (metrics and documents only), or **Document** (documents only). Only the locations that exist for the processor's signals are offered, and they're portable across signals. To address a field through an explicit OTTL context instead, such as **Log**, **Span**, or **Data point**, choose **Context** and pick one. To write a full OTTL path, choose **Not set**.
     * **Path**: the field's path within the location, or a full OTTL path when no location is set. The field suggests the paths known for the chosen location or context, such as `attributes["key"]`, `event_name`, or `trace_id.string`; select one or type your own.
-    * **Value**: a literal value, with its type selected from **String**, **Integer**, **Number**, **Boolean**, or **Null**. To use an OTTL expression evaluated in the applicable context instead, select **Use OTTL value** and enter it in **OTTL value**. A field takes one or the other.
+    * **Value**: a literal value, with its type selected from **String**, **Integer**, **Number**, **Boolean**, or **Null**. To use an OTTL expression evaluated in the applicable context instead, choose **OTTL value** in the selector next to **Value** and enter the expression there. A field takes one or the other.
     * **Action**: **Upsert** writes unconditionally. **Update** writes only when the field already exists. **Insert** writes only when the field is absent.
 
     Select **Add item** to add another operation.
 
 **Signals**
-:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default.
+:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default. When the pipeline carries one signal, the field isn't shown.
 
 ## Examples [streams-set-examples]
 
@@ -49,7 +49,7 @@ Copy the trace ID into an attribute so you can filter on it in Discover:
 
 Set a span's status message from one of its attributes, with an explicit context:
 
-* **Operations**: select **Use Context** and choose **Span**, Path `status.message`, OTTL value `attributes["error.message"]`, Action **Update**
+* **Operations**: choose **Context** in the **Target** selector and pick **Span**, Path `status.message`, OTTL value `attributes["error.message"]`, Action **Update**
 
 ## Related pages [streams-set-related]
 
