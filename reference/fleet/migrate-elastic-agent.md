@@ -18,17 +18,17 @@ For a seamless migration, we advise that you create an identical agent policy in
 
 This guide takes you through the steps to migrate your {{agent}}s by snapshotting a source cluster and restoring it on a target cluster. These instructions assume that you have an {{ecloud}} deployment, but they can be applied to on-premise clusters as well.
 
+Because the snapshot captures {{fleet}} at a point in time, the restored cluster doesn't include policies, agents, or settings that you created after the snapshot.
+
 
 ## Encrypted saved objects and the {{kib}} encryption key [migrate-elastic-agent-encryption]
 
-{{fleet}} stores some sensitive settings, such as the uninstall tokens of tamper-protected agents, as encrypted saved objects. {{kib}} can read them only with the encryption key they were encrypted with, which is set by `xpack.encryptedSavedObjects.encryptionKey`.
+{{fleet}} stores some sensitive settings, such as the uninstall tokens for tamper-protected agent policies, as encrypted saved objects. {{kib}} can read them only with the encryption key they were encrypted with, which is set by `xpack.encryptedSavedObjects.encryptionKey`.
 
 * If your target is an {{ecloud}} deployment, you don't need to provide the encryption key yourself.
 * If your target is a self-managed cluster, configure the same `xpack.encryptedSavedObjects.encryptionKey` in the target {{kib}} before you restore the snapshot. Otherwise, {{fleet}} might not be able to decrypt these objects. Refer to [Secure saved objects](/deploy-manage/security/secure-saved-objects.md) for details, including how to keep old keys as decryption-only keys.
 
 The {{agent}}s themselves don't depend on this key. They only need to reach the same {{fleet-server}} endpoint and use the same API keys.
-
-Because the snapshot captures {{fleet}} at a point in time, any policies, agents, or settings created after the snapshot are not present in the restored cluster.
 
 
 ## Take a snapshot of the source cluster [migrate-elastic-agent-take-snapshot]
@@ -223,7 +223,7 @@ The agents can now be re-enrolled into these policies and migrated over to the n
 ## Migrate {{agent}}s to the new target cluster [migrate-elastic-agent-migrated-agents]
 
 ::::{note}
-Agents to be migrated cannot be tamper-protected or running as a {{fleet-server}}.
+Agents to be migrated cannot be tamper-protected or running as a {{fleet-server}}. This restriction applies to migrating the agents themselves. The uninstall tokens for tamper-protected agent policies are still restored with the snapshot, as described in [Encrypted saved objects and the {{kib}} encryption key](#migrate-elastic-agent-encryption).
 ::::
 
 In order to ensure that all required API keys are correctly created, the agents in your current cluster need to be re-enrolled into the new target cluster.
