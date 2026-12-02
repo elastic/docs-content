@@ -313,7 +313,7 @@ outputs:
 
     When this setting is `true`, none of the inputs that run as Beat receivers send data while {{agent}} waits, including inputs that use other outputs, because the OTel runtime doesn't start until the token file is read.
 
-    With the default `retry_on_failure.max_retries` of `0`, {{agent}} waits until the file exists. If you set `max_retries` and the file still doesn't exist after that many checks, the inputs that run as Beat receivers don't start, and {{agent}} tries again later.
+    With the default `retry_on_failure.max_retries` of `0`, {{agent}} waits until the file exists. If you set `max_retries` and the file still doesn't exist after that many checks, the inputs that run as Beat receivers don't start. {{agent}} restarts the OTel runtime, which checks for the file again. The delay between restarts grows to at most 10 seconds.
 
     When this setting is `false`, {{agent}} checks for the file in the background, and only authentication to Kafka fails until the file is read. If you set `max_retries` and the file still doesn't exist after that many checks, {{agent}} stops checking for the file, and authentication to Kafka keeps failing. To recover, restart {{agent}}.
 
