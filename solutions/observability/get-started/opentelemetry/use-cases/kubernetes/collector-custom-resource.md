@@ -379,7 +379,7 @@ Send DaemonSet traffic to the headless Service. Because gRPC holds long-lived co
 
 The DaemonSet collector runs on every node to collect host metrics, pod logs, {{k8s}} node metrics, and application OTLP telemetry, then forwards everything to the gateway.
 
-Because it requires access to the node's filesystem, Kubelet API, and {{k8s}} object metadata, create a `ServiceAccount` and `ClusterRole` first:
+Because it requires access to the node's filesystem, Kubelet API, and {{k8s}} object metadata, create a `ServiceAccount` and `ClusterRole` first. The cluster collector in the next step uses the same `ServiceAccount`, so the `ClusterRole` also grants read access to the workload resources that collector watches, such as jobs and horizontal pod autoscalers:
 
 ```yaml
 apiVersion: v1
@@ -394,10 +394,16 @@ metadata:
   name: edot-collector
 rules:
   - apiGroups: [""]
-    resources: [nodes, nodes/proxy, nodes/metrics, services, endpoints, pods, events, namespaces]
+    resources: [nodes, nodes/proxy, nodes/metrics, nodes/stats, services, endpoints, pods, events, namespaces, replicationcontrollers, resourcequotas]
     verbs: [get, list, watch]
   - apiGroups: [apps]
     resources: [replicasets, deployments, statefulsets, daemonsets]
+    verbs: [get, list, watch]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [get, list, watch]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
     verbs: [get, list, watch]
   - nonResourceURLs: [/metrics, /metrics/cadvisor]
     verbs: [get]
