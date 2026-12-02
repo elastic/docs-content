@@ -38,6 +38,7 @@ To complete this tutorial, you need a running {{es}} cluster and an {{infer}} op
 - Enabled by default on {{ech}} and {{serverless-short}}.
 - Available on {{ece}}, {{eck}}, and self-managed clusters through [Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md).
 - On {{serverless-full}}, use an [{{es}} {{vectordb}} project](/solutions/vector-database.md) ([start a free 14-day trial](https://cloud.elastic.co/serverless-registration?onboarding_token=vector)).
+- Check [EIS rate limits](/explore-analyze/elastic-inference/eis-rate-limits.md#eis-rate-limits-embeddings) before running large ingestion jobs.
 
 :::
 
