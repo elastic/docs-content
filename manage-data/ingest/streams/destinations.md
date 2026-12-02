@@ -8,7 +8,7 @@ products:
   - id: cloud-serverless
 ---
 
-# Destinations
+# Write data to destinations
 
 A destination is where a stream ends. It's the place data is written to, together with the credentials used to write it. Every stream needs at least one. A record reaches a destination after it has passed through the pipelines and routers between the source and the destination, and the same record can reach several destinations when a router copies it.
 

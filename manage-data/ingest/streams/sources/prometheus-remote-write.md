@@ -8,7 +8,7 @@ products:
   - id: cloud-serverless
 ---
 
-# Prometheus Remote Write source
+# Ingest metrics with a Prometheus Remote Write source
 
 A **Prometheus Remote Write** source accepts metrics from a Prometheus server, Grafana Alloy, or any other sender that implements the Prometheus Remote Write protocol. Use it to bring Prometheus metrics into the same pipelines and destinations as the rest of your telemetry, for example to drop high-cardinality series before they're indexed or to copy them to a second deployment.
 

@@ -8,7 +8,7 @@ products:
   - id: cloud-serverless
 ---
 
-# Local Elasticsearch destination
+# Write to Elasticsearch in your project
 
 A **Local Elasticsearch** destination writes data from a stream to the {{serverless-short}} project you're working in. It's the destination for anything you want to search, visualize, and alert on in this project, and the one that most streams end at. One destination is one connection to the project, and the records it carries can land in many data streams, as many as its write patterns allow. Streams creates and manages the destination's credentials for you, so the only decisions are how the target data streams are named and what the destination is allowed to write to.
 

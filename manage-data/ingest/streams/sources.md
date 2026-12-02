@@ -8,7 +8,7 @@ products:
   - id: cloud-serverless
 ---
 
-# Sources
+# Ingest data through sources
 
 A source is how data enters Streams. It's an endpoint of a given type, with its own API keys, that your shippers send to. Everything connected downstream of a source on the Streams Map, the pipelines, routers, and destinations, applies to all the data that enters through it. Create a separate source for each kind of traffic you want to process or route differently.
 

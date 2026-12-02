@@ -8,7 +8,7 @@ products:
   - id: cloud-serverless
 ---
 
-# Managed _bulk source
+# Ingest documents with a Managed _bulk source
 
 A **Managed _bulk** source accepts JSON documents sent with the {{es}} bulk API. Point a script or application that already builds bulk requests at the source instead of at {{es}}, add the source's API key, and the documents go through the pipelines, routers, and destinations you connect on the Streams Map before they're indexed. The source supports only part of the bulk API, and Logstash, Beats, and standalone {{agent}} can't connect to it. Refer to [What the source accepts](#streams-bulk-source-accepts).
 
