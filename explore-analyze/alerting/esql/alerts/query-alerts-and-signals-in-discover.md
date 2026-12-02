@@ -83,6 +83,18 @@ FROM .rule-events
 | KEEP @timestamp, group_hash, severity, episode.id, episode.status, data
 ```
 
+### Find alerts by the words in their reason [find-by-reason]
+
+{applies_to}`stack: ga 9.7+` Returns `breached` events whose [reason](../rules/yaml-rule-schema-reference.md#reason-fields) contains a word. Search `reason.text` for this. A comparison on `reason` matches only the whole value.
+
+```esql
+FROM .rule-events
+// reason.text matches by word. reason matches only the whole value
+| WHERE type == "alert" AND MATCH(reason.text, "delay")
+// Return the rule and the full reason text
+| KEEP @timestamp, rule.id, reason
+```
+
 ### Identify evaluation gaps [identify-no-data]
 
 `no_data` rows appear when a rule with [no-data handling](../rules/configure-no-data-handling.md) configured finds no matching data during an evaluation cycle. Events with `type: signal` don't include `no_data`. A cluster of these rows can indicate a data pipeline issue or a misconfigured rule.
