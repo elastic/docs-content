@@ -140,6 +140,8 @@ The `kafka` output supports the following settings, grouped by category. Many of
 
     To authenticate with Kerberos, leave `sasl.mechanism` unset and use the [Kerberos settings](#output-kafka-kerberos-settings).
 
+    {applies_to}`stack: ga 9.7+` To authenticate with an access token that you get outside of {{agent}}, set `sasl.mechanism` to `OAUTHBEARER` and use the [bearer token settings](#output-kafka-bearer-token-settings).
+
 `ssl` $$$kafka-ssl-setting$$$
 :   When sending data to a secured cluster through the `kafka` output, {{agent}} can use SSL/TLS. For a list of available settings, refer to [SSL/TLS](/reference/fleet/elastic-agent-ssl-configuration.md), specifically the settings under [Table 7, Common configuration options](/reference/fleet/elastic-agent-ssl-configuration.md#common-ssl-options) and [Table 8, Client configuration options](/reference/fleet/elastic-agent-ssl-configuration.md#client-ssl-options).
 
@@ -150,6 +152,8 @@ stack: ga 9.6+
 ```
 
 To authenticate to Kafka with OAuth 2.0, set `sasl.mechanism` to `OAUTHBEARER` and configure an OAuth 2.0 client under `auth.oauth2client`. {{agent}} requests an access token from your authorization server, uses it to authenticate to Kafka, and requests a new token before the current one expires.
+
+{applies_to}`stack: ga 9.7+` If you get the access token outside of {{agent}}, for example as a Kubernetes projected service account token, use the [bearer token settings](#output-kafka-bearer-token-settings) instead.
 
 OAuth 2.0 authentication works only when the inputs that send data to the output run as [Beat receivers](/reference/fleet/elastic-agent-as-otel-collector.md#beat-receivers) in the OpenTelemetry (OTel) runtime of {{agent}}.
 
@@ -251,6 +255,69 @@ The following settings apply only to the JWT bearer grant:
 
 `auth.oauth2client.claims`
 :   (map) Additional claims to include in the JWT.
+
+
+### Bearer token settings [output-kafka-bearer-token-settings]
+```{applies_to}
+stack: ga 9.7+
+```
+
+To authenticate to Kafka with an access token that you get outside of {{agent}}, such as a Kubernetes projected service account token, set `sasl.mechanism` to `OAUTHBEARER` and configure the token under `auth.bearertoken`. Unlike the [OAuth 2.0 settings](#output-kafka-oauth2-settings), {{agent}} doesn't request or renew the token. It uses the token that you provide. You can't use `auth.bearertoken` and `auth.oauth2client` in the same output.
+
+You can provide the token in a file or directly in the configuration. When you use a file, {{agent}} watches it for changes and uses the new token the next time it authenticates to Kafka. To rotate the token, update the file before the current token expires.
+
+Bearer token authentication works only when the inputs that send data to the output run as [Beat receivers](/reference/fleet/elastic-agent-as-otel-collector.md#beat-receivers) in the OpenTelemetry (OTel) runtime of {{agent}}.
+
+This example configures a Kafka output that reads the token from a file and keeps checking for the file if it doesn't exist when {{agent}} starts:
+
+```yaml
+outputs:
+  kafka-output:
+    type: kafka
+    hosts:
+      - 'kafka1:9093'
+    topic: 'elastic-agent'
+    sasl:
+      mechanism: OAUTHBEARER
+    auth:
+      bearertoken:
+        filename: /var/run/secrets/tokens/kafka-token
+        retry_on_failure:
+          enabled: true
+          interval: 5s
+```
+
+`auth.bearertoken.filename`
+:   (string) **Required** unless you set `token`. The path to a file that contains the token. {{agent}} uses the first non-empty line that doesn't start with `#`, and ignores any text after the first space or tab on that line, so you can add comments after the token. If you also set `token`, `filename` takes precedence.
+
+    By default, if the file doesn't exist or is empty when {{agent}} starts, {{agent}} reports an error and can't authenticate to Kafka. If the file is created after {{agent}} starts, use `retry_on_failure`. If a later update to the file can't be read, {{agent}} keeps using the last token that it read.
+
+`auth.bearertoken.token`
+:   (string) **Required** unless you set `filename`. The access token that {{agent}} uses to authenticate to Kafka, set directly in the configuration. To rotate the token, update the configuration.
+
+`auth.bearertoken.retry_on_failure.enabled`
+:   (boolean) Optional. Whether {{agent}} keeps checking for the file set in `filename` when the file doesn't exist at startup, for example because it's created after {{agent}} starts. Requires `filename`.
+
+    **Default:** `false`
+
+`auth.bearertoken.retry_on_failure.interval`
+:   (string) **Required** when `retry_on_failure.enabled` is `true`. How long to wait between checks for the file, for example `5s`.
+
+`auth.bearertoken.retry_on_failure.max_retries`
+:   (int) Optional. The maximum number of times to check for the file again. `0` means that {{agent}} keeps checking until the file exists.
+
+    **Default:** `0`
+
+`auth.bearertoken.wait_for_token_file`
+:   (boolean) Optional. Whether {{agent}} waits until it reads the token file before it starts sending data. Requires `filename` and `retry_on_failure.enabled: true`.
+
+    When this setting is `true`, none of the inputs that run as Beat receivers send data while {{agent}} waits, including inputs that use other outputs.
+
+    With the default `retry_on_failure.max_retries` of `0`, {{agent}} waits until the file exists. If you set `max_retries` and the file still doesn't exist after that many checks, the inputs that run as Beat receivers don't start, and {{agent}} tries again later.
+
+    When this setting is `false`, {{agent}} checks for the file in the background. Only authentication to Kafka fails until the file is read.
+
+    **Default:** `false`
 
 
 ### Kerberos settings [output-kafka-kerberos-settings]
