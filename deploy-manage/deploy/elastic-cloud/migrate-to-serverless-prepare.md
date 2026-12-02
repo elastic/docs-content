@@ -507,6 +507,20 @@ Remote cluster connections for cross-cluster search (CCS) and cross-cluster repl
 
 ::::
 
+::::{step} Prepare client applications and ingestion tools
+:anchor: migrate-to-serverless-prepare-clients
+
+Prepare the configuration changes your applications and ingestion tools need to connect to the destination project. Use the [destination endpoints](find-connection-details-serverless.md) and the [application credentials](#migrate-to-serverless-access) prepared earlier.
+
+Review the [Serverless architectural differences](differences-from-other-elasticsearch-offerings.md#architectural-differences) and adapt application behavior where needed:
+
+- Remove custom `routing` parameters from document and search requests, and replace any application behavior that depends on them.
+- If browser applications send requests directly to {{es}}, route those requests through a backend service because cross-origin resource sharing (CORS) is unavailable.
+
+The next section covers testing these changes as part of validating the complete solution.
+
+::::
+
 ::::::
 
 ## Next step
