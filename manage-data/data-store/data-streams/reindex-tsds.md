@@ -433,7 +433,7 @@ PUT _index_template/my-new-tsds-template
 Don't add optional data stream lifecycle details such as downsampling or data retention to the template yet.
 By using only the default configuration, you reduce the actions that can modify the destination while you reindex.
 
-{applies_to}`stack: ga 9.6+` Omitting those details still assigns a [default data stream lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md). To keep the destination unmanaged while you reindex, turn off the lifecycle.
+{applies_to}`stack: ga 9.6+` Omitting those details still assigns a [minimum data stream lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md). To keep the destination unmanaged while you reindex, turn off the lifecycle.
 <!--
 TO-DO: As part of https://github.com/elastic/docs-content/issues/9642
 [turn off the lifecycle](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md#turn-off-lifecycle).
