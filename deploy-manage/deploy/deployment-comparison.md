@@ -61,6 +61,7 @@ For more details about feature availability in {{serverless-short}}, refer to []
 | Feature/capability | Fully self-managed, ECE, ECK | ECH | {{serverless-short}} |
 |-------------------|-------------------------------|---------|----------------------|
 | Custom plugins and bundles | Available | Available | No |
+| [Elastic managed content crawlers](/solutions/security/get-started/content-crawlers.md) | No | Available | Available |
 | [Self-managed content crawlers](elasticsearch://reference/search-connectors/self-managed-connectors.md) | Available | Limited | Limited |
 | [{{es}}-Hadoop integration](elasticsearch-hadoop://reference/index.md) | Available | Available | No |
 | Search across clusters or projects | [Cross-cluster search](/explore-analyze/cross-cluster-search.md) | [Cross-cluster search](/explore-analyze/cross-cluster-search.md) | [Cross-project search](/deploy-manage/cross-project-search-config.md) |

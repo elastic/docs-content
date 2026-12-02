@@ -23,9 +23,7 @@ The **Pipelines** tab under **Content crawlers** lets you manage the ingest pipe
 To work with ingest pipelines using these UI tools, open the **Pipelines** tab.
 
 To find this tab in the Kibana UI:
-1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers**, then select **Build / Content crawlers** from the results.
-
-   In {{stack}} 9.6 and earlier, search for **Connectors** and select **Build / Connectors**.
+1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Connectors** in earlier versions), then select **Build / Content crawlers** (or **Build / Connectors**) from the results.
 2. Select the content crawler you want to work with. For example, `azure-blob-storage`.
 3. On the content crawler’s page, open the **Pipelines** tab.
 4. From here, you can follow the instructions to create custom pipelines, and set up ML inference pipelines.
@@ -73,16 +71,12 @@ Aside from the pipeline itself, you have a few configuration options which contr
 * **Run ML Inference** - Only available on index-specific pipelines. This controls whether or not the optional `<index-name>@ml-inference` pipeline will be run. Enabled by default.
 
 * For content crawlers, you can opt in or out per index. These settings are stored in Elasticsearch in the `.elastic-connectors` index, in the document that corresponds to the specific index. You can change these settings there directly. Alternatively, you can:
-  1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers**, then select **Build / Content crawlers** from the results.
-
-     In {{stack}} 9.6 and earlier, search for **Connectors** and select **Build / Connectors**.
+  1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Connectors** in earlier versions), then select **Build / Content crawlers** (or **Build / Connectors**) from the results.
   2. Choose your content crawler, then go to **Pipelines** → **Settings** to make changes.
 
 * You can also change the deployment-wide defaults. These settings are stored in the Elasticsearch mapping for `.elastic-connectors` in the `_meta` section. You can change these settings there directly.
 Alternatively, you can:
-  1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers**, then select **Build / Content crawlers** from the results.
-
-     In {{stack}} 9.6 and earlier, search for **Connectors** and select **Build / Connectors**.
+  1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Connectors** in earlier versions), then select **Build / Content crawlers** (or **Build / Connectors**) from the results.
   2. Choose your content crawler, then go to **Configuration** to make changes.
 
 Changing the deployment-wide defaults will not impact any existing indices, but will only impact any newly created indices defaults. Those defaults will still be able to be overridden by the index-specific settings.

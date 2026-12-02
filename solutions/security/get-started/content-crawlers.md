@@ -50,9 +50,7 @@ Self-managed content crawlers run on your own infrastructure, independent of whe
 
 To learn about setup for self-managed content crawlers, refer to [Self-managed content crawlers](elasticsearch://reference/search-connectors/self-managed-connectors.md). To set up an Elastic managed content crawler:
 
-1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers**.
-
-   In {{stack}} 9.6 and earlier, search for **Content connectors**.
+1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Content connectors** in earlier versions).
 1. Click **New Content Crawler**.
 1. Under **Content crawler**, select your desired data source.
 1. Under **Setup**, select your deployment method. 
@@ -65,9 +63,7 @@ To learn about setup for self-managed content crawlers, refer to [Self-managed c
 
 To manage an existing content crawler:
 
-1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers**.
-
-   In {{stack}} 9.6 and earlier, search for **Content connectors**.
+1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Content connectors** in earlier versions).
 1. Click the content crawler you want to manage to open its settings page, which has six tabs:
   - **Overview**: View general information such as the content crawler's name, ID, status, pipeline, and content sync history. Manage the content crawler's pipeline and attached index.
   - **Documents**: View data from the content crawler.

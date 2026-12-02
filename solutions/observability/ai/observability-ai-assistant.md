@@ -190,7 +190,7 @@ Field names in custom indices have no specific requirements. Any `semantic_text`
 
    **Use the UI**:
 
-   - Use the global search field to find **Content crawlers**. In {{stack}} 9.6 and earlier, search for **Content connectors**.
+   - Use the global search field to find **Content crawlers** (or **Content connectors** in earlier versions).
    - Create a content crawler for your data source (example: [GitHub content crawler](elasticsearch://reference/search-connectors/es-connectors-github.md))
    - If your Space lacks the Search solution, either create the content crawler from a different space or change your space **Solution view** to `Classic`
 
@@ -515,7 +515,7 @@ The AI Assistant Settings page contains the following tabs:
 
 * **Settings**: Configures the main AI Assistant settings, which are explained directly within the interface.
 * **Knowledge base**: Manages [knowledge base entries](#obs-ai-kb-ui).
-* **Content Crawlers**: Provides a link to the {{kib}} **Content crawlers** page for content crawler configuration. In {{stack}} 9.6 and earlier, this tab is named **Content Connectors**.
+* **Content Crawlers**: Provides a link to the {{kib}} **Content crawlers** page for content crawler configuration. This tab is named **Content Connectors** in earlier versions.
 
 ### Add Elastic documentation [obs-ai-product-documentation]
 
