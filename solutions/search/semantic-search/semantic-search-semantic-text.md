@@ -44,11 +44,11 @@ To complete this tutorial, you need a running {{es}} cluster and an {{infer}} op
 :::{tab-item} ML nodes
 :sync: ml-nodes
 
-Host models directly on your cluster's [{{ml}} nodes](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#ml-node-role) if you run {{ece}}, {{eck}}, or a self-managed cluster without Cloud Connect, or need {{infer}} to stay inside your cluster:
+Host models directly on [{{ml}} nodes](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#ml-node-role) when you run {{ece}}, {{eck}}, or a self-managed cluster without Cloud Connect, need {{infer}} to stay inside your cluster, or want to run a custom trained model imported with [Eland](/explore-analyze/machine-learning/nlp/ml-nlp-import-model.md):
 
 - Preconfigured in-cluster endpoints are `.elser-2-elasticsearch` and `.multilingual-e5-small-elasticsearch` (Jina models are available on EIS, not ML nodes).
-- Ensure your cluster has an {{ml}} node with an [appropriate license]({{subscriptions}}).
-- On {{serverless-full}}, running custom models on ML nodes requires an [{{es}} project](/solutions/elasticsearch-solution-project.md).
+- On {{ech}}, {{ece}}, {{eck}}, and self-managed clusters, ensure your cluster has an {{ml}} node with an [appropriate license]({{subscriptions}}).
+- On {{serverless-full}}, Elastic manages ML compute automatically, and deploying custom trained models requires an [{{es}} project](/solutions/elasticsearch-solution-project.md) (not available in {{vectordb}} projects).
 
 :::
 
@@ -138,6 +138,16 @@ curl -X PUT "${ELASTICSEARCH_URL}/semantic-embeddings" \
 :::
 
 ::::
+
+:::{dropdown} Example response
+```console-result
+{
+  "acknowledged": true,
+  "shards_acknowledged": true,
+  "index": "semantic-embeddings"
+}
+```
+:::
 
 :::{note}
 For production environments, explicitly specify `inference_id` because the default endpoint can change across versions and deployments. Refer to [Potential issues when mixing embedding models across indices](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoint-considerations).
