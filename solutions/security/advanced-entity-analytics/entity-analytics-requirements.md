@@ -153,8 +153,27 @@ In {{serverless-short}}, the Admin role already includes the necessary privilege
 
 **All** for the **Security** and **Saved Objects Management** features
 
+$$$entity-store-update-api-key$$$
 :::{important}
-The entity store's background tasks run with the privileges of the user who turned on the entity store, as they were at that time. If you change that user's role later, a user with the updated role must stop and restart the entity store so the tasks pick up the updated privileges.
+The entity store's background tasks run with an API key that holds the privileges of the user who turned on the entity store, as they were at that time. Changing that user's role, or removing that user, does not change the key.
+
+To make the tasks use new privileges, call the update API key endpoint as a user who has the updated role and the [privileges](#_privileges_3) required to turn on the entity store. The tasks then run with that user's current privileges. Do this after you change the role of the user who turned on the entity store, or to move the tasks to another user:
+
+```console
+POST kbn://api/security/entity_store/update_api_key
+{}
+```
+
+The call keeps the tasks' schedules and state, and it doesn't change entity data. The previous API keys are removed automatically after a short delay, or you can invalidate them yourself once the call returns.
+:::
+
+:::{important}
+:applies_to: {serverless: ga}
+Projects where the entity store was turned on before the index names changed use indices with the `security_` prefix. These projects are migrated once, automatically and in the background, to names without the prefix. The migration covers every space in the project where the entity store was already turned on, and you don't need to do anything for it. Projects that turn on the entity store after the change already use the names without the prefix, so the migration doesn't apply to them.
+
+If your project uses custom roles that grant only the previous `security_` index patterns, those roles lose access to Entity analytics once the project is migrated. Users with such a role see a missing privileges message, entity details don't load, and the entity store's background tasks stop picking up new entities.
+
+To avoid this, update each custom role now to grant the index privileges listed in this section, which use the names without the `security_` prefix. Then call the update API key endpoint (`POST kbn://api/security/entity_store/update_api_key`) so the background tasks use the updated privileges. Refer to [the update API key note](#entity-store-update-api-key) for details.
 :::
 :::
 
