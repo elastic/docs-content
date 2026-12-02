@@ -15,7 +15,9 @@ products:
 
 Attack Discovery uses large language models (LLMs) to analyze alerts and identify potential attacks. Each discovery groups related alerts into an attack narrative. It shows which users and hosts are involved, how alerts map to the MITRE ATT&CK matrix, and which threat actor might be responsible. Use discoveries to prioritize investigation and shorten mean time to respond.
 
-You can start a run from the UI (manual or scheduled), from an automated workflow, or from an {{agent-builder}} conversation. All methods use the same analysis steps.
+You can start a run from the UI (manual or scheduled), from an automated workflow, or from an {{agent-builder}} conversation. All methods use the same analysis steps. To act on the attacks you confirm, refer to [Respond and contain](/solutions/security/respond-and-contain.md).
+
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6` To have {{alertzero}} take an attack from discovery to containment, with a forensics report and proposed response actions, refer to [](/solutions/security/alertzero/respond-to-attack.md).
 
 For a demo, refer to the following video (click to view).
 
@@ -43,4 +45,4 @@ Each discovery includes the following information describing the potential threa
 
 ## Get started with Attack Discovery [attack-discovery-get-started]
 
-Choose how to start a run from the **Attacks** view, a workflow, {{agent-builder}}, or the **Attack Discovery** page in [Run Attack Discovery](/solutions/security/ai/attack-discovery/run-attack-discovery.md).
+Depending on your version and deployment, you can start a run from the **Attacks** view, a workflow, {{agent-builder}}, or the standalone **Attack Discovery** page. To find the option that fits how you work, refer to [Run Attack Discovery](/solutions/security/ai/attack-discovery/run-attack-discovery.md).

@@ -24,7 +24,7 @@ The **Hosts** page provides a metrics-driven view of your infrastructure backed 
 
 To access the **Hosts** page in:
 - **Elastic Stack,** find **Infrastructure** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
-- **Serverless,** go to **Infrastructure → Hosts** in your Elastic Observability Serverless project.
+- **Serverless,** go to **Infrastructure** → **Hosts** in your Elastic Observability Serverless project.
 
 :::{image} /solutions/images/serverless-hosts.png
 :alt: Screenshot of the Hosts page
@@ -37,7 +37,7 @@ To learn more about the metrics shown on this page, refer to the [Metrics refere
 **Don’t see any metrics?**
 
 
-If you haven’t added data yet, click **Add data → Host** and select how you want to monitor your host—OpenTelemetry or Elastic Agent.
+If you haven’t added data yet, click **Add data** → **Host** and select how you want to monitor your host—OpenTelemetry or Elastic Agent.
 
 For more on collecting host data, refer to:
 * [OpenTelemetry](elastic-agent://reference/edot-collector/config/configure-metrics-collection.md#process-metrics)
@@ -155,7 +155,7 @@ To learn more about creating and managing rules, refer to [Alerting](/solutions/
 
 ::::
 
-## Select the data collection schema[host-schema-selector]
+## Select the data collection schema [host-schema-selector]
 ```{applies_to}
 stack: ga 9.2
 serverless: ga
@@ -167,7 +167,7 @@ Refer to [Host metrics](../../../reference/observability/observability-host-metr
 
 ## View host details [view-host-details]
 
-Without leaving the **Hosts** page, you can view enhanced metrics relating to each host running in your infrastructure. In the list of hosts, find the host you want to monitor, then click the **Toggle dialog with details** icon ![expand icon](/solutions/images/serverless-expand-icon.png "") to display the host details overlay.
+Without leaving the **Hosts** page, you can view enhanced metrics relating to each host running in your infrastructure. In the list of hosts, find the host you want to monitor, then select the **View details** icon {icon}`expand` (**Toggle dialog with details** in earlier {{stack}} versions) to display the host details overlay.
 
 {applies_to}`{stack: "ga 9.2", serverless: "ga"}` The host details overlay adapts according to the [selected schema](#host-schema-selector). When viewing host data collected using OpenTelemetry, you see the following differences:
 
@@ -259,20 +259,23 @@ The processes listed in the **Top processes** table are based on an aggregation 
 
 :::::
 
-% Stateful only for Profiling
-
-:::::{dropdown} Universal Profiling
-The **Universal Profiling** tab shows CPU usage down to the application code level. From here, you can find the sources of resource usage, and identify code that can be optimized to reduce infrastructure costs. The Universal Profiling tab has the following views.
+:::::{dropdown} Profiling
+:applies_to: { stack: ga, serverless: preview }
+The **Profiling** tab (**Universal Profiling** in earlier versions) shows CPU usage down to the application code level. From here, you can find the sources of resource usage, and identify code that can be optimized to reduce infrastructure costs. The tab has the following views.
 
 |     |     |
 | --- | --- |
 | **Flamegraph** | A visual representation of the functions that consume the most resources. Each rectangle represents a function. The rectangle width represents the time spent in the function. The number of stacked rectangles represents the stack depth, or the number of functions called to reach the current function. |
 | **Top 10 Functions** | A list of the most expensive lines of code on your host. See the most frequently sampled functions, broken down by CPU time, annualized CO2, and annualized cost estimates. |
+| **Threads** | Stacktraces grouped by thread name for the selected host. |
 
-For more on Universal Profiling, refer to the [Universal Profiling](/solutions/observability/infra-and-hosts/universal-profiling.md) docs.
+{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` The tab shows OpenTelemetry profiling data. On {{stack}} deployments where the host also has Universal Profiling data, use the schema selector on the tab to choose which data to view.
+
+Each view has a link that opens the same view in the Profiling app, for example **Go to Profiling Flamegraph** (**Go to Universal Profiling Flamegraph** in earlier versions). To learn how to read these views, refer to [Profiling](/solutions/observability/infra-and-hosts/profiling.md).
 
 :::{image} /solutions/images/observability-universal-profiling-overlay.png
-:alt: Host Universal Profiling
+:alt: Host details with the Profiling tab selected, a flamegraph of OpenTelemetry samples, and the Go to Profiling Flamegraph link.
+:width: 763px
 :screenshot:
 :::
 
@@ -329,12 +332,7 @@ To learn more about roles, refer to [Assign user roles and privileges](/deploy-m
 
 ::::
 
-
-::::{important}
 You must have an active [{{agent}}](/reference/fleet/install-elastic-agents.md) with an assigned agent policy that includes the [Osquery Manager](https://docs.elastic.co/en/integrations/osquery_manager.html) integration.
-
-::::
-
 
 The **Osquery** tab allows you to build SQL statements to query your host data. You can create and run live or saved queries against the {{agent}}. Osquery results are stored in {{es}} so that you can use the {{stack}} to search, analyze, and visualize your host metrics. To create saved queries and add scheduled query groups, refer to [Osquery](/solutions/security/investigate/osquery.md).
 
@@ -426,7 +424,7 @@ When a host is detected by APM, but is not collecting full metrics (for example,
 
 This could mean that the APM agent has not been configured to use the correct host name. Instead, the host name might be the container name or the Kubernetes pod name.
 
-To get the correct host name, you need to set some additional configuration options, specifically `system.kubernetes.node.name` as described in [Kubernetes data](/solutions/observability/apm/managed-intake-service-event-api.md#kubernetes-data).
+To get the correct host name, you need to set some additional configuration options, specifically `system.kubernetes.node.name` as described in [Kubernetes data](/solutions/observability/apm/managed-inputs-apm-intake-event-api.md#kubernetes-data).
 
 ### I don't see all of my host data [observability-analyze-hosts-i-dont-see-all-of-my-host-data]
 ```{applies_to}

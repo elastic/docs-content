@@ -83,7 +83,7 @@ A **filter** is a rule on structured fields in your index, such as "in stock," "
 
 Add a `filter` clause to your kNN request so only matching documents are returned. This is important for catalogs where most items are out of scope for a given user.
 
-- [Filtered kNN search](knn.md#knn-search-filter-example)
+- [Filtered kNN search](knn/filtered-knn-search.md)
 
 :::::
 
@@ -171,7 +171,7 @@ Store facts, chat turns, or summaries so an assistant can load relevant past con
 
 Store a user or session ID, a timestamp, and optional expiry fields. Decide whether each stored item is a full message, a short fact, or a summary so search returns the right level of detail.
 
-- [Index basics](../get-started/index-basics.md)
+[Learn more about building indices](/manage-data/data-store/index-basics.md).
 
 :::::
 
