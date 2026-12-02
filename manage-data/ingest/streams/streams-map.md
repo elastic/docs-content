@@ -8,9 +8,9 @@ products:
   - id: cloud-serverless
 ---
 
-# Work with the Streams Map
+# Streams Map
 
-The Streams Map is where you build streams. Each source, pipeline, router, and destination in your project is a node, and the connections between them show where data goes. You can follow the path a record takes from a shipper to {{es}} or Amazon S3, and change it in place.
+The Streams Map is where you build streams. Each source, pipeline, router, and destination in your project is a node, and the connections between them show where data goes. You can follow the path a record takes from a shipper to {{es}} or Amazon S3, and change it in place. This page explains what the Map shows, how to change a stream on it, and how to move around it.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
@@ -58,14 +58,14 @@ To change anything on the Streams Map, you need the **Admin** role. With read ac
 
 You build a stream by creating nodes and connecting them. Everything happens on the Map:
 
-* **Create a source or destination**: Select **Source** or **Destination** in the toolbar at the bottom of the Map and fill in the dialog. The new node appears on the Map and is saved right away. Refer to [Sources](sources.md) and [Destinations](destinations.md). On an empty Map, **Add source** opens the same dialog as **Source** in the toolbar.
+* **Create a source or destination**: Select **Source** or **Destination** in the toolbar at the bottom of the Map, or **Add source** on an empty Map, and fill in the dialog. Refer to [Ingest data through sources](sources.md) and [Write data to destinations](destinations.md).
 * **Connect nodes**: Drag from the handle on the right edge of a source, pipeline, or routing rule to the handle on the left edge of a pipeline, router, or destination. While you drag, the nodes that can take the connection stay lit with their handles highlighted, the others fade, and a tip at the top of the Map says why. If a search hides the only nodes that could take it, the tip tells you to clear the search.
 * **What can connect**: A node can take the line only if it shares a signal with the node you're dragging from, doesn't already receive its data, and accepts that kind of connection. A routing rule has one outgoing connection. A source can connect to several destinations, once to each.
 * **Move or remove a connection**: Drag the end of a connection to another node to move it, or drop it on the empty background to remove it. Pressing anywhere on the line starts the same drag from its destination end, and the nodes fade in the same way, with the line's current target staying lit. Where lines overlap and the drag picks up the wrong one, drop it back on the handle it came from, which changes nothing, and try again.
-* **Add processing or routing on a connection**: Hover over the connection, select the {icon}`plus_circle` plus icon that appears on it, then select **Add processing** or **Add routing**. The new node sits on that connection. Routing can only be added to a connection that ends at a destination. Refer to [Process data](process-data.md) and [Route data](route-data.md).
-* **Open a node**: Select it. A source opens its details, a pipeline opens the **Processing** panel, and a router opens the **Edit routing** panel. A destination opens a panel with its **Delivery** section and its configuration or, for a Local Elasticsearch destination, the indices it wrote to in the selected time range. Select an index name there to open the index's read-only **Overview** and **Retention** tabs. Refer to [Open a destination from the Map](destinations.md#streams-destinations-open).
-* **Delete a source or destination**: Select the node and press {kbd}`del` or {kbd}`backspace`. The node disappears, but the deletion is saved only when you select **Save changes**, and **Undo** brings it back until then. To delete right away instead, open the node and select **Delete source** or **Delete destination** at the bottom of its panel, then confirm. That deletion is saved immediately, like deleting from the **Sources** or **Destinations** tab.
-* **Delete a pipeline or router**: A pipeline disappears when you delete all of its processors in the **Processing** panel and select **Save and apply**. A router disappears when you delete all of its rules in the **Edit routing** panel and select **Apply**, then **Save changes**.
+* **Add processing or routing on a connection**: Hover over the connection, select the {icon}`plus_circle` plus icon that appears on it, then select **Add processing** or **Add routing**. The new node sits on that connection. Refer to [Process data](process-data.md) and [Route data](route-data.md).
+* **Open a node**: Select it. A source opens its details, a pipeline opens the **Processing** panel, a router opens the **Edit routing** panel, and a destination opens a panel with its **Delivery** section and, for a Local Elasticsearch destination, the indices it wrote to. Refer to [Open a destination from the Map](destinations.md#streams-destinations-open).
+* **Delete a source or destination**: Select the node and press {kbd}`del` or {kbd}`backspace`, then select **Save changes**; until then, **Undo** brings it back. To delete right away instead, open the node and select **Delete source** or **Delete destination** at the bottom of its panel. For what a deletion takes with it, refer to [Manage sources](sources.md#streams-sources-manage) and [Manage destinations](destinations.md#streams-destinations-manage).
+* **Delete a pipeline or router**: Delete all of its processors in the **Processing** panel, or all of its rules in the **Edit routing** panel, and the node disappears when you save. Refer to [Manage the processors in a pipeline](process-data.md#streams-process-manage) and [Edit a router](route-data.md#streams-route-edit).
 * **Undo** and **Redo**: Step back and forward through your edits with the toolbar buttons or the [keyboard shortcuts](#streams-map-keyboard).
 
 Connections, routers, and nodes you delete with the keyboard exist only in your browser until you select **Save changes** at the top of the Map. Before saving, the Map checks the configuration. For example, a pipeline that doesn't lead to a destination blocks the save until you connect it or delete its processors.
@@ -99,6 +99,12 @@ You can work on the Map without a mouse. Select the Map background first, so the
 | {kbd}`cmd+z` | {kbd}`ctrl+z` | Undo the last edit. |
 | {kbd}`cmd+shift+z` | {kbd}`ctrl+shift+z` or {kbd}`ctrl+y` | Redo the edit you undid. |
 | {kbd}`esc` | {kbd}`esc` | Close an open menu and clear the selection. |
+
+## Next steps [streams-map-next]
+
+* [Build your first stream](get-started/build-your-first-stream.md): Create a source and a destination, connect them, and send test records.
+* [Ingest data through sources](sources.md): Create the sources your shippers send to and manage their API keys.
+* [Write data to destinations](destinations.md): Choose where the data lands and how it's written.
 
 ## Related pages [streams-map-related]
 

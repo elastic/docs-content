@@ -224,7 +224,7 @@ No source leads to the destination. Either nothing is connected to it, or you dr
 ## Related pages [streams-troubleshoot-related]
 
 * [Monitor streams](monitor-streams.md): Learn what the states and statistics on the Streams Map mean, and what Streams doesn't report yet.
-* [Work with the Streams Map](streams-map.md): Learn how to read the Map, connect nodes, and save your changes.
+* [Streams Map](streams-map.md): Learn how to read the Map, connect nodes, and save your changes.
 * [Build your first stream](get-started/build-your-first-stream.md): Follow the tutorial that most of these problems come up in.
 * [OTLP source](sources/otlp.md), [Prometheus Remote Write source](sources/prometheus-remote-write.md), and [Managed _bulk source](sources/elasticsearch-bulk.md): Find the endpoint URLs, the API key, and the sender configuration for each source type.
 * [Process data before it reaches Elasticsearch](process-data.md): Learn how pipelines run and how to add and manage processors.

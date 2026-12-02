@@ -78,6 +78,6 @@ Each row of the **Sources** table has these columns:
 * [OTLP source](sources/otlp.md): Send OpenTelemetry logs, metrics, and traces from a collector, an SDK, or the Kubernetes Operator.
 * [Prometheus Remote Write source](sources/prometheus-remote-write.md): Send metrics from Prometheus or Grafana Alloy.
 * [Managed _bulk source](sources/elasticsearch-bulk.md): Send JSON documents with the {{es}} bulk API from a script or application.
-* [Work with the Streams Map](streams-map.md): Connect a source to pipelines, routers, and destinations, and save the result.
+* [Streams Map](streams-map.md): Connect a source to pipelines, routers, and destinations, and save the result.
 * [Privileges and API keys](security.md): Learn what a source key can do and how to rotate and revoke keys.
 * [Streams limitations](limitations.md#streams-limitations-sources): Check which shippers and protocols sources don't support.

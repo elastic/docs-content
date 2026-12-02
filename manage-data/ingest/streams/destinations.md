@@ -119,7 +119,7 @@ On the Streams Map, a destination whose credential is rejected shows a **Failure
 * [Local Elasticsearch destination](destinations/elasticsearch.md): Write to the project you're in, and choose how data streams are named and what the destination is allowed to write to.
 * [Remote Elasticsearch destination](destinations/remote-elasticsearch.md): Write to another Elastic Cloud deployment with an API key you supply.
 * [Amazon S3 destination](destinations/s3.md): Write newline-delimited JSON to a bucket you own.
-* [Work with the Streams Map](streams-map.md): Connect sources, pipelines, and routers to destinations, and save the result.
+* [Streams Map](streams-map.md): Connect sources, pipelines, and routers to destinations, and save the result.
 * [Route data](route-data.md): Send different records to different destinations, or copy a record to more than one.
 * [Privileges and API keys](security.md#streams-security-destinations): Learn how destination credentials are created or stored and which role can create destinations.
 * [Streams limitations](limitations.md#streams-limitations-destinations): Check what destinations don't support.

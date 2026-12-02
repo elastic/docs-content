@@ -92,7 +92,7 @@ The panel shows no dropped-data warning for this router, because the **Default**
 
 ## Related pages [streams-route-related]
 
-* [Work with the Streams Map](streams-map.md): Learn how to add nodes on connections, connect them, and save your changes.
+* [Streams Map](streams-map.md): Learn how to add nodes on connections, connect them, and save your changes.
 * [Process data before it reaches Elasticsearch](process-data.md): Change or drop records before or after a router.
 * [Fields and conditions](fields-and-conditions.md): Learn how to refer to fields in OTTL and write the conditions of routing rules.
 * [Destinations](destinations.md): Learn what each destination type accepts and what happens to data it can't store.

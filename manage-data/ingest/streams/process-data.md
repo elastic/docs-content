@@ -60,7 +60,7 @@ If you select **Cancel**, close the panel with the {icon}`cross` icon, or select
 * [Processors](processors/index.md): See every processor you can add, what each one does, and the fields they share.
 * [Route data](route-data.md): Add a router to send records to different destinations by condition, or to copy them to more than one.
 * [Fields and conditions](fields-and-conditions.md): Learn what each location means, how to refer to fields in OTTL, and how to write conditions.
-* [Work with the Streams Map](streams-map.md): Learn how to read the Map, add nodes on connections, connect them, and save your changes.
+* [Streams Map](streams-map.md): Learn how to read the Map, add nodes on connections, connect them, and save your changes.
 * [How Streams works](get-started/how-streams-work.md): Understand how sources, pipelines, routers, and destinations fit together.
 * [Streams limitations](limitations.md#streams-limitations-processing): Check what processing can't do yet before you plan a pipeline.
 * [Troubleshooting](troubleshooting.md#streams-troubleshoot-processor-list): Find out what to do when the processor list is empty or can't be edited.

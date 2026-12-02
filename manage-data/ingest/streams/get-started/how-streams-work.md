@@ -70,7 +70,7 @@ Whatever a destination can't store is dropped, and a failing destination doesn't
 
 The Streams Map is where you build streams. Every source, pipeline, router, and destination is a node, and the connections between them show where data goes. You add a pipeline or a router on a connection, on the path the data takes.
 
-Changes to connections and routers run only after you select **Save changes**, and changes to processors only after you select **Save and apply** in the **Processing** panel. The **Sources** and **Destinations** tabs next to the Map list the same sources and destinations as tables. Refer to [Work with the Streams Map](../streams-map.md).
+Changes to connections and routers run only after you select **Save changes**, and changes to processors only after you select **Save and apply** in the **Processing** panel. The **Sources** and **Destinations** tabs next to the Map list the same sources and destinations as tables. Refer to [Streams Map](../streams-map.md).
 
 ## What Elastic runs for you [streams-how-elastic-runs]
 

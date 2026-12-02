@@ -28,7 +28,7 @@ These terms appear throughout the Streams documentation. For how they fit togeth
 :   A boolean expression in the OpenTelemetry Transformation Language (OTTL) that a routing rule or a processor evaluates against each record. To learn more, refer to [Fields and conditions](fields-and-conditions.md#streams-fields-conditions).
 
 **Connection**
-:   A line between two nodes on the Streams Map, along which data flows. Hover over a connection to add processing or routing on it. To learn more, refer to [Work with the Streams Map](streams-map.md).
+:   A line between two nodes on the Streams Map, along which data flows. Hover over a connection to add processing or routing on it. To learn more, refer to [Streams Map](streams-map.md).
 
 **Context**
 :   In OTTL, the part of the data model that a condition or statement is written against, such as **Resource**, **Scope**, **Log**, or **Span**. The Filter and Transform processors ask for it per block. Other processors use locations instead, so you don't have to choose one. To learn more, refer to [Fields and conditions](fields-and-conditions.md#streams-fields-locations).
@@ -49,7 +49,7 @@ These terms appear throughout the Streams documentation. For how they fit togeth
 :   The default kind of routing rule. It sends matching records to its destination and takes them off the path, so no rule below it sees them. The first matching move rule wins. Selected with **Route data exclusively** in the routing panel. To learn more, refer to [Route data](route-data.md).
 
 **Node**
-:   A source, pipeline, router, or destination on the Streams Map. Select a node to open its panel. To learn more, refer to [Work with the Streams Map](streams-map.md).
+:   A source, pipeline, router, or destination on the Streams Map. Select a node to open its panel. To learn more, refer to [Streams Map](streams-map.md).
 
 **OTLP**
 :   The OpenTelemetry Protocol, the format that OpenTelemetry SDKs, collectors, and agents use to send logs, metrics, and traces. An OTLP endpoint source accepts it over HTTP. To learn more, refer to [OTLP source](sources/otlp.md).
@@ -85,7 +85,7 @@ These terms appear throughout the Streams documentation. For how they fit togeth
 :   Any path from a source to a destination on the Streams Map. A stream isn't something you create or name directly. You build one by connecting a source to a destination, directly or through pipelines and routers. To learn more, refer to [Build your first stream](get-started/build-your-first-stream.md).
 
 **Streams Map**
-:   The graph in Streams where every source, pipeline, router, and destination is a node and you build streams by connecting them. The **Sources** and **Destinations** tabs show the same objects as tables. To learn more, refer to [Work with the Streams Map](streams-map.md).
+:   The graph in Streams where every source, pipeline, router, and destination is a node and you build streams by connecting them. The **Sources** and **Destinations** tabs show the same objects as tables. To learn more, refer to [Streams Map](streams-map.md).
 
 **Write pattern**
 :   An index pattern, such as `logs-*-*`, that limits what a Local Elasticsearch destination's API key is allowed to write to. Write patterns constrain permissions, not routing. To learn more, refer to [Local Elasticsearch destination](destinations/elasticsearch.md).
