@@ -95,7 +95,11 @@ stack: ga 9.6+
 serverless: ga
 ```
 
-You can also query bucket, record, and influencer results with {{esql}}, using the `.ml-anomalies` [reserved view](elasticsearch://reference/query-languages/esql/esql-views.md#esql-views-reserved). You can run the query anywhere you use {{esql}}, such as [Discover](/explore-analyze/discover/use-esql.md), [{{dev-tools-app}}](/explore-analyze/query-filter/tools/console.md), or the [{{esql}} REST API](elasticsearch://reference/query-languages/esql/esql-rest.md). To query the view, you need the `read` index privilege on `.ml-anomalies*`, a pattern that covers both the view and the results indices behind it. The following examples show how to query this view.
+You can also query bucket, record, and influencer results with {{esql}}, using the `.ml-anomalies` [reserved view](elasticsearch://reference/query-languages/esql/esql-views.md#esql-views-reserved). You can run the query anywhere you use {{esql}}, such as [Discover](/explore-analyze/discover/use-esql.md), [{{dev-tools-app}}](/explore-analyze/query-filter/tools/console.md), or the [{{esql}} REST API](elasticsearch://reference/query-languages/esql/esql-rest.md).
+
+To query the view, you need the `read` index privilege on `.ml-anomalies*`, a pattern that covers both the view and the results indices behind it. On {{stack}} deployments, the [built-in](elasticsearch://reference/elasticsearch/roles.md) `machine_learning_user` and `machine_learning_admin` roles include this privilege. If you don't have it, or if no {{anomaly-job}} exists yet in the cluster or project, the query fails with an `Unknown index [.ml-anomalies]` error.
+
+The following examples show how to query this view.
 
 Get the maximum record score for each 10-minute interval for one job. Replace `response_code_rates` with the ID of your job:
 
