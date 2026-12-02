@@ -53,7 +53,7 @@ If you do not mind migrating from {{ilm-init}} to data stream lifecycle, you don
 
 To keep {{ilm-init}} managing the indices, select the option that matches the scope you need:
 
-1. **All new backing indices in the cluster:** Set the dynamic cluster setting [`data_streams.lifecycle.prefer_by_default.metrics_enabled`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#data-streams-lifecycle-prefer-by-default-metrics-enabled) to `false`:
+- **All new backing indices in the cluster:** Set the dynamic cluster setting [`data_streams.lifecycle.prefer_by_default.metrics_enabled`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#data-streams-lifecycle-prefer-by-default-metrics-enabled) to `false`:
 
    ```console
    PUT _cluster/settings
@@ -68,8 +68,8 @@ To keep {{ilm-init}} managing the indices, select the option that matches the sc
    This cluster setting doesn't change backing indices that already have [`index.lifecycle.prefer_ilm`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#index-lifecycle-prefer-ilm) set to `false`.
    To change those, refer to the third option.
    :::
-2. **New backing indices of specific data streams:** Set [`index.lifecycle.prefer_ilm`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#index-lifecycle-prefer-ilm) to `true` in the component or index template.
-3. **Existing backing indices of a data stream:** Update the data stream settings. The following request changes [`index.lifecycle.prefer_ilm`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#index-lifecycle-prefer-ilm) on all backing indices of the data stream:
+- **New backing indices of specific data streams:** Set [`index.lifecycle.prefer_ilm`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#index-lifecycle-prefer-ilm) to `true` in the component or index template.
+- **Existing backing indices of a data stream:** Update the data stream settings. The following request changes [`index.lifecycle.prefer_ilm`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#index-lifecycle-prefer-ilm) on all backing indices of the data stream:
 
    ```console
    PUT _data_stream/my-time-series/_settings
