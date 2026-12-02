@@ -28,6 +28,7 @@ Before you assign a service account to a workflow, make sure you meet these requ
 - You need the **Update** [Workflows privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-workflows-subfeatures) to assign an account. To run the workflow and review its execution, you also need **Execute** and **Read Workflow Execution**.
 - You need the `manage_security` cluster privilege to add, change, or remove the workflow's service account assignment. Editing or deleting a workflow assigned to a service account also requires this privilege, in addition to the corresponding Workflows privilege.
 - If the workflow uses `ai.agent`, assign the service account roles that grant [Agent Builder and model access](/explore-analyze/ai-features/agent-builder/permissions.md#privilege-reference). This includes **Agent Builder: Read** and, when using a {{kib}} connector, **Actions and Connectors: Read**. The account also needs access to the agent and the data privileges required by its tools.
+- {applies_to}`self: ga` [Set up HTTPS in {{es}}](/deploy-manage/security/set-up-basic-security-plus-https.md). For each run, {{kib}} exchanges the account's credential for a short-lived token through the {{es}} token service, which requires TLS for HTTP.
 
 ## Assign a service account [assign-workflow-service-account]
 
@@ -76,6 +77,8 @@ A workflow assigned to a service account never falls back to the triggering user
 - If the account was deleted and recreated with the same name, the old assignment no longer matches it. Remove the assignment, save the workflow, then assign the recreated account.
 
 [Update the account or its roles](/deploy-manage/users-roles/cluster-or-deployment-auth/manage-service-accounts-in-kibana.md#update-service-account-kibana), or assign a different account, then run the workflow again.
+
+{applies_to}`self: ga` If every run fails with `Error occurred during service account token exchange (status 400)`, the {{es}} token service is off because {{es}} doesn't use TLS for HTTP. To fix it, [set up HTTPS in {{es}}](/deploy-manage/security/set-up-basic-security-plus-https.md), then run the workflow again.
 
 ## Remove the assignment [remove-workflow-service-account]
 

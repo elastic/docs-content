@@ -163,6 +163,8 @@ on-failure:
   continue: true
 ```
 
+When no later step fails, the run ends with the **Success** status, and [`workflows.failed` handlers](#workflows-cross-workflow-handler) don't start. To act on a step that failed this way, check `steps.<name>.error` in a later step, or review the run in the workflow's **Executions** tab.
+
 ### Abort [workflows-on-failure-abort]
 
 Stops the workflow. This is the default when no `on-failure` is configured, so you rarely need to write it explicitly. Use `abort` when a downstream step depends on this step's output and continuing makes no sense.
@@ -214,7 +216,7 @@ For production-critical workflows, the final layer is a separate handler workflo
 |---|---|
 | "This API is flaky and should retry automatically." | Per-step `on-failure: retry`. |
 | "Every step in this workflow should get 2 retries by default." | Workflow-level `settings.on-failure: retry`. |
-| "This step is nice-to-have, so don't fail the workflow if it dies." | Per-step `on-failure: continue`. |
+| "This step is nice-to-have, so don't fail the workflow if it dies." | Per-step `on-failure: continue`. The run ends with the **Success** status even when the step fails. |
 | "Try the primary API, and if it fails, use the backup API." | Per-step `on-failure: fallback`. |
 | "When a production workflow fails, page on-call and open a case." | A separate [`workflows.failed` handler workflow](/explore-analyze/workflows/triggers/event-driven-triggers.md). |
 | "This workflow is critical and I want monitoring on its failure rate." | `workflows.failed` handler that writes to an index, plus your existing observability stack. |

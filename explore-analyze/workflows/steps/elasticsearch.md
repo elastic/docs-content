@@ -38,6 +38,7 @@ The following table shows some examples:
 | `elasticsearch.search` | `POST /<index>/_search` ([Run a search]({{es-apis}}operation/operation-search)) |
 | `elasticsearch.update` | `POST /<index>/_update/<id>` ([Update a document]({{es-apis}}operation/operation-update)) |
 | `elasticsearch.indices.create` | `PUT /<index>` ([Create an index]({{es-apis}}operation/operation-indices-create))  |
+| `elasticsearch.esql.query` | `POST /_query` ([Run an {{esql}} query]({{es-apis}}operation/operation-esql-query)) |
 
 The parameters you provide in the `with` block are passed as the body or query parameters of the API request. The following examples demonstrate common use cases.
 
@@ -57,6 +58,31 @@ steps:
             - term:
                 kibana.alert.severity: "critical"
 ```
+
+### Example: Run an {{esql}} query and read the result
+
+The `elasticsearch.esql.query` action runs an {{esql}} query and returns the results as rows and columns. Its output contains:
+
+* `columns`: The name and type of each column.
+* `values`: One array per row, with the values in column order.
+
+To read a single value in a later step, use `values[<row>][<column>]`. In the following example, the query returns one row with one column, and the count is at `values[0][0]`:
+
+```yaml
+steps:
+  - name: count_errors
+    type: elasticsearch.esql.query
+    with:
+      format: json
+      query: 'FROM logs-* | WHERE log.level == "error" | STATS error_count = COUNT(*)'
+
+  - name: report_errors
+    type: console
+    with:
+      message: "Errors found: {{ steps.count_errors.output.values[0][0] }}"
+```
+
+If you add `columnar: true` to the `with` block, `values` holds one array per column instead, and a single value is at `values[<column>][<row>]`. For the full response format, refer to the [{{esql}} query API]({{es-apis}}operation/operation-esql-query).
 
 ### Example: Update a document
 
