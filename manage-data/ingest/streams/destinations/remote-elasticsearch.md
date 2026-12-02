@@ -2,10 +2,7 @@
 navigation_title: Remote Elasticsearch
 description: Write data from a stream to another Elastic Cloud deployment or Serverless project, using an endpoint and API key that you supply. Streams checks both when you save.
 applies_to:
-  serverless:
-    elasticsearch: preview
-    observability: preview
-    security: preview
+  serverless: preview
 products:
   - id: kibana
   - id: cloud-serverless

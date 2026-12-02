@@ -2,10 +2,7 @@
 navigation_title: Local Elasticsearch
 description: Write data from a stream to the Serverless project you're in. Choose Automatic or Fixed writing, set write patterns, and find the data streams it creates.
 applies_to:
-  serverless:
-    elasticsearch: preview
-    observability: preview
-    security: preview
+  serverless: preview
 products:
   - id: kibana
   - id: cloud-serverless

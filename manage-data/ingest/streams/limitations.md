@@ -2,10 +2,7 @@
 navigation_title: Limitations
 description: What Streams can't do yet when it ingests, processes, and routes data before Elasticsearch, from delivery and monitoring to sources and destinations.
 applies_to:
-  serverless:
-    elasticsearch: preview
-    observability: preview
-    security: preview
+  serverless: preview
 products:
   - id: kibana
   - id: cloud-serverless

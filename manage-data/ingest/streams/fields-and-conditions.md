@@ -2,10 +2,7 @@
 navigation_title: Fields and conditions
 description: Refer to fields of logs, metrics, traces, and documents in Streams processors and routing rules, and write OTTL conditions that match the records you expect.
 applies_to:
-  serverless:
-    elasticsearch: preview
-    observability: preview
-    security: preview
+  serverless: preview
 products:
   - id: kibana
   - id: cloud-serverless

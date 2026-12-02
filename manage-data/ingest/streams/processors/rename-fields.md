@@ -2,10 +2,7 @@
 navigation_title: Rename fields processor
 description: Rename fields of records in a Streams pipeline, within their location, optionally only when a condition holds.
 applies_to:
-  serverless:
-    elasticsearch: preview
-    observability: preview
-    security: preview
+  serverless: preview
 products:
   - id: kibana
   - id: cloud-serverless

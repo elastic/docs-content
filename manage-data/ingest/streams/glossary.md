@@ -2,10 +2,7 @@
 navigation_title: Glossary
 description: Definitions of the terms used in Streams, including source, pipeline, processor, router, routing rule, destination, record, location, write pattern, and stream.
 applies_to:
-  serverless:
-    elasticsearch: preview
-    observability: preview
-    security: preview
+  serverless: preview
 products:
   - id: kibana
   - id: cloud-serverless

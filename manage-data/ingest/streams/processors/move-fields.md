@@ -2,10 +2,7 @@
 navigation_title: Move fields processor
 description: Move fields of records between locations in a Streams pipeline, such as from attributes to the resource, optionally only when a condition holds.
 applies_to:
-  serverless:
-    elasticsearch: preview
-    observability: preview
-    security: preview
+  serverless: preview
 products:
   - id: kibana
   - id: cloud-serverless

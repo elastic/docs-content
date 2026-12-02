@@ -29,10 +29,7 @@ Streams has two sets of capabilities. They differ in when they act on your data:
 ## Streams Map: Ingest, process, and route data before it reaches {{es}} [streams-map-before-elasticsearch]
 
 ```{applies_to}
-serverless:
-  elasticsearch: preview
-  observability: preview
-  security: preview
+serverless: preview
 ```
 
 A stream is the path that data follows into Elastic, from a source to a destination. It's made of four kinds of building blocks:
