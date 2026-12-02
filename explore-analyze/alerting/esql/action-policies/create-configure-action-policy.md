@@ -59,8 +59,8 @@ On a new action policy, expand **Advanced matching** to show **Match conditions*
 
 | Notify per | What it does | Available Frequency options |
 |---|---|---|
-| Alert | One workflow invocation for each alert. | - On status change <br> - On status change + repeat at interval <br> - At most once every… <br> - Every evaluation |
-| Group | Bundle alerts that share a field value. Specify a **Group by** field such as `data.service.name` or `data.host.name`. | - At most once every… <br> - Every evaluation |
+| Alert | One workflow invocation for each alert. | - On status change <br> - On status change + repeat at interval <br> - Every evaluation |
+| Group | Bundle alerts that share field values. Specify up to 16 **Group by** fields, such as `data.service.name` or `data.host.name`. Each combination of values forms its own group. | - At most once every… <br> - Every evaluation |
 | Digest | One workflow invocation for all matching alerts combined. | - At most once every… (default) <br> - Every evaluation |
 
 :::
@@ -74,11 +74,11 @@ On a new action policy, expand **Advanced matching** to show **Match conditions*
 To get a notification for the escalation, do either of the following:
 
 * Create separate action policies scoped to specific severity levels. For examples, refer to [Manage severity escalation notifications](severity-escalation.md).
-* Set a time-based frequency such as `At most once every 1h`, so the action policy invokes a workflow again after the interval regardless of severity or status changes. For examples, refer to [Re-notify for persistently active alerts](re-notification.md).
+* Set a frequency that repeats: **On status change + repeat at interval** when **Notify per** is **Alert**, or **At most once every…** when it's **Group** or **Digest**. The action policy then invokes a workflow again after each interval while the alerts stay active, even if only their severity changed. For examples, refer to [Re-notify for persistently active alerts](re-notification.md).
 
 ## Select workflows to invoke [policy-destinations]
 
-An action policy needs at least one destination. In **Destination**, attach the [workflows](../../../workflows.md) that run when the action policy notifies. You can attach workflows you built earlier, create an email or Slack workflow without leaving the action policy, or do both. You can add or remove destinations later by editing the action policy.
+An action policy needs at least one destination and can have up to 10, with each workflow attached only once. In **Destination**, attach the [workflows](../../../workflows.md) that run when the action policy notifies. You can attach workflows you built earlier, create an email or Slack workflow without leaving the action policy, or do both. You can add or remove destinations later by editing the action policy.
 
 ### Attach an existing workflow [attach-existing-workflow]
 
@@ -97,6 +97,46 @@ If all the action policy needs to do is send an email or post a Slack message, b
 To put alert details in the message, reference the dispatcher payload with `{{inputs.payload.<field>}}`, for example `{{inputs.payload.policyId}}`, `{{inputs.payload.groupKey}}`, or `{{inputs.payload.alerts}}`.
 
 {{kib}} creates a single-step workflow for each one when you save the action policy and attaches it as a destination. These are ordinary workflows, so you can open them in **Workflows** afterwards to edit them or attach them to another action policy. If the action policy fails to save, {{kib}} deletes the workflows it created for it.
+
+### Use alert details in a workflow [workflow-payload]
+
+When an action policy invokes a workflow, the workflow gets the alerts and the policy details in `inputs.payload`. For example, `{{ inputs.payload.alerts }}` lists the alerts in the notification, and `{{ inputs.payload.policyId }}` identifies the policy. For every field, refer to [Workflow payload fields](action-policy-reference.md#action-policy-payload-fields).
+
+The payload arrives even if the workflow doesn't declare it. To have {{kib}} check your `inputs.payload.*` references when you save the workflow, instead of failing when it runs, declare the `payload` input with the `alertingV2NotificationGroup` definition:
+
+```yaml
+name: Log alerts from an action policy
+enabled: true
+triggers:
+  - type: manual
+    inputs:
+      properties:
+        payload:
+          $ref: '#/kibana/definitions/alertingV2NotificationGroup'
+steps:
+  - name: log_alerts
+    type: console
+    with:
+      message: "{{ inputs.payload.alerts | size }} alerts from policy {{ inputs.payload.policyId }}"
+```
+
+The action policy passes only `payload`. Any other input that the workflow declares arrives empty, even if it's required.
+
+The same notification can reach a workflow more than once. If a step opens a ticket or a case, make sure that a repeated notification doesn't open a second one.
+
+### Test a workflow with sample alerts [send-test-notification]
+
+```{applies_to}
+serverless:
+  observability: ga
+stack: ga 9.7+
+```
+
+To check what a workflow does with an action policy's payload before real alerts arrive, send a test notification. In the action policy list, open the policy's actions menu and select **Send test notification**. You can also find it in the **Take action** menu of the policy's details.
+
+The test opens with the payload that the policy would send, built from sample alerts. To test other values, edit the payload before you send it. In **Send to**, every workflow of the policy that you can run is selected. Clear the ones you don't want to run.
+
+The test runs the workflows for real, so their steps reach real channels, such as an email inbox or a Slack channel. The sample alerts have IDs that start with `test-`, and their `alert_url` points to an alert that doesn't exist. To skip a step during a test, check [`execution.isTestRun`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-execution) in the workflow.
 
 ## Link a rule to action policies [policies-that-match-a-rule]
 
