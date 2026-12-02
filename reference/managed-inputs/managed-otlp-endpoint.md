@@ -58,7 +58,7 @@ export OTEL_EXPORTER_OTLP_HEADERS="Authorization=ApiKey <key>"
 
 ## Data routing
 
-By default, the {{motlp}} routes each signal to a data stream based on its type and its `service.name` attribute. To route telemetry to dedicated datasets or namespaces, or to a specific index, refer to [Data routing with the Managed OTLP Endpoint](data-routing.md).
+By default, the {{motlp}} routes each signal to a data stream based on its signal type. To route telemetry to dedicated datasets or namespaces, or to a specific index, refer to [Data routing with the Managed OTLP Endpoint](data-routing.md).
 
 ## Authentication
 
