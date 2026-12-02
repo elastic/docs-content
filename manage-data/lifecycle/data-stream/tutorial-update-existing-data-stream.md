@@ -216,7 +216,9 @@ stack: ga
 serverless: unavailable
 ```
 
-To stop data stream lifecycle from managing a data stream, use the {{es}} [lifecycle API]({{es-apis}}operation/operation-indices-put-data-lifecycle):
+To temporarily stop data stream lifecycle from managing a data stream, use the {{es}} [lifecycle API]({{es-apis}}operation/operation-indices-put-data-lifecycle).
+For example, you might need to turn off the lifecycle when you [reindex](/manage-data/data-store/data-streams/reindex-tsds.md) or [load historical data](/manage-data/data-store/data-streams/load-historical-tsds.md) in a {{tsds}}.
+
 <!--
 NOTE: The Kibana instructions are commented out until https://github.com/elastic/kibana/issues/301013 is resolved
 
@@ -249,6 +251,8 @@ Turn off the lifecycle with the **{{index-manage-app}}** tools in {{kib}} or the
 ::::
 :::::
 -->
+For example:
+
 ```console
 PUT _data_stream/my-data-stream-test/_lifecycle
 {
@@ -281,7 +285,7 @@ These APIs don't change the [failure store lifecycle](/manage-data/data-store/da
 
 You can use the [explain API]({{es-apis}}operation/operation-indices-explain-data-lifecycle) to get lifecycle information for each backing index.
 
-To remove a lifecycle, use the [delete data stream lifecycles API]({{es-apis}}operation/operation-indices-delete-data-lifecycle).
+To permanently remove a lifecycle from a data stream, use the [delete data stream lifecycles API]({{es-apis}}operation/operation-indices-delete-data-lifecycle).
 
 ::::{tip}
 :applies_to: {"stack": "ga 9.6+"}
