@@ -10,30 +10,19 @@ products:
 
 # {{nightshift}} [nightshift-overview]
 
-{{nightshift}} is an AI site reliability engineer (SRE) available in {{product.serverless-observability}}. When something goes wrong in production, {{nightshift}} investigates for you. It:
+{{nightshift}} is an AI site reliability engineer (SRE) available in {{product.serverless-observability}} that helps you detect, investigate, and resolve problems in your production systems:
 
-- Queries your logs, metrics, and traces.
-- Reads your code, if you connect it.
-- Tests possible explanations.
-- Provides a likely cause, with evidence and proposed actions.
-
-You decide what happens next.
-
-{{nightshift}} learns your system as it works, and brings that knowledge to every investigation, chat, and detection. It can also watch your data for problems that none of your alerts catch.
+- **It finds problems your alerts miss.** It analyzes your logs to detect problems that you'd otherwise find too late.
+- **It automatically investigates problems.** It picks up your alerts, including alerts that other tools post in Slack, and gives your team a summary of what happened, the impact, and what to do next.
+- **It knows your systems.** Give it access to your code, your runbooks, and your other tools, and it investigates like an SRE who knows your systems.
+- **It learns.** After each investigation, it saves what it learned, including what worked and which paths were dead ends, so the next investigation starts further ahead.
 
 :::{image} ../../images/nightshift-home.png
 :alt: The Elastic nightshift home page, with investigations grouped by severity, including High investigations about inventory-api latency and Postgres lock timeouts
 :screenshot:
 :::
 
-## Why use {{nightshift}} [nightshift-overview-why]
-
-{{nightshift}} helps your team in the following ways:
-
-- **It does the first pass of an incident.** You start from a summary instead of a blank dashboard.
-- **It learns your system.** Knowledge of how your system fits together usually sits with a few engineers. A new SRE has the skills but not the knowledge, and AI models start with the same gap. {{nightshift}} builds and maintains that knowledge as it works, so it starts with the problem instead of learning your system.
-- **It works with what you have.** Investigations use the data and alerts you already have, with no re-instrumenting and no rewritten rules.
-- **It finds problems your alerts miss.** Detection starts once {{nightshift}} is on and a source is configured.
+## With and without {{nightshift}} [nightshift-overview-why]
 
 The following table shows how some common situations play out with and without {{nightshift}}:
 
