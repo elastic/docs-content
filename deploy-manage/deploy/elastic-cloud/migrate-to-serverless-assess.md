@@ -18,7 +18,7 @@ type: how-to
 
 Previous: [Migration overview](migrate-to-serverless.md) · Next: [Create project](migrate-to-serverless-create-project.md)
 
-Understand what your solution needs and how you can reproduce it in {{serverless-short}} before preparing the destination.
+Review how people and applications use your existing solution, which components and resources it relies on, and how they work together. Use this assessment to identify which {{serverless-short}} project type could support your solution, determine what you can transfer and what you need to recreate or adapt, and flag anything that could block the migration.
 
 ## Before you begin [migrate-to-serverless-assess-before-you-begin]
 
@@ -34,32 +34,35 @@ The `superuser` role is an optional alternative. If you use a narrower role, con
 
 ## Identify your use cases and candidate project type [migrate-to-serverless-use-cases]
 
-Start with how users and applications rely on the source deployment and the workflows the migration must preserve. Identify whether its workloads provide general search and analytics, vector search or AI retrieval, {{observability}}, {{elastic-sec}}, or a combination. Use the [project type comparison](serverless.md#get-started) to identify the candidate project type for each workload.
+Identify the main use cases your solution supports: general search and analytics, vector search or AI retrieval, {{observability}}, {{elastic-sec}}, or a combination. Use the [project type comparison](serverless.md#get-started) to identify the candidate project type for each workload.
 
 Classify each workload by its primary purpose, not by an individual feature or asset type. Embeddings, {{ml}}, {{fleet}}, {{agent}}, integrations, and alerting can support several use cases and do not determine the destination on their own.
 
 ## Inventory your assets [migrate-to-serverless-inventory]
 
-Identify the data, configuration, integrations, applications, and external dependencies your solution uses. Review the inventory with the people who configure and use each part of the solution.
+Identify the data, configuration, integrations, applications, and external dependencies your solution uses. Record each resource's name or ID, owner, and dependencies.
 
-Focus on user-created resources and customizations, including direct changes to Elastic-managed assets. You generally do not need to inventory or transfer individual managed, system, or internal assets. The destination integrations and components recreate the resources they provide. Record the integrations and versions you use, and check each feature's migration guidance for exceptions.
+Focus on user-created resources and customizations, including direct changes to Elastic-managed assets. The destination integrations and components recreate the resources they provide, so you can generally omit those managed, system, or internal assets from your inventory and transfer.
 
-The following checklist provides a broad reference to the asset types involved in a migration. Mark the items your solution uses and add any resources specific to your environment. For migration procedures and compatibility considerations, refer to [Prepare and test the destination](migrate-to-serverless-prepare.md).
+Use the checklists that apply to your solution and add any resources they don't cover. For help with specific assets, including managed assets that need special handling, refer to [Prepare and test the destination](migrate-to-serverless-prepare.md). Look for **Identify** instructions to find source resources and retrieve their configuration.
 
 % TODO: Add migration guidance in Prepare for transforms, Watcher, SLOs, Synthetics monitors, reporting schedules, Streams, Attack Discovery, and Endpoint artifacts.
 
 :::{dropdown} Data
-- [ ] Regular indices, including mappings and settings.
-- [ ] Data streams and backing indices, including the current write index.
+- [ ] Regular indices, including mappings and settings. Exclude system and internal indices.
+- [ ] Data streams and backing indices, including the current write index. Include data streams that store data collected by your integrations. Exclude system and internal data streams.
 - [ ] Index and data stream aliases, including filters and write targets.
 - [ ] Stored vectors and `semantic_text` data, including vector mappings and inference references.
 
-Record whether each index or data stream only appends documents or also updates or deletes existing documents. Identify which applications or jobs write to it and how frequently.
+Record which applications or jobs write to each index or data stream, how often they write, and whether they only add documents or also update or delete existing ones.
 
 Identify stable historical indices and backing indices that no longer receive new documents, updates, or deletes. Use these patterns to plan your data transfer: determine what you can copy during preparation and what needs a final copy or an incremental transfer.
 :::
 
 :::{dropdown} Data structures and processing
+
+Related procedures: [Prepare data structures and processing](migrate-to-serverless-prepare.md#migrate-to-serverless-set-up).
+
 - [ ] Stored scripts and search templates.
 - [ ] API-managed synonym sets.
 - [ ] {applies_to}`serverless: unavailable` File-based or index-time synonyms. Convert to API-managed search-time synonym sets or adapt the analyzers.
@@ -73,6 +76,8 @@ Identify stable historical indices and backing indices that no longer receive ne
 :::
 
 :::{dropdown} Kibana objects and solution configuration
+
+Related procedures: [Migrate content and configuration in {{kib}}](migrate-to-serverless-prepare.md#migrate-to-serverless-kibana).
 
 **Content and automation**
 
@@ -102,6 +107,9 @@ Identify stable historical indices and backing indices that no longer receive ne
 :::
 
 :::{dropdown} AI and machine learning
+
+Related procedures: [Prepare AI and {{ml}} resources](migrate-to-serverless-prepare.md#migrate-to-serverless-inference).
+
 - [ ] Anomaly detection jobs and datafeeds, including source indices and space assignments. Learned model state must be rebuilt.
 - [ ] {{ml-cap}} filter lists and calendars, including scheduled events and job associations.
 - [ ] Data frame analytics jobs, including source and output indices.
@@ -112,6 +120,9 @@ Identify stable historical indices and backing indices that no longer receive ne
 :::
 
 :::{dropdown} Fleet and integrations
+
+Related procedures: [Configure {{fleet}} and integrations](migrate-to-serverless-prepare.md#migrate-to-serverless-configure-fleet).
+
 - [ ] Integration packages and versions.
 - [ ] Direct modifications to managed integration assets.
 - [ ] {{fleet}} outputs and proxies, including defaults and external destinations.
@@ -121,6 +132,8 @@ Identify stable historical indices and backing indices that no longer receive ne
 :::
 
 :::{dropdown} Security and access
+
+Related procedures: [Configure security and access](migrate-to-serverless-prepare.md#migrate-to-serverless-access).
 
 **Users and roles**
 
@@ -157,9 +170,7 @@ Identify stable historical indices and backing indices that no longer receive ne
 Identify where each client's endpoints and credentials are configured and who can change them.
 :::
 
-Your inventory should identify the specific resources to migrate, their names or IDs, owners, and dependencies.
-
-Identify any requirements that could affect the migration approach, such as performance, compliance, data retention, and acceptable interruption or data loss.
+Review the inventory with the people who configure and use each part of the solution. Record any requirements that could affect your migration approach, such as performance, compliance, data retention, and how much interruption or data loss your solution can tolerate.
 
 ## Check compatibility [migrate-to-serverless-compatibility]
 
