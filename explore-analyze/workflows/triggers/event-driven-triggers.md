@@ -489,6 +489,13 @@ Fires after the status of one or more detection alerts changes. If you change th
 
 If someone changes an attack's status and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it. If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached alerts.
 
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.alertStatusChanged`, the workflow runs when the status of detection alerts changes. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.status: "acknowledged"`. The query can use any field in the event payload. |
+
 The event contains these fields:
 
 | Field | Contains |
@@ -512,6 +519,13 @@ triggers:
 Fires after the tags on one or more detection alerts change. If you change the tags on many alerts at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the alerts already have the tags you add.
 
 If someone changes an attack's tags and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.alertTagsChanged`, the workflow runs when the tags on detection alerts change. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.tagsAdded: "escalated"`. The query can use any field in the event payload. |
 
 The event contains these fields:
 
@@ -537,6 +551,13 @@ Fires after the assignees of one or more detection alerts change. If you change 
 
 If someone changes an attack's assignees and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it.
 
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.alertAssigneesChanged`, the workflow runs when the assignees of detection alerts change. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.assigneesAdded: "<user-profile-id>"`. The query can use any field in the event payload. |
+
 The event contains these fields:
 
 | Field | Contains |
@@ -560,6 +581,13 @@ triggers:
 Fires after the status of one or more attacks changes. If you change the status of many attacks at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the attacks already have that status.
 
 If you also change the status of the attacks' related alerts, [`security.alertStatusChanged`](#security-alertstatuschanged-trigger) fires too, for those alerts. If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached attacks.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.attackStatusChanged`, the workflow runs when the status of attacks changes. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.status: "closed"`. The query can use any field in the event payload. |
 
 The event contains these fields:
 
@@ -585,6 +613,13 @@ Fires after the tags on one or more attacks change. If you change the tags on ma
 
 If you also change the tags on the attacks' related alerts, [`security.alertTagsChanged`](#security-alerttagschanged-trigger) fires too, for those alerts.
 
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.attackTagsChanged`, the workflow runs when the tags on attacks change. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.tagsAdded: "escalated"`. The query can use any field in the event payload. |
+
 The event contains these fields:
 
 | Field | Contains |
@@ -609,6 +644,13 @@ Fires after the assignees of one or more attacks change. If you change the assig
 
 If you also change the assignees of the attacks' related alerts, [`security.alertAssigneesChanged`](#security-alertassigneeschanged-trigger) fires too, for those alerts.
 
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.attackAssigneesChanged`, the workflow runs when the assignees of attacks change. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.assigneesAdded: "<user-profile-id>"`. The query can use any field in the event payload. |
+
 The event contains these fields:
 
 | Field | Contains |
@@ -630,6 +672,13 @@ triggers:
 ### `security.noteCreated` [security-notecreated-trigger]
 
 Fires after someone adds a note to a document, such as an alert or an event. The trigger fires once for each note. Notes added to a Timeline instead of a document, and notes in investigation guides, don't fire it.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.noteCreated`, the workflow runs when someone adds a note to an alert or event. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.documentId: "<document-id>"`. The query can use any field in the event payload. |
 
 The event contains these fields:
 
@@ -657,6 +706,13 @@ steps:
 ### `security.noteUpdated` [security-noteupdated-trigger]
 
 Fires after someone edits a note on a document, such as an alert or an event. The trigger fires once for each note. Notes added to a Timeline instead of a document, and notes in investigation guides, don't fire it.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.noteUpdated`, the workflow runs when someone edits a note on an alert or event. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.documentId: "<document-id>"`. The query can use any field in the event payload. |
 
 The event contains these fields:
 
