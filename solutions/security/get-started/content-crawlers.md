@@ -24,7 +24,7 @@ Content crawlers allow you to extract, transform, index, and sync data from thir
 
 ## Available setup modes for content crawlers [managed-vs-self-managed-connectors]
 
-Content crawlers are available in two setup modes: you can run them yourself or let Elastic run them within your {{ech}} deployment or {{serverless}} project on {{ecloud}}.
+Content crawlers are available in two setup modes: you can run them yourself or let Elastic run them within your {{ech}} deployment or {{serverless-short}} project on {{ecloud}}.
 
 ### Elastic managed content crawlers [elastic-managed-connectors]
 ```yaml {applies_to}
