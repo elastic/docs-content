@@ -84,4 +84,4 @@ The following video demo starts with a potential threat identified using Attack 
 ## Additional Resources
 
 - Learn more about [Knowledge Base](/solutions/security/ai/ai-assistant-knowledge-base.md)
-- Learn to [Ingest data with Elastic content crawlers](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-connectors.html)
+- Learn to [Ingest data with content crawlers](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-connectors.html)
