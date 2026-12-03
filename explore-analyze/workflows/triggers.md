@@ -111,12 +111,14 @@ triggers:
 
 Refer to [](/explore-analyze/workflows/triggers/event-driven-triggers.md) for more information.
 
+To only run a workflow for some events, refer to [Filter which events trigger a workflow](/explore-analyze/workflows/authoring-techniques/add-conditions-to-workflows.md#workflows-conditions-trigger-events).
+
 #### Common uses for event-driven triggers [event-driven-trigger-uses]
 
 Use the trigger that matches the activity you want to automate:
 
 * **Handle workflow failures centrally**: Use the [workflow failure trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#workflow-failure-trigger) to build one error handler that pages on-call, opens a case, or logs the failure when a production workflow fails.
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Keep up with case activity**: Use a [cases trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#cases-triggers) to act when someone creates or updates a case, such as notifying the assignee when someone adds a comment.
+* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+, preview =9.5` **Keep up with case activity**: Use a [cases trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#cases-triggers) to act when someone creates or updates a case, such as notifying the assignee when someone adds a comment.
 * {applies_to}`security: preview` {applies_to}`stack: preview 9.5+` **React to entity risk**: Use an [entity store trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#entity-store-triggers-event-driven) to act when an entity's risk score crosses a threshold or its asset criticality changes.
 * {applies_to}`security: preview` {applies_to}`stack: preview 9.6+` **Respond to triage in {{elastic-sec}}**: Use an [{{elastic-sec}} trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#security-triggers-event-driven) to act on triage changes, such as creating a case when someone acknowledges an attack.
 * {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Follow up on alert triage in {{alerting-v2-system}}**: Use an [alert lifecycle trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#alert-episode-lifecycle-triggers-event-driven) for a one-time action after someone triages an alert, such as opening a ticket when someone assigns it or posting a message when someone resolves it.
@@ -132,7 +134,7 @@ Each trigger type provides different data to the workflow context through the `e
 * **Alert**: Complete alert data including fields, severity, and rule information.
 * **Event-driven**:
   * `workflows.failed` provides metadata about the failed workflow, its execution, and the step that failed.
-  * Cases triggers provide `event.caseId`, `event.owner`, and event-specific fields (status changes carry `previousStatus` and `status`; attachment events carry IDs and type; comment events carry IDs).
+  * Cases triggers provide `event.caseId`, `event.owner`, and fields for the specific change, such as `status` and `previousStatus` for status changes or `changedFields` for extended field changes.
   * {applies_to}`security: preview` {applies_to}`stack: preview 9.5+` Entity store triggers provide `event.entityId`, `event.entityType`, and event-specific fields (asset criticality changes carry `criticalityLevel`; risk score changes carry `score`, `previousScore`, `delta`, and `direction`).
   * {applies_to}`security: preview` {applies_to}`stack: preview 9.6+` {{elastic-sec}} alert and attack triggers provide `event.alertIds` or `event.attackIds`, `event.truncated`, and event-specific fields (status changes carry `status` and `previousStatuses`; tag changes carry `tagsAdded` and `tagsRemoved`; assignee changes carry `assigneesAdded` and `assigneesRemoved`). {{elastic-sec}} note triggers provide `event.noteId`, `event.documentId`, and `event.createdBy` or `event.updatedBy`.
   * {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` Alert lifecycle triggers in {{alerting-v2-system-short}} provide `event.alertId`, `event.ruleId`, and `event.spaceId`.
