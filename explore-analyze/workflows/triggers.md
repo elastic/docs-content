@@ -102,25 +102,7 @@ stack: ga 9.5+, preview =9.4
 serverless: ga
 ```
 
-Event-driven triggers run workflows when a platform event occurs:
-
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+, preview =9.4` **`workflows.failed`** fires when another workflow's execution fails.
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Cases triggers** fire when cases change. The family includes `cases.caseCreated`, `cases.caseUpdated`, `cases.caseStatusUpdated`, `cases.attachmentsAdded`, and `cases.commentsAdded`.
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Entity store triggers** fire when an entity's asset criticality or risk score changes in the entity store. The family includes `entityStore.entityAssetCriticalityUpdated` and `entityStore.entityRiskScoreChanged`.
-* {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Alert lifecycle triggers in {{alerting-v2-system}}** fire when a user takes a triage action on an alert, such as resolving, assigning, acknowledging, or snoozing it.
-* {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Rule lifecycle triggers in {{alerting-v2-system-short}}** fire when someone creates, updates, deletes, enables, or disables a rule. The family includes `alerting.ruleCreated`, `alerting.ruleUpdated`, `alerting.ruleDeleted`, `alerting.ruleEnabled`, and `alerting.ruleDisabled`.
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` **Rule execution triggers in {{alerting-v2-system-short}}** fire when a rule execution produces rule events or fails. The family includes `alerting.ruleEventsGenerated` and `alerting.ruleExecutionFailed`.
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` **{{agent-builder}} triggers** fire when a conversation attachment is added, updated, or deleted, or when conversation metadata changes. `ai.conversation.updated` also fires for other conversation changes, but only for conversation templates that have it turned on. The family includes `ai.attachmentAdded`, `ai.attachmentUpdated`, `ai.attachmentDeleted`, `ai.conversation.metadataUpdated`, and `ai.conversation.updated`.
-
-Use event-driven triggers for:
-
-* Central error-handler workflows that react to failures across your automation
-* Reacting to case lifecycle changes (case opened, status changed, attachments or comments added)
-* Paging on-call, opening cases, or logging when a production workflow fails
-* {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` Auditing rule management actions, syncing rule inventory with external systems, or notifying a channel when rules change in {{alerting-v2-system-short}}
-* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Reacting to {{agent-builder}} conversation attachments, metadata changes, and, for supported conversation templates, new messages and other conversation changes
-
-Event-driven trigger example:
+Event-driven triggers run workflows automatically when something changes in {{kib}}, such as a workflow run failing or a case status changing. For example:
 
 ```yaml
 triggers:
@@ -128,6 +110,19 @@ triggers:
 ```
 
 Refer to [](/explore-analyze/workflows/triggers/event-driven-triggers.md) for more information.
+
+#### Common uses for event-driven triggers [event-driven-trigger-uses]
+
+Use the trigger that matches the activity you want to automate:
+
+* **Handle workflow failures centrally**: Use the [workflow failure trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#workflow-failure-trigger) to build one error handler that pages on-call, opens a case, or logs the failure when a production workflow fails.
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Keep up with case activity**: Use a [cases trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#cases-triggers) to act when someone creates or updates a case, such as notifying the assignee when someone adds a comment.
+* {applies_to}`security: preview` {applies_to}`stack: preview 9.5+` **React to entity risk**: Use an [entity store trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#entity-store-triggers-event-driven) to act when an entity's risk score crosses a threshold or its asset criticality changes.
+* {applies_to}`security: preview` {applies_to}`stack: preview 9.6+` **Respond to triage in {{elastic-sec}}**: Use an [{{elastic-sec}} trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#security-triggers-event-driven) to act on triage changes, such as creating a case when someone acknowledges an attack.
+* {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Follow up on alert triage in {{alerting-v2-system}}**: Use an [alert lifecycle trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#alert-episode-lifecycle-triggers-event-driven) for a one-time action after someone triages an alert, such as opening a ticket when someone assigns it or posting a message when someone resolves it.
+* {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Track rule changes in {{alerting-v2-system-short}}**: Use a [rule lifecycle trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#alerting-rule-lifecycle-triggers-event-driven) to audit rule management actions, sync your rule inventory with an external system, or notify a channel when someone changes a rule.
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` **React to rule executions**: Use a [rule execution trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#alerting-rule-execution-triggers-event-driven) to process rule events or respond when a rule execution fails.
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` **React to {{agent-builder}} conversation changes**: Use an [{{agent-builder}} trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#agent-builder-triggers) to act when a conversation changes, such as sharing a dashboard with your team when an agent attaches it to a conversation.
 
 ## Trigger context
 
@@ -139,9 +134,10 @@ Each trigger type provides different data to the workflow context through the `e
 * **Event-driven**:
   * `workflows.failed` provides metadata about the failed workflow, its execution, and the step that failed.
   * Cases triggers provide `event.caseId`, `event.owner`, and event-specific fields (status changes carry `previousStatus` and `status`; attachment events carry IDs and type; comment events carry IDs).
-  * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` Entity store triggers provide `event.entityId`, `event.entityType`, and event-specific fields (asset criticality changes carry `criticalityLevel`; risk score changes carry `score`, `previousScore`, `delta`, and `direction`).
+  * {applies_to}`security: preview` {applies_to}`stack: preview 9.5+` Entity store triggers provide `event.entityId`, `event.entityType`, and event-specific fields (asset criticality changes carry `criticalityLevel`; risk score changes carry `score`, `previousScore`, `delta`, and `direction`).
+  * {applies_to}`security: preview` {applies_to}`stack: preview 9.6+` {{elastic-sec}} alert and attack triggers provide `event.alertIds` or `event.attackIds`, `event.truncated`, and event-specific fields (status changes carry `status` and `previousStatuses`; tag changes carry `tagsAdded` and `tagsRemoved`; assignee changes carry `assigneesAdded` and `assigneesRemoved`). {{elastic-sec}} note triggers provide `event.noteId`, `event.documentId`, and `event.createdBy` or `event.updatedBy`.
   * {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` Alert lifecycle triggers in {{alerting-v2-system-short}} provide `event.alertId`, `event.ruleId`, and `event.spaceId`.
-  * {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` Rule lifecycle triggers in {{alerting-v2-system-short}} provide `event.rule.ruleId` and `event.rule.spaceId`.
+  * {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` Rule lifecycle triggers in {{alerting-v2-system-short}} provide `event.rule.ruleId`, `event.rule.spaceId`, and `event.rule.tags`.
   * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Rule execution triggers in {{alerting-v2-system-short}} provide `event.rule.id` and `event.rule.spaceId`, plus execution details for `alerting.ruleEventsGenerated` (`event.rule.kind`, `event.rule.tags`, `event.execution.*`, and `event.ruleEventsGenerated`) or `event.error` for `alerting.ruleExecutionFailed`.
   * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` {{agent-builder}} triggers provide `event.conversationId` and event-specific fields. Attachment triggers also provide `event.attachmentId`, `event.attachmentType`, and `event.source`.
 

@@ -3,7 +3,7 @@ navigation_title: Event-driven triggers
 applies_to:
   stack: ga 9.5+, preview =9.4
   serverless: ga
-description: Run a workflow in response to a platform event, such as a workflow failure, a case change, an entity store change, an alert lifecycle event, a rule execution outcome, or an Agent Builder conversation change.
+description: Run a workflow automatically when something changes in Kibana, such as a failed workflow run, a case status change, an alert assignment, a rule execution outcome, or an Agent Builder conversation change.
 products:
   - id: kibana
   - id: cloud-serverless
@@ -15,15 +15,18 @@ products:
 
 # Event-driven triggers [workflows-event-driven-triggers]
 
-Event-driven triggers let workflows react to events elsewhere in {{kib}}. The following trigger families are available:
+Event-driven triggers run a workflow automatically each time a specific change happens in {{kib}}, such as a workflow run failing, a case status changing, or someone assigning an alert. Use them instead of scheduling a workflow to check for changes. You can add a condition so the workflow runs only for the events you care about.
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+, preview =9.4` **`workflows.failed`**: Fires when another workflow's execution fails.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Cases triggers**: Fire when cases change (created, updated, status changed, attachments added, comments added).
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` **Entity store triggers**: Fire when an entity's asset criticality or risk score changes in the entity store.
-- {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Alert lifecycle triggers in {{alerting-v2-system}}**: Fire when a user takes a triage action on an alert, such as resolving, assigning, acknowledging, or snoozing it.
-- {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Rule lifecycle triggers in {{alerting-v2-system-short}}**: Fire when someone creates, updates, deletes, enables, or disables a rule.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` **Rule execution triggers in {{alerting-v2-system-short}}**: Fire when a rule execution produces rule events or fails.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` **{{agent-builder}} triggers**: Fire when a conversation attachment is added, updated, or deleted, or when conversation metadata changes. `ai.conversation.updated` also fires for other conversation changes, but only for conversation templates that have it turned on.
+Find the trigger for the activity you want to respond to:
+
+- [Workflow failure trigger](#workflow-failure-trigger)
+- [Cases triggers](#cases-triggers)
+- [Entity store triggers](#entity-store-triggers-event-driven)
+- [{{elastic-sec}} triggers](#security-triggers-event-driven)
+- [Alert lifecycle triggers in {{alerting-v2-system-short}}](#alert-episode-lifecycle-triggers-event-driven)
+- [Rule lifecycle triggers in {{alerting-v2-system-short}}](#alerting-rule-lifecycle-triggers-event-driven)
+- [Rule execution triggers in {{alerting-v2-system-short}}](#alerting-rule-execution-triggers-event-driven)
+- [{{agent-builder}} triggers](#agent-builder-triggers)
 
 ## Authorization
 
@@ -34,11 +37,20 @@ The privileges used for each event-driven run depend on whether the workflow has
 
 For details, refer to [](/explore-analyze/workflows/authorization.md).
 
-## `workflows.failed`
+## Workflow failure trigger [workflow-failure-trigger]
 
-Fires when any workflow execution reaches the `failed` terminal state. Use this trigger to build handler workflows that react to failures in your production workflows, for example by paging on-call, opening a case, or logging to a dedicated index for observability.
+```{applies_to}
+serverless: ga
+stack: ga 9.5+, preview =9.4
+```
 
-### Schema
+The workflow failure trigger runs a workflow when any workflow run fails, so you can handle failures from all your workflows in one place.
+
+### `workflows.failed`
+
+Fires when a workflow execution ends in the `failed` state. Use it to build handler workflows that react to failures in your production workflows, for example by paging on-call, opening a case, or logging to a dedicated index.
+
+#### Schema
 
 :::{include} ../_snippets/schema-location-legend.md
 :::
@@ -53,7 +65,7 @@ triggers:
   - type: workflows.failed
 ```
 
-### Filter the events that fire the trigger
+#### Filter the events that fire the trigger
 
 Use `on.condition` to narrow which failed executions trigger the handler. The value is a KQL predicate evaluated against the `event` payload.
 
@@ -84,9 +96,9 @@ triggers:
       condition: "event.workflow.isErrorHandler : false and event.workflow.spaceId : 'production'"
 ```
 
-### Event payload
+#### Event payload
 
-When a failed workflow triggers your handler, the handler runs with an `event` context that describes the failure. The payload has four groups: `workflow`, `execution`, `error`, and the top-level `timestamp` and `spaceId`.
+When a failed workflow triggers your handler, the handler runs with an `event` context that describes the failure. The payload has three groups, `workflow`, `execution`, and `error`, plus the top-level `timestamp` and `spaceId`.
 
 | Field | Contains |
 |---|---|
@@ -115,7 +127,7 @@ Reference these fields with Liquid templating inside the handler:
       at step {{ event.error.stepName }}: {{ event.error.message }}
 ```
 
-## Example: Page on-call when a critical workflow fails
+#### Example: Page on-call when a critical workflow fails
 
 ```yaml
 name: handle-critical-workflow-failures
@@ -170,7 +182,7 @@ stack: preview 9.5+
 serverless: preview
 ```
 
-Cases triggers fire when cases change. Use them to react to case lifecycle events without polling the Cases API.
+Cases triggers run a workflow when someone creates or updates a case. For example, you can post a message to your team's channel when someone closes a case.
 
 **Shared payload.** Every cases trigger event includes:
 
@@ -355,11 +367,12 @@ triggers:
 ## Entity store triggers [entity-store-triggers-event-driven]
 
 ```{applies_to}
+serverless:
+  security: preview
 stack: preview 9.5+
-serverless: preview
 ```
 
-Entity store triggers fire when an entity in the [entity store](/solutions/security/advanced-entity-analytics/entity-store.md) changes. Use them to react to changes in an entity's asset criticality or risk score without polling.
+Entity store triggers run a workflow when an entity's asset criticality or risk score changes in the [entity store](/solutions/security/advanced-entity-analytics/entity-store.md). For example, you can create a case when an entity's risk score crosses a threshold.
 
 
 ### `entityStore.entityAssetCriticalityUpdated` [entitystore-assetcriticalityupdated-trigger]
@@ -461,6 +474,262 @@ triggers:
       condition: 'event.score >= 70'
 ```
 
+## {{elastic-sec}} triggers [security-triggers-event-driven]
+
+```{applies_to}
+serverless:
+  security: preview
+stack: preview 9.6+
+```
+
+{{elastic-sec}} triggers run a workflow when someone triages detection alerts and attacks, such as changing an alert's status or adding a note to it. For example, you can create a case when someone acknowledges an attack. These triggers are separate from the [alert lifecycle triggers](#alert-episode-lifecycle-triggers-event-driven), which fire when someone acts on an alert in {{alerting-v2-system}}.
+
+### `security.alertStatusChanged` [security-alertstatuschanged-trigger]
+
+Fires after the status of one or more detection alerts changes. Bulk-updating alerts runs the workflow once. The trigger doesn't fire if nothing changes, for example if the alerts already have that status.
+
+If someone changes an attack's status and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it. If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached alerts.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.alertStatusChanged`, the workflow runs when the status of detection alerts changes. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.status: "acknowledged"`. The query can use any field in the event payload. |
+
+The event contains these fields:
+
+| Field | Contains |
+|---|---|
+| `event.alertIds` | The `_id` of each alert that changed, up to 10,000. Use these IDs to look up the alerts in the `.alerts-security.alerts-<space-id>` index. The event doesn't include the space ID, so get it from [`workflow.spaceId`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-workflow). To act on each alert, loop over the IDs with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
+| `event.status` | The status that every alert in the event now has: `open`, `acknowledged`, or `closed`. The event might also report `in-progress`, an older value that {{elastic-sec}} treats the same as `acknowledged`. |
+| `event.previousStatuses` | Each alert's status before the change, as a list of `{ "id": "<alert ID>", "previousStatus": "<status>" }` entries. Compare `previousStatus` with `event.status`, for example to find alerts that someone reopened. |
+| `event.truncated` | `true` if more than 10,000 alerts changed. In that case, `event.alertIds` doesn't list every alert. Search the alerts index instead, for example for alerts that have the new status in `kibana.alert.workflow_status` and a recent `kibana.alert.workflow_status_updated_at`. |
+
+For example, run the workflow only when someone acknowledges alerts:
+
+```yaml
+triggers:
+  - type: security.alertStatusChanged
+    on:
+      condition: 'event.status: "acknowledged"'
+```
+
+### `security.alertTagsChanged` [security-alerttagschanged-trigger]
+
+Fires after the tags on one or more detection alerts change. Bulk-updating alerts runs the workflow once. The trigger doesn't fire if nothing changes, for example if the alerts already have the tags you add.
+
+If someone changes an attack's tags and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.alertTagsChanged`, the workflow runs when the tags on detection alerts change. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.tagsAdded: "escalated"`. The query can use any field in the event payload. |
+
+The event contains these fields:
+
+| Field | Contains |
+|---|---|
+| `event.alertIds` | The `_id` of each alert that changed, up to 10,000. Use these IDs to look up the alerts in the `.alerts-security.alerts-<space-id>` index. The event doesn't include the space ID, so get it from [`workflow.spaceId`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-workflow). To act on each alert, loop over the IDs with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
+| `event.tagsAdded` | Tags that this change added to at least one alert. Tags that every alert already had aren't listed. |
+| `event.tagsRemoved` | Tags that this change removed from at least one alert. Tags that no alert had aren't listed. |
+| `event.truncated` | `true` if the event is incomplete. This happens when more than 10,000 alerts changed, when one change adds or removes more than 100 tags, or when a tag is longer than 256 characters. In that case, search the alerts index on the `kibana.alert.workflow_tags` field instead of relying on the event. |
+
+For example, run the workflow only when someone adds the `escalated` tag:
+
+```yaml
+triggers:
+  - type: security.alertTagsChanged
+    on:
+      condition: 'event.tagsAdded: "escalated"'
+```
+
+### `security.alertAssigneesChanged` [security-alertassigneeschanged-trigger]
+
+Fires after the assignees of one or more detection alerts change. Bulk-updating alerts runs the workflow once. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the alerts.
+
+If someone changes an attack's assignees and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.alertAssigneesChanged`, the workflow runs when the assignees of detection alerts change. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.assigneesAdded: "<user-profile-id>"`. The query can use any field in the event payload. |
+
+The event contains these fields:
+
+| Field | Contains |
+|---|---|
+| `event.alertIds` | The `_id` of each alert that changed, up to 10,000. Use these IDs to look up the alerts in the `.alerts-security.alerts-<space-id>` index. The event doesn't include the space ID, so get it from [`workflow.spaceId`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-workflow). To act on each alert, loop over the IDs with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
+| `event.assigneesAdded` | User profile IDs of the users this change assigned to at least one alert. These are profile IDs, not usernames, so a condition that filters on a user must match the profile ID. |
+| `event.assigneesRemoved` | User profile IDs of the users this change unassigned from at least one alert. These are profile IDs, not usernames. |
+| `event.truncated` | `true` if the event is incomplete. This happens when more than 10,000 alerts changed, when one change assigns or unassigns more than 100 users, or when a user profile ID is longer than 256 characters. In that case, search the alerts index on the `kibana.alert.workflow_assignee_ids` field instead of relying on the event. |
+
+For example, run the workflow only when someone assigns alerts to a specific user:
+
+```yaml
+triggers:
+  - type: security.alertAssigneesChanged
+    on:
+      condition: 'event.assigneesAdded: "<user-profile-id>"'
+```
+
+### `security.attackStatusChanged` [security-attackstatuschanged-trigger]
+
+Fires after the status of one or more attacks changes. Bulk-updating attacks runs the workflow once. The trigger doesn't fire if nothing changes, for example if the attacks already have that status.
+
+If you also change the status of the attacks' related alerts, [`security.alertStatusChanged`](#security-alertstatuschanged-trigger) fires too, for those alerts. If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached attacks.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.attackStatusChanged`, the workflow runs when the status of attacks changes. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.status: "closed"`. The query can use any field in the event payload. |
+
+The event contains these fields:
+
+| Field | Contains |
+|---|---|
+| `event.attackIds` | The `_id` of each attack that changed, up to 10,000. Use these IDs to look up the attacks, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
+| `event.status` | The status that every attack in the event now has: `open`, `acknowledged`, or `closed`. The event might also report `in-progress`, an older value that {{elastic-sec}} treats the same as `acknowledged`. |
+| `event.previousStatuses` | Each attack's status before the change, as a list of `{ "id": "<attack ID>", "previousStatus": "<status>" }` entries. Compare `previousStatus` with `event.status`, for example to find attacks that someone reopened. |
+| `event.truncated` | `true` if more than 10,000 attacks changed. In that case, `event.attackIds` doesn't list every attack. Search for the attacks instead, for example for attacks that have the new status in `kibana.alert.workflow_status` and a recent `kibana.alert.workflow_status_updated_at`. |
+
+For example, run the workflow only when someone closes attacks:
+
+```yaml
+triggers:
+  - type: security.attackStatusChanged
+    on:
+      condition: 'event.status: "closed"'
+```
+
+### `security.attackTagsChanged` [security-attacktagschanged-trigger]
+
+Fires after the tags on one or more attacks change. Bulk-updating attacks runs the workflow once. The trigger doesn't fire if nothing changes, for example if the attacks already have the tags you add.
+
+If you also change the tags on the attacks' related alerts, [`security.alertTagsChanged`](#security-alerttagschanged-trigger) fires too, for those alerts.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.attackTagsChanged`, the workflow runs when the tags on attacks change. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.tagsAdded: "escalated"`. The query can use any field in the event payload. |
+
+The event contains these fields:
+
+| Field | Contains |
+|---|---|
+| `event.attackIds` | The `_id` of each attack that changed, up to 10,000. Use these IDs to look up the attacks, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
+| `event.tagsAdded` | Tags that this change added to at least one attack. Tags that every attack already had aren't listed. |
+| `event.tagsRemoved` | Tags that this change removed from at least one attack. Tags that no attack had aren't listed. |
+| `event.truncated` | `true` if the event is incomplete. This happens when more than 10,000 attacks changed, when one change adds or removes more than 100 tags, or when a tag is longer than 256 characters. In that case, search the attacks on the `kibana.alert.workflow_tags` field instead of relying on the event. |
+
+For example, run the workflow only when someone adds the `escalated` tag:
+
+```yaml
+triggers:
+  - type: security.attackTagsChanged
+    on:
+      condition: 'event.tagsAdded: "escalated"'
+```
+
+### `security.attackAssigneesChanged` [security-attackassigneeschanged-trigger]
+
+Fires after the assignees of one or more attacks change. Bulk-updating attacks runs the workflow once. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the attacks.
+
+If you also change the assignees of the attacks' related alerts, [`security.alertAssigneesChanged`](#security-alertassigneeschanged-trigger) fires too, for those alerts.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.attackAssigneesChanged`, the workflow runs when the assignees of attacks change. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.assigneesAdded: "<user-profile-id>"`. The query can use any field in the event payload. |
+
+The event contains these fields:
+
+| Field | Contains |
+|---|---|
+| `event.attackIds` | The `_id` of each attack that changed, up to 10,000. Use these IDs to look up the attacks, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
+| `event.assigneesAdded` | User profile IDs of the users this change assigned to at least one attack. These are profile IDs, not usernames, so a condition that filters on a user must match the profile ID. |
+| `event.assigneesRemoved` | User profile IDs of the users this change unassigned from at least one attack. These are profile IDs, not usernames. |
+| `event.truncated` | `true` if the event is incomplete. This happens when more than 10,000 attacks changed, when one change assigns or unassigns more than 100 users, or when a user profile ID is longer than 256 characters. In that case, search the attacks on the `kibana.alert.workflow_assignee_ids` field instead of relying on the event. |
+
+For example, run the workflow only when someone assigns attacks to a specific user:
+
+```yaml
+triggers:
+  - type: security.attackAssigneesChanged
+    on:
+      condition: 'event.assigneesAdded: "<user-profile-id>"'
+```
+
+### `security.noteCreated` [security-notecreated-trigger]
+
+Fires after someone adds a note to a document, such as an alert or an event. The trigger fires once for each note. Notes added to a Timeline instead of a document, and notes in investigation guides, don't fire it.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.noteCreated`, the workflow runs when someone adds a note to an alert or event. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.documentId: "<document-id>"`. The query can use any field in the event payload. |
+
+The event contains these fields:
+
+| Field | Contains |
+|---|---|
+| `event.noteId` | The note's saved object ID. Matches `noteId` in the Get notes API response. |
+| `event.createdBy` | The display name of the user who wrote the note: their full name, or their username if they have no full name. Use it in messages. Don't use it to look up the user, because it isn't a user profile ID. |
+| `event.documentId` | The `_id` of the alert or event that has the note. Use it to look up the alert or event. |
+
+The event doesn't include the note's text. To read it, call the [Get notes API]({{kib-apis}}operation/operation-getnotes) with a [`kibana.request`](/explore-analyze/workflows/steps/kibana.md#kibana-request) step and set `documentIds` to `event.documentId`. The response lists every note on that document, so match on `event.noteId`. The `kibana.request` step doesn't add the space to the path, and the event has no space ID, so build the path from [`workflow.spaceId`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-workflow):
+
+```yaml
+triggers:
+  - type: security.noteCreated
+steps:
+  - name: get_notes
+    type: kibana.request
+    with:
+      method: GET
+      path: "/s/{{ workflow.spaceId }}/api/note"
+      query:
+        documentIds: "{{ event.documentId }}"
+```
+
+### `security.noteUpdated` [security-noteupdated-trigger]
+
+Fires after someone edits a note on a document, such as an alert or an event. The trigger fires once for each note. Notes added to a Timeline instead of a document, and notes in investigation guides, don't fire it.
+
+The trigger takes these parameters:
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `security.noteUpdated`, the workflow runs when someone edits a note on an alert or event. |
+| `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.documentId: "<document-id>"`. The query can use any field in the event payload. |
+
+The event contains these fields:
+
+| Field | Contains |
+|---|---|
+| `event.noteId` | The note's saved object ID. Matches `noteId` in the Get notes API response. |
+| `event.updatedBy` | The display name of the user who edited the note: their full name, or their username if they have no full name. Use it in messages. Don't use it to look up the user, because it isn't a user profile ID. |
+| `event.documentId` | The `_id` of the alert or event that has the note. Use it to look up the alert or event. |
+
+The event doesn't include the note's text. To read the updated text, use the same `kibana.request` step as in the [`security.noteCreated` example](#security-notecreated-trigger). Only the trigger differs:
+
+```yaml
+triggers:
+  - type: security.noteUpdated
+```
+
 ## Alert lifecycle triggers in {{alerting-v2-system-short}} [alert-episode-lifecycle-triggers-event-driven]
 
 ```{applies_to}
@@ -473,7 +742,7 @@ stack: preview 9.6+
 These triggers are available only when [{{alerting-v2-system-short}} is enabled](/explore-analyze/alerting/esql/setup.md).
 :::
 
-Alert lifecycle triggers run a workflow when a user acts on an alert in {{alerting-v2-system-short}}, either in the UI or through the API. They don't fire when an alert becomes active or recovers based on rule evaluations. To run a workflow when an alert's status changes automatically, use an action policy instead. For a comparison, refer to [When to use action policies or lifecycle triggers](../../alerting/esql/workflows-alerting.md#when-to-use-action-policies-lifecycle-triggers).
+Alert lifecycle triggers run a workflow when a user acts on an alert in {{alerting-v2-system-short}}, either in the UI or through the API. They don't fire when an alert becomes active or recovers based on rule evaluations. To run a workflow when an alert's status changes automatically, use an action policy instead. For a comparison, refer to [When to use action policies or lifecycle triggers](../../alerting/esql/workflows-alerting.md#when-to-use-action-policies-lifecycle-triggers). To run a workflow when someone triages an {{elastic-sec}} detection alert, use the [{{elastic-sec}} triggers](#security-triggers-event-driven) instead.
 
 Each trigger fires exactly once per event. To subscribe a workflow, add the trigger ID to its `triggers` block, as with other event-driven triggers.
 
@@ -766,7 +1035,7 @@ stack: preview 9.6+
 serverless: preview
 ```
 
-{{agent-builder}} triggers run a workflow when a conversation changes. Use them to react to attachment changes, metadata updates, and, for supported conversation templates, new messages and other conversation changes without polling the {{agent-builder}} APIs.
+{{agent-builder}} triggers run a workflow when a conversation changes. For example, you can share a dashboard with your team when an agent attaches it to a conversation.
 
 The attachment and metadata triggers are available wherever {{agent-builder}} is available. They aren't available in [Observability Logs Essentials](/solutions/observability/observability-serverless-feature-tiers.md) projects or in [Security Analytics Essentials](/solutions/security/security-serverless-feature-tiers.md) projects, where {{agent-builder}} is turned off.
 
