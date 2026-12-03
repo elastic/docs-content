@@ -153,7 +153,11 @@ POST kbn://api/vega
       },
       "mark": "line",
       "encoding": {
-        "x": {"field": "key", "type": "temporal", "axis": {"title": null}},
+        "x": {
+          "field": "key",
+          "type": "temporal",
+          "axis": {"title": null}
+        },
         "y": {
           "field": "doc_count",
           "type": "quantitative",
@@ -194,7 +198,11 @@ curl -X POST "${KIBANA_URL}/api/vega" \
       },
       "mark": "line",
       "encoding": {
-        "x": {"field": "key", "type": "temporal", "axis": {"title": null}},
+        "x": {
+          "field": "key",
+          "type": "temporal",
+          "axis": {"title": null}
+        },
         "y": {
           "field": "doc_count",
           "type": "quantitative",
@@ -745,9 +753,15 @@ POST kbn://api/vega
         },
         "format": {"property": "aggregations.categories.buckets"}
       },
-      "transform": [{"flatten": ["time_buckets.buckets"], "as": ["buckets"]}],
+      "transform": [
+        {"flatten": ["time_buckets.buckets"], "as": ["buckets"]}
+      ],
       "encoding": {
-        "x": {"field": "buckets.key", "type": "temporal", "axis": {"title": null}},
+        "x": {
+          "field": "buckets.key",
+          "type": "temporal",
+          "axis": {"title": null}
+        },
         "y": {
           "field": "buckets.doc_count",
           "type": "quantitative",
@@ -784,7 +798,9 @@ POST kbn://api/vega
               "condition": {"selection": "pointhover", "value": 100},
               "value": 5
             },
-            "fill": {"condition": {"selection": "pointhover", "value": "white"}}
+            "fill": {
+              "condition": {"selection": "pointhover", "value": "white"}
+            }
           }
         }
       ]
@@ -841,9 +857,15 @@ curl -X POST "${KIBANA_URL}/api/vega" \
         },
         "format": {"property": "aggregations.categories.buckets"}
       },
-      "transform": [{"flatten": ["time_buckets.buckets"], "as": ["buckets"]}],
+      "transform": [
+        {"flatten": ["time_buckets.buckets"], "as": ["buckets"]}
+      ],
       "encoding": {
-        "x": {"field": "buckets.key", "type": "temporal", "axis": {"title": null}},
+        "x": {
+          "field": "buckets.key",
+          "type": "temporal",
+          "axis": {"title": null}
+        },
         "y": {
           "field": "buckets.doc_count",
           "type": "quantitative",
@@ -880,7 +902,9 @@ curl -X POST "${KIBANA_URL}/api/vega" \
               "condition": {"selection": "pointhover", "value": 100},
               "value": 5
             },
-            "fill": {"condition": {"selection": "pointhover", "value": "white"}}
+            "fill": {
+              "condition": {"selection": "pointhover", "value": "white"}
+            }
           }
         }
       ]
@@ -1546,7 +1570,10 @@ POST kbn://api/vega
           "domain": {"data": "source_0", "field": "doc_count"}
         }
       ],
-      "axes": [{"orient": "bottom", "scale": "x"}, {"orient": "left", "scale": "y"}],
+      "axes": [
+        {"orient": "bottom", "scale": "x"},
+        {"orient": "left", "scale": "y"}
+      ],
       "marks": [
         {
           "type": "area",
@@ -1608,7 +1635,11 @@ POST kbn://api/vega
           "name": "point_click",
           "on": [
             {
-              "events": {"source": "scope", "type": "click", "markname": "point"},
+              "events": {
+                "source": "scope",
+                "type": "click",
+                "markname": "point"
+              },
               "update": "kibanaSetTimeFilter(datum.key, datum.key + 3 * 60 * 60 * 1000)"
             }
           ]
@@ -1621,7 +1652,10 @@ POST kbn://api/vega
               "events": {"type": "mousemove", "source": "view"},
               "update": "clamp(x(), 0, width)"
             },
-            {"events": {"type": "mouseout", "source": "view"}, "update": "-1"}
+            {
+              "events": {"type": "mouseout", "source": "view"},
+              "update": "-1"
+            }
           ]
         },
         {
@@ -1738,7 +1772,10 @@ curl -X POST "${KIBANA_URL}/api/vega" \
           "domain": {"data": "source_0", "field": "doc_count"}
         }
       ],
-      "axes": [{"orient": "bottom", "scale": "x"}, {"orient": "left", "scale": "y"}],
+      "axes": [
+        {"orient": "bottom", "scale": "x"},
+        {"orient": "left", "scale": "y"}
+      ],
       "marks": [
         {
           "type": "area",
@@ -1800,7 +1837,11 @@ curl -X POST "${KIBANA_URL}/api/vega" \
           "name": "point_click",
           "on": [
             {
-              "events": {"source": "scope", "type": "click", "markname": "point"},
+              "events": {
+                "source": "scope",
+                "type": "click",
+                "markname": "point"
+              },
               "update": "kibanaSetTimeFilter(datum.key, datum.key + 3 * 60 * 60 * 1000)"
             }
           ]
@@ -1813,7 +1854,10 @@ curl -X POST "${KIBANA_URL}/api/vega" \
               "events": {"type": "mousemove", "source": "view"},
               "update": "clamp(x(), 0, width)"
             },
-            {"events": {"type": "mouseout", "source": "view"}, "update": "-1"}
+            {
+              "events": {"type": "mouseout", "source": "view"},
+              "update": "-1"
+            }
           ]
         },
         {
