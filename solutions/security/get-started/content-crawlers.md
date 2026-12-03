@@ -1,4 +1,6 @@
 ---
+navigation_title: Content crawlers
+description: Use content crawlers to ingest data from any supported sources into Elasticsearch for your Elastic Security use cases.
 applies_to:
   stack: ga
   serverless: ga
@@ -13,16 +15,16 @@ products:
   - id: elastic-stack
 ---
 
-# Content crawlers
+# Ingest data in {{elastic-sec}} with content crawlers
 
 :::{include} /solutions/_snippets/content-crawlers-rename-note.md
 :::
 
-Elastic's content crawlers allow you to extract, transform, index, and sync data from third-party applications including GitHub, Jira, Teams, Google Drive, Slack, email, and more ([view all content crawlers](elasticsearch://reference/search-connectors/index.md)).
+Content crawlers allow you to extract, transform, index, and sync data from third-party applications including GitHub, Jira, Teams, Google Drive, Slack, email, and more ([view all content crawlers](elasticsearch://reference/search-connectors/index.md)).
 
-## Managed versus self-managed content crawlers [managed-vs-self-managed-connectors]
+## Available setup modes for content crawlers [managed-vs-self-managed-connectors]
 
-Content crawlers are available in two deployment options: you can run them yourself or let Elastic run them within your managed deployment on {{ecloud}}.
+Content crawlers are available in two setup modes: you can run them yourself or let Elastic run them within your {{ech}} deployment or {{serverless}} project on {{ecloud}}.
 
 ### Elastic managed content crawlers [elastic-managed-connectors]
 ```yaml {applies_to}
@@ -38,7 +40,7 @@ Elastic managed content crawlers are deployed within your managed Elastic enviro
 - Do not support customization
 - Only send data to the serverless/hosted deployment they're deployed within
 
-On {{ech}}, Elastic managed content crawlers require {{stack}} version 9.1 or later.
+On {{ech}}, Elastic managed content crawlers require an {{stack}} deployment version 9.1 or later.
 
 ### Self-managed content crawlers [self-managed-connectors]
 Self-managed content crawlers run on your own infrastructure, independent of where your {{es}} instance is running. These content crawlers:
@@ -50,9 +52,9 @@ Self-managed content crawlers run on your own infrastructure, independent of whe
 
 To learn about setup for self-managed content crawlers, refer to [Self-managed content crawlers](elasticsearch://reference/search-connectors/self-managed-connectors.md). To set up an Elastic managed content crawler:
 
-1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Content connectors** in earlier versions).
-1. Click **New Content Crawler**.
-1. Under **Content crawler**, select your desired data source.
+1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content Crawlers** (or **Content Connectors** in earlier versions).
+1. Click **New Content Crawler** (or **New Connector** in earlier versions).
+1. Select your desired data source.
 1. Under **Setup**, select your deployment method. 
 1. Under **Configure index & API key**, click **Generate configuration**. After a few seconds, this will create a new content crawler and a new index for its data, and display their names and IDs. You can click their names to view details about each. 
 1. Click **Next** to continue to the **Configuration** page. This is where you can select details related to your specific data source. For more information about configuring your selected data source, select the content crawler reference link for your data source, for example **GitHub content crawler reference**.
@@ -63,7 +65,7 @@ To learn about setup for self-managed content crawlers, refer to [Self-managed c
 
 To manage an existing content crawler:
 
-1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Content connectors** in earlier versions).
+1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content Crawlers** (or **Content Connectors** in earlier versions).
 1. Click the content crawler you want to manage to open its settings page, which has six tabs:
   - **Overview**: View general information such as the content crawler's name, ID, status, pipeline, and content sync history. Manage the content crawler's pipeline and attached index.
   - **Documents**: View data from the content crawler.

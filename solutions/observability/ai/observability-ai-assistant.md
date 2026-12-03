@@ -47,12 +47,12 @@ To set up or use AI assistant, you need the following:
 
 * An [LLM connector](/explore-analyze/ai-features/llm-guides/llm-connectors.md)
 
-* (Optional) To use [knowledge base](#obs-ai-add-data):
+* (Optional) To use the [knowledge base](#obs-ai-add-data):
   - A 4 GB {{ml}} node
     :::{note}
     In {{ecloud}} or {{ece}}, if you have {{ml}} autoscaling enabled, {{ml}} nodes automatically start when using the knowledge base and AI Assistant. Therefore using these features incurs additional costs.
     :::
-  - If you want to use [content crawlers](elasticsearch://reference/search-connectors/index.md) to add external data to knowledge base: an Elastic managed or self-managed content crawler, depending on your deployment. Refer to [Requirements and limitations](#requirements-and-limitations).
+  - If you want to add external data to the knowledge base: a [content crawler](elasticsearch://reference/search-connectors/index.md). Refer to [Use content crawlers](#obs-ai-search-connectors).
 
 ## Manage access to AI Assistant
 
@@ -166,10 +166,8 @@ To add external data to the knowledge base in {{kib}}:
 
 [Content crawlers](elasticsearch://reference/search-connectors/index.md) index content from external sources like GitHub, Confluence, Google Drive, Jira, S3, Teams, and Slack to improve the AI Assistant's responses.
 
-#### Requirements and limitations
-
-- On {{ech}} and {{serverless-short}}, you can use [Elastic managed content crawlers](/solutions/security/get-started/content-crawlers.md#elastic-managed-connectors) or [self-managed content crawlers](elasticsearch://reference/search-connectors/self-managed-connectors.md).
-- Manage content crawlers through the Search Solution in {{kib}} (pre-9.0.0) or with the [Connector APIs]({{es-apis}}group/endpoint-connector).
+- You can manage content crawlers from the **Content Crawlers** page in {{kib}}, or with the [Connector APIs]({{es-apis}}group/endpoint-connector).
+- The availability and installation options of content crawlers can vary depending on your {{stack}} environment. Refer to [Content crawlers](elasticsearch://reference/search-connectors/index.md).
 
 #### Knowledge base data sources
 By default, the AI Assistant queries all content crawler indices. To customize which indices are used in the knowledge base, set the **Search connector index pattern** setting on the [AI Assistant Settings](#obs-ai-settings) page.
@@ -186,13 +184,12 @@ Field names in custom indices have no specific requirements. Any `semantic_text`
 
 #### Setup process:
 
-1. **Create a content crawler**
+1. **Create a content crawler**.
 
    **Use the UI**:
 
-   - Use the global search field to find **Content crawlers** (or **Content connectors** in earlier versions).
-   - Create a content crawler for your data source (example: [GitHub content crawler](elasticsearch://reference/search-connectors/es-connectors-github.md))
-   - If your Space lacks the Search solution, either create the content crawler from a different space or change your space **Solution view** to `Classic`
+   1. Use the global search field to find the **Content Crawlers** (or **Content Connectors** in earlier versions) page.
+   2. Create a content crawler for your data source (example: [GitHub content crawler](elasticsearch://reference/search-connectors/es-connectors-github.md)).
 
    **Use the API**:
     - Create a content crawler using the [Connector APIs]({{es-apis}}group/endpoint-connector)
@@ -510,12 +507,6 @@ To access the AI Assistant Settings page, you can:
 
 * Find `AI Assistants` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 * Use the **More actions** menu inside the AI Assistant window.
-
-The AI Assistant Settings page contains the following tabs:
-
-* **Settings**: Configures the main AI Assistant settings, which are explained directly within the interface.
-* **Knowledge base**: Manages [knowledge base entries](#obs-ai-kb-ui).
-* **Content Crawlers**: Provides a link to the {{kib}} **Content crawlers** page for content crawler configuration. This tab is named **Content Connectors** in earlier versions.
 
 ### Add Elastic documentation [obs-ai-product-documentation]
 
