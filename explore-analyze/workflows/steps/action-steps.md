@@ -52,8 +52,9 @@ Refer to [](/explore-analyze/workflows/steps/cases.md) for the complete step cat
 ## Entity store
 
 ```{applies_to}
+serverless:
+  security: preview
 stack: preview 9.5+
-serverless: preview
 ```
 
 The entity store action operates on entities in the {{elastic-sec}} entity store. Use this action to set or remove an entity's asset criticality.
