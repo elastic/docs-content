@@ -146,8 +146,6 @@ The following table shows example questions and the insights the agent uses to a
 
 ### Elastic Agent integration
 
-% STATUS: Not built yet. The design is ready. Don't publish until the integration is available, then link to its documentation.
-
 The Elastic Agent integration requests insights on a schedule and stores them. A dashboard shows open issues by severity.
 
 For example, you can configure the integration with an {{ecloud}} API key, an interval of 5 minutes, and no deployment IDs. Every 5 minutes, the integration lists the deployments that the key has access to, sends one search request for each deployment, and stores the insights. The same approach works for {{serverless-short}} projects and connected clusters.
