@@ -38,6 +38,8 @@ stack: preview 9.4+
 serverless: preview
 ```
 
+An agent can run either every connector in the space or only the connectors assigned to it, depending on your deployment type and version.
+
 {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` An agent can only run the connectors [assigned to it](#assign-connectors-to-an-agent). Within those connectors, it sees only the actions that the connector [allows](#limit-a-connectors-actions) and that aren't marked **Workflow only**.
 
 {applies_to}`stack: preview 9.4-9.5` Any agent can run any connector in the space. Unlike standalone tools, connectors don't need to be assigned to agents.
