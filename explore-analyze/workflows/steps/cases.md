@@ -542,8 +542,8 @@ The `typeKey` must match a built-in observable type key. Valid keys are `observa
 ### `cases.addAttachments` [cases-addattachments]
 
 ```{applies_to}
-stack: ga 9.5+
 serverless: ga
+stack: ga 9.5+
 ```
 
 Attach one or more items to a case in a single request. Use this when you need to add several attachment types together, such as a comment, an alert, and a dashboard, instead of chaining dedicated steps such as [`cases.addComment`](#cases-addcomment) or [`cases.addAlerts`](#cases-addalerts).
@@ -633,7 +633,7 @@ Delete one or more attachments from a case. The case activity records each delet
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
-| `ids` | `with` | `string[]` | Yes | The `id` of each attachment to delete (1–100), from the [`cases.getAllAttachments`](#cases-getallattachments) output. |
+| `ids` | `with` | `string[]` | Yes | The `id` of each attachment to delete (1–100), from the [`cases.getAllAttachments`](#cases-getallattachments) output. Use the attachment's own `id`, not its `attachmentId`, which points to an alert, event, or saved object. |
 | `include_related` | `with` | boolean | No | If `true`, the step also deletes the attachments that the deleted ones brought to the case, such as the alerts of an attack. Alerts that someone attached separately, or that another attack on the case includes, stay on the case. Defaults to `true`. |
 
 Output: `{ case_id: string, ids: array }`.
@@ -667,7 +667,7 @@ Add tags to a case.
 
 ### `cases.removeTags` [cases-removetags]
 
-Remove tags from a case. Pass the case ID and the list of tags to remove.
+Remove tags from a case. Pass the case ID and the list of tags to remove. On {{stack}} 9.4, this step requires 9.4.3 or later.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
@@ -780,7 +780,7 @@ Output: `{ case_id: string, observable_ids: array }`.
 
 ### `cases.pushCases` [cases-pushcases]
 
-Push one or more cases to their configured external connector. Each case must have a connector configured; the step fails if any case in `case_ids` doesn't have one.
+Push one or more cases to their configured external connector. Each case must have a connector configured; the step fails if any case in `case_ids` doesn't have one. On {{stack}} 9.4, this step requires 9.4.4 or later.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|

@@ -50,8 +50,8 @@ Every step type available for Elastic Workflows, ordered alphabetically. Use thi
 | [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Get a case by its UUID. |
 | [`cases.getCases`](/explore-analyze/workflows/steps/cases.md#cases-getcases) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Get several cases by their UUIDs. |
 | [`cases.getCasesByAlertId`](/explore-analyze/workflows/steps/cases.md#cases-getcasesbyalertid) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Find cases containing a specific alert. |
-| [`cases.pushCases`](/explore-analyze/workflows/steps/cases.md#cases-pushcases) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Push one or more cases to their configured external connector. |
-| [`cases.removeTags`](/explore-analyze/workflows/steps/cases.md#cases-removetags) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Remove tags from a case. |
+| [`cases.pushCases`](/explore-analyze/workflows/steps/cases.md#cases-pushcases) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Push one or more cases to their configured external connector. On {{stack}} 9.4, this step requires 9.4.4 or later. |
+| [`cases.removeTags`](/explore-analyze/workflows/steps/cases.md#cases-removetags) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Remove tags from a case. On {{stack}} 9.4, this step requires 9.4.3 or later. |
 | [`cases.setCategory`](/explore-analyze/workflows/steps/cases.md#cases-setcategory) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Set a case's category. |
 | [`cases.setCustomField`](/explore-analyze/workflows/steps/cases.md#cases-setcustomfield) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Set a custom field on a case. |
 | [`cases.setDescription`](/explore-analyze/workflows/steps/cases.md#cases-setdescription) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | Cases | Update a case's description. |
