@@ -20,6 +20,18 @@ Previous: [Migration overview](migrate-to-serverless.md) · Next: [Create projec
 
 Understand what your solution needs and how you can reproduce it in {{serverless-short}} before preparing the destination.
 
+## Before you begin [migrate-to-serverless-assess-before-you-begin]
+
+Use credentials with the {{es}} and {{kib}} privileges required to read source data and retrieve the configuration of the assets you plan to migrate.
+
+For example, you can get broad access by [creating a custom role](/deploy-manage/users-roles/cluster-or-deployment-auth/defining-roles.md#managing-custom-roles) with the following privileges.
+
+- `all` cluster privilege.
+- `read` and `view_index_metadata` index privileges on `*`.
+- {{kib}} `all` base privilege for all spaces.
+
+The `superuser` role is an optional alternative. If you use a narrower role, confirm that it covers the inventory and export operations for those assets.
+
 ## Identify your use cases and candidate project type [migrate-to-serverless-use-cases]
 
 Start with how users and applications rely on the source deployment and the workflows the migration must preserve. Identify whether its workloads provide general search and analytics, vector search or AI retrieval, {{observability}}, {{elastic-sec}}, or a combination. Use the [project type comparison](serverless.md#get-started) to identify the candidate project type for each workload.
@@ -152,6 +164,8 @@ Identify any requirements that could affect the migration approach, such as perf
 ## Check compatibility [migrate-to-serverless-compatibility]
 
 Use [Compare {{ech}} and {{serverless-short}}](differences-from-other-elasticsearch-offerings.md) to check whether your required features and capabilities are available in the destination project. Identify dependencies that need an alternative and any blockers to the migration. The [destination preparation guidance](migrate-to-serverless-prepare.md) explains how to adapt individual resources.
+
+If the source version limits your options for exporting or importing configuration, consider [upgrading the source deployment](/deploy-manage/upgrade.md).
 
 :::{note}
 Some source deployments combine use cases that a single destination project cannot support. In that case, evaluate separate destination projects and decide which workloads and assets to migrate to each one. Apply the rest of this guide separately to each destination project.
