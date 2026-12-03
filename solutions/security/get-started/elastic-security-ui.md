@@ -96,7 +96,7 @@ Use these controls, which appear at the top of the flyout, to navigate:
 
 | Icon | Name | Action |
 |------|------|--------|
-| {icon}`share` | Share | Available on some flyouts, such as alert, event, and attack details. Copies a shareable URL. Don't copy from the browser address bar, since it might include filters or relative time ranges that produce inconsistent results. |
+| {icon}`link` or {icon}`share` (depending on your version) | Copy link or Share (depending on your version) | Available on some flyouts, such as alert, event, and attack details. Copies a shareable URL. Don't copy from the browser address bar, since it might include filters or relative time ranges that produce inconsistent results. |
 | {icon}`undo` | Back | Appears after you open a child flyout. Select to return to the previous flyout. |
 | {icon}`clock_counter` | History | Appears after you've navigated through more than one flyout. View the flyouts you've opened in this session and select one to jump back to it. |
 
