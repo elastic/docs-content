@@ -485,7 +485,7 @@ stack: preview 9.6+
 
 ### `security.alertStatusChanged` [security-alertstatuschanged-trigger]
 
-Fires after the status of one or more detection alerts changes. If you change the status of many alerts at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the alerts already have that status.
+Fires after the status of one or more detection alerts changes. Bulk-updating alerts runs the workflow once. The trigger doesn't fire if nothing changes, for example if the alerts already have that status.
 
 If someone changes an attack's status and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it. If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached alerts.
 
@@ -516,7 +516,7 @@ triggers:
 
 ### `security.alertTagsChanged` [security-alerttagschanged-trigger]
 
-Fires after the tags on one or more detection alerts change. If you change the tags on many alerts at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the alerts already have the tags you add.
+Fires after the tags on one or more detection alerts change. Bulk-updating alerts runs the workflow once. The trigger doesn't fire if nothing changes, for example if the alerts already have the tags you add.
 
 If someone changes an attack's tags and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it.
 
@@ -547,7 +547,7 @@ triggers:
 
 ### `security.alertAssigneesChanged` [security-alertassigneeschanged-trigger]
 
-Fires after the assignees of one or more detection alerts change. If you change the assignees of many alerts at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the alerts.
+Fires after the assignees of one or more detection alerts change. Bulk-updating alerts runs the workflow once. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the alerts.
 
 If someone changes an attack's assignees and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it.
 
@@ -578,7 +578,7 @@ triggers:
 
 ### `security.attackStatusChanged` [security-attackstatuschanged-trigger]
 
-Fires after the status of one or more attacks changes. If you change the status of many attacks at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the attacks already have that status.
+Fires after the status of one or more attacks changes. Bulk-updating attacks runs the workflow once. The trigger doesn't fire if nothing changes, for example if the attacks already have that status.
 
 If you also change the status of the attacks' related alerts, [`security.alertStatusChanged`](#security-alertstatuschanged-trigger) fires too, for those alerts. If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached attacks.
 
@@ -609,7 +609,7 @@ triggers:
 
 ### `security.attackTagsChanged` [security-attacktagschanged-trigger]
 
-Fires after the tags on one or more attacks change. If you change the tags on many attacks at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the attacks already have the tags you add.
+Fires after the tags on one or more attacks change. Bulk-updating attacks runs the workflow once. The trigger doesn't fire if nothing changes, for example if the attacks already have the tags you add.
 
 If you also change the tags on the attacks' related alerts, [`security.alertTagsChanged`](#security-alerttagschanged-trigger) fires too, for those alerts.
 
@@ -640,7 +640,7 @@ triggers:
 
 ### `security.attackAssigneesChanged` [security-attackassigneeschanged-trigger]
 
-Fires after the assignees of one or more attacks change. If you change the assignees of many attacks at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the attacks.
+Fires after the assignees of one or more attacks change. Bulk-updating attacks runs the workflow once. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the attacks.
 
 If you also change the assignees of the attacks' related alerts, [`security.alertAssigneesChanged`](#security-alertassigneeschanged-trigger) fires too, for those alerts.
 
