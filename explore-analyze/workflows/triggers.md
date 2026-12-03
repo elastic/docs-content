@@ -102,7 +102,7 @@ stack: ga 9.5+, preview =9.4
 serverless: ga
 ```
 
-Event-driven triggers run workflows automatically when something changes in {{kib}}, such as a workflow run failing or a case status changing. Event-driven trigger example:
+Event-driven triggers run workflows automatically when something changes in {{kib}}, such as a workflow run failing or a case status changing. For example:
 
 ```yaml
 triggers:
@@ -134,7 +134,7 @@ Each trigger type provides different data to the workflow context through the `e
   * `workflows.failed` provides metadata about the failed workflow, its execution, and the step that failed.
   * Cases triggers provide `event.caseId`, `event.owner`, and event-specific fields (status changes carry `previousStatus` and `status`; attachment events carry IDs and type; comment events carry IDs).
   * {applies_to}`security: preview` {applies_to}`stack: preview 9.5+` Entity store triggers provide `event.entityId`, `event.entityType`, and event-specific fields (asset criticality changes carry `criticalityLevel`; risk score changes carry `score`, `previousScore`, `delta`, and `direction`).
-  * {applies_to}`security: preview` {applies_to}`stack: preview 9.6+` {{elastic-sec}} alert and attack triggers provide `event.alertIds` or `event.attackIds`, `event.truncated`, and fields for the specific change. Status changes add `status` and `previousStatuses`. Tag changes add `tagsAdded` and `tagsRemoved`, and assignee changes add `assigneesAdded` and `assigneesRemoved`. {{elastic-sec}} note triggers provide `event.noteId`, `event.documentId`, and the display name of the user who wrote or edited the note.
+  * {applies_to}`security: preview` {applies_to}`stack: preview 9.6+` {{elastic-sec}} alert and attack triggers provide `event.alertIds` or `event.attackIds`, `event.truncated`, and event-specific fields (status changes carry `status` and `previousStatuses`; tag changes carry `tagsAdded` and `tagsRemoved`; assignee changes carry `assigneesAdded` and `assigneesRemoved`). {{elastic-sec}} note triggers provide `event.noteId`, `event.documentId`, and `event.createdBy` or `event.updatedBy`.
   * {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` Alert lifecycle triggers in {{alerting-v2-system-short}} provide `event.alertId`, `event.ruleId`, and `event.spaceId`.
   * {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` Rule lifecycle triggers in {{alerting-v2-system-short}} provide `event.rule.ruleId`, `event.rule.spaceId`, and `event.rule.tags`.
   * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` {{agent-builder}} triggers provide `event.conversationId` and event-specific fields. Attachment triggers also provide `event.attachmentId`, `event.attachmentType`, and `event.source`.

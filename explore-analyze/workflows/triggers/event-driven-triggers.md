@@ -47,7 +47,7 @@ The workflow failure trigger runs a workflow when any workflow run fails, so you
 
 ### `workflows.failed`
 
-Fires when any workflow execution reaches the `failed` terminal state. Use this trigger to build handler workflows that react to failures in your production workflows, for example by paging on-call, opening a case, or logging to a dedicated index for observability.
+Fires when a workflow execution ends in the `failed` state. Use it to build handler workflows that react to failures in your production workflows, for example by paging on-call, opening a case, or logging to a dedicated index.
 
 #### Schema
 
@@ -97,7 +97,7 @@ triggers:
 
 #### Event payload
 
-When a failed workflow triggers your handler, the handler runs with an `event` context that describes the failure. The payload has four groups: `workflow`, `execution`, `error`, and the top-level `timestamp` and `spaceId`.
+When a failed workflow triggers your handler, the handler runs with an `event` context that describes the failure. The payload has three groups, `workflow`, `execution`, and `error`, plus the top-level `timestamp` and `spaceId`.
 
 | Field | Contains |
 |---|---|
@@ -487,16 +487,16 @@ stack: preview 9.6+
 
 Fires after the status of one or more detection alerts changes. If you change the status of many alerts at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the alerts already have that status.
 
-If someone changes an attack's status and applies the change to its related alerts, this trigger fires for those alerts. This includes workflows that set `update_related_alerts` in the [attack triage steps](/explore-analyze/workflows/steps/attack-triage.md). If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached alerts.
+If someone changes an attack's status and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it. If a case syncs alert statuses with the case status, changing the case's status also fires this trigger for the case's attached alerts.
 
 The event contains these fields:
 
 | Field | Contains |
 |---|---|
 | `event.alertIds` | The `_id` of each alert that changed, up to 10,000. Use these IDs to look up the alerts in the `.alerts-security.alerts-<space-id>` index. The event doesn't include the space ID, so get it from [`workflow.spaceId`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-workflow). To act on each alert, loop over the IDs with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
-| `event.status` | The status every alert in the event now has. Possible values are `open`, `acknowledged`, and `closed`. It might also be `in-progress`, an older value that {{elastic-sec}} treats the same as `acknowledged`. |
+| `event.status` | The status that every alert in the event now has: `open`, `acknowledged`, or `closed`. The event might also report `in-progress`, an older value that {{elastic-sec}} treats the same as `acknowledged`. |
 | `event.previousStatuses` | Each alert's status before the change, as a list of `{ "id": "<alert ID>", "previousStatus": "<status>" }` entries. Compare `previousStatus` with `event.status`, for example to find alerts that someone reopened. |
-| `event.truncated` | `true` if more than 10,000 alerts changed. In that case, `event.alertIds` doesn't list every alert. Search the alerts index instead, for example for alerts with the new `kibana.alert.workflow_status` and a recent `kibana.alert.workflow_status_updated_at`. |
+| `event.truncated` | `true` if more than 10,000 alerts changed. In that case, `event.alertIds` doesn't list every alert. Search the alerts index instead, for example for alerts that have the new status in `kibana.alert.workflow_status` and a recent `kibana.alert.workflow_status_updated_at`. |
 
 For example, run the workflow only when someone acknowledges alerts:
 
@@ -511,7 +511,7 @@ triggers:
 
 Fires after the tags on one or more detection alerts change. If you change the tags on many alerts at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the alerts already have the tags you add.
 
-If someone changes an attack's tags and applies the change to its related alerts, this trigger fires for those alerts. This includes workflows that set `update_related_alerts` in the [attack triage steps](/explore-analyze/workflows/steps/attack-triage.md).
+If someone changes an attack's tags and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it.
 
 The event contains these fields:
 
@@ -535,7 +535,7 @@ triggers:
 
 Fires after the assignees of one or more detection alerts change. If you change the assignees of many alerts at once, the workflow runs once for the whole change. The trigger doesn't fire if nothing changes, for example if the user is already assigned to the alerts.
 
-If someone changes an attack's assignees and applies the change to its related alerts, this trigger fires for those alerts. This includes workflows that set `update_related_alerts` in the [attack triage steps](/explore-analyze/workflows/steps/attack-triage.md).
+If someone changes an attack's assignees and applies the change to its related alerts, this trigger fires for those alerts. A workflow that makes the change with the `update_related_alerts` option of an [attack triage step](/explore-analyze/workflows/steps/attack-triage.md) also fires it.
 
 The event contains these fields:
 
@@ -566,9 +566,9 @@ The event contains these fields:
 | Field | Contains |
 |---|---|
 | `event.attackIds` | The `_id` of each attack that changed, up to 10,000. Use these IDs to look up the attacks, or loop over them with a [`foreach`](/explore-analyze/workflows/steps/foreach.md) step. |
-| `event.status` | The status every attack in the event now has. Possible values are `open`, `acknowledged`, and `closed`. It might also be `in-progress`, an older value that {{elastic-sec}} treats the same as `acknowledged`. |
+| `event.status` | The status that every attack in the event now has: `open`, `acknowledged`, or `closed`. The event might also report `in-progress`, an older value that {{elastic-sec}} treats the same as `acknowledged`. |
 | `event.previousStatuses` | Each attack's status before the change, as a list of `{ "id": "<attack ID>", "previousStatus": "<status>" }` entries. Compare `previousStatus` with `event.status`, for example to find attacks that someone reopened. |
-| `event.truncated` | `true` if more than 10,000 attacks changed. In that case, `event.attackIds` doesn't list every attack. Search for the attacks instead, for example for those with the new `kibana.alert.workflow_status` and a recent `kibana.alert.workflow_status_updated_at`. |
+| `event.truncated` | `true` if more than 10,000 attacks changed. In that case, `event.attackIds` doesn't list every attack. Search for the attacks instead, for example for attacks that have the new status in `kibana.alert.workflow_status` and a recent `kibana.alert.workflow_status_updated_at`. |
 
 For example, run the workflow only when someone closes attacks:
 
@@ -629,17 +629,17 @@ triggers:
 
 ### `security.noteCreated` [security-notecreated-trigger]
 
-Fires after someone adds a note to a specific document, such as an alert or an event. The trigger fires once for each note. Notes in investigation guides and notes added to a Timeline rather than to a document don't fire the trigger.
+Fires after someone adds a note to a document, such as an alert or an event. The trigger fires once for each note. Notes added to a Timeline instead of a document, and notes in investigation guides, don't fire it.
 
 The event contains these fields:
 
 | Field | Contains |
 |---|---|
 | `event.noteId` | The note's saved object ID. Matches `noteId` in the Get notes API response. |
-| `event.createdBy` | The display name of the user who wrote the note, which is their full name if set or their username otherwise. Use it in messages, not to look up the user, because it isn't a user profile ID. |
+| `event.createdBy` | The display name of the user who wrote the note: their full name, or their username if they have no full name. Use it in messages. Don't use it to look up the user, because it isn't a user profile ID. |
 | `event.documentId` | The `_id` of the alert or event that has the note. Use it to look up the alert or event. |
 
-The event doesn't include the note's text. To read it, call the [Get notes API]({{kib-apis}}operation/operation-getnotes) with a [`kibana.request`](/explore-analyze/workflows/steps/kibana.md#kibana-request) step, and set `documentIds` to `event.documentId`. The response lists every note on that document, so match on `noteId`. `kibana.request` doesn't add the space to the path, and the event doesn't include it, so build the path from [`workflow.spaceId`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-workflow):
+The event doesn't include the note's text. To read it, call the [Get notes API]({{kib-apis}}operation/operation-getnotes) with a [`kibana.request`](/explore-analyze/workflows/steps/kibana.md#kibana-request) step and set `documentIds` to `event.documentId`. The response lists every note on that document, so match on `event.noteId`. The `kibana.request` step doesn't add the space to the path, and the event has no space ID, so build the path from [`workflow.spaceId`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-workflow):
 
 ```yaml
 triggers:
@@ -656,17 +656,17 @@ steps:
 
 ### `security.noteUpdated` [security-noteupdated-trigger]
 
-Fires after someone edits a note on a specific document, such as an alert or an event. The trigger fires once for each note. Notes in investigation guides and notes added to a Timeline rather than to a document don't fire the trigger.
+Fires after someone edits a note on a document, such as an alert or an event. The trigger fires once for each note. Notes added to a Timeline instead of a document, and notes in investigation guides, don't fire it.
 
 The event contains these fields:
 
 | Field | Contains |
 |---|---|
 | `event.noteId` | The note's saved object ID. Matches `noteId` in the Get notes API response. |
-| `event.updatedBy` | The display name of the user who edited the note, which is their full name if set or their username otherwise. Use it in messages, not to look up the user, because it isn't a user profile ID. |
+| `event.updatedBy` | The display name of the user who edited the note: their full name, or their username if they have no full name. Use it in messages. Don't use it to look up the user, because it isn't a user profile ID. |
 | `event.documentId` | The `_id` of the alert or event that has the note. Use it to look up the alert or event. |
 
-The event doesn't include the note's text. To read the updated text, use the same `kibana.request` step as in the [`security.noteCreated` example](#security-notecreated-trigger), with this trigger:
+The event doesn't include the note's text. To read the updated text, use the same `kibana.request` step as in the [`security.noteCreated` example](#security-notecreated-trigger). Only the trigger differs:
 
 ```yaml
 triggers:
