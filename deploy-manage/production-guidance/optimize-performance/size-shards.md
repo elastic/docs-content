@@ -173,7 +173,7 @@ For example, with hourly snapshots, if your indices all roll over every 3 weeks 
 
 Be particularly careful with snapshot retention on long-lived indices that are subject to constant write traffic. If every snapshot captures different contents of such an index then every snapshot counts toward this limit. For example, if you have an index which changes constantly and you wish to retain a week's worth of hourly snapshots together with a year's worth of daily snapshots then your data and master-eligible nodes should all have at least (7×24+366)÷70=7.63GiB of heap. The limit only counts snapshots in the repository whose contents are being changed, so consider reducing the heap needed for snapshots of long-lived writeable indices by periodically starting afresh with a new repository.
 
-This is a conservative guideline and not a hard limit. {{es}} does not enforce it, and it will not stop a node from running out of heap if you exceed it
+This is a conservative guideline and not a hard limit. {{es}} does not enforce it, and it will not stop a node from running out of heap if you exceed it.
 
 
 ### Add enough nodes to stay within the cluster shard limits [shard-count-per-node-recommendation]
