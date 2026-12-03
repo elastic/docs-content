@@ -15,7 +15,7 @@ products:
 
 # Cases action steps [workflows-cases-steps]
 
-Cases action steps let workflows create, query, update, and manage cases in any Cases-enabled app, including {{elastic-sec}}, Observability, and Stack Cases. The `cases.*` namespace provides full coverage of the Cases API through a single, consistent set of step types so you can automate case workflows without leaving the Elastic platform.
+Cases action steps let workflows create, query, update, and manage cases in {{elastic-sec}}, {{observability}}, or {{stack-manage-app}}.
 
 Use Cases steps for patterns like:
 
@@ -28,7 +28,7 @@ Use Cases steps for patterns like:
 
 Every `cases.*` step shares the same conventions, so once you learn one step the others are predictable.
 
-**Parameter casing.** Case-level parameters use `snake_case`: `case_id`, not `caseId`. The editor rejects camelCase for these fields. (Individual payloads, such as the alert object attached by `cases.addAlerts`, use the casing of the originating API (for example, `alertId`, `index`) because they match external API shapes.)
+**Parameter casing.** Use the exact casing shown in each step's parameter table. Steps don't convert parameter names, so `caseId` doesn't work in place of `case_id`. Most `cases.*` parameters use `snake_case`, such as `case_id`, `case_ids`, and `observable_id`. Some parameters keep the `camelCase` of the Cases API, such as `perPage`, `sortField`, and `customFields` in `cases.findCases`. Fields inside payload objects also keep the casing of the Cases API, such as `alertId` in `cases.addAlerts` and `typeKey` in `cases.addObservables`.
 
 **Optional `push-case` config.** Many `cases.*` steps accept an optional top-level `push-case` boolean (defaults to `false`). When `true`, the step pushes the updated case to a connected external system (for example, {{jira}} or ServiceNow) after the workflow operation succeeds. Refer to each step's parameters for whether `push-case` is supported.
 
@@ -44,12 +44,12 @@ Every `cases.*` step shares the same conventions, so once you learn one step the
 :::{include} ../_snippets/schema-location-legend.md
 :::
 
-% Ben Ironside Goldstein, 2026-04-27: Engineering review (Janmonschke) noted that not all 27 steps
+% Ben Ironside Goldstein, 2026-04-27: Engineering review (Janmonschke) noted that not all steps
 % support push-case. A complete list of which steps support it would strengthen this section once
 % available. For now the page documents the optional flag generally and leaves per-step support
 % for SME confirmation.
 
-**Getting the case ID.** The response from `cases.createCase` includes the new case ID at `steps.<step_name>.output.case.id`. Reference it in subsequent steps:
+For `case_id` and `case_ids`, use the case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers), not the numeric ID that appears after the case name. If a [cases trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#cases-triggers) starts the workflow, use `event.caseId`. The response from `cases.createCase` includes the new case's UUID at `steps.<step_name>.output.case.id`. Reference it in later steps:
 
 ```yaml
 - name: new_case
@@ -86,6 +86,7 @@ The Cases steps group into seven operational categories. Jump to any step:
 [`cases.setDescription`](#cases-setdescription) ·
 [`cases.setCategory`](#cases-setcategory) ·
 [`cases.setCustomField`](#cases-setcustomfield) ·
+[`cases.setExtendedFields`](#cases-setextendedfields) ·
 [`cases.closeCase`](#cases-closecase)
 
 **Attach content**
@@ -94,7 +95,8 @@ The Cases steps group into seven operational categories. Jump to any step:
 [`cases.addEvents`](#cases-addevents) ·
 [`cases.addObservables`](#cases-addobservables) ·
 [`cases.addAttachments`](#cases-addattachments) ·
-[`cases.getAllAttachments`](#cases-getallattachments)
+[`cases.getAllAttachments`](#cases-getallattachments) ·
+[`cases.deleteAttachments`](#cases-deleteattachments)
 
 **Tags and assignees**
 [`cases.addTags`](#cases-addtags) ·
@@ -104,7 +106,8 @@ The Cases steps group into seven operational categories. Jump to any step:
 
 **Update and delete observables**
 [`cases.updateObservable`](#cases-updateobservable) ·
-[`cases.deleteObservable`](#cases-deleteobservable)
+[`cases.deleteObservable`](#cases-deleteobservable) ·
+[`cases.bulkDeleteObservables`](#cases-bulkdeleteobservables)
 
 **Push to external connector**
 [`cases.pushCases`](#cases-pushcases)
@@ -130,7 +133,9 @@ Create a case with a title, description, severity, tags, and optional assignees.
 | `tags` | `with` | `string[]` | No | Tags to apply to the case. |
 | `assignees` | `with` | array | No | Array of `{ uid }` objects. |
 | `category` | `with` | string | No | Case category. |
-| `customFields` | `with` | array | No | Custom field values. |
+| `customFields` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` | `with` | array | No | Custom field values for the case. Use `extended_fields` instead. |
+| `extended_fields` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | `with` | object | No | Custom field values, keyed by storage key. Refer to [Use workflows to set and update custom case field values](/explore-analyze/cases/set-custom-case-field-values.md). |
+| `template` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | `with` | object | No | Template to create the case from, as `{ id, version? }`. To find the ID, use the [Get all case templates]({{kib-apis}}operation/operation-getcasetemplatesdefaultspace) API. |
 | `settings` | `with` | object | No | Case settings, for example `syncAlerts`. |
 
 ```yaml
@@ -144,19 +149,23 @@ Create a case with a title, description, severity, tags, and optional assignees.
     owner: "securitySolution"
 ```
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To create the case from a [case template](/explore-analyze/cases/manage-case-templates.md), set `template`. To also use the template's title and description, use [`cases.createCaseFromTemplate`](#cases-createcasefromtemplate) instead. For how the template and `extended_fields` fill in the case, refer to [Set values on a new case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create).
+
 ### `cases.createCaseFromTemplate` [cases-createcasefromtemplate]
 
-Create a case from a configured case template. Useful when a team has pre-defined case shapes (default title, description, tags, severity) for common scenarios.
+Create a case from a case template. Use this step when your team relies on templates to set the title, description, tags, and severity of common cases.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_template_id` | `with` | string | Yes | ID of the template to apply. |
-| `overwrites` | `with` | object | No | Fields to override on the templated case, for example `title`, `tags`. |
+| `owner` | `with` | string | Yes | Case owner: `securitySolution`, `observability`, or `cases`. Must match the owner of the template. |
+| `case_template_id` | `with` | string | Yes | ID of the template to apply.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To find the ID of a [case template](/explore-analyze/cases/manage-case-templates.md), use the [Get all case templates]({{kib-apis}}operation/operation-getcasetemplatesdefaultspace) API. For how the step finds the template, refer to [Create a case with the template's title and description](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create-from-template). |
+| `overwrites` | `with` | object | No | Fields to override on the templated case, for example `title`, `tags`. If the template has no default title, include `title`. If it has no default description, include `description`.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields`. Refer to [Create a case with the template's title and description](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create-from-template). |
 
 ```yaml
 - name: create_from_template
   type: cases.createCaseFromTemplate
   with:
+    owner: "securitySolution"
     case_template_id: "malware-triage-template"
     overwrites:
       title: "Malware: {{ event.alerts[0].host.name }}"
@@ -164,28 +173,27 @@ Create a case from a configured case template. Useful when a team has pre-define
 
 ### `cases.getCase` [cases-getcase]
 
-Retrieve a complete case object by ID. Optionally include comments and attachments in the response.
+Retrieve a complete case object by ID. To get the case's comments and other attachments, use [`cases.getAllAttachments`](#cases-getallattachments).
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
-| `include_comments` | `with` | boolean | Yes | Whether to include comments and attachments in the response. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `include_comments` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.5+, ga =9.4` | `with` | boolean | No | Whether to include comments and attachments in the response. Defaults to `false`. Use [`cases.getAllAttachments`](#cases-getallattachments) instead. |
 
 ```yaml
 - name: fetch_case
   type: cases.getCase
   with:
     case_id: "{{ inputs.case_id }}"
-    include_comments: true
 ```
 
 ### `cases.getCases` [cases-getcases]
 
-Retrieve up to 1000 cases in a single request. IDs that can't be fetched are reported in the `errors` array on the output. Use this to avoid N sequential `cases.getCase` calls in fan-out workflows.
+Retrieve up to 1,000 cases by their UUIDs. The `errors` array in the output lists any IDs that the step can't retrieve.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_ids` | `with` | `string[]` | Yes | Array of case IDs. Maximum 1000. |
+| `case_ids` | `with` | `string[]` | Yes | Array of case [UUIDs](/explore-analyze/cases/search-share-cases.md#case-identifiers). Maximum 1,000. |
 
 Output: `{ cases: array, errors: array }`. The `errors` array contains entries for any IDs that couldn't be fetched.
 
@@ -215,8 +223,8 @@ Search for cases matching filter criteria. Supports paging, sorting, and filteri
 | `customFields` | `with` | object | No | Map of custom-field ID to allowed values. |
 | `from` | `with` | string | No | Start of the time range. |
 | `to` | `with` | string | No | End of the time range. |
-| `page` | `with` | number | No | Page number. Defaults to `1`. |
-| `perPage` | `with` | number | No | Results per page. Defaults to `20`. |
+| `page` | `with` | integer | No | The step returns matching cases in pages of `perPage` cases. Set this to the page you want, starting at `1`. Defaults to `1`. |
+| `perPage` | `with` | integer | No | The number of cases on each page, up to `100`. Defaults to `20`. |
 | `sortField` | `with` | string | No | `title`, `category`, `createdAt`, `updatedAt`, `closedAt`, `status`, or `severity`. |
 | `sortOrder` | `with` | string | No | `asc` or `desc`. |
 
@@ -233,19 +241,19 @@ Search for cases matching filter criteria. Supports paging, sorting, and filteri
     perPage: 20
 ```
 
-The output includes a `cases` array plus per-status counts (`count_open_cases`, `count_in_progress_cases`, `count_closed_cases`), `page`, `per_page`, and `total`.
+The output includes a `cases` array plus per-status counts (`count_open_cases`, `count_in_progress_cases`, `count_closed_cases`), `page`, `per_page`, and `total`, the number of matching cases across all pages.
 
 ### `cases.findSimilarCases` [cases-findsimilarcases]
 
-Find cases similar to a given case, matched by shared observables. Useful for deduplication before creating a new case.
+Find cases that share observables with a case, such as possible duplicates of a case that an earlier step created.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Source case ID to find similar cases for. |
-| `page` | `with` | integer | Yes | Page number (1-based). |
-| `perPage` | `with` | integer | Yes | Results per page. |
+| `case_id` | `with` | string | Yes | The [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers) of the case to find similar cases for. |
+| `page` | `with` | integer | No | The step returns similar cases in pages of `perPage` cases. Set this to the page you want, starting at `1`. Defaults to `1`. |
+| `perPage` | `with` | integer | No | The number of cases on each page, up to `100`. Defaults to `20`. |
 
-Output: `{ cases: array, page: integer, per_page: integer, total: integer }`.
+Output: `{ cases: array, page: integer, per_page: integer, total: integer }`. `total` is the number of similar cases across all pages.
 
 ```yaml
 - name: find_similar
@@ -258,18 +266,23 @@ Output: `{ cases: array, page: integer, per_page: integer, total: integer }`.
 
 ### `cases.getCasesByAlertId` [cases-getcasesbyalertid]
 
-Find every case that contains a specific alert. The canonical "does a case already exist for this alert?" query.
+Find the cases that contain an alert. Use this step to check whether a case already contains the alert before you create a new one.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `alert_id` | `with` | string | Yes | Alert signal ID. |
-| `owner` | `with` | string | No | Filter by case owner. |
+| `alert_id` | `with` | string | Yes | The alert's `_id`. |
+| `owner` | `with` | `string \| string[]` | No | Returns only cases from this solution. Valid values are `securitySolution`, `observability`, and `cases`. To include more than one solution, pass an array. If you omit it, the step returns cases from every solution. |
+
+Output: `{ cases: array }`. Each entry has the case's `id`, `title`, `description`, `status`, `createdAt`, and attachment counts in `totals`. If no case contains the alert, `cases` is empty.
+
+Check whether an {{elastic-sec}} case already contains the first alert from an [alert trigger](/explore-analyze/workflows/triggers/alert-triggers.md):
 
 ```yaml
 - name: check_existing
   type: cases.getCasesByAlertId
   with:
     alert_id: "{{ event.alerts[0]._id }}"
+    owner: "securitySolution"
 ```
 
 ---
@@ -278,13 +291,13 @@ Find every case that contains a specific alert. The canonical "does a case alrea
 
 ### `cases.updateCase` [cases-updatecase]
 
-Update one case's fields. Changes go inside a required `updates` object. An optional `version` field enforces optimistic concurrency.
+Update one case's fields. Changes go inside a required `updates` object. To avoid overwriting changes that someone else made after an earlier step read the case, pass the optional `version` field.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
-| `version` | `with` | string | No | Case version for optimistic concurrency. |
-| `updates` | `with` | object | Yes | Fields to update. At least one field required. Includes `title`, `description`, `status`, `severity`, `category`, `tags`, `assignees`, `settings`, and more. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
+| `updates` | `with` | object | Yes | Fields to update. At least one field required. Includes `title`, `description`, `status`, `severity`, `category`, `tags`, `assignees`, `settings`, and more.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields`. Refer to [Update or clear values on an existing case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-update).<br>{applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` `customFields`: Custom field values for the case. Use `extended_fields` instead. |
 
 ```yaml
 - name: escalate
@@ -297,17 +310,19 @@ Update one case's fields. Changes go inside a required `updates` object. An opti
       tags: ["escalated"]
 ```
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To switch or remove the case's [case template](/explore-analyze/cases/manage-case-templates.md), set `updates.template`. Refer to [Switch or remove a case's template](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-switch-template).
+
 :::{important}
 Update fields must sit inside the `updates` object, not at the top level of `with`. `updates: { status: open }` is valid; `with: { status: open, case_id: ... }` is not.
 :::
 
 ### `cases.updateCases` [cases-updatecases]
 
-Bulk-update multiple cases. Each element specifies its own `case_id`, optional `version`, and `updates` object.
+Update several cases. Each entry in `cases` has its own `case_id`, optional `version`, and `updates` object.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `cases` | `with` | array | Yes | Array of `{ case_id, version?, updates }` objects. |
+| `cases` | `with` | array | Yes | Array of `{ case_id, version?, updates }` objects, where `case_id` is the case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 
 ```yaml
 - name: bulk_close
@@ -328,8 +343,9 @@ Set a case's status.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `status` | `with` | string | Yes | `open`, `in-progress`, or `closed`. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ```yaml
 - name: mark_in_progress
@@ -345,8 +361,9 @@ Set a case's severity.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `severity` | `with` | string | Yes | `low`, `medium`, `high`, or `critical`. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ### `cases.setTitle` [cases-settitle]
 
@@ -354,8 +371,9 @@ Update a case's title.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `title` | `with` | string | Yes | New title. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ### `cases.setDescription` [cases-setdescription]
 
@@ -363,8 +381,9 @@ Update a case's description.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `description` | `with` | string | Yes | New description. Markdown supported. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ### `cases.setCategory` [cases-setcategory]
 
@@ -372,21 +391,29 @@ Set a case's category.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `category` | `with` | string | Yes | Category name. |
 | `owner` | `with` | string | No | Case owner. Optional, but providing it helps with editor auto-completion. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ### `cases.setCustomField` [cases-setcustomfield]
+
+```{applies_to}
+serverless: deprecated
+stack: deprecated 9.6+, ga 9.4-9.5
+```
+
+In new workflows, use [`cases.setExtendedFields`](#cases-setextendedfields) instead, and set each field by its [storage key](/explore-analyze/cases/set-custom-case-field-values.md#case-field-values-storage-keys). Workflows that already use this step keep working.
 
 Set a single custom-field value on a case. The `field_name` parameter is the system-set custom-field identifier (a UUID-style string), not the human-readable label you see in the UI.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `field_name` | `with` | string | Yes | Custom-field identifier. System-set, typically a UUID. |
 | `value` | `with` | `string \| number \| boolean` | Yes | Field value. |
 | `owner` | `with` | string | No | Case owner. Optional, but providing it helps with editor auto-completion. |
-| `version` | `with` | string | No | Case version for optimistic concurrency. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ```yaml
 - name: set_investigation_owner
@@ -397,14 +424,41 @@ Set a single custom-field value on a case. The `field_name` parameter is the sys
     value: "soc-team"
 ```
 
+### `cases.setExtendedFields` [cases-setextendedfields]
+
+```{applies_to}
+serverless: ga
+stack: ga 9.5+
+```
+
+Set or clear one or more custom field values on an existing case. For how to find each field's storage key, format its value, and check the result, refer to [Use workflows to set and update custom case field values](/explore-analyze/cases/set-custom-case-field-values.md).
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `fields` | `with` | object | Yes | Map of storage key to value. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
+
+Output: `{ case: object }` (the updated case).
+
+```yaml
+- name: set_case_fields
+  type: cases.setExtendedFields
+  with:
+    case_id: "{{ steps.create_case.output.case.id }}"
+    fields:
+      ticket_number_as_keyword: "INC-4287"
+      attack_types_as_keyword: '["phishing","malware"]'
+```
+
 ### `cases.closeCase` [cases-closecase]
 
 Close a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
-| `version` | `with` | string | No | Case version for optimistic concurrency. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ```yaml
 - name: close_case
@@ -438,7 +492,7 @@ Add a Markdown-formatted comment to a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `comment` | `with` | string | Yes | Comment body. |
 
 ```yaml
@@ -458,7 +512,7 @@ Attach detection alerts to a case. Each entry is an **object** with `alertId` an
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `alerts` | `with` | array | Yes | Array of `{ alertId, index, rule? }` objects. |
 
 ```yaml
@@ -484,7 +538,7 @@ Attach arbitrary event documents to a case. Each entry is `{ eventId, index }`.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `events` | `with` | array | Yes | Array of `{ eventId, index }` objects. |
 
 ```yaml
@@ -499,11 +553,17 @@ Attach arbitrary event documents to a case. Each entry is `{ eventId, index }`.
 
 ### `cases.addObservables` [cases-addobservables]
 
-Add observables (indicators of compromise such as IPs, file hashes, domains, or URLs) to a case. `typeKey` must match one of the built-in observable types in {{elastic-sec}}.
+```{applies_to}
+serverless:
+  security: ga
+stack: ga 9.4+
+```
+
+Add observables, such as IP addresses, file hashes, domains, or URLs, to a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `observables` | `with` | array | Yes | Array of `{ typeKey, value, description? }` objects. |
 
 ```yaml
@@ -519,7 +579,7 @@ Add observables (indicators of compromise such as IPs, file hashes, domains, or 
         value: "{{ event.alerts[0].file.hash.sha256 }}"
 ```
 
-The `typeKey` must match one of the built-in observable type keys: `observable-type-ipv4`, `observable-type-ipv6`, `observable-type-url`, `observable-type-domain`, or `observable-type-file-hash`. Use `observable-type-file-hash` for all hash algorithms (MD5, SHA-1, SHA-256, and so on).
+The `typeKey` must match a built-in observable type key. Valid keys are `observable-type-ipv4`, `observable-type-ipv6`, `observable-type-url`, `observable-type-domain`, `observable-type-hostname`, `observable-type-email`, `observable-type-file-hash`, `observable-type-file-path`, and `observable-type-agent-id`. Use `observable-type-file-hash` for all hash algorithms (MD5, SHA-1, SHA-256, and so on).
 
 ### `cases.addAttachments` [cases-addattachments]
 
@@ -541,11 +601,11 @@ Common `type` values include:
 - `dashboard`, `map`, `discoverSession`
 - `lens` (by saved-object reference: `attachmentId` plus `metadata.title` and `metadata.soType: "lens"`)
 
-Which types appear depends on the solutions and plugins enabled in your deployment. Use the example below for the payload shapes this step expects.
+Which types appear depends on the solutions and plugins enabled in your deployment. The following example shows the payload that this step expects for a comment, an alert, and a dashboard.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `attachments` | `with` | array | Yes | Array of `{ type, attachmentId?, data?, metadata? }` objects (1–100). |
 
 Output: `{ case: object }` (the updated case).
@@ -592,7 +652,7 @@ Fetch every attachment associated with a case without pagination. Use this when 
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 
 Output: `{ attachments: array }`.
 
@@ -601,6 +661,37 @@ Output: `{ attachments: array }`.
   type: cases.getAllAttachments
   with:
     case_id: "{{ inputs.case_id }}"
+```
+
+### `cases.deleteAttachments` [cases-deleteattachments]
+
+```{applies_to}
+serverless: ga
+stack: ga 9.6+
+```
+
+Delete one or more attachments from a case. The case activity records each deletion. If any ID doesn't match an attachment on the case, the step fails and deletes nothing.
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `ids` | `with` | `string[]` | Yes | The `id` of each attachment to delete (1–100), from the [`cases.getAllAttachments`](#cases-getallattachments) output. |
+| `include_related` | `with` | boolean | No | If `true`, the step also deletes the attachments that the deleted ones brought to the case, such as the alerts of an attack. Alerts that someone attached separately, or that another attack on the case includes, stay on the case. Defaults to `true`. |
+
+Output: `{ case_id: string, ids: array }`.
+
+```yaml
+- name: list_attachments
+  type: cases.getAllAttachments
+  with:
+    case_id: "{{ inputs.case_id }}"
+
+- name: delete_first_attachment
+  type: cases.deleteAttachments
+  with:
+    case_id: "{{ inputs.case_id }}"
+    ids:
+      - "{{ steps.list_attachments.output.attachments[0].id }}"
 ```
 
 ---
@@ -613,7 +704,7 @@ Add tags to a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `tags` | `with` | `string[]` | Yes | Tags to add. |
 
 ### `cases.removeTags` [cases-removetags]
@@ -622,7 +713,7 @@ Remove tags from a case. Pass the case ID and the list of tags to remove.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `tags` | `with` | `string[]` | Yes | Tags to remove. Tags that are not on the case are ignored. |
 
 ```yaml
@@ -639,8 +730,9 @@ Assign a case to one or more users.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `assignees` | `with` | array | Yes | Array of `{ uid }` objects. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ```yaml
 - name: assign_oncall
@@ -657,8 +749,9 @@ Remove assignees from a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `assignees` | `with` | array | Yes | Array of `{ uid }` objects to remove. Pass an empty array (`[]`) to remove all assignees from the case. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ---
 
@@ -666,23 +759,62 @@ Remove assignees from a case.
 
 ### `cases.updateObservable` [cases-updateobservable]
 
-Update an existing observable on a case.
+```{applies_to}
+serverless:
+  security: ga
+stack: ga 9.4+
+```
+
+Update an observable on a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
-| `observable_id` | `with` | string | Yes | Observable ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `observable_id` | `with` | string | Yes | The `id` of the observable to update, from the case's `observables`. |
 | `value` | `with` | string | Yes | Updated value. |
 | `description` | `with` | `string \| null` | No | Updated description. |
 
 ### `cases.deleteObservable` [cases-deleteobservable]
 
-Remove an observable from a case.
+```{applies_to}
+serverless:
+  security: ga
+stack: ga 9.4+
+```
+
+Delete an observable from a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_id` | `with` | string | Yes | Case ID. |
-| `observable_id` | `with` | string | Yes | Observable ID. |
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `observable_id` | `with` | string | Yes | The `id` of the observable to delete, from the case's `observables`. |
+
+### `cases.bulkDeleteObservables` [cases-bulkdeleteobservables]
+
+```{applies_to}
+serverless:
+  security: ga
+stack: ga 9.6+
+```
+
+Delete several observables from a case. If any ID doesn't match an observable on the case, the step fails and deletes nothing.
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `observable_ids` | `with` | `string[]` | Yes | The `id` of each observable to delete (1–50), from the case's `observables`. |
+
+Output: `{ case_id: string, observable_ids: array }`.
+
+```yaml
+- name: remove_false_positives
+  type: cases.bulkDeleteObservables
+  with:
+    case_id: "{{ steps.create_case.output.case.id }}"
+    observable_ids:
+      - "{{ steps.add_iocs.output.case.observables[0].id }}"
+      - "{{ steps.add_iocs.output.case.observables[1].id }}"
+```
 
 ---
 
@@ -694,7 +826,7 @@ Push one or more cases to their configured external connector. Each case must ha
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_ids` | `with` | `string[]` | Yes | Array of case IDs to push. Each case must already have a connector configured. |
+| `case_ids` | `with` | `string[]` | Yes | Array of case [UUIDs](/explore-analyze/cases/search-share-cases.md#case-identifiers) to push. Each case must already have a connector configured. |
 
 Output: `{ cases: array }`. Each element is the updated case object returned after the push.
 
@@ -727,7 +859,7 @@ Delete one or more cases permanently, including their attachments and comments.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_ids` | `with` | `string[]` | Yes | Array of case IDs to delete. |
+| `case_ids` | `with` | `string[]` | Yes | Array of case [UUIDs](/explore-analyze/cases/search-share-cases.md#case-identifiers) to delete. |
 
 ```yaml
 - name: cleanup
@@ -744,17 +876,18 @@ Deleted cases can't be recovered. If you don't want to permanently delete a case
 
 In 9.3, case management lived under the `kibana.*` namespace. Those step types remain as deprecated aliases so existing workflows keep running, but new workflows must use `cases.*`:
 
-| Deprecated (9.3 alias) | Current (9.4) |
+| Deprecated (9.3) | Current (9.4) |
 |---|---|
-| `kibana.createCaseDefaultSpace` | [`cases.createCase`](#cases-createcase) |
-| `kibana.getCaseDefaultSpace` | [`cases.getCase`](#cases-getcase) |
-| `kibana.updateCaseDefaultSpace` | [`cases.updateCase`](#cases-updatecase) |
-| `kibana.addCaseCommentDefaultSpace` | [`cases.addComment`](#cases-addcomment) |
+| `kibana.createCase`, `kibana.createCaseDefaultSpace` | [`cases.createCase`](#cases-createcase) |
+| `kibana.getCase`, `kibana.getCaseDefaultSpace` | [`cases.getCase`](#cases-getcase) |
+| `kibana.updateCase`, `kibana.updateCaseDefaultSpace` | [`cases.updateCase`](#cases-updatecase) |
+| `kibana.addCaseComment`, `kibana.addCaseCommentDefaultSpace` | [`cases.addComment`](#cases-addcomment) |
 
 Refer to [Migrate from 9.3 to 9.4](/explore-analyze/workflows/authoring-techniques/migrate-from-9-3.md) for side-by-side replacement patterns.
 
 ## Related
 
 - [Alert triggers](/explore-analyze/workflows/triggers/alert-triggers.md): The primary source of cases in a SOC workflow.
+- [Cases triggers](/explore-analyze/workflows/triggers/event-driven-triggers.md#cases-triggers): Run a workflow when someone creates or updates a case.
 - [AI steps](/explore-analyze/workflows/steps/ai-steps.md): Use an AI classification or summary to enrich a case description.
 - [Kibana Cases documentation](/solutions/security/investigate/security-cases.md): The Cases feature in {{elastic-sec}}.

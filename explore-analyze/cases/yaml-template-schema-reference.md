@@ -70,13 +70,13 @@ A field library entry, and each entry in a template's `fields` array, uses these
 
 The `metadata` keys a field supports depend on its `control`.
 
-| Control | UI label | `type` value | Metadata keys | Description |
+| Control | Field type | `type` value | Metadata keys | Description |
 |---|---|---|---|---|
 | `INPUT_TEXT` | Text | `keyword` | `default` (string) | A single line of text. |
 | `INPUT_NUMBER` | Number | One of `long`, `integer`, `short`, `byte`, `double`, `float`, `half_float`, `scaled_float`, or `unsigned_long` | `default` (number) | A numeric value. |
 | `SELECT_BASIC` | Dropdown | `keyword` | `options` (array of strings, required), `default` (string) | A single choice from a list of options. |
 | `TEXTAREA` | Text area | `keyword` | `default` (string), `markdown` (boolean) | Multiple lines of text. Set `markdown: true` to render a Markdown editor instead of plain text. |
-| `DATE_PICKER` | Date/time picker | `date` | `default` (string, ISO 8601 datetime), `show_time` (boolean), `timezone` (`utc` or `local`) | A date, optionally with a time and time zone. `timezone` defaults to `utc`. |
+| `DATE_PICKER` | Date picker | `date` | `default` (string, ISO 8601 datetime), `show_time` (boolean), `timezone` (`utc` or `local`) | A date, optionally with a time and time zone. `timezone` defaults to `utc`. |
 | `CHECKBOX_GROUP` | Checkboxes | `keyword` | `options` (array of strings, required, max 30, unique), `default` (array of strings, must match `options`) | A multi-select from up to 30 options. |
 | `RADIO_GROUP` | Radio buttons | `keyword` | `options` (array of strings, required, 2–20 items, unique), `default` (string, must match `options`) | A single choice from 2 to 20 options. |
 | `USER_PICKER` | User selection | `keyword` | `multiple` (boolean), `default` (array of objects with `uid` and `name`) | One or more {{kib}} users. Set `multiple: false` to restrict to a single selection. |
@@ -102,6 +102,22 @@ For example, `MARKDOWN` and `TOGGLE` fields look like this:
   metadata:
     default: false
 ```
+
+## Field value formats [case-templates-field-value-formats]
+
+{{kib}} stores the value of every field on a case as a string. When you set a value outside the case form, such as from a [workflow](set-custom-case-field-values.md), use the format for its field type.
+
+| Field type | Value | Example |
+|---|---|---|
+| Text, Text area | The text. The field's length limits and pattern apply. | `Escalated by automation` |
+| Number | A number. The field's minimum and maximum apply. | `4287` |
+| Dropdown, Radio buttons | Exactly one of the field's `options`, including capitalization | `high` |
+| Checkboxes | A JSON array of strings, each exactly matching one of the field's `options` | `["phishing","malware"]` |
+| User selection | A JSON array of users, each with a `uid` and `name` | `[{"uid":"u_123","name":"Jane Doe"}]` |
+| Toggle | Exactly `true` or `false` | `true` |
+| Date picker | An ISO 8601 date and time in UTC | `2026-10-30T14:00:00.000Z` |
+
+{{kib}} checks that Date picker and User selection values match the field's pattern, if it has one, but not that they use these formats. Use the formats in the table so the values match what the Cases UI saves. Markdown fields are display-only and don't take a value. For size limits, refer to [Limits](#case-templates-field-library-limits).
 
 ## Validation keys [case-templates-validation-keys]
 
