@@ -17,7 +17,7 @@ Whether you're planning to use Elastic's pre-built solutions or Serverless proje
 This page will help you understand your deployment options and choose the approach that best fits your needs.
 
 ::::{admonition} Looking for something else?
-This section describes the ways that you can run {{es}} and other Elastic products, such as on {{ecloud}} or on your own infrastructure.
+This section describes the ways that you can run {{es}} and other Elastic products, whether on {{ecloud}} or on your own infrastructure.
 
 For documentation about using {{es}}, go to the [{{es}} documentation hub](/products/elasticsearch.md).
 ::::
