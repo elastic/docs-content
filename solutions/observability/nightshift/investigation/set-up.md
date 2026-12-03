@@ -105,7 +105,7 @@ Connect Slack so your team can ask {{nightshift}} for help in a channel, and aut
 
 The channel appears in the **Channels** table with its name and ID. A private channel shows only its ID. `@Elastic` answers only in connected channels.
 
-To stop `@Elastic` from answering in a channel, select **Disconnect channel** next to it. The bot stays in the channel until someone removes it in Slack, and replies that the channel isn't connected when someone mentions it. To remove the whole workspace, open the workspace's actions menu and select **Disconnect workspace**.
+To stop `@Elastic` from answering in a channel, select **Disconnect channel** next to it, or select several channels and then **Disconnect**. The bot stays in the channel until someone removes it in Slack, and replies that the channel isn't connected when someone mentions it. To remove the whole workspace, open the workspace's actions menu and select **Disconnect workspace**.
 
 A mention of `@Elastic` that opens a new conversation in a connected channel gets an answer, not an investigation. It still counts toward the **Manual investigations daily limit**. For what your team can do in Slack, refer to [Investigate in Slack](../use-cases/investigate-in-slack.md). For the Slack permissions that the app requests, how it behaves in channels, and what Slack data Elastic stores, refer to [Elastic app for Slack](../slack-app.md).
 
