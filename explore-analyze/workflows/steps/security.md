@@ -57,7 +57,7 @@ serverless: ga
 stack: ga 9.6+
 ```
 
-Exceptions steps add exception items to a detection rule or to an exception list. A stable `item_id` lets a workflow re-run without creating duplicates.
+Exceptions steps stop detection rules from generating alerts for events that match conditions you set.
 
 Use them to:
 
@@ -77,17 +77,9 @@ Notes steps manage notes on alerts, attacks, and other documents.
 
 Use them to:
 
-* Create, retrieve, update, and delete notes (`security.createNote`, `security.getNotes`, `security.updateNote`, `security.deleteNote`)
+* Add a note (`security.createNote`)
+* Get every note on a document (`security.getNotes`)
+* Replace a note's text (`security.updateNote`)
+* Delete one or more notes (`security.deleteNote`)
 
-Refer to [Notes action steps](/explore-analyze/workflows/steps/notes.md) for shared conventions, parameters, and YAML examples.
-
-## Related
-
-- [Alert triage action steps](/explore-analyze/workflows/steps/alert-triage.md): Status, assignee, and tag management for individual alerts.
-- [Attack triage action steps](/explore-analyze/workflows/steps/attack-triage.md): Status, assignee, and tag management for attacks.
-- [Detection rules action steps](/explore-analyze/workflows/steps/detection-rules.md): Enable or disable detection rules by ID list or query.
-- [Exceptions action steps](/explore-analyze/workflows/steps/exceptions.md): Add exception items to rules and exception lists.
-- [Notes action steps](/explore-analyze/workflows/steps/notes.md): Create, retrieve, update, and delete notes on alerts, attacks, and documents.
-- [Kibana action steps](/explore-analyze/workflows/steps/kibana.md): Generic `kibana.request` and older PascalCase alert steps.
-- [Cases action steps](/explore-analyze/workflows/steps/cases.md): Hand off a triaged alert or attack to a case.
-- [Step type index](/explore-analyze/workflows/reference/step-types.md): Alphabetical lookup of every step type.
+Refer to [Notes action steps](/explore-analyze/workflows/steps/notes.md) for shared conventions, parameters, output fields, and YAML examples.
