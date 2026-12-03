@@ -128,7 +128,7 @@ Create a case with a title, description, severity, tags, and optional assignees.
 | `connector-id` | top level | string | No | ID of a configured external connector to attach to the case. |
 | `title` | `with` | string | Yes | Case title. |
 | `description` | `with` | string | Yes | Case description. Markdown supported. |
-| `owner` | `with` | string | Yes | Case owner: `securitySolution`, `observability`, or `cases`. |
+| `owner` | `with` | string | Yes | Sets which solution owns the case. With `securitySolution`, `observability`, or `cases`, the case appears in {{elastic-sec}}, {{observability}}, or {{stack-manage-app}}. |
 | `severity` | `with` | string | No | `low`, `medium`, `high`, or `critical`. |
 | `tags` | `with` | `string[]` | No | Tags to apply to the case. |
 | `assignees` | `with` | array | No | Array of `{ uid }` objects. |
@@ -554,9 +554,9 @@ Attach arbitrary event documents to a case. Each entry is `{ eventId, index }`.
 ### `cases.addObservables` [cases-addobservables]
 
 ```{applies_to}
+stack: ga 9.4+
 serverless:
   security: ga
-stack: ga 9.4+
 ```
 
 Add observables, such as IP addresses, file hashes, domains, or URLs, to a case.
@@ -666,8 +666,8 @@ Output: `{ attachments: array }`.
 ### `cases.deleteAttachments` [cases-deleteattachments]
 
 ```{applies_to}
-serverless: ga
 stack: ga 9.6+
+serverless: ga
 ```
 
 Delete one or more attachments from a case. The case activity records each deletion. If any ID doesn't match an attachment on the case, the step fails and deletes nothing.
@@ -675,7 +675,7 @@ Delete one or more attachments from a case. The case activity records each delet
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
-| `ids` | `with` | `string[]` | Yes | The `id` of each attachment to delete (1–100), from the [`cases.getAllAttachments`](#cases-getallattachments) output. |
+| `ids` | `with` | `string[]` | Yes | The `id` of each attachment to delete (1–100), from the [`cases.getAllAttachments`](#cases-getallattachments) output. Use the attachment's own `id`, not its `attachmentId`, which points to an alert, event, or saved object. |
 | `include_related` | `with` | boolean | No | If `true`, the step also deletes the attachments that the deleted ones brought to the case, such as the alerts of an attack. Alerts that someone attached separately, or that another attack on the case includes, stay on the case. Defaults to `true`. |
 
 Output: `{ case_id: string, ids: array }`.
@@ -708,6 +708,11 @@ Add tags to a case.
 | `tags` | `with` | `string[]` | Yes | Tags to add. |
 
 ### `cases.removeTags` [cases-removetags]
+
+```{applies_to}
+stack: ga 9.4.3!+
+serverless: ga
+```
 
 Remove tags from a case. Pass the case ID and the list of tags to remove.
 
@@ -760,9 +765,9 @@ Remove assignees from a case.
 ### `cases.updateObservable` [cases-updateobservable]
 
 ```{applies_to}
+stack: ga 9.4+
 serverless:
   security: ga
-stack: ga 9.4+
 ```
 
 Update an observable on a case.
@@ -777,9 +782,9 @@ Update an observable on a case.
 ### `cases.deleteObservable` [cases-deleteobservable]
 
 ```{applies_to}
+stack: ga 9.4+
 serverless:
   security: ga
-stack: ga 9.4+
 ```
 
 Delete an observable from a case.
@@ -792,9 +797,9 @@ Delete an observable from a case.
 ### `cases.bulkDeleteObservables` [cases-bulkdeleteobservables]
 
 ```{applies_to}
+stack: ga 9.6+
 serverless:
   security: ga
-stack: ga 9.6+
 ```
 
 Delete several observables from a case. If any ID doesn't match an observable on the case, the step fails and deletes nothing.
@@ -821,6 +826,11 @@ Output: `{ case_id: string, observable_ids: array }`.
 ## Push to external connector
 
 ### `cases.pushCases` [cases-pushcases]
+
+```{applies_to}
+stack: ga 9.4.4!+
+serverless: ga
+```
 
 Push one or more cases to their configured external connector. Each case must have a connector configured; the step fails if any case in `case_ids` doesn't have one.
 
