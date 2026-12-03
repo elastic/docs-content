@@ -43,7 +43,9 @@ The total volume of search-ready data is the sum of the following:
 Time series data refers to any document in standard indices or data streams that includes a concrete `@timestamp` field. The `@timestamp` field must be an actual mapped field for data to be subject to the Search Boost Window setting. A [field alias](elasticsearch://reference/elasticsearch/mapping-reference/field-alias.md) named `@timestamp` that points to another field does not qualify the data as time series data. Such data is always treated as search-ready and is not governed by the Search Boost Window.
 ::::
 
-Each project type offers different settings that let you adjust the performance and volume of search-ready data available in your projects.
+Each project type offers different settings that let you adjust the performance and volume of search-ready data available in your projects. For an overview of how these settings fit together for each project type, refer to [](/deploy-manage/deploy/elastic-cloud/search-capacity.md).
+
+{applies_to}`serverless: { vectordb: ga }` In {{vectordb}} projects, you can also control search resources for individual indices and data streams. Refer to [](/deploy-manage/deploy/elastic-cloud/search-boost.md).
 
 ### Search Power [elasticsearch-manage-project-search-power-settings]
 
