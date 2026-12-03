@@ -31,13 +31,19 @@ products:
 
 Conclusions can be wrong. Before you act, check the reasoning in the hypothesis tree. Refer to [How investigations work](./investigation/index.md#nightshift-investigations-accuracy).
 
+To learn more about each part, refer to:
+
+- [Investigations](./investigation/index.md): Where investigations start, and how to read one and check its reasoning.
+- [Detection](./detection/index.md): How {{nightshift}} analyzes your logs and groups unusual changes into significant events.
+- [Context](./context/index.md): What {{nightshift}} knows about your systems, and how to review or correct it.
+
 ## Get started [nightshift-overview-get-started]
 
 To set up {{nightshift}} for the first time, follow the [Get started](./get-started.md) guide. It takes you from enabling {{nightshift}} to your first investigation in a few steps.
 
-## Detect and investigate problems [nightshift-overview-why]
+## Example use cases [nightshift-overview-why]
 
-You can use {{nightshift}} in the following ways:
+You can use {{nightshift}} in the following ways. For step-by-step guides, refer to [{{nightshift}} use cases](./use-cases/index.md).
 
 - [Detect problems your alerts miss](./use-cases/detect-problems.md): Turn on detection, and {{nightshift}} analyzes your logs and groups unusual changes into a significant event before your users tell you.
 - [Automatically investigate your alerts](./use-cases/auto-investigate-alerts.md): Have an automation pick up each alert when it fires, so a summary of what happened, the impact, and what to do next is ready when you open it.
@@ -60,7 +66,8 @@ On the {{nightshift}} home page, open the {icon}`boxes_vertical` menu and select
 
 ## Learn more [nightshift-overview-start]
 
-- [{{nightshift}} use cases](./use-cases/index.md): Follow step-by-step guides for investigating problems, automating investigations, and detecting problems.
-- [How investigations work](./investigation/index.md): Read an investigation and check its reasoning.
-- [How {{nightshift}} builds context](./context/index.md): Review or correct what {{nightshift}} learned in the Wiki, Memory, and Knowledge Indicators.
 - [Reference architecture](./reference-architecture.md): Check what works with your deployment, whether {{serverless-short}}, {{ech}}, or self-managed.
+- [The home page](./homepage.md): Find your investigations, sorted by severity, so you know what to look at first.
+- [Connect data and tools to your {{nightshift}} investigations](./investigation/set-up.md): Connect your {{es}} data, GitHub code, other APIs, and Slack.
+- [Automations](./investigation/automations.md): Start investigations when an alert fires, when a message arrives in a Slack channel, or on a schedule.
+- [Grant access to {{nightshift}}](./privileges.md): Give each person on your team the access their work needs.
