@@ -41,6 +41,8 @@ Test clients include any tools or applications your solution uses to read or ind
 - Perform its required operations and confirm that its permissions allow them.
 - Review client logs and responses for errors, including `429` responses.
 
+Where possible, rehearse moving test clients from the source to the destination using the procedure you plan to follow during the production transition. For {{fleet}}-managed {{agent}}s, use a test agent enrolled in the source and follow the [agent migration instructions](/reference/fleet/migrate-elastic-agent.md#migrate-elastic-agent-migrated-agents) to move it to the destination. Confirm that it uses the intended policy and continues collecting and delivering data.
+
 **Indexing and processing**
 
 Send representative documents and confirm that they reach the intended indices or data streams with the expected fields and values. Include the processing features your solution uses:
@@ -62,17 +64,17 @@ Open the dashboards and views your users rely on in each required space. Check t
 
 Run controlled tests of the rules, workflows, machine learning jobs, and inference features you use. Confirm the expected results and use test destinations for notifications or other external actions.
 
-**Performance testing (optional)**
+**Performance testing**
 
-If performance is critical to your migration decision, consider additional load testing based on your requirements and testing resources. Include queries over recent and historical data.
+Validate query latency and indexing throughput against your requirements using representative workloads. Include queries over recent and historical data. Consider additional load testing based on your requirements and testing resources.
 
-For {{es}} projects, test with the intended [Search Power and Search Boost Window settings](project-settings.md#elasticsearch-manage-project-search-ai-lake-settings), which affect search resources and the volume of data kept search-ready.
+Review the [performance and capacity considerations](migrate-to-serverless-production.md#migrate-to-serverless-production-validation) for your project type when planning these tests.
 
 ## Evaluate the results and decide how to proceed [migrate-to-serverless-reuse]
 
 Use the test results to decide your next action:
 
-- **Continue preparing:** If the solution needs changes, return to the relevant [preparation steps](migrate-to-serverless-prepare.md) and repeat the affected tests. If you need a clean destination, you can [create a new project](migrate-to-serverless-create-project.md) and repeat preparation.
-- **Keep the tested project:** If you intend to use it for production, identify test data and provisional copies to remove, verified copies of stable data to retain, and any configuration to update.
+- **Continue preparing:** If the solution needs changes, return to the relevant [preparation steps](migrate-to-serverless-prepare.md) and repeat the affected tests.
+- **Prepare for production:** If the solution works as expected, decide whether to keep the tested project or [create a clean destination](migrate-to-serverless-create-project.md). If you keep it, identify test data and provisional copies to remove, verified copies of stable data to retain, and any configuration to update. If you create a new project, repeat preparation and validation.
 
-Once the destination is validated and you have identified the data and configuration still to transfer, continue to [Complete the migration and switch to production](migrate-to-serverless-production.md).
+Once the destination is validated, continue to [Complete the migration and switch to production](migrate-to-serverless-production.md) to plan the remaining transfers and the production transition.

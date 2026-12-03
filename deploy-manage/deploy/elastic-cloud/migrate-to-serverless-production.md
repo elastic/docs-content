@@ -18,9 +18,9 @@ type: how-to
 
 Previous: [Test and validate](migrate-to-serverless-test-and-validate.md) · [Transfer data](migrate-to-serverless-transfer-data.md)
 
-Follow this procedure after validating the destination. It coordinates the remaining transfer and the switch of production clients using the asset-specific methods you tested during preparation.
+After validating the destination, complete the remaining data and configuration transfer and switch production clients to your {{serverless-short}} project.
 
-This procedure pauses source writes and configuration changes during the final transfer. If that interruption is unsuitable, evaluate the [alternative migration approaches](#migrate-to-serverless-alternatives).
+The proposed cutover approach requires pausing all source writes and configuration changes during the final transfer. If this pause is unsuitable for your workload, evaluate the [alternative migration approaches](#migrate-to-serverless-alternatives).
 
 :::::{stepper}
 
@@ -44,7 +44,7 @@ Define the validation criteria and rollback procedure before starting the transi
 
 Pause ingestion and other processes that create, update, or delete source data, including automated retention that could remove data selected for transfer. Pause edits to the configuration being transferred. Keep the source available for the reads needed by the final transfer.
 
-If you cannot pause writes while keeping the source available for reads, consider [switching ingestion before completing the historical transfer](#migrate-to-serverless-switch-before-history).
+If you cannot pause writes while keeping the source available for reads, consider [switching to production before completing the historical transfer](#migrate-to-serverless-switch-before-history).
 
 ::::
 
@@ -70,21 +70,33 @@ Resume production activity against the destination.
 
 ::::
 
-::::{step} Validate production
+::::{step} Validate the solution in production
 :anchor: migrate-to-serverless-production-validation
 
 Confirm that production reads and writes use the destination and that the required application, ingestion, and solution workflows meet the validation criteria.
 
-If the criteria are not met and the transition cannot continue, follow the rollback procedure you prepared before the switch.
+Check application errors, ingestion rates, query latency, and resource consumption through representative production workload cycles, including quiet periods and peaks.
+
+:::{important}
+In {{es-serverless}} projects, [autoscaling](/deploy-manage/monitor/autoops/search-tier-view-autoops-serverless.md#factors-affecting-search-vcu-consumption) can temporarily increase search resources during migration and validation. Lower activity after cutover can cause those resources to scale down, so initial performance might not reflect ongoing production behavior. If the workload exceeds available capacity, requests can slow down, time out, or be [rejected with `429` responses](/troubleshoot/elasticsearch/rejected-requests.md).
+
+Contact [Elastic Support](/troubleshoot/index.md#contact-us) promptly if performance remains severely degraded, requests fail persistently, or {{kib}} becomes inaccessible.
+:::
+
+Review the capacity and settings that apply to your project type:
+
+- **{{es-serverless}}:** Review [Search Power](project-settings.md#elasticsearch-manage-project-search-power-settings) and [Minimum Search VCUs](project-settings.md#minimum-search-vcus). For time series data, the [Search Boost Window](project-settings.md#elasticsearch-search-boost-window) uses document `@timestamp` values. If many migrated documents have similar timestamps, a large volume can leave the window around the same time, changing capacity and search performance.
+- **{{obs-serverless}} and {{sec-serverless}}:** Search capacity is sized according to the volume of search-ready data and does not scale automatically with query load. Validate dashboards, rules, and other searches together, including queries over historical data outside the search-ready window. Refer to [Observability search capacity](/troubleshoot/observability/search-capacity.md) and [Security detection rule performance](/solutions/security/detect-and-alert/plan-rule-performance.md). Contact Elastic Support if you need more search capacity or a wider search-ready window.
+- **{{es}} {{vectordb}}:** [Search Power](project-settings.md#elasticsearch-manage-project-search-power-settings) reserves search capacity, which does not scale automatically with query load. Validate that the reserved capacity meets your query latency and concurrency requirements. These projects do not have a Search Boost Window.
+
+Use [AutoOps for Serverless](/deploy-manage/monitor/autoops/autoops-for-serverless.md), where available, to review performance and usage alongside the project's [billing dimensions](/deploy-manage/cloud-organization/billing/serverless-project-billing-dimensions.md).
 
 ::::
 
-::::{step} Monitor the destination and retire the source
+::::{step} Retire the source
 :anchor: migrate-to-serverless-close
 
-After the bulk transfer ends, check application errors, ingestion rates, query latency, and resource consumption under normal production activity. Repeat the performance checks relevant to your requirements once the workload stabilizes: migration traffic does not represent the project's ongoing workload or cost. Use [AutoOps for Serverless](/deploy-manage/monitor/autoops/autoops-for-serverless.md), where available, to review performance and usage alongside the project's [billing dimensions](/deploy-manage/cloud-organization/billing/serverless-project-billing-dimensions.md).
-
-Keep the source available for the agreed rollback period. Retire it after that period and any requirements to retain source data or state have been met.
+Keep the source available for the agreed rollback period. If production validation fails and the transition cannot continue, follow the rollback procedure prepared before the switch. Retire the source only after the destination meets your validation criteria and any requirements to retain source data or state have been met.
 
 ::::
 
@@ -98,32 +110,34 @@ The appropriate migration approach depends on your workload and what interruptio
 
 The following alternatives describe approaches to consider, rather than complete synchronization procedures. Design and test your chosen approach against your requirements before switching production traffic.
 
-### Reduce the final transfer with incremental synchronization [migrate-to-serverless-incremental]
+### Shorten the cutover pause with incremental transfers [migrate-to-serverless-incremental]
 
-- **Approach:** Copy data, including historical and active indices, while the source remains active, then apply subsequent changes incrementally. The main procedure instead leaves changing data for a complete copy during the final pause.
-- **When to consider it:** You need a shorter final transfer window and can design and operate a synchronization process that reliably captures the required changes without overloading either environment with reads or writes.
-- **Plan for:** You must design and test the incremental process for your workload, including how it identifies new documents, reconciles updates and deletes, handles retries, and controls read and write load. Repeating a document copy does not automatically synchronize the environments. Plan a final pause to apply and verify the remaining changes unless your design also handles writes during the switch.
+Design an incremental transfer process that can update the destination with new data and changes since the previous transfer. This reduces the data left to transfer and verify during the final pause before switching production clients.
+
+- **When to consider it:** You need a shorter cutover pause and can run repeated transfers while the source continues serving production traffic.
+- **Considerations:** For append-only data, identify the documents added since the previous transfer. If existing documents can be updated or deleted, define how to detect and apply those changes or use a different migration approach for those indices.
 
 For the available mechanisms and their limitations, refer to [Incremental transfer mechanisms and limitations](migrate-to-serverless-transfer-data.md#migrate-to-serverless-incremental-mechanisms).
 
-### Switch ingestion before completing the historical transfer [migrate-to-serverless-switch-before-history]
+### Switch to production before completing the historical transfer [migrate-to-serverless-switch-before-history]
 
-- **Approach:** Redirect clients to the destination, then finish copying the source data. If stopping writes requires stopping the source cluster, redirect clients before bringing it back online for migration reads. Keep the source data stable during the transfer.
-- **When to consider it:** The destination can receive new data while historical data is still incomplete, and your workload can tolerate the interruption needed to redirect clients.
-- **Plan for:** Whether clients buffer and retry data during the interruption, or whether you accept some data loss or duplicates. Reconcile mutable indices so that older source documents do not overwrite newer destination changes. Define how applications behave until the historical transfer is complete.
+Switch production clients and ingestion to the destination before transferring all historical data. New data goes to the destination, and the remaining data is copied from the source afterward.
 
-% TBD: Refine the guidance on switching production ingestion before completing the historical backfill. This approach requires applications to work correctly while historical data is still incomplete. Keep this coordination guidance here and link to the data transfer procedure for implementation details.
+- **When to consider it:** Only use this approach if your solution can operate temporarily with an incomplete dataset. This can work for some time series workloads, but is generally unsuitable for critical search applications that require complete, current data.
+- **Considerations:** Keep the source data selected for transfer stable. Define how applications behave with incomplete history and handle any interruption during the switch. Prevent historical copies from overwriting newer destination data or restoring deleted documents.
 
 ### Parallel ingestion [migrate-to-serverless-parallel]
 
-- **Approach:** Send new data to both environments while preparing the destination and transferring any required historical data.
-- **When to consider it:** Your ingestion tools or applications can deliver to both environments, and you want to validate live ingestion before switching production reads.
-- **Plan for:** Delivery failures, retries, duplicates, and the boundary between historical copies and new data. Decide how to handle writes that succeed in only one environment, and how to replicate updates or deletes if required. Application changes might be necessary.
+Design and test a solution that sends write operations to both environments in parallel during preparation. Production continues using the source while the destination receives live data for testing and validation, reducing the work required for the final switch.
+
+- **When to consider it:** You want to validate the destination with live data while production continues using the source, and your clients or pipelines can support delivery to both environments.
+- **Considerations:** Define how to handle writes that succeed in only one environment and retry failures without creating duplicates. Include updates and deletes where required, and coordinate historical transfers with live ingestion to avoid gaps or duplicate data.
 
 ### Phased migration [migrate-to-serverless-phased]
 
-- **Approach:** Move separate workloads or applications in stages, validating each before continuing.
+Divide the solution into workloads or applications that can migrate independently. Prepare, transfer, switch, and validate one part at a time while the remaining workloads continue running in the source.
+
 - **When to consider it:** Workloads can operate independently, so you can migrate them without switching the whole solution at once.
-- **Plan for:** Shared data, queries, and dependencies that span migrated and unmigrated workloads. Decide which environment receives each workload's writes and how clients access its data. Moving clients in stages does not itself synchronize the environments.
+- **Considerations:** Identify shared data, queries, and dependencies that span migrated and unmigrated workloads. Define which environment receives each workload's writes and how clients access its data during the transition.
 
 Return to the [migration overview](migrate-to-serverless.md).
