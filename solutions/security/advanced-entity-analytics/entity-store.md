@@ -100,10 +100,7 @@ To enable the entity store:
 
 ::::
 
-Once you enable the entity store, the **Entities** section appears on the following pages:
-
-* {applies_to}`stack: ga 9.1` {applies_to}`serverless: ga` [Entity analytics](/solutions/security/advanced-entity-analytics/monitor-entity-risk.md)
-* [Entity analytics dashboard](/solutions/security/dashboards/entity-analytics-dashboard.md)
+Once you enable the entity store, entity data appears in the entity table on the [Entity analytics](/solutions/security/advanced-entity-analytics/monitor-entity-risk.md) page.
 
 ## Clear entity store data [clear-entity-store]
 
@@ -131,8 +128,8 @@ To clear entity data:
 
 :::{applies-item} { stack: ga 9.4+, serverless: ga }
 1. Go to the **Entity Analytics** management page. Accessing this page differs based on the [solution view](/deploy-manage/manage-spaces.md#spaces-managing) that you're using:
-    * **Security solution view**: Find **{{stack-manage-app}} → Entity Analytics** in the navigation menu.
-    * **Classic view**: Find **Manage → Entity Analytics** in the navigation menu.
+    * **Security solution view**: Find **{{stack-manage-app}}** → **Entity Analytics** in the navigation menu.
+    * **Classic view**: Find **Manage** → **Entity Analytics** in the navigation menu.
 2. Click **Clear Entity Data**.
 :::
 
