@@ -79,6 +79,12 @@ The following configuration options are available. Set them in `elasticsearch.ym
 - `elasticsearch.querylog.threshold`: Sets the request duration threshold (in [time units](elasticsearch://reference/elasticsearch/rest-apis/api-conventions.md#time-units), like `100ms` or `5s`) for logging events. If greater than 0, only requests with durations equal to or greater than the threshold are logged. The default is 0.
 - `elasticsearch.querylog.include.user`: Enables or disables logging of user information. Set to `false` to disable. Defaults to `true`.
 - `elasticsearch.querylog.include.system_indices`: Controls whether queries targeting only system indices are included in the logs. Set to `true` to include them. Defaults to `false`.
+- `elasticsearch.querylog.vector_format`: Controls how vectors in the logged Query DSL body are written. {applies_to}`stack: ga 9.7`
+  - `raw` (default): Vectors are logged as they were parsed. Float vectors are logged as an array of numbers, and byte vectors and vectors supplied as encoded strings are logged as strings.
+  - `base64`: Float vectors are logged as a compact base64 string of the vector's big-endian `float32` bytes. Other vectors are logged as with `raw`. A query that supplies a numeric array for a `byte` or `bit` field is also logged as `float32` bytes, so it cannot be replayed as logged. Use `raw` if you need to replay logged queries against those fields.
+  - `elided`: No vector contents are logged. Float vectors are logged as an empty array and all other vectors as an empty string.
+
+  This setting applies to the Query DSL only. Vectors in {{esql}} queries (named parameters and literal vectors), in `script_score` parameters, and in `wrapper` queries are logged as written.
 
 ### Set up by deployment type
 
