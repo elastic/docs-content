@@ -149,6 +149,8 @@ To set auto-extraction in advance for new cases:
 
 ::::
 
+{applies_to}`stack: ga 9.6+` To run a workflow when {{kib}} extracts new observables, use the [`cases.observablesAdded`](/explore-analyze/workflows/triggers/event-driven-triggers.md#cases-observablesadded-trigger) trigger.
+
 ### Find similar cases [cases-similar-cases]
 
 To find other cases that share observables with this one, open the **Similar cases** tab. The **Similar observable values** column shows which values they have in common.
