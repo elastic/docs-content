@@ -385,7 +385,7 @@ The attachments are already deleted when the workflow runs, so a [`cases.getAllA
 | `event.caseId` |  The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). To read the case, pass it to a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step. |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
 | `event.ids` | The `id` of each deleted attachment, which the case comment APIs call `commentId`. Every attachment in the event has the type in `event.attachmentType`. These IDs identify the attachments themselves. For the alerts or events that the attachments referenced, use `event.alertIds` and `event.eventIds`. |
-| `event.attachmentIds` | {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` Use `event.ids`, which has the same values. The event includes both fields. |
+| {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` `event.attachmentIds` | Use `event.ids`, which has the same values. The event includes both fields. |
 | `event.attachmentType` | The type of the deleted attachments, for example `"comment"`, `"security.alert"`, `"observability.alert"`, `"stack.alert"`, or `"security.event"`. |
 | `event.alertIds` | The `_id` of each alert that the deleted attachments referenced. Present only when the deleted attachments are alerts. |
 | `event.alertIndices` | The `_index` of each alert in `event.alertIds`, in the same order. Together, the `_index` and `_id` identify the alert document. Present only when the deleted attachments are alerts. |
