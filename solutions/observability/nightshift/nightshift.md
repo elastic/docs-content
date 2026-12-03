@@ -17,23 +17,6 @@ products:
 - **It knows your systems.** Give it access to your code, your runbooks, and your other tools, and it investigates like an SRE who knows your systems.
 - **It learns.** After each investigation, it saves what it learned, including what worked and which paths were dead ends, so the next investigation starts further ahead.
 
-:::{image} ../../images/nightshift-home.png
-:alt: The Elastic nightshift home page, with investigations grouped by severity, including High investigations about inventory-api latency and Postgres lock timeouts
-:screenshot:
-:::
-
-## With and without {{nightshift}} [nightshift-overview-why]
-
-The following table shows how some common situations play out with and without {{nightshift}}:
-
-| Situation | Without {{nightshift}} | With {{nightshift}} |
-| --- | --- | --- |
-| An alert fires | You piece together what changed from dashboards and traces. | An automation investigates it. You open the likely cause and evidence. Refer to [Automatically investigate your alerts](./use-cases/auto-investigate-alerts.md). |
-| Something is wrong, but no alert fired | Users or a teammate tell you. | Detections group unusual changes into a significant event. Refer to [Detect problems your alerts miss](./use-cases/detect-problems.md). |
-| The cause is in the code | You search your repositories for the change. | {{nightshift}} reads the relevant code and pull requests in a temporary sandbox, without copying or indexing them. Refer to [Set up GitHub](./investigation/set-up.md#nightshift-set-up-github). |
-| Your team works in Slack | You copy charts and links into the channel. | You mention `@Elastic`, and the results appear in the thread. Refer to [Investigate in Slack](./use-cases/investigate-in-slack.md). |
-| A problem comes back | You have to find someone who remembers the previous solution. | {{nightshift}} starts with context from previous investigations. Refer to [Review and manage Memory](./context/memory.md). |
-
 ## How it works [nightshift-overview-how]
 
 :::{image} ../../images/nightshift-how-it-works.png
@@ -52,6 +35,17 @@ Conclusions can be wrong. Before you act, check the reasoning in the hypothesis 
 
 To set up {{nightshift}} for the first time, follow the [Get started](./get-started.md) guide. It takes you from enabling {{nightshift}} to your first investigation in a few steps.
 
+## Detect and investigate problems [nightshift-overview-why]
+
+You can use {{nightshift}} in the following ways:
+
+- [Detect problems your alerts miss](./use-cases/detect-problems.md): Turn on detection, and {{nightshift}} analyzes your logs and groups unusual changes into a significant event before your users tell you.
+- [Automatically investigate your alerts](./use-cases/auto-investigate-alerts.md): Have an automation pick up each alert when it fires, so a summary of what happened, the impact, and what to do next is ready when you open it.
+- [Investigate your alerts](./use-cases/investigate-alerts.md): Select **Investigate** on an alert, instead of piecing together what changed from dashboards and traces.
+- [Investigate anything](./use-cases/investigate-anything.md): Ask a question about your system. {{nightshift}} queries your data, tests explanations, and gives you a likely cause with evidence.
+- [Investigate in Slack](./use-cases/investigate-in-slack.md): Mention `@Elastic` in a channel, and get the answer in the thread instead of copying charts and links.
+- [Set up GitHub](./investigation/set-up.md#nightshift-set-up-github): Give {{nightshift}} access to your repositories, and it reads the relevant code and pull requests in a temporary sandbox, without copying or indexing them.
+
 ## What it costs [nightshift-overview-cost]
 
 {{nightshift}} is billed by the model tokens it uses, and daily run limits keep spending predictable. Refer to [Cost and models](./cost-and-models.md).
@@ -69,5 +63,4 @@ On the {{nightshift}} home page, open the {icon}`boxes_vertical` menu and select
 - [{{nightshift}} use cases](./use-cases/index.md): Follow step-by-step guides for investigating problems, automating investigations, and detecting problems.
 - [How investigations work](./investigation/index.md): Read an investigation and check its reasoning.
 - [How {{nightshift}} builds context](./context/index.md): Review or correct what {{nightshift}} learned in the Wiki, Memory, and Knowledge Indicators.
-- [Cost and models](./cost-and-models.md): Find out what {{nightshift}} costs and how your data is used.
 - [Reference architecture](./reference-architecture.md): Check what works with your deployment, whether {{serverless-short}}, {{ech}}, or self-managed.
