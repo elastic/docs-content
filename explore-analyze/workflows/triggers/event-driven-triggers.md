@@ -453,7 +453,7 @@ stack: ga 9.6+
 
 Fires after an {{elastic-sec}} or {{stack-manage-app}} case gets new observables. This happens when:
 
-- Someone adds observables in the UI or through the API.
+- Someone adds observables in the UI.
 - Someone adds alerts or events to a case that [extracts observables automatically](/explore-analyze/cases/attach-objects-to-cases.md#cases-auto-extract-observables). This also fires [`cases.attachmentsAdded`](#cases-attachmentsadded-trigger).
 - A workflow runs a [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables) step. By default, these additions don't re-trigger the workflow that made them. To ignore additions from all workflows, set [`on.workflowEvents`](#event-driven-triggers-workflow-events) to `ignore`.
 
