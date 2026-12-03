@@ -101,7 +101,7 @@ Connect Slack so your team can ask {{nightshift}} for help in a channel, and aut
    The authorization applies to the whole Slack workspace, including every Elastic deployment that's connected to it.
 1. In Slack, invite `@Elastic` to each channel that you want to use, for example with `/invite @Elastic`.
 1. Back in **Slack channels**, select **Connect channels**.
-1. In **Connect a channel**, select the channel from the **Channel** list, then select **Connect**. The list shows only public channels, so for a private channel, or any channel that isn't listed, enter its channel ID or a link copied from Slack.
+1. In **Connect channels**, select one or more channels from the **Channels** list, then select **Connect**. The list shows only public channels that `@Elastic` was invited to. For a private channel, or any channel that isn't listed, paste its channel ID or a link copied from Slack.
 
 The channel appears in the **Channels** table with its name and ID. A private channel shows only its ID. `@Elastic` answers only in connected channels.
 
