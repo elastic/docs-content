@@ -36,11 +36,11 @@ flowchart LR
         C["elasticapm connector<br/>generates aggregated metrics"]
     end
 
-    G -->|"traces and logs<br/>elasticsearch exporter<br/>mapping.mode: otel"| E[("Elasticsearch")]
+    G -->|"traces and logs<br/>elasticsearch exporter<br/>to the bulk API"| E[("Elasticsearch")]
     G -->|"metrics<br/>OTLP/HTTP exporter<br/>to /_otlp"| E
 ```
 
-The gateway is the only component in this setup that writes to {{es}}, and it uses one exporter per destination API. The `elasticsearch` exporter writes traces and logs through the [bulk API]({{es-apis}}operation/operation-bulk) with `mapping.mode: otel`. The OTLP/HTTP exporter writes metrics to the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md) on the `/_otlp` path. Both produce OTel-native documents.
+The gateway is the only component in this setup that writes to {{es}}, and it uses a different exporter for metrics than for traces and logs. The `elasticsearch` exporter writes traces and logs through the [bulk API]({{es-apis}}operation/operation-bulk) in `otel` mapping mode, which is the default. The OTLP/HTTP exporter writes metrics to the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md) on the `/_otlp` path. Both produce OTel-native documents.
 
 Neither destination enriches traces or produces {{product.apm}} metrics on the {{es}} side, so the `elasticapm` processor and connector run in the gateway pipelines before the export.
 
@@ -106,8 +106,6 @@ The {{edot}} gateway authenticates to {{es}} using an API key.
         endpoints:
           - ${env:ELASTIC_ENDPOINT}
         api_key: ${env:ELASTIC_API_KEY}
-        mapping:
-          mode: otel
       # Elasticsearch exposes OTLP over HTTP only (no gRPC), on the /_otlp path.
       # The exporter appends the signal path (/v1/metrics) to the endpoint.
       otlp_http/ingest_metrics:
@@ -145,7 +143,7 @@ The {{edot}} gateway authenticates to {{es}} using an API key.
 
     * **`elasticapm` processor** (under `processors`): Enriches spans with attributes required by the {{product.apm}} UI.
     * **`elasticapm` connector** (under `connectors`): Generates pre-aggregated {{product.apm}} metrics from trace data. It appears as an exporter in the `traces` pipeline and as a receiver in the `metrics/aggregated-otel-metrics` pipeline.
-    * **`elasticsearch/otel` exporter**: Writes traces and logs to {{es}} through the [bulk API]({{es-apis}}operation/operation-bulk), using native OpenTelemetry data streams (`mapping.mode: otel`). The exporter handles batching automatically using `sending_queue`. To customize throughput for your environment, refer to [Performance and batching](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md#performance-and-batching).
+    * **`elasticsearch/otel` exporter**: Writes traces and logs to {{es}} through the [bulk API]({{es-apis}}operation/operation-bulk), using native OpenTelemetry data streams (`otel` mapping mode). The exporter handles batching automatically using `sending_queue`. To customize throughput for your environment, refer to [Performance and batching](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md#performance-and-batching).
     * **`otlp_http/ingest_metrics` exporter**: Writes metrics, including the pre-aggregated {{product.apm}} metrics from the connector, to the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md) on the `/_otlp` path. The endpoint derives time series data streams, dimensions, and metric mappings from the OTLP metadata.
 
     {applies_to}`edot_collector: ga 9.6+` This split matches the gateway sample configuration that ships with {{agent}}.
