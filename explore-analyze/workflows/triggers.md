@@ -114,7 +114,7 @@ Event-driven triggers run workflows when a platform event occurs:
 Use event-driven triggers for:
 
 * Central error-handler workflows that react to failures across your automation
-* Reacting to case changes as they happen, such as a new comment or a status change
+* Reacting to case changes, such as a new comment or a status change
 * Paging on-call, opening cases, or logging when a production workflow fails
 * {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` Auditing rule management actions, syncing rule inventory with external systems, or notifying a channel when rules change in {{alerting-v2-system-short}}
 * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Reacting to {{agent-builder}} conversation attachments, metadata changes, and, for supported conversation templates, new messages and other conversation changes
