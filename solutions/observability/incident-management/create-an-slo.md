@@ -287,7 +287,7 @@ Not all integrations include SLO templates. If no templates are available, refer
 
 To create an SLO from a template:
 
-1. Find **SLOs** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+1. Find **SLOs** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 1. Depending on whether you have existing SLOs:
 
     * If you're creating your first SLO, select **Create from template** on the introductory page.
