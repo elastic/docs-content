@@ -44,7 +44,7 @@ Fires when any workflow execution reaches the `failed` terminal state. Use this 
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `workflows.failed`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `workflows.failed`, the workflow runs when a workflow execution fails. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.workflow.isErrorHandler : false`. The query can use any field in the event payload. |
 
 ```yaml
@@ -197,7 +197,7 @@ Fires when a case is created.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.caseCreated`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.caseCreated`, the workflow runs when a case is created. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -230,7 +230,7 @@ This trigger also fires when a case's status changes; the dedicated [`cases.case
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.caseUpdated`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.caseUpdated`, the workflow runs when a case is updated. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -260,7 +260,7 @@ Fires when a case's status changes.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.caseStatusUpdated`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.caseStatusUpdated`, the workflow runs when a case's status changes. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -295,7 +295,7 @@ Adding a comment fires both this trigger (with `event.attachmentType: "comment"`
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.attachmentsAdded`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.attachmentsAdded`, the workflow runs when attachments are added to a case. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -336,7 +336,7 @@ Fires when comments are added to a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.commentsAdded`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.commentsAdded`, the workflow runs when comments are added to a case. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -365,18 +365,20 @@ serverless: ga
 stack: ga 9.6+
 ```
 
-Fires after attachments are deleted from a case, whether one at a time, all at once, or several files in one operation. Deleting the case itself doesn't fire it. If a single deletion removes more than one attachment type, the trigger fires once per type.
+Fires after attachments are deleted from a case, whether one at a time, all at once, or several files in one operation. 
 
-The attachments are gone by the time the workflow runs, so the event carries only their IDs, plus the IDs of any alerts or events they referenced.
+Deleting the case itself doesn't fire this trigger. If one operation deletes attachments of more than one type, the trigger fires once for each type.
 
 #### Schema
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.attachmentsDeleted`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.attachmentsDeleted`, the workflow runs when attachments are deleted from a case. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
+
+The attachments are already deleted when the workflow runs, so a [`cases.getAllAttachments`](/explore-analyze/workflows/steps/cases.md#cases-getallattachments) step doesn't return them. To identify them, use the IDs in the event.
 
 | Field | Contains |
 |---|---|
@@ -419,7 +421,7 @@ Changes made by workflows fire this trigger too, but by default they don't re-tr
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.extendedFieldsUpdated`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.extendedFieldsUpdated`, the workflow runs when the value of an extended field on a case changes. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -461,7 +463,7 @@ The event covers only observables that are new to the case. If none are new, the
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `cases.observablesAdded`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.observablesAdded`, the workflow runs when new observables are added to an {{elastic-sec}} or {{stack-manage-app}} case. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -503,7 +505,7 @@ Fires when an entity's asset criticality level is assigned or cleared.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `entityStore.entityAssetCriticalityUpdated`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `entityStore.entityAssetCriticalityUpdated`, the workflow runs when an entity's asset criticality level is assigned or cleared. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.criticalityLevel: "high_impact"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -551,7 +553,7 @@ Fires when an entity's risk score changes.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `entityStore.entityRiskScoreChanged`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `entityStore.entityRiskScoreChanged`, the workflow runs when an entity's risk score changes. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.score >= 70`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -678,7 +680,7 @@ For bulk operations (bulk enable, bulk disable, bulk delete), one trigger event 
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `alerting.ruleCreated`, `alerting.ruleUpdated`, `alerting.ruleDeleted`, `alerting.ruleEnabled`, or `alerting.ruleDisabled`. To react to more than one, add a trigger for each. |
+| `type` | top level | string | Yes | Sets which rule event runs the workflow. With `alerting.ruleCreated`, for example, the workflow runs when a rule is created. For the other values and when each one runs the workflow, refer to [Available triggers](#alerting-rule-lifecycle-triggers-available). To react to more than one, add a trigger for each. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.rule.spaceId: "production"`. The query can use any field in the event payload. |
 
 ```yaml
@@ -816,7 +818,7 @@ Fires when an attachment is added to a conversation. `event.currentVersion` is `
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.attachmentAdded`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `ai.attachmentAdded`, the workflow runs when an attachment is added to a conversation. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.attachmentType: "esql"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -846,7 +848,7 @@ Fires when a new content version of an attachment is stored. `event.currentVersi
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.attachmentUpdated`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `ai.attachmentUpdated`, the workflow runs when an attachment's content changes. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.source: "http_api"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -883,7 +885,7 @@ Fires when an attachment is soft-deleted or permanently deleted while it's still
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.attachmentDeleted`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `ai.attachmentDeleted`, the workflow runs when an attachment is deleted from a conversation. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.hardDelete: true`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -920,7 +922,7 @@ The payload has no `event.source` field. To skip changes made by workflows, use 
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.conversation.metadataUpdated`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `ai.conversation.metadataUpdated`, the workflow runs when a conversation's metadata changes, if the conversation uses a template. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.changedFields: "decision"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -963,7 +965,7 @@ This trigger doesn't fire for:
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | The event that starts the workflow. Set it to `ai.conversation.updated`. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `ai.conversation.updated`, the workflow runs when a conversation changes, if its template has this trigger turned on. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.eventTypes: "user_message"`. The query can use any field in the event payload. |
 
 #### Event payload
