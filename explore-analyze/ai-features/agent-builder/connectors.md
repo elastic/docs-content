@@ -58,7 +58,7 @@ stack: preview 9.7+
 serverless: preview
 ```
 
-When you assign a GitHub or PagerDuty (MCP) connector to an agent, the agent also gets a built-in skill for common lookups, such as searching issues or finding who's on call. The skill returns compact results instead of the full API response. For what each skill covers and what it needs, refer to [Connector skills](builtin-skills-reference.md#agent-builder-connector-skills).
+Some connector types, such as GitHub and PagerDuty (MCP), come with a built-in skill for common lookups. When you assign one of these connectors to an agent, the agent also gets its skill. The skill returns compact results instead of the full API response. For what each skill covers and what it needs, refer to [Connector skills](builtin-skills-reference.md#agent-builder-connector-skills).
 
 ## Add a connector
 
