@@ -24,6 +24,8 @@ Event-driven triggers let workflows react to events elsewhere in {{kib}}. The fo
 - {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Rule lifecycle triggers in {{alerting-v2-system-short}}**: Fire when someone creates, updates, deletes, enables, or disables a rule.
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` **{{agent-builder}} triggers**: Fire when a conversation attachment is added, updated, or deleted, or when conversation metadata changes. `ai.conversation.updated` also fires for other conversation changes, but only for conversation templates that have it turned on.
 
+To only run a workflow for some events, refer to [Filter which events trigger a workflow](/explore-analyze/workflows/authoring-techniques/add-conditions-to-workflows.md#workflows-conditions-trigger-events).
+
 ## Authorization
 
 The privileges used for each event-driven run depend on whether the workflow has an assigned service account:
@@ -55,8 +57,6 @@ triggers:
 ### Filter the events that fire the trigger
 
 To run the handler only for some failures, add a KQL query to `on.condition`. The query can use any field in the event payload.
-
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` On every event-driven trigger, a condition can be up to 2,000 characters.
 
 Fire only on failures from a specific workflow:
 
@@ -178,7 +178,7 @@ Every cases trigger event includes:
 - `event.caseId`: The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers), not the numeric ID that appears after the case name. Use it to identify the case in case steps and the cases API.
 - `event.owner`: The solution that owns the case. It can be `securitySolution` for {{elastic-sec}} cases, `observability` for {{observability}} cases, or `cases` for Stack cases.
 
-To filter by solution, use `event.owner` in `on.condition`. This trigger fires only for {{elastic-sec}} cases:
+To filter by solution, use `event.owner` in `on.condition`. The following `cases.caseCreated` trigger fires only for {{elastic-sec}} cases:
 
 ```yaml
 triggers:
@@ -197,7 +197,7 @@ Fires when a case is created.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.caseCreated`, the workflow runs when a case is created. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.caseCreated`, the workflow runs when someone creates a case. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -230,7 +230,7 @@ This trigger also fires when a case's status changes; the dedicated [`cases.case
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.caseUpdated`, the workflow runs when a case is updated. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.caseUpdated`, the workflow runs when someone updates a case. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -285,7 +285,7 @@ triggers:
 
 ### `cases.attachmentsAdded` [cases-attachmentsadded-trigger]
 
-Fires when attachments are added to a case. If one operation adds more than one attachment type, for example three alerts and two comments, the trigger fires once per type.
+Fires when someone adds attachments to a case. If one operation adds more than one attachment type, for example three alerts and two comments, the trigger fires once for each type.
 
 Adding a comment fires both this trigger (with `event.attachmentType: "comment"`) and the dedicated [`cases.commentsAdded`](#cases-commentsadded-trigger) trigger. Both exist because users don't always think of comments as attachments.
 
@@ -295,7 +295,7 @@ Adding a comment fires both this trigger (with `event.attachmentType: "comment"`
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.attachmentsAdded`, the workflow runs when attachments are added to a case. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.attachmentsAdded`, the workflow runs when someone adds attachments to a case. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -304,7 +304,7 @@ Adding a comment fires both this trigger (with `event.attachmentType: "comment"`
 |---|---|
 | `event.caseId` | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
-| `event.ids` | {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The `id` of each added attachment. All of them have the type in `event.attachmentType`. To read one, pass its ID as `commentId` to the [get case comment or alert API]({{kib-apis}}operation/operation-getcasecommentdefaultspace). These IDs identify the attachments themselves, not the alerts or events they reference. |
+| `event.ids` | {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The `id` of each added attachment. Every attachment in the event has the type in `event.attachmentType`. To read one, pass its ID as `commentId` to the [get case comment or alert API]({{kib-apis}}operation/operation-getcasecommentdefaultspace). These IDs identify the attachments themselves, not the alerts or events they reference. |
 | `event.attachmentIds` | {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` Use `event.ids`, which has the same values. The event includes both fields. |
 | `event.attachmentType` | The type of attachments added, for example `"comment"`, `"security.alert"`, `"observability.alert"`, `"stack.alert"`, or `"security.event"`. For alerts and events added through the [add case comment or alert API]({{kib-apis}}operation/operation-addcasecommentdefaultspace), the value is `"alert"` or `"event"`. |
 
@@ -336,7 +336,7 @@ Fires when comments are added to a case.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.commentsAdded`, the workflow runs when comments are added to a case. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.commentsAdded`, the workflow runs when someone adds comments to a case. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -365,7 +365,7 @@ serverless: ga
 stack: ga 9.6+
 ```
 
-Fires after attachments are deleted from a case, whether one at a time, all at once, or several files in one operation. 
+Fires after someone deletes attachments from a case, whether one at a time, all at once, or several files in one operation.
 
 Deleting the case itself doesn't fire this trigger. If one operation deletes attachments of more than one type, the trigger fires once for each type.
 
@@ -373,7 +373,7 @@ Deleting the case itself doesn't fire this trigger. If one operation deletes att
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.attachmentsDeleted`, the workflow runs when attachments are deleted from a case. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.attachmentsDeleted`, the workflow runs when someone deletes attachments from a case. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -384,7 +384,7 @@ The attachments are already deleted when the workflow runs, so a [`cases.getAllA
 |---|---|
 | `event.caseId` |  The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). To read the case, pass it to a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step. |
 | `event.owner` | The case owner (`securitySolution`, `observability`, or `cases`). |
-| `event.ids` | The `id` of each deleted attachment, which the case comment APIs call `commentId`. All of them have the type in `event.attachmentType`. These IDs identify the attachments themselves. For the alerts or events that the attachments referenced, use `event.alertIds` and `event.eventIds`. |
+| `event.ids` | The `id` of each deleted attachment, which the case comment APIs call `commentId`. Every attachment in the event has the type in `event.attachmentType`. These IDs identify the attachments themselves. For the alerts or events that the attachments referenced, use `event.alertIds` and `event.eventIds`. |
 | `event.attachmentIds` | {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+` Use `event.ids`, which has the same values. The event includes both fields. |
 | `event.attachmentType` | The type of the deleted attachments, for example `"comment"`, `"security.alert"`, `"observability.alert"`, `"stack.alert"`, or `"security.event"`. |
 | `event.alertIds` | The `_id` of each alert that the deleted attachments referenced. Present only when the deleted attachments are alerts. |
@@ -451,19 +451,19 @@ serverless:
 stack: ga 9.6+
 ```
 
-Fires after new observables are added to an {{elastic-sec}} or {{stack-manage-app}} case. This happens when:
+Fires after an {{elastic-sec}} or {{stack-manage-app}} case gets new observables. This happens when:
 
 - Someone adds observables in the UI or through the API.
 - Someone adds alerts or events to a case that [extracts observables automatically](/explore-analyze/cases/attach-objects-to-cases.md#cases-auto-extract-observables). This also fires [`cases.attachmentsAdded`](#cases-attachmentsadded-trigger).
 - A workflow runs a [`cases.addObservables`](/explore-analyze/workflows/steps/cases.md#cases-addobservables) step. By default, these additions don't re-trigger the workflow that made them. To ignore additions from all workflows, set [`on.workflowEvents`](#event-driven-triggers-workflow-events) to `ignore`.
 
-The event covers only observables that are new to the case. If none are new, the trigger doesn't fire. When you add observables by hand or with a `cases.addObservables` step and the case already has all of them, the request fails. The event doesn't include observable values. To read them, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step.
+The event covers only observables that are new to the case. If none are new, the trigger doesn't fire. If the case already has every observable that you add by hand or with a `cases.addObservables` step, the request fails. The event doesn't include observable values. To read them, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step.
 
 #### Schema
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.observablesAdded`, the workflow runs when new observables are added to an {{elastic-sec}} or {{stack-manage-app}} case. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `cases.observablesAdded`, the workflow runs when an {{elastic-sec}} or {{stack-manage-app}} case gets new observables. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.owner: "securitySolution"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -505,7 +505,7 @@ Fires when an entity's asset criticality level is assigned or cleared.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which event runs the workflow. With `entityStore.entityAssetCriticalityUpdated`, the workflow runs when an entity's asset criticality level is assigned or cleared. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `entityStore.entityAssetCriticalityUpdated`, the workflow runs when someone assigns or clears an entity's asset criticality level. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.criticalityLevel: "high_impact"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -680,7 +680,7 @@ For bulk operations (bulk enable, bulk disable, bulk delete), one trigger event 
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which rule event runs the workflow. With `alerting.ruleCreated`, for example, the workflow runs when a rule is created. For the other values and when each one runs the workflow, refer to [Available triggers](#alerting-rule-lifecycle-triggers-available). To react to more than one, add a trigger for each. |
+| `type` | top level | string | Yes | Sets which rule event runs the workflow. With `alerting.ruleCreated`, for example, the workflow runs when someone creates a rule. For the other values and when each one runs the workflow, refer to [Available triggers](#alerting-rule-lifecycle-triggers-available). To react to more than one, add a trigger for each. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.rule.spaceId: "production"`. The query can use any field in the event payload. |
 
 ```yaml
@@ -818,7 +818,7 @@ Fires when an attachment is added to a conversation. `event.currentVersion` is `
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which event runs the workflow. With `ai.attachmentAdded`, the workflow runs when an attachment is added to a conversation. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `ai.attachmentAdded`, the workflow runs when a conversation gets a new attachment. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.attachmentType: "esql"`. The query can use any field in the event payload. |
 
 #### Event payload
@@ -885,7 +885,7 @@ Fires when an attachment is soft-deleted or permanently deleted while it's still
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `type` | top level | string | Yes | Sets which event runs the workflow. With `ai.attachmentDeleted`, the workflow runs when an attachment is deleted from a conversation. |
+| `type` | top level | string | Yes | Sets which event runs the workflow. With `ai.attachmentDeleted`, the workflow runs when someone deletes an attachment from a conversation. |
 | `condition` | `on` | KQL string | No | The workflow runs only for events that match this KQL query, for example `event.hardDelete: true`. The query can use any field in the event payload. |
 
 #### Event payload

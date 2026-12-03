@@ -128,6 +128,8 @@ triggers:
 
 Refer to [](/explore-analyze/workflows/triggers/event-driven-triggers.md) for more information.
 
+To only run a workflow for some events, refer to [Filter which events trigger a workflow](/explore-analyze/workflows/authoring-techniques/add-conditions-to-workflows.md#workflows-conditions-trigger-events).
+
 ## Trigger context
 
 Each trigger type provides different data to the workflow context through the `event` field:
