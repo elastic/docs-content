@@ -84,7 +84,7 @@ stack: ga 9.5+
 serverless: ga
 ```
 
-Throughout the {{security-app}}, clicking an alert, event, attack, host, user, or other item opens its details in a flyout over the current page.
+Throughout the {{security-app}}, clicking an alert, event, attack, host, user, or other item opens its details in a flyout. By default, the flyout displays over the current page.
 
 From within a details flyout, selecting certain elements (such as a rule name, a related entity, or an investigation tool like **Correlations** or **Analyzer**) opens a **child flyout** that layers on top of the current one, instead of expanding or replacing it.
 
@@ -96,7 +96,7 @@ Use these controls, which appear at the top of the flyout, to navigate:
 
 | Icon | Name | Action |
 |------|------|--------|
-| {icon}`share` | Share | Available on some flyouts, such as alert, event, and attack details. Copies a shareable URL. Don't copy from the browser address bar, since it might include filters or relative time ranges that produce inconsistent results. |
+| {icon}`link` or {icon}`share` (depending on your version) | Copy link or Share (depending on your version) | Available on some flyouts, such as alert, event, and attack details. Copies a shareable URL. Don't copy from the browser address bar, since it might include filters or relative time ranges that produce inconsistent results. |
 | {icon}`undo` | Back | Appears after you open a child flyout. Select to return to the previous flyout. |
 | {icon}`clock_counter` | History | Appears after you've navigated through more than one flyout. View the flyouts you've opened in this session and select one to jump back to it. |
 
@@ -109,6 +109,13 @@ Most details flyouts also have a footer with:
 :applies_to: stack: ga 9.0-9.4
 In these versions, some details flyouts are organized into a right panel, a left panel, and preview panels, instead of the single flyout with child flyouts described here.
 ::::
+
+### Flyout settings [flyout-settings]
+
+Use the **Flyout settings** menu to change how details flyouts, such as alert, event, host, user, and rule details flyouts, appear. To change these settings, click {icon}`gear` **Flyout settings** in the flyout header. The menu isn't available in child flyouts, or when a flyout opens from Discover.
+
+* **Flyout type**: Select **Overlay** to display the flyout over the page (the default), or **Push** to display it next to the page. The change applies immediately, and your browser remembers it for flyouts you open later.
+* **Flyout size**: Drag the left edge of a flyout to resize it. Your browser remembers the width, and details flyouts open at that width. Click **Reset size** to return to the default width. **Reset size** is unavailable until you resize a flyout. Child flyouts always open at their default width.
 
 ## {{security-app}} pages [_security_app_pages]
 
