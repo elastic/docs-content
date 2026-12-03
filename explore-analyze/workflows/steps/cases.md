@@ -512,9 +512,9 @@ Attach arbitrary event documents to a case. Each entry is `{ eventId, index }`.
 ### `cases.addObservables` [cases-addobservables]
 
 ```{applies_to}
+stack: ga 9.4+
 serverless:
   security: ga
-stack: ga 9.4+
 ```
 
 Add observables, such as IP addresses, file hashes, domains, or URLs, to a case.
@@ -542,8 +542,8 @@ The `typeKey` must match a built-in observable type key. Valid keys are `observa
 ### `cases.addAttachments` [cases-addattachments]
 
 ```{applies_to}
-serverless: ga
 stack: ga 9.5+
+serverless: ga
 ```
 
 Attach one or more items to a case in a single request. Use this when you need to add several attachment types together, such as a comment, an alert, and a dashboard, instead of chaining dedicated steps such as [`cases.addComment`](#cases-addcomment) or [`cases.addAlerts`](#cases-addalerts).
@@ -624,8 +624,8 @@ Output: `{ attachments: array }`.
 ### `cases.deleteAttachments` [cases-deleteattachments]
 
 ```{applies_to}
-serverless: ga
 stack: ga 9.6+
+serverless: ga
 ```
 
 Delete one or more attachments from a case. The case activity records each deletion. If any ID doesn't match an attachment on the case, the step fails and deletes nothing.
@@ -667,7 +667,12 @@ Add tags to a case.
 
 ### `cases.removeTags` [cases-removetags]
 
-Remove tags from a case. Pass the case ID and the list of tags to remove. On {{stack}} 9.4, this step requires 9.4.3 or later.
+```{applies_to}
+stack: ga 9.4.3!+
+serverless: ga
+```
+
+Remove tags from a case. Pass the case ID and the list of tags to remove.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
@@ -718,9 +723,9 @@ Remove assignees from a case.
 ### `cases.updateObservable` [cases-updateobservable]
 
 ```{applies_to}
+stack: ga 9.4+
 serverless:
   security: ga
-stack: ga 9.4+
 ```
 
 Update an observable on a case.
@@ -735,9 +740,9 @@ Update an observable on a case.
 ### `cases.deleteObservable` [cases-deleteobservable]
 
 ```{applies_to}
+stack: ga 9.4+
 serverless:
   security: ga
-stack: ga 9.4+
 ```
 
 Delete an observable from a case.
@@ -750,9 +755,9 @@ Delete an observable from a case.
 ### `cases.bulkDeleteObservables` [cases-bulkdeleteobservables]
 
 ```{applies_to}
+stack: ga 9.6+
 serverless:
   security: ga
-stack: ga 9.6+
 ```
 
 Delete several observables from a case. If any ID doesn't match an observable on the case, the step fails and deletes nothing.
@@ -780,7 +785,12 @@ Output: `{ case_id: string, observable_ids: array }`.
 
 ### `cases.pushCases` [cases-pushcases]
 
-Push one or more cases to their configured external connector. Each case must have a connector configured; the step fails if any case in `case_ids` doesn't have one. On {{stack}} 9.4, this step requires 9.4.4 or later.
+```{applies_to}
+stack: ga 9.4.4!+
+serverless: ga
+```
+
+Push one or more cases to their configured external connector. Each case must have a connector configured; the step fails if any case in `case_ids` doesn't have one.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
