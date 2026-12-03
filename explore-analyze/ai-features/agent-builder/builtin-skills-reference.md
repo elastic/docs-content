@@ -103,11 +103,11 @@ stack: preview 9.7+
 serverless: preview
 ```
 
-Some [connector](connectors.md) types come with a skill for common lookups, such as searching GitHub issues or finding who's on call in PagerDuty. The skill returns compact results, such as an issue's number, title, state, and labels, instead of the full API response.
+Some [connector](connectors.md) types come with a skill for common lookups, such as searching GitHub issues with `connector-github` or finding who's on call in PagerDuty with `connector-pagerduty`. These skills return compact results, such as an issue's number, title, state, and labels, instead of the full API response.
 
 An agent gets a connector skill automatically when you assign it a connector of that type. You don't need to assign these skills, and they don't appear in the Skills library or on the agent's **Skills** tab. They're available whether **Enable Elastic capabilities** is on or off.
 
-Connector skills run their lookups as workflows, so they need [Elastic Workflows](/explore-analyze/workflows.md) in your deployment or project. The user who chats with the agent also needs the **Execute** [sub-feature privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-workflows-subfeatures) for **Workflows**. If either is missing, the agent uses the connector's own actions through the [`connector-discovery`](#agent-builder-connector-discovery-skill) skill instead.
+Connector skills run their lookups as workflows, so they need [Elastic Workflows](/explore-analyze/workflows.md) in your deployment or project. The user who chats with the agent also needs the **Execute** [sub-feature privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-workflows-subfeatures) for **Workflows**. If either is missing, the agent uses the connector's own actions through the [`connector-discovery`](#agent-builder-connector-discovery-skill) skill instead. That fallback works only if the agent has `connector-discovery`, which **Enable Elastic capabilities** includes or you can assign yourself.
 
 To find out whether a connector type comes with a skill and what it covers, refer to the connector's page in [Data and context sources connectors](kibana://reference/connectors-kibana/data-context-sources-connectors.md).
 
