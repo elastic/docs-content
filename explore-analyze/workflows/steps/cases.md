@@ -127,7 +127,7 @@ Create a case with a title, description, severity, tags, and optional assignees.
 | `connector-id` | top level | string | No | ID of a configured external connector to attach to the case. |
 | `title` | `with` | string | Yes | Case title. |
 | `description` | `with` | string | Yes | Case description. Markdown supported. |
-| `owner` | `with` | string | Yes | Case owner: `securitySolution`, `observability`, or `cases`. |
+| `owner` | `with` | string | Yes | Sets which solution owns the case. With `securitySolution`, `observability`, or `cases`, the case appears in {{elastic-sec}}, {{observability}}, or {{stack-manage-app}}. |
 | `severity` | `with` | string | No | `low`, `medium`, `high`, or `critical`. |
 | `tags` | `with` | `string[]` | No | Tags to apply to the case. |
 | `assignees` | `with` | array | No | Array of `{ uid }` objects. |
