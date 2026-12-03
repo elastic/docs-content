@@ -54,6 +54,8 @@ This is the default temporality for [`histogram`](time-series-data-stream-tsds.m
 
 ## Configure temporality [configure-temporality]
 
+How you configure temporality depends on the ingestion path. The OTLP endpoints and Prometheus remote write need no configuration. If you ingest metrics into custom indices, you set a temporality field on the data stream.
+
 ### Ingestion paths that need no configuration [temporality-no-configuration]
 
 You don't have to configure anything for these ingestion paths:
@@ -70,12 +72,10 @@ For temporality support across all ingestion paths and deployment types, refer t
 
 If you ingest metrics into custom indices, for example using `_bulk`, set [`index.time_series.temporality_field`](elasticsearch://reference/elasticsearch/index-settings/time-series.md#index-time-series-temporality-field) on the data stream. This setting names the field that stores the temporality of each document.
 
-The field must:
+You don't need to define the mapping for this field yourself. {{es}} creates it from the index setting. If you do map the field, it must:
 
 * Be mapped as [`keyword`](elasticsearch://reference/elasticsearch/mapping-reference/keyword.md#keyword-field-type)
 * Be configured as a [dimension](time-series-data-stream-tsds.md#time-series-dimension) (`time_series_dimension: true`)
-
-You don't need to define the mapping yourself. {{es}} creates it from the index setting.
 
 Set the field to one of these values:
 
