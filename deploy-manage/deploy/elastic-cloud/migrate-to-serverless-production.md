@@ -139,5 +139,3 @@ Divide the solution into workloads or applications that can migrate independentl
 
 - **When to consider it:** Workloads can operate independently, so you can migrate them without switching the whole solution at once.
 - **Considerations:** Identify shared data, queries, and dependencies that span migrated and unmigrated workloads. Define which environment receives each workload's writes and how clients access its data during the transition.
-
-Return to the [migration overview](migrate-to-serverless.md).

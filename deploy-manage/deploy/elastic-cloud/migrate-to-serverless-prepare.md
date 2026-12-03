@@ -483,36 +483,84 @@ For embedding generation during migration, review the [data transfer considerati
 
 :::::
 
-::::{step} Recreate project access
+:::::{step} Configure security and access
 :anchor: migrate-to-serverless-access
 
-Use the role definitions, assignments, authentication providers, and application access requirements recorded in your inventory.
-- **Migration approach:** Recreate the required access with [project custom roles](/deploy-manage/users-roles/serverless-custom-roles.md), adapting privileges to the destination. Manage users and assignments through the [{{ecloud}} organization](/deploy-manage/users-roles/cloud-organization/user-roles.md), and create destination credentials for applications.
-- **Compatibility:** Deployment-local users and authentication realms do not transfer to a {{serverless-short}} project. If you use SAML, evaluate [organization-level SAML single sign-on](/deploy-manage/users-roles/cloud-organization/configure-saml-authentication.md). Review project privileges separately from organization access.
+Use your inventory to prepare user and application access, external authentication, network restrictions, and connections between projects. Adapt the source configuration to the access and connectivity options available in {{serverless-short}}.
+
+::::{dropdown} Users and roles
+:name: migrate-to-serverless-users-and-roles
+
+{{serverless-short}} uses {{ecloud}} organization users instead of deployment-local users. Users who already belong to the destination organization can keep their accounts, but need the appropriate access to the destination project.
+
+- **Identify:** Review the source role definitions and assignments, including access to indices, {{kib}} features, and spaces.
+- **Migrate:** Recreate the required [project custom roles](/deploy-manage/users-roles/serverless-custom-roles.md), adapting privileges to the destination. [Invite users](/deploy-manage/users-roles/cloud-organization/manage-users.md#ec-invite-users) who are not already organization members, or provision them through [organization-level SSO](#migrate-to-serverless-external-authentication). [Assign predefined or custom roles](/deploy-manage/users-roles/cloud-organization/user-roles.md#ec_instance_access_roles) for the destination project. Select an access level that includes {{es}} and {{kib}}, rather than only the Cloud Console.
+- **Verify:** Review each role's privileges and space access, and confirm that users have the intended destination project assignments. Review organization administration privileges separately from access to project data and features.
 
 ::::
 
-::::{step} Replace remote cluster connections
-:anchor: migrate-to-serverless-remote-clusters
+::::{dropdown} User-managed service accounts
+:name: migrate-to-serverless-service-accounts
 
-Remote cluster connections for cross-cluster search (CCS) and cross-cluster replication (CCR) are unavailable in {{serverless-short}}. For searches across projects, evaluate [cross-project search (CPS)](/deploy-manage/cross-project-search-config.md). CPS connects compatible {{serverless-short}} projects within the same {{ecloud}} organization. It cannot connect to {{ech}}, {{ece}}, {{eck}}, or self-managed clusters.
+[User-managed service accounts](https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/manage-service-accounts-in-kibana) provide identities for automated workloads, with access defined by their assigned roles. In {{serverless-short}}, they can only be used within {{kib}} applications such as Workflows.
 
-- **Identify:** Review the source connections on **Remote Clusters** in {{kib}}, or use the [remote cluster info API]({{es-apis}}operation/operation-cluster-remote-info). Record which connections your solution uses for search or replication, including cluster aliases and the queries, dashboards, and rules that reference them.
-- **Migrate:** Replace the source behavior according to its purpose:
-
-    - **Search:** Follow [Configure cross-project search](/deploy-manage/cross-project-search-config.md) to configure access, set the intended search scope, and link compatible projects. Adapt cluster prefixes in queries and data views to destination project aliases using [Compare CPS and CCS](/explore-analyze/cross-project-search/cps-compared-to-ccs.md). By default, searches include the origin project and all linked projects, unlike CCS, which searches only the local cluster unless you specify remote targets.
-    - **Replication:** [CCR](/deploy-manage/tools/cross-cluster-replication.md) has no direct equivalent in {{serverless-short}}. CPS does not replicate data. Redesign any workflows that depend on replication before completing the migration.
-
-- **Verify:** Run representative searches with the intended users and application credentials. Confirm that queries, dashboards, and rules return data from the expected projects and respect access permissions and search scope. Test any replacement for replication-dependent workflows separately.
+- **Identify:** Review the accounts in use, their assigned roles, and the {{kib}} workloads or external applications that use them.
+- **Migrate:** Recreate the accounts needed by {{kib}} workloads with the required role assignments, and assign the destination workloads to those accounts. Replace service account authentication in external applications with [API keys](#migrate-to-serverless-application-api-keys).
 
 ::::
+
+::::{dropdown} API keys
+:name: migrate-to-serverless-application-api-keys
+
+Prepare [API keys](/deploy-manage/api-keys.md) for the applications and ingestion tools that will access the destination. These are separate from the temporary key used to perform the migration.
+
+- **Identify:** Review which clients use source API keys or usernames and passwords, and the operations and resources they need to access.
+- **Migrate:** Create [{{serverless-short}} project API keys](/deploy-manage/api-keys/serverless-project-api-keys.md) with the required privileges. You can also use [{{ecloud}} API keys with project API access](/deploy-manage/api-keys/elastic-cloud-api-keys.md#project-access), which support access to multiple projects and are required for programmatic cross-project search. Prepare the clients' credential changes for testing and the production transition.
+- **Verify:** Confirm that the keys grant the intended permissions. Test client connections and operations during [solution validation](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test).
+
+::::
+
+::::{dropdown} External authentication
+:name: migrate-to-serverless-external-authentication
+
+{{serverless-short}} supports external identity providers through [organization-level SAML 2.0 single sign-on (SSO)](/deploy-manage/users-roles/cloud-organization/configure-saml-authentication.md). Deployment-level authentication realms and their role mappings do not transfer to a project, including deployment-level SAML configuration.
+
+- **Identify:** Review your source authentication realms and role mappings. LDAP, Active Directory, and OpenID Connect realms are unavailable in {{serverless-short}}. If you use them, plan to integrate your identity provider through SAML 2.0.
+- **Migrate:** Configure organization-level SAML SSO in {{ecloud}}, or reuse an existing organization SSO configuration. Recreate your [role mappings](/deploy-manage/users-roles/cloud-organization/configure-saml-authentication.md#role-mappings), adapting them to the roles required for the destination project.
+- **Verify:** Test sign-in and confirm that users have the intended access to the destination project, data, and features.
+
+::::
+
+::::{dropdown} Network security
+:name: migrate-to-serverless-network-security
+
+Review the [network controls](/deploy-manage/security/network-security.md) that protect your source, whether they are {{ech}} network security policies, firewall rules, Kubernetes network policies, private connections, or proxies used with another deployment type.
+
+{{serverless-short}} offers [inbound IP and CIDR filtering](/deploy-manage/security/ip-filtering-cloud.md) and [private connectivity](/deploy-manage/security/private-connectivity.md) through {{ecloud}} network security policies. Availability depends on the project type, feature tier, cloud provider, and region. Outbound IP filtering is unavailable in {{serverless-short}}.
+
+If the available controls meet your network security requirements, configure the required [network security policies](/deploy-manage/security/network-security-policies.md) and private connections for the destination project. Policies created for {{ech}} deployments must be recreated for {{serverless-short}}. Update firewall rules, allowlists, and proxies in your own infrastructure to permit destination connections. Confirm that the intended clients can connect and that the configured restrictions reject unauthorized network access.
+
+::::
+
+::::{dropdown} Remote cluster connections
+:name: migrate-to-serverless-remote-clusters
+
+{{serverless-short}} does not support [remote cluster connections](/deploy-manage/remote-clusters.md) to or from {{ech}}, {{ece}}, {{eck}}, or self-managed clusters.
+
+If your solution uses cross-cluster search (CCS) and you plan to migrate all participating deployments to compatible {{serverless-short}} projects within the same {{ecloud}} organization, evaluate [cross-project search (CPS)](/deploy-manage/cross-project-search-config.md) as an alternative. Refer to [Compare CPS and CCS](/explore-analyze/cross-project-search/cps-compared-to-ccs.md) to review the differences.
+
+Cross-cluster replication (CCR) is not supported and has no direct replacement in {{serverless-short}}.
+
+::::
+
+:::::
 
 ::::{step} Prepare client applications and ingestion tools
 :anchor: migrate-to-serverless-prepare-clients
 
-Prepare the configuration changes your applications and ingestion tools need to connect to the destination project. Use the [destination endpoints](find-connection-details-serverless.md) and the [application credentials](#migrate-to-serverless-access) prepared earlier.
+Prepare the configuration changes your applications and ingestion tools need to connect to the destination project. Use the [destination endpoints](find-connection-details-serverless.md) and the [application credentials](#migrate-to-serverless-application-api-keys) prepared earlier.
 
-Review the [Serverless architectural differences](differences-from-other-elasticsearch-offerings.md#architectural-differences) and adapt application behavior where needed:
+Review the [Serverless architectural differences](differences-from-other-elasticsearch-offerings.md#architectural-differences) and adapt application behavior where needed. For example:
 
 - Remove custom `routing` parameters from document and search requests, and replace any application behavior that depends on them.
 - If browser applications send requests directly to {{es}}, route those requests through a backend service because cross-origin resource sharing (CORS) is unavailable.
