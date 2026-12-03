@@ -58,9 +58,9 @@
    - **Body**: The alert as JSON, with a `Content-Type: application/json` header.
    - **Authentication**: An `Authorization: Bearer <ingest-token>` header, where `<ingest-token>` is the **Ingest token** that you copied from the connector in step 1. If the source can't set headers, add `?token=<ingest-token>` to the end of the URL instead. Prefer the header, because URLs and logs can expose the token.
 
-   :::{important}
-   Protect the ingest token like a password. Anyone who has it can start the connector's workflows.
-   :::
+      :::{important}
+      Protect the ingest token like a password. Anyone who has it can start the connector's workflows.
+      :::
 
 6. To check that the connector and the workflow work, have the source send an alert. Then open the workflow and select **Executions** to see its [execution history](/explore-analyze/workflows/authoring-techniques/monitor-workflows.md#workflows-execution-history). Each request that {{kib}} accepts starts a run:
 
