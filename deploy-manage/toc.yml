@@ -44,7 +44,8 @@ toc:
               - file: deploy/elastic-cloud/regions.md
               - file: deploy/elastic-cloud/project-settings.md
               - file: deploy/elastic-cloud/search-capacity.md
-              - file: deploy/elastic-cloud/search-boost.md
+                children:
+                  - file: deploy/elastic-cloud/search-boost.md
               - file: deploy/elastic-cloud/find-connection-details-serverless.md
               - file: deploy/elastic-cloud/manage-serverless-projects-using-api.md
               - file: deploy/elastic-cloud/serverless-faq.md

@@ -10,178 +10,114 @@ description: Use search boost to control how search resources are allocated to t
 type: overview
 ---
 
-# Control search performance and cost with search boost
+# Allocate search capacity with search boost in {{serverless-short}}
 
-Search boost controls how search resources are allocated to the indices and data streams in your {{es}} {{vectordb}} project, so you can balance search performance and cost. It also determines how much of your data stays search-ready, which means kept in cache for fast search.
+Search boost controls how search resources are allocated to the indices and data streams in your {{es}} {{vectordb}} project, so you can balance search performance and cost. For data streams, it also determines how much recent data stays search-ready.
 
-Most of your data can run on the project-wide defaults. For the indices and data streams that need more or less search capacity, you create a boost profile and apply it with a boost rule. For data streams, you can also choose how much recent data stays fast to search.
+Search boost replaces Search Power in {{vectordb}} projects. You used to set Search Power to reserve the [search capacity](/deploy-manage/deploy/elastic-cloud/search-capacity.md) for your entire {{vectordb}} project. With search boost, you control search capacity for each index and data stream.
 
-Search boost is how you scale search capacity in {{vectordb}} projects. You manage it in {{kib}}, per index and data stream, rather than as a project-wide setting in the {{ecloud}} console.
+Every index and data stream has a boost profile through the [project defaults](#boost-project-defaults), so search boost works without setup. Create a boost profile and a boost rule only for data that needs different performance or cost.
 
+To configure search boost for specific data:
+
+1. [Create a boost profile](#create-a-boost-profile) that defines the boost values, and the options or phases, that you want.
+2. [Create a boost rule](#create-a-rule) that assigns the profile to your indices or data streams.
+
+To change the profile that all other data uses, refer to [Change a project default](#change-a-project-default).
 <!-- TODO: remove or adjust the remaining Search Power references for {{vectordb}} projects (project-settings.md, the {{vectordb}} billing page, the AutoOps Search Tier view, and the {{vectordb}} overview and get-started pages) once the Search Power removal is scheduled. -->
 
-## How search boost relates to search capacity [boost-search-capacity]
-
-Your data is stored in the [Search AI Lake](https://www.elastic.co/cloud/serverless/search-ai-lake). A cache layer on top of that storage holds the data that is [search-ready](/deploy-manage/deploy/elastic-cloud/project-settings.md#elasticsearch-manage-project-search-ai-lake-settings), so it is fast to search. Search boost decides, for each index and data stream, how much search capacity is kept ready and how much of the data is kept in that cache layer.
-
-Because boost sets the baseline capacity kept ready for each index and data stream, it directly affects the search charges for your project. For how search capacity is billed, refer to [](/deploy-manage/cloud-organization/billing/vector-database-billing-dimensions.md).
-
-For the concepts that apply to every {{serverless-short}} project type, such as the search tier, search-ready data, and VCUs, refer to [](/deploy-manage/deploy/elastic-cloud/search-capacity.md).
-<!-- TODO: describe precisely how boost interacts with reserved capacity and active storage in {{vectordb}} billing. -->
-
-## Why use search boost
-
-Targeted performance controls
-:   Run most of your data on the project-wide defaults. Give the indices and data streams that need more (or less) search capacity their own boost profile, and for data streams, choose how much recent data stays fast to search.
-
-Predictable performance and spend
-:   Keep critical data responsive and spend less on data that you search less often. Set project-wide defaults for indices and data streams, then use boost rules to give specific indices or data streams their own boost profile, including how many search resources are kept ready and how much of each data stream stays search-ready.
-
-## Overview
-
-Boost is a relative value, not a unit of measure. Higher boost lets your project handle more queries, and lower boost costs less. A higher boost doesn't necessarily lower the query latency.
-
-Search boost has three parts:
-
-| Part | What it does |
-| --- | --- |
-| Boost profile | A named set of search performance settings. There are separate profiles for indices and for data streams. |
-| Boost rule | Assigns a boost profile to specific indices or data streams, by name or by index pattern. |
-| Default rules | Two rules that every project has, one for indices and one for data streams. They apply to any data that no other rule matches. |
-
-Because every project has default rules, search boost is always on. You only create profiles and rules when some of your data needs different settings from the project default.
-
-### Where to find it
-
-In {{kib}}, open **{{index-manage-app}}**. The **Boost profiles** and **Boost rules** tabs list the profiles and rules in your project, including the {{es}}-provided profiles and the default rules. **{{index-manage-app}}** also shows the boost rule that applies to each index and data stream.
-<!-- TODO: confirm where in the Indices and Data Streams views the applied boost rule is shown. -->
-
-### Requirements
+## Before you begin
 
 Editing boost settings requires {{es}} privileges.
 <!-- TODO: list the specific {{es}} and {{kib}} privileges needed to view and to edit boost profiles and rules, and how to grant them in serverless custom roles. -->
 
-## Project defaults [boost-project-defaults]
+## Manage boost profiles [boost-profiles]
 
-Every project has two default rules, one for indices and one for data streams, so every index and data stream always has a boost profile. Indices and data streams use the default unless a boost rule assigns them a different profile.
+A boost profile is a named set of search performance settings that you can assign to indices or data streams with a [boost rule](#boost-rules). A profile has no effect until a rule assigns it.
 
-The default rules match all indices or data streams (the `*` pattern) at priority 0. You can't change the pattern or the priority of a default rule. You can change which boost profile it uses, and that change applies across your project.
+Every profile is either an index profile or a data stream profile. You set the type when you create the profile, and you can't change it afterward. Index profiles apply to regular indices, including time series indices that aren't part of a data stream. All data in an index is always search-ready. Data stream profiles apply to data streams, and the max age of their **Recent** and **Standard** phases controls how much data stays search-ready.
 
-### Defaults for indices
+### Create a boost profile
 
-Choose one of the {{es}}-provided profiles, or use a custom boost profile that you created.
+You can create a boost profile in {{kib}} or through the API.
 
-<!-- TODO: confirm that these {{es}}-provided profiles and their descriptions are the same in {{vectordb}} projects. -->
+::::{tab-set}
+:group: boost-interface
 
-| Option | What it provides |
-| --- | --- |
-| On-demand | Lowest cost. Query latency is more variable, and maximum throughput is limited, especially during spikes. |
-| Performant (default) | Consistently low average latency, scaling to high query throughput as load grows. |
-| High availability | Consistent low query latency from steady baseline to peak demand, with an extra copy of your data kept ready. |
-| Custom boost profile | A boost profile you created. Only profiles for indices are listed. |
+:::{tab-item} Kibana
+:sync: kibana
 
-### Defaults for data streams
+The **Boost profiles** tab in **{{index-manage-app}}** lists the profiles in your project. To create a profile:
 
-For data streams, the default also determines how much recent data stays search-ready. Choose 1 day, 3 days, or 7 days, or select a custom boost profile for data streams. Older data remains searchable, with more variable performance.
+1. Go to **{{index-manage-app}}** using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Open the **Boost profiles** tab and select **Create boost profile**.
+3. Enter a name, using only lowercase letters, numbers, hyphens, and underscores.
+4. Select the type: **Indices** or **Data streams**. You can't change the type later.
+5. Set the boost values. Values range from 0 to 5,000. For a data stream profile, you set them for each phase, as described in the next step.
 
-### Change a project default
+    * **Min boost**: the baseline search resources that are always kept ready for the data. Set a higher min boost for data that must stay responsive.
+    * **Max boost**: the most resources the profile adds as search load increases. It must be at least the min boost. Set a lower max boost to limit the resources, and indirectly the cost, for data that you search less often.
 
-1. In {{kib}}, open **{{index-manage-app}}**.
-2. Edit the default for indices or the default for data streams.
-3. Select an {{es}}-provided option or a custom boost profile.
-4. Review the changes, and then save.
+    The baseline that you keep ready with min boost affects your search charges. For how search is billed, refer to [](/deploy-manage/cloud-organization/billing/vector-database-billing-dimensions.md).
+    <!-- TODO: describe precisely how boost interacts with reserved capacity and active storage in {{vectordb}} billing. -->
+6. Set the options for the profile type.
 
-The {{es}}-provided profiles can't be edited. To use settings other than the presets, create a custom boost profile and select it for the default rule.
+    * **Index profiles** have these options:
+        * **One extra copy**: keeps an additional copy of the data, so search isn't affected if one copy becomes unavailable.
+        * **Prewarm**: loads data into cache ahead of time, so the first query doesn't wait. Cached data can still be evicted unless it is also pinned.
+        * **Pinned**: keeps cached data from being evicted.
+    * **Data stream profiles** set min boost and max boost for each of three phases, based on the age of the data. All three phases are required:
+        * **Recent**: the newest data, up to the phase's max age.
+        * **Standard**: data older than Recent, up to the phase's max age.
+        * **Background**: all older data. This phase has no max age.
 
-## Boost profiles [boost-profiles]
+    For example, with a Recent max age of 1 day and a Standard max age of 7 days, the Recent boost applies to the last day of data, the Standard boost to days 2 through 7, and the Background boost to everything older.
+7. Select **Save**, or select **Save and create rule** to assign the profile right away.
+:::
 
-A boost profile is a named set of search performance settings that you can assign to indices or data streams with a boost rule. A profile has no effect until a rule assigns it.
+:::{tab-item} API
+:sync: api
 
-Every profile is either an index profile or a data stream profile. You set the type when you create the profile, and you can't change it afterward.
+<!-- TODO: add API request examples for creating an index profile and a data stream profile, and link to the API reference once it's available. -->
+API instructions for creating a boost profile are coming soon.
+:::
 
-| | Index profile | Data stream profile |
-| --- | --- | --- |
-| Applies to | Regular indices, including time series indices that aren't part of a data stream | Data streams |
-| Boost settings | One min boost and one max boost | A min boost and a max boost for each of three phases |
-| Search-ready data | All index data is always search-ready | Controlled by the max age of the Recent and Standard phases |
-| Extra options | One extra copy, Prewarm, and Pinned | None |
+::::
 
-### Boost settings
-
-Min boost
-:   The baseline search capacity kept ready.
-
-Max boost
-:   The most capacity the profile adds as search load increases. It must be at least the min boost.
-
-Values range from 0 to 5,000. Higher values handle more queries, and lower values cost less. A lower max boost caps the resources, and indirectly the cost, for the data the profile applies to.
-
-### Index profile options
-
-| Option | What it does |
-| --- | --- |
-| One extra copy | Keeps an additional copy of the data, so search isn't affected if one copy becomes unavailable. |
-| Prewarm | Loads data into cache ahead of time, so the first query doesn't wait. Cached data can still be evicted unless it is also pinned. |
-| Pinned | Keeps cached data from being evicted. |
-
-### Data stream phases
-
-A data stream profile sets boost for three phases, based on the age of the data. All three phases are required.
-
-| Phase | Data it covers | Settings |
-| --- | --- | --- |
-| Recent | The newest data, up to the phase's max age | Min boost, max boost, max age |
-| Standard | Data older than Recent, up to the phase's max age | Min boost, max boost, max age |
-| Background | All older data | Min boost, max boost |
-
-For example, a profile with a Recent max age of 1 day and a Standard max age of 7 days applies the Recent boost to the last day of data, the Standard boost to days 2 through 7, and the Background boost to everything older.
-
-### {{es}}-provided profiles
-
-The **Boost profiles** tab includes {{es}}-provided profiles that match the project default options. They are shown for reference and can't be edited or deleted. Profiles that you create are custom profiles.
-
-### Create a profile
-
-1. In **{{index-manage-app}}**, open the **Boost profiles** tab and select **Create boost profile**.
-2. Enter a name, using only lowercase letters, numbers, hyphens, and underscores.
-3. Select the type: **Indices** or **Data streams**.
-4. Set the boost values, and then the options or phases for that type.
-5. Select **Save**, or select **Save and create rule** to assign the profile right away.
-
-### Edit a profile
-
-If boost rules already use the profile, the confirmation lists the affected indices or data streams and the rule each one uses. Select **Save** to update the profile for all of them. Select **Save as new** to keep the existing profile as it is and save your changes as a separate profile.
+You can edit a boost profile that you created, but you can't change its type. If a profile that you edit is already used by boost rules, the change applies to all the indices or data streams that match those rules.
 
 ### Delete a profile
 
 Deleting a profile also deletes the boost rules that use it. The indices or data streams those rules matched fall back to the next matching rule and its profile. You can't undo this action.
 
+You can delete a boost profile in {{kib}} or through the API.
+
+::::{tab-set}
+:group: boost-interface
+
+:::{tab-item} Kibana
+:sync: kibana
+
+Delete the profile from the **Boost profiles** tab in **{{index-manage-app}}**.
+<!-- TODO: add the Kibana steps for deleting a profile. -->
+:::
+
+:::{tab-item} API
+:sync: api
+
+<!-- TODO: add an API request example for deleting a boost profile, and link to the API reference once it's available. -->
+API instructions for deleting a boost profile are coming soon.
+:::
+
+::::
+
 ## Boost rules [boost-rules]
 
-A boost rule assigns a boost profile to indices or data streams. If more than one rule matches, the rule with the highest priority outranks the others. Data that no other rule matches uses the project default.
+<!-- TODO: ask the SME how boost rules and index templates relate. The source said "Boost rules are independent of index templates" without explanation. Confirm whether you can set a boost profile in an index template, whether a template change affects the rule that applies to an index, and whether new indices that a template creates are matched by existing rules (for example, by a pattern). Then document the answer where users create rules. -->
 
-Each rule has three settings:
+A boost rule assigns a boost profile to indices or data streams. When several rules match the same index or data stream, the rule with the highest priority applies. Data that no other rule matches uses the [project default](#boost-project-defaults), because the default rule matches everything at priority 0.
 
-Boost profile
-:   The profile to assign.
-
-Indices or data streams
-:   The data the rule applies to. Select individual indices or data streams, or enter one index pattern, such as `catalog-*`. A rule can't use more than one pattern or combine a pattern with individual selections.
-
-Priority
-:   A number that decides which rule applies when several match. A higher number means a higher priority. The default is 0.
-
-A rule's type, indices or data streams, comes from its profile and can't be changed after you create the rule. When you edit a rule, you can change the profile only to another profile of the same type.
-
-Boost rules are independent of index templates.
-
-### How rules are resolved [boost-rule-resolution]
-
-1. {{es}} finds every rule that matches the index or data stream.
-2. The matching rule with the highest priority outranks the rest, and its profile applies.
-3. If no other rule matches, the default rule applies.
-
-If two matching rules have the same priority, the result depends on additional criteria, so give overlapping rules different priorities.
+If two matching rules have the same priority, the result depends on additional criteria. To avoid this, give overlapping rules different priorities, and give your own rules a priority above 0 so they take precedence over the defaults.
 
 For example, a project has these rules:
 
@@ -192,89 +128,107 @@ For example, a project has these rules:
 
 The index `catalog-2026-fall` matches both rules. `storefront-catalogs` has the higher priority, so it uses `storefront-search`. An index named `orders` matches only the default rule, so it uses `_performant`.
 
-### Default rules
-
-The default rules appear in the **Boost rules** list. You can change the profile that a default rule uses, but not its pattern or its priority. To change it, follow the steps in [Change a project default](#change-a-project-default).
-
 ### Create a rule
 
-1. In **{{index-manage-app}}**, open the **Boost rules** tab and select **Create boost rule**.
-2. Select a boost profile. To make a new one, select **Create profile**.
-3. Select the indices or data streams, or enter an index pattern.
-4. Set the priority.
-5. Save the rule.
+You can create a boost rule in {{kib}} or through the API.
 
-### Edit a rule
+::::{tab-set}
+:group: boost-interface
 
-You can change the profile, the matching indices or data streams, and the priority. Only profiles of the same type as the rule are listed. Saving applies the change to the matching data.
+:::{tab-item} Kibana
+:sync: kibana
+
+The **Boost rules** tab in **{{index-manage-app}}** lists the rules in your project, including the default rules. **{{index-manage-app}}** also shows the boost rule that applies to each index and data stream.
+<!-- TODO: confirm where in the Indices and Data Streams views the applied boost rule is shown. -->
+
+To create a rule:
+
+1. Go to **{{index-manage-app}}** using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Open the **Boost rules** tab and select **Create boost rule**.
+3. Select a boost profile. To make a new one, select **Create profile**. The type of the profile, indices or data streams, determines the type of the rule.
+4. Select the data that the rule applies to. Select individual indices or data streams, or enter one index pattern, such as `catalog-*`. A rule can't use more than one pattern or combine a pattern with individual selections.
+5. Set the priority. A higher number means a higher priority, and the default is 0. When several rules match the same data, the rule with the highest priority applies. For more information, refer to [](#boost-rules).
+6. Save the rule.
+:::
+
+:::{tab-item} API
+:sync: api
+
+<!-- TODO: add API request examples for creating a boost rule that uses a selection and a boost rule that uses an index pattern, and link to the API reference once it's available. -->
+API instructions for creating a boost rule are coming soon.
+:::
+
+::::
+
+You can edit a boost rule to change its profile, the indices or data streams it matches, or its priority. Saving applies the change to the matching data. You can't change the type of a rule after you create it, so you can change its profile only to another profile of the same type.
 
 ### Delete a rule
 
-When you delete a rule, the affected indices or data streams fall back to the next matching rule and its boost profile. The confirmation lists each one and what it will use instead. The profile that the rule used isn't deleted. You can't undo this action.
+When you delete a rule, the affected indices or data streams fall back to the next matching rule and its boost profile. The profile that the rule used isn't deleted. You can't undo this action.
 
-## Examples
+You can delete a boost rule in {{kib}} or through the API.
 
-Most projects can run on the defaults. Create profiles and rules when different data has different search needs.
+::::{tab-set}
+:group: boost-interface
 
-### Example: one project, two kinds of data
+:::{tab-item} Kibana
+:sync: kibana
 
-A store has a `products` index that shoppers search all day, and a `clicks-*` data stream that analysts query mostly for the last day. The values in this example are illustrative. Adjust them to your workload.
+The confirmation lists each affected index or data stream and what it will use instead.
+<!-- TODO: add the Kibana steps for deleting a rule. -->
+:::
 
-<!-- TODO: confirm the illustrative boost values for the data stream profile. -->
+:::{tab-item} API
+:sync: api
 
-**Step 1: Create the boost profiles**
+<!-- TODO: add an API request example for deleting a boost rule, and link to the API reference once it's available. -->
+API instructions for deleting a boost rule are coming soon.
+:::
 
-1. In **{{index-manage-app}}**, open the **Boost profiles** tab and select **Create boost profile**.
-2. Create an index profile:
+::::
 
-    * Name: `products-priority`
-    * Type: **Indices**
-    * Min boost: `2`. Set the max boost to at least the min boost.
-    * Options: turn on **Prewarm** and **Pinned**.
+## Project defaults [boost-project-defaults]
 
-    Select **Save**.
-3. Create a data stream profile:
+Every project has two default rules, one for indices and one for data streams, so every index and data stream always has a boost profile. Indices and data streams use the default unless a boost rule assigns them a different profile.
 
-    * Name: `clicks-recent-fast`
-    * Type: **Data streams**
-    * Recent phase: min boost `2`, max boost `4`, max age `1 day`
-    * Standard phase: min boost `1`, max boost `2`, max age `7 days`
-    * Background phase: min boost `1`, max boost `1`
+The default rules appear in the **Boost rules** list. They match all indices or data streams (the `*` pattern) at priority 0. You can't change the pattern or the priority of a default rule. You can change which boost profile it uses, and that change applies across your project.
 
-    Select **Save**.
+### Change a project default
 
-**Step 2: Create the boost rules**
+You can change a project default in {{kib}} or through the API.
 
-1. Open the **Boost rules** tab and select **Create boost rule**.
-2. Create the rule for the index:
+::::{tab-set}
+:group: boost-interface
 
-    * Boost profile: `products-priority`
-    * Indices: `products`
-    * Priority: `10`
+:::{tab-item} Kibana
+:sync: kibana
 
-    Save the rule.
-3. Create the rule for the data stream:
+1. Go to **{{index-manage-app}}** using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Edit the default for indices or the default for data streams.
+3. Select the profile that the default uses.
 
-    * Boost profile: `clicks-recent-fast`
-    * Data streams: the pattern `clicks-*`
-    * Priority: `10`
+    * **For indices**, choose an Elastic-provided profile or a custom index profile that you created:
+        * **On-demand**: lowest cost. Query latency is more variable, and maximum throughput is limited, especially during spikes.
+        * **Performant** (default): consistently low average latency, scaling to high query throughput as load grows.
+        * **High availability**: consistent low query latency from steady baseline to peak demand, with an extra copy of your data kept ready.
+    * **For data streams**, choose 1 day, 3 days, or 7 days, or a custom data stream profile that you created. The default determines how much recent data stays search-ready. Older data remains searchable, with more variable performance.
 
-    Save the rule.
+    <!-- TODO: confirm that these Elastic-provided profiles and their descriptions are the same in {{vectordb}} projects. -->
 
-Every other index and data stream stays on the project defaults. The product catalog stays fast and ready in cache, dashboards on yesterday's clicks stay responsive, and the rest of the project keeps the default settings.
+    The Elastic-provided profiles also appear in the **Boost profiles** tab, but you can't edit or delete them.
+4. Review the changes, and then save.
+:::
 
-### More use cases
+:::{tab-item} API
+:sync: api
 
-The values in the following table are illustrative. Adjust them to your workload.
+<!-- TODO: add an API request example for changing the profile that a default rule uses, and link to the API reference once it's available. -->
+API instructions for changing a project default are coming soon.
+:::
 
-| Goal | Profile settings | Rule |
-| --- | --- | --- |
-| Keep a product catalog fast and limit spend on a rarely searched archive | Catalog profile: min boost 2, Prewarm and Pinned on. Archive profile: min boost 1, max boost 1. | One rule for `products`, one for `archive`. |
-| Make sure a small lookup index never waits on a cold cache | Min boost 1, Prewarm and Pinned on. | A rule for the index, such as `synonyms`. |
-| Keep search available if a copy of a production index becomes unavailable | One extra copy on. Boost stays at the values you need. | A rule for the production index. |
-| Add capacity for a campaign, then return to normal | A profile with a higher min boost, such as 4, and Prewarm on. | A rule for the campaign index. When the campaign ends, delete the rule. |
-| Make recent data faster than older data in a data stream | Recent phase with a higher boost and a max age of 1 day. Standard and Background at lower boost. | A rule for the data stream, such as `events-*`. |
-| Stop a low-value data stream from scaling | Max boost of 1 in every phase. | A rule for the data stream, such as `debug-logs-*`. |
+::::
+
+To use settings other than these presets, [create a custom boost profile](#create-a-boost-profile) and select it for the default rule.
 
 ## Related pages
 
