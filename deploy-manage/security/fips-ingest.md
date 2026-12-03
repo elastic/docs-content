@@ -10,18 +10,22 @@ applies_to:
 
 # FIPS mode for Ingest tools [fips-ingest]
 
-{{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, and {{apm-server}} FIPS binaries are built and configured to use FIPS 140 validated cryptography. The FIPS standard and the platforms covered depend on the product and {{stack}} version:
+{{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, {{auditbeat}}, and {{apm-server}} FIPS binaries are built and configured to use FIPS 140 validated cryptography. The FIPS standard and the platforms covered depend on the product and {{stack}} version:
+
+:::{table}
+:widths: 4-4-4
 
 | Ingest tool | FIPS 140-2 | FIPS 140-3 |
 |---|---|---|
 | {{agent}} | 9.1–9.5 on Linux | 9.6+ on Linux, Windows, and macOS |
 | {{fleet-server}} | 9.1–9.5 on Linux | 9.6+ on Linux and Windows |
-| {{filebeat}} and {{metricbeat}} | 9.1–9.5 on Linux | 9.6+ on Linux and Windows |
+| {{filebeat}}, {{metricbeat}}, and {{auditbeat}} | 9.1–9.5 on Linux | 9.6+ on Linux and Windows |
 | {{apm-server}} | 9.1–9.5 on Linux | 9.6+ on Linux |
+:::
 
 FIPS 140-3 binaries use the [Go Cryptographic Module](https://go.dev/doc/security/fips140), the native FIPS 140-3 module in the Go standard library, which is validated under the Cryptographic Module Validation Program (CMVP). Specific components and configurations that fall outside the validated module boundary are documented in the [Limitations](#ingest-limitations-all) section.
 
-{applies_to}`stack: ga 9.6+` {{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, and {{apm-server}} are FIPS 140-3 compliant. The 9.6 binaries use module version v1.0.0 (CMVP Certificate [#5247](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5247)).
+{applies_to}`stack: ga 9.6+` {{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, {{auditbeat}}, and {{apm-server}} are FIPS 140-3 compliant. The 9.6 binaries use module version v1.0.0 (CMVP Certificate [#5247](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5247)).
 
 ## FIPS-compatible binaries and configuration [fips-binaries]
 
@@ -29,9 +33,10 @@ FIPS compatible binaries are available for [download](https://www.elastic.co/dow
 
 * **Linux**:
   * **{{agent}} (which includes {{fleet-server}}), {{filebeat}}, and {{metricbeat}}**: Look for the `Linux 64-bit (FIPS)` or `Linux aarch64 (FIPS)` platform option on the product download pages.
+  * **{{auditbeat}}**: Look for the `Linux x86_64 (FIPS)` or `Linux aarch64 (FIPS)` platform option on the {{auditbeat}} download page.
   * **{{apm-server}}**: Look for the `Linux x86_64 (FIPS)` or `Linux aarch64 (FIPS)` platform option on the {{apm-server}} download page.
 * {applies_to}`stack: ga 9.6+` **Windows**:
-  * **{{agent}} (which includes {{fleet-server}}), {{filebeat}}, and {{metricbeat}}**: Look for the Windows FIPS platform options on the product download pages.
+  * **{{agent}} (which includes {{fleet-server}}), {{filebeat}}, {{metricbeat}}, and {{auditbeat}}**: Look for the Windows FIPS platform options on the product download pages.
 * {applies_to}`stack: ga 9.6+` **macOS**:
   * **{{agent}}**: Look for the macOS FIPS platform options on the {{agent}} download page. The macOS FIPS {{agent}} doesn't include {{fleet-server}}, so it can't run as a {{fleet-server}}. It can enroll in a FIPS {{fleet-server}} running on Linux or Windows.
 
@@ -63,11 +68,11 @@ Only FIPS-approved TLS protocols, cipher suites, and curve types are allowed. Fo
 Support for encrypted private keys is not available, as the cryptographic modules used for decrypting password protected keys are not FIPS validated. If an output or any other component with an SSL key that is password protected is configured, the components will fail to load the key. When running in FIPS mode, you must provide non-encrypted keys.
 Be sure to enforce security in your FIPS environments through other means, such as strict file permissions and access controls on the key file itself, for example.
 
-These TLS related restrictions apply to {{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, and {{apm-server}}.
+These TLS related restrictions apply to {{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, {{auditbeat}}, and {{apm-server}}.
 
 ### General output and input limitations (Kerberos protocol) [ingest-inputoutput-limitations]
 
-The Kerberos protocol is not supported for any output or input. This impacts [Filebeat](beats://reference/filebeat/configuration-kerberos.md), [Metricbeat](beats://reference/metricbeat/configuration-kerberos.md) and {{apm-server}}, as well as output configurations for {{agent}} with {{fleet-server}}.
+The Kerberos protocol is not supported for any output or input. This impacts [Filebeat](beats://reference/filebeat/configuration-kerberos.md), [Metricbeat](beats://reference/metricbeat/configuration-kerberos.md), [Auditbeat](beats://reference/auditbeat/configuration-kerberos.md), and {{apm-server}}, as well as output configurations for {{agent}} with {{fleet-server}}.
 
 This also limits the available `sasl.mechanism` values for Kafka connections, including the Kafka output, the {{filebeat}} Kafka input, and the {{metricbeat}} Kafka module:
 
@@ -83,7 +88,7 @@ This also limits the available `sasl.mechanism` values for Kafka connections, in
 
 * The [Secrets Keystore](beats://reference/filebeat/keystore.md) is not supported.
 * The [Translate GUID processor](beats://reference/filebeat/processor-translate-guid.md) is not supported.
-* The [Fingerprint processor](beats://reference/filebeat/fingerprint.md) does not support the md5 and sha1 method.
+* The [Fingerprint processor](beats://reference/filebeat/fingerprint.md) does not support the md5 and sha1 methods.
 * The [Community ID Network Flowhash processor](beats://reference/filebeat/community-id.md) is not supported.
 * The [Azure module](beats://reference/filebeat/filebeat-module-azure.md) including the [Azure eventhub input](beats://reference/filebeat/filebeat-input-azure-eventhub.md) and the [Azure Blob Storage Input](https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-azure-blob-storage) are not supported. The [Add Cloud Metadata processor](beats://reference/filebeat/add-cloud-metadata.md) does not support the Azure Virtual Machine provider.
 * The [Office 365 module (Beta)](beats://reference/filebeat/filebeat-module-o365.md) and the [Office 365 input (Deprecated)](https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-o365audit) are not supported.
@@ -94,7 +99,7 @@ This also limits the available `sasl.mechanism` values for Kafka connections, in
 
 * The [Secrets Keystore](beats://reference/metricbeat/keystore.md) is not supported.
 * The [Translate GUID processor](beats://reference/metricbeat/processor-translate-guid.md) is not supported.
-* The [Fingerprint processor](beats://reference/metricbeat/fingerprint.md) does not support the md5 and sha1 method.
+* The [Fingerprint processor](beats://reference/metricbeat/fingerprint.md) does not support the md5 and sha1 methods.
 * The [Community ID Network Flowhash processor](beats://reference/metricbeat/community-id.md) is not supported.
 * The [Azure module](beats://reference/metricbeat/metricbeat-module-azure.md) is not supported. The [Add Cloud Metadata processor](beats://reference/metricbeat/add-cloud-metadata.md) does not support the Azure Virtual Machine provider.
 * The [Google Cloud Platform module](https://www.elastic.co/docs/reference/beats/metricbeat/metricbeat-module-gcp) is not supported.
@@ -103,10 +108,24 @@ This also limits the available `sasl.mechanism` values for Kafka connections, in
 * The [MySQL](beats://reference/metricbeat/metricbeat-module-mysql.md), [PostgreSQL](beats://reference/metricbeat/metricbeat-module-postgresql.md), [MSSQL](beats://reference/metricbeat/metricbeat-module-mssql.md) and [SQL](beats://reference/metricbeat/metricbeat-module-sql.md) modules are not supported.
 * The [Oracle module](beats://reference/metricbeat/metricbeat-module-oracle.md) is not supported.
 
+### Auditbeat [ingest-auditbeat-limitations]
+
+* The [Secrets Keystore](beats://reference/auditbeat/keystore.md) is not supported.
+* The [Translate GUID processor](beats://reference/auditbeat/processor-translate-guid.md) is not supported.
+* The [Fingerprint processor](beats://reference/auditbeat/fingerprint.md) does not support the md5 and sha1 methods.
+* The [Community ID Network Flowhash processor](beats://reference/auditbeat/community-id.md) is not supported.
+* The [Add Cloud Metadata processor](beats://reference/auditbeat/add-cloud-metadata.md) does not support the Azure Virtual Machine provider.
+* The [File Integrity module](beats://reference/auditbeat/auditbeat-module-file_integrity.md) and the [System `process` dataset](beats://reference/auditbeat/auditbeat-dataset-system-process.md) do not support the `md5`, `sha1`, and `blake2b_*` values in `hash_types`, and the default value is `sha256` instead of `sha1`. If you configure an unsupported hash type, the module fails to start. `xxh64` is still allowed, but it is not a cryptographic hash.
+* The [File Integrity module](beats://reference/auditbeat/auditbeat-module-file_integrity.md) `file_parsers` setting does not populate the `import_hash`, `imphash`, `symhash`, and `go_import_hash` fields for ELF, Mach-O, and PE files. The other fields depend on the version:
+  * {applies_to}`stack: ga 9.6+` All other fields are available.
+  * {applies_to}`stack: ga 9.1-9.5` Only the `sections` fields and `go_stripped` are populated. The `imports` and `go_imports` lists and their entropy fields (`imports_names_entropy`, `imports_names_var_entropy`, `go_imports_names_entropy`, and `go_imports_names_var_entropy`) are not available.
+* The [System `socket` dataset](beats://reference/auditbeat/auditbeat-dataset-system-socket.md) does not populate `network.community_id`.
+
 ### {{agent}} and {{fleet-server}} [ingest-limitations-agent]
 
 When you use {{agent}} and {{fleet-server}}, these limitations apply:
-* Some Elastic integrations are not FIPS compatible, as they depend on functionality that is not supported for FIPS configuration. In general, when using {{agent}} and {{fleet-server}}, the same restrictions listed previously for {{metricbeat}} and {{filebeat}} modules, inputs, and processors apply.
+* Some Elastic integrations are not FIPS compatible, as they depend on functionality that is not supported for FIPS configuration. In general, when using {{agent}} and {{fleet-server}}, the same restrictions listed previously for {{metricbeat}}, {{filebeat}}, and {{auditbeat}} modules, inputs, datasets, and processors apply.
+* The [File Integrity Monitoring integration](integration-docs://reference/fim.md) fails to start on FIPS builds when its `hash_types` setting includes `sha1`. Integration versions earlier than 1.19.0 set `sha1` by default, and policies created with those versions keep it after an upgrade. For the supported hash types and how to update existing policies, refer to the integration's [Hash algorithms](integration-docs://reference/fim.md#hash-algorithms) section.
 * Agent upgrade artifact verification uses GPG signature checking, which is outside the validated FIPS module boundary.
 * Browser Synthetics monitors are not supported in FIPS mode.
 * {applies_to}`stack: ga 9.6+` Lightweight Synthetics monitors don't support NTLM authentication for HTTP monitors.
