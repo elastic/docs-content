@@ -16,7 +16,7 @@ products:
 
 # Connect an MCP host to the {{mcp-service}} [connect-elastic-mcp-service]
 
-Connect your MCP host to the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) so an agent in that host can work with every {{serverless-full}} project you can access.
+Connect your MCP host to the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) so an agent in that host can work with {{ecloud}} and every {{serverless-short}} project you can access.
 This page shows you how to configure your MCP host, authenticate, and confirm the connection with the {{mcp-service}}.
 After you authorize it, the host acts with your permissions.
 
