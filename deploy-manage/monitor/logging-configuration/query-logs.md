@@ -354,6 +354,7 @@ These fields are specific to query logging and common for all query languages.
 - `elasticsearch.querylog.is_system`: If system index logging is enabled, indicates whether the request was performed only on system indices.
 - `elasticsearch.querylog.has_aggregations`: For a `dsl` search result, this boolean flag specifies whether the result has a non-empty aggregations section.
 - `elasticsearch.querylog.shards.successful`, `elasticsearch.querylog.shards.skipped`, `elasticsearch.querylog.shards.failed`: How many shards were successful, skipped, and failed during the query execution.
+- `elasticsearch.querylog.filter`: Query [filter](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-filtering), if the query used one. Supported for `esql`, `sql` and `eql`. {applies_to}`stack: ga 9.5`
 
 #### Cross-cluster query fields
 
@@ -378,7 +379,6 @@ Each query language may also include its own fields, prefixed with `elasticsearc
 
 ### Fields specific to {{esql}}
 
-- `elasticsearch.querylog.esql.filter`: Query [filter](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-filtering), if the query used one. {applies_to}`stack: ga 9.5`
 - `elasticsearch.querylog.esql.profile.*.took`: {{esql}} query profiling metrics, in nanoseconds
 
 ## Related pages 
