@@ -51,7 +51,7 @@ The diagram below shows how documents are processed during ingestion.
 :alt: ML inference pipeline diagram
 :::
 
-* Documents are processed by the `my-index-0001` pipeline, which happens automatically when indexing through a content crawler or the Elastic Web Crawler.
+* Documents are processed by the `my-index-0001` pipeline, which happens automatically when indexing through a content crawler or the Elastic web crawler.
 * The `_run_ml_inference` field is set to `true` to ensure the ML {{infer}} pipeline (`my-index-0001@ml-inference`) is executed. This field is removed during the ingestion process.
 * The {{infer}} processor analyzes the `message` field on the document using the `my-positivity-model-id` trained model. The {{infer}} output is stored in the `ml.inference.positivity_prediction` field.
 * The resulting enriched document is then indexed into the `my-index-0001` index.
@@ -112,7 +112,7 @@ These pipelines can also be viewed, edited, and deleted in Kibana from the **Ing
 
 You can verify the expected structure of the {{infer}} output before indexing any documents while creating the {{ml}} {{infer}} pipeline under the **Test** tab. Provide a sample document, click **Simulate**, and look for the `ml.inference` object in the results.
 
-To ensure the ML {{infer}} pipeline will be run when ingesting documents, you must make sure the documents you are ingesting have a field named `_run_ml_inference` that is set to `true` and you must set the pipeline to `{{index_name}}`. For content crawler and Elastic Web Crawler indices, this will happen automatically if you’ve configured the settings appropriately for the pipeline name `{{index_name}}`. To manage these settings:
+To ensure the ML {{infer}} pipeline will be run when ingesting documents, you must make sure the documents you are ingesting have a field named `_run_ml_inference` that is set to `true` and you must set the pipeline to `{{index_name}}`. For content crawler and Elastic web crawler indices, this will happen automatically if you’ve configured the settings appropriately for the pipeline name `{{index_name}}`. To manage these settings:
 
 1. Go to **Search** → **Content** → **Indices** → **<your index>** → **Pipelines**.
 2. Click on the **Settings** link in the **Ingest Pipelines** card for the `{{index_name}}` pipeline.
