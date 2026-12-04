@@ -466,7 +466,7 @@ subs:
   tsdses: "time series data streams"
   tsds-cap: "Time series data stream"
   tsds-init: "TSDS"
-  mcp-service: "Elastic Global MCP Service"
+  mcp-service: "Elastic MCP Service"
   mcp-service-url:   "MCP_SERVICE_URL"
   mcp-service-mcp-url: "MCP_SERVICE_MCP_URL"
 release_notes:
