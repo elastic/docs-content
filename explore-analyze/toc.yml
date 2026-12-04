@@ -698,6 +698,8 @@ toc:
                       - file: workflows/steps/detection-rules.md
                       - file: workflows/steps/alert-triage.md
                       - file: workflows/steps/attack-triage.md
+                      - file: workflows/steps/exceptions.md
+                      - file: workflows/steps/notes.md
                   - file: workflows/steps/streams.md
                   - file: workflows/steps/external-systems-apps.md
               - file: workflows/steps/flow-control-steps.md

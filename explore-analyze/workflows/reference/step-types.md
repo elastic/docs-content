@@ -98,12 +98,18 @@ Every step type available for Elastic Workflows, ordered alphabetically. Use thi
 | [`parallel`](/explore-analyze/workflows/steps/parallel.md) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` | Flow control | Run branches concurrently and collect a per-branch result. |
 | [`security.assignAlert`](/explore-analyze/workflows/steps/alert-triage.md#security-assignalert) | Security | Assign or unassign users on one or more alerts. |
 | [`security.assignAttack`](/explore-analyze/workflows/steps/attack-triage.md#security-assignattack) | Security | Assign or unassign users on one or more attacks. |
+| [`security.createExceptionListItem`](/explore-analyze/workflows/steps/exceptions.md#security-createexceptionlistitem) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` | Security | Add an exception item to an existing exception list. |
+| [`security.createNote`](/explore-analyze/workflows/steps/notes.md#security-createnote) {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` | Security | Create a note on an alert, attack, or document. |
+| [`security.createRuleException`](/explore-analyze/workflows/steps/exceptions.md#security-createruleexception) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` | Security | Add an exception to one detection rule. |
+| [`security.deleteNote`](/explore-analyze/workflows/steps/notes.md#security-deletenote) {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` | Security | Delete one or more notes. |
 | [`security.disableRule`](/explore-analyze/workflows/steps/detection-rules.md#security-disablerule) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Security | Disable one or more detection rules by rule-ID list or KQL query, with partial-failure reporting. |
 | [`security.enableRule`](/explore-analyze/workflows/steps/detection-rules.md#security-enablerule) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Security | Enable one or more detection rules by rule-ID list or KQL query, with partial-failure reporting. |
+| [`security.getNotes`](/explore-analyze/workflows/steps/notes.md#security-getnotes) {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` | Security | Get every note on an alert, attack, or other document. |
 | [`security.setAlertStatus`](/explore-analyze/workflows/steps/alert-triage.md#security-setalertstatus) | Security | Set alert status: `open`, `acknowledged`, or `closed`. |
 | [`security.setAlertTags`](/explore-analyze/workflows/steps/alert-triage.md#security-setalerttags) | Security | Add or remove tags on one or more alerts. |
 | [`security.setAttackStatus`](/explore-analyze/workflows/steps/attack-triage.md#security-setattackstatus) | Security | Set attack status: `open`, `acknowledged`, or `closed`. |
 | [`security.setAttackTags`](/explore-analyze/workflows/steps/attack-triage.md#security-setattacktags) | Security | Add or remove tags on one or more attacks. |
+| [`security.updateNote`](/explore-analyze/workflows/steps/notes.md#security-updatenote) {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` | Security | Replace the text of an existing note on an alert, attack, or document. |
 | [`switch`](/explore-analyze/workflows/steps/switch.md) | Flow control | Multi-way dispatch. |
 | [`wait`](/explore-analyze/workflows/steps/wait.md) | Flow control | Pause for a fixed duration. |
 | [`waitForApproval`](/explore-analyze/workflows/steps/wait-for-approval.md) {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` | Flow control | Pause for approve/reject (human-in-the-loop). |
