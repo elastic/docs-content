@@ -641,6 +641,10 @@ toc:
           - file: cases/create-case-field-library.md
           - file: cases/create-case-templates.md
           - file: cases/edit-case-templates.md
+          - file: cases/set-custom-case-field-values.md
+            children:
+              - file: cases/custom-case-field-workflow-steps.md
+              - file: cases/troubleshoot-custom-case-fields.md
           - file: cases/yaml-template-schema-reference.md
       - file: cases/case-analytics.md
         children:
