@@ -30,7 +30,22 @@ Use the date picker to adjust the time range for your results. You can use the *
 
 When you view your {{ml}} results, each bucket has an anomaly score. This score is a statistically aggregated and normalized view of the combined anomalousness of all the record results in the bucket.
 
-The {{ml}} analytics enhance the anomaly score for each bucket by considering contiguous buckets. This extra *multi-bucket analysis* effectively uses a sliding window to evaluate the events in each bucket relative to the larger context of recent events. When you review your {{ml}} results, there is a `multi_bucket_impact` property that indicates how strongly the final anomaly score is influenced by multi-bucket analysis. In {{kib}}, anomalies with medium or high multi-bucket impact are depicted in the **Anomaly Explorer** and the **Single Metric Viewer** with a cross symbol instead of a dot. For example:
+$$$ml-ad-severity$$$
+In {{kib}}, each anomaly score falls into a severity. The severity sets the color of the anomaly in the **Anomaly Explorer** and the **Single Metric Viewer**, and you can filter the **Anomalies** table by it.
+
+| Anomaly score | Severity |
+| --- | --- |
+| 75 to 100 | Critical |
+| 50 to 75 | Major |
+| 25 to 50 | Minor |
+| 3 to 25 | Warning |
+| 0 to 3 | {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` Low |
+
+Each range includes its lower bound. For example, a score of exactly 50 is major.
+
+{applies_to}`stack: ga 9.0` Warning covers scores from 0 to 25, and there's no low severity.
+
+The {{ml}} analytics enhance the anomaly score for each bucket by considering contiguous buckets. This extra *multi-bucket analysis* effectively uses a sliding window to evaluate the events in each bucket relative to the larger context of recent events. When you review your {{ml}} results, there is a `multi_bucket_impact` property that indicates how strongly the final anomaly score is influenced by multi-bucket analysis. When the multi-bucket impact of an anomaly clearly outweighs its single bucket impact, {{kib}} shows the anomaly in the **Anomaly Explorer** and the **Single Metric Viewer** with a cross instead of a dot. For example:
 
 :::{image} /explore-analyze/images/machine-learning-multibucketanalysis.jpg
 :alt: Examples of anomalies with multi-bucket impact in {{kib}}
@@ -59,7 +74,7 @@ Bucket results provide the top level, overall view of the {{anomaly-job}} and ar
 
 The influencer results show which entities were anomalous and when. One influencer result is written per bucket for each influencer that affects the anomalousness of the bucket. The {{ml}} analytics determine the impact of an influencer by performing a series of experiments that remove all data points with a specific influencer value and check whether the bucket is still anomalous. That means that only influencers with statistically significant impact on the anomaly are reported in the results. For jobs with more than one detector, influencer scores provide a powerful view of the most anomalous entities.
 
-For example, the `high_sum_total_sales` {{anomaly-job}} for the eCommerce orders sample data uses `customer_full_name.keyword` and `category.keyword` as influencers. You can examine the influencer results with the [get influencers API]({{es-apis}}operation/operation-ml-get-influencers). Alternatively, you can use the **Anomaly Explorer** in {{kib}}:
+For example, the `high_sum_total_sales` {{anomaly-job}} for the eCommerce orders sample data uses `customer_full_name.keyword` and `category.keyword` as influencers. On {{stack}} deployments, you can examine the influencer results with the [get influencers API]({{es-apis}}operation/operation-ml-get-influencers). In {{kib}}, use the **Anomaly Explorer**:
 
 :::{image} /explore-analyze/images/machine-learning-influencers.png
 :alt: Influencers in the {{kib}} Anomaly Explorer
@@ -80,7 +95,11 @@ stack: ga 9.6+
 serverless: ga
 ```
 
-You can also query bucket, record, and influencer results with {{esql}}, using the `.ml-anomalies` [reserved view](elasticsearch://reference/query-languages/esql/esql-views.md#esql-views-reserved). You can run the query anywhere you use {{esql}}, such as [Discover](/explore-analyze/discover/use-esql.md), [{{dev-tools-app}}](/explore-analyze/query-filter/tools/console.md), or the [{{esql}} REST API](elasticsearch://reference/query-languages/esql/esql-rest.md). The following examples show how to query this view.
+You can also query bucket, record, and influencer results with {{esql}}, using the `.ml-anomalies` [reserved view](elasticsearch://reference/query-languages/esql/esql-views.md#esql-views-reserved). You can run the query anywhere you use {{esql}}, such as [Discover](/explore-analyze/discover/use-esql.md), [{{dev-tools-app}}](/explore-analyze/query-filter/tools/console.md), or the [{{esql}} REST API](elasticsearch://reference/query-languages/esql/esql-rest.md).
+
+To query the view, you need the `read` index privilege on `.ml-anomalies*`, a pattern that covers both the view and the results indices behind it. On {{stack}} deployments, the [built-in](elasticsearch://reference/elasticsearch/roles.md) `machine_learning_user` and `machine_learning_admin` roles include this privilege. If you don't have it, or if no {{anomaly-job}} exists yet in the cluster or project, the query fails with an `Unknown index [.ml-anomalies]` error.
+
+The following examples show how to query this view.
 
 Get the maximum record score for each 10-minute interval for one job. Replace `response_code_rates` with the ID of your job:
 

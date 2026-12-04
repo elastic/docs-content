@@ -120,7 +120,7 @@ Depending on the capacity of your machine, you might need to wait a few seconds 
 :screenshot:
 :::
 
-The {{ml-features}} analyze the input stream of data, model its behavior, and perform analysis based on the detectors in each job. When an event occurs outside of the model, that event is identified as an anomaly. You can immediately see that all three jobs have found anomalies, which are indicated by red blocks in the swim lanes for each job. Swim lane colors map to the anomaly score: blue indicates low, yellow indicates medium, and red indicates high severity, with different shades representing varying levels within each category.
+The {{ml-features}} analyze the input stream of data, model its behavior, and perform analysis based on the detectors in each job. When an event occurs outside of the model, that event is identified as an anomaly. You can immediately see that all three jobs have found anomalies, which are indicated by red blocks in the swim lanes for each job. Swim lane colors map to the [severity of the anomaly score](/explore-analyze/machine-learning/anomaly-detection/ml-ad-view-results.md#ml-ad-severity), from blue for the lowest scores to red for critical anomalies.
 
 There are two tools for examining the results from {{anomaly-jobs}} in {{kib}}: the **Anomaly Explorer** and the **Single Metric Viewer**. You can switch between these tools by clicking the icons in the top left corner. You can also edit the job selection to examine a different subset of {{anomaly-jobs}}.
 
@@ -171,7 +171,7 @@ In the **Actions** column, there are additional options, such as **Raw data** wh
 ::::{include} _snippets/ml-ad-cps-results-links.md
 ::::
 
-By default, the table contains all anomalies that have a severity of "warning" or higher in the selected section of the timeline. If you are only interested in critical anomalies, for example, you can change the severity threshold for this table.
+By default, the table contains anomalies of every severity in the selected section of the timeline. If you are only interested in critical anomalies, for example, you can change the severity threshold for this table.
 
 The **Anomaly explanation** section gives you further insights about each anomaly, such as its type and impact, to make it easier to interpret the job results.
 
