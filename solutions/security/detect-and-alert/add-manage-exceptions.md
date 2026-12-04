@@ -70,7 +70,7 @@ You can add exceptions from several places in the UI:
     :screenshot:
     :::
 
-* **Alerts table**: Find **Alerts** in the navigation menu, go to the alert, click the **More Actions** menu {icon}`boxes_horizontal`, and select **Add rule exception**.
+* **Alerts table**: Find **Alerts** in the navigation menu, go to the alert, click the **More actions** menu ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version), and select **Add rule exception**.
 * **Alert details flyout**: Click **View details** on an alert, then click **Take action** → **Add rule exception**.
 * **Shared Exception Lists page**: Find **Shared exception lists** in the navigation menu, click **Create shared exception list** → **Create exception item**.
 
@@ -145,7 +145,7 @@ After selecting one of the entry points above, the **Add rule exception** flyout
 9. Click **Add rule exception**.
 
 ::::{important}
-Rule exceptions are case-sensitive. Any character entered as an uppercase or lowercase letter will be treated as such. If you don't want a field evaluated as case-sensitive, some ECS fields have a `.caseless` version that you can use.
+Rule exceptions are case-sensitive. Any character entered as an uppercase or lowercase letter will be treated as such. If you don't want a field evaluated as case-sensitive, some ECS fields have a `.caseless` version that you can use. For example, {{elastic-defend}} data has `process.executable.caseless`, `process.name.caseless`, `process.command_line.caseless`, and the same fields under `process.parent`, such as `process.parent.executable.caseless`.
 ::::
 
 ::::{important}
@@ -189,7 +189,7 @@ In later versions, {{elastic-endpoint}} exceptions are managed from the **Artifa
 You can add Endpoint exceptions from the following places:
 
 * **Rule details page**: Find **{{siem-rules-ui}}** in the navigation menu, select an [endpoint protection rule](../manage-elastic-defend/endpoint-protection-rules.md), scroll to the **Endpoint exceptions** tab, and click **Add endpoint exception**.
-* **Alerts table**: Find **Alerts** in the navigation menu, go to an {{elastic-endpoint}} alert, click the **More actions** menu {icon}`boxes_horizontal`, and select **Add Endpoint exception**.
+* **Alerts table**: Find **Alerts** in the navigation menu, go to an {{elastic-endpoint}} alert, click the **More actions** menu {icon}`boxes_horizontal`, and select **Add Endpoint exception**. The flyout starts with conditions taken from the alert, which you can edit or remove. For a malicious behavior alert, the first condition is `rule.id`, the ID of the {{elastic-endpoint}} behavior rule that detected the activity.
 * **Shared Exception Lists page**: Find **Shared exception lists** in the navigation menu, expand the **Endpoint Security Exception List** (or click its name), and click **Add endpoint exception**.
 
     ::::{note}
