@@ -194,7 +194,7 @@ When `lenient` is `false`, invalid synonym rules cause errors: analyzer changes 
 
 ## Step 3: Create an index with your synonym analyzer [synonyms-apply-synonyms]
 
-The following example uses the recommended [search-time approach](#synonyms-index-search-time). It configures `synonyms_analyzer` as the search analyzer for `title` and references `my-synonym-set`, which you created [in step 1](#synonyms-store-synonyms).
+The following example uses the recommended [search-time approach](#synonyms-index-search-time). It configures `synonyms_analyzer` as the search analyzer for `title` and references `my-synonym-set`, which you created [in an earlier step](#synonyms-store-synonyms).
 
 The analyzer combines the `standard` tokenizer, which splits text into tokens, with token filters that process those tokens in order. The `lowercase` filter converts tokens to lowercase before `synonyms_filter` applies the synonym rules.
 
