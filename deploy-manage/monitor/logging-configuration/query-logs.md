@@ -359,7 +359,6 @@ These fields are specific to query logging and common for all query languages.
 - `elasticsearch.querylog.resources.load_ns`: The total time that the query ran in search thread pools, added up across all nodes and shards, in nanoseconds. {applies_to}`stack: ga 9.7`
 - `elasticsearch.querylog.resources.cpu_ns`: The part of the load time that the query's threads spent on CPU, in nanoseconds. {applies_to}`stack: ga 9.7`
 - `elasticsearch.querylog.resources.wait_ns`: The time that the query waited before it could run, in nanoseconds. {applies_to}`stack: ga 9.7`
-- ```
 
 #### Cross-cluster query fields
 
