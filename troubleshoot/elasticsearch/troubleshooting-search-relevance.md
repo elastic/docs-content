@@ -203,7 +203,7 @@ Refer to [Test an analyzer](../../manage-data/data-store/text-analysis/test-an-a
 
 Synonyms are usually applied at search time, which is the recommended approach because you can update synonym sets without reindexing. Synonym sets managed through the synonyms API or {{kib}} work only in search analyzers. Index-time synonyms are also supported with the `synonym` filter (not `synonym_graph`), but changing them requires a reindex.
 
-In {{serverless-short}}, you can use index-time synonyms only with [inline synonym rules](elasticsearch://reference/text-analysis/analysis-synonym-tokenfilter.md#inline-synonym-rules). File-based rules are unavailable.
+In {{serverless-short}}, you can use index-time synonyms only with [inline synonym rules](elasticsearch://reference/text-analysis/analysis-synonym-tokenfilter.md#inline-synonym-rules), and changing them requires a reindex. File-based rules are unavailable.
 
 If synonyms aren't matching, check the following. These checks are independent, so start with whichever fits your situation:
 

@@ -71,7 +71,7 @@ Synonym sets created through the API or the {{kib}} UI can only be used at searc
 
 $$$synonyms-store-synonyms-api$$$
 
-Use the synonyms API for [{{stack}}](https://www.elastic.co/docs/api/elasticsearch/group/endpoint-synonyms) or [{{serverless-short}}](https://www.elastic.co/docs/api/elasticsearch-serverless/group/endpoint-synonyms) to create and update managed synonym sets.
+Use the synonyms API for [{{stack}}]({{es-apis}}group/endpoint-synonyms) or [{{serverless-short}}]({{es-serverless-apis}}group/endpoint-synonyms) to create and update managed synonym sets.
 The following example creates a synonym set named `my-synonym-set`. Later steps on this page use this set.
 
 ```console
