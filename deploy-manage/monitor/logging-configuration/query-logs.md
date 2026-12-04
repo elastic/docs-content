@@ -387,7 +387,7 @@ Each query language may also include its own fields, prefixed with `elasticsearc
 - `elasticsearch.querylog.esql.data_sources`: Array containing the list of [federated data sources](elasticsearch://reference/query-languages/esql/esql-data-federation-sources.md) used in the query. {applies_to}`stack: ga 9.7`
 - `elasticsearch.querylog.esql.datasets`: Array containing the list of [federated datasets](elasticsearch://reference/query-languages/esql/esql-data-federation-datasets.md) used in the query. {applies_to}`stack: ga 9.7`
 - `elasticsearch.querylog.esql.views`: Array containing the list of [views](elasticsearch://reference/query-languages/esql/esql-views.md) used in the query. {applies_to}`stack: ga 9.7`
-- `elasticsearch.querylog.esql.view_settings`: [View settings](elasticsearch://reference/query-languages/esql/esql-views.md#query-settings) used for the query, if any were provided with [`SET` command](elasticsearch://reference/query-languages/esql/directives/set.md). {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.esql.view_settings`: The [view settings](elasticsearch://reference/query-languages/esql/esql-views.md#query-settings) used for the query, if any were provided with the [`SET` command](elasticsearch://reference/query-languages/esql/directives/set.md). {applies_to}`stack: ga 9.7`
 - `elasticsearch.querylog.esql.time_range_filter.from`, `elasticsearch.querylog.esql.time_range_filter.to`: If the query contains time range filter, this records beginning and end of the time inteval, as date value. {applies_to}`stack: ga 9.7`
 
 ## Related pages 
