@@ -349,12 +349,16 @@ These fields are specific to query logging and common for all query languages.
 - `elasticsearch.querylog.indices`: Array containing the indices that were requested. These may not be fully resolved. May contain wildcards and index expressions, and it is not guaranteed these resolve to any specific index or exist at all. Support limitations:
   - Not supported for `sql` queries.
   - `esql` queries support: {applies_to}`stack: ga 9.5`
-- `elasticsearch.querylog.params`: Query parameters, if [parameterized query](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-params) was used. Only supported for `sql` and `esql`. Positional parameters are reported under the field name `?`. {applies_to}`stack: ga 9.5`
-- `elasticsearch.querylog.result_count`: The number of results actually returned in the response.
 - `elasticsearch.querylog.is_system`: If system index logging is enabled, indicates whether the request was performed only on system indices.
+- `elasticsearch.querylog.params`: Query parameters, if [parameterized query](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-params) was used. Only supported for `sql` and `esql`. Positional parameters are reported under the field name `?`. {applies_to}`stack: ga 9.5`
+- `elasticsearch.querylog.settings`: Settings applied to the query. {applies_to}`stack: ga 9.6`
+- `elasticsearch.querylog.filter`: The query [filter](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-filtering), if the query used one. Supported for `esql`, `sql` and `eql`. {applies_to}`stack: ga 9.5`
+- `elasticsearch.querylog.result_count`: The number of results actually returned in the response.
 - `elasticsearch.querylog.has_aggregations`: For a `dsl` search result, this boolean flag specifies whether the result has a non-empty aggregations section.
 - `elasticsearch.querylog.shards.successful`, `elasticsearch.querylog.shards.skipped`, `elasticsearch.querylog.shards.failed`: How many shards were successful, skipped, and failed during the query execution.
-- `elasticsearch.querylog.filter`: Query [filter](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-filtering), if the query used one. Supported for `esql`, `sql` and `eql`. {applies_to}`stack: ga 9.5`
+- `elasticsearch.querylog.resources.load_ns`: Search load of the query, in nanoseconds. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.resources.cpu_ns`: CPU time of the query, in nanoseconds. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.resources.wait_ns`: Wait time of the query, in nanoseconds. {applies_to}`stack: ga 9.7`
 
 #### Cross-cluster query fields
 
@@ -380,6 +384,11 @@ Each query language may also include its own fields, prefixed with `elasticsearc
 ### Fields specific to {{esql}}
 
 - `elasticsearch.querylog.esql.profile.*.took`: {{esql}} query profiling metrics, in nanoseconds
+- `elasticsearch.querylog.esql.data_sources`: Array containing the list of [federated data sources](elasticsearch://reference/query-languages/esql/esql-data-federation-sources.md) used in the query. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.esql.datasets`: Array containing the list of [federated datasets](elasticsearch://reference/query-languages/esql/esql-data-federation-datasets.md) used in the query. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.esql.views`: Array containing the list of [views](elasticsearch://reference/query-languages/esql/esql-views.md) used in the query. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.esql.view_settings`: [View settings](elasticsearch://reference/query-languages/esql/esql-views.md#query-settings) used for the query, if any were provided with [`SET` command](elasticsearch://reference/query-languages/esql/directives/set.md). {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.esql.time_range_filter.from`, `elasticsearch.querylog.esql.time_range_filter.to`: If the query contains time range filter, this records beginning and end of the time inteval, as date value. {applies_to}`stack: ga 9.7`
 
 ## Related pages 
 
