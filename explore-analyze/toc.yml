@@ -85,6 +85,7 @@ toc:
               - file: machine-learning/anomaly-detection/mapping-anomalies.md
               - file: machine-learning/anomaly-detection/ml-configuring-url.md
               - file: machine-learning/anomaly-detection/ml-jobs-from-lens.md
+              - file: machine-learning/anomaly-detection/ml-jobs-from-agent-builder.md
           - file: machine-learning/anomaly-detection/ml-ad-resources.md
             children:
               - file: machine-learning/anomaly-detection/ml-limitations.md
@@ -293,6 +294,10 @@ toc:
       - file: ai-features/manage-access-to-ai-assistant.md
       - file: ai-features/agent-skills.md
       - file: ai-features/claude-plugin.md
+      - file: ai-features/agent-plugins.md
+        children:
+          - file: ai-features/agent-plugins/claude-plugin.md
+          - file: ai-features/agent-plugins/cursor-plugin.md
       - hidden: ai-features/elastic-mcp-service.md
         children:
           - hidden: ai-features/connect-elastic-mcp-service.md
@@ -341,6 +346,7 @@ toc:
           - file: discover/work-with-tabs.md
           - file: discover/save-open-search.md
           - file: discover/export-discover-session.md
+          - file: discover/manage-sessions-programmatically.md
           - file: discover/use-sessions-in-dashboards.md
           - file: discover/copy-and-share-documents.md
           - file: discover/background-search.md
@@ -538,6 +544,7 @@ toc:
                 children:
                   - file: alerting/esql/alerts/triage-alert-episodes.md
                   - file: alerting/esql/alerts/investigate-alert-episodes.md
+              - file: alerting/esql/alerts/receive-external-alerts.md
               - file: alerting/esql/alerts/query-alerts-and-signals-in-discover.md
               - file: alerting/esql/alerts/query-signals.md
               - file: alerting/esql/alerts/field-reference.md
@@ -726,7 +733,9 @@ toc:
           - file: workflows/authoring-techniques/use-yaml-editor.md
           - file: workflows/authoring-techniques/anatomy.md
           - file: workflows/authoring-techniques/settings.md
+          - file: workflows/authoring-techniques/run-workflow-as-service-account.md
           - file: workflows/authoring-techniques/choose-the-right-step.md
+          - file: workflows/authoring-techniques/add-conditions-to-workflows.md
           - file: workflows/authoring-techniques/pass-data-handle-errors.md
           - file: workflows/authoring-techniques/compose-workflows.md
           - file: workflows/authoring-techniques/human-in-the-loop.md
