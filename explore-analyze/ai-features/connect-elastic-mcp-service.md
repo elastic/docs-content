@@ -125,15 +125,14 @@ For ChatGPT, Gemini Enterprise, or Amazon Bedrock AgentCore, refer to [Hosts tha
 
 :::::{step} Authenticate in the browser
 
-Complete sign-in in the host. The host opens a browser so you can sign in to Elastic and approve the connection.
+Complete sign-in in the host.
+The host opens a browser so you can sign in to Elastic and approve the connection.
+If sign-in doesn't start on its own, open the host's MCP settings and authenticate there.
 
 After you sign in, the **Connect and authorize** page names your {{ecloud}} organization and the access the host will have, based on your current roles. Review it, then select **Authorize**.
 
-If you're unsure what those roles allow, refer to [User roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md). For how organizations work, refer to [Cloud organization users](/deploy-manage/users-roles/cloud-organization.md).
-
-Until you finish that sign-in, the host might show that the server needs authentication.
-
-If sign-in doesn't start on its own, open the host's MCP settings and authenticate there.
+If you're unsure what those roles allow, refer to [User roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md).
+For how organizations work, refer to [Cloud organization users](/deploy-manage/users-roles/cloud-organization.md).
 :::::
 
 :::::{step} Ask a sample question
