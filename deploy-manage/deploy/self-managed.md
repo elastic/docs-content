@@ -96,7 +96,7 @@ Monitor the performance of your Elastic environment, administer your license, se
 * [](/deploy-manage/maintenance/start-stop-services.md): Learn how to isolate or deactivate parts of your Elastic environment to perform maintenance, or restart parts of Elastic.
 * [](/deploy-manage/maintenance/add-and-remove-elasticsearch-nodes.md): Learn how to add nodes to a cluster or remove them from a cluster to change the size and capacity of {{es}}.
 
-### Connect to {{ecloud}} features
+### Connect your cluster to {{ecloud}} for additional features
 
 Some Elastic features, such as [AutoOps](/deploy-manage/monitor/autoops.md) and [Elastic {{infer-cap}} Service](/explore-analyze/elastic-inference/eis.md), are available to self-managed clusters through Cloud Connect. Elastic runs these features on {{ecloud}}, and your cluster connects to them while it stays on your own infrastructure.
 

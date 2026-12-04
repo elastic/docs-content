@@ -250,13 +250,13 @@ $$$glossary-elastic-agent$$$ {{agent}}
 :   A single, unified way to add monitoring for logs, metrics, and other types of data to a host. It can also protect hosts from security threats, query data from operating systems, forward data from remote services or hardware, and more. See [{{agent}} overview](/reference/fleet/index.md).
 
 $$$glossary-elastic-cloud$$$ {{ecloud}}
-:   Elastic's managed cloud service, at [cloud.elastic.co](https://cloud.elastic.co). {{ecloud}} hosts [{{ech}}](#glossary-ech) deployments and [{{serverless-full}}](#glossary-serverless) projects, and runs [Cloud Connect](/deploy-manage/cloud-connect.md) services, such as AutoOps and the Elastic {{infer-cap}} Service, for clusters on your own infrastructure. These resources belong to an [organization](/deploy-manage/cloud-organization.md). You manage your resources and organization settings, such as users, authentication, and billing, from the {{ecloud}} [Console](#glossary-console). To learn more, go to [](/deploy-manage/deploy/elastic-cloud.md).
+:   Elastic's managed cloud service, at [cloud.elastic.co](https://cloud.elastic.co). {{ecloud}} hosts [{{ech}}](#glossary-ech) deployments and [{{serverless-full}}](#glossary-serverless) projects. These resources belong to an [organization](/deploy-manage/cloud-organization.md). You manage your resources and organization settings, such as users, authentication, and billing, from the {{ecloud}} [Console](#glossary-console). Clusters on your own infrastructure can also use {{ecloud}} features, such as AutoOps and the Elastic {{infer-cap}} Service, through [Cloud Connect](/deploy-manage/cloud-connect.md). To learn more, go to [](/deploy-manage/deploy/elastic-cloud.md).
 
 $$$glossary-ece$$$ {{ece}} (ECE)
 :   The official enterprise offering to host and manage the {{stack}} yourself at scale. Can be installed on a public cloud platform, such as AWS, GCP or Microsoft Azure, on your own private cloud, or on bare metal.
 
 $$$glossary-ech$$$ {{ech}} (ECH)
-:   A deployment type that runs the [{{stack}}](#glossary-elastic-stack) as hosted deployments, in the cloud provider and region of your choice. You create and manage {{ech}} deployments from [{{ecloud}}](#glossary-elastic-cloud). Formerly known as [Elasticsearch Service](#glossary-elasticsearch-service). To learn more, go to [](/deploy-manage/deploy/elastic-cloud/cloud-hosted.md).
+:   A deployment type that runs the [{{stack}}](#glossary-elastic-stack) as hosted deployments, in the cloud provider and region of your choice. You create and manage {{ech}} deployments from [{{ecloud}}](#glossary-elastic-cloud), with operational responsibility [shared with Elastic](https://www.elastic.co/cloud/shared-responsibility). Formerly known as [Elasticsearch Service](#glossary-elasticsearch-service). To learn more, go to [](/deploy-manage/deploy/elastic-cloud/cloud-hosted.md).
 
 $$$glossary-eck$$$ {{eck}} (ECK)
 :   Built on the Kubernetes Operator pattern, ECK extends the basic Kubernetes orchestration capabilities to support the setup and management of Elastic products and solutions on Kubernetes.
@@ -642,6 +642,8 @@ $$$glossary-primary-shard$$$ primary shard
 
 $$$glossary-project$$$ project
 :   In [{{serverless-full}}](#glossary-serverless), the unit that you create to run Elastic for a use case. Each project has a project type, such as {{es}}, {{vectordb}}, {{observability}}, or Security, and Elastic manages its infrastructure. A project is the {{serverless-short}} equivalent of a [deployment](#glossary-deployment). To learn more, go to [](/deploy-manage/deploy/elastic-cloud/serverless.md).
+   
+    In {{observability}}, a project can also refer to a [Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md), which is a set of monitors that you define as code and deploy with a command line tool.
 
 $$$glossary-project-tag$$$ project tag
 :   A key-value pair that you use as metadata for an {{serverless-full}} project. You can use project tags to categorize and organize projects, and to filter lists of projects. If [{{cps}}](/reference/glossary/index.md#glossary-cps) is enabled, you can also use project tags to [route searches to specific projects](/explore-analyze/cross-project-search/cross-project-search-tags.md). See [Project tags](/deploy-manage/deploy/elastic-cloud/project-settings.md#project-tags). _For tags on {{kib}} saved objects, see [tag](/reference/glossary/index.md#glossary-tag)._
