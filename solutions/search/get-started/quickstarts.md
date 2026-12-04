@@ -3499,5 +3499,5 @@ curl -X POST "$ES_URL/_query" \
 
 ## Next steps [vector-full-text-search-next-steps]
 
-- [](/solutions/search/ingest-for-search.md): Compare ways to get your content into {{es}} for search, including clients, crawlers, and connectors.
+- [](/solutions/search/ingest-for-search.md): Compare ways to get your content into {{es}} for search, including clients, web crawlers, and content crawlers.
 - [](/solutions/search/search-approaches.md): Compare search techniques in {{es}}, including full-text, semantic, vector, and hybrid search, and choose one for your use case.

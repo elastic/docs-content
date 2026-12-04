@@ -1,6 +1,6 @@
 ---
 navigation_title: "LangChain"
-description: Wrap the Context Engine APIs as LangChain tools, so a LangChain agent can retrieve Knowledge Indicators from your AI Indices.
+description: Wrap the Context Engine APIs as LangChain tools, so a LangChain agent can retrieve knowledge documents from your AI Indices.
 type: how-to
 applies_to:
   stack: experimental 9.6
@@ -14,7 +14,7 @@ products:
 :::{include} _snippets/hidden-docs-notice.md
 :::
 
-Use {{context-engine}} with LangChain to give an agent access to context distilled from your organization's data. By retrieving relevant [Knowledge Indicators (KIs)](concepts.md#knowledge-indicators) from an [AI index](concepts.md#ai-indices) instead of repeatedly discovering and interpreting source data, the agent can complete tasks faster and use fewer model tokens.
+Use {{context-engine}} with LangChain to give an agent access to context distilled from your organization's data. By retrieving relevant [knowledge documents](concepts.md#knowledge-documents) from an [AI index](concepts.md#ai-indices) instead of repeatedly discovering and interpreting source data, the agent can complete tasks faster and use fewer model tokens.
 
 Wrap the {{context-engine}} list, describe, and query API operations as read-only LangChain tools, then provide them to the agent. The examples on this page use Python, but the same approach works in [LangChain.js](https://reference.langchain.com/javascript/langchain).
 
@@ -26,7 +26,7 @@ Before you begin, make sure you have:
 
 * An {{stack}} deployment with an Enterprise license, or an {{serverless-full}} project.
 * The `contextEngine:enabled` advanced setting turned on in the space you want to query. This setting is per space, and the APIs return `404` in any space where it's off.
-* At least one AI Index containing Knowledge Indicators (KIs). See [Create an AI Index](quickstart.md#context-engine-create-ai-index) if you don't have one yet.
+* At least one AI Index containing knowledge documents. See [Create an AI Index](quickstart.md#context-engine-create-ai-index) if you don't have one yet.
 * An API key whose privileges cover both Kibana and Elasticsearch. [Step 1](#step-1-create-credentials) walks through this.
 * Python 3.10 or later, with `langchain` installed. The skill option in [Step 3](#step-3-create-the-agent) adds `deepagents`, which needs 3.11 or later.
 
@@ -111,7 +111,7 @@ def list_ai_indices() -> list[dict]:
 @tool
 def describe_ai_index(ai_index_id: str) -> str:
     """Describe one AI Index: the ES|QL target to put after FROM, every field it exposes
-    and which are semantic, the knowledge indicator types and tags it holds, and example
+    and which are semantic, the knowledge document types and tags it holds, and example
     queries. Always call this before writing a query against an index."""
     response = client.get(f"/ai_index/{ai_index_id}/_describe")
     response.raise_for_status()
@@ -175,7 +175,7 @@ To answer a question from that knowledge:
 
 Never guess an index ID, an ES|QL target, or a field name — the describe output gives you
 all three. The server applies the space and permissions condition, so never add one to a query.
-Answer from the rows you get back and cite the Knowledge Indicator titles.
+Answer from the rows you get back and cite the knowledge document titles.
 """
 
 def main() -> None:
@@ -204,7 +204,7 @@ The following `SKILL.md` covers the retrieval flow for the tools from [Step 2](#
 ```markdown
 ---
 name: context-engine-retrieval
-description: Retrieve Knowledge Indicators from Elastic Context Engine AI Indices. Use when a question is likely answered by recurring internal knowledge, such as policies, runbooks, or past investigation findings.
+description: Retrieve knowledge documents from Elastic Context Engine AI Indices. Use when a question is likely answered by recurring internal knowledge, such as policies, runbooks, or past investigation findings.
 ---
 
 # Retrieve context from Elastic Context Engine
@@ -224,7 +224,7 @@ Elastic Context Engine knowledge is available through three tools: `list_ai_indi
 - Use the `FROM` target from the describe output verbatim.
 - Pass user input as named parameters rather than writing it into the query string.
 - The server applies the space and permissions condition, so never add one to a query.
-- Answer from the rows you get back and cite the Knowledge Indicator titles.
+- Answer from the rows you get back and cite the knowledge document titles.
 ```
 
 Create the agent with the skills middleware instead of a system prompt. Skills come from the `deepagents` package, which needs Python 3.11 or later.
@@ -272,7 +272,7 @@ The annotations explain the following details:
 
 ## Step 4: Ask a question
 
-Invoke the agent with a question that the Knowledge Indicators in your AI Index can answer. The following question is an example.
+Invoke the agent with a question that the knowledge documents in your AI Index can answer. The following question is an example.
 
 ::::{tab-set}
 :group: ce-instructions
@@ -328,7 +328,7 @@ A successful run shows the agent working through the retrieval flow in order. Ch
 * It called the list tool and got back at least one AI Index.
 * It called the describe tool on the index it selected.
 * Its query used the target and field names returned by `describe`, not invented ones.
-* The answer draws on Knowledge Indicator content, and names the indicators it used.
+* The answer draws on knowledge document content, and names the indicators it used.
 
 If the agent answers without calling the tools, or queries a target that describe never returned, the instructions aren't reaching it. Check that the system message is attached, or that the skill loaded, before looking at privileges. To see the calls it made, inspect `result["messages"]` rather than only the final entry.
 
@@ -365,7 +365,7 @@ To answer a question from that knowledge:
 
 Never guess an index ID, an ES|QL target, or a field name — the describe output gives you
 all three. The server applies the space and permissions condition, so never add one to a query.
-Answer from the rows you get back and cite the Knowledge Indicator titles.
+Answer from the rows you get back and cite the knowledge document titles.
 """
 
 _kibana = os.environ["KIBANA_URL"].rstrip("/")
@@ -403,7 +403,7 @@ def list_ai_indices() -> list[dict]:
 @tool
 def describe_ai_index(ai_index_id: str) -> str:
     """Describe one AI Index: the ES|QL target to put after FROM, every field it exposes
-    and which are semantic, the knowledge indicator types and tags it holds, and example
+    and which are semantic, the knowledge document types and tags it holds, and example
     queries. Always call this before writing a query against an index."""
     response = client.get(f"/ai_index/{ai_index_id}/_describe")
     response.raise_for_status()
@@ -502,7 +502,7 @@ def list_ai_indices() -> list[dict]:
 @tool
 def describe_ai_index(ai_index_id: str) -> str:
     """Describe one AI Index: the ES|QL target to put after FROM, every field it exposes
-    and which are semantic, the knowledge indicator types and tags it holds, and example
+    and which are semantic, the knowledge document types and tags it holds, and example
     queries. Always call this before writing a query against an index."""
     response = client.get(f"/ai_index/{ai_index_id}/_describe")
     response.raise_for_status()
