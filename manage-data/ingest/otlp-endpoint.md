@@ -123,7 +123,7 @@ To send data from an OpenTelemetry Collector to an {{es}} OTLP endpoint, configu
 
 ```yaml
 exporters:
-  otlphttp/elasticsearch:
+  otlp_http/elasticsearch:
     endpoint: <es_endpoint>/_otlp
     headers:
       Authorization: "ApiKey <api_key>"
@@ -139,13 +139,13 @@ exporters:
 service:
   pipelines:
     logs:
-      exporters: [otlphttp/elasticsearch]
+      exporters: [otlp_http/elasticsearch]
       receivers: ...
     traces:
-      exporters: [otlphttp/elasticsearch]
+      exporters: [otlp_http/elasticsearch]
       receivers: ...
     metrics:
-      exporters: [otlphttp/elasticsearch]
+      exporters: [otlp_http/elasticsearch]
       receivers: ...
 ```
 
@@ -155,6 +155,10 @@ service:
 3. Controls the uncompressed batch size sent to {{es}}.
    In this example, batches are sent at 1 MB and capped at 4 MB.
    Larger batches reduce request overhead, but increase peak memory usage and the amount of data retried after a failed request.
+
+The `otlp_http` exporter type requires an OpenTelemetry Collector based on version 0.144.0 or later. On older Collectors, use `otlphttp` instead. Newer Collectors still accept `otlphttp` as a deprecated alias.
+
+{applies_to}`edot_collector: ga 9.2+` {{agent}} supports the `otlp_http` type.
 
 The exporter appends the signal-specific path (`/v1/logs`, `/v1/traces`, `/v1/metrics`) to the configured `endpoint`.
 
@@ -214,8 +218,13 @@ stack: preview =9.3, ga 9.4+
 You can configure how OTLP histogram metrics are mapped using the `xpack.otel_data.histogram_field_type` cluster setting.
 Valid values are:
 
- - `histogram` (default on {applies_to}`stack: preview =9.3`): Map histograms as T-Digests using the `histogram` field type
- - `exponential_histogram` (default on {applies_to}`stack: ga 9.4+`): Map histograms as exponential histograms using the `exponential_histogram` field type
+- `histogram`: Map histograms as T-Digests using the `histogram` field type.
+- `exponential_histogram`: Map histograms as exponential histograms using the `exponential_histogram` field type.
+
+The default depends on the version of your deployment:
+
+- {applies_to}`stack: ga 9.4+` `exponential_histogram`
+- {applies_to}`stack: preview =9.3` `histogram`
 
 The setting is dynamic and can be updated at runtime:
 
@@ -311,4 +320,4 @@ If you don't need exemplars, or want to avoid the additional storage, turn it of
   A metric point with a different value but the same dimensions and timestamp as an already indexed one is also skipped this way.
 * **Profiles:** Profiles are not supported.
   To ingest profiles, use a distribution of the OpenTelemetry Collector that includes the [{{es}} exporter](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md), such as [{{agent}}](elastic-agent://reference/edot-collector/index.md).
-* {applies_to}`stack: unavailable 9.2-9.5` **Exemplars:** Exemplars are not supported on older versions.
+* {applies_to}`stack: ga 9.2-9.5` **Exemplars:** Exemplars are not supported.
