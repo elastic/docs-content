@@ -25,7 +25,7 @@ If you want a general search quickstart covering keyword and hybrid search, or w
 
 ## Requirements [semantic-text-requirements]
 
-To complete this tutorial, you need a running {{es}} cluster and an {{infer}} option. EIS is recommended for most deployments:
+To complete this tutorial, you need a running {{es}} cluster and an {{infer}} option. Elastic {{infer-cap}} Service (EIS) is recommended for most deployments:
 
 ::::{tab-set}
 :group: inference-option
@@ -33,10 +33,10 @@ To complete this tutorial, you need a running {{es}} cluster and an {{infer}} op
 :::{tab-item} EIS (recommended)
 :sync: eis
 
-[Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md) provides managed {{infer}} without hosting models yourself, with access to all Jina models and other [EIS-supported embedding models](/explore-analyze/elastic-inference/eis-supported-models.md):
+[Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md) provides managed {{infer}} without hosting models yourself, with access to [EIS-supported embedding models](/explore-analyze/elastic-inference/eis-supported-models.md), including [Jina models](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md) such as `jina-embeddings-v5-text-small`:
 
-- Enabled by default on {{ech}} and {{serverless-short}}.
-- Available on {{ece}}, {{eck}}, and self-managed clusters through [Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md).
+- EIS is enabled by default on {{ech}} and {{serverless-short}}.
+- EIS is available on {{ece}}, {{eck}}, and self-managed clusters through [Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md).
 - On {{serverless-full}}, use an [{{es}} {{vectordb}} project](/solutions/vector-database.md) ([start a free 14-day trial](https://cloud.elastic.co/serverless-registration?onboarding_token=vector)).
 - Check [EIS rate limits](/explore-analyze/elastic-inference/eis-rate-limits.md#eis-rate-limits-embeddings) before running large ingestion jobs.
 
@@ -47,18 +47,16 @@ To complete this tutorial, you need a running {{es}} cluster and an {{infer}} op
 
 Host models directly on [{{ml}} nodes](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#ml-node-role) when you run {{ece}}, {{eck}}, or a self-managed cluster without Cloud Connect, need {{infer}} to stay inside your cluster, or want to run a custom trained model imported with [Eland](/explore-analyze/machine-learning/nlp/ml-nlp-import-model.md):
 
-- Preconfigured in-cluster endpoints are `.elser-2-elasticsearch` and `.multilingual-e5-small-elasticsearch` (Jina models are available on EIS, not ML nodes).
+- Preconfigured in-cluster endpoints are `.elser-2-elasticsearch` and `.multilingual-e5-small-elasticsearch`. Jina models aren't hosted on ML nodes—use EIS or the [Jina API](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md#jina-external) instead.
 - On {{ech}}, {{ece}}, {{eck}}, and self-managed clusters, ensure your cluster has an {{ml}} node with an [appropriate license]({{subscriptions}}).
-- On {{serverless-full}}, Elastic manages ML compute automatically, and deploying custom trained models requires an [{{es}} project](/solutions/elasticsearch-solution-project.md) (not available in {{vectordb}} projects).
+- On {{serverless-full}}, Elastic manages ML compute automatically, and deploying custom trained models requires an [{{es}} project](/solutions/elasticsearch-solution-project.md) rather than a {{vectordb}} project.
 
 :::
 
 :::{tab-item} External {{infer}}
 :sync: external
 
-Connect to a third-party model provider (such as OpenAI, Cohere, or Amazon Bedrock) using [External {{infer}}](/explore-analyze/elastic-inference/external.md) and the [{{infer-cap}} API](/explore-analyze/elastic-inference/inference-api.md):
-
-- Create an {{infer}} endpoint first with the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put), then pass its ID as `inference_id` in your `semantic_text` mapping.
+Connect to a third-party model provider such as OpenAI, Cohere, Amazon Bedrock, or the [Jina API](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md#jina-external) for Jina models not hosted on EIS, using [External {{infer}}](/explore-analyze/elastic-inference/external.md) and the [{{infer-cap}} API](/explore-analyze/elastic-inference/inference-api.md). Create an {{infer}} endpoint first with the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put), then pass its ID as `inference_id` in your `semantic_text` mapping.
 
 :::
 
@@ -146,8 +144,8 @@ The example explicitly sets `inference_id` to `.jina-embeddings-v5-text-small` o
 
 To use a different endpoint, adjust `inference_id` for your setup:
 
-- Omit `inference_id` to use your deployment's default endpoint (`.jina-embeddings-v5-text-small` on {{ech}} 9.4+ and {{serverless-short}}).
-- For {{stack}} 9.3 on EIS, use `.elser-2-elastic`.
+- Omit `inference_id` to use your deployment's default endpoint, which is `.jina-embeddings-v5-text-small` on {{ech}} 9.4+ and {{serverless-short}}.
+- For ELSER on EIS, use `.elser-2-elastic`.
 - For {{ml}} nodes, use `.elser-2-elasticsearch` or `.multilingual-e5-small-elasticsearch`.
 - For external {{infer}} or custom models, create an endpoint with the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put) and use its ID here.
 
