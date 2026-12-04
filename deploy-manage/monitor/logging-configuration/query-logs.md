@@ -351,7 +351,7 @@ These fields are specific to query logging and common for all query languages.
   - `esql` queries support: {applies_to}`stack: ga 9.5`
 - `elasticsearch.querylog.is_system`: If system index logging is enabled, indicates whether the request was performed only on system indices.
 - `elasticsearch.querylog.params`: Query parameters, if [parameterized query](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-params) was used. Only supported for `sql` and `esql`. Positional parameters are reported under the field name `?`. {applies_to}`stack: ga 9.5`
-- `elasticsearch.querylog.settings`: Settings applied to the query. {applies_to}`stack: ga 9.6`
+- `elasticsearch.querylog.settings`: The settings applied to the query. {applies_to}`stack: ga 9.6`
 - `elasticsearch.querylog.filter`: The query [filter](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-filtering), if the query used one. Supported for `esql`, `sql` and `eql`. {applies_to}`stack: ga 9.5`
 - `elasticsearch.querylog.result_count`: The number of results actually returned in the response.
 - `elasticsearch.querylog.has_aggregations`: For a `dsl` search result, this boolean flag specifies whether the result has a non-empty aggregations section.
