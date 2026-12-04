@@ -19,7 +19,12 @@ Attack Discovery uses a [large language model (LLM)](/explore-analyze/ai-feature
 | Select which alerts to analyze, then run Attack Discovery immediately or on a schedule. | [**Attacks** view](/solutions/security/ai/attack-discovery/run-from-attacks-page.md) | ✅ (9.4+) | ✅ |
 | Include Attack Discovery as one step in a larger workflow. | [A workflow](/solutions/security/ai/attack-discovery/run-attack-discovery-in-a-workflow.md) | ✅ (9.5+) | ✅ |
 | Ask {{agent-builder}} to investigate in chat. | [{{agent-builder}} chat](/solutions/security/ai/attack-discovery/run-attack-discovery-from-agent-builder.md) | ✅ (9.5+) | ✅ |
-| Run Attack Discovery on demand or on a schedule. | [**Attack Discovery** page](/solutions/security/ai/attack-discovery/run-from-attack-discovery-page.md) | ✅ (9.0–9.5 only) | ❌ |
+| Run Attack Discovery on demand or on a schedule. | [**Attack Discovery** page](/solutions/security/ai/attack-discovery/run-from-attack-discovery-page.md) | ✅ (9.0–9.4; EASE or alignment off in later versions) | ✅ (EASE or alignment off) |
+
+:::{note}
+:applies_to: {"stack": "ga 9.5+", "serverless": {"security": "ga"}}
+By default, the **Attacks** view replaces the Attack Discovery page. On the EASE tier, the **Attacks** view is unavailable, so use the [Attack Discovery page](/solutions/security/ai/attack-discovery/run-from-attack-discovery-page.md) instead. Elsewhere, you can keep using the Attack Discovery page by turning off the [`securitySolution:enableAlertsAndAttacksAlignment`](kibana://reference/advanced-settings.md#kibana-siem-settings) advanced setting.
+:::
 
 :::{note}
 Attack Discovery isn't available with an {{stack}} Basic, Gold, or Platinum subscription, or in {{serverless-short}} Security Analytics Essentials projects.

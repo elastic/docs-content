@@ -15,7 +15,8 @@ products:
 This page describes how to run Attack Discovery from the **Attack Discovery** page. You can configure which alerts get analyzed, start an on-demand run, and set up a recurring schedule so discoveries are generated automatically.
 
 :::{note}
-To check whether you have this page or the **Attacks** view, refer to [Run Attack Discovery](/solutions/security/ai/attack-discovery/run-attack-discovery.md).
+:applies_to: {"stack": "ga 9.5+", "serverless": {"security": "ga"}}
+By default, the **Attacks** view replaces the Attack Discovery page, so you [configure and run Attack Discovery from the **Attacks** view](/solutions/security/ai/attack-discovery/run-from-attacks-page.md). This page applies if you use the Elastic AI SOC Engine (EASE) tier, where the **Attacks** view is unavailable, or if you've turned off the [`securitySolution:enableAlertsAndAttacksAlignment`](kibana://reference/advanced-settings.md#kibana-siem-settings) advanced setting.
 :::
 
 ## Set up Attack Discovery [set-up-attack-discovery]
