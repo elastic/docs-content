@@ -37,7 +37,7 @@ You connect the MCP host to {{mcp-service-mcp-url}} and authorize it with OAuth 
 
 The {{mcp-service}} maps {{es}}, {{kib}}, and Cloud control-plane REST APIs onto the [tools](#available-tools) below.
 One tool searches the API catalog so the host can find the operation it needs, read its schema, and run the call.
-That keeps the conversation from filling with the full API surface, and Elastic can change an API without breaking the host.
+That keeps the conversation from filling with the full API surface, and allows the host to always rely on an up to date API catalog.
 
 Read, write, and destructive calls are separate so a destructive call can be confirmed. Hosts that support confirmation ask you before that call runs.
 

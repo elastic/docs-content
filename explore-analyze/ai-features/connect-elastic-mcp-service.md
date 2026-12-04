@@ -1,6 +1,6 @@
 ---
 navigation_title: Connect an MCP host
-description: Add an MCP host to the Elastic Global MCP Service, complete OAuth sign-in, and confirm the connection by listing Serverless projects or creating one.
+description: Add the the Elastic Global MCP Service to your MCP host, complete OAuth sign-in, and confirm the connection by listing Serverless projects or creating one.
 type: how-to
 # Lifecycle is unconfirmed. preview is a placeholder until product names preview, beta, or ga.
 applies_to:
@@ -17,7 +17,7 @@ products:
 # Connect an MCP host to the {{mcp-service}} [connect-elastic-mcp-service]
 
 Connect your MCP host to the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) so an agent in that host can work with every {{serverless-full}} project you can access.
-You add the service URL, sign in with Elastic in the browser, then ask a sample question to confirm the connection.
+This page shows you how to configure your MCP host, authenticate, and confirm the connection with the {{mcp-service}}.
 After you authorize it, the host acts with your permissions.
 
 ## Before you begin [connect-elastic-mcp-service-before-you-begin]
@@ -131,7 +131,7 @@ After you sign in, the **Connect and authorize** page names your {{ecloud}} orga
 
 If you're unsure what those roles allow, refer to [User roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md). For how organizations work, refer to [Cloud organization users](/deploy-manage/users-roles/cloud-organization.md).
 
-Until you finish that sign-in, the host might show that the server needs authentication. That's expected.
+Until you finish that sign-in, the host might show that the server needs authentication.
 
 If sign-in doesn't start on its own, open the host's MCP settings and authenticate there.
 :::::
