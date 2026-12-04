@@ -47,7 +47,14 @@ From the SLO overview, you can see all of your SLOs and a quick summary of whatâ
 :screenshot:
 :::
 
-The **Overview** card at the top of the page counts your SLOs by status. Select a count to filter the list by that status. The **Burn rate** card shows active and recovered burn rate alerts from the last 24 hours, plus the number of burn rate rules.
+The **Overview** card at the top of the page counts your SLOs by status:
+
+* **Healthy**: The SLI meets or exceeds the target.
+* **Degrading**: The SLI is below the target, but some error budget remains.
+* **Violated**: The SLI is below the target, and the error budget is used up.
+* **No data**: The source has no events in the SLO time window, such as the last 30 days of a 30-day rolling SLO. If no events arrive for that whole window, for example because your service stopped sending data, the SLO shows **No data** rather than **Violated**.
+
+The card also counts [**Stale** SLOs](/solutions/observability/incident-management/slo-management.md#purge-stale-slo-instances), which haven't received new data recently. Select a count to filter the list by that status. The **Burn rate** card shows active and recovered burn rate alerts from the last 24 hours, plus the number of burn rate rules.
 
 Select an SLO from the overview to see additional details including:
 
