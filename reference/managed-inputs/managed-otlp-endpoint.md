@@ -19,8 +19,10 @@ The {{motlp}} allows you to send OpenTelemetry data directly to {{ecloud}} using
 
 The endpoint provides a resilient ingestion layer that integrates with serverless autoscaling and offloads ingestion processing from {{ech}} clusters.
 
+The {{motlp}} has its own ingestion host, separate from the {{es}} endpoint of your deployment or project. It isn't the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md), which accepts OTLP requests on the `/_otlp` path of the {{es}} host itself. The two differ in what they do with your data as well as in where you send it: the {{motlp}} enriches traces and produces pre-aggregated {{product.apm}} metrics, while `/_otlp` is a native ingest API that stores records as it receives them.
+
 :::{important}
-The {{motlp}} endpoint is not available for Elastic [self-managed](/deploy-manage/deploy/self-managed.md), [ECE](/deploy-manage/deploy/cloud-enterprise.md), or [ECK](/deploy-manage/deploy/cloud-on-k8s.md) clusters. To send OTLP data to any of these cluster types, deploy and expose an OTLP-compatible endpoint using the [{{agent}} as a gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway).
+The {{motlp}} endpoint is not available for Elastic [self-managed](/deploy-manage/deploy/self-managed.md), [ECE](/deploy-manage/deploy/cloud-enterprise.md), or [ECK](/deploy-manage/deploy/cloud-on-k8s.md) clusters. To send OTLP data to any of these cluster types, deploy and expose an OTLP-compatible endpoint using the [{{agent}} as a gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway). The gateway runs the `elasticapm` processor and connector, then writes to {{es}} through the bulk API or `/_otlp`.
 :::
 
 ## Prerequisites
@@ -120,7 +122,7 @@ On {{ech}}, the {{motlp}} routes metrics based on the deployment's {{stack}} ver
 * **{{stack}} 9.5.3 or later:** metrics go to the native {{es}} OTLP endpoint, which supports both `delta` and `cumulative` temporality.
 * **{{stack}} 9.0 through 9.5.2:** metrics go through the {{es}} bulk API compatibility path. Send histograms with `delta` temporality and counters with `cumulative` temporality, which all versions support.
 
-This routing is automatic and doesn't require client-side configuration changes. For temporality support across all ingestion paths and deployment types, refer to [Histogram and counter temporality](opentelemetry://reference/compatibility/limitations.md#histogram-and-counter-temporality).
+This routing is internal to {{ecloud}} and is automatic: you still send data to the {{motlp}} host, and no client-side configuration changes are required. For temporality support across all ingestion paths and deployment types, refer to [Histogram and counter temporality](opentelemetry://reference/compatibility/limitations.md#histogram-and-counter-temporality).
 
 ## Indexing errors and the failure store
 
