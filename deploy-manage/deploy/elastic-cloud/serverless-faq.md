@@ -26,14 +26,16 @@ A: {{serverless-full}} is available in select AWS, GCP, and Azure regions, with 
 A: You can [use Reindex from remote](/manage-data/migrate/migrate-data-using-reindex-api.md) as the preferred
 option. You can also [use Logstash](logstash://reference/index.md) with {{es}} input and output plugins to move data to and from {{serverless-short}} projects.
 
+**Q: How does {{serverless-full}} handle availability and data durability?**  
+A: {{serverless-short}} manages resilience automatically. Indexed data is written to cloud-provider object storage rather than stored as local replicas on cluster nodes, and {{serverless-short}} manages the placement of nodes into availability zones within each region. For details, refer to [](/deploy-manage/production-guidance/availability-and-resilience/resilience-in-serverless.md).
+
 **Q: Can I request backups or restores for my serverless projects?**  
-A: On-demand project backups or restores are currently unavailable. 
-User-initiated data recovery is anticipated in a future release. You can follow its progress by referring to the [public roadmap](https://github.com/elastic/roadmap/issues/228).
+A: {{serverless-short}} does not offer on-demand project backups or a self-service recovery workflow for data loss resulting from user-initiated operations, such as accidental index deletion or bulk document removal. If you experience this type of data loss, [contact Elastic Support](/troubleshoot/index.md#contact-us) to discuss your options. Self-service data recovery is planned for a future release. You can follow its progress on the [public roadmap](https://github.com/elastic/roadmap/issues/228).
 
 ## Security, compliance, and access
 
-**Q: How can I create {{serverless-full}} service accounts?**  
-A: Create API keys for service accounts in your {{serverless-short}} projects. You can create them in {{kib}}, with the {{es}} API, or as code with Terraform. Refer to [](/deploy-manage/api-keys/serverless-project-api-keys.md) for details.
+**Q: How can I create {{serverless-full}} service accounts?**<br>
+A: You can [create user-managed service accounts in {{kib}}](/deploy-manage/users-roles/cluster-or-deployment-auth/manage-service-accounts-in-kibana.md) for use within {{kib}} applications, such as [Workflows](/explore-analyze/workflows.md). For programmatic access from external applications, use [API keys](/deploy-manage/api-keys/serverless-project-api-keys.md).
 
 **Q: Can I configure {{es}} authentication realms (for example, native realm) in {{serverless-short}} projects?**  
 A: No. {{serverless-short}} uses a different authentication model and does not support [{{es}} authentication realms](/deploy-manage/users-roles/cluster-or-deployment-auth/authentication-realms.md). Project-level access is handled through [Serverless project API keys](/deploy-manage/api-keys/serverless-project-api-keys.md), and user authentication is managed at the [{{ecloud}} organization level](/deploy-manage/users-roles/cloud-organization.md) (including SAML SSO).
