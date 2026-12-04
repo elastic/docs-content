@@ -356,9 +356,10 @@ These fields are specific to query logging and common for all query languages.
 - `elasticsearch.querylog.result_count`: The number of results actually returned in the response.
 - `elasticsearch.querylog.has_aggregations`: For a `dsl` search result, this boolean flag specifies whether the result has a non-empty aggregations section.
 - `elasticsearch.querylog.shards.successful`, `elasticsearch.querylog.shards.skipped`, `elasticsearch.querylog.shards.failed`: How many shards were successful, skipped, and failed during the query execution.
-- `elasticsearch.querylog.resources.load_ns`: Search load of the query, in nanoseconds. {applies_to}`stack: ga 9.7`
-- `elasticsearch.querylog.resources.cpu_ns`: CPU time of the query, in nanoseconds. {applies_to}`stack: ga 9.7`
-- `elasticsearch.querylog.resources.wait_ns`: Wait time of the query, in nanoseconds. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.resources.load_ns`: The total time that the query ran in search thread pools, added up across all nodes and shards, in nanoseconds. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.resources.cpu_ns`: The part of the load time that the query's threads spent on CPU, in nanoseconds. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.resources.wait_ns`: The time that the query waited before it could run, in nanoseconds. {applies_to}`stack: ga 9.7`
+- ```
 
 #### Cross-cluster query fields
 
