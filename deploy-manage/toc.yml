@@ -754,6 +754,7 @@ toc:
             children:
               - file: monitor/autoops/ec-autoops-event-settings.md
               - file: monitor/autoops/ec-autoops-notifications-settings.md
+          - file: monitor/autoops/autoops-insights-api.md
           - file: monitor/autoops/ec-autoops-faq.md
       - file: monitor/stack-monitoring.md
         children:
