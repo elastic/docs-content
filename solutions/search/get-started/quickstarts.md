@@ -26,10 +26,8 @@ You can use this quickstart with any type of deployment, although for most searc
 
 The project takes about a minute to start. When it is ready, open the project. The **Getting started** page displays the **{{es}} endpoint** and a generated API key. Copy both values. If you need a new API key, refer to [Create an API key](/solutions/search/set-up/api-key-and-endpoints.md#get-your-api-key).
 
-:::{important}
-If you use an existing deployment, ensure that it has an inference endpoint available for the `semantic_text` field. The [default inference endpoint](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints) depends on your deployment type and version.
-
-The example output in this quickstart assumes the `.jina-embeddings-v5-text-small` inference endpoint, which is the default for `semantic_text` on {{ech}} and {{serverless-short}}. If your deployment uses a different endpoint, such as ELSER, your scores and the order of the results might differ.
+:::{note}
+`semantic_text` uses a [default {{infer}} endpoint](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints) automatically on {{ech}} and {{serverless-short}}, while self-managed clusters need an [{{infer}} option configured](/solutions/search/semantic-search/semantic-search-semantic-text.md#semantic-text-requirements). Example output assumes `.jina-embeddings-v5-text-small`, so scores and result order can vary.
 :::
 
 ## Choose how to run the examples [vector-full-text-search-install-sdk]
@@ -3499,5 +3497,5 @@ curl -X POST "$ES_URL/_query" \
 
 ## Next steps [vector-full-text-search-next-steps]
 
-- [](/solutions/search/ingest-for-search.md): Compare ways to get your content into {{es}} for search, including clients, crawlers, and connectors.
+- [](/solutions/search/ingest-for-search.md): Compare ways to get your content into {{es}} for search, including clients, web crawlers, and content crawlers.
 - [](/solutions/search/search-approaches.md): Compare search techniques in {{es}}, including full-text, semantic, vector, and hybrid search, and choose one for your use case.

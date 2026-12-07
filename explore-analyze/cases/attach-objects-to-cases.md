@@ -173,7 +173,7 @@ You can change which columns the table shows and how it sorts the cases. By defa
 stack: beta
 ```
 
-Add Lens visualizations to case descriptions or comments to portray event and alert data through charts and graphs. You can add them from dashboard panels or create visualizations directly in a case. To add a visualization from a dashboard, open a panel's menu, select the action menu {icon}`boxes_horizontal`, then **Add to existing case** or **Add to new case**.
+Add Lens visualizations to case descriptions or comments to portray event and alert data through charts and graphs. You can add them from dashboard panels or create visualizations directly in a case. To add a visualization from a dashboard, open a panel's menu, select the action menu {icon}`boxes_horizontal`, then **Add to case** (or, depending on your version, **Add to new case** or **Add to existing case**).
 
 To create a visualization in a case:
 

@@ -8,7 +8,6 @@ products:
 ---
 
 % TODO: Confirm availability state (preview or GA) and update applies_to.
-% TODO: Confirm product IDs and which Serverless project types are in scope.
 
 # Data recovery in {{serverless-full}}
 

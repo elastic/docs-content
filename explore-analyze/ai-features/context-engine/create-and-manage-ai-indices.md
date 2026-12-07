@@ -17,11 +17,11 @@ products:
 :::{include} _snippets/hidden-docs-notice.md
 :::
 
-An AI index groups the [sources](concepts.md#sources), [automations](concepts.md#automations-and-workflows), [Knowledge Indicators (KIs)](concepts.md#knowledge-indicators), and [memories](concepts.md#memory) that agents retrieve as context for a defined subject. Its name and description help agents decide when that context is relevant. Create and maintain AI indices interactively in {{kib}} or programmatically with the {{context-engine}} APIs. You can update or delete AI indices that you create. [Managed AI indices](concepts.md#managed-ai-indices) are read-only.
+An AI index groups the [sources](concepts.md#sources), [automations](concepts.md#automations-and-workflows), [knowledge documents](concepts.md#knowledge-documents), and [memories](concepts.md#memory) that agents retrieve as context for a defined subject. Its name and description help agents decide when that context is relevant. Create and maintain AI indices interactively in {{kib}} or programmatically with the {{context-engine}} APIs. You can update or delete AI indices that you create. [Managed AI indices](concepts.md#managed-ai-indices) are read-only.
 
 ## Before you begin
 
-Turn on the `contextEngine:enabled` advanced setting in the current {{kib}} space. You also need the **All** privilege for the **Context Engine** feature. To remove associated workflow automations when deleting an AI index, you also need permission to delete workflows. To delete its backing index and KIs, you need the `delete_index` index privilege on that index.
+Turn on the `contextEngine:enabled` advanced setting in the current {{kib}} space. You also need the **All** privilege for the **Context Engine** feature. To remove associated workflow automations when deleting an AI index, you also need permission to delete workflows. To delete its backing index and knowledge documents, you need the `delete_index` index privilege on that index.
 
 Define the purpose and boundaries of the AI index before creating it. For planning guidance, refer to [Define the AI index's purpose](build-and-maintain-ai-index.md#define-the-ai-indexs-purpose).
 
@@ -36,7 +36,7 @@ Create a custom AI index as follows:
 1. Open **Context** from the {{kib}} navigation.
 2. Select **Create AI Index**.
 3. Enter a **Name**. It must start with a lowercase letter or number and can contain lowercase letters, numbers, hyphens, and underscores.
-4. Enter a **Description** that states what the AI index is for and what its KIs contain. Include example questions the KIs should help answer and any known gaps in the information.
+4. Enter a **Description** that states what the AI index is for and what its knowledge documents contain. Include example questions the knowledge documents should help answer and any known gaps in the information.
 5. Optional: Under **Agent traces**, select the traces that you want to use as feedback about how agents use the context.
 6. Select **Create AI index**.
 
@@ -50,7 +50,7 @@ Create a custom AI index as follows:
 
 The AI index opens with a confirmation message. Its **Sources** section is empty, and its **Automations** section remains locked until you add at least one source.
 
-The name also determines the generated {{es}} index used to store KIs. You cannot rename an AI index in the UI after creating it.
+The name also determines the generated {{es}} index used to store knowledge documents. You cannot rename an AI index in the UI after creating it.
 
 ### Use the API [create-ai-index-api]
 
@@ -81,7 +81,7 @@ View AI indices in {{kib}}, or retrieve their definitions with the API.
 
 ### Use the UI
 
-In {{kib}}, open **Context** to view the AI indices available in the current space, then select one to inspect its configuration and generated KIs.
+In {{kib}}, open **Context** to view the AI indices available in the current space, then select one to inspect its configuration and generated knowledge documents.
 
 ### Use the API
 
@@ -127,11 +127,11 @@ PUT kbn:/api/context_engine/ai_index/support_context
 
 ## Delete an AI index [delete-an-ai-index]
 
-Delete a custom AI index from {{kib}} or with the API. In either case, decide whether to preserve or delete its generated KIs and attached workflow automations.
+Delete a custom AI index from {{kib}} or with the API. In either case, decide whether to preserve or delete its generated knowledge documents and attached workflow automations.
 
 ### Use the UI
 
-Deleting an AI index always removes its {{context-engine}} entry. You can also remove the generated KIs and workflow automations associated with it.
+Deleting an AI index always removes its {{context-engine}} entry. You can also remove the generated knowledge documents and workflow automations associated with it.
 
 Delete an AI index as follows:
 
@@ -139,7 +139,7 @@ Delete an AI index as follows:
 2. Open the actions menu for the AI index, then select **Delete AI index**.
 3. In the confirmation dialog, select which associated resources to remove:
 
-    - **Also delete the backing index `<index>` and its Knowledge Indicators**: selected by default. Clear it to keep the generated KIs and their {{es}} index.
+    - **Also delete the backing index `<index>` and its Knowledge Indicators**: selected by default. Clear it to keep the generated knowledge documents and their {{es}} index.
     - **Also delete its _N_ automations**: selected by default when the AI index has automations and you have permission to delete workflows. Otherwise, it's unavailable.
 
 4. Select **Delete AI index**.
@@ -147,7 +147,7 @@ Delete an AI index as follows:
 
 <!--
 :::{image} images/delete-ai-index.png
-:alt: Delete AI index confirmation dialog showing the options for deleting generated Knowledge Indicators and attached automations
+:alt: Delete AI index confirmation dialog showing the options for deleting generated knowledge documents and attached automations
 :width: 600px
 :screenshot:
 :::
@@ -159,9 +159,9 @@ You cannot edit or delete a managed AI index. The Elastic feature that provides 
 
 ### Use the API [delete-ai-index-api]
 
-Use the [delete AI index API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-delete-context-engine-ai-index-aiindexid) for scripted cleanup. By default, the API deletes only the {{context-engine}} entry and preserves its {{es}} destination, KIs, and attached workflows. Set the cleanup parameters explicitly when you also want to delete those resources.
+Use the [delete AI index API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-delete-context-engine-ai-index-aiindexid) for scripted cleanup. By default, the API deletes only the {{context-engine}} entry and preserves its {{es}} destination, knowledge documents, and attached workflows. Set the cleanup parameters explicitly when you also want to delete those resources.
 
-For example, the following request deletes the entry, its destination and KIs, and its attached workflow automations:
+For example, the following request deletes the entry, its destination and knowledge documents, and its attached workflow automations:
 
 ```console
 DELETE kbn:/api/context_engine/ai_index/support_context?delete_knowledge_indicators=true&delete_automations=true
