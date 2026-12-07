@@ -23,7 +23,7 @@ To create a Remote Elasticsearch destination, you need:
 * A remote deployment that Streams can write to:
   * An Elastic Cloud deployment: either an {{ech}} deployment running 9.5.0 or later, or a {{serverless-short}} project. Self-managed clusters aren't supported.
   * Reachable at its public `https://` endpoint, whose host ends in `.elastic.cloud`, `.elastic-cloud.com`, or `.cloud.es.io`. Copy it from the Elastic Cloud console. Deployments behind traffic filters or private link aren't reachable from Streams.
-* An API key created on the remote deployment, in its encoded form, with write access to the target data streams. Give it the least privilege the destination needs: the `create_doc` and `auto_configure` index privileges on the data streams you intend to write to, as for a [Local Elasticsearch destination](elasticsearch.md#streams-es-destination-api-key). The key must also be allowed to write Prometheus metrics to the remote deployment, because that's how Streams checks it when you save, as the next section explains.
+* An API key created on the remote deployment, in its encoded form, with the `create_doc` and `auto_configure` index privileges on the data streams you intend to write to, as for a [Local Elasticsearch destination](elasticsearch.md#streams-es-destination-api-key). In Fixed mode, a metrics data stream needs both its `.otel-` and its `.prometheus-` name.
 
 ## Create the destination [streams-remote-es-create]
 

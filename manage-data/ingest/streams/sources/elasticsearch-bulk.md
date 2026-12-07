@@ -32,7 +32,7 @@ You create the source on the Streams Map, and it exists as soon as you save the 
 1. Select **Continue**, then copy the **Bulk endpoint** and **Bulk endpoint with a target index** URLs and the **API key**. The key isn't shown again. The **cURL** tab under **Send data using** has a complete request with the endpoint and key filled in.
 1. Select **Done**, connect the source to a destination on the Map, and select **Save changes**.
 
-The source has two endpoints on the project's ingest host, and both carry the source ID in the path:
+The source has two endpoints on your project's ingest hostname, and both carry the source ID in the path:
 
 ```text
 https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/elasticsearch/<source-id>/_bulk

@@ -90,7 +90,7 @@ Use this table to decide which side of Streams a task belongs to:
 
 You can use both. An {{es}} destination writes to ordinary data streams, and an ingest pipeline attached to a data stream still runs when the data arrives. From a destination, you can open each data stream it wrote to and view its overview and retention.
 
-Nothing is migrated between the two. Classic streams keep working as before and don't appear on the Map. To open a classic stream, select the **Classic Streams** tab, which lists everything the Streams list showed before.
+The two work independently. Streams doesn't turn a classic stream's processing into a pipeline on the Map or the other way round, and classic streams keep working as before and don't appear on the Map. To open a classic stream, select the **Classic Streams** tab, which lists everything the Streams list showed before.
 
 Which tab you land on depends on your privileges:
 

@@ -17,12 +17,12 @@ Data enters Streams at a source and lands in a destination. On the way, a pipeli
 
 | Component | What it is | Where it runs |
 | --- | --- | --- |
-| [Source](../sources.md) | The endpoint your shippers send to. Accepts OpenTelemetry Protocol (OTLP), Prometheus Remote Write, or {{es}} bulk requests, with its own API keys. | Your project's ingest host, managed by Elastic |
-| [Pipeline](../process-data.md) | A sequence of processors that change records or drop them. | Elastic-managed OpenTelemetry Collectors |
-| [Router](../route-data.md) | A list of routing rules with conditions that decide which destination a record goes to, and whether it's moved or copied. | Elastic-managed OpenTelemetry Collectors |
-| [Destination](../destinations.md) | Where data lands and the credentials used to write it. | {{es}}, in the project you're in or in a remote Elastic Cloud deployment, or an Amazon S3 bucket you own |
+| [Source](../sources.md) | The endpoint your shippers send to. Accepts OpenTelemetry Protocol (OTLP), Prometheus Remote Write, or {{es}} bulk requests, with its own API keys. | Elastic-managed ingest endpoints, in front of the collectors that process the data |
+| [Pipeline](../process-data.md) | A sequence of processors that change records or drop them. | Elastic-managed collectors |
+| [Router](../route-data.md) | A list of routing rules with conditions that decide which destination a record goes to, and whether it's moved or copied. | Elastic-managed collectors |
+| [Destination](../destinations.md) | Where data lands and the credentials used to write it. | Elastic-managed collectors, which write to {{es}} in your project, another Elastic Cloud deployment, or an Amazon S3 bucket you own |
 
-Everything between the source and the destination runs before the data reaches {{es}}. That's the point of the model. You can drop, reshape, and route records before they're indexed, and you can send them somewhere other than {{es}}.
+Everything from the source to the destination runs before the data reaches {{es}}. That's the point of the model. You can drop, reshape, and route records before they're indexed, and you can send them somewhere other than {{es}}.
 
 ## The Streams Map [streams-how-map]
 
@@ -60,13 +60,13 @@ A destination is where data lands and the credentials used to write it. A **Loca
 
 ## What Elastic runs for you [streams-how-elastic-runs]
 
-Streams is a managed Elastic Cloud service. The buffer that absorbs bursts and the OpenTelemetry Collectors that run your pipelines and routers are deployed, patched, and scaled by Elastic as part of {{serverless-full}}. There's no queue or collector for you to run or size. They sit outside {{es}}, so processing and routing finish before data reaches your project, and none of that work uses the compute that indexes and serves your searches.
+Streams is a managed Elastic Cloud service. The endpoints your shippers send to, the buffer that absorbs bursts, and the OpenTelemetry Collectors that run your pipelines, routers, and destination writes are deployed, patched, and scaled by Elastic as part of {{serverless-full}}. There's no endpoint, queue, or collector for you to run or size. You run only your shippers and, for a Remote Elasticsearch or Amazon S3 destination, the deployment or bucket the data is written to. The collectors sit outside {{es}}, so processing and routing finish before data reaches your project, and none of that work uses the compute that indexes and serves your searches.
 
 When you change a pipeline or a router on the Streams Map and save, the collectors pick up the change. There's nothing to restart or redeploy, and your shippers keep pointing at the same source throughout.
 
 ## Where your existing data streams fit [streams-how-existing-data-streams]
 
-An {{es}} destination writes to data streams, and those data streams are what you manage as classic streams after the data arrives. Nothing is migrated between the two. Refer to [Streams Map and classic streams compared](../index.md#streams-map-and-classic).
+An {{es}} destination writes to data streams, and those data streams are what you manage as classic streams after the data arrives. The two work independently: classic streams don't appear on the Map, Streams doesn't turn a classic stream's processing into a pipeline on the Map or the other way round, and changing one doesn't change the other. A classic stream's ingest pipeline and retention still apply to the data a destination writes to its data stream. Refer to [Streams Map and classic streams compared](../index.md#streams-map-and-classic).
 
 Integrations, {{agent}} policies, and your project's existing managed OTLP and bulk endpoints don't appear on the Map. Refer to [Streams limitations](../limitations.md#streams-limitations-sources).
 
