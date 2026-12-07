@@ -61,7 +61,7 @@ links:
     url: /explore-analyze/ai-features/elastic-agent-builder.md
   - label: Query rules
     url: /solutions/elasticsearch-solution-project/query-rules-ui.md
-  - label: Content connectors
+  - label: Content crawlers
     url: elasticsearch://reference/search-connectors/index.md
   - label: Index management
     url: /manage-data/data-store/perform-index-operations.md
@@ -200,7 +200,7 @@ title: Discover
 links:
   - label: Discover overview
     url: /explore-analyze/discover.md
-  - label: Get started with Discover
+  - label: How Discover works
     url: /explore-analyze/discover/discover-get-started.md
   - label: Data views
     url: /explore-analyze/find-and-organize/data-views.md
@@ -344,11 +344,11 @@ links:
 :::
 
 :::{link-card}
-title: Kibana alerting
+title: Kibana Classic Alerting
 links:
-  - label: Kibana alerting overview
+  - label: Kibana Classic Alerting overview
     url: /explore-analyze/alerting/alerts.md
-  - label: Get started with Kibana alerting
+  - label: Get started with Kibana Classic Alerting
     url: /explore-analyze/alerting/alerts/alerting-getting-started.md
   - label: Create and manage rules
     url: /explore-analyze/alerting/alerts/create-manage-rules.md
@@ -367,7 +367,7 @@ links:
     url: /explore-analyze/alerting/esql/get-started.md
   - label: Rules
     url: /explore-analyze/alerting/esql/rules.md
-  - label: Alert episodes
+  - label: Alerts
     url: /explore-analyze/alerting/esql/alerts.md
   - label: Action policies
     url: /explore-analyze/alerting/esql/action-policies/about-action-policies.md
