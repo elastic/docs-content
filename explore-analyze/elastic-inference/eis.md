@@ -325,6 +325,7 @@ Each document type uses a different extraction method by default:
 - PDFs: Converts the PDF's text layer to Markdown. Scanned PDFs have no text layer, so use OCR to extract their content. Refer to [](#document-extraction-parameters).
 - Images: Extracts text with optical character recognition (OCR).
 - Web pages: Converts the page content to Markdown.
+- `robots.txt`: By default, Jina Reader doesn't follow the `robots.txt` file of the website it fetches. To respect it, refer to [](#document-extraction-robots-txt).
 
 #### Change how documents are extracted [document-extraction-parameters]
 
@@ -386,6 +387,53 @@ PUT _inference/document_extraction/my-jina-reader
 1. The `elastic` service runs the endpoint on EIS.
 2. The Jina Reader model.
 3. Every request to this endpoint uses the `pdf+` preset, unless the request sets its own `preset`.
+
+#### Follow `robots.txt` when extracting web pages [document-extraction-robots-txt]
+
+The default `.jina-reader` endpoint doesn't follow a website's `robots.txt` file. To follow it for every request, create an additional endpoint:
+
+1. Create an endpoint with `robotsTxt` set to `true` in `task_settings.parameters`:
+
+    ```console
+    PUT _inference/document_extraction/my-jina-reader-robots-txt
+    {
+      "service": "elastic",
+      "service_settings": {
+        "model_id": "jina-reader"
+      },
+      "task_settings": {
+        "parameters": {
+          "robotsTxt": true <1>
+        }
+      }
+    }
+    ```
+
+    1. Jina Reader follows the `robots.txt` file of each website it fetches.
+
+2. Send your extraction requests to `my-jina-reader-robots-txt` instead of `.jina-reader`.
+
+Alternatively, to follow `robots.txt` for a single request only, set `robotsTxt` in the request's `task_settings.parameters`:
+
+```console
+POST _inference/document_extraction/.jina-reader
+{
+  "input": [
+    {
+      "content": {
+        "type": "html",
+        "format": "url",
+        "value": "https://example.com/blog/post"
+      }
+    }
+  ],
+  "task_settings": {
+    "parameters": {
+      "robotsTxt": true
+    }
+  }
+}
+```
 
 #### Index the extracted content [document-extraction-index]
 
