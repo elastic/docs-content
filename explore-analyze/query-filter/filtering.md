@@ -59,9 +59,13 @@ The time filter can also give you the text for a range:
 
 Optionally, you can:
 
-- Open {icon}`gear` **Settings** to configure automatic refresh and time display:
+- Keep results current by refreshing them automatically:
 
-    - Turn **Refresh every** on or off and set the refresh interval.
+    - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` Select **Auto-refresh**, turn on **Refresh every**, set the interval, and select **Done**. The **Auto-refresh** item shows **Disabled** or the current interval, such as **Every 10 sec**. If you enter an interval below the minimum, the time filter raises it to the minimum. By default, the minimum is 1 second, or 5 seconds in {{serverless-short}}.
+    - {applies_to}`stack: preview 9.5-9.6` Open {icon}`gear` **Settings**, turn on **Refresh every**, and set the interval.
+
+- Open {icon}`gear` **Settings** to configure time display:
+
     - Review **Time format and zone**, and select **Advanced settings** to change the time zone if you have access.
     - Turn **Round relative time ranges** on or off to [round relative ranges automatically](#round-relative-time-ranges).
     - Under **Absolute time range**, select whether timestamps show **Minutes**, **Seconds**, or **Milliseconds**.
