@@ -858,6 +858,7 @@ toc:
               - file: cloud-organization/billing/vector-database-billing-dimensions.md
               - file: cloud-organization/billing/elastic-observability-billing-dimensions.md
               - file: cloud-organization/billing/security-billing-dimensions.md
+          - file: cloud-organization/billing/cloud-connect-billing-dimensions.md
           - file: cloud-organization/billing/billing-models.md
           - file: cloud-organization/billing/add-billing-details.md
           - file: cloud-organization/billing/view-billing-history.md
