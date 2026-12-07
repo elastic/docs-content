@@ -21,6 +21,17 @@ Distributed tracing can generate a substantial amount of data. More data can mea
 
 See [Transaction sampling](/solutions/observability/apm/transaction-sampling.md) to learn more.
 
+## Use built-in metric aggregation [apm-built-in-aggregation]
+
+{{apm-server-or-mis}} already aggregates your data to save storage. It rolls up transaction, span, error, log, and metric events into transaction, service-transaction, service-destination, and service-summary metrics at 1-minute, 10-minute, and 60-minute intervals. The {{apm-app}} uses these aggregated metrics for its visualizations, so it doesn't need to query raw trace events.
+
+This has two practical effects on storage:
+
+* **Longer retention for less data.** Aggregated metrics take less space than the raw events they summarize, and their default {{ilm-init}} policies keep them for 90 to 390 days. Raw traces are kept for 10 days. See [default policies](/solutions/observability/apm/index-lifecycle-management.md#index-lifecycle-policies-default).
+* **Sampling doesn't empty your charts.** Metrics are weighted by the head-based sampling rate to estimate the full population, so you can lower the sample rate without losing the service-level view. See [how sampling affects metrics](/solutions/observability/apm/transaction-sampling.md).
+
+To learn which metrics are produced and which dimensions they keep, refer to [Metrics in Elastic APM](/solutions/observability/apm/metrics.md). For background on how the rollups work, read the [continuous rollups blog post](https://www.elastic.co/observability-labs/blog/apm-ui-performance-continuous-rollups-service-metrics).
+
 ## Enable span compression [enable_span_compression]
 
 In some cases, APM agents may collect large amounts of very similar or identical spans in a transaction. These repeated, similar spans often don’t provide added benefit, especially if they are of very short duration. Span compression takes these similar spans and compresses them into a single span—retaining important information but reducing processing and storage overhead.
