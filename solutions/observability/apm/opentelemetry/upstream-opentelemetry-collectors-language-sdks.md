@@ -143,7 +143,7 @@ service:
 You’re now ready to export traces and metrics from your services and applications.
 
 ::::{important}
-When using the OpenTelemetry Collector, send data through the [`OTLP` exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter). Using the [`elasticsearch` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/elasticsearchexporter) instead bypasses Elastic's data processing pipeline and is [not supported for use with {{product.observability}}](/solutions/observability/apm/opentelemetry/limitations.md).
+In a contrib OpenTelemetry Collector, send data to Elastic through the [OTLP exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter), as in the preceding examples. Don't use the [`elasticsearch` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/elasticsearchexporter) there to write directly to {{es}}: the contrib distribution doesn't include the components that enrich traces and produce the metrics that the {{product.apm}} UIs depend on. The `elasticsearch` exporter belongs in the gateway. Refer to [OpenTelemetry Collector exporter for Elastic](/solutions/observability/apm/opentelemetry/limitations.md#apm-open-telemetry-collector-exporter) for the reasons and the alternatives.
 ::::
 
 ## Send data from a contrib OpenTelemetry SDK [apm-instrument-apps-otel]
