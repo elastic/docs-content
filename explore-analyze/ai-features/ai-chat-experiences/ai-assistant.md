@@ -9,7 +9,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/ai-assistant-knowledge-base.html
 applies_to:
   stack: all
-  serverless: all
+  serverless:
+    observability: deprecated
+    security: deprecated
 products:
   - id: kibana
   - id: observability
