@@ -390,26 +390,50 @@ PUT _inference/document_extraction/my-jina-reader
 
 #### Follow `robots.txt` when extracting web pages [document-extraction-robots-txt]
 
-The default `.jina-reader` endpoint doesn't follow a website's `robots.txt` file. To create an additional endpoint that does, set `robotsTxt` to `true` in `task_settings.parameters`:
+The default `.jina-reader` endpoint doesn't follow a website's `robots.txt` file. To follow it for every request, create an additional endpoint:
+
+1. Create an endpoint with `robotsTxt` set to `true` in `task_settings.parameters`:
+
+    ```console
+    PUT _inference/document_extraction/my-jina-reader-robots-txt
+    {
+      "service": "elastic",
+      "service_settings": {
+        "model_id": "jina-reader"
+      },
+      "task_settings": {
+        "parameters": {
+          "robotsTxt": true <1>
+        }
+      }
+    }
+    ```
+
+    1. Jina Reader follows the `robots.txt` file of each website it fetches.
+
+2. Send your extraction requests to `my-jina-reader-robots-txt` instead of `.jina-reader`.
+
+Alternatively, to follow `robots.txt` for a single request only, set `robotsTxt` in the request's `task_settings.parameters`:
 
 ```console
-PUT _inference/document_extraction/my-jina-reader-robots-txt
+POST _inference/document_extraction/.jina-reader
 {
-  "service": "elastic",
-  "service_settings": {
-    "model_id": "jina-reader"
-  },
+  "input": [
+    {
+      "content": {
+        "type": "html",
+        "format": "url",
+        "value": "https://example.com/blog/post"
+      }
+    }
+  ],
   "task_settings": {
     "parameters": {
-      "robotsTxt": true <1>
+      "robotsTxt": true
     }
   }
 }
 ```
-
-1. Jina Reader follows the `robots.txt` file of each website it fetches.
-
-Send your extraction requests to `my-jina-reader-robots-txt` instead of `.jina-reader`. You can also set `robotsTxt` in the `parameters` of a single request.
 
 #### Index the extracted content [document-extraction-index]
 
