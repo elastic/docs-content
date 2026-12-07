@@ -1,4 +1,4 @@
-When a private connection is applied to a deployment, you can't use SSO to log in to {{kib}} endpoints that are protected by private connections from the {{ecloud}} console. The connection to the {{kib}} public URL is still available.
+When a private connection is applied to an {{ech}} deployment, you can't use SSO to log in to {{kib}} endpoints that are protected by private connections from the {{ecloud}} console. The connection to the {{kib}} public URL is still available.
 
 As a workaround, you can add an IP filter for ingress traffic with the public IP address or addresses of the hosts that will use SSO through the {{ecloud}} console. You should scope your IP filter to the narrowest possible range: the egress IPs of your corporate VPN gateway, NAT gateway, or specific client machines.
 
@@ -14,5 +14,5 @@ To add an IP filter:
 6. Add a meaningful name and description for the IP filter.
 7. Under **Access control**, select **Ingress**.
 8. Add the public IP address or addresses of the hosts that will use SSO through the {{ecloud}} console.
-9. Under **Apply to resources**, associate the IP filter with one or more deployments.
+9. Under **Apply to resources**, associate the IP filter with one or more {{ech}} deployments.
 10. Click **Create**.

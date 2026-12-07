@@ -36,7 +36,7 @@ To learn how private connection policies impact your deployment or project, refe
 
 :::{warning} - Limited regional availability
 :applies_to: serverless: ga
-Private Service Connect for {{serverless-full}} is currently available in a limited set of GCP regions: `asia-southeast1`, `europe-west1`, `us-central1`, `us-east1`, and `us-east4`. Projects in other GCP regions can't use Private Service Connect yet. Support for more regions is planned. 
+Private Service Connect for {{serverless-full}} is currently available in a limited set of GCP regions. Projects in other GCP regions can't use Private Service Connect yet. Support for more regions is planned. 
 
 Refer to the [list of supported regions](#ec-private-service-connect-uris) for current availability.
 :::
@@ -249,10 +249,13 @@ To test the connection:
         < HTTP/1.1 200 OK
     ..
     {
-        "name" : "instance-0000000009",
-        "cluster_name" : "fb7e805e5cfb4931bdccc4f3cb591f5f",
-        "cluster_uuid" : "2cTHeCQYS2a0iH7YnQHrIQ",
-        "version" : { ... },
+        "name" : "serverless",
+        "cluster_name" : "<project id>",
+        "cluster_uuid" : "<uuid>",
+        "version" : {
+            "build_flavor" : "serverless",
+            ...
+        },
         "tagline" : "You Know, for Search"
     }
     ```
@@ -432,10 +435,13 @@ To access the deployment or project:
     < HTTP/1.1 200 OK
     ..
     {
-        "name" : "instance-0000000009",
-        "cluster_name" : "fb7e805e5cfb4931bdccc4f3cb591f5f",
-        "cluster_uuid" : "2cTHeCQYS2a0iH7YnQHrIQ",
-        "version" : { ... },
+        "name" : "serverless",
+        "cluster_name" : "<project id>",
+        "cluster_uuid" : "<uuid>",
+        "version" : {
+            "build_flavor" : "serverless",
+            ...
+        },
         "tagline" : "You Know, for Search"
     }
     ```
