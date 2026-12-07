@@ -10,6 +10,8 @@ features:
 api:
   # CloudFront remote specs - mirror https://d29hkgsdo66d1n.cloudfront.net/index.json.
   # No local spec files: each key fetches remotely on serve/build. Paths: /api/<key>/
+  # The Kibana docset declares kibana and kibana-serverless, and the Cloud docset (elastic/cloud) declares cloud,
+  # cloud-enterprise and cloud-billing. Declaring a key in two docsets fails the assembled build.
   elasticsearch:
     - spec: elasticsearch.json
       product: elasticsearch
@@ -18,18 +20,6 @@ api:
     - spec: elasticsearch-serverless.json
       product: serverless-elasticsearch
       repository: elastic/elasticsearch-specification
-  cloud:
-    - spec: cloud.json
-      product: cloud-hosted
-      repository: elastic/cloud
-  cloud-enterprise:
-    - spec: cloud-enterprise.json
-      product: cloud-enterprise
-      repository: elastic/cloud
-  cloud-billing:
-    - spec: cloud-billing.yaml
-      product: ess
-      repository: elastic/cloud
   cloud-connect:
     - spec: cloud-connect.yml
       product: ess
@@ -262,6 +252,7 @@ subs:
   managed-integrations:   "Elastic Managed integrations"
   package-registry:   "Elastic Package Registry"
   artifact-registry:   "Elastic Artifact Registry"
+  container-registry:   "Elastic Container Registry"
   aws:   "AWS"
   gcp:   "GCP"
   stack:   "Elastic Stack"
@@ -392,6 +383,8 @@ subs:
   es-pull:   "https://github.com/elastic/elasticsearch/pull/"
   kib-pull:   "https://github.com/elastic/kibana/pull/"
   eck_helm_minimum_version: 3.2.0
+  eck_helm_oci_minimum_version: 3.8.0
+  eck_helm_stack_chart_version: 0.21.0
   eck_resources_list: "Elasticsearch, Kibana, APM Server, Beats, Elastic Agent, Elastic Maps Server, Logstash, AutoOps Agent Policy and Package Registry"
   eck_resources_list_short: "APM Server, Beats, Elastic Agent, Elastic Maps Server, and Logstash"
   heroku: "Elasticsearch Add-on for Heroku"
