@@ -431,7 +431,7 @@ To return to the spec, depending on where you edit it:
 
 #### Add and debug the encoding block [_add_and_debug_the_encoding_block]
 
-In the **Vega-Lite** spec, add the `encoding` block:
+In the **Vega-Lite** spec, add the `encoding` block, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   encoding: {
