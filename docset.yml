@@ -467,7 +467,6 @@ subs:
   fedramp-high: "FedRAMP High"
   tsds: "time series data stream"
   tsdses: "time series data streams"
-  tsds-cap: "Time series data stream"
   tsds-init: "TSDS"
 release_notes:
   - product: cloud-serverless
