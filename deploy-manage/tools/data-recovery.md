@@ -13,7 +13,7 @@ products:
 
 Data recovery in {{serverless-full}} helps you recover from accidental deletions and unintended updates. 
 
-Elastic automatically protects your indices and data streams by creating recovery points in the background. If data is deleted or overwritten by mistake, you can recover an earlier version of it from the last 7 days. Data recovery is designed for short-window recovery.
+Elastic automatically protects your indices and data streams by taking backups in the background. If data is deleted or overwritten by mistake, you can recover an earlier version of it from a backup taken within the last 7 days. Data recovery is designed for short-window recovery.
 
 You can recover data as new copies of your indices or data streams, or replace your existing instances. You can also recover several indices and data streams at once, by listing them by name or using [wildcard patterns](elasticsearch://reference/elasticsearch/rest-apis/api-conventions.md#api-multi-index).
 
@@ -41,11 +41,11 @@ Data recovery works within a single project. You can recover data only into the 
 
 ## How data recovery works
 
-{{serverless-short}} manages data recovery for you, so there's nothing to set up or maintain. Elastic creates recovery points in the background. When you need to recover data, you choose what to recover and a point in time to recover it from, and Elastic runs the recovery as a background job. By default, Elastic recovers your indices and data streams as new copies, so you can check the data before replacing it.
+{{serverless-short}} manages data recovery for you, so there's nothing to set up or maintain. Elastic takes backups in the background. When you need to recover data, you choose what to recover and select the backup to recover it from, and Elastic runs the recovery as a background job. By default, Elastic recovers your indices and data streams as new copies, so you can check the data before replacing it.
 
 You can start a recovery and follow its progress in the {{ecloud}} Console or through the <endpoint_name> API. In the Console, find your project on the home page and select **Manage**, and then select **Data recovery** from the navigation menu. 
 
-When a recovery finishes, you get a summary of what was recovered, what was skipped and why, and the resolved recovery time. This is the time that the data was actually recovered from, which can be earlier than the time you requested.
+When a recovery finishes, you get a summary of what was recovered, what was skipped and why, and the time of the backup that the data was recovered from.
 
 A recovered data stream needs a matching [index template](/manage-data/data-store/templates.md#index-templates) to keep working, for example to roll over and create new backing indices. Data recovery doesn't recover templates, so Elastic skips any data stream that has no matching template and reports the reason in the summary.
 
@@ -53,15 +53,16 @@ A recovered data stream needs a matching [index template](/manage-data/data-stor
 % TODO: Confirm lifecycle behavior (ILM or data stream lifecycle) after recovering as new copies and after replacing current data. This is an open question in the PRD.
 % TODO: Confirm the final Console entry point and the **Data recovery** menu label with Design. The PRD lists the entry point as TBD.
 % TODO: Confirm the behavior of live indexing and search while a recovery is running, and which safeguards apply when replacing current data in a data stream that's receiving writes.
-% TODO: Add a diagram showing recovery points over the 7-day window, the requested time, and the resolved recovery time.
+% TODO: Add a diagram showing backups over the 7-day window and the backup selected for a recovery.
+% TODO: Confirm how to describe backup selection. The PRD describes choosing a target time that resolves to the closest backup at or before it, with an option to pick a specific backup. Also confirm whether to keep the resolved recovery time concept in the summary.
 
-### Recovery points
+### Backups
 
-Elastic automatically creates recovery points for your project and keeps them for 7 days. This period is called the recovery window.
+Elastic automatically takes backups of your project and keeps them for 7 days. This period is called the recovery window.
 
-A recovery point isn't a single instant. Different parts of your data are captured at slightly different moments, so each recovery point covers a short span of time that runs from the earliest capture to the latest.
+A backup isn't a single instant. Different parts of your data are captured at slightly different moments, so each backup covers a short span of time that runs from the earliest capture to the latest.
 
-As a result, changes made very close to a recovery point might be only partly included, and changes made to different indices around the same time might not reflect exactly the same moment. Review recovered data before you rely on it, especially when it spans several indices.
+As a result, changes made very close to a backup might be only partly included, and changes made to different indices around the same time might not reflect exactly the same moment. Review recovered data before you rely on it, especially when it spans several indices.
 
 % TODO: Confirm with Engineering how to describe consistency across multiple indices in one recovery.
 
@@ -72,7 +73,7 @@ You choose how to recover your data: as new copies, or by replacing your current
 | | Recover as new copies | Replace current data |
 |---|---|---|
 | **What happens** | Recovered data is added alongside your current data as new indices or data streams. Elastic adds a prefix or suffix to each original name. | Recovered data replaces the current index or data stream and keeps its original name. |
-| **Effect on current data** | None. | Overwritten. Changes made after the recovery point are lost. |
+| **Effect on current data** | None. | Overwritten. Changes made after the backup are lost. |
 | **Can be undone** | Yes. Delete the new copy. | No. |
 | **Best for** | Checking recovered data first, comparing it with current data, or recovering only part of it. | Putting everything back exactly as it was, when you're sure about the time. |
 | **Default** | Yes. | No. Requires explicit confirmation. |
