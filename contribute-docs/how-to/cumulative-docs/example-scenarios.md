@@ -693,7 +693,7 @@ Sometimes the UI differs between versions, deployment types or other conditions.
 
 **Example**:
 
-On the [Update the lifecycle of a data stream](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md) page, we use applies switch tabs to describe (and show screenshots) for the different user interfaces across versions.
+On the [Update the lifecycle of a data stream](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md) page, we use applies switch tabs to describe (and show screenshots for) the different user interfaces across versions.
 
 #### Solution B: Add a note [screenshot-note]
 
