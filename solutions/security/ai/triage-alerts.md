@@ -51,7 +51,7 @@ This procedure uses the [Elastic AI Agent](/explore-analyze/ai-features/agent-bu
    * **Benign true positive or false positive**: Add a note to the alert, then close it. If the behavior is expected, [add a rule exception](/solutions/security/detect-and-alert/manage-detection-alerts.md#add-exception-from-alerts) to prevent similar alerts.
    * **Needs more data**: Change the alert's status to **Acknowledged** and keep investigating.
 
-6. Document the outcome. In the alert details flyout, click **Take action** → **Add to existing case** or **Add to new case**.
+6. Document the outcome. In the alert details flyout, click **Take action** → **Add to case** (or, depending on your version, **Add to new case** or **Add to existing case**).
 7. Ask the agent for a report, for example "Generate a report about this incident, including timeline, impact, and response actions." Add the report to the case as a comment.
 
    {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` You can ask the agent to add the report for you, for example "Add this report as a comment on the case for this alert." The agent uses the [`cases-management`](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#agent-builder-cases-management-skill) skill.
