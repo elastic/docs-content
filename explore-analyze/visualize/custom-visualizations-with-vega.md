@@ -402,7 +402,7 @@ To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0`
 
 1. Open the **Inspector**, depending on where you edit the spec:
    - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
-   - In the full-page **Vega** editor, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
+   - In the full-page **Vega** editor, select **Inspect** in the application menu.
 2. From the **View** dropdown, select **Vega debug**.
 3. From the dropdown, select **source_0**.
 
