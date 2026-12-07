@@ -1,6 +1,6 @@
 ---
 navigation_title: "Retrieve context"
-description: Retrieve Knowledge Indicators from an AI index through the Context Engine APIs or tools.
+description: Retrieve knowledge documents from an AI index through the Context Engine APIs or tools.
 type: how-to
 applies_to:
   stack: experimental 9.6
@@ -17,14 +17,14 @@ products:
 :::{include} _snippets/hidden-docs-notice.md
 :::
 
-Query an AI index to retrieve its Knowledge Indicators (KIs) as context for an agent or application. You can call the {{context-engine}} APIs directly. Agent integrations can expose tools that perform the list, describe, and query sequence.
+Query an AI index to retrieve its knowledge documents as context for an agent or application. You can call the {{context-engine}} APIs directly. Agent integrations can expose tools that perform the list, describe, and query sequence.
 
 ## Before you begin
 
 To query an AI index, you need:
 
 - The `contextEngine:enabled` advanced setting turned on in the {{kib}} space you want to query.
-- At least one AI index that contains KIs.
+- At least one AI index that contains knowledge documents.
 - The {{context-engine}} **Read** privilege in that space.
 - The {{es}} `read` and `view_index_metadata` privileges for the AI index's backing indices.
 
@@ -83,7 +83,7 @@ curl -X GET "${KIBANA_URL}/api/context_engine/ai_index" \
 
 Use each entry's `description` to determine whether the AI index is relevant. Keep its `id` for the describe request. The response also contains `dest.value`, which is the exact {{esql}} target for the AI index.
 
-The list includes only AI indices registered in the space that the request targets. An AI index is omitted when the caller cannot read its backing index. It can still appear before an automation has written any KIs to its backing index.
+The list includes only AI indices registered in the space that the request targets. An AI index is omitted when the caller cannot read its backing index. It can still appear before an automation has written any knowledge documents to its backing index.
 
 ### 2. Describe an AI index
 
@@ -109,11 +109,11 @@ curl -X GET "${KIBANA_URL}/api/context_engine/ai_index/${AI_INDEX_ID}/_describe"
 :::
 ::::
 
-The `response` field contains a context block with the AI index's purpose, {{esql}} target, fields, semantic fields, KI types, tags, and example queries. Use its target and field names verbatim. Fields can differ between AI indices.
+The `response` field contains a context block with the AI index's purpose, {{esql}} target, fields, semantic fields, knowledge document types, tags, and example queries. Use its target and field names verbatim. Fields can differ between AI indices.
 
 ### 3. Query the AI index
 
-Construct an {{esql}} query from the describe response and submit it with the [query AI indices API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-context-engine-ai-index-query). The following example filters an AI index for KIs of type `faq`:
+Construct an {{esql}} query from the describe response and submit it with the [query AI indices API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-context-engine-ai-index-query). The following example filters an AI index for knowledge documents of type `faq`:
 
 ::::{tab-set}
 :group: context-engine-api-client
@@ -149,7 +149,7 @@ Replace `ai-index-ds-customer_support` and the selected fields with values retur
 
 The query operation applies the current {{kib}} space to the request and returns only documents visible in that space. Do not add a space condition to the {{esql}} query.
 
-By default, the query operation returns only active, unexpired KIs. For an AI index backed by a data stream, it also returns only the latest revision of each KI. To query deleted or expired KIs, add conditions that reference `governance.lifecycle.status` or `expires_at`. When a query references either field, the operation does not apply the corresponding default filter.
+By default, the query operation returns only active, unexpired knowledge documents. For an AI index backed by a data stream, it also returns only the latest revision of each knowledge document. To query deleted or expired knowledge documents, add conditions that reference `governance.lifecycle.status` or `expires_at`. When a query references either field, the operation does not apply the corresponding default filter.
 
 ## Query with tools [query-with-tools]
 
@@ -164,15 +164,15 @@ An agent can perform the retrieval sequence when its integration provides access
 - [Use {{context-engine}} through MCP and skills](use-context-engine-through-mcp-and-skills.md)
 -->
 
-In each case, the agent uses the AI index description to select relevant context, constructs {{esql}} from the describe response, and uses the returned KIs to complete the task.
+In each case, the agent uses the AI index description to select relevant context, constructs {{esql}} from the describe response, and uses the returned knowledge documents to complete the task.
 
 ## Verify the results
 
 Confirm the following details across the three operations:
 
 - The list response includes the expected AI index and the description matches the question or task.
-- The describe response supplies the expected {{esql}} target, fields, KI types, tags, and example queries.
-- The query response contains `columns` and `values` that represent relevant KIs from the selected AI index.
+- The describe response supplies the expected {{esql}} target, fields, knowledge document types, tags, and example queries.
+- The query response contains `columns` and `values` that represent relevant knowledge documents from the selected AI index.
 
 When an agent runs the sequence, inspect its tool calls to confirm that it selected the expected AI index, used the target and fields from the describe response, and retrieved relevant context.
 
@@ -188,5 +188,5 @@ Use the following table to resolve common retrieval problems:
 | An expected AI index is not listed. | The credential cannot read its backing index, or the AI index is registered in another space. | Check the credential's index privileges and the space targeted by the request. |
 | A query returns `Unknown index` for an AI index that was listed. | The AI index is registered, but its backing index does not exist yet. | Select an AI index that contains data. |
 | A query returns no rows even though the AI index contains data. | The request targets the wrong space, or the query contains its own space condition. | Target the correct space and remove any space condition from the query. |
-| The describe operation omits KI types or tags. | `type` or `tags` is not mapped as an aggregatable keyword field, or the AI index has no active, unexpired KIs. | Check the mappings, or run an automation to generate KIs. Other describe output remains available. |
+| The describe operation omits knowledge document types or tags. | `type` or `tags` is not mapped as an aggregatable keyword field, or the AI index has no active, unexpired knowledge documents. | Check the mappings, or run an automation to generate knowledge documents. Other describe output remains available. |
 | The response is too large. | The result exceeds the 20 MB response limit. | Use `KEEP` to return only the required fields, lower the result limit, or aggregate the data with `STATS`. |
