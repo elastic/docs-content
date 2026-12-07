@@ -400,7 +400,7 @@ For information about the queries, refer to [reference for writing {{es}} querie
 
 To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0` contains the results from the {{es}} query, and `data_0` contains the visually encoded results that are shown on the chart. To debug the warning, compare `source_0` and `data_0`.
 
-1. In the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu), select **Inspect**.
+1. To open the **Inspector** when the spec editor is in a flyout on the dashboard, select **Apply and close**, then open the panel menu and select **Inspect**. Otherwise, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
 2. From the **View** dropdown, select **Vega debug**.
 3. From the dropdown, select **source_0**.
 
@@ -419,6 +419,8 @@ To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0`
    :::
 
    **key** is unable to convert because the property is category (`Men's Clothing`, `Women's Clothing`, etc.) instead of a timestamp.
+
+If you closed the editor to inspect the chart, open the panel menu and select **Edit Vega configuration** to return to the spec.
 
 
 
@@ -441,7 +443,7 @@ In the **Vega-Lite** spec, add the `encoding` block:
   }
 ```
 
-1. Click **Inspect**, then select **Vega Debug** from the **View** dropdown.
+1. Open the **Inspector** as you did in [Debug the warning](#_debug_the_warning), then select **Vega debug** from the **View** dropdown.
 2. From the dropdown, select **data_0**.
 
    :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_6.png
@@ -468,7 +470,7 @@ In the **Vega-Lite** spec, add a `transform` block, then select **Run preview** 
   }]
 ```
 
-1. Click **Inspect**, then select **Vega Debug** from the **View** dropdown.
+1. Open the **Inspector** as you did in [Debug the warning](#_debug_the_warning), then select **Vega debug** from the **View** dropdown.
 2. From the dropdown, select **data_0**.
 
     Vega-Lite displays **undefined** values because there are duplicate names.
@@ -590,7 +592,7 @@ Add a `selection` block inside `mark: point`:
 
 Move your cursor around the stacked area chart. The points are able to indicate the nearest point.
 
-The selection is controlled by a signal. To view the signal, select **Inspect** in the application menu.
+The selection is controlled by a signal. To view the signal, open the **Inspector** as you did in [Debug the warning](#_debug_the_warning).
 
 ::::{dropdown} Expand final Vega-Lite spec
 ```yaml
@@ -2387,7 +2389,7 @@ Use the contextual **Inspect** tool to gain insights into different elements.
 
 #### Inspect {{es}} requests [inspect-elasticsearch-requests]
 
-**Vega** uses the [{{es}} search API]({{es-apis}}operation/operation-search) to get documents and aggregation results from {{es}}. To troubleshoot these requests, click **Inspect**, which shows the most recent requests. In case your specification has more than one request, you can switch between the views using the **View** dropdown.
+**Vega** uses the [{{es}} search API]({{es-apis}}operation/operation-search) to get documents and aggregation results from {{es}}. To troubleshoot these requests, open the panel menu and select **Inspect**, or select **Inspect** in the application menu if you're in the spec editor. **Inspect** shows the most recent requests. In case your specification has more than one request, you can switch between the views using the **View** dropdown.
 
 
 ### Vega with a Map [vega-with-a-map]
@@ -2487,7 +2489,7 @@ To debug more complex specs, copy the Vega spec from the **Spec** tab and use th
 
 #### Asking for help with a Vega spec [asking-for-help-with-a-vega-spec]
 
-Because of the dynamic nature of the data in {{es}}, it is hard to help you with **Vega** specs unless you can share a dataset. To do this, click **Inspect**, select the **Vega debug** view, then select **Spec**.
+Because of the dynamic nature of the data in {{es}}, it is hard to help you with **Vega** specs unless you can share a dataset. To do this, open the panel menu and select **Inspect**, or select **Inspect** in the application menu if you're in the spec editor. Then select the **Vega debug** view and select **Spec**.
 
 To copy the response, click **Copy to clipboard**. Paste the copied data to [gist.github.com](https://gist.github.com/), possibly with a .json extension. Use the [raw] button, and share that when asking for help.
 
