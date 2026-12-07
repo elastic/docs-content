@@ -184,8 +184,8 @@ For examples of ingesting different media types and generating embeddings for te
 ### `jina-embeddings-v5-text-small` on EIS [jina-embeddings-v5-on-eis]
 
 ```{applies_to}
-stack: preview 9.4
-serverless: preview
+stack: ga 9.4+
+serverless: ga
 ```
 
 You can use the `jina-embeddings-v5-text-small` model through Elastic {{infer-cap}} Service. Running the model on EIS means that you use the model on GPUs, without the need of managing infrastructure and model resources.
@@ -482,7 +482,7 @@ You can now use `semantic_text` with the new ELSER endpoint on EIS. To learn how
 
 ##### Get started with semantic search with ELSER on EIS
 
-[Semantic Search with `semantic_text`](/solutions/search/semantic-search/semantic-search-semantic-text.md) has a detailed tutorial on using the `semantic_text` field and using the ELSER endpoint on EIS instead of the default endpoint. This is a great way to get started and try the new endpoint.
+[Semantic search with `semantic_text`](/solutions/search/semantic-search/semantic-search-semantic-text.md) has a step-by-step tutorial on creating a `semantic_text` index, ingesting documents, and choosing an {{infer}} endpoint such as `.elser-2-elastic`.
 
 :::{note}
 If you ran a kNN search and it failed or returned no results, [check whether your vectors are searchable and compatible with kNN search](/solutions/search/vector/knn/troubleshoot-knn-search.md).
