@@ -447,7 +447,7 @@ In the **Vega-Lite** spec, add the `encoding` block:
 
 1. Open the **Inspector**, depending on where you edit the spec:
    - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
-   - In the full-page **Vega** editor, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
+   - In the full-page **Vega** editor, select **Inspect** in the application menu.
 2. From the **View** dropdown, select **Vega debug**.
 3. From the dropdown, select **data_0**.
 
@@ -479,7 +479,7 @@ In the **Vega-Lite** spec, add a `transform` block, then select **Run preview** 
 
 1. Open the **Inspector**, depending on where you edit the spec:
    - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
-   - In the full-page **Vega** editor, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
+   - In the full-page **Vega** editor, select **Inspect** in the application menu.
 2. From the **View** dropdown, select **Vega debug**.
 3. From the dropdown, select **data_0**.
 
@@ -605,7 +605,7 @@ Move your cursor around the stacked area chart. The points are able to indicate 
 The selection is controlled by a signal. To view the signal, open the **Inspector**, depending on where you edit the spec:
 
 - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
-- In the full-page **Vega** editor, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
+- In the full-page **Vega** editor, select **Inspect** in the application menu.
 
 ::::{dropdown} Expand final Vega-Lite spec
 ```yaml
