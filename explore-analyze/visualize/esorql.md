@@ -209,11 +209,11 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
 
     Each annotation has its own query, and each row of the results becomes an annotation on the chart. The query runs for the time range of the chart and can use [{{esql}} variable controls](add-variable-controls.md).
 
-    To mark periods instead of moments, turn on **Time range**, then use **End date field** to select the column that holds the end date. {{kib}} applies the chart time range to the time field of the index that the query reads, so a period that started before the chart time range isn't shown.
+    To mark periods instead of moments, turn on **Time range**, then use **End date field** to select the column that holds the end date. {{kib}} applies the chart time range to the `@timestamp` field of the index that the query reads. A period that started before the chart time range isn't shown.
 
     To show a value from your results as the label, set **Text decoration** to **Field** and select the column. For a period, select the column in **Label field** instead. To add more values to the tooltip, select columns in **Show additional fields** in the **Tooltip** section.
 
-    {{kib}} skips rows that have no valid date, and rows where the end date comes before the start date. If a column that you selected is missing from the results or has the wrong type, {{kib}} shows an error that names the annotation and the column.
+    {{kib}} skips rows that have no valid date, and rows where the end date comes before the start date. If a column that you selected is missing from the results or has the wrong type, the chart fails with an error that names the annotation and the column.
 
     By default, the query ignores the dashboard filters and the query from the search bar. To apply them, select the {icon}`gear` **Settings** icon on the layer header, then turn on **Use global filters**. The dashboard time range always applies.
 
