@@ -400,7 +400,9 @@ For information about the queries, refer to [reference for writing {{es}} querie
 
 To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0` contains the results from the {{es}} query, and `data_0` contains the visually encoded results that are shown on the chart. To debug the warning, compare `source_0` and `data_0`.
 
-1. To open the **Inspector** when the spec editor is in a flyout on the dashboard, select **Apply and close**, then open the panel menu and select **Inspect**. Otherwise, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
+1. Open the **Inspector**, depending on where you edit the spec:
+   - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
+   - In the full-page **Vega** editor, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
 2. From the **View** dropdown, select **Vega debug**.
 3. From the dropdown, select **source_0**.
 
@@ -420,7 +422,7 @@ To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0`
 
    **key** is unable to convert because the property is category (`Men's Clothing`, `Women's Clothing`, etc.) instead of a timestamp.
 
-If you closed the editor to inspect the chart, open the panel menu and select **Edit Vega configuration** to return to the spec.
+If you closed the flyout to inspect the chart, open the panel menu and select **Edit Vega configuration** to return to the spec.
 
 
 
@@ -2389,7 +2391,7 @@ Use the contextual **Inspect** tool to gain insights into different elements.
 
 #### Inspect {{es}} requests [inspect-elasticsearch-requests]
 
-**Vega** uses the [{{es}} search API]({{es-apis}}operation/operation-search) to get documents and aggregation results from {{es}}. To troubleshoot these requests, open the panel menu and select **Inspect**, or select **Inspect** in the application menu if you're in the spec editor. **Inspect** shows the most recent requests. In case your specification has more than one request, you can switch between the views using the **View** dropdown.
+**Vega** uses the [{{es}} search API]({{es-apis}}operation/operation-search) to get documents and aggregation results from {{es}}. To troubleshoot these requests, open the panel menu and select **Inspect**, or select **Inspect** in the application menu if you're in the full-page **Vega** editor. **Inspect** shows the most recent requests. In case your specification has more than one request, you can switch between the views using the **View** dropdown.
 
 
 ### Vega with a Map [vega-with-a-map]
@@ -2489,7 +2491,7 @@ To debug more complex specs, copy the Vega spec from the **Spec** tab and use th
 
 #### Asking for help with a Vega spec [asking-for-help-with-a-vega-spec]
 
-Because of the dynamic nature of the data in {{es}}, it is hard to help you with **Vega** specs unless you can share a dataset. To do this, open the panel menu and select **Inspect**, or select **Inspect** in the application menu if you're in the spec editor. Then select the **Vega debug** view and select **Spec**.
+Because of the dynamic nature of the data in {{es}}, it is hard to help you with **Vega** specs unless you can share a dataset. To do this, open the panel menu and select **Inspect**, or select **Inspect** in the application menu if you're in the full-page **Vega** editor. Then select the **Vega debug** view and select **Spec**.
 
 To copy the response, click **Copy to clipboard**. Paste the copied data to [gist.github.com](https://gist.github.com/), possibly with a .json extension. Use the [raw] button, and share that when asking for help.
 
