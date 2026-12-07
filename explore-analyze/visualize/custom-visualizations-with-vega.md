@@ -422,7 +422,10 @@ To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0`
 
    **key** is unable to convert because the property is category (`Men's Clothing`, `Women's Clothing`, etc.) instead of a timestamp.
 
-If you closed the flyout to inspect the chart, open the panel menu and select **Edit Vega configuration** to return to the spec.
+To return to the spec, depending on where you edit it:
+
+- In the flyout on a dashboard, open the panel menu and select **Edit Vega configuration**.
+- In the full-page **Vega** editor, close the **Inspector**.
 
 
 
@@ -460,7 +463,10 @@ In the **Vega-Lite** spec, add the `encoding` block:
 
 **Vega-Lite** is unable to extract the `time_buckets.buckets` inner array.
 
-To return to the spec in the flyout, open the panel menu and select **Edit Vega configuration**.
+To return to the spec, depending on where you edit it:
+
+- In the flyout on a dashboard, open the panel menu and select **Edit Vega configuration**.
+- In the full-page **Vega** editor, close the **Inspector**.
 
 
 #### Extract the `time_buckets.buckets` inner array [_extract_the_time_buckets_buckets_inner_array]
@@ -485,7 +491,10 @@ In the **Vega-Lite** spec, add a `transform` block, then select **Run preview** 
 
     Vega-Lite displays **undefined** values because there are duplicate names.
 
-4. To resolve the duplicate names, return to the spec (in the flyout, open the panel menu and select **Edit Vega configuration**), add the `transform` and `encoding` blocks, then select **Run preview** or **Update** (depending on your {{kib}} version):
+4. Return to the spec, depending on where you edit it:
+   - In the flyout on a dashboard, open the panel menu and select **Edit Vega configuration**.
+   - In the full-page **Vega** editor, close the **Inspector**.
+5. To resolve the duplicate names, add the `transform` and `encoding` blocks, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   transform: [{
