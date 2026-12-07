@@ -66,7 +66,7 @@ You can update an existing endpoint, for example to replace an API key, without 
 
 To edit an endpoint:
 
-1. From the actions menu in the row of the endpoint, select **Edit endpoint**. The **Edit inference endpoint** flyout opens.
+1. In the row of the endpoint, select **Edit endpoint**. In {{stack}} 9.0 to 9.5, select **View endpoint** instead. A flyout opens with the settings of the endpoint.
 1. Change the settings you need.
 
    You can't edit settings that are fixed when you create the endpoint, such as the endpoint ID and the service. Secrets, such as API keys, start empty. If you leave a secret empty, {{kib}} keeps the secret that's saved.
