@@ -1,6 +1,6 @@
 ---
 navigation_title: "Manage automations"
-description: Create, inspect, run, schedule, update, and remove the workflow automations that generate Knowledge Indicators.
+description: Create, inspect, run, schedule, update, and remove the workflow automations that generate knowledge documents.
 type: how-to
 applies_to:
   stack: experimental 9.6
@@ -17,13 +17,13 @@ products:
 :::{include} _snippets/hidden-docs-notice.md
 :::
 
-Automations generate and refresh Knowledge Indicators (KIs) from an AI index's sources. {{context-engine}} runs each automation as an [Elastic workflow](/explore-analyze/workflows.md). You can have {{agent-builder}} propose and pilot one, author one in the Workflows UI, or manage workflows and their AI index associations programmatically.
+Automations generate and refresh knowledge documents from an AI index's sources. {{context-engine}} runs each automation as an [Elastic workflow](/explore-analyze/workflows.md). You can have {{agent-builder}} propose and pilot one, author one in the Workflows UI, or manage workflows and their AI index associations programmatically.
 
 ## Before you begin
 
 You need a custom AI index with at least one source, the **All** privilege for the **Context Engine** feature, and permission to create and manage workflows. To use the guided route, you also need access to {{agent-builder}} and permission to run workflows.
 
-Decide what each KI should represent before creating an automation. Refer to [Select a generation strategy](build-and-maintain-ai-index.md#select-a-generation-strategy) and [Design useful Knowledge Indicators](build-and-maintain-ai-index.md#design-useful-knowledge-indicators).
+Decide what each knowledge document should represent before creating an automation. Refer to [Select a generation strategy](build-and-maintain-ai-index.md#select-a-generation-strategy) and [Design useful knowledge documents](build-and-maintain-ai-index.md#design-useful-knowledge-documents).
 
 ## Create an automation with Agent Builder
 
@@ -57,12 +57,12 @@ Use the guided route to have {{agent-builder}} propose and set up an automation 
     - **Other strategies**: {{agent-builder}} asks you to confirm a plan before it builds anything:
 
         1. Review the plan, which includes the strategy, sources, corpus filter, and expected cost. Ask for changes where necessary, then confirm.
-        2. {{agent-builder}} builds and pilots the workflow, removes the temporary KIs that the pilot wrote, and summarizes the results. Review the summary.
+        2. {{agent-builder}} builds and pilots the workflow, removes the temporary knowledge documents that the pilot wrote, and summarizes the results. Review the summary.
         3. In the confirmation prompt, select **Save and attach**. If the workflow replaces an existing automation, select **Replace** instead.
 
 6. Confirm the run:
 
-    - For an Index/Table Metadata, Bottom-Up, or Cumulative / Wiki-style automation that would write more than five KIs, the first prompt is a pilot of five items. Select **Run pilot**. **Cancel** is the other button.
+    - For an Index/Table Metadata, Bottom-Up, or Cumulative / Wiki-style automation that would write more than five knowledge documents, the first prompt is a pilot of five items. Select **Run pilot**. **Cancel** is the other button.
     - Otherwise, select **Run automation** or **Cancel**.
     - A Targeted KI automation is the exception. {{agent-builder}} runs it without this prompt.
 
@@ -72,9 +72,9 @@ Use the guided route to have {{agent-builder}} propose and set up an automation 
     - In the **Automations** section of the AI index, from the actions menu ({icon}`ellipsis`) for the automation, select **Run** after the workflow is enabled.
     - [Run it from the Workflows UI](#run-schedule-and-monitor-an-automation).
 
-    If the pilot writes a KI for each item, {{agent-builder}} estimates how long the full run takes. Select **Run automation**.
+    If the pilot writes a knowledge document for each item, {{agent-builder}} estimates how long the full run takes. Select **Run automation**.
 
-    If the pilot fails, or doesn't write a KI for each item, {{agent-builder}} reports the problem and stops. The pilot writes real KIs, which the full run replaces. If you cancel the full run, the pilot's KIs stay in the AI index.
+    If the pilot fails, or doesn't write a knowledge document for each item, {{agent-builder}} reports the problem and stops. The pilot writes real knowledge documents, which the full run replaces. If you cancel the full run, the pilot's knowledge documents stay in the AI index.
 7. The full run continues in the background. To check on it, ask {{agent-builder}} for a progress update.
 8. Return to the AI index and confirm that the workflow appears in the **Automations** section.
 
@@ -86,7 +86,7 @@ Use the guided route to have {{agent-builder}} propose and set up an automation 
 :::
 -->
 
-When {{agent-builder}} builds a workflow for a strategy that has no template, it pilots the workflow and deletes the temporary KIs the pilot wrote before you save it. Focus your review on the source data it reads, what each KI represents, the claims and query guidance it generates, and the checks it performs before writing a KI. You do not need to understand every line of the generated YAML.
+When {{agent-builder}} builds a workflow for a strategy that has no template, it pilots the workflow and deletes the temporary knowledge documents the pilot wrote before you save it. Focus your review on the source data it reads, what each knowledge document represents, the claims and query guidance it generates, and the checks it performs before writing a knowledge document. You do not need to understand every line of the generated YAML.
 
 ## Create an automation manually
 
@@ -94,8 +94,8 @@ Use the manual route when you intend to author the workflow yourself:
 
 1. Open the AI index. In the **Automations** section, select **Add automation** → **Create workflow**.
 2. {{context-engine}} creates and attaches a workflow with **Enabled** turned off, then opens it in the Workflows YAML editor.
-3. Replace the generic starter workflow with the trigger and steps that generate the intended KIs.
-4. Include the appropriate {{context-engine}} workflow steps to create, update, verify, or delete KIs.
+3. Replace the generic starter workflow with the trigger and steps that generate the intended knowledge documents.
+4. Include the appropriate {{context-engine}} workflow steps to create, update, verify, or delete knowledge documents.
 5. Test the workflow, review its output, then save it.
 6. Return to the AI index and confirm that the workflow appears in the **Automations** section.
 
@@ -126,15 +126,15 @@ Saving a workflow creates a versioned snapshot. For information about comparing 
 
 Operate an automation from the Workflows UI:
 
-- [Run the workflow manually](/explore-analyze/workflows/authoring-techniques/manage-workflows.md#workflow-run) to generate or refresh KIs immediately.
-- Add a [scheduled trigger](/explore-analyze/workflows/triggers/scheduled-triggers.md) when its KIs must refresh automatically.
+- [Run the workflow manually](/explore-analyze/workflows/authoring-techniques/manage-workflows.md#workflow-run) to generate or refresh knowledge documents immediately.
+- Add a [scheduled trigger](/explore-analyze/workflows/triggers/scheduled-triggers.md) when its knowledge documents must refresh automatically.
 - [Monitor the execution](/explore-analyze/workflows/authoring-techniques/monitor-workflows.md#workflows-monitor-execution) and inspect the inputs, outputs, and errors for each step.
 - Use the **Enabled** toggle to control whether the workflow responds to its configured triggers.
 
-After a successful run, return to the AI index's **Knowledge Indicators** tab and confirm that the expected KIs were created or updated.
+After a successful run, return to the AI index's **Knowledge documents** tab and confirm that the expected knowledge documents were created or updated.
 
 :::{tip}
-To steer an {{agent-builder}} agent toward the generated KIs, open **Manage components** → **Agents**, create or edit an agent, and add the AI index in its settings. For the complete setup and testing flow, refer to [Use {{context-engine}} with {{agent-builder}}](use-context-engine-with-agent-builder.md).
+To steer an {{agent-builder}} agent toward the generated knowledge documents, open **Manage components** → **Agents**, create or edit an agent, and add the AI index in its settings. For the complete setup and testing flow, refer to [Use {{context-engine}} with {{agent-builder}}](use-context-engine-with-agent-builder.md).
 :::
 
 ## Detach or delete an automation

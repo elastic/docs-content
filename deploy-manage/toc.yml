@@ -428,6 +428,7 @@ toc:
           - file: tools/snapshot-and-restore/searchable-snapshots.md
             children:
               - file: tools/snapshot-and-restore/restore-searchable-snapshot-to-regular-index.md
+      - hidden: tools/data-recovery.md
       - file: tools/cross-cluster-replication.md
         children:
           - file: tools/cross-cluster-replication/set-up-cross-cluster-replication.md

@@ -261,7 +261,7 @@ EOF
 
 :::
 
-If you see errors, check that your index mapping and {{infer}} endpoint are configured correctly. If you ingest data with web crawlers or connectors instead of the Bulk API, [update the index mapping]({{es-apis}}operation/operation-indices-put-mapping) to include the `semantic_text` field and run a full crawl or sync to generate embeddings for existing documents.
+If you see errors, check that your index mapping and {{infer}} endpoint are configured correctly. If you ingest data with web crawlers or content crawlers instead of the Bulk API, [update the index mapping]({{es-apis}}operation/operation-indices-put-mapping) to include the `semantic_text` field and run a full crawl or sync to generate embeddings for existing documents.
 
 ## Run a semantic search query [semantic-text-semantic-search]
 
