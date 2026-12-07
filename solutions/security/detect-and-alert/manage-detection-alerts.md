@@ -150,12 +150,12 @@ Access actions from the **More actions** (**…**) menu in the Alerts table, or 
 | [Apply alert tags](#apply-alert-tags) | Categorize alerts for filtering |
 | [Add {{elastic-endpoint}} exception](/solutions/security/manage-elastic-defend/elastic-endpoint-exceptions.md) | Prevent {{elastic-endpoint}} alerts for specific conditions |
 | [Add rule exception](#add-exception-from-alerts) | Prevent rule from generating similar alerts |
-| {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` [Run a workflow from an alert](#run-workflow-from-alert) | Run an Elastic workflow for on-demand response or investigation |
+| [Run a workflow from an alert](#run-workflow-from-alert) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Run an Elastic workflow for on-demand response or investigation |
 | [Isolate host](/solutions/security/endpoint-response-actions/isolate-host.md) | Isolate the alert's host from the network |
 | [Response actions](/solutions/security/endpoint-response-actions.md) | Execute response actions on the host |
 | [Run Osquery](/solutions/security/investigate/run-osquery-from-alerts.md) | Query the host for additional context |
 | [Investigate in Timeline](#signals-to-timelines) | Open alert in Timeline for analysis |
-| {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` [Add to chat](#add-alerts-to-chat) | Send up to 100 selected alerts to {{agent-builder}} for triage |
+| [Add to chat](#add-alerts-to-chat) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Send up to 100 selected alerts to {{agent-builder}} for triage |
 | [Analyze process tree](/solutions/security/investigate/visual-event-analyzer.md) | Visualize process relationships |
 
 ### Change alert status [detection-alert-status]
