@@ -19,9 +19,9 @@ This tutorial walks you through setting up semantic search using the [`semantic_
 - Ingest documents that are automatically chunked and converted to vector embeddings
 - Query your data using semantic search with both Query DSL and {{esql}}
 
-`semantic_text` is the recommended way to set up semantic search in the {{stack}}. It handles chunking and {{infer}} at ingestion time with sensible defaults, so you don't need to configure embedding models manually or build {{infer}} ingest pipelines.
-
 If you want a general search quickstart covering keyword and hybrid search, or want to manage your own vector fields and ingest pipelines instead, refer to [Related pages](#semantic-text-further-examples).
+
+`semantic_text` is the recommended way to set up semantic search in the {{stack}}. It handles chunking and {{infer}} at ingestion time with sensible defaults, so you don't need to configure embedding models manually or build {{infer}} ingest pipelines.
 
 ## Requirements [semantic-text-requirements]
 

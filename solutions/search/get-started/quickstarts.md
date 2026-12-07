@@ -27,7 +27,7 @@ You can use this quickstart with any type of deployment, although for most searc
 The project takes about a minute to start. When it is ready, open the project. The **Getting started** page displays the **{{es}} endpoint** and a generated API key. Copy both values. If you need a new API key, refer to [Create an API key](/solutions/search/set-up/api-key-and-endpoints.md#get-your-api-key).
 
 :::{note}
-If you use an existing deployment, make sure a [default {{infer}} endpoint](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints) is available for `semantic_text`. The example output assumes `.jina-embeddings-v5-text-small`, so scores and result order can vary if your deployment uses another endpoint.
+`semantic_text` uses a [default {{infer}} endpoint](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints) automatically on {{ech}} and {{serverless-short}}, while self-managed clusters need an [{{infer}} option configured](/solutions/search/semantic-search/semantic-search-semantic-text.md#semantic-text-requirements). Example output assumes `.jina-embeddings-v5-text-small`, so scores and result order can vary.
 :::
 
 ## Choose how to run the examples [vector-full-text-search-install-sdk]
