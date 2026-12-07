@@ -50,8 +50,6 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Removes the **Add to Timeline** cell action from visualizations in dashboards opened from {{elastic-sec}}. Dashboards opened from the {{kib}} **Dashboards** app are unchanged [#286390]({{kib-pull}}286390).
 
 #### Attack Discovery [elastic-security-9.6.0-features-attack-discovery]
-% Also documented in the 9.5.0 release notes.
-* Integrates Attack Discovery 2.0 workflow-based generation with alerting-framework scheduling and registers {{agent-builder}} skills for editing and troubleshooting workflows [#260816]({{kib-pull}}260816), [#260811]({{kib-pull}}260811).
 * Adds the public Attacks API for searching attacks and updating their status, tags, and assignees, and publishes it in the {{kib}} API documentation [#277822]({{kib-pull}}277822).
 
 #### Automatic Import [elastic-security-9.6.0-features-automatic-import]
@@ -70,8 +68,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 #### Detection rules and exceptions [elastic-security-9.6.0-features-detection-rules-and-exceptions]
 * Adds MITRE ATLAS support to detection rules, using MITRE ATLAS `2026.09`. The **MITRE ATT&CK® coverage** page gets a framework tab, the rule creation form groups threat mappings by framework, and rule details, the rule upgrade view, and the alert details flyout show ATLAS mappings [#298185]({{kib-pull}}298185), [#296562]({{kib-pull}}296562), [#302501]({{kib-pull}}302501).
-% Also documented in the 9.5.0 release notes.
-* Updates MITRE ATT&CK mappings to `v19.1` [#278547]({{kib-pull}}278547).
+* Updates MITRE ATT&CK mappings to `v20.1` [#307081]({{kib-pull}}307081).
 * Speeds up importing new and existing detection rules by creating or updating them in bulk instead of one at a time [#275695]({{kib-pull}}275695), [#291560]({{kib-pull}}291560).
 * Speeds up re-importing detection rules with overwrite enabled by skipping rules that haven't changed, which also fixes blank change history entries. The import API response includes a new `rules_summary` field with the number of created, updated, skipped, and failed rules. For example, if you re-import a file of 1,000 rules where only one rule changed, the import updates only that rule, and `rules_summary` returns `{ "created": 0, "updated": 1, "skipped": 999, "failed": 0 }` [#293948]({{kib-pull}}293948).
 * Adds an **Update to Elastic version** bulk action to the Rule Updates table that force-upgrades prebuilt rules to the exact Elastic version, discarding any customizations on the updated rules [#290589]({{kib-pull}}290589).
@@ -182,8 +179,11 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes an issue where the attack flyout didn't open from the **Notes** page for notes added to an attack [#302875]({{kib-pull}}302875).
 * Fixes the Analyzer details panel not scrolling in the new flyout when a document has many fields [#303358]({{kib-pull}}303358).
 * Fixes KQL filters that start with a wildcard, such as `kibana.alert.rule.name: *DGA*`, being dropped from the alerts table when **Group alerts by** is on [#305574]({{kib-pull}}305574).
-* Fixes the AI summary in the alert details flyout failing on every alert when the default model is an external inference endpoint and other models aren't allowed [#306533]({{kib-pull}}306533).
-* Fixes Session View so an alert raised after the last process event of a session shows the alert button on its process [#306664]({{kib-pull}}306664).
+* Fixes the AI summary in the alert details flyout failing on every alert when the default model is an external inference endpoint and other models aren't allowed. The AI summary and the AI Assistant now use your default model instead of falling back to another available model [#306533]({{kib-pull}}306533), [#306604]({{kib-pull}}306604).
+* Fixes Session View so every alert that's newer than the point you opened it from shows the alert button on its process, including alerts raised after the last process event of a session [#306664]({{kib-pull}}306664), [#307137]({{kib-pull}}307137).
+* Fixes opening a related case from the alert details flyout in Timeline, which opened the case in a new tab with Timeline on top of it [#307089]({{kib-pull}}307089).
+* Fixes the "Leave Timeline with unsaved work?" prompt appearing again after you confirmed leaving, for example after using **Investigate in Timeline** [#302418]({{kib-pull}}302418).
+* Improves the rendering speed of the Alerts table, especially in **Event rendered view** and when you expand large alert groups [#308143]({{kib-pull}}308143).
 
 #### Attack Discovery [elastic-security-9.6.0-fixes-attack-discovery]
 * Fixes an issue where long-running Attack Discovery generations could fail with a `Security Exception: token expired` error [#291623]({{kib-pull}}291623).
@@ -191,6 +191,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes Attack Discovery runs that failed or dropped alerts when the Attack Discovery skill retrieved fewer than 10 alerts, and skips the skill when no open alerts are available to avoid unnecessary model calls [#302303]({{kib-pull}}302303).
 * Fixes Attack Discovery so generation stops with a clear error when a provider content filter refuses the model's response, instead of retrying up to 10 times and reporting `Maximum generation attempts (10) reached` [#302304]({{kib-pull}}302304).
 * Fixes Attack Discovery generations that silently produced no results for users whose role has the Attack Discovery privileges but no access to the anonymization fields index [#305384]({{kib-pull}}305384).
+* Updates Attack Discovery to pre-select the recommended models (GPT-6 Sol, GPT-5.6 Sol, and Claude Opus 5) instead of Claude Sonnet 4.6 when no model is chosen. While **Feature specific models** is on, the **Global model** no longer takes precedence for Attack Discovery [#306885]({{kib-pull}}306885).
 
 #### Automatic Import [elastic-security-9.6.0-fixes-automatic-import]
 * Fixes an issue where uploading a large sample log file in Automatic Import failed. Uploads now send at most 1000 samples and show a warning when additional lines are omitted [#287165]({{kib-pull}}287165).
@@ -253,6 +254,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes rule exception items being deleted immediately from the actions menu with no warning. {{kib}} now shows a confirmation dialog before it deletes the exception item [#286807]({{kib-pull}}286807).
 * Fixes a privilege check gap so that enabling a rule, or bulk-enabling rules, re-checks the privileges that the rule's parameters require, such as {{elastic-defend}} response actions, for the user who enables it [#301111]({{kib-pull}}301111).
 * Fixes ES|QL rules losing alerts, and failing, when the query returns a reserved metadata column such as `_source` or `_ignored`. {{kib}} now drops those columns from the alert, and the rule execution reports a warning that names them [#302055]({{kib-pull}}302055).
+* Improves the performance of bulk rule operations, such as importing rules, by skipping response action privilege checks for rules that don't have response actions [#304858]({{kib-pull}}304858).
 
 #### {{elastic-defend}} [elastic-security-9.6.0-fixes-elastic-defend]
 * Fixes SentinelOne and Microsoft Defender for Endpoint response actions failing to retrieve large responses, and protects the SentinelOne `runscript` output file with the response actions file passcode [#279838]({{kib-pull}}279838).
@@ -262,6 +264,8 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes the **Download script** action in the Script Library so the download link works in non-default {{kib}} spaces and when {{kib}} runs with a custom base path [#298398]({{kib-pull}}298398).
 * Fixes an issue where new {{elastic-defend}} policies on Platinum licenses enabled **Device Control** by default, even though that feature requires an Enterprise license. Affected policies blocked USB storage and later policy saves failed [#282133]({{kib-pull}}282133).
 * Fixes a crash when you switch to **Advanced** mode while creating a trusted application from an Automatic Troubleshooting insight on the endpoint details page [#306415]({{kib-pull}}306415).
+* Fixes the **Endpoints** list showing deleted {{elastic-defend}} integration policies as existing for users with the {{elastic-defend}} Policy Management privilege but no {{fleet}} or Integrations privileges [#308354]({{kib-pull}}308354).
+* Fixes the actions menu on {{elastic-defend}} artifact cards, such as trusted applications and event filters, closing by itself when the list refreshed [#304243]({{kib-pull}}304243).
 * Improves how {{elastic-defend}} on Linux handles DNS events when packet data is incomplete or unavailable.
 * Fixes {{elastic-defend}} on Linux to report DNS event sources as unsupported on kprobe-based kernels.
 * Fixes an issue where {{elastic-defend}} immediately retried sending documents when {{es}} failed to ingest them.
