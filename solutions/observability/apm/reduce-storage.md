@@ -23,12 +23,12 @@ See [Transaction sampling](/solutions/observability/apm/transaction-sampling.md)
 
 ## Use built-in metric aggregation [apm-built-in-aggregation]
 
-{{apm-server-or-mis}} already aggregates your data to save storage. It rolls up transaction, span, error, log, and metric events into transaction, service-transaction, service-destination, and service-summary metrics at 1-minute, 10-minute, and 60-minute intervals. The {{apm-app}} uses these aggregated metrics for its visualizations, so it doesn't need to query raw trace events.
+{{apm-server-or-mis}} already aggregates your data to save storage. It rolls up transaction, span, error, log, and metric events into transaction, service-transaction, service-destination, and service-summary metrics at 1-minute, 10-minute, and 60-minute intervals. The {{apm-app}} uses these aggregated metrics for visualizations such as latency, throughput, and error rate, so those charts don't depend on raw trace events. Detailed views, like [trace samples](/solutions/observability/apm/transactions-ui.md#transaction-trace-sample), still read raw events, so keep them as long as you need that level of detail.
 
 This has two practical effects on storage:
 
-* **Longer retention for less data.** Aggregated metrics take less space than the raw events they summarize, and their default {{ilm-init}} policies keep them for 90 to 390 days. Raw traces are kept for 10 days. See [default policies](/solutions/observability/apm/index-lifecycle-management.md#index-lifecycle-policies-default).
-* **Sampling doesn't empty your charts.** Metrics are weighted by the head-based sampling rate to estimate the full population, so you can lower the sample rate without losing the service-level view. See [how sampling affects metrics](/solutions/observability/apm/transaction-sampling.md).
+* **Longer retention for less data.** Aggregated metrics take less space than the raw events they summarize. On {applies_to}`stack: ga`, the default {{ilm-init}} policies keep aggregated metrics for 90 to 390 days, and raw trace events for 10 days (90 days for RUM traces). See [default policies](/solutions/observability/apm/index-lifecycle-management.md#index-lifecycle-policies-default).
+* **Charts keep working with sampling.** Metrics are weighted by the inverse of the head-based sampling rate to estimate the full population. This works at moderate rates, but estimation error grows as the rate drops, and an interval can contain no sampled events. OpenTelemetry also needs a sampler that propagates the sample rate. See [how sampling affects metrics](/solutions/observability/apm/transaction-sampling.md).
 
 To learn which metrics are produced and which dimensions they keep, refer to [Metrics in Elastic APM](/solutions/observability/apm/metrics.md). For background on how the rollups work, read the [continuous rollups blog post](https://www.elastic.co/observability-labs/blog/apm-ui-performance-continuous-rollups-service-metrics).
 
