@@ -456,7 +456,7 @@ subs:
   openai-daybreak: "OpenAI Daybreak"
   daybreak: "Daybreak"
   kube-stack-version: 0.16.0
-  helm-version: 4.3.0
+  helm-version: 4.3.2
   ece-docker-images-8: 8.19.24
   ece-docker-images-9: 9.5.6
   search-platform: "Search AI Platform"
