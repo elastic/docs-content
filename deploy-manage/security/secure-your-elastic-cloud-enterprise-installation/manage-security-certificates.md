@@ -10,7 +10,11 @@ products:
 
 # Manage security certificates [ece-manage-certificates]
 
-During installation, {{ece}} generates certificates so that you can connect to your installation securely. In order to connect securely, you must first download and trust the CA certificates generated during installation before issuing any requests to ECE. If your organization operates as its own certificate authority, you can provide your certificates for ECE to avoid a security warning when connecting to the Cloud UI over HTTPS.
+During installation, {{ece}} generates certificates signed by its own CA so that you can connect to your installation securely. To connect securely, you must first download and trust the CA certificates generated during installation before issuing any requests to ECE. 
+
+::::{warning}
+The generated certificates are intended to get you started. As part of [preparing your installation for production](../../deploy/cloud-enterprise/post-installation-steps.md), you should create and upload your own Cloud UI, proxy, and Adminconsole certificates, signed either by a public CA or by your organization's own CA, as described in the following sections.
+::::
 
 In these instructions, we show you how you can download the security certificate that gets generated during the ECE installation and use it to add your own TLS/SSL certificates. You can add your TLS/SSL certificates any time after you have installed ECE on your hosts. In addition to the steps shown here, you might also need to import your CA certificate into your browser certificate chain, if you don’t already use the same certificate within your organization.
 

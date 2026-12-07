@@ -430,6 +430,7 @@ toc:
           - file: tools/snapshot-and-restore/searchable-snapshots.md
             children:
               - file: tools/snapshot-and-restore/restore-searchable-snapshot-to-regular-index.md
+      - hidden: tools/data-recovery.md
       - file: tools/cross-cluster-replication.md
         children:
           - file: tools/cross-cluster-replication/set-up-cross-cluster-replication.md
@@ -628,6 +629,9 @@ toc:
               - file: users-roles/cluster-or-deployment-auth/anonymous-access.md
               - file: users-roles/cluster-or-deployment-auth/token-based-authentication-services.md
               - file: users-roles/cluster-or-deployment-auth/service-accounts.md
+                children:
+                  - file: users-roles/cluster-or-deployment-auth/manage-service-accounts-in-kibana.md
+                  - file: users-roles/cluster-or-deployment-auth/authenticate-kibana-api-with-service-account.md
               - file: users-roles/cluster-or-deployment-auth/internal-users.md
               - file: users-roles/cluster-or-deployment-auth/operator-privileges.md
                 children:
