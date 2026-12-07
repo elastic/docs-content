@@ -59,17 +59,15 @@ Alternatively, you can use [{{infer}} APIs]({{es-apis}}group/endpoint-inference)
 
 ## Edit an {{infer}} endpoint [edit-inference-endpoint]
 
-You can update an existing endpoint, for example to replace an API key, without deleting it and creating a new one.
+You can update an existing endpoint, for example to replace an API key, without deleting it and creating a new one. What {{kib}} saves when you select **Save** depends on your version:
+
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` {{kib}} saves your changes to every setting and secret that the service lets you update. If you clear a text field, {{kib}} keeps the saved value. If you clear a list, such as **OAuth2 Scopes**, {{kib}} empties the saved list.
+- {applies_to}`stack: ga 9.0-9.6` {{kib}} saves only a new API key and changes to the allocation settings. It doesn't save other changes.
+
+To edit an endpoint:
 
 1. From the actions menu in the row of the endpoint, select **Edit endpoint**.
 1. Change the settings you need.
 
-   You can't edit settings that are fixed when you create the endpoint, such as the endpoint ID and the service.
-1. Select **Save**.
-
-Secrets, such as API keys, start empty when you edit an endpoint. If you leave a secret empty, {{kib}} keeps the secret that's saved.
-
-What {{kib}} saves when you select **Save** depends on your version:
-
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` {{kib}} saves your changes to every setting and secret that the service lets you update. If you clear a text field, {{kib}} keeps the saved value. If you clear a list, such as **OAuth2 Scopes**, {{kib}} empties the saved list.
-- {applies_to}`stack: ga 9.0-9.6` {{kib}} saves only a new API key and changes to the allocation settings. It doesn't save other changes.
+   You can't edit settings that are fixed when you create the endpoint, such as the endpoint ID and the service. Secrets, such as API keys, start empty. If you leave a secret empty, {{kib}} keeps the secret that's saved.
+1. Select **Save**. {{kib}} closes the form and shows **Inference endpoint updated successfully**.
