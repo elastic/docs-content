@@ -14,10 +14,10 @@ products:
 
 If {{product.apm}} services and metrics don't appear in {{kib}} despite a healthy-looking traces pipeline, check the `elasticapmconnector` for misconfiguration. This is one of the most common causes of a silent, empty {{product.apm}} UI when using the {{agent}} with direct {{es}} ingestion.
 
-:::{note}
-This page applies when your Collector writes to {{es}} itself, whether through the `elasticsearch` exporter (typically in `otel` mapping mode) or through the OTLP/HTTP exporter to the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md) on the `/_otlp` path. Neither destination runs the `elasticapmprocessor` or the `elasticapmconnector`, so your Collector has to run both.
+This page applies when your Collector writes to {{es}} itself, whether through the `elasticsearch` exporter (typically in `otel` mapping mode) or through the OTLP/HTTP exporter to the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md) on the `/_otlp` path. Neither {{es}} API runs the `elasticapmprocessor` or the `elasticapmconnector`, so your Collector has to run both.
 
-`/_otlp` is a native {{es}} ingest API and is not the {{motlp}}, even though both accept OTLP. If you're sending data to the [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) or {{apm-server-or-mis}} using OTLP, neither component is required: those endpoints enrich traces and generate {{product.apm}} metrics for you.
+:::{note}
+If you're sending data to the [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) or {{apm-server-or-mis}} using OTLP, neither component is required: those endpoints enrich traces and generate {{product.apm}} metrics for you. `/_otlp` is a native {{es}} ingest API and isn't the {{motlp}}, even though both accept OTLP.
 :::
 
 For general no-data troubleshooting, refer to [No logs, metrics, or traces visible in {{kib}}](/troubleshoot/ingest/opentelemetry/no-data-in-kibana.md).

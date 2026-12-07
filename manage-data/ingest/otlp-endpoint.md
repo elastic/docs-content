@@ -43,7 +43,7 @@ For an overview of the recommended OpenTelemetry-based ingestion architecture, r
 
 Use the {{es}} OTLP endpoint directly only in the following cases:
 
-* You operate a gateway Collector and send data from the gateway to {{es}} with the `OTLP/HTTP` exporter.
+* You operate a gateway Collector and send data from the gateway to {{es}} with the OTLP/HTTP exporter.
   Refer to [Choose an exporter for the gateway](#gateway-exporter) for how this exporter compares to the {{es}} exporter.
 * You build a development-only setup in which an application SDK sends OTLP data directly to the cluster, and you accept the [trace enrichment and {{product.apm}} metrics limitation](#limitations).
 
@@ -59,10 +59,10 @@ This limit is about the number of connections to {{es}}, not the number of appli
 
 ### Choose an exporter for the gateway [gateway-exporter]
 
-A gateway Collector can write to {{es}} in two ways: the [`OTLP/HTTP` exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter) writes to `/_otlp`, and the [{{es}} exporter](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md) writes through the [bulk API]({{es-apis}}operation/operation-bulk).
-Neither exporter enriches traces or produces aggregated {{product.apm}} metrics on its own, so run the `elasticapm` processor and connector in the gateway pipeline before whichever exporter you choose.
+A gateway Collector can write to {{es}} in two ways: the [OTLP/HTTP exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter) writes to `/_otlp`, and the [{{es}} exporter](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md) writes through the [bulk API]({{es-apis}}operation/operation-bulk).
+Neither exporter enriches traces or produces aggregated {{product.apm}} metrics on its own, so run the `elasticapm` processor and connector in the gateway pipeline before either exporter.
 
-To send data from the gateway to {{es}}, prefer the `OTLP/HTTP` exporter. Compared to the bulk API, ingesting through OTLP offers:
+For metrics, prefer the OTLP/HTTP exporter. For traces and logs, keep the {{es}} exporter while `/_otlp/v1/traces` and `/_otlp/v1/logs` are in technical preview. Compared to the bulk API, ingesting metrics through OTLP offers:
 
 * Improved ingestion performance, especially for payloads with many resource attributes.
 * Simplified mapping: data streams, index templates, dimensions, and metrics are derived dynamically from OTLP metadata.
@@ -113,7 +113,7 @@ For example, an API key role descriptor that allows ingesting all three signals:
 
 ### Configure an OpenTelemetry Collector
 
-To send data from an OpenTelemetry Collector to an {{es}} OTLP endpoint, configure the [`OTLP/HTTP` exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter):
+To send data from an OpenTelemetry Collector to an {{es}} OTLP endpoint, configure the [OTLP/HTTP exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter):
 
 ```yaml
 exporters:
@@ -157,12 +157,12 @@ Tune them for your workload and Collector resources.
 They are local to each Collector instance and don't increase {{es}} ingest capacity.
 If many applications need to send telemetry, scale out the gateway Collector.
 
-Supported `compression` values are `gzip` (the `OTLP/HTTP` exporter default) and `none`.
+Supported `compression` values are `gzip` (the OTLP/HTTP exporter default) and `none`.
 
-In a [development-only setup](#when-to-use), you can send data from a custom application by pointing the `OTLP/HTTP` exporter of an [OpenTelemetry language SDK](https://opentelemetry.io/docs/getting-started/dev/) at the corresponding {{es}} OTLP endpoint path.
+In a [development-only setup](#when-to-use), you can send data from a custom application by pointing the OTLP/HTTP exporter of an [OpenTelemetry language SDK](https://opentelemetry.io/docs/getting-started/dev/) at the corresponding {{es}} OTLP endpoint path.
 
 :::{note}
-Only `encoding: proto` is supported, which the `OTLP/HTTP` exporter uses by default.
+Only `encoding: proto` is supported, which the OTLP/HTTP exporter uses by default.
 :::
 
 ## Routing to data streams
