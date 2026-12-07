@@ -28,7 +28,7 @@ For details, refer to [{{agent-builder}} permissions](/explore-analyze/ai-featur
 ::::
 
 [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) replaces Elastic AI Assistants:
-- {applies_to}`serverless: { observability: deprecated }` {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {{obs-ai-assistant}}
+- {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: { observability: deprecated }`  {{obs-ai-assistant}}
 - {applies_to}`stack: ga 9.0-9.5, deprecated 9.6+` {applies_to}`serverless: deprecated` AI Assistant for Security
 
 Switching changes the chat experience only. It doesn't migrate your AI Assistant conversations, prompts, or knowledge base entries, and {{agent-builder}} can't be configured to access these resources. Use the [feature replacements](#feature-differences-between-agent-builder-and-ai-assistant) to re-create what you need.
