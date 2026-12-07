@@ -10,6 +10,8 @@ features:
 api:
   # CloudFront remote specs - mirror https://d29hkgsdo66d1n.cloudfront.net/index.json.
   # No local spec files: each key fetches remotely on serve/build. Paths: /api/<key>/
+  # The Kibana docset declares kibana and kibana-serverless, and the Cloud docset (elastic/cloud) declares cloud,
+  # cloud-enterprise and cloud-billing. Declaring a key in two docsets fails the assembled build.
   elasticsearch:
     - spec: elasticsearch.json
       product: elasticsearch
@@ -18,28 +20,6 @@ api:
     - spec: elasticsearch-serverless.json
       product: serverless-elasticsearch
       repository: elastic/elasticsearch-specification
-  kibana:
-    - spec: kibana.yaml
-      product: kibana
-      repository: elastic/kibana
-      children:
-        - file: spaces.md
-  kibana-serverless:
-    - spec: kibana-serverless.yaml
-      product: kibana
-      repository: elastic/kibana
-  cloud:
-    - spec: cloud.json
-      product: cloud-hosted
-      repository: elastic/cloud
-  cloud-enterprise:
-    - spec: cloud-enterprise.json
-      product: cloud-enterprise
-      repository: elastic/cloud
-  cloud-billing:
-    - spec: cloud-billing.yaml
-      product: ess
-      repository: elastic/cloud
   cloud-connect:
     - spec: cloud-connect.yml
       product: ess
@@ -124,6 +104,8 @@ exclude:
   - 'GEMINI.md'
   - 'changelog/**'
   - 'releases/**'
+  # The Kibana API children: pages moved to the Kibana docset (elastic/kibana#308379); keep the old paths out of the build.
+  - 'api/kibana/**'
 
 cross_links:
   - apm-agent-android
@@ -420,6 +402,8 @@ subs:
   models-app: "Trained Models"
   agent-builder: "Elastic Agent Builder"
   context-engine: "Context Engine"
+  # Elastic nightshift. Lowercase "nightshift" is required. Use this substitution instead of typing the name.
+  nightshift: "Elastic nightshift"
   # AlertZero
   alertzero: "AlertZero"
   az-watch: "Watch"

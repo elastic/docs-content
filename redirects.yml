@@ -1,4 +1,9 @@
 redirects:
+  # related to https://github.com/elastic/docs-content/pull/9209
+  'solutions/security/get-started/content-connectors.md': 'solutions/security/get-started/content-crawlers.md'
+  # Context Engine renamed Knowledge Indicators to knowledge documents
+  'explore-analyze/ai-features/context-engine/inspect-and-manage-knowledge-indicators.md': 'explore-analyze/ai-features/context-engine/inspect-and-manage-knowledge-documents.md'
+  'explore-analyze/ai-features/context-engine/evaluate-and-improve-knowledge-indicators.md': 'explore-analyze/ai-features/context-engine/evaluate-and-improve-knowledge-documents.md'
   # related to https://github.com/elastic/docs-content/pull/9392
   'explore-analyze/ai-features/claude-plugin.md': 'explore-analyze/ai-features/agent-plugins/claude-plugin.md'
   # related to https://github.com/elastic/docs-content/pull/9157
@@ -9,6 +14,13 @@ redirects:
   'solutions/security/alertzero/requirements.md': 'solutions/security/alertzero/set-up-alertzero.md'
   # related to https://github.com/elastic/docs-content/pull/9304
   'solutions/security/alertzero/review-first-proposed-action.md': 'solutions/security/alertzero/work-in-alertzero.md'
+  # The Managed OTLP Endpoint routing section moved to the dedicated Data routing page.
+  'reference/managed-inputs/managed-otlp-endpoint.md':
+    to: 'reference/managed-inputs/managed-otlp-endpoint.md'
+    many:
+      - to: 'reference/managed-inputs/data-routing.md'
+        anchors:
+          'routing-telemetry-to-dedicated-datasets-or-namespace': 'routing-telemetry-to-dedicated-datasets-or-namespace'
   # related to https://github.com/elastic/docs-content/pull/4251
   'explore-analyze/visualize/supported-chart-types.md': 'explore-analyze/visualize/lens.md'
   # related to https://github.com/elastic/docs-content/issues/7502
@@ -91,6 +103,14 @@ redirects:
   'deploy-manage/tools/snapshot-and-restore/minio-on-premise-repository.md': 'deploy-manage/tools/snapshot-and-restore/cloud-enterprise.md'
   'reference/observability/fields-and-object-schemas/logs-app-fields.md': '!reference/observability/fields-and-object-schemas.md'
   'reference/observability/fields-and-object-schemas/metrics-app-fields.md': '!reference/observability/fields-and-object-schemas.md'
+  'solutions/observability/infra-and-hosts/universal-profiling.md':
+    to: 'solutions/observability/infra-and-hosts/profiling.md'
+    many:
+      - to: 'solutions/observability/infra-and-hosts/get-started-with-universal-profiling.md'
+        anchors:
+          'profiling-resource-constraints': 'profiling-resource-constraints'
+          'profiling-es-storage': 'profiling-es-storage'
+          'profiling-host-agent-cpu-and-memory': 'profiling-host-agent-cpu-and-memory'
   'solutions/observability/infra-and-hosts/universal-profiling-issues.md': 'release-notes/elastic-observability/index.md'
   'solutions/observability/get-started/quickstart-monitor-hosts-with-opentelemetry.md': 'solutions/observability/get-started/opentelemetry/quickstart/index.md'
   'solutions/observability/get-started/quickstart-unified-kubernetes-observability-with-elastic-distributions-of-opentelemetry-edot.md': 'solutions/observability/get-started/opentelemetry/quickstart/index.md'
@@ -1704,10 +1724,15 @@ redirects:
   'deploy-manage/monitor/stack-audit-logging/auditing-search-queries.md': 'deploy-manage/monitor/stack-audit-logging/auditing-http-request-bodies.md'
 
   # Related to https://github.com/elastic/docs-content/pull/8717
-  'solutions/observability/streams/significant-events/index.md': 'solutions/observability/nightshift/significant-events/index.md'
-  'solutions/observability/streams/significant-events/how-it-works.md': 'solutions/observability/nightshift/significant-events/how-it-works.md'
+  'solutions/observability/streams/significant-events/index.md': 'solutions/observability/nightshift/detection/index.md'
+  'solutions/observability/nightshift/significant-events/index.md': 'solutions/observability/nightshift/detection/index.md'
+  'solutions/observability/streams/significant-events/how-it-works.md': 'solutions/observability/nightshift/detection/index.md'
+  'solutions/observability/nightshift/significant-events/how-it-works.md': 'solutions/observability/nightshift/detection/index.md'
   'solutions/observability/streams/significant-events/operator-guide.md': 'solutions/observability/nightshift/significant-events/operator-guide.md'
-  'solutions/observability/streams/significant-events/knowledge-indicators.md': 'solutions/observability/nightshift/significant-events/knowledge-indicators.md'
+  'solutions/observability/streams/significant-events/knowledge-indicators.md': 'solutions/observability/nightshift/context/knowledge-indicators.md'
+  'solutions/observability/nightshift/significant-events/knowledge-indicators.md': 'solutions/observability/nightshift/context/knowledge-indicators.md'
+  'solutions/observability/nightshift/investigations.md': 'solutions/observability/nightshift/investigation/index.md'
+  'solutions/observability/nightshift/memory.md': 'solutions/observability/nightshift/context/memory.md'
 
   # related to https://github.com/elastic/docs-content/issues/7421
   'cloud-account/change-interface-language.md': 'explore-analyze/find-and-organize/personal-preferences/change-interface-language.md'
