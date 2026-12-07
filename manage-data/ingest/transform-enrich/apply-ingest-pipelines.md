@@ -176,7 +176,7 @@ If you run {{agent}} standalone, you can apply pipelines using an [index templat
 
 ## Pipelines for search indices [pipelines-in-enterprise-search]
 
-When you create {{es}} indices for search use cases, for example by using the web crawler or [connectors](elasticsearch://reference/search-connectors/index.md), {{es}} automatically sets up these indices with specific ingest pipelines. These processors help optimize your content for search. Refer to [*Ingest pipelines in Search*](/solutions/search/ingest-for-search.md) for more information.
+When you create {{es}} indices for search use cases, for example by using the web crawler or [content crawlers](elasticsearch://reference/search-connectors/index.md), {{es}} automatically sets up these indices with specific ingest pipelines. These processors help optimize your content for search. Refer to [*Ingest pipelines in Search*](/solutions/search/ingest-for-search.md) for more information.
 
 ## Related pages
 
