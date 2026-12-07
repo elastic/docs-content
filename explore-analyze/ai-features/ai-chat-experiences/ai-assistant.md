@@ -21,7 +21,7 @@ products:
 
 :::{warning}
 AI Assistant is deprecated:
-- {applies_to}`stack: deprecated 9.4+` {applies_to}`serverless: deprecated` {{obs-ai-assistant}}
+- {applies_to}`stack: deprecated 9.4+` {applies_to}`serverless: { observability: deprecated }` {{obs-ai-assistant}}
 - {applies_to}`stack: deprecated 9.6+` {applies_to}`serverless: deprecated` AI Assistant for Security
 
 Use [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) instead. To switch, refer to [](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md).
@@ -41,7 +41,7 @@ $$$token-limits$$$
 
 AI Assistant requires specific privileges and a large language model (LLM) connector. The capabilities and ways to interact with AI Assistant can differ for each solution. To learn more about how it works in each solution, refer to:
 
-- {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: deprecated` [{{obs-ai-assistant}}](/solutions/observability/ai/observability-ai-assistant.md)
+- {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: { observability: deprecated }` [{{obs-ai-assistant}}](/solutions/observability/ai/observability-ai-assistant.md)
 - {applies_to}`stack: ga 9.0-9.5, deprecated 9.6+` {applies_to}`serverless: deprecated` [AI Assistant for Security](/solutions/security/ai/ai-assistant.md)
 
 To learn more about configuring LLM connectors, refer to:

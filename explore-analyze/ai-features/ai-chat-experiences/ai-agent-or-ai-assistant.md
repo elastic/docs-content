@@ -28,7 +28,7 @@ For details, refer to [{{agent-builder}} permissions](/explore-analyze/ai-featur
 ::::
 
 [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) replaces Elastic AI Assistants:
-- {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: deprecated` {{obs-ai-assistant}}
+- {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: { observability: deprecated }` {{obs-ai-assistant}}
 - {applies_to}`stack: ga 9.0-9.5, deprecated 9.6+` {applies_to}`serverless: deprecated` AI Assistant for Security
 
 Switching changes the chat experience only. It doesn't migrate your AI Assistant conversations, prompts, or knowledge base entries, and {{agent-builder}} can't be configured to access these resources. Use the [feature replacements](#feature-differences-between-agent-builder-and-ai-assistant) to re-create what you need.
@@ -37,6 +37,11 @@ Switching changes the chat experience only. It doesn't migrate your AI Assistant
 
 - {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Agent Builder is the default chat experience for all solutions.
 - {applies_to}`stack: ga =9.3` Agent Builder is the default for {{es}} solution users. {{product.observability}} and {{product.security}} solution users can switch to Agent Builder to opt in.
+
+:::{note}
+:applies_to: {"serverless": {"elasticsearch": "ga", "vectordb": "ga"}}
+In {{es}} and {{es}} {{vectordb}} projects, {{agent-builder}} is the only chat experience and the classic AI Assistant isn't available. There's no setting to change, so skip the steps to switch. To re-create what you stored in the classic AI Assistant's knowledge base, refer to [Replace knowledge base content](#replace-knowledge-base-content).
+:::
 
 {{kib}} might prompt you to switch when your deployment supports it and you have sufficient privileges. You can also switch at any time:
 
