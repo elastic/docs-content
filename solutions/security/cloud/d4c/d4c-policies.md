@@ -60,7 +60,7 @@ These conditions are available only for `file` selectors.
 | operation | The list of system operations to match on. Options include `createExecutable`, `modifyExecutable`, `createFile`, `modifyFile`, `deleteFile`. |
 | ignoreVolumeMounts | If set, ignores file operations on *all* volume mounts. |
 | ignoreVolumeFiles | If set, ignores operations on file mounts only. For example: mounted files, `configMaps`, and secrets. |
-| targetFilePath | A list of absolute file paths to match. Use an exact path such as `/etc/hosts`, or end the path with `/*` or `/**`. For example, `/app/tmp/*` matches entries directly inside `/app/tmp`, and `/app/tmp/**` also matches entries in its subdirectories. The policy rejects wildcards within a filename, such as `/tmp/wgunicorn-*` or `/tmp/snappy-*-libsnappyjava.so`. | |
+| targetFilePath | A list of absolute file paths to match. Use an exact path such as `/etc/hosts`, or end the path with `/*` or `/**`. For example, `/app/tmp/*` matches entries directly inside `/app/tmp`, and `/app/tmp/**` also matches entries in its subdirectories. The policy rejects wildcards within a filename, such as `/tmp/wgunicorn-*` or `/tmp/snappy-*-libsnappyjava.so`. | 
 
 ::::{note}
 In order to ensure precise targeting of file integrity monitoring operations, a `TargetFilePath` is required whenever the `deleteFile`, `modifyFile`, or `createFile` operations are used within a selector.
