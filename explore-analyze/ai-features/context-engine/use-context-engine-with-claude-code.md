@@ -17,7 +17,7 @@ products:
 :::{include} _snippets/hidden-docs-notice.md
 :::
 
-Use {{context-engine}} with Claude Code to bring context distilled from your organization's data into coding sessions. By retrieving relevant [Knowledge Indicators (KIs)](concepts.md#knowledge-indicators) from an [AI index](concepts.md#ai-indices) instead of repeatedly discovering and interpreting source data, Claude Code can complete tasks faster and use fewer model tokens.
+Use {{context-engine}} with Claude Code to bring context distilled from your organization's data into coding sessions. By retrieving relevant [knowledge documents](concepts.md#knowledge-documents) from an [AI index](concepts.md#ai-indices) instead of repeatedly discovering and interpreting source data, Claude Code can complete tasks faster and use fewer model tokens.
 
 The {{context-engine}} skill teaches Claude Code when and how to retrieve context. Claude Code runs the locally installed Elastic CLI, which calls the {{context-engine}} APIs. This integration does not require an MCP server.
 
@@ -31,7 +31,7 @@ You need:
 - Claude Code installed.
 - Node.js 22.12.0 or later to install the Elastic CLI.
 - The `contextEngine:enabled` advanced setting turned on in the {{kib}} space you want to query.
-- An AI index that contains at least one Knowledge Indicator (KI).
+- An AI index that contains at least one knowledge document.
 - The {{context-engine}} **Read** privilege in that space.
 - The {{es}} `read` and `view_index_metadata` privileges for the AI index's backing indices.
 - Permission to create an API key with those {{kib}} and {{es}} privileges.
@@ -107,14 +107,14 @@ After installing or updating the plugin, start a new Claude Code session. Run `/
 Ask a question covered by one of your AI indices. Tell Claude Code to use {{context-engine}} if you want to exercise the integration explicitly. For example:
 
 ```text
-Use Context Engine to explain <subject covered by your AI index>. Tell me which AI index and Knowledge Indicators you used.
+Use Context Engine to explain <subject covered by your AI index>. Tell me which AI index and knowledge documents you used.
 ```
 
 Claude Code should load the skill and run these operations in order:
 
 1. **List** the available AI indices and select one whose description matches the question.
-2. **Describe** that AI index to obtain its {{esql}} target, fields, KI types, tags, and example queries.
-3. **Query** the AI index for relevant KIs and use the results to answer the question.
+2. **Describe** that AI index to obtain its {{esql}} target, fields, knowledge document types, tags, and example queries.
+3. **Query** the AI index for relevant knowledge documents and use the results to answer the question.
 
 For the underlying retrieval sequence, refer to [Retrieve context from an AI index](retrieve-context-from-ai-index.md).
 
@@ -126,7 +126,7 @@ Review the commands Claude Code ran and confirm that it:
 - Listed the available AI indices before selecting one, unless the prompt already identified the AI index.
 - Described the selected AI index before constructing the {{esql}} query.
 - Queried the target and fields returned by the describe operation.
-- Used KIs from the expected AI index to answer the question.
+- Used knowledge documents from the expected AI index to answer the question.
 
 The commands should correspond to the following operations:
 
@@ -150,7 +150,7 @@ For additional API-level failures, refer to [Troubleshoot retrieval](retrieve-co
 
 ## Related Claude integrations
 
-- The [Elastic plugin for Claude](/explore-analyze/ai-features/claude-plugin.md) installs public Elastic agent skills and connects Claude to the Elastic Docs MCP server. It does not connect Claude to your deployment data.
+- The [Elastic plugin for Claude](/explore-analyze/ai-features/agent-plugins/claude-plugin.md) installs public agent skills and connects Claude to the Elastic Docs MCP server. It does not connect Claude to your deployment data.
 - {applies_to}`serverless: experimental` The [Elastic Cloud Serverless connector for Claude](/explore-analyze/ai-features/claude-connector.md) connects Claude on the web or desktop to the {{agent-builder}} MCP server for a {{serverless-full}} project. This is a separate access path from the local skill and Elastic CLI described on this page.
 
 <!--

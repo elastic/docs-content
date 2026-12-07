@@ -47,7 +47,7 @@ For more details about feature availability in {{serverless-short}}, refer to []
 
 | Feature/capability | Fully self-managed, ECE, ECK, ECH | {{serverless-short}} |
 |-------------------|-------------------------------|----------------------|
-| [Reporting](/explore-analyze/report-and-share.md) | All report types and file formats | CSV for Discover sessions and Lens visualizations.<br><br>JSON for dashboards and for Discover sessions (preview).<br><br>PDF and PNG are not available. |
+| [Reporting](/explore-analyze/report-and-share.md) | All report types and file formats | CSV for Discover sessions and Lens visualizations.<br><br>JSON for dashboards and for Discover sessions.<br><br>PDF and PNG are not available. |
 
 ## Data lifecycle
 
@@ -61,7 +61,8 @@ For more details about feature availability in {{serverless-short}}, refer to []
 | Feature/capability | Fully self-managed, ECE, ECK | ECH | {{serverless-short}} |
 |-------------------|-------------------------------|---------|----------------------|
 | Custom plugins and bundles | Available | Available | No |
-| [Self-managed connectors](elasticsearch://reference/search-connectors/self-managed-connectors.md) | Available | Limited | Limited |
+| [Elastic managed content crawlers](/solutions/security/get-started/content-crawlers.md) | No | Available | Available |
+| [Self-managed content crawlers](elasticsearch://reference/search-connectors/self-managed-connectors.md) | Available | Limited | Limited |
 | [{{es}}-Hadoop integration](elasticsearch-hadoop://reference/index.md) | Available | Available | No |
 | Search across clusters or projects | [Cross-cluster search](/explore-analyze/cross-cluster-search.md) | [Cross-cluster search](/explore-analyze/cross-cluster-search.md) | [Cross-project search](/deploy-manage/cross-project-search-config.md) |
 | [Cross cluster replication](/deploy-manage/tools/cross-cluster-replication.md) | Available | Available | [Planned](https://www.elastic.co/cloud/serverless/roadmap) |

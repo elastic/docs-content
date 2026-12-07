@@ -65,15 +65,11 @@ Before committing to this path, note these {{motlp}} limitations:
 Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for the full list of limitations and configuration details.
 ::::
 
-::::{applies-item} ess:
+::::{applies-item} ech:
 
 **Send data to the {{motlp}}.**
 
 The {{motlp}} is GA on {{ech}} and {{serverless-short}}. For application telemetry only, send directly from your EDOT SDK or any OTLP-compatible exporter to the endpoint, with no {{agent}} required. For infrastructure telemetry, run {{agent}} on your hosts or cluster and configure it to export to the {{motlp}} using the OTLP exporter.
-
-:::{note}
-The current {{ech}} quickstarts use a different path: an {{agent}} running on a host and writing directly to {{es}} using the `elasticsearch` exporter. This alternative works, but for new setups, use the mOTLP path. For more information, refer to [Send OTLP data to the {{motlp}}](/solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md).
-:::
 
 Before committing to this path, note these {{motlp}} limitations:
 
@@ -95,7 +91,11 @@ The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments
 * {applies_to}`edot_collector: ga 9.2+` Runs the `elasticapm` processor to enrich trace data with attributes the {{product.observability}} UIs rely on.
 * {applies_to}`edot_collector: ga 9.0-9.1` Runs the `elastictrace` processor to enrich trace data with attributes.
 * Runs the `elasticapm` connector to generate pre-aggregated {{product.apm}} metrics from traces.
-* Routes telemetry to the correct data streams and writes to {{es}} using the `elasticsearch` exporter in the `otel` mapping mode.
+* Routes telemetry to the correct data streams and writes it to {{es}}.
+
+{applies_to}`edot_collector: ga 9.6+` The gateway writes to {{es}} over two paths. It sends metrics, including the pre-aggregated {{product.apm}} metrics from the `elasticapm` connector, to the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md) on the `/_otlp` path using the OTLP/HTTP exporter. It sends traces and logs using the `elasticsearch` exporter in the `otel` mapping mode. The `/_otlp` endpoint doesn't run the `elasticapm` processor or connector, so both run in the gateway pipelines before the export.
+
+{applies_to}`edot_collector: ga 9.0-9.5` The gateway writes every signal to {{es}} through the `elasticsearch` exporter.
 
 For edge collectors running on your hosts, Kubernetes nodes, or alongside your applications, use the OTLP exporter to forward data to the gateway. The `elasticsearch` exporter is only recommended for the gateway itself, not for edge collectors.
 
@@ -106,13 +106,7 @@ Refer to [{{agent}} modes](elastic-agent://reference/edot-collector/modes.md) an
 
 ## Quickstart for your environment [start-with-otel-quickstarts]
 
-Use the quickstart that matches your deployment and environment:
-
-| Deployment model | Kubernetes | Docker | Hosts or VMs |
-|---|---|---|---|
-| {{product.self}} Stack | [K8s on self-managed](/solutions/observability/get-started/opentelemetry/quickstart/self-managed/k8s.md) | [Docker on self-managed](/solutions/observability/get-started/opentelemetry/quickstart/self-managed/docker.md) | [Hosts on self-managed](/solutions/observability/get-started/opentelemetry/quickstart/self-managed/hosts_vms.md) |
-| {{serverless-full}} | [K8s on serverless](/solutions/observability/get-started/opentelemetry/quickstart/serverless/k8s.md) | [Docker on serverless](/solutions/observability/get-started/opentelemetry/quickstart/serverless/docker.md) | [Hosts on serverless](/solutions/observability/get-started/opentelemetry/quickstart/serverless/hosts_vms.md) |
-| {{ech}} | [K8s on hosted](/solutions/observability/get-started/opentelemetry/quickstart/ech/k8s.md) | [Docker on hosted](/solutions/observability/get-started/opentelemetry/quickstart/ech/docker.md) | [Hosts on hosted](/solutions/observability/get-started/opentelemetry/quickstart/ech/hosts_vms.md) |
+After you choose your ingestion path, follow the quickstart that matches your deployment and environment. Select yours from the matrix in [{{edot}} quickstarts](/solutions/observability/get-started/opentelemetry/quickstart/index.md).
 
 To send OTLP data directly to {{serverless-full}} or {{ech}} without running {{agent}}, follow [Send OTLP data to the {{motlp}}](/solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md).
 
@@ -133,7 +127,7 @@ Available EDOT SDKs (all GA unless noted):
 * [EDOT PHP](elastic-otel-php://reference/edot-php/setup/index.md)
 * [EDOT Android](apm-agent-android://reference/edot-android/index.md)
 * [EDOT iOS](apm-agent-ios://reference/edot-ios/index.md)
-* {applies_to}`edot_browser: preview` [EDOT Browser](elastic-otel-rum-js://reference/edot-browser/index.md). For production real user monitoring, continue using the [classic Elastic {{product.apm}} browser agent](apm-agent-rum-js://reference/index.md).
+* {applies_to}`edot_browser: preview 0.1-0.5, ga 1.0+` [EDOT Browser](elastic-otel-rum-js://reference/edot-browser/index.md)
 * {applies_to}`edot_react_native: preview` [EDOT React Native](elastic-otel-react-native://reference/edot-react-native/index.md)
 
 For languages without an EDOT SDK (Go, C++, Ruby, and others), you can use the [contrib OpenTelemetry SDKs](/solutions/observability/apm/opentelemetry/upstream-opentelemetry-collectors-language-sdks.md). These work with Elastic over OTLP but receive community support only.
@@ -142,13 +136,15 @@ For languages without an EDOT SDK (Go, C++, Ruby, and others), you can use the [
 
 ### Use the OTLP exporter at the edge [start-with-otel-otlp-exporter]
 
-Configure your EDOT SDKs and edge {{agent}} instances to use the OTLP exporter. Elastic recommends the `elasticsearch` exporter only for the {{agent}} gateway in a self-managed deployment. Using it at the edge can lead to data loss or incorrect mapping.
+Configure your EDOT SDKs and edge {{agent}} instances to use the OTLP exporter, pointing at the gateway or at the {{motlp}}. Elastic recommends the `elasticsearch` exporter only for the {{agent}} gateway in a self-managed deployment. Using it at the edge can lead to data loss or incorrect mapping.
+
+Don't point edge collectors or SDKs at the {{es}} `/_otlp` endpoint instead. It's a native {{es}} ingest API, so it stores traces without `elasticapm` enrichment and produces no pre-aggregated {{product.apm}} metrics, and many direct clients open many connections to {{es}} and send small batches. For details, refer to [When to use the {{es}} OTLP endpoint](/manage-data/ingest/otlp-endpoint.md#when-to-use).
 
 ### Know when to keep using classic Elastic components [start-with-otel-when-classic]
 
 {{edot}} covers most core {{observability}} use cases, but the following scenarios still work better with classic Elastic ingestion:
 
-* **Web real user monitoring (RUM)**: OTel-native RUM data is not yet available for production use. EDOT Browser is in Technical Preview. For production RUM, use the [classic Elastic {{product.apm}} browser agent](apm-agent-rum-js://reference/index.md).
+* **Web real user monitoring (RUM)**: The {{kib}} **{{user-experience}}** app only shows data from the [classic Elastic {{product.apm}} browser agent](apm-agent-rum-js://reference/index.md), not from EDOT Browser. If you rely on the {{user-experience}} app, keep using the classic browser agent. EDOT Browser also has fewer stable configuration options than the classic agent. Refer to [EDOT Browser limitations](elastic-otel-rum-js://reference/edot-browser/index.md#limitations) for other differences from the classic agent.
 * **Universal Profiling**: Only available with classic Elastic ingestion, and not through OTel-native data.
 * **Existing ECS integrations and dashboards**: Many prebuilt integrations and dashboards use ECS-formatted data and may not work with OpenTelemetry semantic conventions without customization. Install OpenTelemetry content packs from the {{kib}} {{integrations}} UI (search for `otel`) to get OTel-compatible dashboards.
 * **Tail-based sampling (TBS)**: {{edot}} does not provide managed TBS. The {{motlp}} has no TBS support, so you have to configure sampling at the edge before sending. You can configure self-managed TBS, with [some caveats](opentelemetry://reference/compatibility/limitations.md#tail-based-sampling-tbs), in:
