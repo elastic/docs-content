@@ -62,7 +62,7 @@ Alternatively, you can use [{{infer}} APIs]({{es-apis}}group/endpoint-inference)
 You can update an existing endpoint, for example to replace an API key, without deleting it and creating a new one. What {{kib}} saves when you select **Save** depends on your version:
 
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` {{kib}} saves your changes to every setting and secret that the service lets you update. If you clear a text field, {{kib}} keeps the saved value. If you clear a list, such as **OAuth2 Scopes**, {{kib}} empties the saved list.
-- {applies_to}`stack: ga 9.0-9.6` {{kib}} saves only a new API key and changes to the allocation settings. It doesn't save other changes.
+- {applies_to}`stack: ga 9.0-9.6` {{kib}} saves only a new API key and changes to the allocation settings. It doesn't save other changes, but it still shows the **Inference endpoint updated successfully** message.
 
 To edit an endpoint:
 
