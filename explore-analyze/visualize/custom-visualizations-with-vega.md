@@ -445,8 +445,11 @@ In the **Vega-Lite** spec, add the `encoding` block:
   }
 ```
 
-1. Open the **Inspector**. In the flyout, select **Apply and close**, then select **Inspect** in the panel menu. In the full-page **Vega** editor, select **Inspect** in the application menu. Then select **Vega debug** from the **View** dropdown.
-2. From the dropdown, select **data_0**.
+1. Open the **Inspector**, depending on where you edit the spec:
+   - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
+   - In the full-page **Vega** editor, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
+2. From the **View** dropdown, select **Vega debug**.
+3. From the dropdown, select **data_0**.
 
    :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_6.png
    :alt: Table for data_0 showing that the column time_buckets.buckets.key is undefined
@@ -474,12 +477,15 @@ In the **Vega-Lite** spec, add a `transform` block, then select **Run preview** 
   }]
 ```
 
-1. Open the **Inspector**. In the flyout, select **Apply and close**, then select **Inspect** in the panel menu. In the full-page **Vega** editor, select **Inspect** in the application menu. Then select **Vega debug** from the **View** dropdown.
-2. From the dropdown, select **data_0**.
+1. Open the **Inspector**, depending on where you edit the spec:
+   - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
+   - In the full-page **Vega** editor, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
+2. From the **View** dropdown, select **Vega debug**.
+3. From the dropdown, select **data_0**.
 
     Vega-Lite displays **undefined** values because there are duplicate names.
 
-3. To resolve the duplicate names, return to the spec (in the flyout, open the panel menu and select **Edit Vega configuration**), add the `transform` and `encoding` blocks, then select **Run preview** or **Update** (depending on your {{kib}} version):
+4. To resolve the duplicate names, return to the spec (in the flyout, open the panel menu and select **Edit Vega configuration**), add the `transform` and `encoding` blocks, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   transform: [{
@@ -596,7 +602,10 @@ Add a `selection` block inside `mark: point`:
 
 Move your cursor around the stacked area chart. The points are able to indicate the nearest point.
 
-The selection is controlled by a signal. To view the signal, open the **Inspector**. In the flyout, select **Apply and close**, then select **Inspect** in the panel menu. In the full-page **Vega** editor, select **Inspect** in the application menu.
+The selection is controlled by a signal. To view the signal, open the **Inspector**, depending on where you edit the spec:
+
+- In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
+- In the full-page **Vega** editor, select **Inspect** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
 
 ::::{dropdown} Expand final Vega-Lite spec
 ```yaml
