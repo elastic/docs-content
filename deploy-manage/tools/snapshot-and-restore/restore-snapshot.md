@@ -506,6 +506,12 @@ DELETE _data_stream/logs-my_app-default
 
 Snapshots aren’t tied to a particular cluster or a cluster name. You can create a snapshot in one cluster and restore it in another [compatible cluster](../../../deploy-manage/tools/snapshot-and-restore.md#snapshot-restore-version-compatibility). Any data stream or index you restore from a snapshot must also be compatible with the current cluster’s version. The topology of the clusters doesn’t need to match.
 
+::::{important}
+Before restoring, set up any [custom plugins and configuration files](/deploy-manage/plugins-and-custom-configuration-files.md#plugins-by-deployment-type) that your indices depend on. Snapshots exclude [node configuration files](/deploy-manage/tools/snapshot-and-restore.md#snapshot-contents).
+
+For example, if an analyzer references a synonym file through `synonyms_path`, make that file available at the configured path on every destination node.
+::::
+
 To restore a snapshot, its repository must be [registered](../../../deploy-manage/tools/snapshot-and-restore/self-managed.md) and available to the new cluster. If the original cluster still has write access to the repository, register the repository as read-only. This prevents multiple clusters from writing to the repository at the same time and corrupting the repository’s contents. It also prevents {{es}} from caching the repository’s contents, which means that changes made by other clusters will become visible straight away.
 
 Before you start a restore operation, ensure the new cluster has enough capacity for any data streams or indices you want to restore. If the new cluster has a smaller capacity, you can:
