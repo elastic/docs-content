@@ -183,20 +183,55 @@ stack: preview 9.6
 
 Annotations mark an event or a period on a time chart, such as a deployment or an outage. The chart needs a time axis, so **Annotations** stays unavailable until the horizontal axis shows time.
 
-In the chart example that compares server and client errors of the previous section, the client errors spike on one day. To mark the outage behind that spike:
+On {{esql}} visualizations, you can place an annotation in the following ways:
 
-1. Select {icon}`plus` **Add layer** → **Annotations**. {{kib}} creates an annotation immediately.
-2. Turn on **Apply as range**, then set **From** and **To** to the start and end of the outage.
-3. In **Name**, enter a label for the annotation, such as `eu-west-36 outage`.
+- **By date**: Mark a moment or a period that you choose, such as a deployment or an outage.
 
-:::{image} /explore-analyze/images/esql-visualization-layer-annotation.png
-:alt: The chart of web log events with an annotation named eu-west-36 outage, shading the period of the client errors spike
-:screenshot:
-:::
+    In the chart example that compares server and client errors of the previous section, the client errors spike on one day. To mark the outage behind that spike:
 
-To mark a single moment instead, such as a deployment, leave **Apply as range** off and set **Annotation date**.
+    1. Select {icon}`plus` **Add layer** → **Annotations**. {{kib}} creates an annotation immediately.
+    2. Turn on **Apply as range**, then set **From** and **To** to the start and end of the outage.
+    3. In **Name**, enter a label for the annotation, such as `eu-west-36 outage`.
 
-If you're used to adding [annotations](lens.md#add-annotations) to visualizations created using the point-and-click editor, annotations on {{esql}} visualizations work differently. You place each annotation yourself, by date or by date range. You can't base an annotation on a query or reuse one from the annotation library.
+    :::{image} /explore-analyze/images/esql-visualization-layer-annotation.png
+    :alt: The chart of web log events with an annotation named eu-west-36 outage, shading the period of the client errors spike
+    :screenshot:
+    :::
+
+    To mark a single moment instead, such as a deployment, leave **Apply as range** off and set **Annotation date**.
+
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **From an {{esql}} query**: Let your data decide where annotations appear, for example one annotation for each error event.
+
+    1. Select {icon}`plus` **Add layer** → **Annotations**. {{kib}} creates an annotation immediately.
+    2. For **Placement type**, select **ES|QL**.
+    3. Enter a query that returns one row for each annotation, then run it.
+    4. In **Target date field**, select the column that holds the date of each annotation.
+
+    Each annotation has its own query, and each row of the results becomes an annotation on the chart. The query runs for the time range of the chart and can use [{{esql}} variable controls](add-variable-controls.md).
+
+    To mark periods instead of moments, turn on **Time range**, then use **End date field** to select the column that holds the end date. {{kib}} applies the chart time range to the time field of the index that the query reads, so a period that started before the chart time range isn't shown.
+
+    To show a value from your results as the label, set **Text decoration** to **Field** and select the column. For a period, select the column in **Label field** instead. To add more values to the tooltip, select columns in **Show additional fields** in the **Tooltip** section.
+
+    {{kib}} skips rows that have no valid date, and rows where the end date comes before the start date. If a column that you selected is missing from the results or has the wrong type, {{kib}} shows an error that names the annotation and the column.
+
+    By default, the query ignores the dashboard filters and the query from the search bar. To apply them, select the {icon}`gear` **Settings** icon on the layer header, then turn on **Use global filters**. The dashboard time range always applies.
+
+    **Example: Mark server errors**
+
+    To place an annotation on each server error, as in the chart that compares server and client errors, use this query:
+
+    ```esql
+    FROM kibana_sample_data_logs
+    | WHERE response.keyword LIKE "5*"
+    | KEEP @timestamp, host, url
+    | SORT @timestamp DESC
+    | LIMIT 20
+    ```
+
+    Select `@timestamp` as the **Target date field**. To label each annotation with the host that returned the error, set **Text decoration** to **Field** and select `host`. To see the requested URL in the tooltip, select `url` in **Show additional fields**.
+
+If you're used to adding [annotations](lens.md#add-annotations) to visualizations created using the point-and-click editor, annotations on {{esql}} visualizations work differently. You can't reuse an annotation from the annotation library.
 
 #### Add reference lines
 
