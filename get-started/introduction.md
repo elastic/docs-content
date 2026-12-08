@@ -12,7 +12,7 @@ applies_to:
 
 # Elastic solutions overview [introduction]
 
-A solution is a package of Elastic capabilities optimized for a use case. Solutions run on the [Elastic platform](/reference/glossary/index.md#glossary-elastic-platform), which includes {{es}} and {{kib}}.
+A solution is a package of Elastic capabilities optimized for a use case. Solutions run on the [Elastic platform](/get-started/index.md), which includes {{es}} and {{kib}}.
 
 Elastic offers four search-powered solution and project types: {{es}}, {{es}} {{vectordb}}, Elastic {{observability}}, and {{elastic-sec}}.
 
