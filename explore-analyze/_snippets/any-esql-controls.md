@@ -1,21 +1,19 @@
-If a query that uses a variable control should return all the data until a viewer selects a value, make the control's selection optional. Viewers can then clear the control, and the control shows **Any** while nothing is selected.
+If a query should return all the data until a viewer picks a value, make the control's selection optional. While nothing is selected, the control shows **Any** and the query doesn't filter by that variable. When a viewer selects a value, the query filters by it. To show all the data again, the viewer uses the **Clear control** action.
+
+This works in Discover and in dashboard panels. With nothing selected, a condition on the variable also matches documents where the field is empty. The other conditions in the query still apply.
+
+The query must use the variable only in conditions inside a `WHERE` command, with `==`, `IN`, `MV_CONTAINS`, or `MV_INTERSECTS`. Controls that allow multiple selections use `MV_CONTAINS` or `MV_INTERSECTS`, as described for [multi-value controls](#esql-multi-values-controls). For example:
+
+```esql
+FROM logs-* | WHERE host.name == ?host
+```
+
+If a control is optional and its variable appears anywhere else, such as in an `EVAL` command or a `>` comparison, the query returns an error while nothing is selected. The {{esql}} editor warns you about these uses.
 
 To make the selection optional:
 
-1. In your {{esql}} query, use the variable only in conditions inside a `WHERE` command, with `==`, `IN`, `MV_CONTAINS`, or `MV_INTERSECTS`. For example:
-
-    ```esql
-    FROM logs-* | WHERE host.name == ?host
-    ```
-
-    Controls that allow multiple selections use `MV_CONTAINS` or `MV_INTERSECTS`, as described for [multi-value controls](#esql-multi-values-controls).
-
-2. When you define the control, keep **Make selection optional** turned on. For a new control, this option is on by default. It isn't available for controls that replace time intervals.
-
+1. Write your {{esql}} query so that it uses the variable in a supported condition.
+2. When you create or edit the control, turn on **Make selection optional**. For a new control, this option is on by default. If you create the control from a position that doesn't support it, the option is turned off and unavailable, and the control always keeps a selection. The option isn't available for controls that replace time intervals.
 3. Save the control.
-
-The control starts with nothing selected, and the queries that use it return all documents, including documents where the field is empty. This applies to Discover and to dashboard panels. Other conditions in the query still apply. When a viewer selects a value, the query filters by it. To return all documents again, the viewer uses the **Clear control** action.
-
-If you use the variable anywhere else in the query, such as in an `EVAL` command or a `>` comparison, the query returns an error while nothing is selected. When you create a control from one of those positions, **Make selection optional** is turned off and unavailable. If you add such a use to a query whose control is already optional, the {{esql}} editor warns you.
 
 Controls created in earlier versions keep requiring a selection. To make one optional, edit it and turn on **Make selection optional**.

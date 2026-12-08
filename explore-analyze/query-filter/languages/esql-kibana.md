@@ -391,7 +391,7 @@ stack: preview 9.3
 :::
 
 % Link from the product
-### Let a control match any value [esql-any-controls]
+### Make selection optional [esql-any-controls]
 ```{applies_to}
 serverless: preview
 stack: preview 9.7

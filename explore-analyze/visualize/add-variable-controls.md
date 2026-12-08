@@ -64,7 +64,7 @@ serverless: preview
 :::{include} ../_snippets/multi-value-esql-controls.md
 :::
 
-## Let a control match any value [esql-any-controls]
+## Make selection optional [esql-any-controls]
 ```{applies_to}
 serverless: preview
 stack: preview 9.7

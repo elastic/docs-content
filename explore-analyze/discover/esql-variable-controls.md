@@ -51,7 +51,7 @@ stack: preview 9.3
 :::{include} ../_snippets/multi-value-esql-controls.md
 :::
 
-### Let a Discover control match any value [esql-any-controls]
+### Make selection optional in a Discover control [esql-any-controls]
 ```{applies_to}
 serverless: preview
 stack: preview 9.7
