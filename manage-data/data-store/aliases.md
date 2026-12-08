@@ -114,7 +114,7 @@ POST _aliases
 
 When using multiple actions, if some succeed and some fail, a list of per-action results will be returned.
 
-Consider a similar action list to the previous example, but now with an alias `log-non-existing`, which does not yet exist. In this case, the `remove` action will fail, but the `add` action will succeed. The response will contain the list `action_results`, with a result for every requested action.
+Consider a similar action list to the previous example, but now with an alias `logs-non-existing`, which does not yet exist. In this case, the `remove` action will fail, but the `add` action will succeed. The response will contain the list `action_results`, with a result for every requested action.
 
 ```console
 POST _aliases
@@ -169,7 +169,34 @@ The API returns the following result:
 }
 ```
 
-Allowing the action list to succeed partially may not provide the desired result. It may be more appropriate to set `must_exist` to `true`, which will cause the entire action list to fail if a single action fails.
+### Make the action list fail as a whole [must-exist]
+
+Allowing the action list to succeed partially might not give the result you want, for example when you swap an alias from one index to another. To make the whole request fail when a `remove` action doesn't find its alias, set `must_exist` to `true` on that `remove` action:
+
+```console
+POST _aliases
+{
+  "actions": [
+    {
+      "remove": {
+        "index": "index1",
+        "alias": "logs-non-existing",
+        "must_exist": true
+      }
+    },
+    {
+      "add": {
+        "index": "index2",
+        "alias": "logs-non-existing"
+      }
+    }
+  ]
+}
+```
+
+If `logs-non-existing` isn't an alias of `index1`, {{es}} applies none of the actions in the list, and the request fails with an `aliases_not_found_exception` error and a `404` status.
+
+The `must_exist` parameter is only supported for `remove` actions. Set it on each `remove` action in the list that must succeed.
 
 
 ## Add an alias at index creation [add-alias-at-creation]
