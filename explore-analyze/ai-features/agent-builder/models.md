@@ -39,7 +39,7 @@ Learn more about [Elastic Managed LLMs](kibana://reference/connectors-kibana/ela
 These deployments do not include a preconfigured model. To use {{agent-builder}}, you have two options:
 
 - [Connect to the Elastic {{infer-cap}} Service (EIS) using Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md) (recommended) {applies_to}`stack: ga 9.3+`
-- [Configure your own model](#use-additional-models) using an {{infer}} endpoint, or a Generative AI connector {applies_to}`stack: deprecated 9.5` {applies_to}`serverless: deprecated`
+- [Configure your own model](#use-additional-models) using an {{infer}} endpoint, or a Generative AI connector {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.5`
 
 :::
 
@@ -49,7 +49,7 @@ These deployments do not include a preconfigured model. To use {{agent-builder}}
 
 Use the model selector in the chat interface to switch between available models. The selector displays all configured models, including preconfigured models (on {{ech}} and {{serverless-full}}) and any custom {{infer}} endpoints or connectors you set up.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The selector groups models as follows:
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` The selector groups models as follows:
 
 - **Recommended**: the models {{agent-builder}} recommends by default. Refer to [Models recommended by default](#recommended-by-default).
 - **Other**: the other preconfigured models.
@@ -79,7 +79,7 @@ When you call an agent through the [Converse API](kibana-api.md#chat-and-convers
 
 Both parameters route the request to the same underlying model and are mutually exclusive. If you send both, the request fails with a `400` error. If you omit both, the request uses the default model for {{agent-builder}}, as set on the **Feature Settings** page.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` You can also pass `reasoning_level` to set how much reasoning the model does for that request. It accepts the same values as the [`reasoning-level` workflow step field](/explore-analyze/workflows/steps/ai-steps.md#ai-reasoning-level).
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` You can also pass `reasoning_level` to set how much reasoning the model does for that request. It accepts the same values as the [`reasoning-level` workflow step field](/explore-analyze/workflows/steps/ai-steps.md#ai-reasoning-level).
 
 For an example request, refer to [Route a request to a specific model](kibana-api.md#chat-and-conversations).
 
@@ -113,7 +113,7 @@ To change which model is used by default:
 
 ::::
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The **Feature Settings** page also provides per-feature model configuration, allowing you to assign specific models to individual AI capabilities across your deployment. This enables more granular control over model selection.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` The **Feature Settings** page also provides per-feature model configuration, allowing you to assign specific models to individual AI capabilities across your deployment. This enables more granular control over model selection.
 
 For more information about these settings, refer to [](/explore-analyze/ai-features/manage-access-to-ai-assistant.md).
 
@@ -161,23 +161,25 @@ There is no preconfigured fast model. To get one, [connect to EIS through Cloud 
 {{agent-builder}} uses the first model in the fast list. The built-in order depends on your version:
 
 :::::{applies-switch}
-
-:::{applies-item} { stack: ga 9.5.0!-9.5.2! }
-1. Claude Haiku 4.5
-2. Gemini 3.0 Flash
-:::
-
-:::{applies-item} { stack: ga 9.5.3!-9.6 }
-1. Gemini 3.5 Flash-Lite
-2. Claude Haiku 4.5
-:::
-
 :::{applies-item} { stack: ga 9.7+, serverless: ga }
+
 1. Gemini 3.5 Flash-Lite
 2. Claude Haiku 4.5
 3. GPT-6 Luna
-:::
 
+:::
+:::{applies-item} { stack: ga 9.5.0!-9.5.2! }
+
+1. Claude Haiku 4.5
+2. Gemini 3.0 Flash
+
+:::
+:::{applies-item} { stack: ga 9.5.3!-9.6 }
+
+1. Gemini 3.5 Flash-Lite
+2. Claude Haiku 4.5
+
+:::
 :::::
 
 {applies_to}`stack: ga =9.6` EIS can replace the built-in lists for **Fast models** and **Main models** when it provides model capability and family metadata. Without that metadata, the built-in lists are used. While **Use recommended defaults** is on, **Fast models** shows the order in use.
@@ -350,25 +352,27 @@ serverless: ga
 The default main models depend on your version:
 
 :::::{applies-switch}
-
-:::{applies-item} { stack: ga 9.5.0!-9.5.2! }
-- Claude Sonnet 4.6
-- Claude Opus 4.6
-- GPT-5.2
-:::
-
-:::{applies-item} { stack: ga 9.5.3!-9.6 }
-- Claude Sonnet 5
-- Claude Opus 5
-- GPT-5.6 Sol
-:::
-
 :::{applies-item} { stack: ga 9.7+, serverless: ga }
+
 - Claude Opus 5.5
 - Claude Sonnet 5.5
 - GPT-6 Sol
-:::
 
+:::
+:::{applies-item} { stack: ga 9.5.0!-9.5.2! }
+
+- Claude Sonnet 4.6
+- Claude Opus 4.6
+- GPT-5.2
+
+:::
+:::{applies-item} { stack: ga 9.5.3!-9.6 }
+
+- Claude Sonnet 5
+- Claude Opus 5
+- GPT-5.6 Sol
+
+:::
 :::::
 
 ### Incompatible models
