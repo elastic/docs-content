@@ -184,8 +184,8 @@ For examples of ingesting different media types and generating embeddings for te
 ### `jina-embeddings-v5-text-small` on EIS [jina-embeddings-v5-on-eis]
 
 ```{applies_to}
-stack: preview 9.4
-serverless: preview
+stack: ga 9.4+
+serverless: ga
 ```
 
 You can use the `jina-embeddings-v5-text-small` model through Elastic {{infer-cap}} Service. Running the model on EIS means that you use the model on GPUs, without the need of managing infrastructure and model resources.
@@ -325,6 +325,7 @@ Each document type uses a different extraction method by default:
 - PDFs: Converts the PDF's text layer to Markdown. Scanned PDFs have no text layer, so use OCR to extract their content. Refer to [](#document-extraction-parameters).
 - Images: Extracts text with optical character recognition (OCR).
 - Web pages: Converts the page content to Markdown.
+- `robots.txt`: By default, Jina Reader doesn't follow the `robots.txt` file of the website it fetches. To respect it, refer to [](#document-extraction-robots-txt).
 
 #### Change how documents are extracted [document-extraction-parameters]
 
@@ -387,6 +388,53 @@ PUT _inference/document_extraction/my-jina-reader
 2. The Jina Reader model.
 3. Every request to this endpoint uses the `pdf+` preset, unless the request sets its own `preset`.
 
+#### Follow `robots.txt` when extracting web pages [document-extraction-robots-txt]
+
+The default `.jina-reader` endpoint doesn't follow a website's `robots.txt` file. To follow it for every request, create an additional endpoint:
+
+1. Create an endpoint with `robotsTxt` set to `true` in `task_settings.parameters`:
+
+    ```console
+    PUT _inference/document_extraction/my-jina-reader-robots-txt
+    {
+      "service": "elastic",
+      "service_settings": {
+        "model_id": "jina-reader"
+      },
+      "task_settings": {
+        "parameters": {
+          "robotsTxt": true <1>
+        }
+      }
+    }
+    ```
+
+    1. Jina Reader follows the `robots.txt` file of each website it fetches.
+
+2. Send your extraction requests to `my-jina-reader-robots-txt` instead of `.jina-reader`.
+
+Alternatively, to follow `robots.txt` for a single request only, set `robotsTxt` in the request's `task_settings.parameters`:
+
+```console
+POST _inference/document_extraction/.jina-reader
+{
+  "input": [
+    {
+      "content": {
+        "type": "html",
+        "format": "url",
+        "value": "https://example.com/blog/post"
+      }
+    }
+  ],
+  "task_settings": {
+    "parameters": {
+      "robotsTxt": true
+    }
+  }
+}
+```
+
 #### Index the extracted content [document-extraction-index]
 
 Your application sends each document to the extraction endpoint and then indexes the `content` value from the response. To search the content semantically, index it into a [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field:
@@ -434,7 +482,7 @@ You can now use `semantic_text` with the new ELSER endpoint on EIS. To learn how
 
 ##### Get started with semantic search with ELSER on EIS
 
-[Semantic Search with `semantic_text`](/solutions/search/semantic-search/semantic-search-semantic-text.md) has a detailed tutorial on using the `semantic_text` field and using the ELSER endpoint on EIS instead of the default endpoint. This is a great way to get started and try the new endpoint.
+[Semantic search with `semantic_text`](/solutions/search/semantic-search/semantic-search-semantic-text.md) has a step-by-step tutorial on creating a `semantic_text` index, ingesting documents, and choosing an {{infer}} endpoint such as `.elser-2-elastic`.
 
 :::{note}
 If you ran a kNN search and it failed or returned no results, [check whether your vectors are searchable and compatible with kNN search](/solutions/search/vector/knn/troubleshoot-knn-search.md).

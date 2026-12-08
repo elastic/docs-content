@@ -23,7 +23,7 @@ The Federal Information Processing Standard (FIPS) Publication 140, titled "Secu
   * FIPS 140-2 
   * {applies_to}`stack: ga 9.4+` FIPS 140-3
 - [{{kib}}](/deploy-manage/security/fips-kib.md) offers FIPS 140-2 and FIPS 140-3 compliant modes, and as such can run in a Node.js environment configured with a FIPS 140-2 or FIPS 140-3 compliant OpenSSL3 provider.
-- Some [Ingest tools](/deploy-manage/security/fips-ingest.md), including {{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, and {{apm-server}}, are available as FIPS compatible binaries. Depending on the product and version, these binaries use FIPS 140-2 or FIPS 140-3 validated cryptography. Refer to [FIPS mode for Ingest tools](/deploy-manage/security/fips-ingest.md) for the versions in which each tool supports each standard.
+- Some [Ingest tools](/deploy-manage/security/fips-ingest.md), including {{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, {{auditbeat}}, and {{apm-server}}, are available as FIPS compatible binaries. Depending on the product and version, these binaries use FIPS 140-2 or FIPS 140-3 validated cryptography. Refer to [FIPS mode for Ingest tools](/deploy-manage/security/fips-ingest.md) for the versions in which each tool supports each standard.
 - {applies_to}`stack: ga 9.6+` The self-hosted [{{package-registry}}](/reference/fleet/air-gapped.md#air-gapped-diy-epr-fips) for air-gapped environments is available as FIPS 140-3 compliant Docker images for Linux.
 
 :::{note}
