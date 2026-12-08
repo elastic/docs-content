@@ -33,7 +33,7 @@ This procedure uses the [Elastic AI Agent](/explore-analyze/ai-features/agent-bu
 * Ensure **AI Agent** is the chat experience for your space. Refer to [Switch to Agent Builder](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#switch-between-chat-experiences).
 * To include entity risk scores in the analysis, turn on [entity risk scoring](/solutions/security/advanced-entity-analytics/entity-risk-scoring.md).
 * To correlate alerts with {{elastic-sec}} Labs threat intelligence, install **Security labs** content from **GenAI Settings**. Refer to [Security labs content](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#security-labs-content).
-* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` To mask sensitive values, such as email addresses, IP addresses, and host names, before they're sent to the LLM, turn on masking on the **Anonymization** page. Refer to [](/explore-analyze/ai-features/anonymize-ai-requests.md).
+* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` To mask sensitive values, such as email addresses, IP addresses, and host names, before they're sent to the LLM, turn on masking on the [**Anonymization** page](/explore-analyze/ai-features/anonymize-ai-requests.md). Masking matches patterns in values and doesn't use field names. Single-label host names such as `web-01` and bare user names such as `jsmith` aren't masked unless you add a [custom pattern](/explore-analyze/ai-features/anonymize-ai-requests.md#anonymize-ai-requests-custom).
 
 ### Triage a specific alert [triage-alerts-agent-builder-single]
 

@@ -29,21 +29,36 @@ If you don't meet these requirements, the page doesn't appear in the navigation.
 
 ## What gets masked [anonymize-ai-requests-scope]
 
-Masking applies to AI features in the space that use {{kib}}'s shared AI integration, with any connector. For example:
+Masking applies to AI features in the space that use {{kib}}'s shared AI integration, with any connector. It applies only when {{kib}} sends text to the model.
+
+The following are masked:
 
 - [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) chat, including attached alerts and tool calls
 - [{{observability}} AI Assistant](/solutions/observability/ai/observability-ai-assistant.md)
-- [AI steps](/explore-analyze/workflows/steps/ai-steps.md) in workflows
-- [Automatic Migration](/solutions/security/get-started/automatic-migration.md) of detection rules
+- [AI steps](/explore-analyze/workflows/steps/ai-steps.md) in workflows that send text to an LLM: `ai.prompt`, `ai.classify`, `ai.summarize`, and `ai.agent`
 
-Requests sent directly to a connector aren't masked.
-Data returned to external clients through {{agent-builder}}'s MCP server isn't masked.
+- [Automatic Migration](/solutions/security/get-started/automatic-migration.md) of detection rules
+- Attack Discovery that you run from the UI on an AI Connector
+
+The following aren't masked:
+
+- Requests sent directly to a connector
+- Workflow steps that start with `gen-ai.`, `bedrock.`, `gemini.`, or `inference.`: These steps send text to the connector as is. They're deprecated. Use `ai.prompt` instead.
+- Attack Discovery on OpenAI, Amazon Bedrock, or Google Gemini connectors
+- Scheduled Attack Discovery runs, with any connector
+- Data inside a workflow, outside the model call, such as the output of a search step
+
+  For example, a workflow runs a search step and then an `ai.summarize` step. The model receives masked values. The search step output keeps the original host names, IP addresses, and email addresses. So does any later step, such as a case comment or a Slack message. {{kib}} also stores step input and output.
+
+- Data returned to external clients through {{agent-builder}}'s MCP server
+- Images, numbers, and booleans
+- Field names in structured data, such as tool call arguments: {{kib}} masks values but not names. For example, in `{"jdoe@example.com": 3}`, the key is sent as written. Put sensitive data in values, not in keys.
 
 The {{elastic-sec}} AI Assistant also has separate [field-level anonymization settings](/solutions/security/ai/ai-assistant.md#ai-assistant-anonymization) that control which alert fields are sent to the LLM and which are obfuscated.
 
 ## How masking works [anonymize-ai-requests-how]
 
-Each enabled pattern scans text in the request, including the system prompt, messages, and tool call arguments and responses. Each matched value is replaced with a token made of the entity type and a hash of the value, for example `EMAIL_ee4587b4…`. The same entity type and value always produce the same token, so the model can tell values apart and keep track of them without seeing them.
+Each enabled pattern scans text values in the request, including the system prompt, messages, and tool call arguments and responses. Each matched value is replaced with a token made of the entity type and a hash of the value, for example `EMAIL_ee4587b4…`. The same entity type and value always produce the same token, so the model can tell values apart and keep track of them without seeing them.
 
 When the model responds, {{kib}} restores tokens that the model returns unchanged before you see the response, including while it streams. Masked values in tool call arguments are also restored before the tool runs, so tools such as {{esql}} queries run against the real values. Stored conversations keep the original values.
 
@@ -74,7 +89,7 @@ Elastic maintains the built-in patterns. You can turn each one on or off, but yo
 The built-in patterns have the following limits:
 
 - **Host and machine names** match only dot-separated names that end in a recognized suffix. Single-label names such as `server01`, and names such as `nas.local` that have only one label before an internal suffix, aren't masked.
-- **Account and login names** match only the `DOMAIN\name` form, and mask only the `name` part. A user name that appears on its own, such as `jdoe`, isn't masked.
+- **Account and login names** match only the `DOMAIN\name` form, where the domain is upper case and 2 to 15 characters long. Only the `name` part is masked, so `CORP\jdoe` becomes `CORP\USER_NAME_…`. Lower-case domains, such as `corp\jdoe`, and bare names, such as `jdoe`, aren't masked.
 - **IPv4 addresses** also mask four-part version numbers, such as `3.11.4.2`, because they look the same as addresses.
 - Some well-known public sites stay readable so that links in responses keep working:
   - These sites and all their subdomains: `github.com`, `githubusercontent.com`, `gitlab.com`, `stackoverflow.com`, `wikipedia.org`, `virustotal.com`, `owasp.org`, and `ss64.com`.
@@ -116,7 +131,9 @@ Testing also requires `xpack.inference.workers.anonymization.enabled` to be `tru
 A pattern might fail to run, for example because it doesn't compile or it times out. On the **Settings** tab, under **If masking cannot run**, select one of the following:
 
 - **Block the request** (default): If a regular expression can't compile or times out, the request isn't sent to the model.
-- **Allow the request through without the patterns that cannot run**: The request continues. Values that only failed patterns would have matched can be sent unmasked.
+- **Allow the request through without the patterns that cannot run**: The request continues.
+
+  If a pattern doesn't compile, {{kib}} skips only that patter, and the other patterns still apply. If the patterns fail while they run, for example because of a timeout, {{kib}} applies none of them. The request is sent unmasked, including values that the built-in patterns would have masked. For example, a request that times out in this mode sends `web-01.corp.local` and `jdoe@example.com` to the model as written.
 
 ## Upgrade from an earlier version [anonymize-ai-requests-upgrade]
 
