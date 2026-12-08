@@ -16,9 +16,9 @@ products:
 
 # Quickstart: Monitor hosts with {{agent}} [quickstart-monitor-hosts-with-elastic-agent]
 
-In this quickstart guide, you'll learn how to scan your host to detect and collect logs and metrics, then navigate to dashboards to further analyze and explore your observability data. You'll also learn how to get value out of your observability data.
+In this quickstart guide, you’ll learn how to scan your host to detect and collect logs and metrics, then navigate to dashboards to further analyze and explore your observability data. You’ll also learn how to get value out of your observability data.
 
-To scan your host, you'll run an auto-detection script that downloads and installs {{agent}}, which is used to collect observability data from the host and send it to Elastic.
+To scan your host, you’ll run an auto-detection script that downloads and installs {{agent}}, which is used to collect observability data from the host and send it to Elastic.
 
 The script also generates an {{agent}} configuration file that you can use with your existing Infrastructure-as-Code tooling.
 
@@ -50,7 +50,7 @@ We recommend the [{{edot}} quickstarts](/solutions/observability/get-started/ope
 :::{applies-item} serverless:
 
 * An {{obs-serverless}} project. To learn more, refer to [Create an Observability project](/solutions/observability/get-started.md).
-* An Elastic deployment. If you don't have one yet, go to [cloud.elastic.co](https://cloud.elastic.co/). Within **Hosted deployments**, select **Create hosted deployment**.
+* An Elastic deployment. If you don’t have one yet, go to [cloud.elastic.co](https://cloud.elastic.co/). Within **Hosted deployments**, select **Create hosted deployment**.
 * A user with the **Admin** role or higher—required to onboard system logs and metrics. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
 * Root privileges on the host—required to run the auto-detection script used in this quickstart.
 
@@ -62,7 +62,7 @@ We recommend the [{{edot}} quickstarts](/solutions/observability/get-started/ope
 ## Limitations [_limitations]
 
 * The auto-detection script works on Linux and MacOS only. Support for the `lsof` command is also required if you want to detect custom log files.
-* If you've installed Apache or Nginx in a non-standard location, you'll need to specify log file paths manually when you run the scan.
+* If you’ve installed Apache or Nginx in a non-standard location, you’ll need to specify log file paths manually when you run the scan.
 * Because Docker Desktop runs in a VM, its host-level logs and metrics are not auto-detected.
 
 
@@ -77,7 +77,7 @@ We recommend the [{{edot}} quickstarts](/solutions/observability/get-started/ope
 
 3. Copy the install command.
 
-    You'll run this command to download the auto-detection script, scan your system for observability data, and install {{agent}}.
+    You’ll run this command to download the auto-detection script, scan your system for observability data, and install {{agent}}.
 
     :::{tip}
     If you've previously installed {{agent}}, you may need to uninstall it first:
@@ -102,7 +102,7 @@ We recommend the [{{edot}} quickstarts](/solutions/observability/get-started/ope
 3. Under **What do you want to monitor?** select **Host**, and then select **Elastic Agent: Logs & Metrics**.
 4. Copy the install command.
 
-    You'll run this command to download the auto-detection script, scan your system for observability data, and install {{agent}}.
+    You’ll run this command to download the auto-detection script, scan your system for observability data, and install {{agent}}.
 
     :::{tip}
     If you've previously installed {{agent}}, you may need to uninstall it first:
@@ -123,7 +123,7 @@ We recommend the [{{edot}} quickstarts](/solutions/observability/get-started/ope
 ::::
 
 
-When the script is done, you'll see a message like "{{agent}} is configured and running."
+When the script is done, you’ll see a message like "{{agent}} is configured and running."
 
 There might be a slight delay before logs and other data are ingested.
 
@@ -154,7 +154,7 @@ For example, you can navigate the **Host overview** dashboard to explore detaile
 
 ## Get value out of your data [_get_value_out_of_your_data]
 
-After using the dashboards to examine your data and confirm you've ingested all the host logs and metrics you want to monitor, you can use Elastic {{observability}} to gain deeper insight into your data.
+After using the dashboards to examine your data and confirm you’ve ingested all the host logs and metrics you want to monitor, you can use Elastic {{observability}} to gain deeper insight into your data.
 
 For host monitoring, the following capabilities and features are recommended:
 
