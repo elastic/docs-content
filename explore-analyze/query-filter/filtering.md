@@ -35,7 +35,7 @@ Display data within a specified time range when your index contains time-based e
     * To configure the start and end separately, select **Custom range**, set each one as **Relative**, **Absolute**, or **Now**, then select **Apply**.
 
 :::{image} /explore-analyze/images/kibana-date-range-picker.png
-:alt: Time filter showing presets and controls for custom ranges, settings, and saving presets
+:alt: Time filter showing presets and controls for custom ranges, auto-refresh, settings, and saving presets
 :screenshot:
 :width: 250px
 :::
