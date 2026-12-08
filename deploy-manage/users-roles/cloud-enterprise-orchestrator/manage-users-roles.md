@@ -53,22 +53,16 @@ Deployment manager
 Deployment viewer
 :   Can view non-system deployments, including their activity. Can prepare the diagnostic bundle, inspect the files, and download the bundle as a ZIP file.
 
-### Users with more than one role [ece-multiple-roles]
+Requests that {{ece}} sends to a deployment on a user's behalf, such as calls from the [{{es}} API console](/deploy-manage/deploy/cloud-enterprise/tools-apis.md#ece-api-console), use the built-in {{es}} role mapped to the user's {{ece}} role:
 
-A user can hold several roles, assigned directly or through the role mappings of an authentication provider, including its **Default roles**. In the Cloud UI and the {{ece}} API, the user gets the combined permissions of all their roles.
-
-Requests that {{ece}} sends to a deployment on the user's behalf, such as calls from the [{{es}} API console](/deploy-manage/deploy/cloud-enterprise/tools-apis.md#ece-api-console), work differently. Each {{ece}} role maps to a built-in {{es}} role, and these requests use only one of them: the one that belongs to the user's highest {{ece}} role in this order.
-
-| {{ece}} role, highest first | Built-in {{es}} role used |
+| {{ece}} role | Built-in {{es}} role |
 | --- | --- |
 | Platform admin | `superuser` |
 | Deployment manager | `superuser` |
 | Platform viewer | `viewer` |
 | Deployment viewer | `viewer` |
 
-Because only one role applies, what a user with several roles can do in a deployment doesn't always match the combination of their {{ece}} roles. For example, a user who holds both **Platform viewer** and **Deployment viewer** uses the `viewer` role in every deployment, and a user who holds both **Platform viewer** and **Deployment manager** uses `superuser`.
-
-Combinations like these are common when a provider profile assigns a role through **Default roles**, because every user from that provider then holds it alongside whatever their role mappings assign. When you choose default roles, check which roles your users already get from their mappings.
+A user with more than one {{ece}} role gets the combined permissions of those roles in the Cloud UI and the {{ece}} API, but only one {{es}} role: the one for the highest {{ece}} role in this table. For example, a user with both **Platform viewer** and **Deployment viewer** uses `viewer`.
 
 
 ## Step 1: Configure the security deployment [ece-configure-security-deployment]
