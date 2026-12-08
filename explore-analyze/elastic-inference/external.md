@@ -39,7 +39,7 @@ Go to the **{{infer-cap}} endpoints** page by using the navigation menu or the [
 Available actions include:
 
 - Add endpoints
-- View and edit endpoint details
+- [View and edit endpoint details](#edit-inference-endpoint)
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` [Test endpoints](#test-inference-endpoint)
 - Copy the inference endpoint ID
 - Delete endpoints
@@ -69,7 +69,7 @@ When you edit an endpoint, {{kib}} saves only a new API key and changes to the a
 
 To edit an endpoint:
 
-1. In the row of the endpoint, select **Edit endpoint** or **View endpoint** (depending on your {{stack}} version). A flyout opens with the settings of the endpoint.
+1. From the actions menu in the row of the endpoint, select **Edit endpoint** or **View endpoint** (depending on your {{stack}} version). A flyout opens with the settings of the endpoint.
 1. Change the settings you need.
 
    You can't edit settings that are fixed when you create the endpoint, such as the endpoint ID and the service. Secrets, such as API keys, start empty. If you leave a secret empty, {{kib}} keeps the secret that's saved.
