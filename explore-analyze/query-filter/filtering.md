@@ -61,7 +61,7 @@ Optionally, you can:
 
 - Keep results current by refreshing them automatically:
 
-    - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` Select **Auto-refresh**, turn on **Refresh every**, set the interval, and select **Done**. The **Auto-refresh** item shows **Disabled** or the current interval, such as **Every 10 sec**.
+    - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` Select **Auto-refresh**, turn on **Refresh every**, set the interval, and select **Done**. The **Auto-refresh** item shows the current interval, such as **Every 10 sec**, or it shows **Disabled** when auto-refresh is off.
     - {applies_to}`stack: preview 9.5-9.6` Open {icon}`gear` **Settings**, turn on **Refresh every**, and set the interval.
 
     If you enter an interval below the minimum, the time filter raises it to the minimum. By default, the minimum is 1 second, or 5 seconds in {{serverless-short}}.
