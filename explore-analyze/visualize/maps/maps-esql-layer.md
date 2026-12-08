@@ -12,11 +12,11 @@ products:
 
 # Create a map layer from an {{esql}} query [maps-esql-layer]
 
-If you want to map the result of a calculation, such as the number of requests per area, an {{esql}} layer draws each row that your query returns as a point, line, or polygon. The layer can narrow the query to the visible map area, the time range, and your search. The query then covers only the data you're looking at.
+An {{esql}} layer draws each row that your query returns as a point, line, or polygon, so you can map the result of a calculation, such as requests per area. The layer can narrow the query to the visible map area, the time range, and your search. The query then covers only the data you're looking at.
 
 ## Before you begin
 
-To follow these steps, you need data that your query can turn into a location, such as an index with a `geo_point` or `geo_shape` field. The examples use the **Kibana Sample Data Logs** data set and its `geo.coordinates` field. If you haven't installed it yet, refer to [Sample data](/manage-data/ingest/sample-data.md). The example in [](#maps-esql-layer-join) also needs a lookup index that you create.
+To follow these steps, you need data that your query can turn into a location, such as an index with a `geo_point` or `geo_shape` field. The examples use the **Kibana Sample web logs** data set and its `geo.coordinates` field. If you haven't installed it yet, refer to [Sample data](/manage-data/ingest/sample-data.md). The example in [](#maps-esql-layer-join) also needs a lookup index that you create.
 
 ## Add an {{esql}} layer [maps-esql-layer-add]
 
@@ -46,7 +46,7 @@ To follow these steps, you need data that your query can turn into a location, s
    :::
 
 6. Select **Add and continue**.
-7. In **Layer settings**, enter a **Name** for the layer, and adjust **Layer style** if you want.
+7. In **Layer settings**, enter a **Name** for the layer, and optionally adjust **Layer style**.
 8. Select **Keep changes**.
 
 The map draws one feature (a point, line, or polygon) for each row that the query returns. To see how many rows came back, hover over the layer's icon in the layer list.
@@ -62,7 +62,7 @@ What the map draws depends on the columns and the number of rows that your query
 * The query must return exactly one column of type `geo_point` or `geo_shape`. If it returns none or more than one, the editor shows an error. Use [`KEEP`](elasticsearch://reference/query-languages/esql/commands/keep.md) or [`DROP`](elasticsearch://reference/query-languages/esql/commands/drop.md) to narrow the columns.
 * {applies_to}`stack: preview 9.2+` The tooltip of a feature lists the other columns of its row.
 * When a query returns six or more columns, the editor suggests `KEEP` or `DROP` to narrow them, because fewer columns make the map faster.
-* By default, a query without a [`LIMIT`](elasticsearch://reference/query-languages/esql/commands/limit.md) command returns up to 1,000 rows, and no query returns more than 10,000 rows. The query that {{kib}} starts you with ends with `limit 10000`, the maximum by default. When the results reach the limit, the tooltip on the layer's icon says that the results are limited to the first rows. To change these limits, refer to [Result set size limit](elasticsearch://reference/query-languages/esql/limitations.md#esql-max-rows).
+* By default, a query without a [`LIMIT`](elasticsearch://reference/query-languages/esql/commands/limit.md) command returns up to 1,000 rows, and no query returns more than 10,000 rows. The query that {{kib}} starts you with ends with `LIMIT 10000`, the maximum by default. When the results reach the limit, the tooltip on the layer's icon says that the results are limited to the first rows. To change these limits, refer to [Result set size limit](elasticsearch://reference/query-languages/esql/limitations.md#esql-max-rows).
 
 If your locations are stored as text instead of in a geospatial field, the query can convert them with [`TO_GEOPOINT`](elasticsearch://reference/query-languages/esql/functions-operators/type-conversion-functions/to_geopoint.md) or [`TO_GEOSHAPE`](elasticsearch://reference/query-languages/esql/functions-operators/type-conversion-functions/to_geoshape.md). Both functions read the well-known text (WKT) format, such as `POINT (-73.98 40.75)`, which lists the longitude first. With [`ROW`](elasticsearch://reference/query-languages/esql/commands/row.md), you can also mark a place that isn't in any index:
 
@@ -91,7 +91,7 @@ To use the time range inside the query instead, add the `?_tstart` and `?_tend` 
 
 ## Color areas with shapes from another index [maps-esql-layer-join]
 
-If your documents hold a region code instead of a shape, such as a country code, the query can add the shape of each region from another index. The map then colors each region by a value that the query calculates. [Build a map to compare metrics by country or region](maps-getting-started.md) builds the same kind of map without a query.
+If your documents hold a region code instead of a shape, such as a country code, the query can add the shape of each region from another index. The map then colors each region by a value that the query calculates. For the same kind of map without a query, refer to [Build a map to compare metrics by country or region](maps-getting-started.md).
 
 The shapes must come from a [lookup index](elasticsearch://reference/query-languages/esql/esql-lookup-join.md), which is an index that uses the `lookup` index mode. The [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command adds the columns of the matching document to each row. For example, if you create a lookup index named `world_countries` that holds a two-letter `iso2` code and a `geometry` shape for each country, this query counts requests per destination country:
 
