@@ -31,8 +31,8 @@ For a major version upgrade, use the [reindex legacy backing indices API]({{es-a
 - You must have the following permissions:
   - [Cluster privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster)
     - `manage_index_templates` to create a template
-    - {applies_to}`stack: ga 9.0-9.4` `manage_ilm` if you use [{{ilm}}](/manage-data/lifecycle/index-lifecycle-management.md)
     - {applies_to}`stack: ga 9.5+` `manage` to update cluster settings
+    - {applies_to}`stack: ga 9.0-9.4` `manage_ilm` if you use [{{ilm}}](/manage-data/lifecycle/index-lifecycle-management.md)
   - [Index privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices)
     - `create_doc` and `create_index` to create a {{tsds-init}}
     - `read` on the source and `write` on the destination to reindex a {{tsds-init}}
@@ -46,6 +46,194 @@ You must have access to [{{dev-tools-app}} Console](/explore-analyze/query-filte
 ## Reindex the data stream
 
 :::::::{applies-switch}
+
+% Serverless project users can't set shard count, replica count, or an ILM policy, and they can't turn on past index creation. Keep this tab limited to public time-bound settings and data stream lifecycle.
+::::::{applies-item} serverless: ga
+:::::{stepper}
+::::{step} Identify time bounds
+:anchor: serverless-time-bounds
+
+Search for the lowest and highest `@timestamp` values in the old data stream.
+For example:
+
+```console
+POST my-old-tsds/_search?size=0
+{
+  "aggs": {
+    "min_ts": { "min": { "field": "@timestamp" } },
+    "max_ts": { "max": { "field": "@timestamp" } }
+  }
+}
+```
+
+Add a buffer on both sides of these values.
+Subtract a small amount from the `min` date and add a small amount to the `max` date.
+For example, if your observed range is from `2026-10-13T17:50:23.747Z` to `2026-10-13T18:50:21.747Z`, use values like `2026-10-13T17:50:22.747Z` and `2026-10-13T18:50:22.747Z` in the next step.
+
+::::
+::::{step} Create the destination index template
+:anchor: serverless-template
+
+Create an index template for the destination {{tsds-init}} with the [create an index template API](https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-indices-put-index-template).
+Set `index.time_series.start_time` and `index.time_series.end_time` to the time bounds identified in the preceding step so the first backing index can accept the source timestamps.
+For example:
+
+```console
+PUT _index_template/my-new-tsds-template
+{
+  "index_patterns": ["my-new-tsds"],
+  "priority": 100,
+  "data_stream": {},
+  "template": {
+    "settings": {
+      "index.mode": "time_series",
+      "index.time_series.start_time": "2023-01-01T00:00:00Z", <1>
+      "index.time_series.end_time": "2025-01-01T00:00:00Z", <2>
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "dimension_field": {
+          "type": "keyword",
+          "time_series_dimension": true
+        },
+        "metric_field": {
+          "type": "double",
+          "time_series_metric": "gauge"
+        }
+      }
+    }
+  }
+}
+```
+
+1. Lowest timestamp value in the old data stream
+2. Highest timestamp value in the old data stream
+
+Don't add optional data stream lifecycle details such as downsampling or data retention to the template yet.
+By using only the default configuration, you reduce the actions that can modify the destination while you reindex.
+
+{applies_to}`stack: ga 9.6+` Omitting those details still assigns a [minimum data stream lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md). To keep the destination unmanaged while you reindex, turn off the lifecycle.
+<!--
+TO-DO: As part of https://github.com/elastic/docs-content/issues/9642
+[turn off the lifecycle](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md#turn-off-lifecycle).
+-->
+::::
+
+::::{step} Create the destination data stream
+:anchor: serverless-destination
+
+Create a data stream with the [create a data stream API]({{es-serverless-apis}}operation/operation-indices-create-data-stream).
+The data stream name must match the `index_patterns` in your index template.
+For example:
+
+```console
+PUT _data_stream/my-new-tsds
+```
+
+::::
+::::{step} Run the reindex operation
+:anchor: serverless-reindex-op
+
+Use the [reindex API]({{es-serverless-apis}}operation/operation-reindex) to copy documents from the source to the destination data stream.
+For example:
+
+```console
+POST /_reindex
+{
+  "source": {
+    "index": "my-old-tsds"
+  },
+  "dest": {
+    "index": "my-new-tsds",
+    "op_type": "create"
+  }
+}
+```
+
+Documents land in that one backing index because its time range was set on the template.
+
+Use the [get data stream API]({{es-serverless-apis}}operation/operation-indices-get-data-stream) to check that the backing index covers the timestamps you reindexed.
+For example:
+
+```console
+GET _data_stream/my-new-tsds
+```
+
+The response lists each backing index and the time range it accepts.
+::::
+
+::::{step} Restore the destination index template
+:anchor: serverless-restore
+
+After reindexing completes, update the index template and remove `index.time_series.start_time` and `index.time_series.end_time`.
+
+```console
+PUT _index_template/my-new-tsds-template
+{
+  "index_patterns": ["my-new-tsds"],
+  "priority": 100,
+  "data_stream": {},
+  "template": {
+    "settings": {
+      "index.mode": "time_series"
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "dimension_field": {
+          "type": "keyword",
+          "time_series_dimension": true
+        },
+        "metric_field": {
+          "type": "double",
+          "time_series_metric": "gauge"
+        }
+      }
+    }
+  }
+}
+```
+
+::::
+::::{step} Add data stream lifecycle
+:anchor: add-serverless-lifecycle
+
+After the reindex completes, optionally customize the data stream lifecycle to manage retention, performance, and storage.
+For example, use the [update data stream lifecycles]({{es-apis}}operation/operation-indices-put-data-lifecycle) API:
+
+```console
+PUT _data_stream/my-new-tsds/_lifecycle
+{
+  "enabled": true,
+  "data_retention": "365d" <1>
+}
+```
+
+1. The retention period of this data stream is set to 365 days. This means that {{es}} is allowed to delete data that is older than a year at its own discretion.
+
+For more details, refer to [Set a data stream's lifecycle](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md#set-lifecycle).
+::::
+::::{step} Roll over for new data
+:anchor: serverless-roll-over
+
+The reindex operation copies documents into a single backing index of the destination data stream.
+Roll over the data stream so new documents go to a fresh backing index created with the intended lifecycle configuration.
+For example, use the [roll over API](https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-indices-rollover):
+
+```console
+POST my-new-tsds/_rollover/
+```
+
+When this step is complete, the destination data stream can accept new documents.
+Later rollovers happen automatically.
+::::
+:::::
+::::::
 ::::::{applies-item} stack: ga 9.5+
 :::::{stepper}
 ::::{step} Turn on past index creation
@@ -361,194 +549,6 @@ POST my-new-tsds/_rollover/
 ```
 
 When this step is complete, the destination data stream can accept new documents.
-::::
-:::::
-::::::
-
-% Serverless project users can't set shard count, replica count, or an ILM policy, and they can't turn on past index creation. Keep this tab limited to public time-bound settings and data stream lifecycle.
-::::::{applies-item} serverless: ga
-:::::{stepper}
-::::{step} Identify time bounds
-:anchor: serverless-time-bounds
-
-Search for the lowest and highest `@timestamp` values in the old data stream.
-For example:
-
-```console
-POST my-old-tsds/_search?size=0
-{
-  "aggs": {
-    "min_ts": { "min": { "field": "@timestamp" } },
-    "max_ts": { "max": { "field": "@timestamp" } }
-  }
-}
-```
-
-Add a buffer on both sides of these values.
-Subtract a small amount from the `min` date and add a small amount to the `max` date.
-For example, if your observed range is from `2026-10-13T17:50:23.747Z` to `2026-10-13T18:50:21.747Z`, use values like `2026-10-13T17:50:22.747Z` and `2026-10-13T18:50:22.747Z` in the next step.
-
-::::
-::::{step} Create the destination index template
-:anchor: serverless-template
-
-Create an index template for the destination {{tsds-init}} with the [create an index template API](https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-indices-put-index-template).
-Set `index.time_series.start_time` and `index.time_series.end_time` to the time bounds identified in the preceding step so the first backing index can accept the source timestamps.
-For example:
-
-```console
-PUT _index_template/my-new-tsds-template
-{
-  "index_patterns": ["my-new-tsds"],
-  "priority": 100,
-  "data_stream": {},
-  "template": {
-    "settings": {
-      "index.mode": "time_series",
-      "index.time_series.start_time": "2023-01-01T00:00:00Z", <1>
-      "index.time_series.end_time": "2025-01-01T00:00:00Z", <2>
-    },
-    "mappings": {
-      "properties": {
-        "@timestamp": {
-          "type": "date"
-        },
-        "dimension_field": {
-          "type": "keyword",
-          "time_series_dimension": true
-        },
-        "metric_field": {
-          "type": "double",
-          "time_series_metric": "gauge"
-        }
-      }
-    }
-  }
-}
-```
-
-1. Lowest timestamp value in the old data stream
-2. Highest timestamp value in the old data stream
-
-Don't add optional data stream lifecycle details such as downsampling or data retention to the template yet.
-By using only the default configuration, you reduce the actions that can modify the destination while you reindex.
-
-{applies_to}`stack: ga 9.6+` Omitting those details still assigns a [minimum data stream lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md). To keep the destination unmanaged while you reindex, turn off the lifecycle.
-<!--
-TO-DO: As part of https://github.com/elastic/docs-content/issues/9642
-[turn off the lifecycle](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md#turn-off-lifecycle).
--->
-::::
-
-::::{step} Create the destination data stream
-:anchor: serverless-destination
-
-Create a data stream with the [create a data stream API]({{es-serverless-apis}}operation/operation-indices-create-data-stream).
-The data stream name must match the `index_patterns` in your index template.
-For example:
-
-```console
-PUT _data_stream/my-new-tsds
-```
-
-::::
-::::{step} Run the reindex operation
-:anchor: serverless-reindex-op
-
-Use the [reindex API]({{es-serverless-apis}}operation/operation-reindex) to copy documents from the source to the destination data stream.
-For example:
-
-```console
-POST /_reindex
-{
-  "source": {
-    "index": "my-old-tsds"
-  },
-  "dest": {
-    "index": "my-new-tsds",
-    "op_type": "create"
-  }
-}
-```
-
-Documents land in that one backing index because its time range was set on the template.
-
-Use the [get data stream API]({{es-serverless-apis}}operation/operation-indices-get-data-stream) to check that the backing index covers the timestamps you reindexed.
-For example:
-
-```console
-GET _data_stream/my-new-tsds
-```
-
-The response lists each backing index and the time range it accepts.
-::::
-
-::::{step} Restore the destination index template
-:anchor: serverless-restore
-
-After reindexing completes, update the index template and remove `index.time_series.start_time` and `index.time_series.end_time`.
-
-```console
-PUT _index_template/my-new-tsds-template
-{
-  "index_patterns": ["my-new-tsds"],
-  "priority": 100,
-  "data_stream": {},
-  "template": {
-    "settings": {
-      "index.mode": "time_series"
-    },
-    "mappings": {
-      "properties": {
-        "@timestamp": {
-          "type": "date"
-        },
-        "dimension_field": {
-          "type": "keyword",
-          "time_series_dimension": true
-        },
-        "metric_field": {
-          "type": "double",
-          "time_series_metric": "gauge"
-        }
-      }
-    }
-  }
-}
-```
-
-::::
-::::{step} Add data stream lifecycle
-:anchor: add-serverless-lifecycle
-
-After the reindex completes, optionally customize the data stream lifecycle to manage retention, performance, and storage.
-For example, use the [update data stream lifecycles]({{es-apis}}operation/operation-indices-put-data-lifecycle) API:
-
-```console
-PUT _data_stream/my-new-tsds/_lifecycle
-{
-  "enabled": true,
-  "data_retention": "365d" <1>
-}
-```
-
-1. The retention period of this data stream is set to 365 days. This means that {{es}} is allowed to delete data that is older than a year at its own discretion.
-
-For more details, refer to [Set a data stream's lifecycle](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md#set-lifecycle).
-::::
-::::{step} Roll over for new data
-:anchor: serverless-roll-over
-
-The reindex operation copies documents into a single backing index of the destination data stream.
-Roll over the data stream so new documents go to a fresh backing index created with the intended lifecycle configuration.
-For example, use the [roll over API](https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-indices-rollover):
-
-```console
-POST my-new-tsds/_rollover/
-```
-
-When this step is complete, the destination data stream can accept new documents.
-Later rollovers happen automatically.
 ::::
 :::::
 ::::::
