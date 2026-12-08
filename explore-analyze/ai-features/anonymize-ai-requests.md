@@ -36,7 +36,6 @@ The following are masked:
 - [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) chat, including attached alerts and tool calls
 - [{{observability}} AI Assistant](/solutions/observability/ai/observability-ai-assistant.md)
 - [AI steps](/explore-analyze/workflows/steps/ai-steps.md) in workflows that send text to an LLM: `ai.prompt`, `ai.classify`, `ai.summarize`, and `ai.agent`
-
 - [Automatic Migration](/solutions/security/get-started/automatic-migration.md) of detection rules
 - Attack Discovery that you run from the UI on an AI Connector
 
