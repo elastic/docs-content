@@ -8,7 +8,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-case-settings.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
+    security: ga
 products:
   - id: kibana
   - id: security

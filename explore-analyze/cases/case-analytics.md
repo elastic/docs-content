@@ -2,7 +2,9 @@
 navigation_title: Case analytics
 applies_to:
   stack: preview 9.2-9.4, ga 9.5+
-  serverless: ga
+  serverless:
+    observability: ga
+    security: ga
 products:
   - id: kibana
   - id: cloud-hosted
