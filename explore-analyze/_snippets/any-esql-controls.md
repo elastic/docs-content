@@ -10,7 +10,7 @@ To make the selection optional:
 
     Controls that allow multiple selections use `MV_CONTAINS` or `MV_INTERSECTS`, as described for [multi-value controls](#esql-multi-values-controls).
 
-2. When you define the control, keep **Make selection optional** turned on. For a new control, this option is on by default. For a control that allows multiple selections, the option is named **Make selections optional**. It isn't available for controls that replace time intervals.
+2. When you define the control, keep **Make selection optional** turned on. For a new control, this option is on by default. It isn't available for controls that replace time intervals.
 
 3. Save the control.
 
