@@ -35,7 +35,7 @@ After creating {{ml}} jobs, you cannot change the settings. You can recreate the
 
 1. To open **Infrastructure inventory**, find **Infrastructure** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Click the **Anomaly detection** link at the top of the page.
-3. You'll be prompted to create a {{ml}} job for **Hosts** or **Kubernetes Pods**. Click **Enable**.
+3. You’ll be prompted to create a {{ml}} job for **Hosts** or **Kubernetes Pods**. Click **Enable**.
 4. Choose a start date for the {{ml}} analysis.
 
     {{ml-cap}} jobs analyze the last four weeks of data and continue to run indefinitely.
@@ -52,7 +52,7 @@ After creating {{ml}} jobs, you cannot change the settings. You can recreate the
 
 6. By default, {{ml}} jobs analyze all of your metric data, and the results are listed under the **Anomalies** tab. You can filter this list to view only the jobs or metrics that you are interested in. For example, you can filter by job name and node name to view specific {{anomaly-detect}} jobs for that host.
 7. Click **Enable jobs**.
-8. You're now ready to explore your metric anomalies. Click **Anomalies**.
+8. You’re now ready to explore your metric anomalies. Click **Anomalies**.
 
 :::
 
@@ -64,7 +64,7 @@ After creating {{ml}} jobs, you cannot change the settings. You can recreate the
 4. Select a partition field. Partitions allow you to create independent models for different groups of data that share similar behavior. For example, you may want to build separate models for machine type or cloud availability zone so that anomalies are not weighted equally across groups.
 5. By default, {{ml}} jobs analyze all of your metric data. You can filter this list to view only the jobs or metrics that you are interested in. For example, you can filter by job name and node name to view specific {{anomaly-detect}} jobs for that host.
 6. Click **Enable jobs**.
-7. You're now ready to explore your metric anomalies. Click **Anomalies**.
+7. You’re now ready to explore your metric anomalies. Click **Anomalies**.
 
 :::
 
