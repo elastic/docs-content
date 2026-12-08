@@ -85,6 +85,9 @@ Set these in the control's editor: when you add the control, or later by hoverin
 **Selections** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3`
 :   Let viewers select a single value (default) or multiple values.
 
+**Make selection optional** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7`
+:   Let viewers clear the control so queries return all values instead of filtering by one. For controls that allow multiple selections, the setting is named **Make selections optional**. It works when the query uses the variable in supported `WHERE` conditions. For details, refer to [](add-variable-controls.md#esql-any-controls).
+
 ### Display settings [variable-display-settings]
 
 Display settings apply to pinned controls: hover over the control and select {icon}`gear` **Display settings**. Resize an unpinned control by dragging it, like any other panel.
