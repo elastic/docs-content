@@ -181,7 +181,7 @@ POST _aliases
       "remove": {
         "index": "index1",
         "alias": "logs-non-existing",
-        "must_exist": true
+        "must_exist": true <1>
       }
     },
     {
@@ -194,9 +194,9 @@ POST _aliases
 }
 ```
 
-If `logs-non-existing` isn't an alias of `index1`, {{es}} applies none of the actions in the list, and the request fails with an `aliases_not_found_exception` error and a `404` status.
+1. Only `remove` actions support `must_exist`. Set it on each `remove` action in the list that must succeed.
 
-The `must_exist` parameter is only supported for `remove` actions. Set it on each `remove` action in the list that must succeed.
+If `logs-non-existing` isn't an alias of `index1`, {{es}} applies none of the actions in the list, and the request fails with an `aliases_not_found_exception` error and a `404` status.
 
 
 ## Add an alias at index creation [add-alias-at-creation]
