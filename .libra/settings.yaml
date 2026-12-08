@@ -1,0 +1,28 @@
+version: 1
+enabled: true
+
+# Pilot: Libra reviews only pull requests that carry the label below.
+# The same label lets Libra review a draft pull request.
+required_labels:
+  - libra-review
+draft_bypass_labels:
+  - libra-review
+review_drafts: false
+
+# Open question: whether Libra should review community contributions.
+skip_labels:
+  - community
+
+# Libra doesn't review these paths. A bot generates the model tables.
+paths:
+  exclude:
+    - "serverless/**"
+    - "docs/changelog/**"
+    - "explore-analyze/elastic-inference/*.csv"
+    - "**/*.svg"
+
+# These skills help maintainers refresh hub pages. They don't help review.
+skills:
+  exclude:
+    - docs-hub-kibana
+    - docs-hub-whats-new
