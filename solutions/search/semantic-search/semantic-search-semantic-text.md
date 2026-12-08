@@ -452,3 +452,11 @@ If you want a different starting point or semantic search workflow, refer to the
 - [](../get-started/quickstarts.md): General search quickstart comparing keyword and semantic search on a sample dataset.
 - [](../semantic-search.md): Compare all semantic search workflows in {{es}} (`semantic_text`, {{infer-cap}} API, and manual model deployment).
 - [](semantic-search-inference.md): Manage `dense_vector` or `sparse_vector` mappings and {{infer}} ingest pipelines directly with the {{infer-cap}} API.
+
+### Related blog posts
+
+:::{note}
+Blog posts aren't kept up to date with every release. Check the docs for the latest behavior.
+:::
+
+* [Customizing chunking & index options in Elasticsearch's semantic text field type](https://www.elastic.co/search-labs/blog/semantic-text-chunking-index-options): Worked examples of configuring chunking and `index_options` per field.
