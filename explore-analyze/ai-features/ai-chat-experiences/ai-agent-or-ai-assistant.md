@@ -28,7 +28,7 @@ For details, refer to [{{agent-builder}} permissions](/explore-analyze/ai-featur
 ::::
 
 [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) replaces Elastic AI Assistants:
-- {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: deprecated` {{obs-ai-assistant}}
+- {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: { observability: deprecated }` {{obs-ai-assistant}}
 - {applies_to}`stack: ga 9.0-9.5, deprecated 9.6+` {applies_to}`serverless: deprecated` AI Assistant for Security
 
 Switching changes the chat experience only. It doesn't migrate your AI Assistant conversations, prompts, or knowledge base entries, and {{agent-builder}} can't be configured to access these resources. Use the [feature replacements](#feature-differences-between-agent-builder-and-ai-assistant) to re-create what you need.
@@ -37,6 +37,11 @@ Switching changes the chat experience only. It doesn't migrate your AI Assistant
 
 - {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Agent Builder is the default chat experience for all solutions.
 - {applies_to}`stack: ga =9.3` Agent Builder is the default for {{es}} solution users. {{product.observability}} and {{product.security}} solution users can switch to Agent Builder to opt in.
+
+:::{note}
+:applies_to: {"serverless": {"elasticsearch": "ga", "vectordb": "ga"}}
+In {{es}} and {{es}} {{vectordb}} projects, {{agent-builder}} is the only chat experience, so the steps to switch don't apply. If you used the AI Assistant in these projects before, you can re-create what you stored in its knowledge base by following [Replace knowledge base content](#replace-knowledge-base-content).
+:::
 
 {{kib}} might prompt you to switch when your deployment supports it and you have sufficient privileges. You can also switch at any time:
 
@@ -75,7 +80,7 @@ Most AI Assistant features have an {{agent-builder}} equivalent. Availability va
 | :--- | :--- |
 | Elastic product documentation | Install **Elastic documentation** from [**GenAI Settings**](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#give-agent-builder-access-to-elastic-documentation).<br>{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` {{kib}} installs docs automatically when [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md) is available and **Use AI features** is turned on. |
 | Security Labs articles<br>({{elastic-sec}}) | Install **Security labs** from [**GenAI Settings**](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#give-agent-builder-access-to-elastic-documentation). |
-| Indices and content connector indices | Create an [index search tool](/explore-analyze/ai-features/agent-builder/tools/index-search-tools.md) for the index and assign it to your agent. |
+| Indices and content crawler indices | Create an [index search tool](/explore-analyze/ai-features/agent-builder/tools/index-search-tools.md) for the index and assign it to your agent. |
 | Markdown entries created in the settings UI | Index the content yourself, then create an [index search tool](/explore-analyze/ai-features/agent-builder/tools/index-search-tools.md). |
 | "Remember this" in chat | {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental` Not a direct replacement. [{{context-engine}} memories](/explore-analyze/ai-features/context-engine/save-and-retrieve-memories.md) need {{context-engine}} turned on and a memory-enabled AI index assigned to your agent. |
 | Required knowledge and retrieval on every prompt | Add the knowledge to your [custom agent's instructions](/explore-analyze/ai-features/agent-builder/custom-agents.md). The agent decides when to call a tool, so include guidance if it should search specific knowledge regularly. |

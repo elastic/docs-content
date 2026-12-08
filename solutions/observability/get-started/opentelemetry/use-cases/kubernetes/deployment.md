@@ -18,7 +18,7 @@ products:
 
 You can use the [guided onboarding](#deploy-using-the-guided-onboarding) or [deploy all components manually](#manual-deployment).
 
-The deployment uses different Helm values files depending on where {{es}} is hosted. For {{serverless-full}} and {{ech}}, the recommended path uses the [Managed OTLP endpoint](opentelemetry://reference/managed-inputs/managed-otlp-endpoint.md), which handles data enrichment server-side. For self-managed {{stack}}, {{ece}} (ECE), and {{eck}} (ECK), data is sent directly to {{es}} using the `elasticsearch` exporter.
+The deployment uses different Helm values files depending on where {{es}} is hosted. For {{serverless-full}} and {{ech}}, the recommended path uses the [Managed OTLP endpoint](opentelemetry://reference/managed-inputs/managed-otlp-endpoint.md), which handles data enrichment server-side. For self-managed {{stack}}, {{ece}} (ECE), and {{eck}} (ECK), the gateway Collector sends data directly to {{es}}. For the exporters it uses in each version, refer to [Direct ingestion into {{es}}](elastic-agent://reference/edot-collector/config/default-config-k8s.md#direct-ingestion-into-elasticsearch).
 
 ## Deploy using the guided onboarding
 
