@@ -107,7 +107,7 @@ To mask values that the built-in patterns miss, such as your own host naming con
 3. Click **Test pattern** to check the pattern against sample input.
 4. Click **Save pattern**.
 
-A space supports up to 150 rules, including built-in patterns and any NER rules carried over from an earlier version.
+A space supports up to 150 rules, including built-in patterns and any named entity recognition (NER) rules carried over from an earlier version.
 
 Patterns use [RE2 syntax](https://github.com/google/re2/wiki/Syntax), not JavaScript regular expressions:
 
@@ -142,4 +142,4 @@ If a space had anonymization rules saved before the upgrade:
 
 - Masking stays on if at least one rule was enabled.
 - Built-in patterns are added turned off. Turn on the ones you want.
-- Named entity recognition (NER) rules don't appear on the page, but enabled NER rules remain active.
+- NER rules don't appear on the page, but enabled NER rules remain active.
