@@ -3,13 +3,17 @@ navigation_title: Managed OTLP Endpoint
 description: Reference documentation for the Elastic Cloud Managed OTLP Endpoint.
 applies_to:
   serverless:
+    elasticsearch: ga
     observability: ga
     security: ga
   deployment:
     ech: ga
 products:
   - id: cloud-serverless
+  - id: cloud-hosted
+  - id: elasticsearch
   - id: observability
+  - id: security
   - id: edot-collector
 ---
 
@@ -29,7 +33,7 @@ The {{motlp}} isn't available for [self-managed](/deploy-manage/deploy/self-mana
 
 To use the {{ecloud}} {{motlp}} you need the following:
 
-- An {{serverless-full}} project or an {{ech}} (ECH) deployment.
+- An {{serverless-full}} {{es}}, Observability, or Security project, or an {{ech}} (ECH) deployment.
 - An OTLP-compliant shipper capable of forwarding logs, metrics, or traces in OTLP format. This can include:
   - [OpenTelemetry Collector](elastic-agent://reference/edot-collector/index.md) ({{edot}}, Contrib, or other distributions)
   - [OpenTelemetry SDKs](opentelemetry://reference/edot-sdks/index.md) ({{edot}}, upstream, or other distributions)
@@ -44,8 +48,32 @@ To send data to Elastic through the {{motlp}}, follow the [Send data to the Elas
 
 ### Find your {{motlp}}
 
-:::{include} _snippets/find-motlp-endpoint.md
+To retrieve your {{motlp}} endpoint and generate an API key to authenticate your OTLP shipper, follow the steps for your environment.
+
+:::::{applies-switch}
+::::{applies-item} serverless:
+**Find your endpoint**
+
+1. Log in to the {{ecloud}} Console.
+2. Find your project and select **Manage**.
+3. In the **Application endpoints** section, select **OpenTelemetry**.
+4. Copy the **Direct endpoint** value.
+
+:::{tip}
+:applies_to: {"serverless": {"observability": "ga"}}
+Alternatively, from within your Observability project, go to **Add data**, select **Applications**, then **OpenTelemetry**, and copy the endpoint value. The Add data wizard also generates a pre-configured API key for authentication with the {{motlp}}.
 :::
+::::
+
+::::{applies-item} ech:
+**Find your endpoint**
+
+1. Log in to the {{ecloud}} Console.
+2. From the home page, find your deployment in **Hosted deployments**, and select **Manage**. Or, on the **Hosted deployments** page, select your deployment.
+3. In the **Application endpoints, cluster and component IDs** section, select **Managed OTLP**.
+4. Copy the **Direct endpoint** value.
+::::
+:::::
 
 ### Configure SDKs to send data directly
 
