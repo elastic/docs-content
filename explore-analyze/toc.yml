@@ -297,6 +297,9 @@ toc:
         children:
           - file: ai-features/agent-plugins/claude-plugin.md
           - file: ai-features/agent-plugins/cursor-plugin.md
+      - hidden: ai-features/elastic-mcp-service.md
+        children:
+          - hidden: ai-features/connect-elastic-mcp-service.md
       - file: ai-features/claude-connector.md
       - file: ai-features/llm-guides/llm-connectors.md
         children:
