@@ -8,7 +8,7 @@ To make the selection optional:
     FROM logs-* | WHERE host.name == ?host
     ```
 
-    Controls that allow multiple selections use `MV_CONTAINS` or `MV_INTERSECTS`, as described in [](#esql-multi-values-controls).
+    Controls that allow multiple selections use `MV_CONTAINS` or `MV_INTERSECTS`, as described for [multi-value controls](#esql-multi-values-controls).
 
 2. When you define the control, keep **Make selection optional** turned on. For a new control, this option is on by default. For a control that allows multiple selections, the option is named **Make selections optional**. It isn't available for controls that replace time intervals.
 
