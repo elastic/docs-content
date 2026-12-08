@@ -132,7 +132,7 @@ A pattern might fail to run, for example because it doesn't compile or it times 
 - **Block the request** (default): If a regular expression can't compile or times out, the request isn't sent to the model.
 - **Allow the request through without the patterns that cannot run**: The request continues.
 
-  If a pattern doesn't compile, {{kib}} skips only that patter, and the other patterns still apply. If the patterns fail while they run, for example because of a timeout, {{kib}} applies none of them. The request is sent unmasked, including values that the built-in patterns would have masked. For example, a request that times out in this mode sends `web-01.corp.local` and `jdoe@example.com` to the model as written.
+  If a pattern doesn't compile, {{kib}} skips only that pattern, and the other patterns still apply. If the patterns fail while they run, for example because of a timeout, {{kib}} applies none of them. The request is sent unmasked, including values that the built-in patterns would have masked. For example, a request that times out in this mode sends `web-01.corp.local` and `jdoe@example.com` to the model as written.
 
 ## Upgrade from an earlier version [anonymize-ai-requests-upgrade]
 
