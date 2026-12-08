@@ -16,7 +16,7 @@ products:
 This functionality is in technical preview and may be changed or removed in a future release. Elastic will work to fix any issues, but features in technical preview are not subject to the support SLA of official GA features.
 ::::
 
-In this quickstart guide, you’ll learn how to use AWS Firehose to send logs and metrics to Elastic.
+In this quickstart guide, you'll learn how to use AWS Firehose to send logs and metrics to Elastic.
 
 The AWS Firehose streams are created using a CloudFormation template, which can collect all available CloudWatch logs and metrics for your AWS account.
 
@@ -90,7 +90,7 @@ Data collection with AWS Firehose is supported on {{ech}} deployments in AWS, Az
 * An active AWS account and the necessary permissions to create delivery streams.
 
 :::{note}
-The default CloudFormation stack is created in the AWS region selected for the user’s account. This region can be modified either through the AWS Console interface or by specifying a `--region` parameter in the AWS CLI command when creating the stack.
+The default CloudFormation stack is created in the AWS region selected for the user's account. This region can be modified either through the AWS Console interface or by specifying a `--region` parameter in the AWS CLI command when creating the stack.
 :::
 ::::
 :::::

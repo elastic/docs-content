@@ -32,7 +32,7 @@ Create a custom threshold rule to trigger an alert when an {{obs-serverless}} da
 
 Specify the following settings to define the data the rule applies to:
 
-* **Select a data view:** Click the data view field to search for and select a data view that points to the indices or data streams that you’re creating a rule for. You can also create a *new* data view by clicking **Create a data view**. Refer to [Create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) for more on creating data views.
+* **Select a data view:** Click the data view field to search for and select a data view that points to the indices or data streams that you're creating a rule for. You can also create a *new* data view by clicking **Create a data view**. Refer to [Create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) for more on creating data views.
 * **Define query filter (optional):** Use a query filter to narrow down the data that the rule applies to. For example, set a query filter to a specific host name using the query filter `host.name:host-1` to only apply the rule to that host.
 
 
@@ -91,7 +91,7 @@ The alert's severity matches whichever threshold triggered it: `warning` or `cri
 
 Add, subtract, multiply, or divide your aggregations to define conditions for alerting.
 
-**Example:** Set an equation and threshold to trigger an alert when a metric is above a threshold. For this example, we’ll use average CPU usage—the percentage of CPU time spent in states other than `idle` or `IOWait` normalized by the number of CPU cores—and trigger an alert when CPU usage is above a specific percentage. To do this, set the following aggregations, equation, and threshold:
+**Example:** Set an equation and threshold to trigger an alert when a metric is above a threshold. For this example, we'll use average CPU usage—the percentage of CPU time spent in states other than `idle` or `IOWait` normalized by the number of CPU cores—and trigger an alert when CPU usage is above a specific percentage. To do this, set the following aggregations, equation, and threshold:
 
 1. Set the following aggregations:
 
@@ -107,20 +107,20 @@ Add, subtract, multiply, or divide your aggregations to define conditions for al
 
 Use conditional operators and comparison operators with you aggregations to define conditions for alerting.
 
-**Example:** Set an equation and threshold to trigger an alert when the number of stateful pods differs from the number of desired pods. For this example, we’ll use `kubernetes.statefulset.ready` and `kubernetes.statefulset.desired`, and trigger an alert when their values differ. To do this, set the following aggregations, equation, and threshold:
+**Example:** Set an equation and threshold to trigger an alert when the number of stateful pods differs from the number of desired pods. For this example, we'll use `kubernetes.statefulset.ready` and `kubernetes.statefulset.desired`, and trigger an alert when their values differ. To do this, set the following aggregations, equation, and threshold:
 
 1. Set the following aggregations:
 
     * **Aggregation A:** Sum `kubernetes.statefulset.ready`
     * **Aggregation B:** Sum `kubernetes.statefulset.desired`
 
-2. Set the equation to `A == B ? 1 : 0`. If A and B are equal, the result is `1`. If they’re not equal, the result is `0`.
+2. Set the equation to `A == B ? 1 : 0`. If A and B are equal, the result is `1`. If they're not equal, the result is `0`.
 3. Set the threshold to `IS BELOW 1` to trigger an alert when the result is `0` and the field values do not match.
 
 
 ## Preview chart [custom-threshold-chart-preview]
 
-The preview chart provides a visualization of how many entries match your configuration. The shaded area shows the threshold you’ve set.
+The preview chart provides a visualization of how many entries match your configuration. The shaded area shows the threshold you've set.
 
 If you use the **Group alerts by** option, the maximum bar size will be 3. It will only show the top 3 fields.
 
@@ -133,9 +133,9 @@ When you select multiple groupings, the group name is separated by commas.
 
 For example, if you group alerts by the `host.name` and `host.architecture` fields, and there are two hosts (`Host A` and `Host B`) and two architectures (`Architecture A` and `Architecture B`), the composite aggregation forms multiple groups.
 
-If the `Host A, Architecture A` group matches the rule conditions, but the `Host B, Architecture B` group doesn’t, one alert triggers for `Host A, Architecture A`.
+If the `Host A, Architecture A` group matches the rule conditions, but the `Host B, Architecture B` group doesn't, one alert triggers for `Host A, Architecture A`.
 
-If you select one field—for example, `host.name`—and `Host A` matches the conditions but `Host B` doesn’t, one alert triggers for `Host A`. If both groups match the conditions, alerts trigger for both groups.
+If you select one field—for example, `host.name`—and `Host A` matches the conditions but `Host B` doesn't, one alert triggers for `Host A`. If both groups match the conditions, alerts trigger for both groups.
 
 
 ## Trigger "no data" alerts (optional) [observability-create-custom-threshold-alert-rule-trigger-no-data-alerts-optional]
@@ -149,7 +149,7 @@ Optionally configure the rule to trigger an alert when:
 * there is no data, or
 * a group that was previously detected stops reporting data.
 
-To do this, select **Alert me if there’s no data**.
+To do this, select **Alert me if there's no data**.
 
 The behavior of the alert depends on any active **group alerts by** fields:
 

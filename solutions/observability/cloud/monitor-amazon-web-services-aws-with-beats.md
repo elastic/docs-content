@@ -10,11 +10,11 @@ products:
 ---
 # Monitor Amazon Web Services (AWS) with Beats [monitor-aws]
 
-In this tutorial, you’ll learn how to monitor your {{aws}} infrastructure using Elastic {{observability}}: Logs and Infrastructure metrics.
+In this tutorial, you'll learn how to monitor your {{aws}} infrastructure using Elastic {{observability}}: Logs and Infrastructure metrics.
 
-## What you’ll learn [aws-what-you-learn]
+## What you'll learn [aws-what-you-learn]
 
-You’ll learn how to:
+You'll learn how to:
 
 * Create and configure an S3 bucket
 * Create and configure an SQS queue.
@@ -26,14 +26,14 @@ You’ll learn how to:
 
 Create an [{{ech}}](https://cloud.elastic.co/registration?page=docs&placement=docs-body) deployment or [{{obs-serverless}}](../../../deploy-manage/deploy/elastic-cloud/create-serverless-project.md) project. Both include an {{es}} cluster for storing and searching your data and {{kib}} for visualizing and managing your data.
 
-With this tutorial, we assume that your logs and your infrastructure data are already shipped to CloudWatch. We are going to show you how you can stream your data from CloudWatch to {{es}}. If you don’t know how to put your AWS logs and infrastructure data in CloudWatch, Amazon provides a lot of documentation around this specific topic:
+With this tutorial, we assume that your logs and your infrastructure data are already shipped to CloudWatch. We are going to show you how you can stream your data from CloudWatch to {{es}}. If you don't know how to put your AWS logs and infrastructure data in CloudWatch, Amazon provides a lot of documentation around this specific topic:
 
 * Collect your logs and infrastructure data from specific [AWS services](https://www.youtube.com/watch?v=vAnIhIwE5hY)
 * Export your logs [to an S3 bucket](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3ExportTasksConsole.html)
 
 ## Step 1:  Create an S3 Bucket [aws-step-one]
 
-To centralize your logs in {{es}}, you need to have an S3 bucket. {{filebeat}}, the agent you’ll use to collect logs, has an input for S3.
+To centralize your logs in {{es}}, you need to have an S3 bucket. {{filebeat}}, the agent you'll use to collect logs, has an input for S3.
 
 In the [AWS S3 console](https://s3.console.aws.amazon.com/s3), click on **Create bucket**. Give the bucket a **name** and specify the **region** in which you want it deployed.
 
@@ -187,7 +187,7 @@ If script execution is disabled on your system, you need to set the execution po
 ./filebeat setup -e -E 'cloud.id=YOUR_DEPLOYMENT_CLOUD_ID' -E 'cloud.auth=elastic:YOUR_SUPER_SECRET_PASS' <1>
 ```
 
-1. Substitute your Cloud ID and an administrator’s `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
+1. Substitute your Cloud ID and an administrator's `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
 :::
 ::::
 
@@ -302,7 +302,7 @@ There are many different filesets available: `cloudtrail`, `vpcflow`, `ec2`, `cl
 
 The `ec2` fileset is used to ship and process logs stored in CloudWatch, and export them to an S3 bucket. The `s3access` fileset is used when S3 access logs need to be collected. It provides detailed records for the requests that are made to a bucket. Server access logs are useful for many applications. For example, access log information can be useful in security and access audits. It can also help you learn about your customer base and understand your Amazon S3 bill.
 
-Let’s enable the AWS module in {{filebeat}}.
+Let's enable the AWS module in {{filebeat}}.
 
 ```bash
 ./filebeat modules enable aws
@@ -361,19 +361,19 @@ Start {{filebeat}} to collect the logs.
 ./filebeat -e
 ```
 
-Here’s what we’ve achieved so far:
+Here's what we've achieved so far:
 
 :::{image} /solutions/images/observability-one-bucket-archi.png
 :alt: Current Architecture
 :::
 
-Now, let’s configure the `s3access` fileset. The goal here is to be able to monitor how people access the bucket we created. To do this, we’ll create another bucket and another queue. The new architecture will look like this:
+Now, let's configure the `s3access` fileset. The goal here is to be able to monitor how people access the bucket we created. To do this, we'll create another bucket and another queue. The new architecture will look like this:
 
 :::{image} /solutions/images/observability-two-buckets-archi.png
 :alt: Architecture with Access Logging Enabled
 :::
 
-Create a new S3 bucket and SQS queue. Ensure that the event notifications on the new bucket are enabled, and that it’s sending notifications to the new queue.
+Create a new S3 bucket and SQS queue. Ensure that the event notifications on the new bucket are enabled, and that it's sending notifications to the new queue.
 
 Now go back to the first bucket, and go to **Properties** → **Server access logging**. Specify that you want to ship the access logs to the bucket you most recently created.
 
@@ -409,7 +409,7 @@ Copy the URL of the queue you created. Edit the `modules.d/aws.yml`file with the
 4. Add the URL to the queue containing notifications around the bucket containing the S3 access logs
 
 
-Once you have edited the config file, you need to restart {{filebeat}}. To stop {{filebeat}}, you can press CTRL + C in the terminal. Now let’s restart {{filebeat}} by running the following command:
+Once you have edited the config file, you need to restart {{filebeat}}. To stop {{filebeat}}, you can press CTRL + C in the terminal. Now let's restart {{filebeat}} by running the following command:
 
 ```bash
 ./filebeat -e
@@ -521,7 +521,7 @@ If script execution is disabled on your system, you need to set the execution po
 ./metricbeat setup -e -E 'cloud.id=YOUR_DEPLOYMENT_CLOUD_ID' -E 'cloud.auth=elastic:YOUR_SUPER_SECRET_PASS' <1>
 ```
 
-1. Substitute your Cloud ID and an administrator’s `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
+1. Substitute your Cloud ID and an administrator's `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
 :::
 ::::
 
@@ -630,9 +630,9 @@ Now that the output is working, you are going to set up the AWS module.
 
 ## Step 9: Configure the AWS module [aws-step-nine]
 
-To collect metrics from your AWS infrastructure, we’ll use the [{{metricbeat}} AWS](beats://reference/metricbeat/metricbeat-module-aws.md) module. This module contains many metricsets: `billing`, `cloudwatch`, `dynamodb`, `ebs`, `ec2`, `elb`, `lambda`, and many more. Each metricset is created to help you stream and process your data. In this tutorial, we’re going to show you a few examples using the `ec2` and the `billing` metricsets.
+To collect metrics from your AWS infrastructure, we'll use the [{{metricbeat}} AWS](beats://reference/metricbeat/metricbeat-module-aws.md) module. This module contains many metricsets: `billing`, `cloudwatch`, `dynamodb`, `ebs`, `ec2`, `elb`, `lambda`, and many more. Each metricset is created to help you stream and process your data. In this tutorial, we're going to show you a few examples using the `ec2` and the `billing` metricsets.
 
-1. Let’s enable the AWS module in {{metricbeat}}.
+1. Let's enable the AWS module in {{metricbeat}}.
 
     ```bash
     ./metricbeat modules enable aws

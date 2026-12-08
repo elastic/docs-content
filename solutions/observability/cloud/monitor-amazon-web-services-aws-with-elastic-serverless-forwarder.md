@@ -12,9 +12,9 @@ products:
 
 The Elastic Serverless Forwarder (ESF) is an Amazon Web Services (AWS) Lambda function that ships logs from your AWS environment to Elastic. Elastic Serverless Forwarder is published in the AWS Serverless Application Repository (SAR). For more information on ESF, check the [Elastic Serverless Forwarder Guide](elastic-serverless-forwarder://reference/index.md).
 
-## What you’ll learn [aws-esf-what-you-learn]
+## What you'll learn [aws-esf-what-you-learn]
 
-In this tutorial, you’ll learn how to:
+In this tutorial, you'll learn how to:
 
 * Enable AWS VPC flow logs to be sent to your S3 bucket
 * Create an SQS queue and notifications for VPC flow logs

@@ -16,11 +16,11 @@ products:
 
 ::::
 
-In this tutorial, you’ll learn how to monitor your Microsoft Azure deployments using Elastic {{observability}}: Logs and Infrastructure metrics.
+In this tutorial, you'll learn how to monitor your Microsoft Azure deployments using Elastic {{observability}}: Logs and Infrastructure metrics.
 
-## What you’ll learn [azure-what-you-learn]
+## What you'll learn [azure-what-you-learn]
 
-You’ll learn how to:
+You'll learn how to:
 
 * Create an {{es}} resource in the Azure portal.
 * Ingest Azure platform logs using the native integration and view those logs in {{kib}}.
@@ -135,7 +135,7 @@ The Azure Monitor REST API allows you to get insights into your Azure resources 
 5. Type a key description and select a key duration in the expire list. Click on **Add** to create a client secret. The next page will display the key value under the **Value** field. Copy the secret and save it (along with your Client ID) for future reference.
 
     ::::{important}
-    This is your only chance to copy this value. You can’t retrieve the key value after you leave the page.
+    This is your only chance to copy this value. You can't retrieve the key value after you leave the page.
 
     ::::
 
@@ -273,7 +273,7 @@ If script execution is disabled on your system, you need to set the execution po
 ./metricbeat setup -e -E 'cloud.id=YOUR_DEPLOYMENT_CLOUD_ID' -E 'cloud.auth=elastic:YOUR_SUPER_SECRET_PASS' <1>
 ```
 
-1. Substitute your Cloud ID and an administrator’s `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
+1. Substitute your Cloud ID and an administrator's `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
 
 :::
 ::::

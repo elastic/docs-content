@@ -10,7 +10,7 @@ products:
 
 # Quickstart: Monitor your application performance [quickstart-monitor-your-application-performance]
 
-In this quickstart guide, you’ll learn how to instrument your application using the {{edot}} SDKs. You’ll also learn how to use {{observability}} features to gain deeper insight into your application telemetry data after collecting it.
+In this quickstart guide, you'll learn how to instrument your application using the {{edot}} SDKs. You'll also learn how to use {{observability}} features to gain deeper insight into your application telemetry data after collecting it.
 
 ## Prerequisites [_prerequisites]
 
@@ -93,7 +93,7 @@ If your application runs on {{k8s}}, the OpenTelemetry operator automatically in
 
 ## Gain deeper insight into your application data  [_get_value_out_of_your_data]
 
-After using the **Applications** page and **Discover** to confirm you’ve ingested all the application traces, metrics, and logs you want to monitor, use Elastic {{observability}} to gain deeper insight into your application data with the following capabilities and features:
+After using the **Applications** page and **Discover** to confirm you've ingested all the application traces, metrics, and logs you want to monitor, use Elastic {{observability}} to gain deeper insight into your application data with the following capabilities and features:
 
 * In the [Applications UI](/solutions/observability/apm/view-analyze-data.md), analyze and compare data collected from your application. You can also:
 
