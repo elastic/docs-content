@@ -23,8 +23,7 @@ This page shows you how to manually set up a [{{tsds}}](/manage-data/data-store/
 - Make sure you have the following permissions:
   - [Cluster privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster)
     - `manage_index_templates` for creating a template to base the {{tsds-init}} on
-    - {applies_to}`stack: ga` `manage_ilm` if you're using [{{ilm}}](#tsds-ilm-policy)
-  - [Index privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices) 
+  - [Index privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices)
     - `create_doc` and `create_index` for creating or converting a {{tsds-init}}
     - `manage` to [roll over](#convert-existing-data-stream-to-tsds) a {{tsds-init}}
     - `auto_configure` if you choose to turn on past index creation
@@ -36,91 +35,31 @@ If you're working with OpenTelemetry data, try the [OpenTelemetry quickstarts](/
 ## Set up a {{tsds-init}}
 
 :::::{stepper}
-::::{step} Create an index lifecycle policy (optional)
-:anchor: tsds-ilm-policy
-
-```{applies_to}
-stack: ga
-serverless: unavailable
-```
-
-In most cases, you can use a [data stream lifecycle](/manage-data/lifecycle/data-stream.md) to manage your {{tsds}}. If you're using [data tiers](/manage-data/lifecycle/data-tiers.md) in {{stack}}, you can use [index lifecycle management](/manage-data/lifecycle/index-lifecycle-management.md).
-
-:::{note}
-:applies_to: {"stack": "ga 9.5"}
-
-{{ilm-init}} isn't required for frozen-tier {{search-snaps}}. Data stream lifecycle can manage them directly. Refer to [](/manage-data/lifecycle/data-stream/dlm-searchable-snapshots.md).
-:::
-
-:::{dropdown} Create an {{ilm-init}} policy
-
-If you're using {{stack}}, {{ilm-init}} can help you manage the {{tsds}} backing indices. {{ilm-init}} requires an index lifecycle policy.
-
-For best results, specify a `max_age` for the `rollover` action in the policy. This ensures the [`timestamp` ranges](/manage-data/data-store/data-streams/time-bound-tsds.md) for the backing indices are consistent. For example, setting a `max_age` of `1d` for the `rollover` action ensures your backing indices consistently contain one day's worth of data.
-
-**Example:**
-
-```console
-PUT _ilm/policy/my-weather-sensor-lifecycle-policy
-{
-  "policy": {
-    "phases": {
-      "hot": {
-        "actions": {
-          "rollover": {
-            "max_age": "1d",
-            "max_primary_shard_size": "50gb"
-          }
-        }
-      }
-      // Additional phases (warm, cold, delete) as needed
-    }
-  }
-}
-```
-
-:::
-::::
-
 ::::{step} Create an index template
 :anchor: create-tsds-index-template
 
-The structure of a {{tsds}} is defined by an index template. Create an index template with the following required elements and settings:
-
-- **Index patterns:** One or more wildcard patterns matching the name of your {{tsds-init}}, such as `weather-sensors-*`. For best results, use the [data stream naming scheme](/reference/fleet/data-streams.md#data-streams-naming-scheme).
-- **Data stream object:** The template must include `"data_stream": {}`.
-- **Time series mode:** Set `index.mode: time_series`.
-- **Field mappings:** Define at least one dimension field and typically one or more metric fields:
-    - **Dimensions:** To define a dimension, set `time_series_dimension` to `true`. For details, refer to [Dimensions](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-dimension). 
-        - To define dimensions dynamically, you can use a pass-through object. For details, refer to [Defining sub-fields as time series dimensions](elasticsearch://reference/elasticsearch/mapping-reference/passthrough.md#passthrough-dimensions).
-    - **Metrics:** To define a metric, use the `time_series_metric` mapping parameter. For details, refer to [Metrics](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-metric).
-    - **Timestamp** (optional): Define a `date` or `date_nanos` mapping for the `@timestamp` field. If you don't specify a mapping, {{es}} maps `@timestamp` as a `date` field with default options.
-    - {applies_to}`serverless: unavailable` {applies_to}`stack: ga` **Lifecycle management**: If you're using {{stack}}, define a lifecycle to enable automatic rollover and prevent indices from growing too large.
-        - Add a `lifecycle` object and specify `"enabled": true`. 
-        - If you created an ILM policy in [step 1](#tsds-ilm-policy), reference it in the settings with `index.lifecycle.name`.
-    - **Settings** (optional): Define any relevant index settings, such as [`index.number_of_replicas`](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#dynamic-index-number-of-replicas), for the data stream's backing indices.
-- **Priority:** Set the priority higher than `200` to avoid [collisions](/manage-data/data-store/templates.md#avoid-index-pattern-collisions) with built-in templates.
-
-**Example index template PUT request:**
+The structure of a {{tsds}} is defined by an index template.
+You can create the template with the [create or update index template]({{es-apis}}operation/operation-indices-put-index-template) API.
+For example:
 
 ```console
 PUT _index_template/my-weather-sensor-index-template
 {
-  "index_patterns": ["metrics-weather_sensors-*"],
-  "data_stream": { },
+  "index_patterns": ["metrics-weather_sensors-*"], <1>
+  "data_stream": { }, <2>
   "template": {
     "settings": {
-      "index.mode": "time_series",
-      "index.lifecycle.name": "my-lifecycle-policy" <1>
+      "index.mode": "time_series" <3>
     },
-    "lifecycle": { 
-      "enabled": true <2>
+    "lifecycle": { <4>
+      "enabled": true,
+      "data_retention": "60d"
     },
-    "mappings": {
+    "mappings": { <5>
       "properties": {
         "sensor_id": {
           "type": "keyword",
-          "time_series_dimension": true
+          "time_series_dimension": true <6>
         },
         "location": {
           "type": "keyword",
@@ -128,36 +67,48 @@ PUT _index_template/my-weather-sensor-index-template
         },
         "temperature": {
           "type": "half_float",
-          "time_series_metric": "gauge"
+          "time_series_metric": "gauge" <7>
         },
         "humidity": {
           "type": "half_float",
           "time_series_metric": "gauge"
         },
-        "@timestamp": {
+        "@timestamp": { <8>
           "type": "date"
         }
       }
     }
   },
-  "priority": 500,
+  "priority": 500, <9>
   "_meta": {
     "description": "Template for my weather sensor data"
   }
 }
 ```
 
-1. {{stack}} only
-2. {{stack}} only, enabled by default in {{serverless-short}}
+1. Define one or more wildcard patterns matching the name of your {{tsds-init}}. For best results, use the [data stream naming scheme](/reference/fleet/data-streams.md#data-streams-naming-scheme).
+2. The template must include `"data_stream": {}` to create data streams instead of indices.
+3. Set [`index.mode`](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#index-mode-setting) to `time_series`.
+   Optionally, define other relevant index settings, such as [`index.number_of_replicas`](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#dynamic-index-number-of-replicas), for the data stream's backing indices.
+4. Define a lifecycle to manage retention and storage and to prevent indices from growing too large. In this example, it's a [data stream lifecycle](/manage-data/lifecycle/data-stream.md) with a retention period of 60 days.
+
+   {applies_to}`stack: ga 9.6+` If you omit a data stream lifecycle and an {{ilm-init}} policy, the [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md) rolls over and tail merges the stream. Configure an explicit data stream lifecycle for retention, downsampling, or frozen {{search-snaps}}.
+
+   {applies_to}`serverless: ga` All data streams have a data stream lifecycle and you can update the configuration.
+5. Define mappings for at least one dimension field and typically one or more metric fields.
+6. To define a dimension, set `time_series_dimension` to `true`. For details, refer to [Dimensions](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-dimension). To define dimensions dynamically, you can use a pass-through object. For details, refer to [Defining sub-fields as time series dimensions](elasticsearch://reference/elasticsearch/mapping-reference/passthrough.md#passthrough-dimensions).
+7. To define a metric, use the `time_series_metric` mapping parameter. For details, refer to [Metrics](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-metric).
+8. Optionally, define a `date` or `date_nanos` mapping for the `@timestamp` field. If you don't specify a mapping, {{es}} maps `@timestamp` as a `date` field with default options.
+9. Set the priority higher than `200` to avoid [collisions](/manage-data/data-store/templates.md#avoid-index-pattern-collisions) with built-in templates.
 
 :::{important}
-:applies_to: stack: ga
-Without lifecycle management enabled, a {{tsds}} can grow into very large indices that never roll over. This can lead to performance issues. Always configure lifecycle management for {{stack}} production deployments.
+:applies_to: {"stack": "ga 9.0-9.5"}
+Without lifecycle management enabled, a {{tsds}} can grow into very large indices that never roll over. This can lead to performance issues. Always configure lifecycle management for production deployments.
 :::
 
 :::{dropdown} Component templates (optional)
 
-If you're using component templates with a {{tsds}}, check the following requirements:
+If you're using [component templates](/manage-data/data-store/templates.md#component-templates) with a {{tsds}}, check the following requirements:
 
 - Each component template is valid on its own
 - The `index.routing_path` setting and its referenced dimension fields are defined in the same component template
@@ -252,8 +203,8 @@ You can convert an existing data stream to a {{tsds-init}} only if it uses the `
 
 To convert the data stream, follow these steps:
 
-1. Update your existing index template and component templates (if any) to include time series settings. For {{stack}}, configure lifecycle management. 
-2. Use the [rollover API]({{es-apis}}operation/operation-indices-rollover) to manually roll over the existing data stream's write index, to apply the changes you made in step 1:
+1. Update your existing index template and component templates (if any) to include time series settings.
+2. Use the [rollover API]({{es-apis}}operation/operation-indices-rollover) to manually roll over the existing data stream's write index, to apply the template changes. For example:
 
 ```console
 POST metrics-weather-sensors/_rollover
@@ -266,7 +217,6 @@ After the rollover, new backing indices will have time series functionality. Exi
 ### Secure a {{tsds}} [secure-tsds]
 
 To control access to a {{tsds-init}}, use [index privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices). Privileges set on a {{tsds-init}} also apply to the backing indices.
-
 For an example, refer to [Data stream privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/granting-privileges-for-data-streams-aliases.md#data-stream-privileges).
 
 {applies_to}`stack: ga 9.5` Users who write documents that trigger creation of [past backing indices](/manage-data/data-store/data-streams/time-bound-tsds.md#tsds-past-index-creation) need the `auto_configure` index privilege on the data stream, in addition to privileges that allow indexing (such as `create_doc` or `index`).

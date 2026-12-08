@@ -40,8 +40,6 @@ source:
 #  - source: "Input Modalities"
 #  - source: "Output Modalities"
 #  - source: "EOL Date"
-#  - source: "Data Retention Period (Days)"
-#  - source: "Data Used To Train Models?"
 #  - source: "Inference Regions"
 #  - source: "Release Status"
 #  - source: "Stack Version"
@@ -78,8 +76,6 @@ defaults:
      - source: "Input Modalities"
      - source: "Output Modalities"
      - source: "EOL Date"
-     - source: "Data Retention Period (Days)"
-     - source: "Data Used To Train Models?"
      - source: "Inference Regions"
      - source: "Release Status"
      - source: "Stack Version"
@@ -109,6 +105,14 @@ outputs:
      filter:
        column: "Type"
        values: ["Reranker"]
+     sort:
+       by: "Name"
+       direction: "ascending"
+#
+   - filename: "decision-models.csv"
+     filter:
+       column: "Type"
+       values: ["Decision"]
      sort:
        by: "Name"
        direction: "ascending"

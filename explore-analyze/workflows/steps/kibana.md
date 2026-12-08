@@ -19,7 +19,7 @@ products:
 
 For Cases operations, always use the dedicated [Cases action steps](/explore-analyze/workflows/steps/cases.md). For Observability Streams, use the [Streams action steps](/explore-analyze/workflows/steps/streams.md). Everything else lives here.
 
-All {{kib}} actions are automatically authenticated using the permissions or API key of the user executing the workflow.
+All {{kib}} actions are automatically authenticated as the workflow's execution identity. Refer to [](/explore-analyze/workflows/authorization.md) to understand which privileges each run uses.
 
 :::{important}
 The detection alert step type IDs use **PascalCase**, not lowercase or snake_case: `kibana.SetAlertsStatus`, `kibana.SetAlertTags`. The editor rejects lowercase variants. This is the most common authoring surprise on the {{kib}} namespace.
@@ -133,16 +133,16 @@ The following `kibana.*` step types are deprecated in 9.4. They still resolve in
 
 | Deprecated | Use instead |
 |---|---|
-| `kibana.createCaseDefaultSpace` | [`cases.createCase`](/explore-analyze/workflows/steps/cases.md#cases-createcase) |
-| `kibana.getCaseDefaultSpace` | [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) |
-| `kibana.updateCaseDefaultSpace` | [`cases.updateCase`](/explore-analyze/workflows/steps/cases.md#cases-updatecase) |
-| `kibana.addCaseCommentDefaultSpace` | [`cases.addComment`](/explore-analyze/workflows/steps/cases.md#cases-addcomment) |
+| `kibana.createCase`, `kibana.createCaseDefaultSpace` | [`cases.createCase`](/explore-analyze/workflows/steps/cases.md#cases-createcase) |
+| `kibana.getCase`, `kibana.getCaseDefaultSpace` | [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) |
+| `kibana.updateCase`, `kibana.updateCaseDefaultSpace` | [`cases.updateCase`](/explore-analyze/workflows/steps/cases.md#cases-updatecase) |
+| `kibana.addCaseComment`, `kibana.addCaseCommentDefaultSpace` | [`cases.addComment`](/explore-analyze/workflows/steps/cases.md#cases-addcomment) |
 
 Refer to [Migrate workflows from 9.3 to 9.4](/explore-analyze/workflows/authoring-techniques/migrate-from-9-3.md) for side-by-side replacement patterns.
 
 ## Related
 
 - [Security action steps](/explore-analyze/workflows/steps/security.md): Named `security.*` steps for {{elastic-sec}}, including [Alert triage](/explore-analyze/workflows/steps/alert-triage.md) and [Attack triage](/explore-analyze/workflows/steps/attack-triage.md) for status, assignee, and tag management.
-- [Cases action steps](/explore-analyze/workflows/steps/cases.md): 27 step types for working with cases. Use these instead of the deprecated Case aliases above.
+- [Cases action steps](/explore-analyze/workflows/steps/cases.md): Create, update, and manage cases. Use these steps instead of the [deprecated case aliases](#deprecated-aliases).
 - [Streams action steps](/explore-analyze/workflows/steps/streams.md): Observability Streams operations.
 - [Elasticsearch action steps](/explore-analyze/workflows/steps/elasticsearch.md): For {{es}} API calls.

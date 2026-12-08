@@ -32,6 +32,7 @@ This guide also provides tips for [restoring to another cluster](#restore-differ
 
 - You can only restore a snapshot to a running cluster with an elected [master node](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#master-node-role). The snapshot’s repository must be registered and available to the cluster.
 - The snapshot and cluster versions must be compatible. See [Snapshot compatibility](/deploy-manage/tools/snapshot-and-restore.md#snapshot-compatibility).
+- If your indices depend on [custom plugins or configuration files](/deploy-manage/plugins-and-custom-configuration-files.md#plugins-by-deployment-type), set them up on the destination cluster before you restore. Snapshots exclude [node configuration files](/deploy-manage/tools/snapshot-and-restore.md#snapshot-contents). For example, if an analyzer uses a synonym file through `synonyms_path`, make that file available at the configured path on every destination node.
 - Before you restore a data stream, ensure the cluster contains a [matching index template](/manage-data/use-case-use-elasticsearch-to-manage-time-series-data.md#create-ts-index-template) with data stream enabled. To check, use [Kibana’s Index Management](/manage-data/data-store/templates.md) feature or the get index template API:
 
   ```console
@@ -505,6 +506,8 @@ DELETE _data_stream/logs-my_app-default
 
 
 Snapshots aren’t tied to a particular cluster or a cluster name. You can create a snapshot in one cluster and restore it in another [compatible cluster](../../../deploy-manage/tools/snapshot-and-restore.md#snapshot-restore-version-compatibility). Any data stream or index you restore from a snapshot must also be compatible with the current cluster’s version. The topology of the clusters doesn’t need to match.
+
+Before restoring, verify that the destination cluster meets the [prerequisites for custom plugins and configuration files](#prerequisites).
 
 To restore a snapshot, its repository must be [registered](../../../deploy-manage/tools/snapshot-and-restore/self-managed.md) and available to the new cluster. If the original cluster still has write access to the repository, register the repository as read-only. This prevents multiple clusters from writing to the repository at the same time and corrupting the repository’s contents. It also prevents {{es}} from caching the repository’s contents, which means that changes made by other clusters will become visible straight away.
 
