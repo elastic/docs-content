@@ -8,20 +8,13 @@ applies_to:
 products:
   - id: observability
 ---
-
-
-
 # Monitor Google Cloud Platform (GCP) [monitor-gcp]
-
 
 In this guide, you’ll learn how to monitor your Google Cloud Platform (GCP) deployments using Elastic {{observability}}: Logs and Infrastructure metrics.
 
 ::::{note}
 If you don’t want to provision VM and install data shippers due to process and management overhead, you can skip this step and ingest logs directly from Pub/Sub in the Google Cloud Console to Elastic with [GCP Dataflow Templates](gcp-dataflow-templates.md).
-
 ::::
-
-
 
 ## What you’ll learn [_what_youll_learn_2]
 
@@ -32,11 +25,9 @@ You’ll learn how to:
 * Export GCP audit logs through Pub/Sub topics.
 * Ingest logs using the [{{filebeat}} Google Cloud module](beats://reference/filebeat/filebeat-module-gcp.md) and view those logs in {{kib}}.
 
-
 ## Before you begin [_before_you_begin_2]
 
 Create an [{{ech}}](https://cloud.elastic.co/registration?page=docs&placement=docs-body) deployment or [{{obs-serverless}}](../../../deploy-manage/deploy/elastic-cloud/create-serverless-project.md) project. Both include an {{es}} cluster for storing and searching your data and {{kib}} for visualizing and managing your data.
-
 
 ## Step 1: Setup a Service Account [_step_1_setup_a_service_account]
 
@@ -56,9 +47,7 @@ Next, click **Create Service Account**. Define the new service account name (for
 
 ::::{important}
 Make sure to select the correct roles.
-
 ::::
-
 
 To monitor GCP services, you need to add these roles to the service account:
 
@@ -102,19 +91,15 @@ Then, add a new JSON key type by selecting **Create new key**.
 
 After that, the credential file is downloaded. Keep this file in an accessible place to use later.
 
-
 ## Step 2: Install and configure {{metricbeat}} [_step_2_install_and_configure_metricbeat]
 
 ::::{note}
 This tutorial assumes the Elastic cluster is already running. Make sure you have your connection details on hand: your **Cloud ID** (for {{ech}}) or **{{es}} endpoint URL** (for {{serverless-short}}), and your **credentials**.
-
 ::::
-
 
 To monitor GCP using the {{stack}}, you need two main components: an Elastic deployment to store and analyze the data and an agent to collect and ship the data.
 
 Two agents can be used to monitor GCP: {{metricbeat}} is used to monitor metrics, and {{filebeat}} to monitor logs. You can run the agents on any machine. This tutorial uses a small GCP instance, e2-small (2 vCPUs, 2 GB memory), with an Ubuntu distribution.
-
 
 ### Install {{metricbeat}} [_install_metricbeat_3]
 
@@ -123,34 +108,43 @@ Download and install {{metricbeat}}.
 :::::::{tab-set}
 
 ::::::{tab-item} DEB
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-amd64.deb
 sudo dpkg -i metricbeat-{{version.stack}}-amd64.deb
 ```
+
 ::::::
 
 ::::::{tab-item} RPM
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-x86_64.rpm
 sudo rpm -vi metricbeat-{{version.stack}}-x86_64.rpm
 ```
+
 ::::::
 
 ::::::{tab-item} MacOS
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-darwin-x86_64.tar.gz
 tar xzvf metricbeat-{{version.stack}}-darwin-x86_64.tar.gz
 ```
+
 ::::::
 
 ::::::{tab-item} Linux
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-linux-x86_64.tar.gz
 tar xzvf metricbeat-{{version.stack}}-linux-x86_64.tar.gz
 ```
+
 ::::::
 
 ::::::{tab-item} Windows
+
 1. Download the [Metricbeat Windows zip file](https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-windows-x86_64.zip).
 
 2. Extract the contents of the zip file into `C:\Program Files`.
@@ -169,6 +163,7 @@ tar xzvf metricbeat-{{version.stack}}-linux-x86_64.tar.gz
 ```{note}
 If script execution is disabled on your system, you need to set the execution policy for the current session to allow the script to run. For example: `PowerShell.exe -ExecutionPolicy UnRestricted -File .\install-service-metricbeat.ps1`.
 ```
+
 ::::::
 
 :::::::
@@ -176,7 +171,15 @@ If script execution is disabled on your system, you need to set the execution po
 ### Set up assets [_set_up_assets_4]
 
 ::::{applies-switch}
+:::{applies-item} serverless: ga
+{{metricbeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
+```bash
+./metricbeat setup -e -E 'output.elasticsearch.hosts=["https://hostname:port"]' -E 'output.elasticsearch.api_key=YOUR_API_KEY' <1>
+```
+
+1. Substitute your {{es}} endpoint and an API key in this command. To find both values, refer to [](/deploy-manage/deploy/elastic-cloud/find-connection-details-serverless.md).
+:::
 :::{applies-item} stack: ga
 {{metricbeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
@@ -187,26 +190,12 @@ If script execution is disabled on your system, you need to set the execution po
 1. Substitute your Cloud ID and an administrator’s `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
 
 :::
-
-:::{applies-item} serverless: ga
-{{metricbeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
-
-```bash
-./metricbeat setup -e -E 'output.elasticsearch.hosts=["https://hostname:port"]' -E 'output.elasticsearch.api_key=YOUR_API_KEY' <1>
-```
-
-1. Substitute your {{es}} endpoint and an API key in this command. To find both values, refer to [](/deploy-manage/deploy/elastic-cloud/find-connection-details-serverless.md).
-:::
-
 ::::
-
 
 ::::{important}
 Setting up {{metricbeat}} is an admin-level task that requires extra privileges. As a best practice, [use an administrator role to set up](beats://reference/metricbeat/privileges-to-setup-beats.md), and a more restrictive role for event publishing (which you will do next).
 
 ::::
-
-
 
 ### Configure {{metricbeat}} output [_configure_metricbeat_output_3]
 
@@ -215,21 +204,22 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
 1. Use the {{metricbeat}} keystore to store [secure settings](beats://reference/metricbeat/keystore.md). Store your connection details in the keystore.
 
     ::::{applies-switch}
-
-    :::{applies-item} stack: ga
-    ```bash
-    ./metricbeat keystore create
-    echo -n "<Your Deployment Cloud ID>" | ./metricbeat keystore add CLOUD_ID --stdin
-    ```
-    :::
-
     :::{applies-item} serverless: ga
+
     ```bash
     ./metricbeat keystore create
     echo -n "<Your Elasticsearch endpoint URL>" | ./metricbeat keystore add ES_HOST --stdin
     ```
-    :::
 
+    :::
+    :::{applies-item} stack: ga
+
+    ```bash
+    ./metricbeat keystore create
+    echo -n "<Your Deployment Cloud ID>" | ./metricbeat keystore add CLOUD_ID --stdin
+    ```
+
+    :::
     ::::
 
 2. To store metrics in {{es}} with minimal permissions, create an API key to send data from {{metricbeat}} to {{es}}. Log into {{kib}} (you can do so from the Cloud Console without typing in any permissions) and find `Dev Tools` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). From the **Console**, send the following request:
@@ -272,23 +262,24 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
 5. To configure {{metricbeat}} to output to {{es}}, edit the `metricbeat.yml` configuration file. Add the following lines to the end of the file.
 
     ::::{applies-switch}
-
-    :::{applies-item} stack: ga
-    ```yaml
-    cloud.id: ${CLOUD_ID}
-    output.elasticsearch:
-      api_key: ${ES_API_KEY}
-    ```
-    :::
-
     :::{applies-item} serverless: ga
+
     ```yaml
     output.elasticsearch:
       hosts: ["${ES_HOST}"]
       api_key: ${ES_API_KEY}
     ```
-    :::
 
+    :::
+    :::{applies-item} stack: ga
+
+    ```yaml
+    cloud.id: ${CLOUD_ID}
+    output.elasticsearch:
+      api_key: ${ES_API_KEY}
+    ```
+
+    :::
     ::::
 
 6. Finally, test if the configuration is working. If it is not working, verify if you used the right credentials and add them again.
@@ -297,9 +288,7 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
     ./metricbeat test output
     ```
 
-
 Now that the output is working, you are going to set up the input (GCP).
-
 
 ## Step 3: Configure {{metricbeat}} Google Cloud Platform module [_step_3_configure_metricbeat_google_cloud_platform_module]
 
@@ -309,7 +298,6 @@ To collect metrics from Google Cloud Platform, use the [Google Cloud Platform](b
 Extra GCP charges on Stackdriver Monitoring API requests may be generated by this module. See [rough estimation of the number of API calls](beats://reference/metricbeat/metricbeat-module-gcp.md#gcp-api-requests) for more details.
 
 ::::
-
 
 1. Enable the GCP module.
 
@@ -353,12 +341,9 @@ Extra GCP charges on Stackdriver Monitoring API requests may be generated by thi
 
     ![{{metricbeat}} compute overview dashboard](/solutions/images/observability-monitor-gcp-compute-overview-dashboard.png "")
 
-
-
 ## Step 4: Install and configure {{filebeat}} [_step_4_install_and_configure_filebeat]
 
 Now that {{metricbeat}} is up and running, configure {{filebeat}} to collect Google Cloud logs.
-
 
 #### Install {{filebeat}} [_install_filebeat_2]
 
@@ -367,34 +352,43 @@ Download and install {{filebeat}}.
 :::::::{tab-set}
 
 ::::::{tab-item} DEB
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-{{version.stack}}-amd64.deb
 sudo dpkg -i filebeat-{{version.stack}}-amd64.deb
 ```
+
 ::::::
 
 ::::::{tab-item} RPM
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-{{version.stack}}-x86_64.rpm
 sudo rpm -vi filebeat-{{version.stack}}-x86_64.rpm
 ```
+
 ::::::
 
 ::::::{tab-item} MacOS
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-{{version.stack}}-darwin-x86_64.tar.gz
 tar xzvf filebeat-{{version.stack}}-darwin-x86_64.tar.gz
 ```
+
 ::::::
 
 ::::::{tab-item} Linux
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-{{version.stack}}-linux-x86_64.tar.gz
 tar xzvf filebeat-{{version.stack}}-linux-x86_64.tar.gz
 ```
+
 ::::::
 
 ::::::{tab-item} Windows
+
 1. Download the [Filebeat Windows zip file](https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-{{version.stack}}-windows-x86_64.zip).
 
 2. Extract the contents of the zip file into `C:\Program Files`.
@@ -413,6 +407,7 @@ tar xzvf filebeat-{{version.stack}}-linux-x86_64.tar.gz
 ```{note}
 If script execution is disabled on your system, you need to set the execution policy for the current session to allow the script to run. For example: `PowerShell.exe -ExecutionPolicy UnRestricted -File .\install-service-filebeat.ps1`.
 ```
+
 ::::::
 
 :::::::
@@ -420,7 +415,15 @@ If script execution is disabled on your system, you need to set the execution po
 #### Set up assets [_set_up_assets_5]
 
 ::::{applies-switch}
+:::{applies-item} serverless: ga
+{{filebeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
+```bash
+./filebeat setup -e -E 'output.elasticsearch.hosts=["https://hostname:port"]' -E 'output.elasticsearch.api_key=YOUR_API_KEY' <1>
+```
+
+1. Substitute your {{es}} endpoint and an API key in this command. To find both values, refer to [](/deploy-manage/deploy/elastic-cloud/find-connection-details-serverless.md).
+:::
 :::{applies-item} stack: ga
 {{filebeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
@@ -431,26 +434,11 @@ If script execution is disabled on your system, you need to set the execution po
 1. Substitute your Cloud ID and an administrator’s `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
 
 :::
-
-:::{applies-item} serverless: ga
-{{filebeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
-
-```bash
-./filebeat setup -e -E 'output.elasticsearch.hosts=["https://hostname:port"]' -E 'output.elasticsearch.api_key=YOUR_API_KEY' <1>
-```
-
-1. Substitute your {{es}} endpoint and an API key in this command. To find both values, refer to [](/deploy-manage/deploy/elastic-cloud/find-connection-details-serverless.md).
-:::
-
 ::::
-
 
 ::::{important}
 Setting up {{filebeat}} is an admin-level task that requires extra privileges. As a best practice, [use an administrator role to set up](beats://reference/filebeat/privileges-to-setup-beats.md) and a more restrictive role for event publishing (which you will do next).
-
 ::::
-
-
 
 #### Configure {{filebeat}} output [_configure_filebeat_output_2]
 
@@ -459,21 +447,22 @@ Next, you are going to configure {{filebeat}} output to {{es}}.
 1. Use the {{filebeat}} keystore to store [secure settings](beats://reference/filebeat/keystore.md). Store your connection details in the keystore.
 
     ::::{applies-switch}
-
-    :::{applies-item} stack: ga
-    ```bash
-    ./filebeat keystore create
-    echo -n "<Your Deployment Cloud ID>" | ./filebeat keystore add CLOUD_ID --stdin
-    ```
-    :::
-
     :::{applies-item} serverless: ga
+
     ```bash
     ./filebeat keystore create
     echo -n "<Your Elasticsearch endpoint URL>" | ./filebeat keystore add ES_HOST --stdin
     ```
-    :::
 
+    :::
+    :::{applies-item} stack: ga
+
+    ```bash
+    ./filebeat keystore create
+    echo -n "<Your Deployment Cloud ID>" | ./filebeat keystore add CLOUD_ID --stdin
+    ```
+
+    :::
     ::::
 
 2. To store logs in {{es}} with minimal permissions, create an API key to send data from {{filebeat}} to {{es}}. Log into {{kib}} (you can do so from the Cloud Console without typing in any permissions) and find `Dev Tools` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). Send the following request:
@@ -523,23 +512,24 @@ Next, you are going to configure {{filebeat}} output to {{es}}.
 5. To configure {{filebeat}} to output to {{es}}, edit the `filebeat.yml` configuration file. Add the following lines to the end of the file.
 
     ::::{applies-switch}
-
-    :::{applies-item} stack: ga
-    ```yaml
-    cloud.id: ${CLOUD_ID}
-    output.elasticsearch:
-      api_key: ${ES_API_KEY}
-    ```
-    :::
-
     :::{applies-item} serverless: ga
+
     ```yaml
     output.elasticsearch:
       hosts: ["${ES_HOST}"]
       api_key: ${ES_API_KEY}
     ```
-    :::
 
+    :::
+    :::{applies-item} stack: ga
+
+    ```yaml
+    cloud.id: ${CLOUD_ID}
+    output.elasticsearch:
+      api_key: ${ES_API_KEY}
+    ```
+
+    :::
     ::::
 
 6. Finally, test if the configuration is working. If it is not working, verify that you used the right credentials and, if necessary, add them again.
@@ -548,9 +538,7 @@ Next, you are going to configure {{filebeat}} output to {{es}}.
     ./filebeat test output
     ```
 
-
 Now that the output is working, you are going to set up the input (GCP).
-
 
 ## Step 5: Configure {{filebeat}} Google Cloud module [_step_5_configure_filebeat_google_cloud_module]
 

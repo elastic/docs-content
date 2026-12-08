@@ -7,7 +7,6 @@ applies_to:
 products:
   - id: observability
 ---
-
 # Monitor Microsoft Azure with Beats [monitor-azure]
 
 ::::{note}
@@ -17,9 +16,7 @@ products:
 
 ::::
 
-
 In this tutorial, you’ll learn how to monitor your Microsoft Azure deployments using Elastic {{observability}}: Logs and Infrastructure metrics.
-
 
 ## What you’ll learn [azure-what-you-learn]
 
@@ -30,11 +27,9 @@ You’ll learn how to:
 * Ingest logs and metrics from your virtual machines and view those logs and infrastructure metrics in {{kib}}.
 * Ingest other metrics (such as billing) using the [{{metricbeat}} Azure module](beats://reference/metricbeat/metricbeat-module-azure.md) and view those metrics in {{kib}}.
 
-
 ## Step 1: Create an {{es}} resource in the Azure portal [azure-step-one]
 
 Microsoft Azure allows you to find, deploy, and manage {{es}} from within the Azure portal. The Microsoft Azure portal integration makes it faster and easier for you to experience the value of Elastic in your Azure environment. Behind the scenes, this process will provision a marketplace subscription with {{ecloud}}.
-
 
 ### Create an {{es}} resource [_create_an_es_resource]
 
@@ -62,13 +57,10 @@ Microsoft Azure allows you to find, deploy, and manage {{es}} from within the Az
 
     ![Elastic resource](/solutions/images/observability-monitor-azure-elastic-deployment.png "")
 
-
 1. To single sign-on directly into Elastic, select your Azure account.
 2. To see if there is any available data, click **Observability**. There should be no data yet, but next, you will ingest logs.
 
     ![{{kib}} {{observability}} page (no data)](/solutions/images/observability-monitor-azure-kibana-observability-page-empty.png "")
-
-
 
 ## Step 2: Ingest logs using the native integration [azure-step-two]
 
@@ -87,7 +79,6 @@ To ingest Azure subscription and resource logs into Elastic using the Microsoft 
 
     ::::
 
-
     ::::{note}
     Native metrics collection is not fully supported yet and is discussed later.
 
@@ -95,7 +86,6 @@ To ingest Azure subscription and resource logs into Elastic using the Microsoft 
 
 3. In {{kib}}, find the {{observability}} **Overview** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). Refresh the page until you see some data. This may take a few minutes.
 4. To analyze your subscription and resource logs, click **Show Logs**.
-
 
 ## Step 3: Ingest logs and metrics from your virtual machines. [azure-step-three]
 
@@ -111,20 +101,16 @@ To ingest Azure subscription and resource logs into Elastic using the Microsoft 
 
     To view VM metrics, go to **Infrastructure inventory** and then select a VM. (To open **Infrastructure inventory**, find **Infrastructure** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).)
 
-
 ::::{note}
 Both logs and metrics are filtered by the VM name that you selected. To view the data for all the monitored VMs, delete the filter.
 
 ::::
-
-
 
 ## Step 4: Ingest other Azure metrics using the {{metricbeat}} Azure module [azure-step-four]
 
 Some Azure metrics are not available via the native integration. If you want to collect those metrics, you need to use the [Azure Monitor REST API](https://docs.microsoft.com/en-us/rest/api/monitor/) and {{metricbeat}}.
 
 The Azure Monitor REST API allows you to get insights into your Azure resources using different operations. To access the Azure Monitor REST API you need to use the Azure Resource Manager authentication model. Therefore, you must authenticate all requests with Azure Active Directory (Azure AD). You can create the service principal using the [Azure portal](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal) or [Azure PowerShell](https://docs.microsoft.com/en-us/powershell/azure/create-azure-service-principal-azureps?view=azps-2.7.0). Then, you need to grant access permission, which is detailed [here](https://docs.microsoft.com/en-us/azure/role-based-access-control/built-in-roles). This tutorial uses the Azure portal.
-
 
 ### Create an Azure service principal [_create_an_azure_service_principal_2]
 
@@ -153,8 +139,6 @@ The Azure Monitor REST API allows you to get insights into your Azure resources 
 
     ::::
 
-
-
 ### Grant access permission for your service principal [_grant_access_permission_for_your_service_principal_2]
 
 After creating the Azure service principal you need to grant it the correct permission. You need `Reader` permission to configure {{metricbeat}} to monitor your services.
@@ -173,14 +157,20 @@ After creating the Azure service principal you need to grant it the correct perm
 
 7. Select the application and click on save to grant the service principal access to your subscription.
 
-
 ### Install and configure {{metricbeat}} [_install_and_configure_metricbeat_2]
 
 To configure {{metricbeat}} you need the {{es}} cluster details.
 
 ::::{applies-switch}
+:::{applies-item} serverless: ga
 
+1. From your {{serverless-short}} project, select the help icon, then select **Connection details**.
+2. Copy the **{{es}} endpoint** and keep it safe. You will use it later.
+3. Create an API key for authentication and keep it safe. You will use it later.
+
+:::
 :::{applies-item} stack: ga
+
 1. On the {{es}} resource page, click **Manage changes in {{ecloud}}**.
 
     ![Elastic resource](/solutions/images/observability-monitor-azure-elastic-deployment.png "")
@@ -190,19 +180,11 @@ To configure {{metricbeat}} you need the {{es}} cluster details.
     ![{{ecloud}} deployment](/solutions/images/observability-monitor-azure-kibana-deployment.png "")
 
 3. On the deployment **Overview** page, click **Actions** and then click **Reset password**. Confirm, and copy the password. Keep it safe as you will use it later.
-:::
 
-:::{applies-item} serverless: ga
-1. From your {{serverless-short}} project, select the help icon, then select **Connection details**.
-2. Copy the **{{es}} endpoint** and keep it safe. You will use it later.
-3. Create an API key for authentication and keep it safe. You will use it later.
 :::
-
 ::::
 
-
 You can run {{metricbeat}} on any machine. This tutorial uses a small Azure VM, **B2s** (2 vCPUs, 4 GB memory), with an Ubuntu distribution.
-
 
 ### Install {{metricbeat}} [_install_metricbeat_2]
 
@@ -211,41 +193,50 @@ Download and install {{metricbeat}}.
 :::::::{tab-set}
 
 ::::::{tab-item} DEB
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-amd64.deb
 sudo dpkg -i metricbeat-{{version.stack}}-amd64.deb
 ```
+
 ::::::
 
 ::::::{tab-item} RPM
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-x86_64.rpm
 sudo rpm -vi metricbeat-{{version.stack}}-x86_64.rpm
 ```
+
 ::::::
 
 ::::::{tab-item} MacOS
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-darwin-x86_64.tar.gz
 tar xzvf metricbeat-{{version.stack}}-darwin-x86_64.tar.gz
 ```
+
 ::::::
 
 ::::::{tab-item} Linux
+
 ```shell subs=true
 curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-linux-x86_64.tar.gz
 tar xzvf metricbeat-{{version.stack}}-linux-x86_64.tar.gz
 ```
+
 ::::::
 
 ::::::{tab-item} Windows
+
 1. Download the [Metricbeat Windows zip file](https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-{{version.stack}}-windows-x86_64.zip).
 
 2. Extract the contents of the zip file into `C:\Program Files`.
 
 3. Rename the _metricbeat-{{version.stack}}-windows-x86\_64_ directory to _Metricbeat_.
 
-4. Open a PowerShell prompt as an Administrator (right-click the PowerShell icon and select *Run As Administrator*).
+4. Open a PowerShell prompt as an Administrator (right-click the PowerShell icon and select **Run As Administrator**).
 
 5. From the PowerShell prompt, run the following commands to install Metricbeat as a Windows service:
 
@@ -257,6 +248,7 @@ tar xzvf metricbeat-{{version.stack}}-linux-x86_64.tar.gz
 ```{note}
 If script execution is disabled on your system, you need to set the execution policy for the current session to allow the script to run. For example: `PowerShell.exe -ExecutionPolicy UnRestricted -File .\install-service-metricbeat.ps1`.
 ```
+
 ::::::
 
 :::::::
@@ -264,17 +256,6 @@ If script execution is disabled on your system, you need to set the execution po
 ### Set up assets [_set_up_assets_3]
 
 ::::{applies-switch}
-
-:::{applies-item} stack: ga
-{{metricbeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
-
-```bash
-./metricbeat setup -e -E 'cloud.id=YOUR_DEPLOYMENT_CLOUD_ID' -E 'cloud.auth=elastic:YOUR_SUPER_SECRET_PASS' <1>
-```
-
-1. Substitute your Cloud ID and an administrator’s `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
-:::
-
 :::{applies-item} serverless: ga
 {{metricbeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
@@ -283,17 +264,24 @@ If script execution is disabled on your system, you need to set the execution po
 ```
 
 1. Substitute your {{es}} endpoint and an API key in this command. To find both values, refer to [](/deploy-manage/deploy/elastic-cloud/find-connection-details-serverless.md).
+
 :::
+:::{applies-item} stack: ga
+{{metricbeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
+```bash
+./metricbeat setup -e -E 'cloud.id=YOUR_DEPLOYMENT_CLOUD_ID' -E 'cloud.auth=elastic:YOUR_SUPER_SECRET_PASS' <1>
+```
+
+1. Substitute your Cloud ID and an administrator’s `username:password` in this command. To find your Cloud ID, click on your [deployment](https://cloud.elastic.co/deployments).
+
+:::
 ::::
-
 
 ::::{important}
 Setting up {{metricbeat}} is an admin-level task that requires extra privileges. As a best practice, [use an administrator role to set up](beats://reference/metricbeat/privileges-to-setup-beats.md), and a more restrictive role for event publishing (which you will do next).
 
 ::::
-
-
 
 ### Configure {{metricbeat}} output [_configure_metricbeat_output_2]
 
@@ -302,21 +290,22 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
 1. Use the {{metricbeat}} keystore to store [secure settings](beats://reference/metricbeat/keystore.md). Store your connection details in the keystore.
 
     ::::{applies-switch}
-
-    :::{applies-item} stack: ga
-    ```bash
-    ./metricbeat keystore create
-    echo -n "<Your Deployment Cloud ID>" | ./metricbeat keystore add CLOUD_ID --stdin
-    ```
-    :::
-
     :::{applies-item} serverless: ga
+
     ```bash
     ./metricbeat keystore create
     echo -n "<Your Elasticsearch endpoint URL>" | ./metricbeat keystore add ES_HOST --stdin
     ```
-    :::
 
+    :::
+    :::{applies-item} stack: ga
+
+    ```bash
+    ./metricbeat keystore create
+    echo -n "<Your Deployment Cloud ID>" | ./metricbeat keystore add CLOUD_ID --stdin
+    ```
+
+    :::
     ::::
 
 2. To store metrics in {{es}} with minimal permissions, create an API key to send data from {{metricbeat}} to {{es}}. Log into {{kib}} and find `Dev Tools` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). From the **Console**, send the following request:
@@ -359,23 +348,24 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
 5. To configure {{metricbeat}} to output to {{es}}, edit the `metricbeat.yml` configuration file. Add the following lines to the end of the file.
 
     ::::{applies-switch}
-
-    :::{applies-item} stack: ga
-    ```yaml
-    cloud.id: ${CLOUD_ID}
-    output.elasticsearch:
-      api_key: ${ES_API_KEY}
-    ```
-    :::
-
     :::{applies-item} serverless: ga
+
     ```yaml
     output.elasticsearch:
       hosts: ["${ES_HOST}"]
       api_key: ${ES_API_KEY}
     ```
-    :::
 
+    :::
+    :::{applies-item} stack: ga
+
+    ```yaml
+    cloud.id: ${CLOUD_ID}
+    output.elasticsearch:
+      api_key: ${ES_API_KEY}
+    ```
+
+    :::
     ::::
 
 6. Finally, test if the configuration is working. If it is not working, verify if you used the right credentials and add them again.
@@ -384,9 +374,7 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
     ./metricbeat test output
     ```
 
-
 Now that the output is working, you are going to set up the input (Azure).
-
 
 ### Configure {{metricbeat}} Azure module [_configure_metricbeat_azure_module]
 
@@ -396,7 +384,6 @@ To collect metrics from Microsoft Azure, use the [{{metricbeat}} Azure module](b
 Extra Azure charges on metric queries my be generated by this module. See [additional notes about metrics and costs](beats://reference/metricbeat/metricbeat-module-azure.md#azure-api-cost) for more details.
 
 ::::
-
 
 1. The azure module configuration needs three ids and one secret. Use the commands below to store each one of them in the keystore.
 
