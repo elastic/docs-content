@@ -27,6 +27,8 @@ In {{stack}} 9.0.x-9.4.x, the alert details flyout is organized into a right pan
 
 The alert details flyout opens as a single flyout over the Alerts table. Refer to [Details flyouts](/solutions/security/get-started/elastic-security-ui.md#details-flyouts) for the toolbar controls, footer, and child flyout navigation shared across {{elastic-sec}} flyouts. To resize the flyout, drag its left edge.
 
+{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` The flyout opens at the width you last set. To display the flyout next to the Alerts table instead of over it, or to restore the default width, use [Flyout settings](/solutions/security/get-started/elastic-security-ui.md#flyout-settings).
+
 ::::{important}
 If you've enabled grouping on the Alerts page, expand a group and select an individual alert to open the flyout.
 ::::

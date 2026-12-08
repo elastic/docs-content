@@ -19,7 +19,7 @@ This section shows how to run ECK on OpenShift.
 * [Grant privileged permissions to Beats](k8s-openshift-beats.md)
 * [Grant host access permission to Elastic Agent](k8s-openshift-agent.md)
 
-## Before you begin [k8s-openshift-before-you-begin] 
+## Before you begin [k8s-openshift-before-you-begin]
 
 1. To run the instructions on this page, you must be a `system:admin` user or a user with the privileges to create Projects, CRDs, and RBAC resources at the cluster level.
 2. Set virtual memory settings on the Kubernetes nodes.
