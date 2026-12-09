@@ -910,6 +910,8 @@ PUT _inference/text_embedding/jina-embeddings-v3-late-chunking
 
 Keep the following behavior and limitations in mind when using `late_chunking`:
 
+* **When to use it**: Use `late_chunking` when chunks within a document depend on surrounding context and lose meaning in isolation, such as in technical manuals, legal contracts, research papers, or narratives. Keep standard chunking for self-contained content such as product catalogs, FAQs, or support entries, where sharing context across unrelated items can reduce retrieval precision.
+* **Indexing cost**: Because the model processes longer spans of text per request and {{es}} does not batch chunks across documents, `late_chunking` increases indexing latency and compute cost. Query-time latency and cost do not change.
 * **Automatic per-document fallback**: {{es}} automatically falls back to standard chunking (`late_chunking: false`) for a document if it exceeds 5,500 words (to stay within the model's context window) or if the input includes non-text entries (such as images, audio, video, or PDFs in multimodal `embedding` tasks).
 * **Service and model support**: `task_settings.late_chunking` is only supported for external Jina AI endpoints (`"service": "jinaai"`). It is not supported on [Elastic {{infer-cap}} Service (EIS)](#jina-eis-getting-started), which does not accept `task_settings`, or on models whose Jina API schema does not support `late_chunking` (such as `jina-embeddings-v5` models).
 

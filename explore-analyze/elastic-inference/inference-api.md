@@ -274,6 +274,8 @@ Standard chunking embeds each chunk in isolation and batches chunks across multi
 
 When `late_chunking` is enabled, {{es}} sends all chunks of a single document together in one request to the Jina API so the model can encode the full document context before pooling per-chunk embeddings. This helps preserve context when chunks reference earlier parts of the document.
 
+Use `late_chunking` when chunks depend on surrounding context and lose meaning on their own, such as in technical manuals, legal contracts, or research papers. For self-contained content such as product catalogs or FAQs, keep standard chunking so unrelated items do not dilute each other's embeddings. Enabling `late_chunking` increases indexing latency and compute cost, while query-time latency and cost remain unchanged.
+
 {{es}} automatically falls back to standard chunking (`late_chunking: false`) for a document if it exceeds 5,500 words or contains non-text inputs (for example, in multimodal `embedding` tasks).
 
 `task_settings.late_chunking` is only supported on external Jina AI endpoints (`"service": "jinaai"`) with models that support late chunking on the Jina API (such as `jina-embeddings-v3`). It is not supported on [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md).
