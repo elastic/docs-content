@@ -11,7 +11,7 @@ type: how-to
 
 # Edit a dashboard with the Dashboards API [edit-dashboard-with-api]
 
-If you built a dashboard in {{product.kibana}} and now want to change it from a script, a pipeline, or a pull request, you can edit its JSON definition and save it back with the [Dashboards API](create-dashboards-programmatically.md). The dashboard keeps its ID, so its URL and the links that point to it keep working.
+If you built a dashboard in {{product.kibana}} and want to change it from a script, a pipeline, or a pull request, you can edit its JSON definition and save it back with the [Dashboards API](create-dashboards-programmatically.md). The dashboard keeps its ID, so its URL and the links that point to it keep working.
 
 Building a dashboard in {{kib}} first is also a quick way to start managing it as code. You arrange the panels where you can see them, then keep the JSON in your own files and make the next changes there.
 
@@ -20,7 +20,7 @@ Building a dashboard in {{kib}} first is also a quick way to start managing it a
 To edit a dashboard through the API, you need:
 
 - **All** privilege for the **Dashboard** feature in {{product.kibana}}.
-- A way to call the API, such as {{kib}} Dev Tools Console, or an [API key]({{kib-apis}}authentication) for requests from your own tools.
+- A way to call the API, such as {{kib}} **Dev Tools Console**, or an [API key]({{kib-apis}}authentication) for requests from your own tools.
 - The dashboard's ID. You can copy it from the dashboard's URL, which contains `/app/dashboards#/view/<dashboard-id>`.
 
 If the dashboard is in a space other than the default space, add `s/<space-id>/` to the start of each request path, for example `GET kbn://s/<space-id>/api/dashboards/<dashboard-id>`.
@@ -38,12 +38,12 @@ If the dashboard is in a space other than the default space, add `s/<space-id>/`
 
      The dashboard definition that you edit and send back is the `data` object of the response. The `id` and `meta` fields aren't part of it. If the response has a `warnings` field, you need it in the next step.
 
-2. Check whether the JSON is missing panels or settings. The API leaves out panel types that it doesn't support yet, such as maps, and settings that fail validation:
+2. Check whether the JSON lost any panels or settings. The API leaves out panel types that it doesn't support yet, such as Maps. A setting that fails validation is either left out or reset to its default value. To find what changed:
 
-   - In the **Export JSON** flyout, the **Unsupported properties were removed** message lists them. Select **Show details** to see each one.
-   - In a `GET` response, the `warnings` field lists each panel (`dropped_panel`) and setting (`dropped_property`) that the response left out.
+   - In the **Export JSON** flyout, read the **Unsupported properties were removed** message, then select **Show details**.
+   - In a `GET` response, read the `warnings` field. It lists each panel (`dropped_panel`) and setting (`dropped_property`) that the response left out or reset.
 
-   If panels are missing, saving the JSON back removes them from the dashboard. Keep editing that dashboard in {{kib}} instead. If only settings are missing, set the values that you want for them in the JSON.
+   If panels are missing, saving the JSON back removes them from the dashboard. Keep editing that dashboard in {{kib}} instead. If only settings changed, set the values that you want for them in the JSON.
 
 3. Edit the JSON. For example, rename a panel, change a query, or add a panel and set its position on the grid. For the configuration of each panel type, refer to the [Dashboards API reference](https://www.elastic.co/docs/api/kibana/group/endpoint-dashboards). To size and place panels, refer to [Organize dashboard panels](arrange-panels.md#dashboard-grid-layout).
 
@@ -102,10 +102,11 @@ If the dashboard is in a space other than the default space, add `s/<space-id>/`
    - `200`: The API updated the dashboard.
    - `201`: No dashboard with that ID exists in the space, and the API created a new one. Check the ID and the space in the request path.
    - `400`: The request has a panel type that the API doesn't support, or a value that fails validation. The response body describes the error.
+   - `409`: A dashboard with that ID already exists in another space. Dashboard IDs are unique across all the spaces of a cluster or project. Check the space in the request path.
 
    When the API returns `200`, open the dashboard in {{kib}} to see your changes. If the dashboard is already open, reload it.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` If the update doesn't give the result that you expected, you can go back to the version that you had before. Refer to [Restore an earlier version of a dashboard](open-dashboard.md#restore-dashboard-version).
+   {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` If the update doesn't give the result that you expected, you can go back to the version that you had before. Refer to [Restore an earlier version of a dashboard](open-dashboard.md#restore-dashboard-version).
 
 ## Next steps [edit-dashboard-with-api-next-steps]
 
