@@ -41,6 +41,7 @@ The {{ml-features}} that are available vary by project type:
 * {{es-serverless}} projects have {{anomaly-jobs}}, {{dfanalytics-jobs}}, and trained models.
 * {{observability}} projects have {{anomaly-jobs}}.
 * {{elastic-sec}} projects have {{anomaly-jobs}}, {{dfanalytics-jobs}}, and trained models.
+* {{vectordb}} projects have the **{{data-viz}}** and **AIOps Labs**. They don't have {{anomaly-jobs}}, {{dfanalytics-jobs}}, or trained models.
 
 ## Synchronize saved objects [machine-learning-synchronize-saved-objects]
 
