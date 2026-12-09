@@ -29,7 +29,7 @@ The **Admin** predefined role has the **All** privilege and the {{es}} privilege
 
 | Privilege | What it allows |
 | --- | --- |
-| **Read** | Open the Map and the Sources and Destinations tabs and see every source, pipeline, router, and destination. The Map and the tabs show a read-only callout, and the toolbar, the save bar, the plus icon on connections, right-click menus, **Add source**, **Add destination**, **Generate key**, and **Delete** aren't offered. **Show on map** in the tables still works. |
+| **Read** | Open the Map and the Sources and Destinations tabs and see every source, pipeline, router, and destination. The Map and the tabs show a read-only notice, and the toolbar, the save bar, the plus icon on connections, right-click menus, **Add source**, **Add destination**, **Generate key**, and **Delete** aren't offered. **Show on map** in the tables still works. |
 | **All** | Everything in **Read**, plus saving changes to the Map, creating and deleting sources and destinations, and generating, listing, and deleting source API keys. |
 
 The privilege is granted per {{kib}} space, but a project has one Streams configuration shared by all spaces. A role that grants **All** in any space can change the project's streams.
@@ -38,7 +38,7 @@ Treat **All** as an administrative privilege. Anyone who can connect a source to
 
 Which tab Streams opens on depends on your privileges:
 
-* With the Streams privilege as well as the Streams V2 privilege, Streams opens on **Classic Streams**, and a callout offers **Try the new experience** to open the Map.
+* With the Streams privilege as well as the Streams V2 privilege, Streams opens on **Classic Streams**, and a **Try the new experience** button opens the Map.
 * With the Streams V2 privilege alone, Streams opens on the Map and the Classic Streams tab is hidden.
 * With the Streams privilege alone, you see the Streams list without tabs.
 
