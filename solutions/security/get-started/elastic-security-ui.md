@@ -40,7 +40,7 @@ Many {{elastic-sec}} histograms, graphs, and tables display an **Inspect** butto
 :screenshot:
 :::
 
-Other visualizations display an options menu (![Three-dot menu icon](/solutions/images/security-three-dot-icon.png "title =20x20")), which allows you to inspect the visualization’s queries, add it to a new or existing case, or open it in Lens for customization.
+Other visualizations display an options menu ({icon}`boxes_vertical`), which allows you to inspect the visualization’s queries, add it to a case, save it to the library, or open it in Lens for customization.
 
 :::{image} /solutions/images/security-viz-options-menu-open.png
 :alt: Options menu opened
@@ -99,6 +99,7 @@ Use these controls, which appear at the top of the flyout, to navigate:
 | {icon}`link` or {icon}`share` (depending on your version) | Copy link or Share (depending on your version) | Available on some flyouts, such as alert, event, and attack details. Copies a shareable URL. Don't copy from the browser address bar, since it might include filters or relative time ranges that produce inconsistent results. |
 | {icon}`undo` | Back | Appears after you open a child flyout. Select to return to the previous flyout. |
 | {icon}`clock_counter` | History | Appears after you've navigated through more than one flyout. View the flyouts you've opened in this session and select one to jump back to it. |
+| {icon}`chevron_limit_left` {icon}`chevron_single_left` {icon}`chevron_single_right` {icon}`chevron_limit_right` {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | First, previous, next, and last page | Appear in the header of an alert or event details flyout that you open from the Alerts table or a Timeline table with more than one result, along with your position, such as **1** of **12**. Select an arrow to move to another alert or event without closing the flyout. |
 
 Most details flyouts also have a footer with:
 
