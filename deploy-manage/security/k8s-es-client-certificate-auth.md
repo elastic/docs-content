@@ -272,6 +272,56 @@ spec:
 {{fleet-server}} requires version 8.13.0 or later to support {{es}} client certificate authentication. If the {{fleet-server}} version is below 8.13.0, ECK blocks pod reconciliation and sets the agent status to red with a warning event.
 :::
 
+## Trust additional client certificate authorities [k8s-es-client-certificate-authorities]
+
+```{applies_to}
+deployment:
+  eck: ga 3.7+
+```
+
+By default, when client certificate authentication is enabled, ECK configures {{es}} to trust only ECK-managed client certificates: the operator client certificate and the client certificates of associated {{stack}} components. To also accept client certificates from clients that ECK doesn't manage, reference a {{k8s}} ConfigMap containing one or more PEM-encoded CA certificates in `spec.http.tls.client.certificateAuthorities`:
+
+```yaml subs=true
+apiVersion: elasticsearch.k8s.elastic.co/v1
+kind: Elasticsearch
+metadata:
+  name: quickstart
+spec:
+  version: {{version.stack}}
+  nodeSets:
+  - name: default
+    count: 3
+  http:
+    tls:
+      client:
+        authentication: true
+        certificateAuthorities:
+          configMapName: my-client-cas
+```
+
+When client certificate authentication is required, ECK adds the CA certificates from the ConfigMap to the client trust bundle alongside the ECK-managed certificates, so {{es}} accepts client certificates issued by those CAs. ECK watches the ConfigMap and automatically updates the trust bundle when its contents change.
+
+The referenced ConfigMap must contain a `ca.crt` entry with one or more PEM-encoded CA certificates:
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-client-cas
+data:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    ...
+    -----END CERTIFICATE-----
+```
+
+:::{note}
+* The ConfigMap must be in the same namespace as the {{es}} resource.
+* Every certificate in `ca.crt` must be a CA certificate (with the `BasicConstraints` extension set to `CA:TRUE`). If any certificate isn't a CA certificate, none of the certificates in the ConfigMap are trusted. Other PEM blocks are ignored.
+* `spec.http.tls.client.certificateAuthorities` requires HTTP TLS to be enabled. If client certificate authentication isn't required or an Enterprise license isn't enabled, ECK ignores the ConfigMap and emits a warning event.
+* If the ConfigMap is missing or invalid, ECK emits an error event and omits it from the trust bundle without blocking node reconciliation. ECK adds the CAs as soon as the ConfigMap is created or fixed.
+:::
+
 ## Disable client certificate authentication [k8s-disable-client-cert-auth]
 
 To turn off client certificate authentication, set `spec.http.tls.client.authentication` to `false` or remove it from the {{es}} resource:
