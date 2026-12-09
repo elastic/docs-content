@@ -52,6 +52,7 @@ Features are usually available on {{serverless-full}} before stack-versioned dep
 | [MATCH on expressions](#match-on-expressions) | Search computed columns and other non-indexed values with `MATCH` | 9.5 (preview) |
 | [MATCH_PHRASE on expressions](#match-on-expressions) | Search computed columns and other non-indexed values with `MATCH_PHRASE` | 9.6 |
 | [KNN on expressions](#match-on-expressions) | Find nearest vectors in computed `dense_vector` columns using exact search | 9.6 (preview) |
+| [DENSE_VECTOR command](#dense_vector-command) | Generate embeddings for each row while the query runs, without indexing them | 9.6 (preview) |
 
 ## How search works in {{esql}}
 
@@ -152,6 +153,30 @@ Use `TEXT_EMBEDDING` to generate query vectors for KNN searches against your vec
 The [`EMBEDDING` function](elasticsearch://reference/query-languages/esql/functions-operators/dense-vector-functions/embedding.md) generates dense vector embeddings from multimodal input (text, images) using a specified inference endpoint with the `embedding` task type.
 
 Use `EMBEDDING` when you need to generate query vectors from non-text inputs, such as base64-encoded images, for multimodal search use cases.
+
+### `DENSE_VECTOR` command [dense_vector-command]
+```{applies_to}
+stack: preview 9.6+
+serverless: preview
+```
+
+The [`DENSE_VECTOR` command](elasticsearch://reference/query-languages/esql/commands/dense-vector.md) generates an embedding for each row while the query runs and adds it as a `dense_vector` column. It can embed any `text` or `keyword` column, including indexed fields, columns you build with `EVAL`, and columns read from [external data sources](elasticsearch://reference/query-languages/esql/esql-data-federation.md). It can also embed base64-encoded images through a multimodal endpoint.
+
+`TEXT_EMBEDDING` and `EMBEDDING` embed a single value, such as the query text. `DENSE_VECTOR` embeds a value that differs on every row. Search the generated column with [`KNN`](#match-on-expressions) or score it with a [vector similarity function](#vector-similarity-functions). Use the same inference endpoint for the rows and the query, so the vectors are comparable.
+
+This query embeds each book's title and description together, then searches the result:
+
+```esql
+FROM books METADATA _score
+| EVAL summary = CONCAT(title, ". ", description)
+| DENSE_VECTOR summary_dv = summary WITH { "inference_id": ".multilingual-e5-small-elasticsearch" }
+| EVAL query_dv = TEXT_EMBEDDING("someone is sent back in time to change history", ".multilingual-e5-small-elasticsearch")
+| WHERE KNN(summary_dv, query_dv)
+| SORT _score DESC
+| LIMIT 3
+```
+
+Because you only change the query, you can compare which text to embed, or which model to use, before you set up embeddings at index time. Every query pays the embedding cost, and the command embeds at most 1,000 rows by default, so use it to explore data and to test configurations. For searches you run regularly, embed the data at index time with [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) or a [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) field.
 
 ### Vector similarity functions
 
