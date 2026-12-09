@@ -220,7 +220,7 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
         ```
 
     5. In **Target date field**, select the column that holds the date of each annotation. For the example query, select `day`.
-    6. If an annotation doesn't appear or the chart shows an error, check the following:
+    6. Verify that the annotations display as expected on the chart. If an annotation doesn't appear or the chart shows an error, check the following:
 
         - {{kib}} skips rows that have no valid date, and rows where the end date comes before the start date.
         - If a column that you selected is missing from the results or has the wrong type, the chart fails with an error that names the annotation and the column.
