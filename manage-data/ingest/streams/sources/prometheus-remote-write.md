@@ -34,7 +34,7 @@ You create the source on the Streams Map, and it exists as soon as you save the 
 1. Select **Continue**, then copy the **Endpoint** URL and the **API key**. The key isn't shown again.
 1. Select **Done**, connect the source to a destination on the Map, and select **Save changes**.
 
-The endpoint has the form `https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/prometheus-remote-write/<source-id>/api/v1/write`.
+The endpoint has the form `https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/prometheus-remote-write/<source-id>/api/v1/write`. In the examples below, `<SOURCE_ENDPOINT>` is that URL as shown in the source, and `<ELASTIC_API_KEY>` is the source's key.
 
 ## Send metrics to the source [streams-prw-source-send]
 
@@ -46,10 +46,10 @@ Add a `remote_write` entry to your Prometheus configuration:
 
 ```yaml
 remote_write:
-  - url: https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/prometheus-remote-write/<source-id>/api/v1/write
+  - url: <SOURCE_ENDPOINT>
     authorization:
       type: ApiKey
-      credentials: <key>
+      credentials: <ELASTIC_API_KEY>
 ```
 
 Prometheus keeps sending to any other `remote_write` targets you have configured, so you can add Streams next to your current destination.
@@ -61,10 +61,10 @@ Add a `prometheus.remote_write` component to your Alloy configuration:
 ```text
 prometheus.remote_write "elastic" {
   endpoint {
-    url = "https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/prometheus-remote-write/<source-id>/api/v1/write"
+    url = "<SOURCE_ENDPOINT>"
     authorization {
       type = "ApiKey"
-      credentials = "<key>"
+      credentials = "<ELASTIC_API_KEY>"
     }
   }
 }

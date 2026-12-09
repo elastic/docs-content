@@ -43,11 +43,11 @@ The **Bulk endpoint** takes the index from each action's `_index`. The **Bulk en
 
 ## Send data to the source [streams-bulk-source-send]
 
-Send a `POST` request in the bulk format, with the key in the `Authorization` header. This request creates one document in `logs-myapp-default`:
+Send a `POST` request in the bulk format, with the key in the `Authorization` header. In the example, `<BULK_ENDPOINT>` is the **Bulk endpoint** URL shown in the source and `<ELASTIC_API_KEY>` is its key. This request creates one document in `logs-myapp-default`:
 
 ```bash
-curl -X POST "https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/elasticsearch/<source-id>/_bulk" \
-  -H "Authorization: ApiKey <key>" \
+curl -X POST "<BULK_ENDPOINT>" \
+  -H "Authorization: ApiKey <ELASTIC_API_KEY>" \
   -H "Content-Type: application/x-ndjson" \
   --data-binary @- <<EOF
 {"create":{"_index":"logs-myapp-default"}}

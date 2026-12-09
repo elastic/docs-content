@@ -29,7 +29,7 @@ An OTLP endpoint source accepts only the signals selected when it's created. Pro
 
 ## Endpoints and API keys [streams-sources-endpoints-keys]
 
-When you create a source, Streams generates an API key for it and shows the key once, together with the endpoint URLs and ready-made configuration snippets for common senders. The key allows writing to that source and nothing else. Senders send it in every request as the HTTP header `Authorization: ApiKey <key>`.
+When you create a source, Streams generates an API key for it and shows the key once, together with the endpoint URLs and ready-made configuration snippets for common senders. The key allows writing to that source and nothing else. Senders send it in every request as the HTTP header `Authorization: ApiKey <ELASTIC_API_KEY>`.
 
 Each source gets its own endpoint URLs on your project's ingest hostname, which carry the source ID:
 

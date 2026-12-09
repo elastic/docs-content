@@ -22,20 +22,10 @@ Streams has two sets of capabilities. They differ in when they act on your data:
 
 Both sides use the word *stream* for different things. On the Streams Map, a stream is any path from a source to a destination. A classic stream is an existing data stream in {{es}} that you manage from Streams.
 
+To try the Streams Map, start with [Build your first stream](get-started/build-your-first-stream.md). To work on an existing data stream, open the **Classic Streams** tab.
+
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
-
-## Availability [streams-availability]
-
-Where you can use each side depends on your project or deployment type:
-
-| Project or deployment | Before data reaches {{es}} (Streams Map) | After data reaches {{es}} (classic streams) |
-| --- | --- | --- |
-| {{serverless-short}} Observability and Security projects | Private technical preview | Available |
-| {{serverless-short}} {{es}} projects | Private technical preview | Not available |
-| {{serverless-short}} {{es}} Vector Database projects | Not available | Not available |
-| {{ech}} deployments | Not available | Available |
-| Self-managed, {{ece}}, {{eck}} deployments | Not available | Available |
 
 ## What you can do with Streams [streams-what-you-can-do]
 
@@ -51,6 +41,18 @@ After data reaches {{es}}, use classic streams to:
 * Parse and process the data of an existing data stream with an ingest pipeline.
 * Set how long each data stream keeps its data.
 * Check the quality of the data and find what failed to index.
+
+## Availability [streams-availability]
+
+Where you can use each side depends on your project or deployment type:
+
+| Project or deployment | Before data reaches {{es}} (Streams Map) | After data reaches {{es}} (classic streams) |
+| --- | --- | --- |
+| {{serverless-short}} Observability and Security projects | Private technical preview | Available |
+| {{serverless-short}} {{es}} projects | Private technical preview | Not available |
+| {{serverless-short}} {{es}} Vector Database projects | Not available | Not available |
+| {{ech}} deployments | Not available | Available |
+| Self-managed, {{ece}}, {{eck}} deployments | Not available | Available |
 
 ## Streams Map: Ingest, process, and route data before it reaches {{es}} [streams-map-before-elasticsearch]
 

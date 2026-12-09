@@ -46,7 +46,7 @@ The `Authorization` header isn't reaching the endpoint, or the API key it carrie
 
 **Resolution**
 
-1. For `missing header "Authorization"`, send the header as `Authorization: ApiKey <encoded key>`, with the key exactly as copied from the source. In a collector, check that the `otlphttp` exporter's `headers` contain `Authorization: "ApiKey <key>"`, and if you read the key from an environment variable, that the variable is set in the collector's environment, not only in your shell. In a Prometheus server, set `authorization: type: ApiKey, credentials: <key>` in the `remote_write` block, not `basic_auth` or `bearer_token`.
+1. For `missing header "Authorization"`, send the header as `Authorization: ApiKey <ELASTIC_API_KEY>`, with the key exactly as copied from the source. In a collector, check that the `otlphttp` exporter's `headers` contain `Authorization: "ApiKey <ELASTIC_API_KEY>"`, and if you read the key from an environment variable, that the variable is set in the collector's environment, not only in your shell. In a Prometheus server, set `authorization: type: ApiKey, credentials: <ELASTIC_API_KEY>` in the `remote_write` block, not `basic_auth` or `bearer_token`.
 1. For `Unauthenticated`, generate a new key. The key was deleted from the source, or the source itself was deleted and recreated with the same name. Open the source on the **Sources** tab, select **Generate key**, and update the shipper. For what a source key can do, refer to [Privileges and API keys](security.md#streams-security-source-keys).
 
 ## The source returns 403 [streams-troubleshoot-403]

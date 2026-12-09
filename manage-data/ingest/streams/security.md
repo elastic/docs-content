@@ -10,7 +10,13 @@ products:
 
 # Privileges and API keys in Streams
 
-Streams separates three kinds of access. A {{kib}} privilege decides who can view and change the Streams Map. A source API key decides which shippers can write to a source. A destination's credentials decide what it's allowed to write. This page explains each one and what you need to do about it. Nothing here changes how your existing shippers authenticate to {{es}} or to the project's existing managed endpoints.
+Streams separates three kinds of access:
+
+* A {{kib}} privilege decides who can view and change the Streams Map.
+* A source API key decides which shippers can write to a source.
+* A destination's credentials decide what it's allowed to write.
+
+This page explains each one and what you need to do about it. Nothing here changes how your existing shippers authenticate to {{es}} or to the project's existing managed endpoints.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
@@ -45,7 +51,7 @@ Treat **All** as an administrative privilege. Anyone who can connect a source to
 Each source has its own API keys. A source key is an {{es}} API key that grants permission to write to that source. It can't write to any other source, and it has no index privileges, so a shipper that holds it can't read or write {{es}} directly.
 
 * Streams generates a key when you create the source and shows it once, so copy it then. If you lose it, open the source from the Streams Map or the **Sources** tab and select **Generate key**. A source can have several keys at once, so generating a new one doesn't stop the shippers that use an older one. Delete keys you no longer use from the same panel.
-* Shippers send the key in every request as the HTTP header `Authorization: ApiKey <key>`. The source is identified by its URL path, and the key must belong to that source.
+* Shippers send the key in every request as the HTTP header `Authorization: ApiKey <ELASTIC_API_KEY>`. The source is identified by its URL path, and the key must belong to that source.
 * A key is created as the user who generated it and can't do more than that user could. It keeps working if the user's role changes or the user leaves, so delete keys as part of offboarding. Any user with the **All** privilege can delete any source key.
 * All shippers writing to the same source share everything downstream of it. There's no per-shipper isolation inside a source. If two sets of data must be kept apart, give them separate sources and separate destinations.
 

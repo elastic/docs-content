@@ -89,17 +89,17 @@ The line under the destination's name changes from **No source** to **Auto**, it
 :::::{step} Send data to the source
 :anchor: streams-first-stream-send
 
-Use the API key and endpoint from [Create a source](#streams-first-stream-source). Every request carries the header `Authorization: ApiKey <key>`. Send with whichever of the following you have at hand:
+Use the API key and endpoint from [Create a source](#streams-first-stream-source). Every request carries the header `Authorization: ApiKey <ELASTIC_API_KEY>`. In the examples, `<LOGS_ENDPOINT>` is the **Logs endpoint** URL you copied and `<ELASTIC_API_KEY>` is the API key. Send with whichever of the following you have at hand:
 
 ::::{tab-set}
 
 :::{tab-item} curl
 
-One request sends one log record. Paste the source's logs endpoint URL as copied, including `https://` and the path:
+One request sends one log record. Paste the **Logs endpoint** URL as copied, including `https://` and the path:
 
 ```bash
-LOGS_URL='https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/otlp/<source-id>/v1/logs'
-API_KEY='<api key>'
+LOGS_URL='<LOGS_ENDPOINT>'
+API_KEY='<ELASTIC_API_KEY>'
 
 curl -sS -X POST "$LOGS_URL" \
   -H 'Content-Type: application/json' \
@@ -111,14 +111,14 @@ curl -sS -X POST "$LOGS_URL" \
 
 :::{tab-item} OpenTelemetry Collector
 
-Add an `otlphttp` exporter that points at the source and use it in your pipelines. This is the configuration the source dialog shows under **Send data using** → **OTel Collector**. The exporter appends `/v1/logs`, `/v1/metrics`, and `/v1/traces` to the endpoint.
+Add an `otlphttp` exporter that points at the source and use it in your pipelines. This is the configuration the source dialog shows under **Send data using** → **OTel Collector**. The exporter appends `/v1/logs`, `/v1/metrics`, and `/v1/traces` itself, so give it the **Logs endpoint** URL without the `/v1/logs` suffix.
 
 ```yaml
 exporters:
   otlphttp/elastic:
-    endpoint: "https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/otlp/my-otlp"
+    endpoint: "<SOURCE_ENDPOINT>"
     headers:
-      Authorization: "ApiKey <api key>"
+      Authorization: "ApiKey <ELASTIC_API_KEY>"
     sending_queue:
       enabled: true
 
@@ -140,14 +140,14 @@ service:
 
 To see throughput on the Map, send a couple of minutes of synthetic logs with the `telemetrygen` tool from the OpenTelemetry Collector Contrib project:
 
-`telemetrygen` takes the host and the path separately, so split the logs endpoint URL in two:
+`telemetrygen` takes the host and the path separately, so split the **Logs endpoint** URL in two: the host without `https://`, and the source ID from the path:
 
 ```bash
-INGEST_HOST='<project>.ingest.<region>.<provider>.elastic.cloud'
-SOURCE_ID='<source-id>'
-API_KEY='<api key>'
+SOURCE_HOST='<SOURCE_HOST>'
+SOURCE_ID='<SOURCE_ID>'
+API_KEY='<ELASTIC_API_KEY>'
 
-telemetrygen logs --otlp-http --otlp-endpoint "$INGEST_HOST" \
+telemetrygen logs --otlp-http --otlp-endpoint "$SOURCE_HOST" \
   --otlp-http-url-path "/inputs/otlp/$SOURCE_ID/v1/logs" \
   --otlp-header "Authorization=\"ApiKey $API_KEY\"" \
   --otlp-attributes 'service.name="streams-test"' \
@@ -217,7 +217,7 @@ Your first stream is complete. Data flows from a source through a pipeline to a 
 These are the three problems you're most likely to run into while following this tutorial:
 
 * The source returns `404 page not found`. The URL path is wrong. It must contain `/inputs/otlp/<source-id>/v1/<signal>`, with the source ID exactly as shown in the source's endpoint URLs. Refer to [The source returns 404](../troubleshooting.md#streams-troubleshoot-404).
-* The source returns `401`. The `Authorization: ApiKey <key>` header is missing, malformed, or uses a key that was deleted. Refer to [The source returns 401](../troubleshooting.md#streams-troubleshoot-401).
+* The source returns `401`. The `Authorization: ApiKey <ELASTIC_API_KEY>` header is missing, malformed, or uses a key that was deleted. Refer to [The source returns 401](../troubleshooting.md#streams-troubleshoot-401).
 * Requests succeed but nothing appears in **Discover**. Check that the source is connected to the destination and that you selected **Save changes**, then widen the time range. Refer to [Requests succeed but nothing appears in Discover](../troubleshooting.md#streams-troubleshoot-no-data).
 
 For `403`, gRPC, destinations that stop receiving data, and everything else, refer to [Troubleshoot Streams](../troubleshooting.md).

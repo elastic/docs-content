@@ -39,7 +39,7 @@ The endpoints have the form `https://<project>.ingest.<region>.<provider>.elasti
 
 ## Send data to the source [streams-otlp-source-send]
 
-Every request carries the header `Authorization: ApiKey <key>`. The following examples show how to configure the most common senders.
+Every request carries the header `Authorization: ApiKey <ELASTIC_API_KEY>`. The following examples show how to configure the most common senders. In them, `<SOURCE_ENDPOINT>` is the base URL described above, `<LOGS_ENDPOINT>` is the **Logs endpoint** as shown in the source, and `<ELASTIC_API_KEY>` is the source's key.
 
 ### OpenTelemetry Collector [streams-otlp-source-collector]
 
@@ -48,9 +48,9 @@ The **OTel Collector** tab under **Send data using** gives you an `otlphttp` exp
 ```yaml
 exporters:
   otlphttp/elastic:
-    endpoint: "https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/otlp/<source-id>"
+    endpoint: "<SOURCE_ENDPOINT>"
     headers:
-      Authorization: "ApiKey <key>"
+      Authorization: "ApiKey <ELASTIC_API_KEY>"
     sending_queue:
       enabled: true
 
@@ -70,9 +70,9 @@ The **K8s Operator** tab gives you the standard OTLP exporter environment variab
 ```yaml
 env:
   - name: OTEL_EXPORTER_OTLP_ENDPOINT
-    value: "https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/otlp/<source-id>"
+    value: "<SOURCE_ENDPOINT>"
   - name: OTEL_EXPORTER_OTLP_HEADERS
-    value: "Authorization=ApiKey <key>"
+    value: "Authorization=ApiKey <ELASTIC_API_KEY>"
   - name: OTEL_EXPORTER_OTLP_PROTOCOL
     value: "http/protobuf"
 ```
@@ -82,9 +82,9 @@ env:
 To confirm that the source and key work, send a single JSON log record to the **Logs endpoint**:
 
 ```bash
-curl -sS -X POST "https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/otlp/<source-id>/v1/logs" \
+curl -sS -X POST "<LOGS_ENDPOINT>" \
   -H 'Content-Type: application/json' \
-  -H "Authorization: ApiKey <key>" \
+  -H "Authorization: ApiKey <ELASTIC_API_KEY>" \
   -d '{"resourceLogs":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"streams-test"}}]},"scopeLogs":[{"logRecords":[{"timeUnixNano":"'"$(date +%s)"'000000000","severityText":"INFO","body":{"stringValue":"hello from Streams"}}]}]}]}'
 ```
 

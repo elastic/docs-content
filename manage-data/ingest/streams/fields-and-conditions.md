@@ -12,6 +12,8 @@ products:
 
 Processors and routing rules both need to say which part of a record they mean. A processor names the field it writes or renames, and an optional condition decides which records it acts on. A routing rule's condition decides which records it sends to its target. Streams uses the OpenTelemetry Transformation Language (OTTL) for each of them, so a field is written the same way and a condition behaves the same way in a pipeline and in a router.
 
+There are three ways to say where a field is, and which one you need depends on where you're typing. In the forms of the Add fields, Delete fields, Move fields, Rename fields, and Set processors, pick a **Location** and give the field's name. In a condition, an OTTL value, or a Transform statement, write the field's OTTL path. Set a **Context** only in the Filter, Transform, and Set processors, when the context Streams infers isn't the one you want.
+
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
 
