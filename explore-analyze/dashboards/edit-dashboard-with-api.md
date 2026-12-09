@@ -47,7 +47,7 @@ If the dashboard is in a space other than the default space, add `s/<space-id>/`
 
 3. Edit the JSON. For example, rename a panel, change a query, or add a panel and set its position on the grid. For the configuration of each panel type, refer to the [Dashboards API reference](https://www.elastic.co/docs/api/kibana/group/endpoint-dashboards). To size and place panels, refer to [Organize dashboard panels](arrange-panels.md#dashboard-grid-layout).
 
-4. Send the whole edited JSON back to the same dashboard ID with a `PUT` request. `PUT` replaces the dashboard with the body that you send, so any panel that you leave out of the body is removed from the dashboard. The following request shows the shape with a short definition:
+4. Send the whole edited JSON back to the same dashboard ID with a `PUT` request. `PUT` replaces the dashboard with the body that you send. If you leave a panel out of the body, the dashboard loses it. The following request shows the shape with a short definition:
 
    ::::{tab-set}
 
