@@ -270,7 +270,7 @@ stack: ga 9.3+
 serverless: ga
 ```
 
-Standard chunking embeds each chunk in isolation and batches chunks across multiple documents. For external Jina AI `text_embedding` and `embedding` endpoints (`"service": "jinaai"`), you can enable late chunking by setting `task_settings.late_chunking` to `true` (defaults to `false`).
+Standard chunking embeds each chunk in isolation and batches chunks across multiple documents. For external Jina AI `text_embedding` and `embedding` endpoints (`"service": "jinaai"`), you can enable [late chunking](https://jina.ai/news/late-chunking-in-long-context-embedding-models/) by setting `task_settings.late_chunking` to `true` (defaults to `false`).
 
 When `late_chunking` is enabled, {{es}} sends all chunks of a single document together in one request to the Jina API so the model can encode the full document context before pooling per-chunk embeddings. This helps preserve context when chunks reference earlier parts of the document.
 

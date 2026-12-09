@@ -878,7 +878,7 @@ stack: ga 9.3+
 serverless: ga
 ```
 
-External Jina AI `text_embedding` and `embedding` endpoints support late chunking through the `task_settings.late_chunking` parameter (defaults to `false`).
+External Jina AI `text_embedding` and `embedding` endpoints support [late chunking](https://jina.ai/news/late-chunking-in-long-context-embedding-models/) through the `task_settings.late_chunking` parameter (defaults to `false`).
 
 With standard chunking, {{es}} batches chunks across multiple documents and embeds each chunk independently. When you set `late_chunking` to `true`, {{es}} sends all chunks of a single document together in one request to the Jina API. The model processes the full document context before pooling individual chunk embeddings, which helps preserve cross-chunk references such as pronouns or concepts introduced earlier in the document.
 
@@ -1010,4 +1010,5 @@ For more background and related resources:
 * [jina-embeddings-v5-text](https://www.elastic.co/search-labs/blog/jina-embeddings-v5-text): Introduces the compact multilingual text embedding models (`small` and `nano`) and how to use them on EIS.
 * [jina-embeddings-v5-omni](https://www.elastic.co/search-labs/blog/jina-embeddings-v5-omni-all-media-one-index): Explains how to embed text, images, video, and audio into a single Elasticsearch index.
 * [Jina rerankers on EIS](https://www.elastic.co/search-labs/blog/jina-rerankers-elastic-inference-service): Covers `jina-reranker-v2-base-multilingual` and `jina-reranker-v3` for multilingual reranking in retrieval and RAG workflows.
+* [Late chunking in long-context embedding models](https://jina.ai/news/late-chunking-in-long-context-embedding-models/): Explains how late chunking preserves document-level context across chunk embeddings.
 * [Jina model catalog](https://jina.ai/models#catalog): Browse the full set of Jina Search Foundation models and their capabilities.
