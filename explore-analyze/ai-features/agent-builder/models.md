@@ -135,7 +135,7 @@ This routing is automatic and cannot be turned off. You do not need to configure
 - {{esql}} query generation
 - Conversation title generation
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` The fast model also selects the [skills](skills.md#how-skills-are-invoked) that are relevant to each message, but only when both of the following are true:
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` The fast model also selects the [skills](skills.md#how-skills-are-invoked) that are relevant to each message, but only when both of the following are true:
 
 - The `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) is turned on.
 - A fast model is available that's different from the model the conversation uses.
@@ -184,7 +184,7 @@ There is no preconfigured fast model. To get one, [connect to EIS through Cloud 
 
 {applies_to}`stack: ga =9.6` EIS can replace the built-in lists for **Fast models** and **Main models** when it provides model capability and family metadata. Without that metadata, the built-in lists are used. While **Use recommended defaults** is on, **Fast models** shows the order in use.
 
-{applies_to}`stack: ga 9.7+` {applies_to}`serverless: ga` EIS doesn't change the built-in lists.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` EIS doesn't change the built-in lists.
 
 The following screenshot shows the **Main models** and **Fast models** lists on 9.7 and {{serverless-full}}, with **Use recommended defaults** turned on for both.
 
@@ -287,7 +287,7 @@ To learn about preconfigured connectors, refer to [preconfigured connectors](kib
 You can create either an {{infer}} endpoint or a connector through the API:
 
 - Create an {{infer}} endpoint with the [{{infer}} APIs]({{es-apis}}group/endpoint-inference).
-- Create a connector with the [Connectors API]({{kib-apis}}/operation/operation-post-actions-connector-id). Works on all deployments. {applies_to}`stack: deprecated 9.5` {applies_to}`serverless: deprecated`
+- Create a connector with the [Connectors API]({{kib-apis}}/operation/operation-post-actions-connector-id). Works on all deployments. {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.5`
 
 ### Connect a local LLM
 

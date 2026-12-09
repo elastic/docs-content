@@ -844,14 +844,14 @@ The **Customize** accordion in the left sidebar provides agent-scoped configurat
 **Skills**
 :   Lists the skills assigned to the current agent. Click a skill to open a read-only detail panel on the right side. To assign new skills, click **Add skill**. To view and manage all skills across the deployment, click **Manage all skills**. Skills you import into the library must be turned on with their toggle in this list before the agent can use them. For how skills work and how to manage them, refer to [Skills in {{agent-builder}}](skills.md).
 
-**Plugins** {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`
+**Plugins** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+`
 :   Lists the plugins assigned to the current agent. Each plugin bundles a set of related skills that install together. To assign a plugin, click **Add plugins**. To view and manage all plugins, click **Manage all plugins**. 
 
 :::{note}
 The **Plugins** option is hidden until you turn on the `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) in {{kib}}.
 :::
 
-**Connectors** {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview`
+**Connectors** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+`
 :   Lists the [connectors](connectors.md) assigned to the current agent. Select a connector to open a detail panel that shows its sub-actions. To assign a connector, select **Add connector**. To view and manage the connectors library, select **Manage all connectors**. For details, refer to [Assign connectors to an agent](connectors.md#assign-connectors-to-an-agent).
 
 **Tools**
@@ -891,17 +891,17 @@ The **Manage components** link at the bottom of the left sidebar exits the singl
 **Skills**
 :   View and manage all skills available in the deployment. Create new skills or edit existing ones.
 
-**Plugins** {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`
+**Plugins** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+`
 :   View and install plugins across the deployment. Install a plugin from a URL or by uploading a ZIP file. Each plugin bundles related skills that you can assign to agents.
 
 :::{note}
 The **Plugins** option is hidden until you turn on the `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) in {{kib}}.
 :::
 
-**Connectors** {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`
+**Connectors** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+`
 :   View and manage the {{agent-builder}} connectors library, which gives agents access to external data sources and systems.
 
-    {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` To let an agent use a connector, [assign it to the agent](connectors.md#assign-connectors-to-an-agent).
+    {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` To let an agent use a connector, [assign it to the agent](connectors.md#assign-connectors-to-an-agent).
 
     {applies_to}`stack: preview 9.4-9.5` The **Connectors** option is hidden until you turn on the `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) in {{kib}}.
 
@@ -921,7 +921,7 @@ You can also reach the global agents list from the **Manage agents** button in t
 
 Agents can create and manage dashboards and visualizations directly in the conversation. To learn more, refer to [Dashboards and visualizations in chat](agent-builder-dashboards-and-visualizations.md).
 
-{applies_to}`stack: experimental 9.6+` {applies_to}`serverless: experimental` Agents can also show matching documents in an interactive **Discover** table in the conversation. Refer to [Discover tables in chat](agent-builder-discover-tables.md).
+{applies_to}`serverless: experimental` {applies_to}`stack: experimental 9.6+` Agents can also show matching documents in an interactive **Discover** table in the conversation. Refer to [Discover tables in chat](agent-builder-discover-tables.md).
 
 ## Agent Chat API
 
