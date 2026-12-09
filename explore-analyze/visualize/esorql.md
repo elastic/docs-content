@@ -226,6 +226,9 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
         - If a column that you selected is missing from the results or has the wrong type, the chart fails with an error that names the annotation and the column.
         - By default, the query ignores the dashboard filters and the query from the search bar. To apply them, select the {icon}`gear` **Settings** icon on the layer header, then turn on **Use global filters**. The dashboard time range always applies.
 
+    7. Save the chart.
+        
+
     You can customize annotations that come from a query using the following settings:
 
     - **Time range** and **End date field**: Mark periods instead of moments. Turn on **Time range**, then select the column that holds the end date. By default, {{kib}} applies the chart time range to the `@timestamp` field of the index that the query reads. If the query compares another field with the [`?_tstart` and `?_tend` parameters](../query-filter/languages/esql-kibana.md#_custom_time_parameters), {{kib}} uses that field instead. A period that started before the chart time range isn't shown.
