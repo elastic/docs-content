@@ -122,7 +122,7 @@ Whichever method you use, confirm that your data reaches {{elastic-sec}}:
 
   Use what you see to decide where to look next:
 
-  - If no documents appear, refer to [Common problems with {{fleet}} and {{agent}}](/troubleshoot/ingest/fleet/common-problems.md). For {{managed-integrations}}, refer to the [{{managed-integrations}} FAQ](/reference/managed-integrations/managed-integrations-faq.md#managed-integrations-faq-health).
+  - If no documents appear and you used an integration, refer to [Common problems with {{fleet}} and {{agent}}](/troubleshoot/ingest/fleet/common-problems.md). For {{managed-integrations}}, refer to the [{{managed-integrations}} FAQ](/reference/managed-integrations/managed-integrations-faq.md#managed-integrations-faq-health). If you used another method, check the logs of your shipper or collector, and make sure that the index in its output settings matches the index you queried.
   - If documents appear in Discover but not on {{elastic-sec}} pages, the {{data-source}} that {{elastic-sec}} uses doesn't include their index. To fix this, [add the index to that {{data-source}}](#security-ingest-other-methods).
 
 - If you used an integration, open a dashboard that it installed. To find one, go to **Dashboards** and search for the integration's name.
