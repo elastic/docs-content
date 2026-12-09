@@ -214,12 +214,10 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
         ```esql
         FROM kibana_sample_data_logs
         | WHERE response.keyword LIKE "5*"
-        | STATS server_errors = COUNT(*) BY day = BUCKET(@timestamp, 1 day)
-        | WHERE server_errors > 6
-        | KEEP day, server_errors
+        | STATS server_errors = COUNT(*) BY day = BUCKET(@timestamp, 1 day) // Creates one row for each day. The `day` column holds the date of each annotation.
+        | WHERE server_errors > 6 // Keeps only the days above your threshold. Replace `6` with the number that counts as too many for your data.
+        | KEEP day, server_errors // Returns the columns that you can use for the date, the label, and the tooltip.
         ```
-
-        The query returns one row for each day with more than 6 server errors. Replace `6` with the number that counts as too many for your data.
 
     5. In **Target date field**, select the column that holds the date of each annotation. For the example query, select `day`.
     6. If an annotation doesn't appear or the chart shows an error, check the following:
