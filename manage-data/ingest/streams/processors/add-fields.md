@@ -10,7 +10,7 @@ products:
 
 # Add fields processor
 
-The **Add fields** processor writes one or more named fields to a record. Use it when every record from a source should carry a piece of context it doesn't have yet, such as the environment it came from, the team that owns it, or the `data_stream.dataset` that decides where it's indexed. Each field gets a literal value or the result of an OTTL expression, and an optional condition limits the processor to records that match.
+The Add fields processor writes one or more named fields to a record. Use it when every record from a source should carry a piece of context it doesn't have yet, such as the environment it came from, the team that owns it, or the `data_stream.dataset` that decides where it's indexed. Each field gets a literal value or the result of an OTTL expression, and an optional condition limits the processor to records that match.
 
 Add fields works on fields you name within a location, such as an attribute or a key in the log body. To write to a field of the record itself, such as a log's severity or a span's name, or to address a field by its full OTTL path, use the [Set](set.md) processor.
 

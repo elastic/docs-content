@@ -10,7 +10,7 @@ products:
 
 # Ingest OpenTelemetry data with an OTLP source
 
-An **OTLP endpoint** source accepts OpenTelemetry Protocol (OTLP) data over HTTP from any OpenTelemetry Collector, SDK, or agent, including {{agent}} in OpenTelemetry mode. Use it for OpenTelemetry-native telemetry, and when you want to process and route several signals together. One source can accept logs, metrics, and traces.
+An OTLP endpoint source accepts OpenTelemetry Protocol (OTLP) data over HTTP from any OpenTelemetry Collector, SDK, or agent, including {{agent}} in OpenTelemetry mode. Use it for OpenTelemetry-native telemetry, and when you want to process and route several signals together. One source can accept logs, metrics, and traces.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::

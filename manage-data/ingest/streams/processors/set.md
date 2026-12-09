@@ -10,7 +10,7 @@ products:
 
 # Set processor
 
-The **Set** processor writes a value to a field addressed by its path. It covers everything [Add fields](add-fields.md) does and also reaches fields of the record itself, such as a log record's `severity_text`, a span's `name`, or a metric's `unit`, and any field you can name with a full OTTL path. Use it when the field you need isn't an attribute.
+The Set processor writes a value to a field addressed by its path. It covers everything [Add fields](add-fields.md) does and also reaches fields of the record itself, such as a log record's `severity_text`, a span's `name`, or a metric's `unit`, and any field you can name with a full OTTL path. Use it when the field you need isn't an attribute.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::

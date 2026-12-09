@@ -10,7 +10,7 @@ products:
 
 # Delete fields processor
 
-The **Delete fields** processor removes named fields from a record. Use it to drop fields you don't want to store, such as a verbose payload or a debugging attribute, or to keep sensitive fields such as tokens and personal data out of every destination. Because the pipeline runs before the record reaches a destination, a deleted field is never stored anywhere.
+The Delete fields processor removes named fields from a record. Use it to drop fields you don't want to store, such as a verbose payload or a debugging attribute, or to keep sensitive fields such as tokens and personal data out of every destination. Because the pipeline runs before the record reaches a destination, a deleted field is never stored anywhere.
 
 To drop whole records instead of fields, use [Filter](filter.md).
 

@@ -10,7 +10,7 @@ products:
 
 # Transform processor
 
-The **Transform** processor runs OpenTelemetry Transformation Language (OTTL) statements on each record. It's the fallback when no other processor does what you need, such as parsing a value out of the body, truncating or hashing a field, replacing a pattern, converting a type, or changing several fields in one step. Each block of statements can be guarded by conditions, and blocks run in order, so a later block sees what an earlier one changed.
+The Transform processor runs OpenTelemetry Transformation Language (OTTL) statements on each record. It's the fallback when no other processor does what you need, such as parsing a value out of the body, truncating or hashing a field, replacing a pattern, converting a type, or changing several fields in one step. Each block of statements can be guarded by conditions, and blocks run in order, so a later block sees what an earlier one changed.
 
 Prefer the [other processors](index.md#streams-processors-available) when they fit. Their forms are easier to read, and they don't depend on OTTL syntax.
 

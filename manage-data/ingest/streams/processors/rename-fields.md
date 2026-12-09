@@ -10,7 +10,7 @@ products:
 
 # Rename fields processor
 
-The **Rename fields** processor gives a field a new name in the same location. Use it to bring attributes from a shipper or an application into the names your dashboards and detection rules expect, for example renaming a custom `env` attribute to `deployment.environment.name`, without a second copy of the data.
+The Rename fields processor gives a field a new name in the same location. Use it to bring attributes from a shipper or an application into the names your dashboards and detection rules expect, for example renaming a custom `env` attribute to `deployment.environment.name`, without a second copy of the data.
 
 To move a field between locations, such as from the record's attributes to the resource, use [Move fields](move-fields.md).
 

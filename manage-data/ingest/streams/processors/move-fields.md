@@ -10,7 +10,7 @@ products:
 
 # Move fields processor
 
-The **Move fields** processor takes a field from one location and puts its value in another location, under the same or a different name. Use it when a shipper sets a value in the wrong place, for example an environment name recorded as a log attribute that your dashboards expect as a resource attribute, or to promote a field out of a nested map.
+The Move fields processor takes a field from one location and puts its value in another location, under the same or a different name. Use it when a shipper sets a value in the wrong place, for example an environment name recorded as a log attribute that your dashboards expect as a resource attribute, or to promote a field out of a nested map.
 
 To change a field's name without moving it, use [Rename fields](rename-fields.md).
 

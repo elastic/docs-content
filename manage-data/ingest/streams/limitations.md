@@ -51,7 +51,7 @@ The Streams Map tells you whether data flows, but not much more. For the details
 
 These limitations affect what a source can receive, and from which shippers:
 
-* Source types are **OTLP endpoint**, **Prometheus Remote Write**, and **Managed _bulk**. There's no syslog, TCP, Fluent Forward, generic HTTP, Kinesis Firehose, or Kafka source.
+* Source types are OTLP endpoint, Prometheus Remote Write, and Managed _bulk. There's no syslog, TCP, Fluent Forward, generic HTTP, Kinesis Firehose, or Kafka source.
 * Sources don't pull data. Sources that poll S3 buckets, HTTP APIs, or other systems aren't available.
 * A source accepts only the signals selected when it's created, and its type and name can't be changed afterwards.
 * OTLP is accepted over HTTP only. OTLP over gRPC isn't supported.
@@ -91,7 +91,7 @@ For how routing works, refer to [Route data](route-data.md).
 
 These limitations affect where data can go and what you can change after creating a destination:
 
-* Destination types are **Local Elasticsearch**, **Remote Elasticsearch**, and **External storage**, which writes to Amazon S3. Other object stores, such as Azure Blob Storage and Google Cloud Storage, aren't available.
+* Destination types are Local Elasticsearch, Remote Elasticsearch, and External storage, which writes to Amazon S3. Other object stores, such as Azure Blob Storage and Google Cloud Storage, aren't available.
 * Destinations can't be edited after you create them. Refer to [Manage destinations](destinations.md#streams-destinations-manage).
 * In Automatic mode, a destination writes only to data streams that match `logs-*-*`, `metrics-*-*`, and `traces-*-*`. Write patterns can narrow this, but the signal prefix is fixed, and index names can't be built from field values.
 * In Fixed index per signal mode, you enter a dataset and a namespace for logs, metrics, and traces, not an arbitrary index name. Refer to [Data stream names by mode and source](destinations/elasticsearch.md#streams-es-destination-names).

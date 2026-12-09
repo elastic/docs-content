@@ -10,7 +10,7 @@ products:
 
 # Ingest documents with a Managed _bulk source
 
-A **Managed _bulk** source accepts JSON documents sent with the {{es}} bulk API. Point a script or application that already builds bulk requests at it, with the source's API key, to process and route the documents before they're indexed. The source supports only part of the bulk API, and Logstash, Beats, and standalone {{agent}} can't connect to it. Refer to [What the source accepts](#streams-bulk-source-accepts).
+A Managed _bulk source accepts JSON documents sent with the {{es}} bulk API. Point a script or application that already builds bulk requests at it, with the source's API key, to process and route the documents before they're indexed. The source supports only part of the bulk API, and Logstash, Beats, and standalone {{agent}} can't connect to it. Refer to [What the source accepts](#streams-bulk-source-accepts).
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::

@@ -10,7 +10,7 @@ products:
 
 # Filter processor
 
-The **Filter** processor drops every record that matches any of its conditions. Use it to stop paying to ship and store data you'll never look at, such as debug logs, health-check requests, metrics from a noisy library, or spans from a synthetic monitor. A dropped record never reaches any destination downstream of the pipeline, including an Amazon S3 copy.
+The Filter processor drops every record that matches any of its conditions. Use it to stop paying to ship and store data you'll never look at, such as debug logs, health-check requests, metrics from a noisy library, or spans from a synthetic monitor. A dropped record never reaches any destination downstream of the pipeline, including an Amazon S3 copy.
 
 Filter decides per record. To send unwanted data somewhere cheaper instead of dropping it, use a [router](../route-data.md) with a copy rule that sends everything to S3 and a move rule with a condition for {{es}}.
 
