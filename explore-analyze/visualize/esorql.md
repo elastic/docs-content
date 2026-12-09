@@ -209,19 +209,19 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
     3. For **Placement type**, select **ES|QL**.
     4. Enter a query that returns one row for each annotation, then run it. The query runs for the time range of the chart and can use [{{esql}} variable controls](add-variable-controls.md).
 
-        For example, to place an annotation on each server error, as in the chart that compares server and client errors, use this query:
+        For example, to place an annotation on each hour in which server errors exceed a threshold, as in the chart that compares server and client errors, use this query:
 
         ```esql
         FROM kibana_sample_data_logs
         | WHERE response.keyword LIKE "5*"
-        | KEEP @timestamp, host, url
-        | SORT @timestamp DESC
-        | LIMIT 20
+        | STATS server_errors = COUNT(*) BY hour = BUCKET(@timestamp, 1 hour)
+        | WHERE server_errors > 5
+        | KEEP hour, server_errors
         ```
 
-        The `SORT` and `LIMIT` commands limit the chart to the 20 most recent errors.
+        The query returns one row for each hour with more than 5 server errors. Replace `5` with the number that counts as too many for your data.
 
-    5. In **Target date field**, select the column that holds the date of each annotation. For the example query, select `@timestamp`.
+    5. In **Target date field**, select the column that holds the date of each annotation. For the example query, select `hour`.
     6. Verify that the annotation works as expected:
 
         - {{kib}} skips rows that have no valid date, and rows where the end date comes before the start date.
@@ -231,8 +231,8 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
     To customize an annotation that comes from a query, use the following settings:
 
     - **Time range** and **End date field**: Mark periods instead of moments. Turn on **Time range**, then select the column that holds the end date. {{kib}} applies the chart time range to the `@timestamp` field of the index that the query reads. A period that started before the chart time range isn't shown.
-    - **Text decoration**: Show a value from your results as the label. Select **Field**, then select the column. For the example query, select `host`. For a period, use **Label field** instead.
-    - **Show additional fields**: Add more values to the tooltip. In the **Tooltip** section, select the columns. For the example query, select `url`.
+    - **Text decoration**: Show a value from your results as the label. Select **Field**, then select the column. For the example query, select `server_errors` to show the number of errors. For a period, use **Label field** instead.
+    - **Show additional fields**: Add more values from your results to the tooltip. In the **Tooltip** section, select the columns.
 
 If you're used to adding [annotations](lens.md#add-annotations) to visualizations created using the point-and-click editor, annotations on {{esql}} visualizations work differently. You can't reuse an annotation from the annotation library.
 
