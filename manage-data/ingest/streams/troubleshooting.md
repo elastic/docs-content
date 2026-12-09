@@ -92,7 +92,7 @@ A source is identified by its URL path, which gRPC requests don't carry. Sources
 **Resolution**
 
 1. Wait a minute and refresh. Statistics on the Streams Map refresh every 30 seconds, and Discover shows records once they're indexed.
-1. On the Streams Map, check that the source is connected to a destination and that you selected **Save changes**. A connection you drew but didn't save doesn't exist. A confirmation message appears after a successful save.
+1. On the Streams Map, check that the source is connected to a destination and that you selected **Save changes**. A connection you drew but didn't save doesn't exist. A confirmation message appears after a successful save. Records that arrived while the source wasn't connected were dropped, so send again once it is.
 1. Check that the source accepts the signal you're sending. A source takes only the signals selected when it was created. Open the source's details on the **Sources** tab to see its signals.
 1. Check that the destination accepts that signal. In **Fixed index per signal** mode, a signal left blank isn't written. In **Automatic** mode, data outside the destination's write patterns is dropped, and the destination shows a **Failures** badge with **Authorization** failures. Refer to [A destination shows a Failures badge](#streams-troubleshoot-destination-failures).
 1. Check the processors on the path. A Filter processor drops matching records before any destination, and dropped records aren't counted on the Map. Temporarily remove the Filter, select **Save and apply**, and see whether data appears.

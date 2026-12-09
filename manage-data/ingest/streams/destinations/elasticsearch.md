@@ -85,6 +85,16 @@ Metrics from a Prometheus Remote Write source don't share the `.otel` data strea
 
 Documents from a Managed _bulk source have their own field in both choices, labeled **Documents**. Enter any index or data stream name. It's used as entered, with no signal prefix added, and it replaces the `_index` in each request. The request's `_index` must still start with `logs-`, `metrics-`, or `traces-` to pass the source, and the bulk response echoes it, not the index the destination wrote to. Leave the field blank to not send documents to this destination.
 
+## Data stream names by mode and source [streams-es-destination-names]
+
+Where a record lands depends on the writing mode and on the source it came from:
+
+| Record | Automatic mode | Fixed index per signal mode |
+| --- | --- | --- |
+| OTLP logs, metrics, and traces | `<signal>-<dataset>.otel-<namespace>` from the record's `data_stream.*` attributes, or the signal's default data stream, such as `logs-generic.otel-default` | `<signal>-<dataset>.otel-<namespace>` from the dataset and namespace you enter |
+| Prometheus Remote Write metrics | `metrics-<dataset>.otel-<namespace>`, as OpenTelemetry metrics | `metrics-<dataset>.prometheus-<namespace>` from the dataset and namespace you enter |
+| Documents from a Managed _bulk source | The `_index` of the bulk action | The **Documents** index, as entered |
+
 ## The destination's API key [streams-es-destination-api-key]
 
 When you create the destination, Streams creates an {{es}} API key for it that grants `create_doc` and `auto_configure` on the write patterns, or, in Fixed mode, on the data streams you named, limited to what you yourself can do. A fixed metrics data stream covers both its `.otel-` and its `.prometheus-` name. If your account can't write to those targets, the dialog reports **Could not create an API key for this destination** and nothing is saved.

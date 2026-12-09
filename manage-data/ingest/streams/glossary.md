@@ -82,7 +82,7 @@ These terms appear throughout the Streams documentation. For how they fit togeth
 :   The entry point for data into Streams: an endpoint of a given type, with its own API key, that your shippers send to. Source types are OTLP endpoint, Prometheus Remote Write, and Managed _bulk. To learn more, refer to [Sources](sources.md).
 
 **Stream**
-:   Any path from a source to a destination on the Streams Map. A stream isn't something you create or name directly. You build one by connecting a source to a destination, directly or through pipelines and routers. To learn more, refer to [Build your first stream](get-started/build-your-first-stream.md).
+:   Any path from a source to a destination on the Streams Map. A stream isn't something you create or name directly. You build one by connecting a source to a destination, directly or through pipelines and routers. A classic stream is a different thing: an existing data stream in {{es}}. The [Streams](index.md) page explains both meanings. To learn more, refer to [Build your first stream](get-started/build-your-first-stream.md).
 
 **Streams Map**
 :   The graph in Streams where every source, pipeline, router, and destination is a node and you build streams by connecting them. The **Sources** and **Destinations** tabs show the same objects as tables. To learn more, refer to [Streams Map](streams-map.md).

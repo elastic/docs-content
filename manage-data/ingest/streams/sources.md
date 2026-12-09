@@ -49,7 +49,7 @@ You create a source from the **Source** button in the toolbar at the bottom of t
 
 The dialog asks for the **Source type**, which defaults to **Managed _bulk**, a **Source name**, and, for an OTLP endpoint source, the **Signals** it accepts. Streams saves the source when you select **Continue**, generates its API key, and shows the source on the Map.
 
-Before you send data, connect the source to a destination and select **Save changes**. A source that isn't connected to anything still accepts records, and nothing on the Map tells you they went nowhere. Don't count on them being discarded: during the preview, they can be delivered later, when you connect a destination.
+Before you send data, connect the source to a destination and select **Save changes**. A source that isn't connected to anything still accepts records, and those records are dropped. They aren't kept for a destination you connect later, and nothing on the Map tells you they went nowhere: the source's node shows **Live** all the same.
 
 ## Manage sources [streams-sources-manage]
 

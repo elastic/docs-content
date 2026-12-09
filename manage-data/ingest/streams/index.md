@@ -20,6 +20,8 @@ Streams has two sets of capabilities. They differ in when they act on your data:
 * **Before data reaches {{es}}.** Keep your shippers as they are and point them at a source. Streams processes and routes the data on infrastructure that Elastic manages, then delivers it to {{es}}, to an Amazon S3 bucket you own, or to both. You build the whole path on the Streams Map.
 * **After data reaches {{es}}.** You manage existing data streams in {{es}}. You parse and process their data with ingest pipelines, set retention, and check data quality. These are classic streams.
 
+Both sides use the word *stream* for different things. On the Streams Map, a stream is any path from a source to a destination. A classic stream is an existing data stream in {{es}} that you manage from Streams.
+
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
 

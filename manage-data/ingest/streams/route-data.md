@@ -45,7 +45,7 @@ To add a router, you need the **Admin** role.
    * **Telemetry signals**: at least one of the signals the incoming data can send to this rule, from **Logs**, **Metrics**, **Traces**, **Docs**, and **Profiles**. **Docs** is the Documents signal from a Managed _bulk source. Only the signals that reach this connection are offered.
    * **What should the condition do with the data?**: **Route data exclusively** for a move rule, or **Create a copy of the data** for a copy rule.
 1. Drag rules by their handle to reorder them. Rules are titled by position, **Rule 1**, **Rule 2**, and so on, so a rule that moves up takes the title of the one it replaces. A move rule with no condition is titled **Default** instead, has no drag handle, and stays below the rules with a condition. Delete a rule with its {icon}`trash` trash icon.
-1. Select **Create**. The panel closes and a router node appears on the connection. The node has one row per rule, labeled by position as **rule 1**, **rule 2**, and so on, or **default** for the catch-all rule, with a **copy** badge on copy rules. Hover over a row to see the rule's condition, or **Otherwise** for the catch-all rule, and, for a rule restricted to some signals, those signals.
+1. Select **Create**. The panel closes and a router node appears on the connection. The node has one row per rule, labeled by position as **rule 1**, **rule 2**, and so on, or **default** for the catch-all rule, with a **copy** badge on copy rules. The panel shows the same rules as **Rule 1**, **Rule 2**, and **Default**. Hover over a row to see the rule's condition, or **Otherwise** for the catch-all rule, and, for a rule restricted to some signals, those signals.
 1. On the Map, drag from each new rule's handle to the destination, or the pipeline, that its records should go to. The **Default** rule is already connected. Each rule sends to one target, and two rules can send to the same destination.
 1. Select **Save changes** to deploy the configuration.
 
@@ -66,7 +66,7 @@ If you delete every rule and select **Apply**, the router is removed, together w
 
 Deleting a destination also changes the routers that lead to it. A rule whose only target was the deleted destination is deleted with it, condition included, and the change is saved immediately. Records that rule claimed fall through to the rules below it, and if the deleted rule was the **Default** rule, they're dropped. Before you delete a destination, open the routers connected to it and reconnect or remove the rules that lead to it. Refer to [Manage destinations](destinations.md#streams-destinations-manage).
 
-A router whose rules differ by signal can't be edited in the panel. It opens read-only with the message **This routing uses telemetry-specific rule lists. Edit it in the YAML configuration.** If the last save rejected a rule, the router node shows a red icon with **The last save rejected this routing. Open it to fix the rules.**, and the panel shows the rejection with the rule's condition marked invalid.
+If the last save rejected a rule, the router node shows a red icon with **The last save rejected this routing. Open it to fix the rules.**, and the panel shows the rejection with the rule's condition marked invalid.
 
 ## Example: Archive production errors in S3 and index everything [streams-route-example]
 

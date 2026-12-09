@@ -17,7 +17,7 @@ Data enters Streams at a source and lands in a destination. On the way, a pipeli
 
 | Component | What it is | Where it runs |
 | --- | --- | --- |
-| [Source](../sources.md) | The endpoint your shippers send to. Accepts OpenTelemetry Protocol (OTLP), Prometheus Remote Write, or {{es}} bulk requests, with its own API keys. | Elastic-managed ingest endpoints, in front of the collectors that process the data |
+| [Source](../sources.md) | The endpoint your shippers send to. Accepts OpenTelemetry Protocol (OTLP), Prometheus Remote Write, or {{es}} bulk requests, with its own API keys. | A unique URL for receiving data before Streams processes it |
 | [Pipeline](../process-data.md) | A sequence of processors that change records or drop them. | Elastic-managed collectors |
 | [Router](../route-data.md) | A list of routing rules with conditions that decide which destination a record goes to, and whether it's moved or copied. | Elastic-managed collectors |
 | [Destination](../destinations.md) | Where data lands and the credentials used to write it. | Elastic-managed collectors, which write to {{es}} in your project, another Elastic Cloud deployment, or an Amazon S3 bucket you own |

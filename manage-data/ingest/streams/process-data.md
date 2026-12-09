@@ -27,7 +27,7 @@ Use a pipeline to:
 To add a pipeline, you need the **Admin** role.
 
 1. On the Streams Map, hover over the connection where the processing should run, select the {icon}`plus_circle` plus icon that appears on it, then select **Add processing**. A pipeline node appears on the connection and the **Processing** panel opens.
-1. Select **Add processor**, then pick a processor from the **Processor** list. For what each processor does and the fields its form has, refer to [Processors](processors/index.md).
+1. Select **Add processor**, or **Create processor** below the last card when the pipeline already has processors, then pick a processor from the **Processor** list. For what each processor does and the fields its form has, refer to [Processors](processors/index.md).
 1. Under **Signals**, choose which of **Logs**, **Metrics**, **Traces**, and **Documents** the processor applies to. Only the signals the pipeline carries are offered. A processor that doesn't support a signal can't be applied to it. When the pipeline carries a single signal, there's no **Signals** field, and the processor applies to that signal.
 1. Configure the processor and select **Create**. The settings differ per processor and are described on each processor's page under [Processors](processors/index.md). The processor appears as a card with a one-line summary of its configuration and a badge for each signal it applies to, with the Documents signal shown as **Docs**. Hover over the summary to read it in full when it's cut short.
 1. Select **Save and apply**. It stays disabled while a processor form is open, with the hint **Create, update or cancel the processor you are editing first.**

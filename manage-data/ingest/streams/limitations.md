@@ -32,6 +32,7 @@ These limitations affect whether, and how many times, a record reaches its desti
 * Delivery is best effort. If an Elastic-managed collector restarts while data is buffered, that data is lost. If a destination rejects data, for example because of a wrong index name or an invalid credential, those records are dropped after the retry window. Only authentication and authorization failures are flagged on the Map. For data you rely on, consider keeping your current ingest path in place and sending a copy to a source.
 * Duplicates are possible. When Streams retries a failed write, records that were already stored can be stored again. Metrics written to time series data streams are deduplicated by {{es}}. Logs and traces aren't, unless the documents carry their own `_id`.
 * A source acknowledges data as soon as it's accepted, before processing and delivery finish. A shipper isn't told when its data is dropped later.
+* Records that a source accepts while it isn't connected to a destination are dropped. They aren't kept for a destination you connect later.
 * Changes you save apply to live data immediately. There's no way to test a processor or a routing rule against sample data, no draft mode, and no version history.
 * Processing is stateless and per record. Multi-line assembly, for example of stack traces, has to happen in the shipper.
 
@@ -41,7 +42,7 @@ The Streams Map tells you whether data flows, but not much more:
 
 * Statistics are limited to throughput in records per second and, on pipeline and destination nodes, an average duration. Among failures, only a destination's authentication and authorization failures are reported, as a **Failures** badge and in the **Delivery** section of the destination's panel. Records a processor dropped, records that matched no routing rule, and requests a source refused aren't counted, and other destination rejections appear only as **Other failures** in the delivery chart.
 * There's no end-to-end latency figure for a stream.
-* Router nodes show no statistics. A source that isn't connected to any destination still accepts records; its node shows **Live**, and nothing on the Map tells you the records went nowhere. Whether they're discarded or delivered later, once you connect a destination, isn't guaranteed either way during the preview.
+* Router nodes show no statistics. A source that isn't connected to any destination still accepts records and drops them; its node shows **Live**, and nothing on the Map tells you the records went nowhere.
 * The indices listed for a Local Elasticsearch destination come from the collector's metrics for the selected time range. A destination whose collector hasn't reported yet lists none, and a data stream that rejected every record isn't listed.
 * There's no alerting on stream health.
 
@@ -108,5 +109,6 @@ For what each destination type accepts and how it's set up, refer to [Destinatio
 These limitations affect how you operate Streams and who can change it:
 
 * A project has one Streams configuration, shared by all {{kib}} spaces. Separate configurations per space or team aren't available.
+* Everyone with the **All** privilege edits that one configuration, and the last save overwrites earlier ones. Coordinate edits with your team.
 * Creating sources and Local Elasticsearch destinations requires {{es}} privileges of your own, because Streams creates their API keys as you. The **Streams V2** feature privilege on its own isn't enough. The **Admin** role has what's needed. Refer to [Privileges and API keys](security.md#streams-security-view-edit).
 * There's no public API for sources, pipelines, routers, and destinations, and no export or import of the configuration. The Streams APIs that exist manage classic streams.

@@ -35,7 +35,7 @@ Destinations can't be edited after you create them. To change a destination's na
 
 Destinations are signal-aware. The signals are logs, metrics, and traces, and documents from a Managed _bulk source, shown as **Documents**. A record of a signal that the destination doesn't accept is dropped at that destination. If a source accepts logs, metrics, and traces and the destination accepts only logs, add a [router](route-data.md) and send the metrics and traces to a destination of their own.
 
-An {{es}} destination also has a writing mode, which the dialog asks for as **How should its documents be written?** and which decides the data stream or index each record is written to. **Automatic** takes the target from the record itself, and **Fixed index per signal** writes every record of a signal to one data stream named from a dataset and a namespace that you enter. Refer to [Local Elasticsearch destination](destinations/elasticsearch.md#streams-es-destination-auto).
+An {{es}} destination also has a writing mode, which the dialog asks for as **How should its documents be written?** and which decides the data stream or index each record is written to. **Automatic** takes the target from the record itself, and **Fixed index per signal** writes every record of a signal to one data stream named from a dataset and a namespace that you enter. Refer to [Local Elasticsearch destination](destinations/elasticsearch.md#streams-es-destination-auto), and for where each kind of record lands in each mode, to [Data stream names by mode and source](destinations/elasticsearch.md#streams-es-destination-names).
 
 ## Create a destination [streams-destinations-create]
 
