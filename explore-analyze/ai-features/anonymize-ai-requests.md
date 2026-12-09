@@ -19,6 +19,8 @@ The **Anonymization** page lets you mask sensitive values, such as email address
 
 Masking is configured separately for each [space](/deploy-manage/manage-spaces.md) and is off by default in new spaces.
 
+In earlier versions, you configure anonymization with the [`ai:anonymizationSettings`](kibana://reference/advanced-settings.md#ai-anonymization-settings) advanced setting. The **Anonymization** page replaces that setting.
+
 ## Requirements [anonymize-ai-requests-requirements]
 
 - {applies_to}`stack: preview 9.6+` An [Enterprise license](https://www.elastic.co/subscriptions).
@@ -136,7 +138,7 @@ A pattern might fail to run, for example because it doesn't compile or it times 
 
 ## Upgrade from an earlier version [anonymize-ai-requests-upgrade]
 
-In earlier versions, anonymization rules were set in the `ai:anonymizationSettings` advanced setting. That setting no longer appears on the **Advanced Settings** page. Use the **Anonymization** page instead.
+In earlier versions, anonymization rules were set in the [`ai:anonymizationSettings`](kibana://reference/advanced-settings.md#ai-anonymization-settings) advanced setting. That setting no longer appears on the **Advanced Settings** page. Use the **Anonymization** page instead.
 
 If a space had anonymization rules saved before the upgrade:
 
