@@ -30,9 +30,7 @@ This has two practical effects on storage:
 * **Longer retention for less data.** Aggregated metrics take less space than the raw events they summarize.
 
   {applies_to}`stack: ga` The default {{ilm-init}} policies keep aggregated metrics for 90 to 390 days, and raw trace events for 10 days (90 days for RUM traces). For the full list, refer to [default policies](/solutions/observability/apm/index-lifecycle-management.md#index-lifecycle-policies-default).
-
-  {applies_to}`stack: ga` The default {{ilm-init}} policies keep aggregated metrics for 90 to 390 days, and raw trace events for 10 days (90 days for RUM traces). For the full list, refer to [default policies](/solutions/observability/apm/index-lifecycle-management.md#index-lifecycle-policies-default).
-* **Charts keep working with sampling.** Metrics are weighted by the inverse of the head-based sampling rate to estimate the full population. This works at moderate rates, but estimation error grows as the rate drops, and an interval can contain no sampled events. OpenTelemetry also needs a sampler that propagates the sample rate. See [how sampling affects metrics](/solutions/observability/apm/transaction-sampling.md).
+* **Charts keep working with sampling.** Metrics are weighted by the inverse of the head-based sampling rate to estimate the full population. This works at moderate rates, but estimation error grows as the rate drops, and an interval can contain no sampled events. OpenTelemetry also needs a sampler that propagates the sample rate. See [how sampling affects metrics](/solutions/observability/apm/transaction-sampling.md#_sampled_data_and_visualizations).
 
 To learn which metrics are produced and which dimensions they keep, refer to [Metrics in Elastic APM](/solutions/observability/apm/metrics.md). For background on how the rollups work, read the [continuous rollups blog post](https://www.elastic.co/observability-labs/blog/apm-ui-performance-continuous-rollups-service-metrics).
 
