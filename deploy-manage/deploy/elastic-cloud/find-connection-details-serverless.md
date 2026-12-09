@@ -85,4 +85,4 @@ After you have your project's connection details, [send a test request](/solutio
 * [Sending data to {{es-serverless}}](logstash://reference/connecting-to-serverless.md): Configure {{ls}} to send data to your project.
 * [](/reference/fleet/install-elastic-agents.md): Collect and ship data with {{agent}} and Fleet.
 * [](/reference/elasticsearch-clients/index.md): Connect applications to your project with an official client library.
-* [](/manage-data/ingest.md): Browse other ingest options, from APIs and connectors to OpenTelemetry.
+* [](/manage-data/ingest.md): Browse other ingest options, from APIs and content crawlers to OpenTelemetry.
