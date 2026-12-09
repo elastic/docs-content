@@ -191,8 +191,9 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
 
     1. Select {icon}`plus` **Add layer** → **Annotations**. {{kib}} creates an annotation immediately.
     2. Select the annotation to open its settings.
-    3. Turn on **Apply as range**, then set **From** and **To** to the start and end of the outage.
-    4. In **Name**, enter a label for the annotation, such as `eu-west-36 outage`.
+    3. {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` Confirm that **Static date** is selected for **Placement type**.
+    4. Turn on **Apply as range**, then set **From** and **To** to the start and end of the outage.
+    5. In **Name**, enter a label for the annotation, such as `eu-west-36 outage`.
 
     :::{image} /explore-analyze/images/esql-visualization-layer-annotation.png
     :alt: The chart of web log events with an annotation named eu-west-36 outage, shading the period of the client errors spike
