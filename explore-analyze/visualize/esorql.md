@@ -209,19 +209,19 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
     3. For **Placement type**, select **ES|QL**.
     4. Enter a query that returns one row for each annotation, then run it. The query runs for the time range of the chart and can use [{{esql}} variable controls](add-variable-controls.md).
 
-        For example, to place an annotation on each hour in which server errors exceed a threshold, as in the chart that compares server and client errors, use this query:
+        For example, to place an annotation on each day in which server errors exceed a threshold, as in the chart that compares server and client errors, use this query:
 
         ```esql
         FROM kibana_sample_data_logs
         | WHERE response.keyword LIKE "5*"
-        | STATS server_errors = COUNT(*) BY hour = BUCKET(@timestamp, 1 hour)
-        | WHERE server_errors > 5
-        | KEEP hour, server_errors
+        | STATS server_errors = COUNT(*) BY day = BUCKET(@timestamp, 1 day)
+        | WHERE server_errors > 6
+        | KEEP day, server_errors
         ```
 
-        The query returns one row for each hour with more than 5 server errors. Replace `5` with the number that counts as too many for your data.
+        The query returns one row for each day with more than 6 server errors. Replace `6` with the number that counts as too many for your data.
 
-    5. In **Target date field**, select the column that holds the date of each annotation. For the example query, select `hour`.
+    5. In **Target date field**, select the column that holds the date of each annotation. For the example query, select `day`.
     6. Verify that the annotation works as expected:
 
         - {{kib}} skips rows that have no valid date, and rows where the end date comes before the start date.
