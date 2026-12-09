@@ -190,7 +190,7 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
     In the chart example that compares server and client errors of the previous section, the client errors spike on one day. To mark the outage behind that spike:
 
     1. Select {icon}`plus` **Add layer** → **Annotations**. {{kib}} creates an annotation immediately.
-    2. {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` For **Placement type**, select **Static date**.
+    2. Select the annotation to open its settings.
     3. Turn on **Apply as range**, then set **From** and **To** to the start and end of the outage.
     4. In **Name**, enter a label for the annotation, such as `eu-west-36 outage`.
 
@@ -204,9 +204,10 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **With an {{esql}} query**: Let your data decide where annotations appear, for example one annotation for each error event.
 
     1. Select {icon}`plus` **Add layer** → **Annotations**. {{kib}} creates an annotation immediately.
-    2. For **Placement type**, select **ES|QL**.
-    3. Enter a query that returns one row for each annotation, then run it.
-    4. In **Target date field**, select the column that holds the date of each annotation.
+    2. Select the annotation to open its settings.
+    3. For **Placement type**, select **ES|QL**.
+    4. Enter a query that returns one row for each annotation, then run it.
+    5. In **Target date field**, select the column that holds the date of each annotation.
 
     Each annotation has its own query, and each row of the results becomes an annotation on the chart. The query runs for the time range of the chart and can use [{{esql}} variable controls](add-variable-controls.md).
 
