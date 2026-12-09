@@ -179,6 +179,21 @@ Results in the badges in this order:
 
 {applies_to}`{ deployment: { ece: ga, self: ga }, serverless: ga }`
 
+### Newest-first alternatives [order-alternatives]
+
+When several blocks are alternative versions of the same content, write them newest first.
+Use this order for `applies-switch` tabs and for list items that state the same fact for different versions or deployments.
+Keep unrelated bullets and paragraphs in their existing order.
+
+1. Write available variants before any `unavailable` variant.
+   In an `applies-switch`, the first `applies-item` is the selected tab, so an `unavailable` variant follows the available ones.
+2. Among available variants, write {{serverless-short}}, then {{stack}} from the newest range to the oldest.
+   For example: `serverless`, then `9.15`, then `9.5`, then `9.0`.
+   A combined item such as `{serverless: ga, stack: ga 9.5+}` stays first when older items that apply only to {{stack}} follow.
+
+docs-builder does not sort `applies-switch` tabs. The source order is the published order.
+For how to write the directive, refer to [Applies switch](https://elastic.github.io/docs-builder/syntax/applies-switch/).
+
 ## Product and deployment model applicability [products-and-deployment-models]
 
 For the full list of supported product and deployment model tags,
