@@ -56,14 +56,19 @@ EDOT SDKs are tested and supported only with [{{agent}} Gateway](elastic-agent:/
 
 The [OpenTelemetry Collector exporter for Elastic](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.57.2/exporter/elasticexporter) has been deprecated and replaced by the native support of the OpenTelemetry Line Protocol in Elastic Observability (OTLP).
 
-The [`elasticsearch` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/elasticsearchexporter) is a different component from that legacy exporter. On self-managed, {{ece}}, and {{eck}} deployments, [{{agent}} configured as an OTel Collector gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway) uses it to write to {{es}}, alone or together with the OTLP/HTTP exporter. Refer to [Choose an exporter for the gateway](/manage-data/ingest/otlp-endpoint.md#gateway-exporter) for how the two compare.
+The [`elasticsearch` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/elasticsearchexporter) is a different component from that legacy exporter. On self-managed, {{ece}}, and {{eck}} deployments, [{{agent}} configured as an OTel Collector gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway) uses it to write to {{es}}:
+
+* {applies_to}`edot_collector: ga 9.6+` Together with the OTLP/HTTP exporter. The gateway sends traces and logs using the `elasticsearch` exporter, and metrics using the OTLP/HTTP exporter.
+* {applies_to}`edot_collector: ga 9.0-9.5` Alone. The gateway writes every signal using the `elasticsearch` exporter.
+
+Refer to [Choose an exporter for the gateway](/manage-data/ingest/otlp-endpoint.md#gateway-exporter) for how the two compare.
 
 Use the `elasticsearch` exporter in the gateway only, not in edge collectors or in a contrib Collector that receives application data. The exporter doesn't enrich traces or produce the aggregated metrics that the {{product.apm}} UIs depend on. The gateway does that with the [`elasticapm` processor](elastic-agent://reference/edot-collector/components/elasticapmprocessor.md) and [`elasticapm` connector](elastic-agent://reference/edot-collector/components/elasticapmconnector.md), which the contrib distribution of the Collector doesn't include. Send data from edge collectors and contrib Collectors over OTLP instead:
 
 * On self-managed, {{ece}}, and {{eck}} deployments, send it to the gateway. For an end-to-end example on a self-managed deployment, refer to [Send data from an upstream OpenTelemetry Collector](/solutions/observability/get-started/opentelemetry/use-cases/upstream-collector/index.md).
 * On {{ech}} and {{serverless-full}}, send it to the [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md).
 
-For the exporter configuration in a contrib Collector, refer to [Send data from a contrib OpenTelemetry Collector](/solutions/observability/apm/opentelemetry/upstream-opentelemetry-collectors-language-sdks.md#apm-connect-open-telemetry-collector).
+For the OTLP exporter configuration in a contrib Collector, refer to [Send data from a contrib OpenTelemetry Collector](/solutions/observability/apm/opentelemetry/upstream-opentelemetry-collectors-language-sdks.md#apm-connect-open-telemetry-collector).
 
 % Statefull only for tail-based sampling?
 
