@@ -24,7 +24,10 @@ The following requirements and limitations apply to Wolfi images for stack compo
 
   {{ls}} Wolfi images in versions `8.16.0`–`8.16.3` and `8.17.0`–`8.17.1` do not include the `openssl` binary that ECK requires to inject TLS certificates. Use `8.16.4+` or `8.17.2+` instead.
 
-- The {{apm-server}} Wolfi image does not include a shell. Because ECK's keystore init container requires a shell, `spec.secureSettings` is not supported on {{apm-server}} resources that use Wolfi images.
+- The {{apm-server}} Wolfi image does not include a shell:
+
+  - {applies_to}`eck: ga 3.7+` `spec.secureSettings` is supported for {{apm-server}} `8.19.26+`, `9.5.7+`, and `9.6.1+`, where ECK runs `apm-server keystore add --from-dir` directly instead of a bash script. For other {{apm-server}} versions, `spec.secureSettings` is not supported on Wolfi images. Refer to [Use secure settings with Wolfi images](advanced-configuration.md#k8s-apm-secure-settings-wolfi).
+  - {applies_to}`eck: ga =3.6` Because ECK's keystore init container requires a shell, `spec.secureSettings` is not supported on {{apm-server}} resources that use Wolfi images.
 
 ## Enable Wolfi images [k8s-wolfi-enable]
 To use Wolfi images, configure the ECK operator to append `-wolfi` to the container image names it resolves for stack components. For ECK configuration options, refer to [](./configure-eck.md).
