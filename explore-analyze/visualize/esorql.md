@@ -202,37 +202,37 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
 
     To mark a single moment instead, such as a deployment, leave **Apply as range** off and set **Annotation date**.
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **With an {{esql}} query**: Let your data decide where annotations appear, for example one annotation for each error event.
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **With an {{esql}} query**: Let your data decide where annotations appear, for example one annotation for each error event. Each annotation has its own query, and each row of the results becomes an annotation on the chart.
 
     1. Select {icon}`plus` **Add layer** → **Annotations**. {{kib}} creates an annotation immediately.
     2. Select the annotation to open its settings.
     3. For **Placement type**, select **ES|QL**.
-    4. Enter a query that returns one row for each annotation, then run it.
-    5. In **Target date field**, select the column that holds the date of each annotation.
+    4. Enter a query that returns one row for each annotation, then run it. The query runs for the time range of the chart and can use [{{esql}} variable controls](add-variable-controls.md).
 
-    Each annotation has its own query, and each row of the results becomes an annotation on the chart. The query runs for the time range of the chart and can use [{{esql}} variable controls](add-variable-controls.md).
+        For example, to place an annotation on each server error, as in the chart that compares server and client errors, use this query:
 
-    To mark periods instead of moments, turn on **Time range**, then use **End date field** to select the column that holds the end date. {{kib}} applies the chart time range to the `@timestamp` field of the index that the query reads. A period that started before the chart time range isn't shown.
+        ```esql
+        FROM kibana_sample_data_logs
+        | WHERE response.keyword LIKE "5*"
+        | KEEP @timestamp, host, url
+        | SORT @timestamp DESC
+        | LIMIT 20
+        ```
 
-    To show a value from your results as the label, set **Text decoration** to **Field** and select the column. For a period, select the column in **Label field** instead. To add more values to the tooltip, select columns in **Show additional fields** in the **Tooltip** section.
+        The `SORT` and `LIMIT` commands limit the chart to the 20 most recent errors.
 
-    {{kib}} skips rows that have no valid date, and rows where the end date comes before the start date. If a column that you selected is missing from the results or has the wrong type, the chart fails with an error that names the annotation and the column.
+    5. In **Target date field**, select the column that holds the date of each annotation. For the example query, select `@timestamp`.
+    6. Verify that the annotation works as expected:
 
-    By default, the query ignores the dashboard filters and the query from the search bar. To apply them, select the {icon}`gear` **Settings** icon on the layer header, then turn on **Use global filters**. The dashboard time range always applies.
+        - {{kib}} skips rows that have no valid date, and rows where the end date comes before the start date.
+        - If a column that you selected is missing from the results or has the wrong type, the chart fails with an error that names the annotation and the column.
+        - By default, the query ignores the dashboard filters and the query from the search bar. To apply them, select the {icon}`gear` **Settings** icon on the layer header, then turn on **Use global filters**. The dashboard time range always applies.
 
-    **Example: Mark server errors**
+    To customize an annotation that comes from a query, use the following settings:
 
-    To place an annotation on each server error, as in the chart that compares server and client errors, use this query:
-
-    ```esql
-    FROM kibana_sample_data_logs
-    | WHERE response.keyword LIKE "5*"
-    | KEEP @timestamp, host, url
-    | SORT @timestamp DESC
-    | LIMIT 20
-    ```
-
-    Select `@timestamp` as the **Target date field**. To label each annotation with the host that returned the error, set **Text decoration** to **Field** and select `host`. To see the requested URL in the tooltip, select `url` in **Show additional fields**.
+    - **Time range** and **End date field**: Mark periods instead of moments. Turn on **Time range**, then select the column that holds the end date. {{kib}} applies the chart time range to the `@timestamp` field of the index that the query reads. A period that started before the chart time range isn't shown.
+    - **Text decoration**: Show a value from your results as the label. Select **Field**, then select the column. For the example query, select `host`. For a period, use **Label field** instead.
+    - **Show additional fields**: Add more values to the tooltip. In the **Tooltip** section, select the columns. For the example query, select `url`.
 
 If you're used to adding [annotations](lens.md#add-annotations) to visualizations created using the point-and-click editor, annotations on {{esql}} visualizations work differently. You can't reuse an annotation from the annotation library.
 
