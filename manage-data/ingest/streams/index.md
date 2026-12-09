@@ -60,9 +60,7 @@ Where you can use each side depends on your project or deployment type:
 serverless: preview
 ```
 
-A stream is the path that data follows into Elastic, from a source that your shippers send to, through pipelines that process the records and routers that decide where they go, to a destination that stores them. You build the path on the **Streams Map**, and the processing and routing run in OpenTelemetry Collectors that Elastic operates, so there's nothing for you to install or scale.
-
-To begin, follow [Build your first stream](get-started/build-your-first-stream.md). [How Streams works](get-started/how-streams-work.md) explains the model behind it. Before you send production data, read the [limitations](limitations.md).
+You build the path from source to destination on the Streams Map, and the processing and routing run in OpenTelemetry Collectors that Elastic operates, so there's nothing for you to install or scale. To begin, follow [Build your first stream](get-started/build-your-first-stream.md). [How Streams works](get-started/how-streams-work.md) explains the model behind it.
 
 ## Classic streams: Manage data streams in {{es}} [streams-classic]
 
@@ -73,9 +71,7 @@ serverless:
 stack: preview =9.1, ga 9.2+
 ```
 
-Classic streams work on data after it reaches {{es}}. A classic stream is an existing data stream that you manage from Streams.
-
-For the full documentation, refer to [Streams](/solutions/observability/streams/streams.md).
+For the full classic streams documentation, refer to [Streams](/solutions/observability/streams/streams.md).
 
 ## Streams Map and classic streams compared [streams-map-and-classic]
 
@@ -92,26 +88,20 @@ Use this table to decide which side of Streams a task belongs to:
 | Where you work in Streams | The **Map**, **Sources**, and **Destinations** tabs | The **Classic Streams** tab, and each stream's own page with its **Processing**, **Data lifecycle**, **Schema**, and **Data quality** tabs |
 :::
 
-You can use both. An {{es}} destination writes to ordinary data streams, and an ingest pipeline attached to a data stream still runs when the data arrives. From a destination, you can open each data stream it wrote to and view its overview and retention.
+You can use both. An {{es}} destination writes to ordinary data streams, and a data stream's ingest pipeline and retention still apply to the data a destination writes to it. From a destination, you can open each data stream it wrote to and view its overview and retention.
 
-The two work independently. Streams doesn't turn a classic stream's processing into a pipeline on the Map or the other way round, and classic streams keep working as before and don't appear on the Map. To open a classic stream, select the **Classic Streams** tab, which lists everything the Streams list showed before.
+The two work independently. Streams doesn't turn a classic stream's processing into a pipeline on the Map or the other way round, and classic streams keep working as before and don't appear on the Map. To open a classic stream, select the **Classic Streams** tab, which lists your data streams.
 
-Which tab you land on depends on your privileges:
-
-* With the Streams privilege as well as the Streams V2 privilege, Streams opens on **Classic Streams**, and a **New Streams experience** callout offers **Try the new experience** to open the Map.
-* With the Streams V2 privilege alone, Streams opens on the Map and the **Classic Streams** tab is hidden.
-* With the Streams privilege alone, you see the Streams list without tabs.
-
-Refer to [Privileges and API keys](security.md#streams-security-view-edit).
+Which tab Streams opens on depends on your privileges, as described in [Privileges and API keys](security.md#streams-security-view-edit).
 
 ## Learn more [streams-learn-more]
 
 These pages cover ingesting, processing, and routing data before it reaches {{es}}, with sources, pipelines, routers, and destinations on the Streams Map:
 
-* [Get started](get-started/index.md): Learn the model with [How Streams works](get-started/how-streams-work.md), then [build your first stream](get-started/build-your-first-stream.md).
+* [Get started](get-started/index.md): Learn the model, then build your first stream.
 * [Streams Map](streams-map.md): Read and edit the Map, and move around it.
-* [Sources](sources.md): Create [OTLP](sources/otlp.md), [Prometheus Remote Write](sources/prometheus-remote-write.md), and [{{es}} bulk](sources/elasticsearch-bulk.md) sources, point your shippers at them, and manage them on the **Sources** tab.
-* [Destinations](destinations.md): Write to [{{es}} in this project](destinations/elasticsearch.md), a [remote {{ech}} deployment or {{serverless-short}} project](destinations/remote-elasticsearch.md), or [Amazon S3](destinations/s3.md), and manage destinations on the **Destinations** tab.
+* [Sources](sources.md): Create [OTLP](sources/otlp.md), [Prometheus Remote Write](sources/prometheus-remote-write.md), and [{{es}} bulk](sources/elasticsearch-bulk.md) sources, point your shippers at them, and manage them on the Sources tab.
+* [Destinations](destinations.md): Write to [{{es}} in this project](destinations/elasticsearch.md), a [remote {{ech}} deployment or {{serverless-short}} project](destinations/remote-elasticsearch.md), or [Amazon S3](destinations/s3.md), and manage destinations on the Destinations tab.
 * [Process data](process-data.md): Add a pipeline and configure its processors.
 * [Route data](route-data.md): Send records to different destinations by condition, or copy them.
 * [Monitor streams](monitor-streams.md): Read the states and statistics on the Map.

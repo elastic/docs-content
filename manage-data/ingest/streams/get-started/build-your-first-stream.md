@@ -10,9 +10,9 @@ products:
 
 # Build your first stream
 
-A stream is a path from a source to a destination. In this tutorial you build one. You create a source that your shippers send to, connect it to an {{es}} destination, send a few test records and check that they arrive, then add a processor and watch it change the data before it's stored. By the end, you can see data flowing on the Streams Map and find the processed records in **Discover**.
+A stream is a path from a source to a destination. In this tutorial you build one. You create a source that your shippers send to, connect it to an {{es}} destination, send a few test records and check that they arrive, then add a processor and watch it change the data before it's stored. By the end, you can see data flowing on the Streams Map and find the processed records in Discover.
 
-The tutorial uses OpenTelemetry Protocol (OTLP) over HTTP because it needs nothing more than `curl`. A source can also accept Prometheus Remote Write requests or JSON documents sent with the {{es}} bulk API. Those paths have their own pages under [Sources](../sources.md).
+The tutorial uses OpenTelemetry Protocol (OTLP) over HTTP because it needs nothing more than `curl`.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
@@ -24,11 +24,9 @@ Delivery is best effort, so keep your existing ingest path running and don't sen
 To build your first stream, you need:
 
 * The **Admin** role. Refer to [Privileges and API keys](../security.md#streams-security-view-edit).
-* Something that sends OTLP over HTTP. `curl` is enough for this tutorial, which also shows an OpenTelemetry Collector exporter and the `telemetrygen` tool from the OpenTelemetry Collector Contrib project.
+* A way to send OTLP over HTTP. `curl` is enough. The tutorial also shows an OpenTelemetry Collector exporter and the `telemetrygen` tool from the OpenTelemetry Collector Contrib project.
 
 ## Build the stream [streams-first-stream-build]
-
-Each step builds on the one before it, so follow them in order:
 
 ::::::{stepper}
 
@@ -36,8 +34,6 @@ Each step builds on the one before it, so follow them in order:
 :anchor: streams-first-stream-open
 
 Everything in this tutorial happens on the Streams Map. To open it, find **Streams** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Map** tab.
-
-The Map opens with a toolbar at the bottom that has **Undo** and **Redo** buttons and the **Source** and **Destination** buttons for adding nodes, and zoom controls in the bottom-left corner. Once you've added nodes, the Map shows every source, pipeline, router, and destination in your project as connected nodes, and a stream is any path from a source to a destination.
 :::::
 
 :::::{step} Create a source
@@ -47,13 +43,13 @@ A source is the endpoint your shippers send to. Each source has its own URL and 
 
 1. Select **Source** in the toolbar at the bottom of the Map. On an empty Map, **Add source** in the middle opens the same dialog.
 1. For **Source type**, select **OTLP endpoint**.
-1. Enter a **Source name**, for example `my-otlp`. The type and name can't be changed later. Streams derives the source's ID, which appears in its endpoint URLs, from the name. Refer to [Endpoints and API keys](../sources.md#streams-sources-endpoints-keys).
+1. Enter a **Source name**, for example `my-otlp`. The type and name can't be changed later.
 1. Under **Signals**, keep **Logs**, **Metrics**, and **Traces** selected. There's no endpoint for a signal you don't select.
 1. Select **Continue**. Streams saves the source and generates its API key.
 1. Copy the **Logs endpoint**, **Metrics endpoint**, and **Traces endpoint** URLs and the **API key**, and store them somewhere safe. The key is shown only once. If you lose it, open the source from the **Sources** tab and generate a new key.
 1. Select **Done**.
 
-The source appears on the Map as a node that shows its name, **OTLP endpoint**, the three signals, and **Waiting for data...** until the first record is accepted. The dialog also shows a **Send data using** section with ready-made configuration for an OpenTelemetry Collector and for the OpenTelemetry Kubernetes Operator, with the endpoint and key filled in. To send from one of those instead of the test tools in this tutorial, refer to [OTLP source](../sources/otlp.md#streams-otlp-source-send).
+The source appears on the Map as a node that waits for data until the first record is accepted.
 
 ::::{tip}
 Copy the endpoint URLs from the dialog rather than typing them. An OTLP source's endpoints have the form `https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/otlp/<source-id>/v1/<signal>`, where `<signal>` is `logs`, `metrics`, or `traces`.
@@ -66,13 +62,13 @@ Copy the endpoint URLs from the dialog rather than typing them. An OTLP source's
 A destination is where data lands. For your first stream, write to the {{serverless-short}} project you're working in.
 
 1. On the Map, select **Destination**.
-1. Under **Where will this destination's data live?**, select **Local Elasticsearch**.
-1. Under **How should its documents be written?**, keep **Automatic**. In Automatic mode, each record chooses its own data stream, within the destination's write patterns. Select **Fixed index per signal** only if you want every record of a signal in one data stream named from a dataset and namespace you enter.
+1. For the destination type, select **Local Elasticsearch**.
+1. For the writing mode, keep **Automatic**.
 1. Under **Destination details**, enter a **Name**, for example `my-elasticsearch`. Destinations can't be edited after you create them.
 1. Optionally, add a **Description**.
 1. Select **Create destination**.
 
-The destination appears on the Map with **No source** under its name, because nothing is connected to it yet. Streams creates an API key for the destination that can write only within the destination's allowed write patterns. You don't manage this key. For details, refer to [Local Elasticsearch destination](../destinations/elasticsearch.md).
+The destination appears on the Map with no source connected yet. Streams creates and manages its API key for you. Refer to [Local Elasticsearch destination](../destinations/elasticsearch.md).
 :::::
 
 :::::{step} Connect the source to the destination
@@ -83,7 +79,7 @@ Data flows only along connections you draw and save:
 1. On the Map, drag from the handle on the source node to the destination node.
 1. Select **Save changes**.
 
-The line under the destination's name changes from **No source** to **Auto**, its writing mode, or to the description if you entered one, and the node shows **Data not flowing in** until data arrives. Nothing runs until you save, and saved changes apply to live data right away. If you leave the Map with an unsaved connection, Streams asks whether to discard it.
+The destination node now reports that no data is flowing in, until the first record arrives.
 :::::
 
 :::::{step} Send data to the source
@@ -138,9 +134,7 @@ service:
 
 :::{tab-item} telemetrygen
 
-To see throughput on the Map, send a couple of minutes of synthetic logs with the `telemetrygen` tool from the OpenTelemetry Collector Contrib project:
-
-`telemetrygen` takes the host and the path separately, so split the **Logs endpoint** URL in two: the host without `https://`, and the source ID from the path:
+To see throughput on the Map, send a couple of minutes of synthetic logs with `telemetrygen`. It takes the host and the path separately, so split the **Logs endpoint** URL in two: the host without `https://`, and the source ID from the path:
 
 ```bash
 SOURCE_HOST='<SOURCE_HOST>'
@@ -167,19 +161,17 @@ A `200` response with an empty body means the source accepted the records. Where
 
 Within a minute of the first request, you can see the data in two places:
 
-1. On the Map, the source node switches from **Waiting for data...** to **Live** with the rate of accepted records, and the destination node switches from **Data not flowing in** to a rate and the average time a write took. Statistics refresh every 30 seconds and cover the last 15 minutes, so a short delay after the first request is normal, and a single `curl` request shows as `<0.01/s`. An index count appears next to the state once the destination has written somewhere. It's the number of indices and data streams this destination wrote to in the selected time range.
-1. Go to **Discover**, select **Query in ES|QL** in the application menu if the editor isn't in {{esql}} mode yet, then paste the following query and select **Run**. In Automatic mode, a record that carries `data_stream.dataset` and `data_stream.namespace` attributes lands in `logs-<dataset>.otel-<namespace>`, and a record without them, like the ones in this tutorial, lands in the default data stream for its signal. Refer to [How Auto mode picks a data stream](../destinations/elasticsearch.md#streams-es-destination-auto-data-stream).
+* On the Map, the source node shows that it's live, with the rate of accepted records, and the destination node shows a rate and the average time a write took. Statistics refresh every 30 seconds, so allow a short delay, and a single `curl` request shows as `<0.01/s`. Refer to [Statistics on the Map](../monitor-streams.md#streams-monitor-map).
+* Go to **Discover**, select **Query in ES|QL** in the application menu if the editor isn't in {{esql}} mode yet, then paste the following query and select **Run**. The records land in the default logs data stream, which `logs-*` covers. Refer to [How Automatic mode picks a data stream](../destinations/elasticsearch.md#streams-es-destination-auto-data-stream).
 
-   ```esql
-   FROM logs-*
-   | WHERE resource.attributes.service.name == "streams-test"
-   | SORT @timestamp DESC
-   | LIMIT 10
-   ```
+  ```esql
+  FROM logs-*
+  | WHERE resource.attributes.service.name == "streams-test"
+  | SORT @timestamp DESC
+  | LIMIT 10
+  ```
 
-   The results include the records you sent, with `hello from Streams` as the body of the `curl` one. If you get **No results match your search criteria**, widen the time range first, then refer to [Troubleshooting](#streams-first-stream-troubleshoot). For more on the editor, refer to [Switch to ES|QL mode in Discover](/explore-analyze/discover/switch-esql-mode.md).
-
-If data doesn't arrive, refer to [Troubleshooting](#streams-first-stream-troubleshoot).
+  The results include the records you sent, with `hello from Streams` as the body of the `curl` one. If Discover finds no results, widen the time range first, then refer to [Troubleshooting](#streams-first-stream-troubleshoot). For more on the editor, refer to [Switch to ES|QL mode in Discover](/explore-analyze/discover/switch-esql-mode.md).
 :::::
 
 :::::{step} Add a processor
@@ -193,7 +185,7 @@ A pipeline is a sequence of processors that runs on data before it reaches a des
 1. Under **Fields**, add one row with **Location** `Attributes`, **Name** `environment`, **Value** `staging`, and **Action** `Upsert`. Leave **Condition** empty so the field is added to every record.
 1. Select **Create**, then **Save and apply**.
 
-The pipeline node, marked with the {icon}`processor` processor icon, sits on the connection between the source and the destination. Its statistics stay empty until records pass through it. From now on, every log record that passes through it carries `attributes.environment: staging`. There's no way to test a processor against sample data first, so the next step checks the result on real data.
+From now on, every log record that passes through the pipeline carries `attributes.environment: staging`. There's no way to test a processor against sample data first, so the next step checks the result on real data.
 
 For the processors available, refer to [Process data](../process-data.md). To learn how to refer to fields and write OTTL conditions, refer to [Fields and conditions](../fields-and-conditions.md).
 :::::
@@ -218,23 +210,21 @@ These are the three problems you're most likely to run into while following this
 
 * The source returns `404 page not found`. The URL path is wrong. It must contain `/inputs/otlp/<source-id>/v1/<signal>`, with the source ID exactly as shown in the source's endpoint URLs. Refer to [The source returns 404](../troubleshooting.md#streams-troubleshoot-404).
 * The source returns `401`. The `Authorization: ApiKey <ELASTIC_API_KEY>` header is missing, malformed, or uses a key that was deleted. Refer to [The source returns 401](../troubleshooting.md#streams-troubleshoot-401).
-* Requests succeed but nothing appears in **Discover**. Check that the source is connected to the destination and that you selected **Save changes**, then widen the time range. Refer to [Requests succeed but nothing appears in Discover](../troubleshooting.md#streams-troubleshoot-no-data).
+* Requests succeed but nothing appears in Discover. Check that the source is connected to the destination and that you selected **Save changes**, then widen the time range. Refer to [Requests succeed but nothing appears in Discover](../troubleshooting.md#streams-troubleshoot-no-data).
 
 For `403`, gRPC, destinations that stop receiving data, and everything else, refer to [Troubleshoot Streams](../troubleshooting.md).
 
 ## Clean up [streams-first-stream-clean-up]
 
-When you're done testing, remove what you built so the test source doesn't keep accepting data:
+When you're done testing, remove what you built so the test source doesn't keep accepting data. Deleting the source invalidates its API key. If you'd rather keep the stream, leave it as it is and point a real shipper at the source instead.
 
-1. On the Streams Map, select the pipeline node. In the **Processing** panel, select the {icon}`trash` **Delete all processors** icon, confirm, and select **Save and apply**. The pipeline node disappears. A pipeline that's left without a source or a destination blocks saving, so it has to go first.
+1. On the Streams Map, select the pipeline node, then in the **Processing** panel select the {icon}`trash` **Delete all processors** icon, confirm, and select **Save and apply**. The pipeline has to go first, because a pipeline left without a source or a destination blocks saving.
 1. Select the source node and press {kbd}`del`, then do the same for the destination node.
 1. Select **Save changes**.
 
-Deleting the source invalidates its API key, so the `curl` command from [Send data to the source](#streams-first-stream-send) returns `401` from now on. If you'd rather keep the stream, leave it as it is and point a real shipper at the source instead.
-
 ## Next steps [streams-first-stream-next]
 
-* Add a second destination and a router to send a copy of the data to it. Hover over the connection to your destination, select the {icon}`plus_circle` plus icon that appears on it, then select **Add routing**. Refer to [Route data](../route-data.md).
-* Add an Amazon S3 destination, the **External storage** choice in the dialog, to write newline-delimited JSON to a bucket you own. Refer to [Amazon S3 destination](../destinations/s3.md).
+* Add a second destination and a router to send a copy of the data to it. Refer to [Route data](../route-data.md).
+* Add an Amazon S3 destination to write newline-delimited JSON to a bucket you own. Refer to [Amazon S3 destination](../destinations/s3.md).
 * Send Prometheus Remote Write metrics or {{es}} bulk documents to a source of the matching type. Refer to [Sources](../sources.md).
-* Read [How Streams works](how-streams-work.md) for how sources, pipelines, routers, and destinations fit together, and [Streams limitations](../limitations.md) for what Streams doesn't support.
+* Read [How Streams works](how-streams-work.md) for how sources, pipelines, routers, and destinations fit together.

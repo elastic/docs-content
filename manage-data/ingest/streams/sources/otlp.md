@@ -15,31 +15,31 @@ An **OTLP endpoint** source accepts OpenTelemetry Protocol (OTLP) data over HTTP
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
 
-An OTLP source is different from your project's [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md). The {{motlp}} is a single shared endpoint that writes straight to {{es}}, and the data sent to it doesn't appear on the Streams Map. An OTLP source has its own URL and API keys, and its data goes through the pipelines, routers, and destinations you connect to it on the Map.
+An OTLP endpoint source is different from your project's shared [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md), which writes straight to {{es}}. The source has its own URL and API keys, and its data goes through whatever you connect to it on the Streams Map.
 
 ## Before you begin [streams-otlp-source-prereqs]
 
 To create an OTLP endpoint source, you need:
 
 * The **Admin** role. Refer to [Privileges and API keys](../security.md#streams-security-view-edit).
-* A sender that supports OTLP over HTTP with protobuf or JSON encoding. OTLP over gRPC isn't supported, because the source is identified by the URL path and gRPC requests don't carry one.
+* A sender that supports OTLP over HTTP with protobuf or JSON encoding. OTLP over gRPC isn't supported.
 
 ## Create the source [streams-otlp-source-create]
 
-You create the source on the Streams Map, and it exists as soon as you save the dialog:
+You create the source on the Streams Map:
 
 1. Find **Streams** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Map** tab.
 1. Select **Source** in the toolbar at the bottom of the Map.
 1. For **Source type**, select **OTLP endpoint**, and enter a **Source name**.
 1. Under **Signals**, clear any of **Logs**, **Metrics**, and **Traces** that the source shouldn't accept. All three are selected by default, and at least one must stay selected.
 1. Select **Continue**. Copy the **Logs endpoint**, **Metrics endpoint**, and **Traces endpoint** URLs, one for each signal you selected, and the **API key**. The key isn't shown again.
-1. Select **Done**, connect the source to a destination on the Map, and select **Save changes**.
+1. Select **Done**, connect the source to a destination on the Map, and select **Save changes**. Records sent before then are dropped.
 
-The endpoints have the form `https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/otlp/<source-id>/v1/<signal>`. There's no endpoint for a signal you didn't select. Senders that take a base endpoint and append `/v1/<signal>` themselves, such as the OpenTelemetry Collector's `otlphttp` exporter and the OpenTelemetry SDKs, use the URL without the `/v1/<signal>` suffix. The snippets in the source's dialog use that base URL.
+The endpoints have the form `https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/otlp/<source-id>/v1/<signal>`, and there's none for a signal you didn't select. Senders that append `/v1/<signal>` themselves, such as the OpenTelemetry Collector's `otlphttp` exporter and the OpenTelemetry SDKs, take the URL without that suffix, which is what the snippets in the source's dialog use.
 
 ## Send data to the source [streams-otlp-source-send]
 
-Every request carries the header `Authorization: ApiKey <ELASTIC_API_KEY>`. The following examples show how to configure the most common senders. In them, `<SOURCE_ENDPOINT>` is the base URL described above, `<LOGS_ENDPOINT>` is the **Logs endpoint** as shown in the source, and `<ELASTIC_API_KEY>` is the source's key.
+Every request carries the header `Authorization: ApiKey <ELASTIC_API_KEY>`. The following examples show how to configure the most common senders. In them, `<SOURCE_ENDPOINT>` is the URL without the `/v1/<signal>` suffix, `<LOGS_ENDPOINT>` is the logs endpoint shown in the source, and `<ELASTIC_API_KEY>` is the source's key.
 
 ### OpenTelemetry Collector [streams-otlp-source-collector]
 
@@ -79,7 +79,7 @@ env:
 
 ### Test with curl [streams-otlp-source-curl]
 
-To confirm that the source and key work, send a single JSON log record to the **Logs endpoint**:
+To confirm that the source and key work, send a single JSON log record to the logs endpoint:
 
 ```bash
 curl -sS -X POST "<LOGS_ENDPOINT>" \
@@ -92,15 +92,13 @@ If the request returns `404`, `401`, or `403`, refer to [Troubleshoot Streams](.
 
 ## How the data is stored [streams-otlp-source-storage]
 
-Where the data is stored depends on the destinations you connect. A **Local Elasticsearch** destination in **Automatic** mode writes each record to an OpenTelemetry data stream named `<signal>-<dataset>.otel-<namespace>`, chosen from the record's `data_stream.dataset` and `data_stream.namespace` attributes, and records without them go to the default data stream for their signal. Refer to [How Automatic mode picks a data stream](../destinations/elasticsearch.md#streams-es-destination-auto-data-stream).
+Where the data is stored depends on the destinations you connect. A Local Elasticsearch destination writes OTLP records to data streams named `<signal>-<dataset>.otel-<namespace>`, from the record's `data_stream.*` attributes in Automatic mode or from the dataset and namespace you enter in Fixed index per signal mode. Refer to [Data stream names by mode and source](../destinations/elasticsearch.md#streams-es-destination-names).
 
-Processors in a pipeline see the OTLP data model, which has resource attributes, scope attributes, and the record's own fields and attributes. Refer to [Process data](../process-data.md).
+Processors in a pipeline see the OTLP data model: resource attributes, scope attributes, and the record's own fields and attributes. Refer to [How a record is structured](../fields-and-conditions.md#streams-fields-records).
 
 ## Related pages [streams-otlp-source-related]
 
 * [Sources](../sources.md): Compare the source types and manage sources and their API keys.
 * [Build your first stream](../get-started/build-your-first-stream.md): Follow an end-to-end walkthrough that sends OTLP logs to an {{es}} destination.
-* [Prometheus Remote Write source](prometheus-remote-write.md): Send Prometheus metrics instead of OTLP.
-* [Managed _bulk source](elasticsearch-bulk.md): Send JSON documents with the {{es}} bulk API instead of OTLP.
 * [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md): Learn about the project's shared OTLP endpoint and OTLP client configuration in detail.
 * [Troubleshoot Streams](../troubleshooting.md): Fix `404`, `401`, and `403` responses and gRPC connection failures.

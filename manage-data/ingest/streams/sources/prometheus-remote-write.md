@@ -26,15 +26,15 @@ To create a Prometheus Remote Write source, you need:
 
 ## Create the source [streams-prw-source-create]
 
-You create the source on the Streams Map, and it exists as soon as you save the dialog:
+You create the source on the Streams Map:
 
 1. Find **Streams** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Map** tab.
 1. Select **Source** in the toolbar at the bottom of the Map.
 1. For **Source type**, select **Prometheus Remote Write**, and enter a **Source name**. The source accepts metrics only, so there are no signals to select.
 1. Select **Continue**, then copy the **Endpoint** URL and the **API key**. The key isn't shown again.
-1. Select **Done**, connect the source to a destination on the Map, and select **Save changes**.
+1. Select **Done**, connect the source to a destination on the Map, and select **Save changes**. Records sent before then are dropped.
 
-The endpoint has the form `https://<project>.ingest.<region>.<provider>.elastic.cloud/inputs/prometheus-remote-write/<source-id>/api/v1/write`. In the examples below, `<SOURCE_ENDPOINT>` is that URL as shown in the source, and `<ELASTIC_API_KEY>` is the source's key.
+In the examples below, `<SOURCE_ENDPOINT>` is the endpoint URL shown in the source, and `<ELASTIC_API_KEY>` is the source's key.
 
 ## Send metrics to the source [streams-prw-source-send]
 
@@ -72,16 +72,14 @@ prometheus.remote_write "elastic" {
 
 ## How the data is stored [streams-prw-source-storage]
 
-The source converts each sample into an OpenTelemetry metric data point. Metric names, label names, and label values are kept as they are. Labels become attributes of the data point with their original names, such as `job` and `instance`, and aren't mapped to OpenTelemetry semantic conventions or moved to resource attributes. Processors in a pipeline work with the metrics in that form. Refer to [Process data](../process-data.md).
+The source converts each sample into an OpenTelemetry metric data point. Metric names, label names, and label values are kept as they are: labels become attributes of the data point, such as `job` and `instance`, and aren't mapped to OpenTelemetry semantic conventions or moved to resource attributes. Processors in a pipeline work with the metrics in that form. Refer to [How a record is structured](../fields-and-conditions.md#streams-fields-records).
 
-In a **Local Elasticsearch** destination in **Automatic** mode, the metrics are written to OpenTelemetry metrics data streams, named `metrics-<dataset>.otel-<namespace>`, which are time series data streams. Refer to [How Automatic mode picks a data stream](../destinations/elasticsearch.md#streams-es-destination-auto-data-stream). In **Fixed index per signal** mode, you name a dataset and a namespace, and Prometheus metrics are written to `metrics-<dataset>.prometheus-<namespace>`, while OTLP metrics sent to the same destination go to `metrics-<dataset>.otel-<namespace>`. The destination's API key covers both names. Refer to [Fixed writing](../destinations/elasticsearch.md#streams-es-destination-fixed) and to the [data stream names by mode and source](../destinations/elasticsearch.md#streams-es-destination-names).
+A Local Elasticsearch destination writes the metrics in Automatic mode to the OpenTelemetry metrics data streams `metrics-<dataset>.otel-<namespace>`, which are time series data streams, and in Fixed index per signal mode to `metrics-<dataset>.prometheus-<namespace>` from the dataset and namespace you enter. Refer to [Data stream names by mode and source](../destinations/elasticsearch.md#streams-es-destination-names).
 
 Because the metrics are stored as OpenTelemetry metrics, they don't have the same fields or data stream names as metrics sent to the Managed Prometheus Remote Write endpoint.
 
 ## Related pages [streams-prw-source-related]
 
 * [Sources](../sources.md): Compare the source types and manage sources and their API keys.
-* [OTLP source](otlp.md): Send OpenTelemetry logs, metrics, and traces instead of Prometheus metrics.
-* [Managed _bulk source](elasticsearch-bulk.md): Send JSON documents with the {{es}} bulk API instead.
 * [Managed Prometheus Remote Write endpoint](/reference/managed-inputs/prometheus-remote-write.md): Learn about the project's shared Prometheus endpoint, which writes straight to {{es}}.
 * [Troubleshoot Streams](../troubleshooting.md): Fix `404`, `401`, and `403` responses from a source endpoint.

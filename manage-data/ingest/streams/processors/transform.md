@@ -12,7 +12,7 @@ products:
 
 The **Transform** processor runs OpenTelemetry Transformation Language (OTTL) statements on each record. It's the fallback when no other processor does what you need, such as parsing a value out of the body, truncating or hashing a field, replacing a pattern, converting a type, or changing several fields in one step. Each block of statements can be guarded by conditions, and blocks run in order, so a later block sees what an earlier one changed.
 
-Prefer [Add fields](add-fields.md), [Set](set.md), [Rename fields](rename-fields.md), [Move fields](move-fields.md), [Delete fields](delete-fields.md), and [Filter](filter.md) when they fit. Their cards in the **Processing** panel are easier to read, and they don't depend on OTTL syntax.
+Prefer the [other processors](index.md#streams-processors-available) when they fit. Their forms are easier to read, and they don't depend on OTTL syntax.
 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
@@ -20,31 +20,28 @@ Prefer [Add fields](add-fields.md), [Set](set.md), [Rename fields](rename-fields
 ## Configuration [streams-transform-config]
 
 **Default error mode**
-:   What happens when a statement fails. This setting applies to every block that doesn't set its own **Error mode**:
+:   What happens when a statement fails. A block's own error mode, under its advanced settings, overrides it.
 
-    * **Propagate** stops and reports the error.
-    * **Ignore** logs the error and carries on with the next statement.
-    * **Silent** carries on with the next statement without logging the error.
-    * **None** uses the OpenTelemetry Collector's own default, which is **Propagate**.
+    **Propagate** reports the error and drops the whole batch of records. **Ignore** logs the error and carries on with the next statement. **Silent** carries on without logging it. **None** uses the OpenTelemetry Collector's default, which is Propagate.
 
 **Configurations**
 :   One or more blocks of statements. Each block has:
 
     * **Conditions**: optional OTTL conditions, one per row. When present, the block's statements run only on records that match any of them.
-    * **Statements**: a list of OTTL statements, one per row, run in order.
-    * **Advanced**: a collapsed section with three settings, which opens by itself when one of them has an error.
+    * **Statements**: OTTL statements, one per row, run in order.
+    * **Advanced**: three more settings:
       * **Error mode** overrides the default error mode for this block. **None** means the default applies.
       * **Context** is the OTTL context the statements are written in, such as **Log**, **Span**, or **Resource**. Leave it as **None** to infer the context from the statements.
-      * **Shared cache** is off by default. Turn it on to share the OTTL cache between all blocks that have it turned on, so a later block can use a value an earlier one stored.
+      * **Shared cache**, off by default, shares the OTTL cache with every other block that has it on, so a later block can use a value an earlier one stored.
 
-    Select **Add item** under **Conditions** or **Statements** to add a row, or select the minus icon to remove one. Select **Add item** below the last block to add another block.
+    Select **Add item** under the conditions or statements to add a row, and below the last block to add another block.
 
 **Signals**
-:   Which of **Logs**, **Metrics**, **Traces**, and **Documents** flowing through the pipeline the processor applies to. Only the signals the pipeline carries are offered, and all of them are selected by default. When the pipeline carries one signal, the field isn't shown.
+:   Which of the signals the pipeline carries the processor applies to. All are selected by default. Refer to [Processors](index.md#streams-processors-shared).
 
 ## Writing statements [streams-transform-statements]
 
-An OTTL statement is a function call on fields of the current record, for example `set(attributes["source"], "streams")`. The functions available are those of the collector's transform processor. The ones you'll use most:
+An OTTL statement calls a function on fields of the current record, for example `set(attributes["source"], "streams")`. The functions are those of the OpenTelemetry Collector's transform processor. The ones you'll use most:
 
 | Function | Example |
 | --- | --- |
@@ -79,13 +76,13 @@ merge_maps(attributes, ExtractPatterns(body, "^(?P<method>[A-Z]+) (?P<path>\\S+)
 
 Drop an attribute from spans of one service, with a block condition:
 
-* **Conditions**: `resource.attributes["service.name"] == "payments"`
-* **Statements**: `delete_key(attributes, "db.statement")`
+* Conditions: `resource.attributes["service.name"] == "payments"`
+* Statements: `delete_key(attributes, "db.statement")`
 
 ## Related pages [streams-transform-related]
 
 * [Processors](index.md): See every processor you can add and the fields they share.
 * [Process data](../process-data.md): Learn how pipelines run and how to add and manage processors.
 * [Fields and conditions](../fields-and-conditions.md): Learn what each location means, how to refer to fields in OTTL, and how to write conditions.
-* [Add fields](add-fields.md), [Delete fields](delete-fields.md), [Move fields](move-fields.md), [Rename fields](rename-fields.md), and [Set](set.md): Prefer these processors when a single add, delete, move, rename, or assignment does the job.
-* [Filter](filter.md): Drop whole records instead of changing them.
+* [Set](set.md): Write a value to one field by its OTTL path, without writing statements.
+* [Filter](filter.md): Drop whole records that match a condition.
