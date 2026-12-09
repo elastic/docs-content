@@ -53,7 +53,7 @@ Regardless of your deployment, do not point EDOT SDKs directly at the {{product.
 
 **Send data to the {{motlp}}.**
 
-The {{motlp}} is GA for {{serverless-full}} {{observability}} and Security projects. {{agent}} is not required for application telemetry, you can just point your EDOT SDK or any OTLP-compatible exporter directly at the managed endpoint.
+The {{motlp}} is GA for {{serverless-full}} {{es}}, Observability, and Security projects. {{agent}} is not required for application telemetry, you can point your EDOT SDK or any OTLP-compatible exporter directly at the managed endpoint.
 
 For infrastructure telemetry (host metrics, logs, {{k8s}}), run {{agent}} on your hosts or cluster and configure it to export data to the {{motlp}} using the OTLP exporter.
 
