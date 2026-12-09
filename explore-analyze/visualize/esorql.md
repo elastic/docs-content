@@ -202,7 +202,7 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
 
     To mark a single moment instead, such as a deployment, leave **Apply as range** off and set **Annotation date**.
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **With an {{esql}} query**: Let your data decide where annotations appear, for example one annotation for each error event. Each annotation has its own query, and each row of the results becomes an annotation on the chart.
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **With an {{esql}} query**: Let your data decide where annotations appear, for example on each day when server errors exceed a threshold. Each annotation has its own query, and each row of the results becomes an annotation on the chart.
 
     1. Select {icon}`plus` **Add layer** → **Annotations**. {{kib}} creates an annotation immediately.
     2. Select the annotation to open its settings.
