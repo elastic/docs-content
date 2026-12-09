@@ -185,7 +185,7 @@ Annotations mark an event or a period on a time chart, such as a deployment or a
 
 On {{esql}} visualizations, you can place an annotation in the following ways:
 
-- **By date**: Mark a moment or a period that you choose, such as a deployment or an outage.
+- **With a static date**: Mark a moment or a period that you choose, such as a deployment or an outage.
 
     In the chart example that compares server and client errors of the previous section, the client errors spike on one day. To mark the outage behind that spike:
 
@@ -201,7 +201,7 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
 
     To mark a single moment instead, such as a deployment, leave **Apply as range** off and set **Annotation date**.
 
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **From an {{esql}} query**: Let your data decide where annotations appear, for example one annotation for each error event.
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **With an {{esql}} query**: Let your data decide where annotations appear, for example one annotation for each error event.
 
     1. Select {icon}`plus` **Add layer** → **Annotations**. {{kib}} creates an annotation immediately.
     2. For **Placement type**, select **ES|QL**.
