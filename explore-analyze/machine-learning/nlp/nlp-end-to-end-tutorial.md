@@ -9,7 +9,6 @@ applies_to:
     elasticsearch: ga
     observability: ga
     security: ga
-    vectordb: unavailable
 products:
   - id: elasticsearch
 ---

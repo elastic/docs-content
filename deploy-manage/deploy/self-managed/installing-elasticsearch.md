@@ -26,6 +26,12 @@ This section includes information on how to set up {{es}} and get it running, in
 
 To quickly set up {{es}} and {{kib}} in Docker for local development or testing, jump to [](/deploy-manage/deploy/self-managed/local-development-installation-quickstart.md).
 
+::::{admonition} Looking for something else?
+This section describes how to download and install the {{es}} software on infrastructure that you manage.
+
+For documentation about using {{es}} after you install it, go to the [{{es}} documentation hub](/products/elasticsearch.md).
+::::
+
 :::{include} /deploy-manage/deploy/_snippets/deploy-options.md
 :::
 
