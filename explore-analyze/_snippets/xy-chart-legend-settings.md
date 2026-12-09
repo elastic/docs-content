@@ -37,7 +37,9 @@ For legends positioned outside the chart on the left or right, use **Width** to 
     - **Std deviation**: Standard deviation of all values
     - **Current or last value**: Value of the data point under the pointer, or the last value when the pointer isn't over a data point
 
-    All statistics use the aggregated data points shown for the selected time range, not the original documents from {{es}}. After you select a statistic that uses the **Grid** layout, you can add a **Series header** above the legend entries.
+    Statistics are calculated from the data points plotted in the chart for the selected time range, not from the original documents in {{es}}. If **Hide zero values** is on for a `Count`, `Unique count`, or `Sum` function, the chart treats zero values as empty and the statistics skip them. As a result, **Average** and **Count** differ from what you get when zeros are included. To include zeros in the statistics, turn off **Hide zero values** for that function.
+
+    After you select a statistic that uses the **Grid** layout, you can add a **Series header** above the legend entries.
 
 
 **Label truncation**
