@@ -228,7 +228,7 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
         - If a column that you selected is missing from the results or has the wrong type, the chart fails with an error that names the annotation and the column.
         - By default, the query ignores the dashboard filters and the query from the search bar. To apply them, select the {icon}`gear` **Settings** icon on the layer header, then turn on **Use global filters**. The dashboard time range always applies.
 
-    To customize an annotation that comes from a query, use the following settings:
+    You can customize annotations that come from a query using the following settings:
 
     - **Time range** and **End date field**: Mark periods instead of moments. Turn on **Time range**, then select the column that holds the end date. {{kib}} applies the chart time range to the `@timestamp` field of the index that the query reads. A period that started before the chart time range isn't shown.
     - **Text decoration**: Show a value from your results as the label. Select **Field**, then select the column. For the example query, select `server_errors` to show the number of errors. For a period, use **Label field** instead.
