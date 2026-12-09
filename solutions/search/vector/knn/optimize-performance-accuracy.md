@@ -126,12 +126,11 @@ Unless you set `index_options.type`, {{es}} quantizes `float` and `bfloat16` fie
 :::{applies-item} { "stack": "ga 9.4+", "serverless": "ga" }
 `bbq_disk` when available under the current license. On {{stack}}, this requires an [Enterprise subscription]({{subscriptions}}). For fewer than 384 dimensions, that default uses 4-bit quantization (`bits: 4`).
 :::
-
-:::{applies-item} stack: ga 9.0
-`int8_hnsw`
-:::
 :::{applies-item} stack: ga 9.1-9.3
 `bbq_hnsw` for 384 or more dimensions, otherwise `int8_hnsw`
+:::
+:::{applies-item} stack: ga 9.0
+`int8_hnsw`
 :::
 ::::
 
