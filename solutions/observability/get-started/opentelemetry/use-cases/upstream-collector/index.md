@@ -53,7 +53,7 @@ The [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) is an altern
 You’ll need:
 
 * A running [self-managed](/deploy-manage/deploy/self-managed.md) {{es}} cluster
-* The {{agent}} installed on the gateway host, where it runs configured as an OTel Collector.
+* The {{agent}} installed on the gateway host and configured as an OTel Collector.
 * An existing OpenTelemetry Collector installed on your agent hosts. This guide uses [`otelcol-contrib`](https://opentelemetry.io/docs/collector/installation/).
 * Network connectivity from your Collector hosts to the {{edot}} gateway host on port 4317
 
