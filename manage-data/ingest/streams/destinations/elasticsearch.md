@@ -19,7 +19,7 @@ A Local Elasticsearch destination writes data from a stream to the {{serverless-
 
 To create a Local Elasticsearch destination, you need the **Admin** role, because Streams creates the destination's API key as you. Refer to [Privileges and API keys](../security.md#streams-security-local).
 
-You create the destination on the Streams Map, and it exists as soon as you save the dialog:
+You create the destination on the Streams Map:
 
 1. Find **Streams** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Map** tab.
 1. Select **Destination** in the toolbar at the bottom of the Map.

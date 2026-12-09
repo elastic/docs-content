@@ -38,7 +38,7 @@ These limitations affect whether, and how many times, a record reaches its desti
 
 ## Monitoring [streams-limitations-monitoring]
 
-The Streams Map tells you whether data flows, but not much more. For the details and the reasons, refer to [What isn't reported](monitor-streams.md#streams-monitor-not-reported).
+The Streams Map shows whether data flows, not why. For the details, refer to [What isn't reported](monitor-streams.md#streams-monitor-not-reported).
 
 * Statistics are limited to a rate per node and, on pipeline and destination nodes, an average duration.
 * Only a destination's authentication and authorization failures are reported. Records a processor dropped, records that matched no routing rule, requests a source refused, and other destination rejections aren't counted.

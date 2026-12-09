@@ -39,7 +39,7 @@ The check runs only when you create the destination. A key that expires or a dep
 
 ## Create the destination [streams-remote-es-create]
 
-You create the destination on the Streams Map, and it exists as soon as you save the dialog:
+You create the destination on the Streams Map:
 
 1. Find **Streams** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Map** tab.
 1. Select **Destination** in the toolbar at the bottom of the Map.
