@@ -339,7 +339,7 @@ The response lists each backing index and the time range it accepts.
 ::::
 ::::{step} Turn off past index creation
 
-If you don't want the [past index creation](/manage-data/data-store/data-streams/time-bound-tsds.md#tsds-past-index-creation) feature enabled for all of the data streams in your cluster, turn it off:
+If you don't want the [past index creation](/manage-data/data-store/data-streams/time-bound-tsds.md#tsds-past-index-creation) feature enabled for all the data streams in your cluster, turn it off:
 
 ```console
 PUT _cluster/settings
