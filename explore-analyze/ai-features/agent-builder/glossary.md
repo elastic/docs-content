@@ -141,13 +141,15 @@ Custom tool
 
 $$$customize-accordion$$$
 Customize accordion {applies_to}`stack: ga 9.4+`
-:   The expandable section in the standalone-mode left sidebar that groups the agent-scoped configuration pages: Overview, Skills, Plugins, and Tools. See [](standalone-and-flyout-modes.md#sidebar-mode).
+    {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` **Connectors** is available in this section.
 
 ## D
 
 $$$default-agent$$$
 Default agent {applies_to}`stack: ga 9.4+`
 :   The Elastic AI Agent, which is automatically created in each {{kib}} space and acts as the starting agent for new conversations. See [](builtin-agents-reference.md#elastic-ai-agent).
+
+    {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Not the same as the [](#space-default-agent).
 
 $$$default-model$$$
 Default model
@@ -309,7 +311,7 @@ Skill {applies_to}`stack: ga 9.4+`
 
 $$$skill-library$$$
 Skill library {applies_to}`stack: ga 9.4+`
-:   The deployment-wide collection of custom skills. Any custom agent can pull skills from the library. Built-in skills appear alongside them as read-only entries. See [](custom-skills.md#create-a-custom-skill).
+:   The deployment-wide collection of custom skills. Any custom agent can pull skills from the library. Most built-in skills appear alongside them as read-only entries. See [](custom-skills.md#create-a-custom-skill).
 
 $$$slash-command$$$
 Slash command {applies_to}`stack: ga 9.4+`
@@ -322,6 +324,10 @@ Solution view
 $$$space$$$
 Space
 :   A {{kib}} space. Custom agents and custom tools are _space-aware_: they exist only in the space where they were created. The Elastic AI Agent is also space-aware. See [](/deploy-manage/manage-spaces.md) and [](permissions.md#space-scope).
+
+$$$space-default-agent$$$
+Space default agent {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+:   The only agent that users without the privilege to create and edit agents can use in the {{agent-builder}} UI for a {{kib}} space. Users with the privilege set it. See [](agent-builder-agents.md#space-default-agent).
 
 $$$standalone-mode$$$
 Standalone mode

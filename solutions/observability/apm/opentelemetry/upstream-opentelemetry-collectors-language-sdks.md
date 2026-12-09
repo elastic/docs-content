@@ -33,6 +33,55 @@ The OTel Collector runs embedded inside {{agent}}, sharing a single `elastic-age
 Connect your OpenTelemetry Collector instances to Elastic {{observability}} or {{obs-serverless}} using the OTLP exporter:
 
 ::::{applies-switch}
+:::{applies-item} serverless:
+
+```yaml
+receivers:   <1>
+  # ...
+  otlp:
+
+processors:   <2>
+  # ...
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 2000
+
+exporters:
+  logging:
+    loglevel: warn   <3>
+  otlp/elastic:   <4>
+    # Elastic endpoint without the "https://" prefix
+    endpoint: "${ELASTIC_OTLP_ENDPOINT}" <5> <7>
+    headers:
+      # Elastic API key
+      Authorization: "ApiKey ${ELASTIC_API_KEY}" <6> <7>
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [..., memory_limiter]
+      exporters: [logging, otlp/elastic]
+    metrics:
+      receivers: [otlp]
+      processors: [..., memory_limiter]
+      exporters: [logging, otlp/elastic]
+    logs:   <8>
+      receivers: [otlp]
+      processors: [..., memory_limiter]
+      exporters: [logging, otlp/elastic]
+```
+
+1. The receivers, like the [OTLP receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver/otlpreceiver), that forward data emitted by OpenTelemetry SDKs, or the [host metrics receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/hostmetricsreceiver).
+2. Use the [memory limiter processor](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md) to prevent out-of-memory failures. For more information, refer to [recommended processors](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/README.md#recommended-processors).
+3. The [logging exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/loggingexporter) is helpful for troubleshooting and supports various logging levels, like `debug`, `info`, `warn`, and `error`.
+4. {{obs-serverless}} endpoint configuration. Elastic supports a ProtoBuf payload via both the OTLP protocol over gRPC transport [(OTLP/gRPC)](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/protocol/otlp.md#otlpgrpc) and the OTLP protocol over HTTP transport [(OTLP/HTTP)](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/protocol/otlp.md#otlphttp). To learn more about these exporters, refer to the OpenTelemetry Collector documentation: [OTLP/HTTP Exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter) or [OTLP/gRPC exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlpexporter).
+5. URL of the [Managed OTLP endpoint](/reference/managed-inputs/managed-otlp-endpoint.md). Find your endpoint URL in the {{serverless-full}} project settings.
+6. Credential for Elastic API key authorization (`Authorization: "ApiKey an_api_key"`).
+7. Environment-specific configuration parameters can be conveniently passed in as environment variables documented in the [OpenTelemetry Collector environment variables reference](https://opentelemetry.io/docs/collector/configuration/#configuration-environment-variables) (for example, `ELASTIC_OTLP_ENDPOINT` and `ELASTIC_API_KEY`).
+8. To send OpenTelemetry logs to your project, declare a `logs` pipeline. {applies_to}`serverless: preview`
+
+:::
 
 :::{applies-item} stack:
 
@@ -81,63 +130,12 @@ service:
 2. Use the [memory limiter processor](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md) to prevent out-of-memory failures. For more information, refer to [recommended processors](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/README.md#recommended-processors).
 3. The [debug exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/debugexporter) is helpful for troubleshooting, and supports configurable verbosity levels: `basic` (default), `normal`, and `detailed`.
 4. Elastic endpoint configuration. Elastic supports a ProtoBuf payload via both the OTLP protocol over gRPC transport [(OTLP/gRPC)](https://opentelemetry.io/docs/specs/otlp/#otlpgrpc) and the OTLP protocol over HTTP transport [(OTLP/HTTP)](https://opentelemetry.io/docs/specs/otlp/#otlphttp). To learn more about these exporters, refer to the OpenTelemetry Collector documentation: [OTLP/HTTP Exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter) or [OTLP/gRPC exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlpexporter). When adding an endpoint to an existing configuration an optional name component can be added, like `otlp/elastic`, to distinguish endpoints as described in the [OpenTelemetry Collector Configuration Basics](https://opentelemetry.io/docs/collector/configuration/#basics).
-5. Hostname and port of the Elastic endpoint. For self-managed, {{ece}}, and {{eck}} deployments, use the address of your [{{agent}} configured as a gateway](elastic-agent://reference/edot-collector/modes.md) (for example, `edot-collector:4317` for gRPC or `edot-collector:4318` for HTTP). For {{ech}}, use the [Managed OTLP endpoint](opentelemetry://reference/motlp/index.md).
+5. Hostname and port of the Elastic endpoint. For self-managed, {{ece}}, and {{eck}} deployments, use the address of your [{{agent}} configured as a gateway](elastic-agent://reference/edot-collector/modes.md) (for example, `edot-collector:4317` for gRPC or `edot-collector:4318` for HTTP). For {{ech}}, use the [Managed OTLP endpoint](/reference/managed-inputs/managed-otlp-endpoint.md).
 6. Credential for Elastic [secret token authorization](/solutions/observability/apm/secret-token.md) (`Authorization: "Bearer a_secret_token"`) or [API key authorization](/solutions/observability/apm/api-keys.md) (`Authorization: "ApiKey an_api_key"`).
 7. Environment-specific configuration parameters can be conveniently passed in as environment variables documented in the [OpenTelemetry Collector environment variables reference](https://opentelemetry.io/docs/collector/configuration/#environment-variables) (for example, `ELASTIC_OTLP_ENDPOINT` and `ELASTIC_SECRET_TOKEN`).
 8. To send OpenTelemetry logs to {{stack}} version 8.0+, declare a `logs` pipeline. {applies_to}`stack: preview`
 
 :::
-
-:::{applies-item} serverless:
-
-```yaml
-receivers:   <1>
-  # ...
-  otlp:
-
-processors:   <2>
-  # ...
-  memory_limiter:
-    check_interval: 1s
-    limit_mib: 2000
-
-exporters:
-  logging:
-    loglevel: warn   <3>
-  otlp/elastic:   <4>
-    # Elastic endpoint without the "https://" prefix
-    endpoint: "${ELASTIC_OTLP_ENDPOINT}" <5> <7>
-    headers:
-      # Elastic API key
-      Authorization: "ApiKey ${ELASTIC_API_KEY}" <6> <7>
-
-service:
-  pipelines:
-    traces:
-      receivers: [otlp]
-      processors: [..., memory_limiter]
-      exporters: [logging, otlp/elastic]
-    metrics:
-      receivers: [otlp]
-      processors: [..., memory_limiter]
-      exporters: [logging, otlp/elastic]
-    logs:   <8>
-      receivers: [otlp]
-      processors: [..., memory_limiter]
-      exporters: [logging, otlp/elastic]
-```
-
-1. The receivers, like the [OTLP receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver/otlpreceiver), that forward data emitted by OpenTelemetry SDKs, or the [host metrics receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/hostmetricsreceiver).
-2. Use the [memory limiter processor](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md) to prevent out-of-memory failures. For more information, refer to [recommended processors](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/README.md#recommended-processors).
-3. The [logging exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/loggingexporter) is helpful for troubleshooting and supports various logging levels, like `debug`, `info`, `warn`, and `error`.
-4. {{obs-serverless}} endpoint configuration. Elastic supports a ProtoBuf payload via both the OTLP protocol over gRPC transport [(OTLP/gRPC)](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/protocol/otlp.md#otlpgrpc) and the OTLP protocol over HTTP transport [(OTLP/HTTP)](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/protocol/otlp.md#otlphttp). To learn more about these exporters, refer to the OpenTelemetry Collector documentation: [OTLP/HTTP Exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter) or [OTLP/gRPC exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlpexporter).
-5. URL of the [Managed OTLP endpoint](opentelemetry://reference/motlp/index.md). Find your endpoint URL in the {{serverless-full}} project settings.
-6. Credential for Elastic API key authorization (`Authorization: "ApiKey an_api_key"`).
-7. Environment-specific configuration parameters can be conveniently passed in as environment variables documented in the [OpenTelemetry Collector environment variables reference](https://opentelemetry.io/docs/collector/configuration/#configuration-environment-variables) (for example, `ELASTIC_OTLP_ENDPOINT` and `ELASTIC_API_KEY`).
-8. To send OpenTelemetry logs to your project, declare a `logs` pipeline. {applies_to}`serverless: preview`
-
-:::
-
 ::::
 
 You’re now ready to export traces and metrics from your services and applications.
@@ -157,6 +155,44 @@ To export traces and metrics to Elastic, instrument your services and applicatio
 Define environment variables to configure the OpenTelemetry agent or SDK and enable communication with Elastic. For example, if you are instrumenting a Java app, define the following environment variables:
 
 ::::{applies-switch}
+:::{applies-item} serverless:
+
+```bash
+export OTEL_RESOURCE_ATTRIBUTES=service.name=checkoutService,service.version=1.1,deployment.environment=production
+export OTEL_EXPORTER_OTLP_ENDPOINT=https://your-motlp-endpoint:443
+export OTEL_EXPORTER_OTLP_HEADERS="Authorization=ApiKey an_api_key"
+export OTEL_METRICS_EXPORTER="otlp" \
+export OTEL_LOGS_EXPORTER="otlp" \   <1>
+java -javaagent:/path/to/opentelemetry-javaagent-all.jar \
+     -classpath lib/*:classes/ \
+     com.mycompany.checkout.CheckoutServiceServer
+```
+
+1. The OpenTelemetry logs intake through Elastic is in technical preview. {applies_to}`serverless: preview`
+
+`OTEL_RESOURCE_ATTRIBUTES`
+:   Fields that describe the service and the environment that the service runs in. Refer to [attributes](/solutions/observability/apm/opentelemetry/attributes.md) for more information.
+
+`OTEL_EXPORTER_OTLP_ENDPOINT`
+:   Elastic endpoint URL. The URL of the [Managed OTLP endpoint](/reference/managed-inputs/managed-otlp-endpoint.md).
+
+`OTEL_EXPORTER_OTLP_HEADERS`
+:   Authorization header that includes the Elastic API key: `"Authorization=ApiKey an_api_key"`. Note the required space between `ApiKey` and `an_api_key`.
+
+    For information on how to format an API key, refer to [API keys](/solutions/observability/apm/api-keys.md).
+
+    ::::{note}
+    If you are using a version of the Python OpenTelemetry agent *earlier than* 1.27.0, the content of the header *must* be URL-encoded. You can use the Python standard library’s `urllib.parse.quote` function to encode the content of the header.
+
+    ::::
+
+`OTEL_METRICS_EXPORTER`
+:   Metrics exporter to use. Refer to [exporter selection](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/#exporter-selection) for more information.
+
+`OTEL_LOGS_EXPORTER`
+:   Logs exporter to use. Refer to [exporter selection](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/#exporter-selection) for more information.
+
+:::
 
 :::{applies-item} stack:
 
@@ -177,7 +213,7 @@ java -javaagent:/path/to/opentelemetry-javaagent-all.jar \
 :   Fields that describe the service and the environment that the service runs in. Refer to [attributes](/solutions/observability/apm/opentelemetry/attributes.md) for more information.
 
 `OTEL_EXPORTER_OTLP_ENDPOINT`
-:   Elastic endpoint URL. For self-managed, {{ece}}, and {{eck}} deployments, use the address of your {{agent}} configured as a gateway or {{apm-server}} OTLP endpoint. For {{ech}}, use the [Managed OTLP endpoint](opentelemetry://reference/motlp/index.md).
+:   Elastic endpoint URL. For self-managed, {{ece}}, and {{eck}} deployments, use the address of your {{agent}} configured as a gateway or {{apm-server}} OTLP endpoint. For {{ech}}, use the [Managed OTLP endpoint](/reference/managed-inputs/managed-otlp-endpoint.md).
 
 `OTEL_EXPORTER_OTLP_HEADERS`
 :   Authorization header that includes the Elastic secret token or API key: `"Authorization=Bearer a_secret_token"` or `"Authorization=ApiKey an_api_key"`.
@@ -197,46 +233,6 @@ java -javaagent:/path/to/opentelemetry-javaagent-all.jar \
 :   Logs exporter to use. Refer to [exporter selection](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/#exporter-selection) for more information.
 
 :::
-
-:::{applies-item} serverless:
-
-```bash
-export OTEL_RESOURCE_ATTRIBUTES=service.name=checkoutService,service.version=1.1,deployment.environment=production
-export OTEL_EXPORTER_OTLP_ENDPOINT=https://your-motlp-endpoint:443
-export OTEL_EXPORTER_OTLP_HEADERS="Authorization=ApiKey an_api_key"
-export OTEL_METRICS_EXPORTER="otlp" \
-export OTEL_LOGS_EXPORTER="otlp" \   <1>
-java -javaagent:/path/to/opentelemetry-javaagent-all.jar \
-     -classpath lib/*:classes/ \
-     com.mycompany.checkout.CheckoutServiceServer
-```
-
-1. The OpenTelemetry logs intake through Elastic is in technical preview. {applies_to}`serverless: preview`
-
-`OTEL_RESOURCE_ATTRIBUTES`
-:   Fields that describe the service and the environment that the service runs in. Refer to [attributes](/solutions/observability/apm/opentelemetry/attributes.md) for more information.
-
-`OTEL_EXPORTER_OTLP_ENDPOINT`
-:   Elastic endpoint URL. The URL of the [Managed OTLP endpoint](opentelemetry://reference/motlp/index.md).
-
-`OTEL_EXPORTER_OTLP_HEADERS`
-:   Authorization header that includes the Elastic API key: `"Authorization=ApiKey an_api_key"`. Note the required space between `ApiKey` and `an_api_key`.
-
-    For information on how to format an API key, refer to [API keys](/solutions/observability/apm/api-keys.md).
-
-    ::::{note}
-    If you are using a version of the Python OpenTelemetry agent *earlier than* 1.27.0, the content of the header *must* be URL-encoded. You can use the Python standard library’s `urllib.parse.quote` function to encode the content of the header.
-
-    ::::
-
-`OTEL_METRICS_EXPORTER`
-:   Metrics exporter to use. Refer to [exporter selection](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/#exporter-selection) for more information.
-
-`OTEL_LOGS_EXPORTER`
-:   Logs exporter to use. Refer to [exporter selection](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/#exporter-selection) for more information.
-
-:::
-
 ::::
 
 You are now ready to collect traces and [metrics](/solutions/observability/apm/opentelemetry/collect-metrics.md), and then [verify](/solutions/observability/apm/opentelemetry/collect-metrics.md#apm-open-telemetry-verify-metrics) and [visualize](/solutions/observability/apm/opentelemetry/collect-metrics.md#apm-open-telemetry-visualize) them.
@@ -248,7 +244,7 @@ stack: ga
 ```
 
 :::{note}
-For new users, Elastic recommends sending OpenTelemetry data to [{{agent}}](elastic-agent://reference/edot-collector/index.md) or [Managed OTLP endpoint](opentelemetry://reference/motlp.md) instead of to the {{apm-server}}.
+For new users, Elastic recommends sending OpenTelemetry data to [{{agent}}](elastic-agent://reference/edot-collector/index.md) or [Managed OTLP endpoint](/reference/managed-inputs/managed-otlp-endpoint.md) instead of to the {{apm-server}}.
 :::
 
 {{apm-server}} supports both the [OTLP/gRPC](https://opentelemetry.io/docs/specs/otlp/#otlpgrpc) and [OTLP/HTTP](https://opentelemetry.io/docs/specs/otlp/#otlphttp) protocol on the same port as Elastic {{apm-agent}} requests. For ease of setup, use OTLP/HTTP when proxying or load balancing requests to Elastic.

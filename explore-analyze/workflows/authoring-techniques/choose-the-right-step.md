@@ -46,7 +46,7 @@ For an alphabetical catalog of every step type, refer to the [Step type index](/
 | Close the case | [`cases.closeCase`](/explore-analyze/workflows/steps/cases.md#cases-closecase) |
 | Assign or unassign | [`cases.assignCase`](/explore-analyze/workflows/steps/cases.md#cases-assigncase), [`cases.unassignCase`](/explore-analyze/workflows/steps/cases.md#cases-unassigncase) |
 
-The `kibana.*` case steps (`kibana.createCase`, `kibana.getCase`, `kibana.updateCase`, `kibana.addCaseComment`) are deprecated. Use the `cases.*` replacements. Refer to [Migrate workflows from 9.3 to 9.4](/explore-analyze/workflows/authoring-techniques/migrate-from-9-3.md).
+The `kibana.*` case steps (`kibana.createCase`, `kibana.getCase`, `kibana.updateCase`, `kibana.addCaseComment`, and their `*DefaultSpace` aliases) are deprecated. Use the `cases.*` replacements. Refer to [Migrate workflows from 9.3 to 9.4](/explore-analyze/workflows/authoring-techniques/migrate-from-9-3.md).
 
 ### Manage detection alerts [workflows-choose-alerts]
 
@@ -59,7 +59,7 @@ The `kibana.*` case steps (`kibana.createCase`, `kibana.getCase`, `kibana.update
 
 | Intent | Step |
 |---|---|
-| There's a dedicated {{kib}} connector (Slack, Jira, PagerDuty, and so on) | The connector's named step, for example [`slack.postMessage`](/explore-analyze/workflows/steps/external-systems-apps.md). |
+| There's a dedicated {{kib}} connector (Slack, Jira, PagerDuty, and so on) | The connector's named step, for example [`slack`](/explore-analyze/workflows/steps/external-systems-apps.md). |
 | No dedicated connector, credentials matter | [`http`](/explore-analyze/workflows/steps/external-systems-apps.md) with a configured HTTP connector for secrets storage. |
 | No dedicated connector, quick one-off | [`http`](/explore-analyze/workflows/steps/external-systems-apps.md) without a `connector-id`. |
 

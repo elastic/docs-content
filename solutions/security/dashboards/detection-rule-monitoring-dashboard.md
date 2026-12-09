@@ -23,7 +23,7 @@ The Detection rule monitoring dashboard provides visualizations to help you moni
 ::::{admonition} Requirements
 To access this dashboard and its data, you must have:
 
-* At least `Read` [{{kib}} privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-role-management.md) for both the **Analytics > Dashboard** and **Security > Security** {{kib}} features.
+* At least `Read` [{{kib}} privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-role-management.md) for both the **Analytics** → **Dashboard** and **Security** → **Security** {{kib}} features.
 * At least `read` [index privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-role-management.md#adding_index_privileges) for the `.kibana-event-log-*` index.
 
 ::::
@@ -59,8 +59,7 @@ Open a panel’s options menu (![Options menu](/solutions/images/security-three-
 * **Maximize panel**: Expand the panel.
 * **Download as CSV**: Download the panel’s data in a CSV file.
 * **Copy to dashboard**: Copy the panel to an existing or new dashboard.
-* **Add to existing case**: Add the panel to an existing case.
-* **Add to new case**: Create a new case and add the panel to it.
+* **Add to case** (or, depending on your version, **Add to new case** and **Add to existing case**): Add the panel to an existing case, or create a new case and add the panel to it.
 * **Create anomaly detection job**: Create a {{ml}} anomaly detection job using the panel’s data.
 
 
