@@ -29,18 +29,39 @@ To try the Streams Map, start with [Build your first stream](get-started/build-y
 
 ## What you can do with Streams [streams-what-you-can-do]
 
-Before data reaches {{es}}, use the Streams Map to:
+Each side of Streams serves a different purpose, depending on when you want to act on your data.
+
+### Streams Map: Ingest, process, and route data before it reaches {{es}} [streams-map-before-elasticsearch]
+
+```{applies_to}
+serverless: preview
+```
+
+Point your shippers at a source and build the path to a destination on the Streams Map. Use it to:
 
 * Drop or reshape data before it's indexed, so you store only what you need.
 * Keep the complete record in storage you control, such as Amazon S3, and index only a subset in {{es}}.
 * Configure processing and routing once, in Streams, instead of in each shipper.
 * See every source, pipeline, router, and destination in one place, and change them there.
 
-After data reaches {{es}}, use classic streams to:
+The processing and routing run in OpenTelemetry Collectors that Elastic operates, so there's nothing for you to install or scale. [How Streams works](get-started/how-streams-work.md) explains the model behind it.
+
+### Classic streams: Manage data streams in {{es}} [streams-classic]
+
+```{applies_to}
+serverless:
+  observability: ga
+  security: ga
+stack: preview =9.1, ga 9.2+
+```
+
+Manage the data streams that already exist in {{es}}. Use classic streams to:
 
 * Parse and process the data of an existing data stream with an ingest pipeline.
 * Set how long each data stream keeps its data.
 * Check the quality of the data and find what failed to index.
+
+For the full set of pages, refer to the [classic streams documentation](/solutions/observability/streams/streams.md).
 
 ## Availability [streams-availability]
 
@@ -53,25 +74,6 @@ Where you can use each side depends on your project or deployment type:
 | {{serverless-short}} {{es}} Vector Database projects | Not available | Not available |
 | {{ech}} deployments | Not available | Available |
 | Self-managed, {{ece}}, {{eck}} deployments | Not available | Available |
-
-## Streams Map: Ingest, process, and route data before it reaches {{es}} [streams-map-before-elasticsearch]
-
-```{applies_to}
-serverless: preview
-```
-
-You build the path from source to destination on the Streams Map, and the processing and routing run in OpenTelemetry Collectors that Elastic operates, so there's nothing for you to install or scale. To begin, follow [Build your first stream](get-started/build-your-first-stream.md). [How Streams works](get-started/how-streams-work.md) explains the model behind it.
-
-## Classic streams: Manage data streams in {{es}} [streams-classic]
-
-```{applies_to}
-serverless:
-  observability: ga
-  security: ga
-stack: preview =9.1, ga 9.2+
-```
-
-For the full classic streams documentation, refer to [Streams](/solutions/observability/streams/streams.md).
 
 ## Streams Map and classic streams compared [streams-map-and-classic]
 

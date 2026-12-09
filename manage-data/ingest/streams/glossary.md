@@ -22,7 +22,7 @@ These terms appear throughout the Streams documentation. For how they fit togeth
 :   A move rule without a condition, always the last rule of its router. It receives every record that no rule above it matched. To learn more, refer to [Route data](route-data.md).
 
 **Classic stream**
-:   An existing {{es}} data stream that you manage in Streams: processing that runs as an {{es}} ingest pipeline, retention, schema, and data quality. Classic streams work on data after it reaches {{es}}. To learn more, refer to [Streams](/solutions/observability/streams/streams.md).
+:   An existing {{es}} data stream that you manage in Streams: processing that runs as an {{es}} ingest pipeline, retention, schema, and data quality. Classic streams work on data after it reaches {{es}}. To learn more, refer to the [classic streams documentation](/solutions/observability/streams/streams.md).
 
 **Condition**
 :   A boolean expression in the OpenTelemetry Transformation Language (OTTL) that a routing rule or a processor evaluates against each record. To learn more, refer to [Fields and conditions](fields-and-conditions.md#streams-fields-conditions).
