@@ -1,8 +1,9 @@
 ---
-description: Change how Kibana displays the fields of a data view. Set a custom label and select a field formatter for string, date, geographic point, or numeric fields.
+type: how-to
+description: Change how Kibana displays data view fields. Set a custom label and a formatter for string, number, date, geographic point, IP address, or boolean fields.
 applies_to:
-  stack: ga
   serverless: ga
+  stack: ga
 products:
   - id: kibana
 ---
@@ -11,73 +12,141 @@ products:
 
 {{kib}} uses the same field types as {{es}}. Some {{es}} field types are unsupported in {{kib}}. To customize how {{kib}} displays data view fields, use the formatting options.
 
+## Before you begin [format-fields-prereqs]
+
+You need a role with the **Data View Management** {{kib}} privilege and the `view_index_metadata` {{es}} privilege. Refer to [Defining roles](/deploy-manage/users-roles/cluster-or-deployment-auth/defining-roles.md).
+
+## Format a field [format-a-field]
+
 1. Go to the **Data Views** management page using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Select the data view that contains the field you want to change.
-3. Find the field, then open the edit options (![Data field edit icon](/explore-analyze/images/kibana-edit_icon.png "")).
+3. Find the field, then select {icon}`pencil` **Edit**.
 4. Select **Set custom label**, then enter a **Custom label** for the field.
 5. Select **Set format**, then select the **Format** for the field.
+6. Select **Save**.
 
-::::{note}
-For numeric fields, the default field formatters are based on the `meta.unit` field. The unit is associated with a [time unit](elasticsearch://reference/elasticsearch/rest-apis/api-conventions.md#time-units), percent, or byte. The convention for percents is to use value 1 to mean 100%.
-::::
+The formats you can select depend on the type of the field. Most formats add options when you select them. Before you save, use the **Samples** table in the editor to check how sample values display with your choices. After you save, open the data view in **Discover** to see the field with its new format.
 
 ## String field formatters [string-field-formatters]
 
-String fields support the [**String**](#string-transformations) and [`Url`](#url-field-formatter) formatters.
+String fields support the [**Boolean**](#field-formatters-boolean), [**Color / Badge**](#color-badge-field-formatter), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), [**Truncated string**](#truncated-string-field-formatter), and [`Url`](#url-field-formatter) formatters.
+
+### Truncated string [truncated-string-field-formatter]
+
+The **Truncated string** formatter keeps long text short. In **Field length**, enter the number of characters to keep. {{kib}} cuts longer text to that length and adds `...` at the end. Text that is at most three characters over the length stays whole. For example, with a **Field length** of `10`, `The quick brown fox` displays as `The quick ...`.
+
+If you leave **Field length** empty, {{kib}} doesn't shorten the text.
 
 ## Date field formatters [field-formatters-date]
 
-Date fields support the **Date**, [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
+Date fields support the **Date**, [**Date nanos**](#date-nanos-field-formatter), [**Relative date**](#relative-date-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
 
-The **Date** formatter lets you choose the display format of date stamps using the [moment.js](https://momentjs.com/) standard format definitions.
+The **Date** formatter changes how dates display. In **Moment.js format pattern**, enter a pattern that uses the [moment.js](https://momentjs.com/) standard format definitions. If you leave the field empty, {{kib}} uses the default pattern shown in the field label. For example, with the pattern `MMM D, YYYY`, a stored value of `2026-11-04T12:00:00Z` displays as `Nov 4, 2026` in a UTC time zone.
+
+### Date nanos [date-nanos-field-formatter]
+
+The **Date nanos** formatter shows dates down to the nanosecond, such as the values of `date_nanos` fields. In **Moment.js format pattern**, enter a pattern and use up to nine `S` characters for the fraction of a second. If you leave the field empty, {{kib}} uses the default pattern shown in the field label. By default, that pattern comes from the **Date with nanoseconds format** [advanced setting](kibana://reference/advanced-settings.md#datenanosformat), which is `MMM D, YYYY @ HH:mm:ss.SSSSSSSSS`.
+
+### Relative date [relative-date-field-formatter]
+
+The **Relative date** formatter shows how long ago a date was, or how far away it is, instead of the date itself. For example, a date three hours in the past displays as `3 hours ago`. This formatter has no options.
 
 ## Geographic point field formatters [field-formatters-geopoint]
 
-Geographic point fields support the [**String**](#string-transformations) formatter.
+Geographic point fields support the **Geo point** and [**String**](#string-transformations) formatters.
+
+The **Geo point** formatter shows a point in the coordinate notation you select. In **Transform**, select **string with the format: "lat,lon"**, **Well-Known Text**, **Degrees Minutes Seconds**, **Military Grid Reference System (MGRS)**, or **All formats**, which shows each notation on its own line. For example, a point at latitude 48.8584 and longitude 2.2945 displays as `48.8584,2.2945` with the first option and as `POINT (2.2945 48.8584)` with **Well-Known Text**.
+
+With **- None -**, which is the default, {{kib}} doesn't convert the point.
 
 ## Number field formatters [field-formatters-numeric]
 
-Numeric fields support the **Bytes and Bits**, **Color / Badge**, **Duration**, **Histogram**, **Number**, **Percentage**, [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
+Numeric fields support the [**Boolean**](#field-formatters-boolean), [**Bytes and Bits**](#numeric-pattern-formatters), [**Color / Badge**](#color-badge-field-formatter), [**Currency**](#currency-field-formatter), [**Duration**](#duration-field-formatter), [**Number**](#numeric-pattern-formatters), [**Percentage**](#numeric-pattern-formatters), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
 
-The **Bytes and Bits**, **Number**, and **Percentage** formatters let you choose the display formats of numbers in the field using the [Elastic numeral pattern](/explore-analyze/numeral-formatting.md) syntax that {{kib}} maintains. The decimal and thousands separators that these patterns produce follow the **Formatting locale** [advanced setting](kibana://reference/advanced-settings.md#kibana-general-settings), which is `en` by default.
+### Bytes and Bits, Number, and Percentage [numeric-pattern-formatters]
 
-The **Histogram** formatter is used only for the [histogram field type](elasticsearch://reference/elasticsearch/mapping-reference/histogram.md). When you use the **Histogram** formatter, you can apply the **Bytes and Bits**, **Number**, or **Percentage** format to aggregated data.
+These formatters change how a number looks, such as its decimal places, its thousands separators, a percent sign, or a unit like MB. In **Numeral.js format pattern**, enter a pattern that uses the [Elastic numeral pattern](/explore-analyze/numeral-formatting.md) syntax that {{kib}} maintains. If you leave the field empty, {{kib}} uses the default pattern shown in the field label. That default comes from the **Number format**, **Percent format**, or **Bytes format** [advanced setting](kibana://reference/advanced-settings.md#kibana-general-settings). The decimal and thousands separators that these patterns produce follow the **Formatting locale** advanced setting, which is `en` by default.
 
-The **Duration** field formatter displays the numeric value of a field in the following increments:
+For example:
 
-* Picoseconds
-* Nanoseconds
-* Microseconds
-* Milliseconds
-* Seconds
-* Minutes
-* Hours
-* Days
-* Weeks
-* Months
-* Years
+* **Number**: With the pattern `0,0.00`, a stored value of 1234.5 displays as 1,234.50.
+* **Percentage**: With the default pattern, a stored value of 0.256 displays as 25.6%. A stored value of 1 means 100%.
+* **Bytes and Bits**: With the default pattern, a stored value of 5150000 displays as 4.9MB. With the pattern `0.00b`, it displays as 4.91MB.
 
-You can specify these increments with up to 20 decimal places for input and output formats.
+### Currency [currency-field-formatter]
 
-The **Color / Badge** field formatter lets you specify colors with ranges of values for a number field. Values in a range show in the text and background colors you set for that range. To set it up:
+The **Currency** formatter shows a number as an amount of money, for example 1234.5 as $1,234.5. It has no options in the field editor. To change its pattern, update the **Currency format** [advanced setting](kibana://reference/advanced-settings.md#kibana-general-settings). With the default pattern, `($0,0.[00])`, negative values show in parentheses, for example ($1,234.5).
 
-* Select **Add color**, then enter a **Range** as `start:end`, such as `100:150`, and pick a text color and a background color. Both ends are included. If ranges overlap, the last matching one applies. To color another range, select **Add color** again.
-* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To control the decimal places, thousands separator, or other number format of a colored value, enter an [Elastic numeral pattern](/explore-analyze/numeral-formatting.md) in **Numeral.js format pattern (optional)**. For example, the pattern `0,0.00` formats 1234.5 as 1,234.50.
-  * Color ranges still match the original value, not the formatted one. For example, the pattern `0.00` rounds 99.999 to 100.00, but the value still doesn't match a range that starts at 100.
-  * If you leave the field empty, {{kib}} shows the value as stored.
+### Duration [duration-field-formatter]
+
+The **Duration** formatter displays a field that stores a length of time in the unit you prefer, or in plain words. For example, a value stored as 5150 milliseconds can display as `5.15` seconds or as `a few seconds`.
+
+In **Input format**, select the unit that the field stores, from picoseconds to years. The default is **Seconds**. In **Output format**, select how to display the value:
+
+* **Human-readable (approximate)**: Rounded wording, such as `a few seconds` or `2 minutes`. This is the default.
+* **Human-readable (precise)**: A number with the unit that fits the value best, such as `5.15 seconds`.
+* A single unit, from **Milliseconds** to **Years**: The value in that unit, such as `5.15` for **Seconds**.
+
+Every output format except **Human-readable (approximate)** also shows **Decimal places**, from 0 to 20, which is 2 by default. For a single unit, **Show suffix** adds the unit name after the value. **Use short suffix** and **Include space between suffix and value** change how that unit label looks, for example `5.15 seconds`, `5.15 s`, or `5.15s`. With a single unit, they take effect after you turn on **Show suffix**. **Human-readable (precise)** always shows the unit, so they apply without that step.
+
+### Default formatter from the field unit [field-formatters-meta-unit]
+
+If a numeric field has a unit in its {{es}} mapping, {{kib}} uses a matching formatter for it until you select another format. To set the unit, add `unit` to the [`meta`](elasticsearch://reference/elasticsearch/mapping-reference/mapping-field-meta.md) mapping parameter of the field, for example `"meta": { "unit": "ms" }`. The unit selects the default formatter:
+
+| Value of `unit` | Default formatter |
+|---|---|
+| `percent` | **Percentage**. Use the value 1 to mean 100%. |
+| `byte` | **Bytes and Bits** |
+| A [time unit](elasticsearch://reference/elasticsearch/rest-apis/api-conventions.md#time-units): `nanos`, `micros`, `ms`, `s`, `m`, `h`, or `d` | **Duration**, with the unit as the **Input format**, **Human-readable (precise)** output, 2 decimal places, and a short suffix |
+
+If the field has different units in the indices of the data view, {{kib}} doesn't set a default formatter.
+
+## IP address field formatters [field-formatters-ip]
+
+IP address fields support the **IP address**, [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
+
+The **IP address** formatter shows an IPv4 address that is stored as a number in dotted notation. For example, 3232235777 displays as `192.168.1.1`. Text values, such as `192.168.1.1`, display unchanged. This formatter has no options.
+
+## Boolean field formatters [field-formatters-boolean]
+
+Boolean fields support the **Boolean**, [**Color / Badge**](#color-badge-field-formatter), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
+
+The **Boolean** formatter shows `true` or `false` for values that mean yes or no. It also works for number and string fields. It shows `true` for `true`, `1`, and `yes`, and `false` for `false`, `0`, and `no`. Text values can use any letter case. {{kib}} shows other values as stored. This formatter has no options.
+
+## Histogram field formatters [field-formatters-histogram]
+
+Histogram fields support only the **Histogram** formatter. A histogram field stores a set of values and counts, and {{kib}} shows that stored value as JSON. The **Histogram** formatter applies to numbers that {{kib}} calculates from the field. In **Aggregated number format**, select **Number**, **Bytes**, or **Percentage**. To change the pattern, enter an Elastic numeral pattern in **Numeral format pattern (optional)**. For example, with **Bytes** selected and the pattern field empty, 5150000 displays as 4.9MB.
+
+## Color / Badge field formatter [color-badge-field-formatter]
+
+The **Color / Badge** formatter makes values stand out by showing them in a text color and a background color that you set. It works for number, string, and boolean fields. Values that match a rule show in that rule's colors. Other values show unchanged.
+
+To set it up, select **Add color**. Then define which values the rule matches, and pick a text color and a background color:
+
+* For number fields, enter a **Range** as `start:end`, such as `100:150`. Both ends are included.
+* For string fields, enter a **Pattern**. A pattern is a regular expression, and a value matches when any part of it matches. For example, `error` matches `error` and `fatal error`. To match the whole value, use `^` and `$`, as in `^error$`.
+* For boolean fields, select `true` or `false` in **Boolean**.
+
+If rules overlap, the last matching rule applies. To add another rule, select **Add color** again.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` For number fields, you can also control the decimal places, thousands separator, or other number format of a colored value. Enter an [Elastic numeral pattern](/explore-analyze/numeral-formatting.md) in **Numeral.js format pattern (optional)**. For example, the pattern `0,0.00` formats 1234.5 as 1,234.50. If you leave the field empty, {{kib}} shows the value as stored. Color ranges still match the original value, not the formatted one. For example, the pattern `0.00` rounds 99.999 to 100.00, but the value still doesn't match a range that starts at 100.
+
+## Static lookup field formatter [static-lookup-field-formatter]
+
+The **Static lookup** formatter replaces stored values with labels. It works for string, number, IP address, and boolean fields. For example, if a field stores the code `1`, you can show `Active` instead.
+
+To set it up, select **Add entry**. Enter the stored value in **Key** and the label to show in **Value**. For boolean fields, use `true` or `false` as the key. To label values that have no entry, enter a label in **Value for unknown key**. If you leave that field empty, {{kib}} shows the stored value.
 
 ## String transformations [string-transformations]
 
-The **String** field formatter applies a transform to any field that supports it.
+The **String** field formatter applies a transform to any field that supports it. In **Transform**, select one of the supported transformations:
 
-Supported transformations include:
-
-* **Lower Case**
-* **Upper Case**
-* **Title Case**
-* **Short Dots**: replaces the content before each `.` character with the first character of that segment. For example, `com.organizations.project.ClassName` becomes `c.o.p.ClassName`.
-* **Base64 Decode**
-* **URL Param Decode**
+* **Lower Case**: `Quick Fox` becomes `quick fox`.
+* **Upper Case**: `Quick Fox` becomes `QUICK FOX`.
+* **Title Case**: `hello world` becomes `Hello World`.
+* **Short Dots**: Replaces the content before each `.` character with the first character of that segment. For example, `com.organizations.project.ClassName` becomes `c.o.p.ClassName`.
+* **Base64 Decode**: `SGVsbG8gd29ybGQ=` becomes `Hello world`.
+* **URL Param Decode**: `hello%20world` becomes `hello world`.
 
 ## `Url` field formatter [url-field-formatter]
 
@@ -110,16 +179,24 @@ data:image/png;base64,{{value}}
 ```
 
 For example:
-![Data view editing to load base64 encoded PNG data](/explore-analyze/images/kibana-data_view_format_url_image_base64.png "")
+
+:::{image} /explore-analyze/images/kibana-data_view_format_url_image_base64.png
+:alt: Data view editing to load base64 encoded PNG data
+:screenshot:
+:::
 
 This configuration renders a PNG file in Discover as follows:
-![Sample output of PNG loading in Discover](/explore-analyze/images/kibana-discover-render_base64_image.png "")
+
+:::{image} /explore-analyze/images/kibana-discover-render_base64_image.png
+:alt: Sample output of PNG loading in Discover
+:screenshot:
+:::
 
 When the formatter type is **Audio**, the `{{value}}` template string specifies the name of an audio file at the specified URI.
 
 To pass values directly to the URL without encoding them, use the `{{rawValue}}` string.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` To insert a value into the [Rison](https://github.com/Nanonid/rison)-encoded state of a {{kib}} app URL, use the `{{risonValue}}` string in the URL template. Place it inside single quotes, for example `query:'{{risonValue}}'`. It escapes the value for Rison, then URL-encodes it, so that values containing `'` or `!` don't break the app state.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To insert a value into the [Rison](https://github.com/Nanonid/rison)-encoded state of a {{kib}} app URL, use the `{{risonValue}}` string in the URL template. Place it inside single quotes, for example `query:'{{risonValue}}'`. It escapes the value for Rison, then URL-encodes it, so that values containing `'` or `!` don't break the app state.
 
 A **Label template** specifies a text string that appears instead of the raw URL. You can use the `{{value}}` template string in label templates. You can also use the `{{url}}` template string to display the formatted URL.
 
