@@ -8,7 +8,7 @@ products:
   - id: cloud-serverless
 ---
 
-# Troubleshoot Streams
+# Troubleshoot streams
 
 This page collects the problems that come up most often while you build a stream, with the symptoms you see and the steps that resolve them. Most problems at a source come down to the URL path or the API key. Most problems after that come down to an unsaved change on the Streams Map or a destination that can't store what it's given. If an entry here doesn't resolve the problem, contact your Elastic account team with the time it happened and the project ID.
 

@@ -82,4 +82,4 @@ Because the metrics are stored as OpenTelemetry metrics, they don't have the sam
 
 * [Sources](../sources.md): Compare the source types and manage sources and their API keys.
 * [Managed Prometheus Remote Write endpoint](/reference/managed-inputs/prometheus-remote-write.md): Learn about the project's shared Prometheus endpoint, which writes straight to {{es}}.
-* [Troubleshoot Streams](../troubleshooting.md): Fix `404`, `401`, and `403` responses from a source endpoint.
+* [Troubleshoot streams](../troubleshooting.md): Fix `404`, `401`, and `403` responses from a source endpoint.

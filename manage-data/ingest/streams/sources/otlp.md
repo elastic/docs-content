@@ -88,7 +88,7 @@ curl -sS -X POST "<LOGS_ENDPOINT>" \
   -d '{"resourceLogs":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"streams-test"}}]},"scopeLogs":[{"logRecords":[{"timeUnixNano":"'"$(date +%s)"'000000000","severityText":"INFO","body":{"stringValue":"hello from Streams"}}]}]}]}'
 ```
 
-If the request returns `404`, `401`, or `403`, refer to [Troubleshoot Streams](../troubleshooting.md#streams-troubleshoot-404).
+If the request returns `404`, `401`, or `403`, refer to [Troubleshoot streams](../troubleshooting.md#streams-troubleshoot-404).
 
 ## How the data is stored [streams-otlp-source-storage]
 
@@ -101,4 +101,4 @@ Processors in a pipeline see the OTLP data model: resource attributes, scope att
 * [Sources](../sources.md): Compare the source types and manage sources and their API keys.
 * [Build your first stream](../get-started/build-your-first-stream.md): Follow an end-to-end walkthrough that sends OTLP logs to an {{es}} destination.
 * [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md): Learn about the project's shared OTLP endpoint and OTLP client configuration in detail.
-* [Troubleshoot Streams](../troubleshooting.md): Fix `404`, `401`, and `403` responses and gRPC connection failures.
+* [Troubleshoot streams](../troubleshooting.md): Fix `404`, `401`, and `403` responses and gRPC connection failures.

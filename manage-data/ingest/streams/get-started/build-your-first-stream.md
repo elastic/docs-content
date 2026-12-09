@@ -212,7 +212,7 @@ These are the three problems you're most likely to run into while following this
 * The source returns `401`. The `Authorization: ApiKey <ELASTIC_API_KEY>` header is missing, malformed, or uses a key that was deleted. Refer to [The source returns 401](../troubleshooting.md#streams-troubleshoot-401).
 * Requests succeed but nothing appears in Discover. Check that the source is connected to the destination and that you selected **Save changes**, then widen the time range. Refer to [Requests succeed but nothing appears in Discover](../troubleshooting.md#streams-troubleshoot-no-data).
 
-For `403`, gRPC, destinations that stop receiving data, and everything else, refer to [Troubleshoot Streams](../troubleshooting.md).
+For `403`, gRPC, destinations that stop receiving data, and everything else, refer to [Troubleshoot streams](../troubleshooting.md).
 
 ## Clean up [streams-first-stream-clean-up]
 

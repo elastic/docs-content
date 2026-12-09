@@ -82,4 +82,4 @@ A [Local Elasticsearch destination](../destinations/elasticsearch.md#streams-es-
 
 * [Sources](../sources.md): Compare the source types and manage sources and their API keys.
 * [Ingest data with the Managed {{es}} _bulk endpoint](/reference/managed-inputs/elasticsearch-bulk.md): Learn about the project's shared bulk endpoint, which Logstash, Beats, and standalone {{agent}} can use.
-* [Troubleshoot Streams](../troubleshooting.md): Find out what a `401` or `403` response from a source endpoint means.
+* [Troubleshoot streams](../troubleshooting.md): Find out what a `401` or `403` response from a source endpoint means.

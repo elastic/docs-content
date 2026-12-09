@@ -15,7 +15,7 @@ Ingesting, processing, and routing data before it reaches {{es}}, with sources, 
 :::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
 :::
 
-For how the building blocks fit together, refer to [How Streams works](get-started/how-streams-work.md). For problems with a stream you've already built, refer to [Troubleshoot Streams](troubleshooting.md).
+For how the building blocks fit together, refer to [How Streams works](get-started/how-streams-work.md). For problems with a stream you've already built, refer to [Troubleshoot streams](troubleshooting.md).
 
 ## Availability [streams-limitations-availability]
 
