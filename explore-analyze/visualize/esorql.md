@@ -222,7 +222,7 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
         The query returns one row for each day with more than 6 server errors. Replace `6` with the number that counts as too many for your data.
 
     5. In **Target date field**, select the column that holds the date of each annotation. For the example query, select `day`.
-    6. Verify that the annotation works as expected:
+    6. If an annotation doesn't appear or the chart shows an error, check the following:
 
         - {{kib}} skips rows that have no valid date, and rows where the end date comes before the start date.
         - If a column that you selected is missing from the results or has the wrong type, the chart fails with an error that names the annotation and the column.
@@ -230,11 +230,11 @@ On {{esql}} visualizations, you can place an annotation in the following ways:
 
     You can customize annotations that come from a query using the following settings:
 
-    - **Time range** and **End date field**: Mark periods instead of moments. Turn on **Time range**, then select the column that holds the end date. {{kib}} applies the chart time range to the `@timestamp` field of the index that the query reads. A period that started before the chart time range isn't shown.
+    - **Time range** and **End date field**: Mark periods instead of moments. Turn on **Time range**, then select the column that holds the end date. By default, {{kib}} applies the chart time range to the `@timestamp` field of the index that the query reads. If the query compares another field with the [`?_tstart` and `?_tend` parameters](../query-filter/languages/esql-kibana.md#_custom_time_parameters), {{kib}} uses that field instead. A period that started before the chart time range isn't shown.
     - **Text decoration**: Show a value from your results as the label. Select **Field**, then select the column. For the example query, select `server_errors` to show the number of errors. For a period, use **Label field** instead.
     - **Show additional fields**: Add more values from your results to the tooltip. In the **Tooltip** section, select the columns.
 
-If you're used to adding [annotations](lens.md#add-annotations) to visualizations created using the point-and-click editor, annotations on {{esql}} visualizations work differently. You can't reuse an annotation from the annotation library.
+If you're used to adding [annotations](lens.md#add-annotations) to visualizations created using the point-and-click editor, note that annotations on {{esql}} visualizations can't reuse an annotation from the annotation library.
 
 #### Add reference lines
 
