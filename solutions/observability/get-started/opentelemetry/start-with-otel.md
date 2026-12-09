@@ -83,9 +83,9 @@ Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for the
 
 **Run {{agent}} configured as an OTel Collector gateway.**
 
-The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments. You need an {{agent}} running as a [gateway](elastic-agent://reference/edot-collector/modes.md).
+The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments. You need {{agent}} configured as an OTel Collector and running as a [gateway](elastic-agent://reference/edot-collector/modes.md).
 
-{{agent}} running as a gateway is required for full {{product.apm}} functionality. It:
+The gateway is required for full {{product.apm}} functionality. It:
 
 * Exposes an OTLP endpoint that edge collectors, EDOT SDKs, and other OTLP sources send data to.
 * {applies_to}`edot_collector: ga 9.2+` Runs the `elasticapm` processor to enrich trace data with attributes the {{product.observability}} UIs rely on.
