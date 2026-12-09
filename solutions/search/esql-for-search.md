@@ -168,15 +168,22 @@ This query embeds each book's title and description together, then searches the 
 
 ```esql
 FROM books METADATA _score
-| EVAL summary = CONCAT(title, ". ", description)
-| DENSE_VECTOR summary_dv = summary WITH { "inference_id": ".multilingual-e5-small-elasticsearch" }
-| EVAL query_dv = TEXT_EMBEDDING("someone is sent back in time to change history", ".multilingual-e5-small-elasticsearch")
-| WHERE KNN(summary_dv, query_dv)
+| EVAL summary = CONCAT(title, ". ", description) <1>
+| DENSE_VECTOR summary_dv = summary WITH { "inference_id": ".multilingual-e5-small-elasticsearch" } <2>
+| EVAL query_dv = TEXT_EMBEDDING("someone is sent back in time to change history", ".multilingual-e5-small-elasticsearch") <3>
+| WHERE KNN(summary_dv, query_dv) <4>
 | SORT _score DESC
 | LIMIT 3
+| KEEP title, _score <5>
 ```
 
-Because you only change the query, you can compare which text to embed, or which model to use, before you set up embeddings at index time. Every query pays the embedding cost, and the command embeds at most 1,000 rows by default, so use it to explore data and to test configurations. For searches you run regularly, embed the data at index time with [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) or a [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) field.
+1. Combines each book's title and description into one column.
+2. Embeds `summary` for each row. The command embeds at most 1,000 rows by default and drops the rest from the results, so `KNN` only searches the rows that remain. To control which rows are embedded, filter or sample them before `DENSE_VECTOR`.
+3. Embeds the query text with the same inference endpoint, so the vectors are comparable.
+4. Runs an exact search over every embedded row.
+5. Removes the two vector columns from the output.
+
+Because you only change the query, you can compare which text to embed, or which model to use, before you set up embeddings at index time. Every query pays the embedding cost, so use it to explore data and to test configurations. For searches you run regularly, embed the data at index time with [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) or a [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) field.
 
 ### Vector similarity functions
 
