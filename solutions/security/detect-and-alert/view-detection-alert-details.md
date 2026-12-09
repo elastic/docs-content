@@ -27,6 +27,8 @@ In {{stack}} 9.0.x-9.4.x, the alert details flyout is organized into a right pan
 
 The alert details flyout opens as a single flyout over the Alerts table. Refer to [Details flyouts](/solutions/security/get-started/elastic-security-ui.md#details-flyouts) for the toolbar controls, footer, and child flyout navigation shared across {{elastic-sec}} flyouts. To resize the flyout, drag its left edge.
 
+{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` The flyout opens at the width you last set. To display the flyout next to the Alerts table instead of over it, or to restore the default width, use [Flyout settings](/solutions/security/get-started/elastic-security-ui.md#flyout-settings).
+
 ::::{important}
 If you've enabled grouping on the Alerts page, expand a group and select an individual alert to open the flyout.
 ::::
@@ -103,7 +105,7 @@ The About section appears on the **Overview** tab. It provides a brief descripti
 The About section has the following information:
 
 * **Rule description**: Describes the rule's purpose or detection goals. Click **Show rule summary** to open the rule's details in a new flyout. From there, click the rule name to view the full rule details page.
-* **Alert reason**: Describes the source event that generated the alert. Event details are displayed in plain text and ordered logically to provide context for the alert. Click **Show full reason** to display the alert reason in the event rendered format in a popover.
+* **Alert reason**: Describes the source event that generated the alert. It shows event details as plain text, in a logical order, to provide context for the alert. Select **Show full reason** to display the alert reason in the event rendered format in a popover. For an [EQL sequence alert](/solutions/security/detect-and-alert/triage-eql-alerts.md), the reason includes only the values that all events in the sequence share.
 
     ::::{note}
     The event renderer only displays if an event renderer exists for the alert type. Fields are interactive; hover over them to access the available actions.

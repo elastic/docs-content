@@ -10,6 +10,8 @@ features:
 api:
   # CloudFront remote specs - mirror https://d29hkgsdo66d1n.cloudfront.net/index.json.
   # No local spec files: each key fetches remotely on serve/build. Paths: /api/<key>/
+  # The Kibana docset declares kibana and kibana-serverless, and the Cloud docset (elastic/cloud) declares cloud,
+  # cloud-enterprise and cloud-billing. Declaring a key in two docsets fails the assembled build.
   elasticsearch:
     - spec: elasticsearch.json
       product: elasticsearch
@@ -18,28 +20,6 @@ api:
     - spec: elasticsearch-serverless.json
       product: serverless-elasticsearch
       repository: elastic/elasticsearch-specification
-  kibana:
-    - spec: kibana.yaml
-      product: kibana
-      repository: elastic/kibana
-      children:
-        - file: kibana-api-overview.md
-  kibana-serverless:
-    - spec: kibana-serverless.yaml
-      product: kibana
-      repository: elastic/kibana
-  cloud:
-    - spec: cloud.json
-      product: cloud-hosted
-      repository: elastic/cloud
-  cloud-enterprise:
-    - spec: cloud-enterprise.json
-      product: cloud-enterprise
-      repository: elastic/cloud
-  cloud-billing:
-    - spec: cloud-billing.yaml
-      product: ess
-      repository: elastic/cloud
   cloud-connect:
     - spec: cloud-connect.yml
       product: ess
@@ -124,6 +104,8 @@ exclude:
   - 'GEMINI.md'
   - 'changelog/**'
   - 'releases/**'
+  # The Kibana API children: pages moved to the Kibana docset (elastic/kibana#308379); keep the old paths out of the build.
+  - 'api/kibana/**'
 
 cross_links:
   - apm-agent-android
@@ -270,6 +252,7 @@ subs:
   managed-integrations:   "Elastic Managed integrations"
   package-registry:   "Elastic Package Registry"
   artifact-registry:   "Elastic Artifact Registry"
+  container-registry:   "Elastic Container Registry"
   aws:   "AWS"
   gcp:   "GCP"
   stack:   "Elastic Stack"
@@ -357,9 +340,9 @@ subs:
   watcher-transforms-cap:   "Payload transforms"
   dfanalytics-cap:   "Data frame analytics"
   dfanalytics:   "data frame analytics"
-  dfanalytics-job:   "data frame analytics analytics job"
-  dfanalytics-jobs:   "data frame analytics analytics jobs"
-  dfanalytics-jobs-cap:   "Data frame analytics analytics jobs"
+  dfanalytics-job:   "data frame analytics job"
+  dfanalytics-jobs:   "data frame analytics jobs"
+  dfanalytics-jobs-cap:   "Data frame analytics jobs"
   ctransform:   "continuous transform"
   ctransform-cap:   "Continuous transform"
   ctransforms:   "continuous transforms"
@@ -400,6 +383,8 @@ subs:
   es-pull:   "https://github.com/elastic/elasticsearch/pull/"
   kib-pull:   "https://github.com/elastic/kibana/pull/"
   eck_helm_minimum_version: 3.2.0
+  eck_helm_oci_minimum_version: 3.8.0
+  eck_helm_stack_chart_version: 0.21.0
   eck_resources_list: "Elasticsearch, Kibana, APM Server, Beats, Elastic Agent, Elastic Maps Server, Logstash, AutoOps Agent Policy and Package Registry"
   eck_resources_list_short: "APM Server, Beats, Elastic Agent, Elastic Maps Server, and Logstash"
   heroku: "Elasticsearch Add-on for Heroku"
@@ -420,6 +405,8 @@ subs:
   models-app: "Trained Models"
   agent-builder: "Elastic Agent Builder"
   context-engine: "Context Engine"
+  # Elastic nightshift. Lowercase "nightshift" is required. Use this substitution instead of typing the name.
+  nightshift: "Elastic nightshift"
   # AlertZero
   alertzero: "AlertZero"
   az-watch: "Watch"
@@ -473,15 +460,17 @@ subs:
   daybreak: "Daybreak"
   kube-stack-version: 0.16.0
   helm-version: 4.3.0
-  ece-docker-images-8: 8.19.23
-  ece-docker-images-9: 9.5.5
+  ece-docker-images-8: 8.19.26
+  ece-docker-images-9: 9.5.7
   search-platform: "Search AI Platform"
   fedramp-mod: "FedRAMP Moderate"
   fedramp-high: "FedRAMP High"
-  fedramp-il5: "FedRAMP IL5"
   tsds: "time series data stream"
   tsdses: "time series data streams"
   tsds-cap: "Time series data stream"
   tsds-init: "TSDS"
+  mcp-service: "Elastic MCP Service"
+  mcp-service-url:   "MCP_SERVICE_URL"
+  mcp-service-mcp-url: "MCP_SERVICE_MCP_URL"
 release_notes:
   - product: cloud-serverless

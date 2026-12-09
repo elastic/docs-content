@@ -51,10 +51,15 @@ Choose **Vega** when you need full control of the specification, for example:
 
 ## Tutorials [_tutorials_create_custom_panels]
 
+<!-- MAINTENANCE: the Vega API payload examples in the tutorials were verified
+against a live Kibana. To re-verify after a schema change, run:
+  KIBANA_URL=… API_KEY=… python3 .github/scripts/verify-lens-api-examples.py --file custom-visualizations-with-vega.md
+Install jsonschema first to also validate each spec against its Vega or Vega-Lite schema.
+See .github/scripts/verify-lens-api-examples.py for full usage. -->
+
 These tutorials walk you through building **Vega** and **Vega-Lite** panels on a dashboard: define a data source, shape the chart, and optionally update {{kib}} filters from the visualization.
 
 As you edit the specs, work in small steps and save often. Small changes can cause unexpected results. Specs can use [HJSON](https://hjson.github.io/), which allows optional quotes and commas, comments, and multiline strings.
-
 
 ### Create a line chart from an {{esql}} query [vega-tutorial-create-a-line-chart-from-esql]
 ```{applies_to}
@@ -78,7 +83,7 @@ Learn how to query your data with {{esql}} from **Vega-Lite** and display the re
     A pre-populated line chart displays the total number of documents.
 
 3. Set the [time filter](../query-filter/filtering.md) to a range that includes the sample data. Sample data timestamps are relative to when you installed the data set, so **Last 7 days** works if you just installed it.
-4. Replace the entire **Vega-Lite** spec with the following, then select **Update**:
+4. Replace the entire **Vega-Lite** spec with the following, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```json
 {
@@ -97,7 +102,7 @@ Learn how to query your data with {{esql}} from **Vega-Lite** and display the re
     "x": {
       "field": "key",
       "type": "temporal",
-      "axis": {"title": false}
+      "axis": {"title": null}
     },
     "y": {
       "field": "doc_count",
@@ -114,6 +119,112 @@ Learn how to query your data with {{esql}} from **Vega-Lite** and display the re
 4. The {{esql}} query. {{kib}} converts the columnar response into the row-based format that **Vega** expects.
 
 The chart shows event counts over time from `kibana_sample_data_logs`. For the full list of {{esql}} `url` parameters, see [Writing {{esql}} queries in Vega](#vega-esql-queries).
+
+To keep the chart, select **Apply and close** or **Save and return** (depending on your {{kib}} version), then save the dashboard. To discard the changes you made since you opened the editor, select **Cancel** instead.
+
+:::::::{dropdown} Create this chart using the API
+:applies_to: { serverless: ga, stack: "ga 9.7+" }
+
+This example saves the line chart from this tutorial to the library as a **Vega** visualization. If you built the chart on a dashboard, you can instead select **Save to library** in its [panel menu](visualize-library.md#save-to-visualize-library).
+
+:::{include} ../_snippets/api-payload-version-note.md
+:::
+
+:::::{tab-set}
+
+::::{tab-item} Console
+:sync: api-console
+```console
+POST kbn://api/vega
+{
+  "title": "Event counts over time",
+  "spec": {
+    "format": "json", <1>
+    "value": { <2>
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": "Event counts over time",
+      "data": {
+        "url": {
+          "%type%": "esql",
+          "%context%": true,
+          "%timefield%": "@timestamp",
+          "query": "FROM kibana_sample_data_logs | WHERE @timestamp >= ?_tstart AND @timestamp <= ?_tend | STATS doc_count=COUNT() BY key=DATE_TRUNC(2 hour, @timestamp) | SORT key"
+        }
+      },
+      "mark": "line",
+      "encoding": {
+        "x": {
+          "field": "key",
+          "type": "temporal",
+          "axis": {"title": null}
+        },
+        "y": {
+          "field": "doc_count",
+          "type": "quantitative",
+          "axis": {"title": "Document count"}
+        }
+      }
+    }
+  }
+}
+```
+
+1. The `json` format takes the spec as a JSON object. To send HJSON instead, set `format` to `hjson` and pass the spec as a JSON string, with line breaks written as `\n`.
+2. The Vega-Lite spec from step 4.
+
+::::
+
+::::{tab-item} curl
+:sync: api-curl
+```bash
+curl -X POST "${KIBANA_URL}/api/vega" \
+  -H "Authorization: ApiKey ${API_KEY}" \
+  -H "kbn-xsrf: true" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "title": "Event counts over time",
+  "spec": {
+    "format": "json", <1>
+    "value": { <2>
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": "Event counts over time",
+      "data": {
+        "url": {
+          "%type%": "esql",
+          "%context%": true,
+          "%timefield%": "@timestamp",
+          "query": "FROM kibana_sample_data_logs | WHERE @timestamp >= ?_tstart AND @timestamp <= ?_tend | STATS doc_count=COUNT() BY key=DATE_TRUNC(2 hour, @timestamp) | SORT key"
+        }
+      },
+      "mark": "line",
+      "encoding": {
+        "x": {
+          "field": "key",
+          "type": "temporal",
+          "axis": {"title": null}
+        },
+        "y": {
+          "field": "doc_count",
+          "type": "quantitative",
+          "axis": {"title": "Document count"}
+        }
+      }
+    }
+  }
+}'
+```
+
+1. The `json` format takes the spec as a JSON object. To send HJSON instead, set `format` to `hjson` and pass the spec as a JSON string, with line breaks written as `\n`.
+2. The Vega-Lite spec from step 4.
+
+::::
+
+:::::
+
+To show the visualization on a dashboard, [add it from the library](visualize-library.md#add-a-library-panel). In a [Dashboards API](../dashboards/create-dashboards-programmatically.md) request, use a `vega` panel with `config.ref_id` set to the `id` that the Vega API returns.
+
+For more information, refer to the [Vega API](https://www.elastic.co/docs/api/doc/serverless/group/endpoint-vega).
+:::::::
 
 To continue with interactive filtering and Query DSL examples, see [Create a stacked area chart from an {{es}} search query](#vega-tutorial-create-a-stacked-area-chart) and [Update {{kib}} filters from Vega](#vega-tutorial-update-kibana-filters-from-vega).
 
@@ -137,7 +248,7 @@ Learn how to query {{es}} with Query DSL from **Vega-Lite**, displaying the resu
 
 #### Add the index and time field [_vega_stacked_area_add_index_and_time_field]
 
-1. In the **Vega-Lite** spec, replace `index: _all` with the following, then click **Update**:
+1. In the **Vega-Lite** spec, replace `index: _all` with the following, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
 index: kibana_sample_data_ecommerce
@@ -145,7 +256,7 @@ index: kibana_sample_data_ecommerce
 
 A flat line appears with zero results.
 
-To add the data fields from the **kibana_sample_data_ecommerce** {{data-source}}, replace the following, then click **Update**:
+To add the data fields from the **kibana_sample_data_ecommerce** {{data-source}}, replace the following, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 * `%timefield%: @timestamp` with `%timefield%: order_date`
 * `field: @timestamp` with `field: order_date`
@@ -248,7 +359,7 @@ The response format is different from the first aggregation query:
 }
 ```
 
-In the **Vega-Lite** spec, enter the aggregations, then click **Update**:
+In the **Vega-Lite** spec, enter the aggregations, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   data: {
@@ -289,12 +400,15 @@ For information about the queries, refer to [reference for writing {{es}} querie
 
 To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0` contains the results from the {{es}} query, and `data_0` contains the visually encoded results that are shown on the chart. To debug the warning, compare `source_0` and `data_0`.
 
-1. In the toolbar, click **Inspect**.
+1. Open the **Inspector**, depending on where you edit the spec:
+   - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
+   - In the full-page **Vega** editor, select **Inspect** in the application menu.
 2. From the **View** dropdown, select **Vega debug**.
 3. From the dropdown, select **source_0**.
 
    :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_4.png
    :alt: Table for data_0 with columns key
+   :width: 75%
    :screenshot:
    :::
 
@@ -302,16 +416,22 @@ To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0`
 
    :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_5.png
    :alt: Table for data_0 where the key is NaN instead of a string
+   :width: 75%
    :screenshot:
    :::
 
    **key** is unable to convert because the property is category (`Men's Clothing`, `Women's Clothing`, etc.) instead of a timestamp.
 
+To return to the spec, depending on where you edit it:
+
+- In the flyout on a dashboard, open the panel menu and select **Edit Vega configuration**.
+- In the full-page **Vega** editor, close the **Inspector**.
+
 
 
 #### Add and debug the encoding block [_add_and_debug_the_encoding_block]
 
-In the **Vega-Lite** spec, add the `encoding` block:
+In the **Vega-Lite** spec, add the `encoding` block, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   encoding: {
@@ -328,16 +448,25 @@ In the **Vega-Lite** spec, add the `encoding` block:
   }
 ```
 
-1. Click **Inspect**, then select **Vega Debug** from the **View** dropdown.
-2. From the dropdown, select **data_0**.
+1. Open the **Inspector**, depending on where you edit the spec:
+   - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
+   - In the full-page **Vega** editor, select **Inspect** in the application menu.
+2. From the **View** dropdown, select **Vega debug**.
+3. From the dropdown, select **data_0**.
 
    :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_6.png
    :alt: Table for data_0 showing that the column time_buckets.buckets.key is undefined
+   :width: 75%
    :screenshot:
    :::
 
 
 **Vega-Lite** is unable to extract the `time_buckets.buckets` inner array.
+
+To return to the spec, depending on where you edit it:
+
+- In the flyout on a dashboard, open the panel menu and select **Edit Vega configuration**.
+- In the full-page **Vega** editor, close the **Inspector**.
 
 
 #### Extract the `time_buckets.buckets` inner array [_extract_the_time_buckets_buckets_inner_array]
@@ -346,7 +475,7 @@ In {{kib}} 7.9 and later, use the **Vega-Lite** [flatten transformation](https:/
 
 If you are using {{kib}} 7.8 and earlier, the flatten transformation is available only in **Vega**.
 
-In the **Vega-Lite** spec, add a `transform` block, then click **Update**:
+In the **Vega-Lite** spec, add a `transform` block, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   transform: [{
@@ -354,17 +483,18 @@ In the **Vega-Lite** spec, add a `transform` block, then click **Update**:
   }]
 ```
 
-1. Click **Inspect**, then select **Vega Debug** from the **View** dropdown.
-2. From the dropdown, select **data_0**.
-
-   :::{image} /explore-analyze/images/kibana-vega_lite_tutorial_7.png
-   :alt: Table showing data_0 with multiple pages of results
-   :screenshot:
-   :::
+1. Open the **Inspector**, depending on where you edit the spec:
+   - In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
+   - In the full-page **Vega** editor, select **Inspect** in the application menu.
+2. From the **View** dropdown, select **Vega debug**.
+3. From the dropdown, select **data_0**.
 
     Vega-Lite displays **undefined** values because there are duplicate names.
 
-3. To resolve the duplicate names, add the `transform` and `encoding` blocks, then click **Update**:
+4. Return to the spec, depending on where you edit it:
+   - In the flyout on a dashboard, open the panel menu and select **Edit Vega configuration**.
+   - In the full-page **Vega** editor, close the **Inspector**.
+5. To resolve the duplicate names, add the `transform` and `encoding` blocks, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   transform: [{
@@ -397,7 +527,7 @@ In the **Vega-Lite** spec, add a `transform` block, then click **Update**:
 
 With the **Vega-Lite** spec, you can add hover states and tooltips to the stacked area chart with the `selection` block.
 
-In the **Vega-Lite** spec, add the `encoding` block, then click **Update**:
+In the **Vega-Lite** spec, add the `encoding` block, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   encoding: {
@@ -419,7 +549,7 @@ In the **Vega-Lite** spec, add the `encoding` block, then click **Update**:
 
 When you hover over the area series on the stacked area chart, a multi-line tooltip appears, but is unable to indicate the nearest point. To indicate the nearest point, add a second layer.
 
-Add composite marks, then click **Update**:
+Add composite marks, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   layer: [{
@@ -481,12 +611,10 @@ Add a `selection` block inside `mark: point`:
 
 Move your cursor around the stacked area chart. The points are able to indicate the nearest point.
 
-:::{image} /explore-analyze/images/kibana-vega_lite_tutorial_2.png
-:alt: Vega-Lite tutorial selection enabled
-:screenshot:
-:::
+The selection is controlled by a signal. To view the signal, open the **Inspector**, depending on where you edit the spec:
 
-The selection is controlled by a signal. To view the signal, click **Inspect** in the toolbar.
+- In the flyout on a dashboard, select **Apply and close**, then open the panel menu and select **Inspect**.
+- In the full-page **Vega** editor, select **Inspect** in the application menu.
 
 ::::{dropdown} Expand final Vega-Lite spec
 ```yaml
@@ -597,13 +725,235 @@ The selection is controlled by a signal. To view the signal, click **Inspect** i
 
 ::::
 
+To keep the chart, select **Apply and close** or **Save and return** (depending on your {{kib}} version), then save the dashboard. To discard the changes you made since you opened the editor, select **Cancel** instead.
 
+:::::::{dropdown} Create this chart using the API
+:applies_to: { serverless: ga, stack: "ga 9.7+" }
+
+This example saves the stacked area chart from this tutorial to the library as a **Vega** visualization. If you built the chart on a dashboard, you can instead select **Save to library** in its [panel menu](visualize-library.md#save-to-visualize-library).
+
+:::{include} ../_snippets/api-payload-version-note.md
+:::
+
+:::::{tab-set}
+
+::::{tab-item} Console
+:sync: api-console
+```console
+POST kbn://api/vega
+{
+  "title": "Event counts from ecommerce",
+  "spec": {
+    "format": "json", <1>
+    "value": { <2>
+      "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+      "title": "Event counts from ecommerce",
+      "data": {
+        "url": {
+          "%context%": true,
+          "%timefield%": "order_date",
+          "index": "kibana_sample_data_ecommerce",
+          "body": {
+            "aggs": {
+              "categories": {
+                "terms": {"field": "category.keyword"},
+                "aggs": {
+                  "time_buckets": {
+                    "date_histogram": {
+                      "field": "order_date",
+                      "interval": {"%autointerval%": true},
+                      "extended_bounds": {
+                        "min": {"%timefilter%": "min"},
+                        "max": {"%timefilter%": "max"}
+                      },
+                      "min_doc_count": 0
+                    }
+                  }
+                }
+              }
+            },
+            "size": 0
+          }
+        },
+        "format": {"property": "aggregations.categories.buckets"}
+      },
+      "transform": [
+        {"flatten": ["time_buckets.buckets"], "as": ["buckets"]}
+      ],
+      "encoding": {
+        "x": {
+          "field": "buckets.key",
+          "type": "temporal",
+          "axis": {"title": null}
+        },
+        "y": {
+          "field": "buckets.doc_count",
+          "type": "quantitative",
+          "axis": {"title": "Document count"},
+          "stack": true
+        },
+        "color": {"field": "key", "type": "nominal", "title": "Category"},
+        "tooltip": [
+          {"field": "buckets.key", "type": "temporal", "title": "Date"},
+          {"field": "key", "type": "nominal", "title": "Category"},
+          {
+            "field": "buckets.doc_count",
+            "type": "quantitative",
+            "title": "Count"
+          }
+        ]
+      },
+      "layer": [
+        {"mark": "area"},
+        {
+          "mark": "point",
+          "selection": {
+            "pointhover": {
+              "type": "single",
+              "on": "mouseover",
+              "clear": "mouseout",
+              "empty": "none",
+              "fields": ["buckets.key", "key"],
+              "nearest": true
+            }
+          },
+          "encoding": {
+            "size": {
+              "condition": {"selection": "pointhover", "value": 100},
+              "value": 5
+            },
+            "fill": {
+              "condition": {"selection": "pointhover", "value": "white"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+1. The `json` format takes the spec as a JSON object. To send HJSON instead, set `format` to `hjson` and pass the spec as a JSON string, with line breaks written as `\n`.
+2. The final Vega-Lite spec from this tutorial, converted to JSON.
+
+::::
+
+::::{tab-item} curl
+:sync: api-curl
+```bash
+curl -X POST "${KIBANA_URL}/api/vega" \
+  -H "Authorization: ApiKey ${API_KEY}" \
+  -H "kbn-xsrf: true" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "title": "Event counts from ecommerce",
+  "spec": {
+    "format": "json", <1>
+    "value": { <2>
+      "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+      "title": "Event counts from ecommerce",
+      "data": {
+        "url": {
+          "%context%": true,
+          "%timefield%": "order_date",
+          "index": "kibana_sample_data_ecommerce",
+          "body": {
+            "aggs": {
+              "categories": {
+                "terms": {"field": "category.keyword"},
+                "aggs": {
+                  "time_buckets": {
+                    "date_histogram": {
+                      "field": "order_date",
+                      "interval": {"%autointerval%": true},
+                      "extended_bounds": {
+                        "min": {"%timefilter%": "min"},
+                        "max": {"%timefilter%": "max"}
+                      },
+                      "min_doc_count": 0
+                    }
+                  }
+                }
+              }
+            },
+            "size": 0
+          }
+        },
+        "format": {"property": "aggregations.categories.buckets"}
+      },
+      "transform": [
+        {"flatten": ["time_buckets.buckets"], "as": ["buckets"]}
+      ],
+      "encoding": {
+        "x": {
+          "field": "buckets.key",
+          "type": "temporal",
+          "axis": {"title": null}
+        },
+        "y": {
+          "field": "buckets.doc_count",
+          "type": "quantitative",
+          "axis": {"title": "Document count"},
+          "stack": true
+        },
+        "color": {"field": "key", "type": "nominal", "title": "Category"},
+        "tooltip": [
+          {"field": "buckets.key", "type": "temporal", "title": "Date"},
+          {"field": "key", "type": "nominal", "title": "Category"},
+          {
+            "field": "buckets.doc_count",
+            "type": "quantitative",
+            "title": "Count"
+          }
+        ]
+      },
+      "layer": [
+        {"mark": "area"},
+        {
+          "mark": "point",
+          "selection": {
+            "pointhover": {
+              "type": "single",
+              "on": "mouseover",
+              "clear": "mouseout",
+              "empty": "none",
+              "fields": ["buckets.key", "key"],
+              "nearest": true
+            }
+          },
+          "encoding": {
+            "size": {
+              "condition": {"selection": "pointhover", "value": 100},
+              "value": 5
+            },
+            "fill": {
+              "condition": {"selection": "pointhover", "value": "white"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}'
+```
+
+1. The `json` format takes the spec as a JSON object. To send HJSON instead, set `format` to `hjson` and pass the spec as a JSON string, with line breaks written as `\n`.
+2. The final Vega-Lite spec from this tutorial, converted to JSON.
+
+::::
+
+:::::
+
+To show the visualization on a dashboard, [add it from the library](visualize-library.md#add-a-library-panel). In a [Dashboards API](../dashboards/create-dashboards-programmatically.md) request, use a `vega` panel with `config.ref_id` set to the `id` that the Vega API returns.
+
+For more information, refer to the [Vega API](https://www.elastic.co/docs/api/doc/serverless/group/endpoint-vega).
+:::::::
 
 ### Update {{kib}} filters from Vega [vega-tutorial-update-kibana-filters-from-vega]
 
 To build an area chart using an {{es}} search query, edit the **Vega** spec, then add click and drag handlers to update the {{kib}} filters.
 
-In the **Vega** spec, enter the following, then click **Update**:
+In the **Vega** spec, enter the following, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
 {
@@ -645,7 +995,7 @@ In the **Vega** spec, enter the following, then click **Update**:
 }
 ```
 
-Add the {{es}} search query with the `data` block, then click **Update**:
+Add the {{es}} search query with the `data` block, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   data: [
@@ -682,7 +1032,7 @@ Add the {{es}} search query with the `data` block, then click **Update**:
 
 Display labels for the x- and y-axes.
 
-In the **Vega** spec, add the `scales` block, then click **Update**:
+In the **Vega** spec, add the `scales` block, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   scales: [{
@@ -704,7 +1054,7 @@ In the **Vega** spec, add the `scales` block, then click **Update**:
   }]
 ```
 
-Add the `key` and `doc_count` fields as the X- and Y-axis values, then click **Update**:
+Add the `key` and `doc_count` fields as the X- and Y-axis values, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   marks: [
@@ -735,6 +1085,7 @@ Add the `key` and `doc_count` fields as the X- and Y-axis values, then click **U
 
 :::{image} /explore-analyze/images/kibana-vega_tutorial_3.png
 :alt: vega tutorial 3
+:width: 75%
 :screenshot:
 :::
 
@@ -743,7 +1094,7 @@ Add the `key` and `doc_count` fields as the X- and Y-axis values, then click **U
 
 Show the clickable points on the area chart to filter for a specific date.
 
-In the **Vega** spec, add to the `marks` block, then click **Update**:
+In the **Vega** spec, add to the `marks` block, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   {
@@ -779,7 +1130,7 @@ In the **Vega** spec, add to the `marks` block, then click **Update**:
 
 To make the points clickable, create a **Vega** signal. You can access the clicked `datum` in the expression used to update.
 
-In the **Vega** spec, add a `signals` block to specify that the cursor clicks add a time filter with the three hour interval, then click **Update**:
+In the **Vega** spec, add a `signals` block to specify that the cursor clicks add a time filter with the three hour interval, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
 ```yaml
   signals: [
@@ -825,6 +1176,7 @@ To allow users to filter based on a time range, add a drag interaction, which re
 
 :::{image} /explore-analyze/images/kibana-vega_tutorial_4.png
 :alt: vega tutorial 4
+:width: 75%
 :screenshot:
 :::
 
@@ -1179,6 +1531,425 @@ Add a signal that updates the {{kib}} time filter when the cursor is released wh
 
 ::::
 
+To keep the chart, select **Apply and close** or **Save and return** (depending on your {{kib}} version), then save the dashboard. To discard the changes you made since you opened the editor, select **Cancel** instead.
+
+:::::::{dropdown} Create this chart using the API
+:applies_to: { serverless: ga, stack: "ga 9.7+" }
+
+This example saves the area chart from this tutorial to the library as a **Vega** visualization. If you built the chart on a dashboard, you can instead select **Save to library** in its [panel menu](visualize-library.md#save-to-visualize-library).
+
+:::{include} ../_snippets/api-payload-version-note.md
+:::
+
+:::::{tab-set}
+
+::::{tab-item} Console
+:sync: api-console
+```console
+POST kbn://api/vega
+{
+  "title": "Ecommerce orders over time",
+  "spec": {
+    "format": "json", <1>
+    "value": { <2>
+      "$schema": "https://vega.github.io/schema/vega/v5.json",
+      "data": [
+        {
+          "name": "source_0",
+          "url": {
+            "%context%": true,
+            "%timefield%": "order_date",
+            "index": "kibana_sample_data_ecommerce",
+            "body": {
+              "aggs": {
+                "time_buckets": {
+                  "date_histogram": {
+                    "field": "order_date",
+                    "fixed_interval": "3h",
+                    "extended_bounds": {
+                      "min": {"%timefilter%": "min"},
+                      "max": {"%timefilter%": "max"}
+                    },
+                    "min_doc_count": 0
+                  }
+                }
+              },
+              "size": 0
+            }
+          },
+          "format": {"property": "aggregations.time_buckets.buckets"}
+        }
+      ],
+      "scales": [
+        {
+          "name": "x",
+          "type": "time",
+          "range": "width",
+          "domain": {"data": "source_0", "field": "key"}
+        },
+        {
+          "name": "y",
+          "type": "linear",
+          "range": "height",
+          "domain": {"data": "source_0", "field": "doc_count"}
+        }
+      ],
+      "axes": [
+        {"orient": "bottom", "scale": "x"},
+        {"orient": "left", "scale": "y"}
+      ],
+      "marks": [
+        {
+          "type": "area",
+          "from": {"data": "source_0"},
+          "encode": {
+            "update": {
+              "x": {"scale": "x", "field": "key"},
+              "y": {"scale": "y", "value": 0},
+              "y2": {"scale": "y", "field": "doc_count"}
+            }
+          }
+        },
+        {
+          "name": "point",
+          "type": "symbol",
+          "style": ["point"],
+          "from": {"data": "source_0"},
+          "encode": {
+            "update": {
+              "x": {"scale": "x", "field": "key"},
+              "y": {"scale": "y", "field": "doc_count"},
+              "size": {"value": 100},
+              "fill": {"value": "black"},
+              "cursor": {"value": "pointer"}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "y": {"value": 0},
+              "y2": {"signal": "height"},
+              "stroke": {"value": "gray"},
+              "strokeDash": {"value": [2, 1]},
+              "x": {"signal": "max(currentX,0)"},
+              "defined": {"signal": "currentX > 0"}
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "name": "selectedRect",
+          "encode": {
+            "update": {
+              "height": {"signal": "height"},
+              "fill": {"value": "#333"},
+              "fillOpacity": {"value": 0.2},
+              "x": {"signal": "selected[0]"},
+              "x2": {"signal": "selected[1]"},
+              "defined": {"signal": "selected[0] !== selected[1]"}
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "name": "point_click",
+          "on": [
+            {
+              "events": {
+                "source": "scope",
+                "type": "click",
+                "markname": "point"
+              },
+              "update": "kibanaSetTimeFilter(datum.key, datum.key + 3 * 60 * 60 * 1000)"
+            }
+          ]
+        },
+        {
+          "name": "currentX",
+          "value": -1,
+          "on": [
+            {
+              "events": {"type": "mousemove", "source": "view"},
+              "update": "clamp(x(), 0, width)"
+            },
+            {
+              "events": {"type": "mouseout", "source": "view"},
+              "update": "-1"
+            }
+          ]
+        },
+        {
+          "name": "selected",
+          "value": [0, 0],
+          "on": [
+            {
+              "events": {"type": "mousedown", "source": "view"},
+              "update": "[clamp(x(), 0, width), clamp(x(), 0, width)]"
+            },
+            {
+              "events": {
+                "type": "mousemove",
+                "source": "window",
+                "consume": true,
+                "between": [
+                  {"type": "mousedown", "source": "view"},
+                  {
+                    "merge": [
+                      {"type": "mouseup", "source": "window"},
+                      {
+                        "type": "keydown",
+                        "source": "window",
+                        "filter": "event.key === \"Escape\""
+                      }
+                    ]
+                  }
+                ]
+              },
+              "update": "[selected[0], clamp(x(), 0, width)]"
+            },
+            {
+              "events": {
+                "type": "keydown",
+                "source": "window",
+                "filter": "event.key === \"Escape\""
+              },
+              "update": "[0, 0]"
+            }
+          ]
+        },
+        {
+          "name": "applyTimeFilter",
+          "value": null,
+          "on": [
+            {
+              "events": {"type": "mouseup", "source": "view"},
+              "update": "selected[0] !== selected[1] ? kibanaSetTimeFilter(invert(\"x\",selected[0]), invert(\"x\",selected[1])) : null"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+1. The `json` format takes the spec as a JSON object. To send HJSON instead, set `format` to `hjson` and pass the spec as a JSON string, with line breaks written as `\n`.
+2. The final Vega spec from this tutorial, converted to JSON.
+
+::::
+
+::::{tab-item} curl
+:sync: api-curl
+```bash
+curl -X POST "${KIBANA_URL}/api/vega" \
+  -H "Authorization: ApiKey ${API_KEY}" \
+  -H "kbn-xsrf: true" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "title": "Ecommerce orders over time",
+  "spec": {
+    "format": "json", <1>
+    "value": { <2>
+      "$schema": "https://vega.github.io/schema/vega/v5.json",
+      "data": [
+        {
+          "name": "source_0",
+          "url": {
+            "%context%": true,
+            "%timefield%": "order_date",
+            "index": "kibana_sample_data_ecommerce",
+            "body": {
+              "aggs": {
+                "time_buckets": {
+                  "date_histogram": {
+                    "field": "order_date",
+                    "fixed_interval": "3h",
+                    "extended_bounds": {
+                      "min": {"%timefilter%": "min"},
+                      "max": {"%timefilter%": "max"}
+                    },
+                    "min_doc_count": 0
+                  }
+                }
+              },
+              "size": 0
+            }
+          },
+          "format": {"property": "aggregations.time_buckets.buckets"}
+        }
+      ],
+      "scales": [
+        {
+          "name": "x",
+          "type": "time",
+          "range": "width",
+          "domain": {"data": "source_0", "field": "key"}
+        },
+        {
+          "name": "y",
+          "type": "linear",
+          "range": "height",
+          "domain": {"data": "source_0", "field": "doc_count"}
+        }
+      ],
+      "axes": [
+        {"orient": "bottom", "scale": "x"},
+        {"orient": "left", "scale": "y"}
+      ],
+      "marks": [
+        {
+          "type": "area",
+          "from": {"data": "source_0"},
+          "encode": {
+            "update": {
+              "x": {"scale": "x", "field": "key"},
+              "y": {"scale": "y", "value": 0},
+              "y2": {"scale": "y", "field": "doc_count"}
+            }
+          }
+        },
+        {
+          "name": "point",
+          "type": "symbol",
+          "style": ["point"],
+          "from": {"data": "source_0"},
+          "encode": {
+            "update": {
+              "x": {"scale": "x", "field": "key"},
+              "y": {"scale": "y", "field": "doc_count"},
+              "size": {"value": 100},
+              "fill": {"value": "black"},
+              "cursor": {"value": "pointer"}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "y": {"value": 0},
+              "y2": {"signal": "height"},
+              "stroke": {"value": "gray"},
+              "strokeDash": {"value": [2, 1]},
+              "x": {"signal": "max(currentX,0)"},
+              "defined": {"signal": "currentX > 0"}
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "name": "selectedRect",
+          "encode": {
+            "update": {
+              "height": {"signal": "height"},
+              "fill": {"value": "#333"},
+              "fillOpacity": {"value": 0.2},
+              "x": {"signal": "selected[0]"},
+              "x2": {"signal": "selected[1]"},
+              "defined": {"signal": "selected[0] !== selected[1]"}
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "name": "point_click",
+          "on": [
+            {
+              "events": {
+                "source": "scope",
+                "type": "click",
+                "markname": "point"
+              },
+              "update": "kibanaSetTimeFilter(datum.key, datum.key + 3 * 60 * 60 * 1000)"
+            }
+          ]
+        },
+        {
+          "name": "currentX",
+          "value": -1,
+          "on": [
+            {
+              "events": {"type": "mousemove", "source": "view"},
+              "update": "clamp(x(), 0, width)"
+            },
+            {
+              "events": {"type": "mouseout", "source": "view"},
+              "update": "-1"
+            }
+          ]
+        },
+        {
+          "name": "selected",
+          "value": [0, 0],
+          "on": [
+            {
+              "events": {"type": "mousedown", "source": "view"},
+              "update": "[clamp(x(), 0, width), clamp(x(), 0, width)]"
+            },
+            {
+              "events": {
+                "type": "mousemove",
+                "source": "window",
+                "consume": true,
+                "between": [
+                  {"type": "mousedown", "source": "view"},
+                  {
+                    "merge": [
+                      {"type": "mouseup", "source": "window"},
+                      {
+                        "type": "keydown",
+                        "source": "window",
+                        "filter": "event.key === \"Escape\""
+                      }
+                    ]
+                  }
+                ]
+              },
+              "update": "[selected[0], clamp(x(), 0, width)]"
+            },
+            {
+              "events": {
+                "type": "keydown",
+                "source": "window",
+                "filter": "event.key === \"Escape\""
+              },
+              "update": "[0, 0]"
+            }
+          ]
+        },
+        {
+          "name": "applyTimeFilter",
+          "value": null,
+          "on": [
+            {
+              "events": {"type": "mouseup", "source": "view"},
+              "update": "selected[0] !== selected[1] ? kibanaSetTimeFilter(invert(\"x\",selected[0]), invert(\"x\",selected[1])) : null"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}'
+```
+
+1. The `json` format takes the spec as a JSON object. To send HJSON instead, set `format` to `hjson` and pass the spec as a JSON string, with line breaks written as `\n`.
+2. The final Vega spec from this tutorial, converted to JSON.
+
+::::
+
+:::::
+
+To show the visualization on a dashboard, [add it from the library](visualize-library.md#add-a-library-panel). In a [Dashboards API](../dashboards/create-dashboards-programmatically.md) request, use a `vega` panel with `config.ref_id` set to the `id` that the Vega API returns.
+
+For more information, refer to the [Vega API](https://www.elastic.co/docs/api/doc/serverless/group/endpoint-vega).
+:::::::
 
 ## Vega reference [vega-reference]
 
@@ -1326,7 +2097,7 @@ The full result includes the following structure:
     "time_buckets": {
       "buckets": [{
           "key_as_string": "2015-11-30T22:00:00.000Z",
-          "key": 1448920800000,<1>
+          "key": 1448920800000, <1>
           "doc_count": 28
         }, {
           "key_as_string": "2015-11-30T23:00:00.000Z",
@@ -1526,7 +2297,7 @@ The following example creates a line chart of document counts over time. It wire
     "x": {
       "field": "key",
       "type": "temporal",
-      "axis": {"title": false}
+      "axis": {"title": null}
     },
     "y": {
       "field": "doc_count",
@@ -1640,12 +2411,7 @@ Use the contextual **Inspect** tool to gain insights into different elements.
 
 #### Inspect {{es}} requests [inspect-elasticsearch-requests]
 
-**Vega** uses the [{{es}} search API]({{es-apis}}operation/operation-search) to get documents and aggregation results from {{es}}. To troubleshoot these requests, click **Inspect**, which shows the most recent requests. In case your specification has more than one request, you can switch between the views using the **View** dropdown.
-
-:::{image} /explore-analyze/images/kibana-vega_tutorial_inspect_requests.png
-:alt: vega tutorial inspect requests
-:screenshot:
-:::
+**Vega** uses the [{{es}} search API]({{es-apis}}operation/operation-search) to get documents and aggregation results from {{es}}. To troubleshoot these requests, open the panel menu and select **Inspect**, or select **Inspect** in the application menu if you're in the full-page **Vega** editor. **Inspect** shows the most recent requests. In case your specification has more than one request, you can switch between the views using the **View** dropdown.
 
 
 ### Vega with a Map [vega-with-a-map]
@@ -1736,6 +2502,7 @@ The runtime data is read from the [runtime scope](https://vega.github.io/vega/do
 
 :::{image} /explore-analyze/images/kibana-vega_tutorial_inspect_data_sets.png
 :alt: vega tutorial inspect data sets
+:width: 75%
 :screenshot:
 :::
 
@@ -1744,12 +2511,7 @@ To debug more complex specs, copy the Vega spec from the **Spec** tab and use th
 
 #### Asking for help with a Vega spec [asking-for-help-with-a-vega-spec]
 
-Because of the dynamic nature of the data in {{es}}, it is hard to help you with **Vega** specs unless you can share a dataset. To do this, click **Inspect**, select the **Vega debug** view, then select **Spec**.
-
-:::{image} /explore-analyze/images/kibana-vega_tutorial_getting_help.png
-:alt: vega tutorial getting help
-:screenshot:
-:::
+Because of the dynamic nature of the data in {{es}}, it is hard to help you with **Vega** specs unless you can share a dataset. To do this, open the panel menu and select **Inspect**, or select **Inspect** in the application menu if you're in the full-page **Vega** editor. Then select the **Vega debug** view and select **Spec**.
 
 To copy the response, click **Copy to clipboard**. Paste the copied data to [gist.github.com](https://gist.github.com/), possibly with a .json extension. Use the [raw] button, and share that when asking for help.
 
