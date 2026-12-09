@@ -122,7 +122,7 @@ Run the [`diagnostics` command](/reference/fleet/agent-command-reference.md#elas
 
   ```shell
   cd /opt/Elastic/Agent
-  .elastic-agent diagnostics
+  sudo ./elastic-agent diagnostics
   ```
 
 * Windows Powershell 

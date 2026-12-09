@@ -37,6 +37,9 @@ When a user’s role enables document or [field level security](/deploy-manage/u
     * [Shrink index API]({{es-apis}}operation/operation-indices-shrink)
     * [Split index API]({{es-apis}}operation/operation-indices-split)
     * [Aliases API]({{es-apis}}operation/operation-indices-update-aliases)
+    * [Rollover API]({{es-apis}}operation/operation-indices-rollover), when the request body defines `aliases`
+
+    For these APIs, {{es}} checks document or field level security only on the role entries that grant the action being performed. If a role defines DLS or FLS in a separate entry, that entry isn't taken into account.
 
 * The request cache is disabled for search requests if either of the following are true:
 
