@@ -2,7 +2,10 @@
 navigation_title: Daylight saving time calendars
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
 products:
   - id: machine-learning
 ---
