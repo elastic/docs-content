@@ -1,13 +1,13 @@
 **Examples**
 
-* To filter by a value that users select, use `?`. In this query, a control named `?carrier` that offers carrier names limits the results to the selected carrier:
+* To filter by a value that users select, use `?`. In this query, a variable control named `?carrier` that offers carrier names limits the results to the selected carrier:
 
   ```esql
   FROM kibana_sample_data_flights
   | WHERE Carrier == ?carrier
   ```
 
-* To change the field that a query uses, use `??`. In this query, a control named `??field` that offers `AvgTicketPrice` and `FlightDelayMin` changes which field `AVG` averages:
+* To change the field that a query uses, use `??`. In this query, a variable control named `??field` that offers `AvgTicketPrice` and `FlightDelayMin` changes which field `AVG` averages:
 
   ```esql
   FROM kibana_sample_data_flights
