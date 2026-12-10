@@ -95,7 +95,11 @@ Create the automation:
 
    The agent recommends a strategy based on your data:
 
-   ![The agent's question listing the four automation strategies, with Cumulative / Wiki-style recommended](images/quickstart-strategy-question.png)
+   :::{image} images/quickstart-strategy-question.png
+   :alt: The agent's question listing the four automation strategies, with Cumulative / Wiki-style recommended
+   :width: 200px
+   :screenshot:
+   :::
 
 What happens next depends on the strategy:
 
@@ -108,7 +112,7 @@ Installing the automation does not run it. For each path, refer to [Create an au
 **Add automation** → **Create workflow** is the manual route. It opens a new, disabled workflow in the [Workflows YAML editor](/explore-analyze/workflows/authoring-techniques/use-yaml-editor.md) with a manual trigger and generic starter YAML. Use it when you intend to author the knowledge document-generation workflow yourself.
 :::
 
-## 5. Run the automation and inspect the knowledge documents
+## 5. Run the automation
 
 Run the automation and inspect its output:
 
@@ -125,7 +129,7 @@ Run the automation and inspect its output:
 
 For a detailed review process, refer to [Evaluate and improve knowledge documents](evaluate-and-improve-knowledge-documents.md).
 
-## 6. Make the AI index available to an agent
+## 6. Add the AI index to an agent
 
 Add the populated AI index to an Agent Builder agent:
 
@@ -136,7 +140,7 @@ Add the populated AI index to an Agent Builder agent:
 
 The assignment makes the AI index available to the agent. {{agent-builder}} provides the retrieval tools and instructions automatically through a hidden skill. The AI index name and description help the agent decide when to retrieve its knowledge documents. For details about retrieval, source-data access, and custom instructions, refer to [Use {{context-engine}} with {{agent-builder}}](use-context-engine-with-agent-builder.md).
 
-## 7. Test how the agent uses the knowledge documents
+## 7. Test the agent
 
 Ask the agent questions that exercise both kinds of context:
 
