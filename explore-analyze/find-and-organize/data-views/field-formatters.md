@@ -119,7 +119,7 @@ IP address fields support the **IP address**, [**Static lookup**](#static-lookup
 
 ## Formatters for several field types [field-formatters-several-types]
 
-These formatters work with several field types. Boolean fields support all of them. The section for each other field type lists the ones it supports.
+These formatters work with several field types. Boolean fields support every one of them. The section for each other field type lists the ones it supports.
 
 ### Boolean [field-formatters-boolean]
 
