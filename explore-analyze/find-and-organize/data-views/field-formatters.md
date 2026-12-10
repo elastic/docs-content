@@ -147,7 +147,7 @@ To set it up, select **Add entry**. Enter the stored value in **Key** and the la
 
 ### String [string-transformations]
 
-The **String** field formatter applies a transform to any field that supports it. In **Transform**, select one of the supported transformations:
+The **String** formatter applies a transform to any field that supports it. In **Transform**, select one of the supported transformations:
 
 * **Lower Case**: `Quick Fox` becomes `quick fox`.
 * **Upper Case**: `Quick Fox` becomes `QUICK FOX`.
@@ -158,7 +158,7 @@ The **String** field formatter applies a transform to any field that supports it
 
 ### `Url` [url-field-formatter]
 
-The `Url` field formatter converts the contents of any field that supports it into a link, image, or audio reference.
+The `Url` formatter converts the contents of any field that supports it into a link, image, or audio reference.
 
 In **Type**, select how to show the value:
 
@@ -171,7 +171,7 @@ To customize URL field formats, enter templates in **URL template** and **Label 
 For example, when:
 
 * A field contains a user ID
-* A field uses the `Url` field formatter
+* A field uses the `Url` formatter
 * The **URL template** is `http://company.net/profiles?user_id={­{{value}}­}`
 
 The resulting URL replaces `{{value}}` with the user ID from the field.
