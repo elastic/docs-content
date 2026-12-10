@@ -36,6 +36,8 @@ Use the following guides to retrieve context through an agent or application:
 
 Each supported access path lists the AI indices available to the caller, describes the relevant AI index, and queries it for knowledge documents or memories. This discovery-first flow provides the correct backing index, field names, and available context instead of requiring the agent or application to guess them. For the complete workflow, refer to [Retrieve context from an AI index](retrieve-context-from-ai-index.md).
 
+The query operation adds lifecycle, space, and user filters before it runs a query. An {{esql}} query or search that reads the backing index directly, including in Discover, doesn't get these filters. It returns knowledge documents from every space and every user, earlier revisions, deleted or expired knowledge documents, and knowledge documents that failed verification.
+
 ## Related pages
 
 The following pages provide reference and maintenance guidance:

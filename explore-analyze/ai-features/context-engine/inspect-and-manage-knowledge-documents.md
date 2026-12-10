@@ -67,6 +67,9 @@ The following image shows the knowledge documents table and its type filter:
 Use [Discover](/explore-analyze/discover.md) when you need to compare several raw knowledge documents or inspect their stored fields.
 
 1. On the AI index's **Knowledge documents** tab, select **View raw docs in Discover**.
+
+    Discover reads the backing index directly, so it also shows knowledge documents that the query operation hides, such as deleted knowledge documents, knowledge documents that failed verification, and knowledge documents from other spaces. For details, refer to [How retrieval works](use-an-ai-index.md#how-retrieval-works).
+
 2. In Discover, filter the documents to the knowledge document or set of knowledge documents you want to inspect.
 3. Review their content, timestamps, lifecycle status, references, and provenance.
 
@@ -135,7 +138,7 @@ For an index-backed AI index, another create operation with the same `ki_id` rep
 
 When verification passes, the step writes the knowledge document and returns its `id` and the `verification` results. If any verifier fails, the step returns `verification.passed: false` without an `id` and does not write the knowledge document. Inspect `verification.results` for the outcome of each verifier. A completed step does not by itself mean that a knowledge document was written.
 
-For knowledge documents that contain ES|QL, you can also add the built-in `esql-valid-syntax` and `esql-valid-runtime` verifiers. Parsing and running a query does not establish that it answers the intended question.
+For knowledge documents that contain ES|QL, you can also add the built-in `esql-valid-syntax` and `esql-valid-runtime` verifiers, which check the queries in `attributes.esql`. Parsing and running a query does not establish that it answers the intended question.
 
 ### Add a custom verifier [add-custom-ki-verifier]
 

@@ -149,7 +149,7 @@ Replace `ai-index-ds-customer_support` and the selected fields with values retur
 
 The query operation applies the current {{kib}} space to the request and returns only documents visible in that space. Do not add a space condition to the {{esql}} query.
 
-By default, the query operation returns only active, unexpired knowledge documents. For an AI index backed by a data stream, it also returns only the latest revision of each knowledge document. To query deleted or expired knowledge documents, add conditions that reference `governance.lifecycle.status` or `expires_at`. When a query references either field, the operation does not apply the corresponding default filter.
+By default, the query operation returns only active, unexpired knowledge documents. For an AI index backed by a data stream, it also returns only the latest revision of each knowledge document, and a query can't turn off this filter. To query deleted or expired knowledge documents, add a `WHERE` condition on `governance.lifecycle.status` or `expires_at`. A `WHERE` condition on either field replaces the corresponding default filter. Naming the field elsewhere in the query, such as in `KEEP`, doesn't. The response leaves out `governance.*` fields unless the query names one of them. A query that reads the backing index directly doesn't get these filters, as described in [How retrieval works](use-an-ai-index.md#how-retrieval-works).
 
 ## Query with tools [query-with-tools]
 
