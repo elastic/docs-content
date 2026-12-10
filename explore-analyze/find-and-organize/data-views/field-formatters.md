@@ -29,7 +29,7 @@ The formats you can select depend on the type of the field. Most formats add opt
 
 ## String field formatters [string-field-formatters]
 
-String fields support the [**Boolean**](#field-formatters-boolean), [**Color / Badge**](#color-badge-field-formatter), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), [**Truncated string**](#truncated-string-field-formatter), and [`Url`](#url-field-formatter) formatters.
+String fields support the [**Boolean**](#field-formatters-boolean), [**Color / Badge**](#color-badge-field-formatter), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), [**Truncated string**](#truncated-string-field-formatter), and [**URL**](#url-field-formatter) formatters.
 
 ### Truncated string [truncated-string-field-formatter]
 
@@ -39,7 +39,7 @@ If you leave **Field length** empty, {{kib}} doesn't shorten the text.
 
 ## Date field formatters [field-formatters-date]
 
-Date fields support the **Date**, [**Date nanos**](#date-nanos-field-formatter), [**Relative date**](#relative-date-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
+Date fields support the **Date**, [**Date nanos**](#date-nanos-field-formatter), [**Relative date**](#relative-date-field-formatter), [**String**](#string-transformations), and [**URL**](#url-field-formatter) formatters.
 
 The **Date** formatter changes how dates display. In **Moment.js format pattern**, enter a pattern that uses the [moment.js](https://momentjs.com/) standard format definitions. If you leave the field empty, {{kib}} uses the default pattern shown in the field label. That pattern comes from the **Date format** [advanced setting](kibana://reference/advanced-settings.md#dateformat), which is `MMM D, YYYY @ HH:mm:ss.SSS` by default. For example, with the pattern `MMM D, YYYY`, a stored value of `2026-11-04T12:00:00Z` displays as `Nov 4, 2026` in a UTC time zone.
 
@@ -67,7 +67,7 @@ With **- None -**, which is the default, {{kib}} doesn't convert the point.
 
 ## Number field formatters [field-formatters-numeric]
 
-Number fields support the [**Boolean**](#field-formatters-boolean), [**Bytes and Bits**](#numeric-pattern-formatters), [**Color / Badge**](#color-badge-field-formatter), [**Currency**](#currency-field-formatter), [**Duration**](#duration-field-formatter), [**Number**](#numeric-pattern-formatters), [**Percentage**](#numeric-pattern-formatters), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
+Number fields support the [**Boolean**](#field-formatters-boolean), [**Bytes and Bits**](#numeric-pattern-formatters), [**Color / Badge**](#color-badge-field-formatter), [**Currency**](#currency-field-formatter), [**Duration**](#duration-field-formatter), [**Number**](#numeric-pattern-formatters), [**Percentage**](#numeric-pattern-formatters), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [**URL**](#url-field-formatter) formatters.
 
 ### Bytes and Bits, Number, and Percentage [numeric-pattern-formatters]
 
@@ -109,7 +109,7 @@ If the field has different units in the indices of the data view, {{kib}} doesn'
 
 ## IP address field formatters [field-formatters-ip]
 
-IP address fields support the **IP address**, [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
+IP address fields support the **IP address**, [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [**URL**](#url-field-formatter) formatters.
 
 {{es}} returns `ip` field values as text, such as `192.168.1.1`, so the **IP address** formatter doesn't change how they display. The formatter converts a number to an IPv4 address in dotted notation, for example 3232235777 to `192.168.1.1`, and leaves text as it is. To show a label instead of an address, use [**Static lookup**](#static-lookup-field-formatter). This formatter has no options.
 
@@ -156,9 +156,9 @@ The **String** formatter applies a transform to any field that supports it. In *
 * **Base64 Decode**: `SGVsbG8gd29ybGQ=` becomes `Hello world`.
 * **URL Param Decode**: `hello%20world` becomes `hello world`.
 
-### `Url` [url-field-formatter]
+### URL [url-field-formatter]
 
-The `Url` formatter converts the contents of any field that supports it into a link, image, or audio reference.
+The **URL** formatter converts the contents of any field that supports it into a link, image, or audio reference.
 
 In **Type**, select how to show the value:
 
@@ -171,7 +171,7 @@ To customize URL field formats, enter templates in **URL template** and **Label 
 For example, when:
 
 * A field contains a user ID
-* A field uses the `Url` formatter
+* A field uses the **URL** formatter
 * The **URL template** is `http://company.net/profiles?user_id={­{{value}}­}`
 
 The resulting URL replaces `{{value}}` with the user ID from the field.
