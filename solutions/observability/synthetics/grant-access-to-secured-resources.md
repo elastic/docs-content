@@ -13,7 +13,26 @@ products:
 # Grant users access to secured resources [observability-synthetics-feature-roles]
 
 ::::{applies-switch}
+:::{applies-item} serverless:
 
+* **Viewer**:
+
+  * View and create visualizations that access Synthetics data.
+
+* **Editor**:
+
+  * Create, modify, and delete monitors.
+  * View and create visualizations that access Synthetics data.
+
+* **Admin**:
+
+  * Full access to project management, properties, and security privileges.
+  * Create, modify, and delete monitors.
+  * View and create visualizations that access Synthetics data.
+
+Read more about user roles in [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md).
+
+:::
 :::{applies-item} stack:
 
 Typically you need to create the following separate roles:
@@ -31,26 +50,4 @@ In general, you'll work with the following privilege types:
 * **{{kib}} space privileges**: Grant users write or read access to features and apps within {{kib}}.
 
 :::
-
-:::{applies-item} serverless:
-
-* **Viewer**:
-
-    * View and create visualizations that access Synthetics data.
-
-* **Editor**:
-
-    * Create, modify, and delete monitors.
-    * View and create visualizations that access Synthetics data.
-
-* **Admin**:
-
-    * Full access to project management, properties, and security privileges.
-    * Create, modify, and delete monitors.
-    * View and create visualizations that access Synthetics data.
-
-Read more about user roles in [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md).
-
-:::
-
 ::::
