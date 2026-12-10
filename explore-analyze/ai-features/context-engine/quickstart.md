@@ -3,7 +3,7 @@ navigation_title: "Quickstart"
 description: Hands-on tutorial for creating reusable context from existing Elasticsearch data and testing it with an Agent Builder agent.
 type: tutorial
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
@@ -12,7 +12,7 @@ products:
   - id: security
 ---
 
-# {{context-engine}} quickstart
+# Quickstart: Build your first AI index with {{context-engine}}
 
 :::{include} _snippets/hidden-docs-notice.md
 :::
@@ -31,7 +31,7 @@ An automation, implemented as a workflow in [Elastic Workflows](/explore-analyze
 
 You need:
 
-- An {{stack}} 9.6 deployment with an Enterprise license, or an {{serverless-full}} project.
+- An {{stack}} 9.7 deployment with an Enterprise license, or an {{serverless-full}} project.
 - Permission to change Advanced Settings in the current Kibana space.
 - Permission to [create and run workflows](/explore-analyze/workflows/get-started/setup.md) and manage {{context-engine}} AI indices.
 - Elasticsearch data that you can read. If you do not have suitable data, install the [**Sample eCommerce orders** data](https://www.elastic.co/docs/manage-data/ingest/sample-data#add-sample-data-sets), which creates the `kibana_sample_data_ecommerce` index.
@@ -57,11 +57,15 @@ Create the AI index:
 
 1. Select **Create AI Index**.
 2. Enter a name that identifies the knowledge the AI index will contain. For example, enter `ecommerce-orders` if you are using the sample data.
-3. Add a description that identifies the data and the questions it should support. For example:
+3. Select **Create AI index**.
+
+   If memory is enabled, the **Set up dreaming** page opens. Select **Skip for now**, because this tutorial doesn't use dreaming.
+
+4. Open the **Settings** tab. In the **General** section, enter a **Description** that identifies the data and the questions it should support. For example:
 
    > Context about ecommerce orders, including customers, products, order value, and sales trends. It should help answer questions about revenue, top products, and customer activity. It does not contain inventory, fulfillment, returns, or payment data.
 
-4. Select **Create AI index**.
+5. Select **Save changes**.
 
 The AI index initially has no sources, automations, or knowledge documents. You must add a source before you can create an automation.
 
@@ -71,28 +75,32 @@ A source identifies the data that the automation can analyze. For this tutorial,
 
 Add a source to the AI index:
 
-1. In **Sources**, select **Add sources**.
-2. On the **Elasticsearch data** tab, start typing the name of an index, data stream, or alias. If you are using the ecommerce sample data, enter `kibana_sample_data_ecommerce`.
+1. Open the **Sources** tab. In the **Elasticsearch data** panel, select **Add Elasticsearch data**.
+2. In **Index, data stream or alias**, start typing the name of an index, data stream, or alias. If you are using the ecommerce sample data, enter `kibana_sample_data_ecommerce`.
 3. Select the matching result.
-4. Confirm that the source appears under **Selected sources**, then select **Save**.
+4. Select **Add source**.
 
-Selecting an index, data stream, or alias creates an {{esql}} source in the form `FROM <name>`. You can use **Advanced: ES|QL** to define a narrower source, but that is not necessary for this tutorial.
+Selecting an index, data stream, or alias creates an {{esql}} source in the form `FROM <name>`. You can select **Use ES|QL instead** to define a narrower source, but that is not necessary for this tutorial.
+
+Adding the source also adds an Index/Table Metadata automation for it. The automation has a manual trigger, so it doesn't run until you run it.
 
 ## 4. Create the automation
 
-This tutorial uses the guided route, where {{agent-builder}} creates the automation for you. For an AI index without an automation, {{agent-builder}} has no default generation strategy. It chooses one from the shape of your data, such as one knowledge document for each document, or one knowledge document for each recurring entity, like a customer or a product.
+This tutorial uses the guided route, where an agent creates the automation for you. Because the AI index already has an automation from the previous step, the agent asks what you want before it builds another one.
 
 Create the automation:
 
-1. In **Automations**, select **Add automation** → **Create with AI Agent**.
-2. {{agent-builder}} opens a conversation and sends **Suggest an automation for this AI index.**
-3. Review the strategy that {{agent-builder}} names and the evidence it cites from your data. Confirm that it uses the intended source index.
-4. For the ecommerce sample data, {{agent-builder}} names **Cumulative / Wiki-style** and asks whether to profile products, customers, or both. Select an option, then select **Submit**.
+1. On the **Settings** tab, in **Automations**, select **Add automation** → **Create with AI Agent**. This starts a conversation with the {{context-engine}} agent with the message **Suggest an automation for this AI index.**
+2. When the agent asks what you'd like to add, select **Cumulative / Wiki-style**, then select **Submit**.
+
+   The agent recommends a strategy based on your data:
+
+   ![The agent's question listing the four automation strategies, with Cumulative / Wiki-style recommended](images/quickstart-strategy-question.png)
 
 What happens next depends on the strategy:
 
-- **Index/Table Metadata, Bottom-Up, Cumulative / Wiki-style, and Targeted KI**: {{agent-builder}} installs a template and attaches the workflow. The install has no confirmation prompt. If it asks which entity to profile, or which strategy to use, answer that question first.
-- **Other strategies**: {{agent-builder}} describes a plan and asks you to confirm before it builds and pilots a workflow.
+- **Index/Table Metadata, Bottom-Up, Cumulative / Wiki-style, and Targeted KI**: The agent installs a template and attaches the workflow. The install has no confirmation prompt. If it asks which entity to profile, or which strategy to use, answer that question first.
+- **Other strategies**: The agent doesn't build them. Build the workflow in the Workflows editor, then ask the agent to attach it to the AI index.
 
 Installing the automation does not run it. For each path, refer to [Create an automation with Agent Builder](create-and-manage-automations.md#create-an-automation-with-agent-builder).
 
@@ -104,12 +112,16 @@ Installing the automation does not run it. For each path, refer to [Create an au
 
 Run the automation and inspect its output:
 
-1. If the run would write more than five knowledge documents, select **Run pilot**. **Cancel** is the other button. A workflow that {{agent-builder}} already piloted skips this step.
-2. When {{agent-builder}} asks to start the full run, select **Run automation**. After a successful pilot, it also estimates how long the full run takes.
-3. If the pilot fails, or doesn't write a knowledge document for each item, {{agent-builder}} reports the problem and stops.
-4. The full run continues in the background. Ask {{agent-builder}} for a progress update until the run completes.
+1. If the run would write more than five items, such as documents or profiled units, select **Run pilot**. **Cancel** is the other button. Targeted KI automations skip the pilot.
+2. When the agent asks to start the full run, select **Run automation**. The agent then summarizes the automation and estimates how long the full run takes.
+3. If the pilot fails, or doesn't write a knowledge document for each item, the agent reports the problem and stops.
+4. The full run continues in the background. Ask the agent for a progress update until the run completes.
 5. Return to the AI index in **Context**, then open **Knowledge documents**.
 6. Open the knowledge documents that the run wrote and confirm that they describe the intended data and include useful {{esql}} access patterns.
+
+   For example, the Cumulative / Wiki-style automation writes one profile per customer:
+
+   ![The Knowledge documents tab listing customer profiles, with one profile open](images/quickstart-knowledge-documents.png)
 
 For a detailed review process, refer to [Evaluate and improve knowledge documents](evaluate-and-improve-knowledge-documents.md).
 
