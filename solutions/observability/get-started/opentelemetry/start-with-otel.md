@@ -22,7 +22,7 @@ If you already use classic Elastic {{product.apm}} agents, {{beats}}, or {{agent
 
 ## Before you begin [start-with-otel-prereqs]
 
-EDOT SDKs and {{agent}} in OTel mode require {{stack}} 8.16 or later for basic compatibility. For a supported configuration, use:
+EDOT SDKs and {{agent}} configured as an OTel Collector require {{stack}} 8.16 or later for basic compatibility. For a supported configuration, use:
 
 * {{stack}} 9.x, or
 * {{stack}} 8.18 or 8.19 with {{agent}} version 9.x. You have to keep your configuration aligned to your Stack version, not the {{agent}} 9.x defaults.
@@ -81,11 +81,11 @@ Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for the
 
 ::::{applies-item} self:
 
-**Run {{agent}} in gateway mode.**
+**Run {{agent}} configured as an OTel Collector gateway.**
 
-The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments. You need an {{agent}} running as a [gateway](elastic-agent://reference/edot-collector/modes.md).
+The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments. You need {{agent}} configured as an OTel Collector and deployed as a [gateway](elastic-agent://reference/edot-collector/modes.md).
 
-{{agent}} running as a gateway is required for full {{product.apm}} functionality. It:
+The gateway is required for full {{product.apm}} functionality. It:
 
 * Exposes an OTLP endpoint that edge collectors, EDOT SDKs, and other OTLP sources send data to.
 * {applies_to}`edot_collector: ga 9.2+` Runs the `elasticapm` processor to enrich trace data with attributes the {{product.observability}} UIs rely on.
@@ -99,7 +99,7 @@ The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments
 
 For edge collectors running on your hosts, Kubernetes nodes, or alongside your applications, use the OTLP exporter to forward data to the gateway. The `elasticsearch` exporter is only recommended for the gateway itself, not for edge collectors.
 
-Refer to [{{agent}} modes](elastic-agent://reference/edot-collector/modes.md) and [Default standalone configurations](elastic-agent://reference/edot-collector/config/default-config-standalone.md) for step-by-step setup.
+Refer to [{{agent}} deployment patterns](elastic-agent://reference/edot-collector/modes.md) and [Default standalone configurations](elastic-agent://reference/edot-collector/config/default-config-standalone.md) for step-by-step setup.
 ::::
 
 :::::

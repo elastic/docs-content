@@ -36,7 +36,7 @@ How you send OpenTelemetry data to {{es}} depends on your deployment type:
 
 * On {{ech}} and {{serverless-full}}, use the [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) rather than `/_otlp`, even when an application can target the {{es}} OTLP endpoint directly.
   The {{motlp}} is a separate ingestion host, and it enriches traces and produces aggregated {{product.apm}} metrics.
-* On self-managed, {{ece}}, and {{eck}} deployments, send application data to an [{{agent}} in Gateway mode](elastic-agent://reference/edot-collector/config/default-config-standalone.md#gateway-mode).
+* On self-managed, {{ece}}, and {{eck}} deployments, send application data to an [{{agent}} configured as an OTel Collector gateway](elastic-agent://reference/edot-collector/config/default-config-standalone.md#gateway-mode).
   The gateway runs the `elasticapm` processor and connector, then writes the enriched result to {{es}}, either to `/_otlp` or through the [{{es}} exporter](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md).
 
 For an overview of the recommended OpenTelemetry-based ingestion architecture, refer to the [{{edot}} reference architecture](opentelemetry://reference/architecture/index.md). For how the endpoint fits into the {{observability}} metrics workflows, refer to [Ingest metrics](/solutions/observability/metrics/ingest.md#metrics-ingest-otlp).
@@ -291,7 +291,7 @@ If you don't need exemplars, or want to avoid the additional storage, turn it of
 
 * **Trace enrichment and {{product.apm}} metrics:** The endpoint does not run the `elasticapm` processor or connector.
   Traces are stored as received, no aggregated {{product.apm}} metrics are produced, and the {{product.apm}} views that depend on them, such as the service inventory and service map, stay empty.
-  For the full {{product.apm}} experience, send traces to the [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) or through an [{{agent}} in Gateway mode](elastic-agent://reference/edot-collector/config/default-config-standalone.md#gateway-mode).
+  For the full {{product.apm}} experience, send traces to the [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) or through an [{{agent}} configured as an OTel Collector gateway](elastic-agent://reference/edot-collector/config/default-config-standalone.md#gateway-mode).
 * **Delivery guarantees:** {{es}} can only acknowledge an OTLP request as a whole, not on a per-record basis.
   If part of a request fails, the client retries the entire batch, which can produce duplicate logs or trace spans.
   Metrics are not affected because metric points written to time series data streams are [deduplicated based on their dimensions and timestamp](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-dimension).
