@@ -158,7 +158,7 @@ In **Type**, select how to show the value:
 * **Image**: Renders the field value as an image. In **Width** and **Height**, enter a maximum size in pixels. {{kib}} keeps the aspect ratio and doesn't enlarge images that are smaller than that size.
 * **Audio**: Renders the field value as audio.
 
-To customize URL field formats, use the **URL template** and **Label template** fields. A **URL template** adds values to a partial URL. To add the contents of the field to a fixed URL, use the `{{value}}` string.
+To customize URL field formats, enter templates in **URL template** and **Label template**. A **URL template** adds values to a partial URL. To add the contents of the field to a fixed URL, use the `{{value}}` string.
 
 For example, when:
 
