@@ -136,7 +136,7 @@ When one workflow writes knowledge documents for multiple accounts or connection
 
 For an index-backed AI index, another create operation with the same `ki_id` replaces the document. For a data-stream-backed AI index, it appends a revision.
 
-When verification passes, the step writes the knowledge document and returns its `id` and the `verification` results. If any verifier fails, the step returns `verification.passed: false` without an `id` and does not write the knowledge document. Inspect `verification.results` for the outcome of each verifier. A completed step does not by itself mean that a knowledge document was written.
+When verification passes, the step writes the knowledge document and returns its `id` and the `verification` results. If any verifier fails, the step returns `verification.passed: false` and writes the knowledge document with the lifecycle status `verification_failed`. The query operation leaves out knowledge documents with this status. Inspect `verification.results` for the outcome of each verifier. A completed step does not by itself mean that a knowledge document passed verification.
 
 For knowledge documents that contain ES|QL, you can also add the built-in `esql-valid-syntax` and `esql-valid-runtime` verifiers, which check the queries in `attributes.esql`. Parsing and running a query does not establish that it answers the intended question.
 
@@ -243,4 +243,4 @@ After the workflow runs, confirm the intended outcome:
 4. Confirm that its ID, content, update time, status, and provenance match the workflow run.
 5. If the knowledge document includes identifying attributes, confirm that they match the intended account, connection, and source object.
 
-If the workflow completed but the expected knowledge document was not written, inspect any configured verifier results. Verification failure prevents `context-engine.createKi` from writing the knowledge document.
+If the workflow completed but queries don't return the expected knowledge document, inspect any configured verifier results. When verification fails, `context-engine.createKi` writes the knowledge document with the lifecycle status `verification_failed`, which the query operation leaves out.

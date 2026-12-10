@@ -147,6 +147,8 @@ curl -X POST "${KIBANA_URL}/api/context_engine/ai_index/_query" \
 
 Replace `ai-index-ds-customer_support` and the selected fields with values returned by the describe operation. Pass user-provided values as named parameters instead of adding them directly to the query string.
 
+The query string can contain up to 10,000 characters. You can pass up to 100 named parameters, with names of up to 256 characters and values of up to 4,096 characters. The `limit` parameter defaults to 100 rows and accepts up to 1,000. If the query ends in a larger `LIMIT`, the operation lowers it to `limit`.
+
 The query operation applies the current {{kib}} space to the request and returns only documents visible in that space. Do not add a space condition to the {{esql}} query.
 
 By default, the query operation returns only active, unexpired knowledge documents. For an AI index backed by a data stream, it also returns only the latest revision of each knowledge document, and a query can't turn off this filter. To query deleted or expired knowledge documents, add a `WHERE` condition on `governance.lifecycle.status` or `expires_at`. A `WHERE` condition on either field replaces the corresponding default filter. Naming the field elsewhere in the query, such as in `KEEP`, doesn't. The response leaves out `governance.*` fields unless the query names one of them. A query that reads the backing index directly doesn't get these filters, as described in [How retrieval works](use-an-ai-index.md#how-retrieval-works).
