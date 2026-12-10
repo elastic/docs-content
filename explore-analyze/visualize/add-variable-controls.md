@@ -91,8 +91,8 @@ To chain variable controls, reference one control's variable in another control'
      ```esql
      FROM kibana_sample_data_logs | WHERE @timestamp <= ?_tend AND @timestamp > ?_tstart | STATS BY geo.dest
      ```
-   * **Variable name**: `?region`
-   * **Control label**: Region
+   * **Variable name** or **Name** (depending on your {{kib}} version): `?region`
+   * **Control label** or **Label** (depending on your {{kib}} version): Region
    
    This control extracts all unique destination regions from your logs.
 
@@ -107,8 +107,8 @@ To chain variable controls, reference one control's variable in another control'
      | WHERE @timestamp <= ?_tend AND @timestamp > ?_tstart AND geo.dest == ?region 
      | STATS BY ip
      ```
-   * **Variable name**: `?ip`
-   * **Control label**: IP address
+   * **Variable name** or **Name** (depending on your {{kib}} version): `?ip`
+   * **Control label** or **Label** (depending on your {{kib}} version): IP address
    
    This control references the `?region` variable and the built-in time range variables (`?_tstart` and `?_tend`). The available IP addresses will be only those associated with the selected region.
 

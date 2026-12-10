@@ -79,7 +79,7 @@ stack: preview 9.0
 
 Set these in the control's editor: when you add the control, or later by hovering over the control and selecting **Edit**.
 
-**Label**
+**Control label** or **Label** (depending on your {{kib}} version)
 :   Overwrite the default variable name with a clearer label.
 
 **Selections** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3`

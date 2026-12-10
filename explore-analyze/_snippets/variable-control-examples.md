@@ -1,15 +1,17 @@
 **Examples**
 
-* To filter by a selected value, use `?`:
+* To filter by a value that users select, use `?`. In this query, a control named `?carrier` that offers carrier names limits the results to the selected carrier:
 
   ```esql
-  | WHERE field == ?value
+  FROM kibana_sample_data_flights
+  | WHERE Carrier == ?carrier
   ```
 
-* To group by a selected field, use `??`:
+* To change the field that a query uses, use `??`. In this query, a control named `??field` that offers `AvgTicketPrice` and `FlightDelayMin` changes which field `AVG` averages:
 
   ```esql
-  | STATS count = COUNT(*) BY ??field
+  FROM kibana_sample_data_flights
+  | STATS average = AVG(??field)
   ```
 
 * To adjust a function setting, such as a date histogram interval, use `?`:
