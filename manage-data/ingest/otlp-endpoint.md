@@ -3,7 +3,7 @@ navigation_title: "OTLP/HTTP endpoint"
 description: "The Elasticsearch /_otlp APIs accept OTLP data from a gateway collector. On Elastic Cloud, send OTLP data to the Managed OTLP Endpoint. /_otlp does not enrich traces or produce APM metrics."
 applies_to:
   deployment:
-    self: ga 9.2
+    self: preview =9.2, ga 9.3+
     ece: ga
     eck: ga
 products:
@@ -22,7 +22,7 @@ The {{es}} OTLP/HTTP endpoint exposes three signal-specific paths:
 
 | Signal | Path | Availability |
 | --- | --- | --- |
-| Metrics | `/_otlp/v1/metrics` | {applies_to}`stack: ga 9.2+` |
+| Metrics | `/_otlp/v1/metrics` | {applies_to}`stack: preview =9.2, ga 9.3+` |
 | Logs | `/_otlp/v1/logs` | {applies_to}`stack: preview 9.5` |
 | Traces | `/_otlp/v1/traces` | {applies_to}`stack: preview 9.5` |
 
@@ -234,19 +234,18 @@ Documents ingested using the bulk API (for example through the {{es}} exporter f
 
 ## Metric temporality
 ```{applies_to}
-stack: ga 9.2+
+stack: preview =9.2, ga 9.3+
 ```
 
 {applies_to}`stack: ga 9.5+` The OTLP endpoint preserves the [temporality](/manage-data/data-store/data-streams/metric-temporality.md) of ingested metrics and stores it in a `temporality` [dimension](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-dimension). This allows {{es}} to correctly interpret counter and histogram values during [{{esql}} time series queries](/manage-data/data-store/data-streams/metric-temporality.md#temporality-and-queries) and [downsampling](/manage-data/data-store/data-streams/metric-temporality.md#temporality-and-downsampling). The dimension is set automatically based on the OTLP [AggregationTemporality](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#temporality) of each metric data point, so no additional configuration is needed. Cumulative temporality for histograms is only supported if `xpack.otel_data.histogram_field_type` is set to `exponential_histogram` (which is the default).
 
-{applies_to}`stack: ga 9.2-9.4` The endpoint doesn't store a `temporality` dimension. Monotonic sums with cumulative temporality are stored as counters, and sums with delta temporality are stored as gauges. Histograms are supported only with delta temporality: the endpoint rejects histograms with cumulative temporality.
+{applies_to}`stack: preview =9.2, ga 9.3-9.4` The endpoint doesn't store a `temporality` dimension. Monotonic sums with cumulative temporality are stored as counters, and sums with delta temporality are stored as gauges. Histograms are supported only with delta temporality: the endpoint rejects histograms with cumulative temporality.
 
 For temporality support across all OpenTelemetry ingestion paths and deployment types, including the {{motlp}} and the collector {{es}} exporter, refer to [Histogram and counter temporality](opentelemetry://reference/compatibility/limitations.md#histogram-and-counter-temporality).
 
 ## Metric exemplars [metric-exemplars]
 ```{applies_to}
-stack: ga 9.6
-serverless: ga
+stack: ga 9.6+
 ```
 
 [Exemplars](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#exemplars) are individual measurements that an OpenTelemetry SDK records alongside an aggregated metric data point, typically together with the trace and span that were active when the measurement was taken.
@@ -310,4 +309,4 @@ If you don't need exemplars, or want to avoid the additional storage, turn it of
   A metric point with a different value but the same dimensions and timestamp as an already indexed one is also skipped this way.
 * **Profiles:** Profiles are not supported.
   To ingest profiles, use a distribution of the OpenTelemetry Collector that includes the [{{es}} exporter](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md), such as [{{agent}}](elastic-agent://reference/edot-collector/index.md).
-* {applies_to}`stack: ga 9.2-9.5` **Exemplars:** Exemplars are not supported.
+* {applies_to}`stack: preview =9.2, ga 9.3-9.5` **Exemplars:** Exemplars are not supported.
