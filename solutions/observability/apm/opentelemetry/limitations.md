@@ -58,8 +58,8 @@ The [OpenTelemetry Collector exporter for Elastic](https://github.com/open-telem
 
 The [`elasticsearch` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/elasticsearchexporter) is a different component from that legacy exporter. On self-managed, {{ece}}, and {{eck}} deployments, [{{agent}} configured as an OTel Collector gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway) uses it to write to {{es}}:
 
-* {applies_to}`edot_collector: ga 9.6+` Together with the OTLP/HTTP exporter. The gateway sends traces and logs using the `elasticsearch` exporter, and metrics using the OTLP/HTTP exporter.
-* {applies_to}`edot_collector: ga 9.0-9.5` Alone. The gateway writes every signal using the `elasticsearch` exporter.
+* {applies_to}`edot_collector: ga 9.6+` The gateway uses the `elasticsearch` exporter for traces and logs, and the OTLP/HTTP exporter for metrics.
+* {applies_to}`edot_collector: ga 9.0-9.5` The gateway uses the `elasticsearch` exporter for every signal.
 
 Refer to [Choose an exporter for the gateway](/manage-data/ingest/otlp-endpoint.md#gateway-exporter) for how the two compare.
 
