@@ -41,7 +41,7 @@ If you leave **Field length** empty, {{kib}} doesn't shorten the text.
 
 Date fields support the **Date**, [**Date nanos**](#date-nanos-field-formatter), [**Relative date**](#relative-date-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
 
-The **Date** formatter changes how dates display. In **Moment.js format pattern**, enter a pattern that uses the [moment.js](https://momentjs.com/) standard format definitions. If you leave the field empty, {{kib}} uses the default pattern shown in the field label. That pattern comes from the **Date format** [advanced setting](kibana://reference/advanced-settings.md#dateformat), which is `MMM D, YYYY @ HH:mm:ss.SSS` by default. In {{serverless-short}} projects, you can't change this setting. For example, with the pattern `MMM D, YYYY`, a stored value of `2026-11-04T12:00:00Z` displays as `Nov 4, 2026` in a UTC time zone.
+The **Date** formatter changes how dates display. In **Moment.js format pattern**, enter a pattern that uses the [moment.js](https://momentjs.com/) standard format definitions. If you leave the field empty, {{kib}} uses the default pattern shown in the field label. That pattern comes from the **Date format** [advanced setting](kibana://reference/advanced-settings.md#dateformat), which is `MMM D, YYYY @ HH:mm:ss.SSS` by default. For example, with the pattern `MMM D, YYYY`, a stored value of `2026-11-04T12:00:00Z` displays as `Nov 4, 2026` in a UTC time zone.
 
 ### Date nanos [date-nanos-field-formatter]
 
