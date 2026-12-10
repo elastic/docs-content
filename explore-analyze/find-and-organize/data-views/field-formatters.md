@@ -37,69 +37,6 @@ The **Truncated string** formatter keeps long text short. In **Field length**, e
 
 If you leave **Field length** empty, {{kib}} doesn't shorten the text.
 
-### String transformations [string-transformations]
-
-The **String** field formatter applies a transform to any field that supports it. In **Transform**, select one of the supported transformations:
-
-* **Lower Case**: `Quick Fox` becomes `quick fox`.
-* **Upper Case**: `Quick Fox` becomes `QUICK FOX`.
-* **Title Case**: `hello world` becomes `Hello World`.
-* **Short Dots**: Replaces the content before each `.` character with the first character of that segment. For example, `com.organizations.project.ClassName` becomes `c.o.p.ClassName`.
-* **Base64 Decode**: `SGVsbG8gd29ybGQ=` becomes `Hello world`.
-* **URL Param Decode**: `hello%20world` becomes `hello world`.
-
-### `Url` [url-field-formatter]
-
-The `Url` field formatter converts the contents of any field that supports it into a link, image, or audio reference.
-
-In **Type**, select how to show the value:
-
-* **Link**: Converts the contents of the field into a URL. By default, the link opens in a new tab. To open it in the current tab, turn off **Open in a new tab**.
-* **Image**: Renders the field value as an image. In **Width** and **Height**, enter a maximum size in pixels. {{kib}} keeps the aspect ratio and doesn't enlarge images that are smaller than that size.
-* **Audio**: Renders the field value as audio.
-
-To customize URL field formats, enter templates in **URL template** and **Label template**. A **URL template** adds values to a partial URL. To add the contents of the field to a fixed URL, use the `{{value}}` string.
-
-For example, when:
-
-* A field contains a user ID
-* A field uses the `Url` field formatter
-* The URI template is `http://company.net/profiles?user_id={­{{value}}­}`
-
-The resulting URL replaces `{{value}}` with the user ID from the field.
-
-The `{{value}}` template string URL-encodes the contents of the field. When a field encoded into a URL contains non-ASCII characters, the characters are replaced with a `%` character and the appropriate hexadecimal code. For example, field contents `users/admin` result in the URL template adding `users%2Fadmin`.
-
-When the formatter type is **Image**, the `{{value}}` template string specifies the name of an image at the specified URI.
-
-You can render base64 images from data within a document by using the following **URL template**:
-
-```text
-data:image/png;base64,{{value}}
-```
-
-For example:
-
-:::{image} /explore-analyze/images/kibana-data_view_format_url_image_base64.png
-:alt: Data view editing to load base64 encoded PNG data
-:screenshot:
-:::
-
-This configuration renders a PNG file in Discover as follows:
-
-:::{image} /explore-analyze/images/kibana-discover-render_base64_image.png
-:alt: Sample output of PNG loading in Discover
-:screenshot:
-:::
-
-When the formatter type is **Audio**, the `{{value}}` template string specifies the name of an audio file at the specified URI.
-
-To pass values directly to the URL without encoding them, use the `{{rawValue}}` string.
-
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To insert a value into the [Rison](https://github.com/Nanonid/rison)-encoded state of a {{kib}} app URL, use the `{{risonValue}}` string in the URL template. Place it inside single quotes, for example `query:'{{risonValue}}'`. It escapes the value for Rison, then URL-encodes it, so that values containing `'` or `!` don't break the app state.
-
-A **Label template** specifies a text string that appears instead of the raw URL. You can use the `{{value}}` template string in label templates. You can also use the `{{url}}` template string to display the formatted URL.
-
 ## Date field formatters [field-formatters-date]
 
 Date fields support the **Date**, [**Date nanos**](#date-nanos-field-formatter), [**Relative date**](#relative-date-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
@@ -176,19 +113,17 @@ IP address fields support the **IP address**, [**Static lookup**](#static-lookup
 
 {{es}} returns `ip` field values as text, such as `192.168.1.1`, so the **IP address** formatter doesn't change how they display. The formatter converts a number to an IPv4 address in dotted notation, for example 3232235777 to `192.168.1.1`, and leaves text as it is. To show a label instead of an address, use [**Static lookup**](#static-lookup-field-formatter). This formatter has no options.
 
-## Boolean field formatters [field-formatters-boolean]
-
-Boolean fields support the **Boolean**, [**Color / Badge**](#color-badge-field-formatter), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
-
-The **Boolean** formatter shows `true` or `false` for values that mean yes or no. It also works for number and string fields. It shows `true` for `true`, `1`, and `yes`, and `false` for `false`, `0`, and `no`. Text values can use any letter case. {{kib}} shows other values as stored. This formatter has no options.
-
 ## Histogram field formatters [field-formatters-histogram]
 
 [Histogram fields](elasticsearch://reference/elasticsearch/mapping-reference/histogram.md) support only the **Histogram** formatter. A histogram field stores a set of values and counts, and {{kib}} shows that stored value as JSON. The **Histogram** formatter applies to numbers that {{kib}} calculates from the field. In **Aggregated number format**, select **Number**, **Bytes**, or **Percentage**. To change the pattern, enter an Elastic numeral pattern in **Numeral format pattern (optional)**. For example, with **Bytes** selected and the pattern field empty, 5150000 displays as 4.9MB.
 
 ## Formatters for several field types [field-formatters-several-types]
 
-The [**Color / Badge**](#color-badge-field-formatter) and [**Static lookup**](#static-lookup-field-formatter) formatters work with several field types, such as string, number, and boolean fields.
+These formatters work with several field types. Boolean fields support all of them. The section for each other field type lists the ones it supports.
+
+### Boolean [field-formatters-boolean]
+
+The **Boolean** formatter shows `true` or `false` for values that mean yes or no. It also works for number and string fields. It shows `true` for `true`, `1`, and `yes`, and `false` for `false`, `0`, and `no`. Text values can use any letter case. {{kib}} shows other values as stored. This formatter has no options.
 
 ### Color / Badge [color-badge-field-formatter]
 
@@ -209,6 +144,69 @@ If rules overlap, the last matching rule applies. To add another rule, select **
 The **Static lookup** formatter replaces stored values with labels. It works for string, number, IP address, and boolean fields. For example, if a field stores the code `1`, you can show `Active` instead.
 
 To set it up, select **Add entry**. Enter the stored value in **Key** and the label to show in **Value**. For boolean fields, use `true` or `false` as the key. To label values that have no entry, enter a label in **Value for unknown key**. If you leave that field empty, {{kib}} shows the stored value.
+
+### String transformations [string-transformations]
+
+The **String** field formatter applies a transform to any field that supports it. In **Transform**, select one of the supported transformations:
+
+* **Lower Case**: `Quick Fox` becomes `quick fox`.
+* **Upper Case**: `Quick Fox` becomes `QUICK FOX`.
+* **Title Case**: `hello world` becomes `Hello World`.
+* **Short Dots**: Replaces the content before each `.` character with the first character of that segment. For example, `com.organizations.project.ClassName` becomes `c.o.p.ClassName`.
+* **Base64 Decode**: `SGVsbG8gd29ybGQ=` becomes `Hello world`.
+* **URL Param Decode**: `hello%20world` becomes `hello world`.
+
+### `Url` [url-field-formatter]
+
+The `Url` field formatter converts the contents of any field that supports it into a link, image, or audio reference.
+
+In **Type**, select how to show the value:
+
+* **Link**: Converts the contents of the field into a URL. By default, the link opens in a new tab. To open it in the current tab, turn off **Open in a new tab**.
+* **Image**: Renders the field value as an image. In **Width** and **Height**, enter a maximum size in pixels. {{kib}} keeps the aspect ratio and doesn't enlarge images that are smaller than that size.
+* **Audio**: Renders the field value as audio.
+
+To customize URL field formats, enter templates in **URL template** and **Label template**. A **URL template** adds values to a partial URL. To add the contents of the field to a fixed URL, use the `{{value}}` string.
+
+For example, when:
+
+* A field contains a user ID
+* A field uses the `Url` field formatter
+* The URI template is `http://company.net/profiles?user_id={­{{value}}­}`
+
+The resulting URL replaces `{{value}}` with the user ID from the field.
+
+The `{{value}}` template string URL-encodes the contents of the field. When a field encoded into a URL contains non-ASCII characters, the characters are replaced with a `%` character and the appropriate hexadecimal code. For example, field contents `users/admin` result in the URL template adding `users%2Fadmin`.
+
+When the formatter type is **Image**, the `{{value}}` template string specifies the name of an image at the specified URI.
+
+You can render base64 images from data within a document by using the following **URL template**:
+
+```text
+data:image/png;base64,{{value}}
+```
+
+For example:
+
+:::{image} /explore-analyze/images/kibana-data_view_format_url_image_base64.png
+:alt: Data view editing to load base64 encoded PNG data
+:screenshot:
+:::
+
+This configuration renders a PNG file in Discover as follows:
+
+:::{image} /explore-analyze/images/kibana-discover-render_base64_image.png
+:alt: Sample output of PNG loading in Discover
+:screenshot:
+:::
+
+When the formatter type is **Audio**, the `{{value}}` template string specifies the name of an audio file at the specified URI.
+
+To pass values directly to the URL without encoding them, use the `{{rawValue}}` string.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To insert a value into the [Rison](https://github.com/Nanonid/rison)-encoded state of a {{kib}} app URL, use the `{{risonValue}}` string in the URL template. Place it inside single quotes, for example `query:'{{risonValue}}'`. It escapes the value for Rison, then URL-encodes it, so that values containing `'` or `!` don't break the app state.
+
+A **Label template** specifies a text string that appears instead of the raw URL. You can use the `{{value}}` template string in label templates. You can also use the `{{url}}` template string to display the formatted URL.
 
 ## Related pages
 
