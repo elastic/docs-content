@@ -36,7 +36,7 @@ In this quickstart guide, you’ll learn how to instrument your application usin
 
 ## Install the {{agent}} [_install_edot_collector]
 
-The {{agent}} [configured as an OTel Collector and deployed at the edge](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-agent) collects infrastructure and application telemetry data sent by the EDOT SDKs and forwards it to Elastic.
+{{agent}} configured as an OTel Collector and deployed as an [edge collector](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-agent) collects infrastructure and application telemetry data sent by the EDOT SDKs and forwards it to Elastic.
 
 Refer to the [{{edot}} Quickstarts](/solutions/observability/get-started/opentelemetry/quickstart/index.md) to install the {{agent}} for your environment.
 

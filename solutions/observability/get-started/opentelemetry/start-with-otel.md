@@ -83,7 +83,7 @@ Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for the
 
 **Run {{agent}} configured as an OTel Collector gateway.**
 
-The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments. You need {{agent}} configured as an OTel Collector and running as a [gateway](elastic-agent://reference/edot-collector/modes.md).
+The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments. You need {{agent}} configured as an OTel Collector and deployed as a [gateway](elastic-agent://reference/edot-collector/modes.md).
 
 The gateway is required for full {{product.apm}} functionality. It:
 
