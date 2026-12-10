@@ -1,5 +1,5 @@
 ---
-type: how-to
+type: reference
 description: Change how Kibana displays data view fields. Set a custom label and a formatter for string, number, date, geographic point, IP address, or boolean fields.
 applies_to:
   serverless: ga
@@ -115,7 +115,7 @@ The **Boolean** formatter shows `true` or `false` for values that mean yes or no
 
 ## Histogram field formatters [field-formatters-histogram]
 
-Histogram fields support only the **Histogram** formatter. A histogram field stores a set of values and counts, and {{kib}} shows that stored value as JSON. The **Histogram** formatter applies to numbers that {{kib}} calculates from the field. In **Aggregated number format**, select **Number**, **Bytes**, or **Percentage**. To change the pattern, enter an Elastic numeral pattern in **Numeral format pattern (optional)**. For example, with **Bytes** selected and the pattern field empty, 5150000 displays as 4.9MB.
+[Histogram fields](elasticsearch://reference/elasticsearch/mapping-reference/histogram.md) support only the **Histogram** formatter. A histogram field stores a set of values and counts, and {{kib}} shows that stored value as JSON. The **Histogram** formatter applies to numbers that {{kib}} calculates from the field. In **Aggregated number format**, select **Number**, **Bytes**, or **Percentage**. To change the pattern, enter an Elastic numeral pattern in **Numeral format pattern (optional)**. For example, with **Bytes** selected and the pattern field empty, 5150000 displays as 4.9MB.
 
 ## Color / Badge field formatter [color-badge-field-formatter]
 
@@ -152,13 +152,13 @@ The **String** field formatter applies a transform to any field that supports it
 
 The `Url` field formatter converts the contents of any field that supports it into a link, image, or audio reference.
 
-Types:
+In **Type**, select how to show the value:
 
-* **Link**: Converts the contents of the field into a URL.
-* **Image**: Renders the field value as an image. You can set width and height while keeping the aspect ratio. Images smaller than those dimensions are not upscaled.
+* **Link**: Converts the contents of the field into a URL. By default, the link opens in a new tab. To open it in the current tab, turn off **Open in a new tab**.
+* **Image**: Renders the field value as an image. In **Width** and **Height**, enter a maximum size in pixels. {{kib}} keeps the aspect ratio and doesn't enlarge images that are smaller than that size.
 * **Audio**: Renders the field value as audio.
 
-To customize URL field formats, use templates. A **URL template** adds values to a partial URL. To add the contents of the field to a fixed URL, use the `{{value}}` string.
+To customize URL field formats, use the **URL template** and **Label template** fields. A **URL template** adds values to a partial URL. To add the contents of the field to a fixed URL, use the `{{value}}` string.
 
 For example, when:
 

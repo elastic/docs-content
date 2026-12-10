@@ -53,8 +53,8 @@ The default percentage formatter in {{kib}} is `0,0.[000]%`, which shows up to t
 
 | Input | Pattern | Locale | Output |
 | --- | --- | --- | --- |
-| 0.43 | 0,0.[000]% | en (English) | 43.00% |
-| 0.43 | 0,0.[000]% | fr (French) | 43,00% |
+| 0.4312 | 0,0.[000]% | en (English) | 43.12% |
+| 0.4312 | 0,0.[000]% | fr (French) | 43,12% |
 | 1 | 0% | en (English) | 100% |
 | -0.43 | 0 % | en (English) | -43 % |
 
