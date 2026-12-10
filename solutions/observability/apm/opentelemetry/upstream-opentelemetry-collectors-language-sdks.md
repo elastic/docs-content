@@ -31,7 +31,7 @@ The OTel Collector runs embedded inside {{agent}}, sharing a single `elastic-age
 ## Send data from a contrib OpenTelemetry Collector [apm-connect-open-telemetry-collector]
 
 ::::{important}
-In a contrib OpenTelemetry Collector, send data to Elastic through the [OTLP exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter), as in the following examples. Don't use the [`elasticsearch` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/elasticsearchexporter) in a contrib Collector. It belongs in the gateway. For more information and alternatives, refer to [OpenTelemetry Collector exporter for Elastic](/solutions/observability/apm/opentelemetry/limitations.md#apm-open-telemetry-collector-exporter).
+In a contrib OpenTelemetry Collector, send data to Elastic through the [OTLP exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter), as in the following examples. Don't use the [`elasticsearch` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/elasticsearchexporter) in a contrib Collector. It doesn't enrich traces or produce the aggregated metrics that the {{product.apm}} UIs depend on, and the contrib distribution doesn't include the components that do. For more information and alternatives, refer to [OpenTelemetry Collector exporter for Elastic](/solutions/observability/apm/opentelemetry/limitations.md#apm-open-telemetry-collector-exporter).
 ::::
 
 Connect your OpenTelemetry Collector instances to Elastic {{observability}} or {{obs-serverless}} using the OTLP exporter:
