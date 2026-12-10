@@ -10,11 +10,11 @@
         To restrict the options to values that exist within the selected time range, add `WHERE @timestamp <= ?_tend AND @timestamp > ?_tstart` to the control's query. If your indices don't have a `@timestamp` field, replace `@timestamp` with your time field, as described in [custom time parameters](/explore-analyze/query-filter/languages/esql-kibana.md#_custom_time_parameters).
         :::
 
-    * The **Variable name** or **Name** (depending on your {{kib}} version). You use this name to refer to the control in {{esql}} queries. The prefix of the name tells {{esql}} what the control stands for. You can't change the name, including its prefix, after you save the control. To use the other prefix, create a new control and update your query to use it.
+    * The variable name. You use this name to refer to the control in {{esql}} queries. The prefix of the name tells {{esql}} what the control stands for. You can't change the name, including its prefix, after you save the control. To use the other prefix, create a new control and update your query to use it.
       * Start the name with `?` when the control stands for a value, such as `web-01`, `200`, or a time interval. {{esql}} puts text values in quotes and leaves numbers as they are.
       * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.1+` Start the name with `??` when the control stands for a field name or a function name, such as `bytes` or `AVG`. {{esql}} uses the field or function name you select exactly as written, without quotes.
     * The values users can select. You can add multiple values from suggested fields or type in custom values. If you selected **Values from a query**, write an {{esql}} query instead.
-    * The **Control label** or **Label** (depending on your {{kib}} version). This is the label displayed in **Discover** or in the dashboard.
+    * The label of the control. This is the label displayed in **Discover** or in the dashboard.
     * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Whether the control allows a single selection or multiple selections. Multiple selections require using the [`MV_CONTAINS`](#esql-multi-values-controls) function in your query.
       * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` To match any selected value instead of all of them, use `MV_INTERSECTS` instead of `MV_CONTAINS`.
 
