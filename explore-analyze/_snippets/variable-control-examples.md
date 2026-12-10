@@ -1,25 +1,25 @@
 **Examples**
 
-* Filter by a selected value:
+* To filter by a selected value, use `?`:
 
   ```esql
   | WHERE field == ?value
   ```
 
-* Group by a selected field:
+* To group by a selected field, use `??`:
 
   ```esql
   | STATS count = COUNT(*) BY ??field
   ```
 
-* Adjust a function setting, such as a date histogram interval:
+* To adjust a function setting, such as a date histogram interval, use `?`:
 
   ```esql
   | STATS count = COUNT(*) BY BUCKET(@timestamp, ?interval)
   ```
 
-* Switch the aggregation function:
+* To switch the aggregation function, use `??`:
 
   ```esql
-  | STATS metric = ??function
+  | STATS metric = ??function(field)
   ```
