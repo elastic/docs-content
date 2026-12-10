@@ -88,8 +88,29 @@ If the dashboard is in a space other than the default space, add `s/<space-id>/`
      -H "Authorization: ApiKey ${API_KEY}" \
      -H "kbn-xsrf: true" \
      -H "Content-Type: application/json" \
-     -d @dashboard.json
+     -d '{
+       "title": "Web logs overview",
+       "panels": [
+         {
+           "grid": { "x": 0, "y": 0, "w": 12, "h": 6 },
+           "type": "vis",
+           "config": {
+             "type": "metric",
+             "title": "Total requests",
+             "data_source": {
+               "type": "esql",
+               "query": "FROM kibana_sample_data_logs | STATS count = COUNT()"
+             },
+             "metrics": [
+               { "type": "primary", "column": "count" }
+             ]
+           }
+         }
+       ]
+     }'
    ```
+
+   To send a file that you saved, such as the one from **Download JSON**, replace the inline body with `-d @<file-name>`.
 
    :::
 
