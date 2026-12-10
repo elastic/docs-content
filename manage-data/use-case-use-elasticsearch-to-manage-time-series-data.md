@@ -1,6 +1,9 @@
 ---
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/use-elasticsearch-for-time-series-data.html
+applies_to:
+  stack: ga
+  serverless: unavailable
 products:
   - id: elasticsearch
 ---
@@ -24,19 +27,30 @@ The steps for setting up data tiers vary based on your deployment type:
 
 :::::::{applies-switch}
 
-::::::{applies-item} ess:
-1. Log in to the [{{ecloud}} Console](https://cloud.elastic.co/registration?page=docs&placement=docs-body).
-2. Add or select your deployment from the {{ecloud}} home page or the **Hosted deployments** page.
-3. From your deployment menu, select **Edit deployment**.
-4. To enable a data tier, click **Add capacity**.
+::::::{applies-item} { ess:, ece: }
+In {{ech}} and {{ece}}, you add data tiers by adding capacity to your deployment:
+
+:::{include} /deploy-manage/_snippets/find-manage-deployment-ech-and-ece.md
+:::
+
+4. From the navigation menu, select **Edit**.
+5. Click **+ Add capacity** for each data tier you want to enable.
+6. Click **Save** to apply your changes.
+
+For more details, including how to add tiers when you create a deployment and how to remove them safely, refer to [Add or remove data tiers in {{ech}} or {{ece}}](/manage-data/lifecycle/data-tiers/manage-data-tiers-ech-ece.md).
 
 **Enable autoscaling**
 
-[Autoscaling](../deploy-manage/autoscaling.md) automatically adjusts your deployment’s capacity to meet your storage needs. To enable autoscaling, select **Autoscale this deployment** on the **Edit deployment** page. Autoscaling is only available for {{ech}}.
+[Autoscaling](/deploy-manage/autoscaling/autoscaling-in-ece-and-ech.md) automatically adjusts your deployment’s capacity to meet your storage needs. To turn it on, refer to [Enable or disable autoscaling](/deploy-manage/autoscaling/autoscaling-in-ece-and-ech.md#ec-autoscaling-enable).
 ::::::
 
-::::::{applies-item} self:
-To assign a node to a data tier, add the respective [node role](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#node-roles) to the node’s [`elasticsearch.yml`](/deploy-manage/stack-settings.md) file. Changing an existing node’s roles requires a [rolling restart](../deploy-manage/maintenance/start-stop-services/full-cluster-restart-rolling-restart-procedures.md#restart-cluster-rolling).
+::::::{applies-item} { self:, eck: }
+To assign a node to a data tier, add the respective [node role](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#node-roles) to the node’s configuration:
+
+* **Self-managed**: Set `node.roles` in the node’s [`elasticsearch.yml`](/deploy-manage/stack-settings.md) file. Changing an existing node’s roles requires a [rolling restart](../deploy-manage/maintenance/start-stop-services/full-cluster-restart-rolling-restart-procedures.md#restart-cluster-rolling).
+* **{{eck}}**: Set `node.roles` in the `config` field of each node set in your {{es}} manifest (`spec.nodeSets[].config`). Refer to [Node configuration](/deploy-manage/deploy/cloud-on-k8s/node-configuration.md).
+
+The following examples show the `node.roles` values for each tier. On {{eck}}, put the same values under a node set's `config`.
 
 ```yaml
 # Content tier
@@ -66,6 +80,19 @@ Assign your nodes any other roles needed for your cluster. For example, a small 
 ```yaml
 node.roles: [ master, ingest, ml, data_hot, transform ]
 ```
+
+On {{eck}}, a node set for the hot and content tiers looks like this:
+
+```yaml
+spec:
+  nodeSets:
+  - name: hot-content
+    count: 3
+    config:
+      node.roles: [ data_hot, data_content, ingest ]
+```
+
+For more details, including how to remove a tier safely, refer to [Configure data tiers for self-managed and {{eck}} deployments](/manage-data/lifecycle/data-tiers/manage-data-tiers-self-managed-eck.md).
 ::::::
 
 :::::::
@@ -88,6 +115,22 @@ You can also use any of the following custom repository types with {{search-snap
 * [Google Cloud Storage (GCS)](/deploy-manage/tools/snapshot-and-restore/ec-gcs-snapshotting.md)
 * [Azure Blob Storage](/deploy-manage/tools/snapshot-and-restore/ec-azure-snapshotting.md)
 * [Amazon Web Services (AWS)](/deploy-manage/tools/snapshot-and-restore/ec-aws-custom-repository.md)
+::::::
+
+::::::{applies-item} ece:
+In {{ece}}, an administrator adds snapshot repositories at the platform level and assigns them to deployments. When a repository is assigned to your deployment, ECE registers it in your cluster as the `found-snapshots` repository. To set this up, refer to [Manage snapshot repositories in {{ece}}](/deploy-manage/tools/snapshot-and-restore/cloud-enterprise.md).
+
+ECE supports Amazon S3, Azure Blob Storage, and Google Cloud Storage repositories. You can also register a custom repository directly on your deployment, using the same steps as {{ech}}:
+
+* [Google Cloud Storage (GCS)](/deploy-manage/tools/snapshot-and-restore/ec-gcs-snapshotting.md)
+* [Azure Blob Storage](/deploy-manage/tools/snapshot-and-restore/ec-azure-snapshotting.md)
+* [Amazon Web Services (AWS)](/deploy-manage/tools/snapshot-and-restore/ec-aws-custom-repository.md)
+::::::
+
+::::::{applies-item} eck:
+In {{eck}}, you register a snapshot repository with the {{es}} snapshot API, after adding any repository credentials to the {{es}} keystore. Support for S3, Google Cloud Storage, and Azure repositories is bundled in {{es}}.
+
+For configuration examples, including how to use {{k8s}} service accounts instead of stored credentials, refer to [Manage snapshot repositories in {{eck}}](/deploy-manage/tools/snapshot-and-restore/cloud-on-k8s.md).
 ::::::
 
 ::::::{applies-item} self:
@@ -115,6 +158,8 @@ If you use {{fleet}} or {{agent}}, edit one of {{es}}'s built-in lifecycle polic
 * Calculates the threshold, or `min_age`, for phase transition from rollover.
 * Uses {{search-snaps}} in the cold and frozen phases, if wanted.
 * Includes a delete phase, if needed.
+
+The following examples use the `found-snapshots` repository, which is the default repository in {{ech}} and {{ece}} deployments. On self-managed and {{eck}} deployments, replace it with the name of the repository you [registered](#register-snapshot-repository).
 
 :::::::{tab-set}
 
