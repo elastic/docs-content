@@ -55,7 +55,7 @@ The **Relative date** formatter shows how long ago a date was, or how far away i
 
 Geographic point fields support the **Geo point** and [**String**](#string-transformations) formatters.
 
-The **Geo point** formatter shows a point in the coordinate notation you select. In **Transform**, select **string with the format: "lat,lon"**, **Well-Known Text**, **Degrees Minutes Seconds**, **Military Grid Reference System (MGRS)**, or **All formats**, which shows each notation on its own line. For example, a point at latitude 48.8584 and longitude 2.2945 displays as `48.8584,2.2945` with the first option and as `POINT (2.2945 48.8584)` with **Well-Known Text**.
+The **Geo point** formatter shows a point in the coordinate notation you select. In **Transform**, select **string with the format: "lat,lon"**, **Well-Known Text**, **Degrees Minutes Seconds**, **Military Grid Reference System (MGRS)**, or **All formats**, which shows each notation on its own line. For example, a point at latitude 48.8584 and longitude 2.2945 displays as `48.8584,2.2945` with the first option, as `POINT (2.2945 48.8584)` with **Well-Known Text**, as `485130N,0021740E` with **Degrees Minutes Seconds**, and as `31UDQ48251195` with **Military Grid Reference System (MGRS)**.
 
 With **- None -**, which is the default, {{kib}} doesn't convert the point.
 
@@ -105,7 +105,7 @@ If the field has different units in the indices of the data view, {{kib}} doesn'
 
 IP address fields support the **IP address**, [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
 
-The **IP address** formatter shows an IPv4 address that is stored as a number in dotted notation. For example, 3232235777 displays as `192.168.1.1`. Text values, such as `192.168.1.1`, display unchanged. This formatter has no options.
+The **IP address** formatter converts a number to an IPv4 address in dotted notation. For example, 3232235777 displays as `192.168.1.1`. Text values stay as they are. {{es}} returns `ip` field values as text, such as `192.168.1.1`, so this formatter doesn't change how they display. To show a label instead of an address, use [**Static lookup**](#static-lookup-field-formatter). This formatter has no options.
 
 ## Boolean field formatters [field-formatters-boolean]
 
