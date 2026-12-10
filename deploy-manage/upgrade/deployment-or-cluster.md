@@ -27,6 +27,9 @@ products:
 
 This section contains the upgrade instructions for {{es}} clusters and {{kib}} instances. Upgrade procedures depend on whether you installed Elastic components using Elastic-managed or self-managed infrastructure.
 
+:::{include} /deploy-manage/_snippets/serverless-upgrade.md
+:::
+
 ## Prerequisites
 
 Before proceeding with the upgrade, review the [Plan your upgrade](/deploy-manage/upgrade/plan-upgrade.md) guidance to understand compatibility and timing considerations, and follow the steps in [Prepare to upgrade](/deploy-manage/upgrade/prepare-to-upgrade.md) to get your environment ready for the upgrade.
@@ -58,7 +61,8 @@ If you’re using self-managed infrastructure - either on-prem or public cloud -
 * [Upgrade your deployment on {{ece}} (ECE)](/deploy-manage/upgrade/deployment-or-cluster/upgrade-on-ece.md)
 * [Upgrade your deployment on {{eck}} (ECK)](/deploy-manage/upgrade/deployment-or-cluster/upgrade-on-eck.md)
 
-:::{include} /deploy-manage/_snippets/serverless-upgrade.md
+:::{important}
+After you upgrade an {{es}} node, you can't downgrade it. To recover on the previous version, [restore a snapshot taken before the upgrade](/deploy-manage/tools/snapshot-and-restore/restore-snapshot.md) with {{es}} running that version.
 :::
 
 ## Next steps

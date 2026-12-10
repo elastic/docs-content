@@ -15,12 +15,16 @@ products:
 
 # Upgrade on {{ech}} (ECH)
 
-Once you are [prepared to upgrade](/deploy-manage/upgrade/prepare-to-upgrade.md), a single click in the {{ecloud}} console can upgrade a deployment to a newer version, add more processing capacity, change plugins, and enable or disable high availability, all at the same time. During the upgrade process, {{es}}, {{kib}}, Elastic APM, and all of your deployment components are upgraded simultaneously.
+When you upgrade your deployment from the {{ecloud}} console, {{ech}} upgrades the components it hosts, including {{es}}, {{kib}}, and any {{integrations-server}}, in a single plan. To also change capacity, plugins, or availability zones, you can [edit your deployment configuration](/deploy-manage/deploy/elastic-cloud/configure.md) as part of the same plan.
 
 {{ecloud}} only supports and enables upgrades to released versions that comply with the supported [upgrade paths](/deploy-manage/upgrade.md#upgrade-paths). Release candidate builds and master snapshots are not supported.
 
 ::::{important}
-Although it’s simple to upgrade an {{ecloud}} deployment, the new version might include breaking changes that affect your application. Ensure you review breaking changes and deprecation logs, make any necessary changes, and test against the new version before upgrading your production deployment.
+Before you start the upgrade, follow the [preparation steps](/deploy-manage/upgrade/prepare-to-upgrade.md). In particular:
+
+- Review [breaking changes](/release-notes/index.md) and any relevant deprecation logs. Make any necessary changes before upgrading.
+- [Verify that your clients are compatible](/deploy-manage/upgrade/plan-upgrade.md#compatibility-checks) with the target version.
+- Make sure your cluster has a recent, successful snapshot. If it doesn't, [take a snapshot on demand](/deploy-manage/upgrade/prepare-to-upgrade.md#create-a-snapshot-for-backup) before you start the upgrade.
 ::::
 
 ## Availability during upgrades
@@ -70,7 +74,7 @@ To upgrade a deployment:
     ::::
 
 Snapshots
-:   To keep your data safe during the upgrade process, a snapshot is taken automatically before any changes are made to your cluster. After a major version upgrade is complete and a snapshot of the upgraded cluster is available, all snapshots taken with the previous major version of {{es}} are stored in the snapshot repository.
+:   For major upgrades, {{ech}} automatically attempts to take a snapshot before and after the upgrade. Snapshots taken with the previous major version of {{es}} remain in the snapshot repository.
 
 ## Archived settings [archived-settings]
 
@@ -79,4 +83,4 @@ Snapshots
 
 ## Next steps
 
-Once you've successfully upgraded on {{ech}}, [upgrade your ingest components](/deploy-manage/upgrade/ingest-components.md), such as {{ls}}, {{agents}}, or {{beats}}.
+Once you've successfully upgraded on {{ech}}, you can [upgrade your ingest components](/deploy-manage/upgrade/ingest-components.md), such as {{ls}}, {{agents}}, or {{beats}}, to match your deployment's new version.
