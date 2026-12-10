@@ -25,7 +25,7 @@ You need a role with the **Data View Management** {{kib}} privilege and the `vie
 5. Select **Set format**, then select the **Format** for the field.
 6. Select **Save**.
 
-The formats you can select depend on the type of the field. Most formats add options when you select them. Before you save, use the **Samples** table in the editor to check how sample values display with your choices. After you save, open the data view in **Discover** to see the field with its new format.
+The formats you can select depend on the type of the field. Most formats add options when you select them. Before you save, use the **Samples** table in the editor to check how sample values display with your choices. After you save, open the data view in **Discover** to see the field with its new format. Tables on dashboards use the same format.
 
 ## String field formatters [string-field-formatters]
 
