@@ -19,21 +19,24 @@ The **Anonymization** page lets you mask sensitive values, such as email address
 
 Masking is configured separately for each [space](/deploy-manage/manage-spaces.md) and is off by default in new spaces.
 
-In earlier versions, you configure anonymization with the [`ai:anonymizationSettings`](kibana://reference/advanced-settings.md#ai-anonymization-settings) advanced setting. The **Anonymization** page replaces that setting.
+:::{note}
+:applies_to: { stack: preview 9.2-9.5 }
+In these versions, anonymization is available through the [`ai:anonymizationSettings`](kibana://reference/advanced-settings.md#ai-anonymization-settings) advanced setting.
+:::
 
 ## Requirements [anonymize-ai-requests-requirements]
 
 - {applies_to}`stack: preview 9.6+` An [Enterprise license](https://www.elastic.co/subscriptions).
-- {applies_to}`serverless: preview` An {{es}}, {{observability}}, {{elastic-sec}}, or [vector database](/solutions/vector-database.md) project with a [feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md) that includes connector access.
+- {applies_to}`serverless: preview` An [{{es}}](/solutions/elasticsearch-solution-project.md), [{{observability}}](/solutions/observability.md), [{{elastic-sec}}](/solutions/security.md), or [vector database](/solutions/vector-database.md) project with a [feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md) that includes connector access.
 - The **All** privilege for **Advanced Settings**, and the **Read** or **All** privilege for **Actions and Connectors**. Refer to [{{kib}} privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md).
 
-If you don't meet these requirements, the page doesn't appear in the navigation.
+If you don't meet these requirements, the page doesn't appear in the navigation. If another user with access turns on masking for the space, it still applies to your AI requests.
 
 ## What gets masked [anonymize-ai-requests-scope]
 
 Masking applies to AI features in the space that use {{kib}}'s shared AI integration, with any connector. It applies only when {{kib}} sends text to the model.
 
-The following are masked:
+When masking is on, the following are masked:
 
 - [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) chat, including attached alerts and tool calls
 - [{{observability}} AI Assistant](/solutions/observability/ai/observability-ai-assistant.md)
@@ -41,7 +44,7 @@ The following are masked:
 - [Automatic Migration](/solutions/security/get-started/automatic-migration.md) of detection rules
 - Attack Discovery that you run from the UI on an AI Connector
 
-The following aren't masked:
+The following are never masked, even when masking is on:
 
 - Requests sent directly to a connector
 - Workflow steps that start with `gen-ai.`, `bedrock.`, `gemini.`, or `inference.`: These steps send text to the connector as is. They're deprecated. Use `ai.prompt` instead.
@@ -69,13 +72,17 @@ Tokens are pseudonyms, not encryption. When a value comes from a small set, such
 
 ## Turn on masking [anonymize-ai-requests-turn-on]
 
-1. Find **Anonymization** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). In {{stack}}, it's under **Stack Management → AI**. In {{serverless-short}}, it's under **Admin and Settings → AI**.
-2. Review the **Built-in patterns** and **Custom patterns** tabs and turn on the patterns you want to apply.
+1. Find the **Anonymization** settings page in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Review the [**Built-in patterns**](#anonymize-ai-requests-built-in) and [**Custom patterns**](#anonymize-ai-requests-custom) tabs and turn on the patterns you want to apply.
 3. Turn on **Masking enabled** in the page header. This switch is the same as **Mask PII in AI requests** on the **Settings** tab.
 
 When masking is off, no patterns apply and requests are sent to the model unmasked.
 
-## Built-in patterns [anonymize-ai-requests-built-in]
+## Configure patterns [anonymize-ai-requests-patterns]
+
+Patterns define which values are masked. You can use the built-in patterns or add your own. You can also test them before you turn on masking.
+
+### Built-in patterns [anonymize-ai-requests-built-in]
 
 Elastic maintains the built-in patterns. You can turn each one on or off, but you can't edit them. In a new space, the following patterns are enabled when you turn on masking:
 
@@ -98,7 +105,7 @@ The built-in patterns have the following limits:
 
 To mask values that the built-in patterns miss, such as your own host naming convention, add a custom pattern.
 
-## Add a custom pattern [anonymize-ai-requests-custom]
+### Add a custom pattern [anonymize-ai-requests-custom]
 
 1. On the **Custom patterns** tab, add a new pattern.
 2. Fill in the following fields:
@@ -120,7 +127,7 @@ Patterns use [RE2 syntax](https://github.com/google/re2/wiki/Syntax), not JavaSc
 
 Custom patterns saved in an earlier version that aren't valid RE2 keep working. When you edit one, it shows an error until you rewrite it in RE2 syntax.
 
-## Test your patterns [anonymize-ai-requests-test]
+### Test your patterns [anonymize-ai-requests-test]
 
 Use the **Pattern tester** tab to check what the model would receive before you turn on masking. Paste JSON or plain text as input, then click **Test pattern**. The output shows what the model receives, and a table lists each value that was masked and its token. The tester doesn't save the input or send it to a model.
 
