@@ -117,7 +117,7 @@ If the dashboard is in a space other than the default space, add `s/<space-id>/`
 
    1. Your {{kib}} URL, and the same dashboard ID as in step 1. With another ID, the API creates a new dashboard instead of updating this one.
    2. The encoded value of your API key. To create one, refer to [Create an {{es}} API key](../../deploy-manage/api-keys/elasticsearch-api-keys.md#create-api-key) on {{stack}} deployments, or [Create a {{serverless-short}} project API key](../../deploy-manage/api-keys/serverless-project-api-keys.md#api-keys-create-an-api-key) on {{serverless-short}} projects.
-   3. {{stack}} deployments require this header on requests that change data. Its value doesn't matter.
+   3. {{stack}} deployments require this header on requests that change data.
    4. To send a file that you saved instead, such as the one from **Download JSON**, replace the inline body with `@<file-name>`.
    5. The only required field.
 
