@@ -33,8 +33,10 @@ If the dashboard is in a space other than the default space, add `s/<space-id>/`
    - With the API, send a `GET` request for the dashboard:
 
      ```console
-     GET kbn://api/dashboards/<dashboard-id>
+     GET kbn://api/dashboards/<dashboard-id> <1>
      ```
+
+     1. The ID that you copied from the dashboard's URL.
 
      The dashboard definition that you edit and send back is the `data` object of the response. The `id` and `meta` fields aren't part of it. If the response has a `warnings` field, you need it in the next step.
 
@@ -55,9 +57,9 @@ If the dashboard is in a space other than the default space, add `s/<space-id>/`
    :sync: api-console
 
    ```console
-   PUT kbn://api/dashboards/<dashboard-id>
+   PUT kbn://api/dashboards/<dashboard-id> <1>
    {
-     "title": "Web logs overview",
+     "title": "Web logs overview", <2>
      "panels": [
        {
          "grid": { "x": 0, "y": 0, "w": 12, "h": 6 },
@@ -78,18 +80,21 @@ If the dashboard is in a space other than the default space, add `s/<space-id>/`
    }
    ```
 
+   1. The same dashboard ID as in step 1. With another ID, the API creates a new dashboard instead of updating this one.
+   2. The only required field.
+
    :::
 
    :::{tab-item} curl
    :sync: api-curl
 
    ```bash
-   curl -X PUT "${KIBANA_URL}/api/dashboards/${DASHBOARD_ID}" \
-     -H "Authorization: ApiKey ${API_KEY}" \
-     -H "kbn-xsrf: true" \
+   curl -X PUT "${KIBANA_URL}/api/dashboards/${DASHBOARD_ID}" \ <1>
+     -H "Authorization: ApiKey ${API_KEY}" \ <2>
+     -H "kbn-xsrf: true" \ <3>
      -H "Content-Type: application/json" \
-     -d '{
-       "title": "Web logs overview",
+     -d '{ <4>
+       "title": "Web logs overview", <5>
        "panels": [
          {
            "grid": { "x": 0, "y": 0, "w": 12, "h": 6 },
@@ -110,7 +115,11 @@ If the dashboard is in a space other than the default space, add `s/<space-id>/`
      }'
    ```
 
-   To send a file that you saved, such as the one from **Download JSON**, replace the inline body with `-d @<file-name>`.
+   1. Your {{kib}} URL, and the same dashboard ID as in step 1. With another ID, the API creates a new dashboard instead of updating this one.
+   2. The encoded value of your API key.
+   3. {{stack}} deployments require this header on requests that change data. Its value doesn't matter.
+   4. To send a file that you saved instead, such as the one from **Download JSON**, replace the inline body with `@<file-name>`.
+   5. The only required field.
 
    :::
 
