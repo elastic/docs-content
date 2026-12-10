@@ -38,6 +38,10 @@ By default, users who authenticate through SAML have some additional metadata fi
 
 This behavior can be disabled by adding `populate_user_metadata: false` as a setting in the SAML realm.
 
+The user metadata is part of the user's authentication. It is stored with the token that {{es}} creates when the user logs in, and it is copied into the metadata of any API key that the user creates. If your IdP sends an attribute with many values, such as a long list of groups, the metadata grows accordingly.
+
+If you don't use the `saml(name)` or `saml_friendlyName` metadata fields, for example in role mappings or role templates, consider setting `populate_user_metadata: false` to keep the metadata small. Role mappings that match on the `groups` user property are not affected by this setting.
+
 ## Map attributes
 
 For SAML attributes to be useful in {{es}}, {{es}} and the IdP need to have a common value for the names of the attributes. This is done manually, by configuring the IdP and the SAML realm to use the same URI name for each logical user attribute.
@@ -96,6 +100,8 @@ The {{es}} SAML realm can be configured to map SAML `attributes` to the followin
     Some IdPs are configured to send the `groups` list as a single value, comma-separated string. To map this SAML attribute to the `attributes.groups` setting in the {{es}} realm, you can configure a string delimiter using the `attribute_delimiters.groups` setting.<br><br>For example, splitting the SAML attribute value `engineering,elasticsearch-admins,employees` on a delimiter value of `,` will result in `engineering`, `elasticsearch-admins`, and `employees` as the list of groups for the user.
     :::
 
+    {{es}} does not limit the number of groups. When a user logs in, all of their groups are evaluated against every enabled role mapping, and unless you set `populate_user_metadata` to `false`, [they are also kept in the user metadata](#saml-user-metadata). Configure your IdP to release only the groups that are relevant to {{es}}.
+
 `name`
 :   *(Optional)* The user's full name. It will be used in {{kib}}'s profile page to display user details.
 
@@ -124,7 +130,7 @@ xpack.security.authc.realms.saml.saml1:
   attribute_patterns.principal: "^([^@]+)@staff\\.example\\.com$"
 ```
 
-In this example, the user's `principal` is mapped from an email attribute, but a regular expression is applied to the value before it is assigned to the user. If the regular expression matches, then the result of the first group is used as the effective value. If the regular expression does not match, then the attribute mapping fails.
+In this example, the user's `principal` is mapped from an email attribute, but a regular expression is applied to the value before it is assigned to the user. If the regular expression matches, then the result of the first group is used as the effective value. If the regular expression does not match, then the attribute mapping fails. The pattern only affects the value that is mapped to the {{es}} user property. It does not change the raw attribute values that are copied into the [user metadata](#saml-user-metadata).
 
 Using this expression, the email address must belong to the `staff.example.com` domain, and then the local-part (anything before the `@`) is used as the principal. Any users who try to log in using a different email domain will fail because the regular expression will not match against their email address, so their principal attribute — which is mandatory — will not be populated.
 
