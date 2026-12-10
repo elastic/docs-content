@@ -11,8 +11,8 @@
         :::
 
     * The variable name. You use this name to refer to the control in {{esql}} queries. The prefix of the name tells {{esql}} what the control stands for. You can't change the name, including its prefix, after you save the control. To use the other prefix, create a new control and update your query to use it.
-      * Start the name with `?` when the control stands for a value, such as `web-01`, `200`, or a time interval. {{esql}} puts text values in quotes and leaves numbers as they are.
-      * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.1+` Start the name with `??` when the control stands for a field name or a function name, such as `bytes` or `AVG`. {{esql}} uses the field or function name you select exactly as written, without quotes.
+      * Start the name with `?` when you want the control to stand for a value, such as `web-01`, `200`, or a time interval. {{esql}} puts text values in quotes and leaves numbers as they are.
+      * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.1+` Start the name with `??` when you want the control to stand for a field name or a function name, such as `bytes` or `AVG`. {{esql}} uses the field or function name you select exactly as written, without quotes.
     * The values users can select. You can add multiple values from suggested fields or type in custom values. If you selected **Values from a query**, write an {{esql}} query instead.
     * The label of the control. This is the label displayed in **Discover** or in the dashboard.
     * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Whether the control allows a single selection or multiple selections. Multiple selections require using the [`MV_CONTAINS`](#esql-multi-values-controls) function in your query.
