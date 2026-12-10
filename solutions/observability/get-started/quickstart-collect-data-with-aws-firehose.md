@@ -10,15 +10,13 @@ products:
   - id: observability
   - id: cloud-serverless
 ---
-
 # Quickstart: Collect data with AWS Firehose [collect-data-with-aws-firehose]
 
 ::::{warning}
 This functionality is in technical preview and may be changed or removed in a future release. Elastic will work to fix any issues, but features in technical preview are not subject to the support SLA of official GA features.
 ::::
 
-
-In this quickstart guide, you’ll learn how to use AWS Firehose to send logs and metrics to Elastic.
+In this quickstart guide, you'll learn how to use AWS Firehose to send logs and metrics to Elastic.
 
 The AWS Firehose streams are created using a CloudFormation template, which can collect all available CloudWatch logs and metrics for your AWS account.
 
@@ -30,8 +28,8 @@ This approach requires minimal configuration as the CloudFormation template crea
 
 ::::
 
-
 ::::{dropdown} Optional Input Parameters
+
 * `HttpBufferInterval`: The Kinesis Firehose HTTP buffer interval, in seconds. Default is `60`.
 * `HttpBufferSize`: The Kinesis Firehose HTTP buffer size, in MiB. Default is `1`.
 * `S3BackupMode`: Source record backup in Amazon S3, failed data only or all data. Default is `FailedDataOnly`.
@@ -42,8 +40,8 @@ This approach requires minimal configuration as the CloudFormation template crea
 
 ::::
 
-
 ::::{dropdown} Optional Input Parameters Specific for Metrics
+
 * `EnableCloudWatchMetrics`: Enable CloudWatch Metrics collection. Default is `true`. When CloudWatch metrics collection is enabled, by default a metric stream will be created with metrics from all namespaces.
 * `FirehoseStreamNameForMetrics`: Name for Amazon Data Firehose Stream for collecting CloudWatch metrics. Default is `elastic-firehose-metrics`.
 * `IncludeOrExclude`: Select the metrics you want to stream. You can include or exclude specific namespaces and metrics. If no filter namespace is given, then default to all namespaces. Default is `Include`.
@@ -53,46 +51,22 @@ This approach requires minimal configuration as the CloudFormation template crea
 
 ::::
 
-
 ::::{dropdown} Optional Input Parameters Specific for Logs
+
 * `EnableCloudWatchLogs`: Enable CloudWatch Logs collection. Default is `true`. When CloudWatch logs collection is enabled, an account-level subscription filter policy is created for all CloudWatch log groups (except the log groups created for Firehose logs).
 * `FirehoseStreamNameForLogs`: Name for Amazon Data Firehose Stream for collecting CloudWatch logs. Default is `elastic-firehose-logs`.
 
 ::::
 
-
 ::::{important}
 Some AWS services need additional manual configuration to properly ingest logs and metrics. For more information, check the [AWS integration](integration-docs://reference/aws/index.md) documentation.
 ::::
 
-
 Data collection with AWS Firehose is supported on {{ech}} deployments in AWS, Azure and GCP.
-
 
 ## Prerequisites [_prerequisites_5]
 
 :::::{applies-switch}
-
-::::{applies-item} stack:
-
-* An [{{ech}}](https://cloud.elastic.co/registration?page=docs&placement=docs-body) deployment. The deployment includes an {{es}} cluster for storing and searching your data, and {{kib}} for visualizing and managing your data.
-* A user with the `superuser` [built-in role](elasticsearch://reference/elasticsearch/roles.md) or the privileges required to onboard data.
-
-    ::::{dropdown} Expand to view required privileges
-    * [**Cluster**](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster): `['monitor', 'manage_own_api_key']`
-    * [**Index**](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices): `{ names: ['logs-*-*', 'metrics-*-*'], privileges: ['auto_configure', 'create_doc'] }`
-    * [**Kibana**](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md): `{ spaces: ['*'], feature: { fleet: ['all'], fleetv2: ['all'] } }`
-
-    ::::
-
-* An active AWS account and the necessary permissions to create delivery streams.
-
-::::{note}
-The default CloudFormation stack is created in the AWS region selected for the user’s account. This region can be modified either through the AWS Console interface or by specifying a `--region` parameter in the AWS CLI command when creating the stack.
-::::
-
-::::
-
 ::::{applies-item} serverless:
 
 * An {{obs-serverless}} project. To learn more, refer to [Create an Observability project](/solutions/observability/get-started.md).
@@ -100,10 +74,26 @@ The default CloudFormation stack is created in the AWS region selected for the u
 * An active AWS account and the necessary permissions to create delivery streams.
 
 ::::
+::::{applies-item} stack:
 
+* An [{{ech}}](https://cloud.elastic.co/registration?page=docs&placement=docs-body) deployment. The deployment includes an {{es}} cluster for storing and searching your data, and {{kib}} for visualizing and managing your data.
+* A user with the `superuser` [built-in role](elasticsearch://reference/elasticsearch/roles.md) or the privileges required to onboard data.
+
+    :::{dropdown} Expand to view required privileges
+
+    * [**Cluster**](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster): `['monitor', 'manage_own_api_key']`
+    * [**Index**](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices): `{ names: ['logs-*-*', 'metrics-*-*'], privileges: ['auto_configure', 'create_doc'] }`
+    * [**Kibana**](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md): `{ spaces: ['*'], feature: { fleet: ['all'], fleetv2: ['all'] } }`
+
+    :::
+
+* An active AWS account and the necessary permissions to create delivery streams.
+
+:::{note}
+The default CloudFormation stack is created in the AWS region selected for the user's account. This region can be modified either through the AWS Console interface or by specifying a `--region` parameter in the AWS CLI command when creating the stack.
+:::
+::::
 :::::
-
-
 
 ## Limitations [_limitations_3]
 
@@ -142,27 +132,9 @@ The following table shows the type of data ingested by the supported AWS service
 | VPN | Metrics |
 | Uncategorized Firehose Logs | Logs |
 
-
 ## Collect your data [_collect_your_data_5]
 
 ::::{applies-switch}
-
-:::{applies-item} stack:
-
-1. In {{kib}}, go to the **Observability** UI and click **Add Data**.
-2. Under **What do you want to monitor?** select **Cloud**, **AWS**, and then select **AWS Firehose**.
-
-    :::{image} /solutions/images/observability-quickstart-aws-firehose-entry-point.png
-    :alt: AWS Firehose entry point
-    :screenshot:
-    :::
-
-3. Click **Create Firehose Stream in AWS** to create a CloudFormation stack from the CloudFormation template.
-4. Go back to the **Add Observability Data** page.
-
-
-:::
-
 :::{applies-item} serverless:
 
 1. [Create a new {{obs-serverless}} project](/solutions/observability/get-started.md), or open an existing one.
@@ -178,7 +150,20 @@ The following table shows the type of data ingested by the supported AWS service
 5. Go back to the **Add Observability Data** page.
 
 :::
+:::{applies-item} stack:
 
+1. In {{kib}}, go to the **Observability** UI and click **Add Data**.
+2. Under **What do you want to monitor?** select **Cloud**, **AWS**, and then select **AWS Firehose**.
+
+    :::{image} /solutions/images/observability-quickstart-aws-firehose-entry-point.png
+    :alt: AWS Firehose entry point
+    :screenshot:
+    :::
+
+3. Click **Create Firehose Stream in AWS** to create a CloudFormation stack from the CloudFormation template.
+4. Go back to the **Add Observability Data** page.
+
+:::
 ::::
 
 ## Visualize your data [_visualize_your_data_4]
