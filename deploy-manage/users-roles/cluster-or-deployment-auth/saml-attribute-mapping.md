@@ -38,7 +38,7 @@ By default, users who authenticate through SAML have some additional metadata fi
 
 This behavior can be disabled by adding `populate_user_metadata: false` as a setting in the SAML realm.
 
-The user metadata is part of the user's authentication. It is stored with the token that {{es}} creates when the user logs in, and it is copied into the metadata of any API key that the user creates. If your IdP sends an attribute with many values, such as a long list of groups, the metadata grows accordingly.
+The user metadata is part of the user's authentication. It is stored with the token that {{es}} creates when the user logs in, and it is recorded as part of the creator information of any API key that the user creates. If your IdP sends an attribute with many values, such as a long list of groups, the metadata grows accordingly.
 
 If you don't use the `saml(name)` or `saml_friendlyName` metadata fields, for example in role mappings or role templates, consider setting `populate_user_metadata: false` to keep the metadata small. Role mappings that match on the `groups` user property are not affected by this setting.
 
