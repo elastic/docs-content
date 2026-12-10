@@ -32,10 +32,11 @@ We cover the following examples:
   * [Egress](#ip-filter-policy-egress) {applies_to}`ess: beta`
   
 * [Create a private connection policy](#private-connection)  {applies_to}`ess: ga` {applies_to}`serverless: ga`
-  * [AWS PrivateLink](#private-connection-policy-aws) {applies_to}`ess: ga` {applies_to}`serverless: ga`
-  * [Azure Private Link](#private-connection-policy-azure)  {applies_to}`ess: ga` {applies_to}`serverless: ga`
-  * [GCP Private Service Connect](#private-connection-policy-gcp)  {applies_to}`ess:`
+  * [AWS PrivateLink](#private-connection-policy-aws)
+  * [Azure Private Link](#private-connection-policy-azure)
+  * [GCP Private Service Connect](#private-connection-policy-gcp)
 
+* [Create a remote cluster filter](#create-remote-cluster-filter)
 * [Update a policy or rule set](#update-policy-rs)
 * [Associate a policy or rule set with a project or deployment](#associate-policy-rs-with-deployment)
 * [Find the resources associated with a policy or rule set](#find-associated-resources)
@@ -161,7 +162,7 @@ https://api.elastic-cloud.com/api/v1/deployments/traffic-filter/rulesets \
 ```
 
 1. The region is always the same region as the deployment you want to associate with an IP filter policy. For details, check the [list of available regions](cloud://reference/cloud-hosted/ec-regions-templates-instances.md).
-2. The type of policy. In the JSON object, we use `ip` for IP filter policies. Currently, we support `ip`, `egress_firewall`, `vpce` (AWS Private Link), `azure_private_endpoint` and `gcp_private_service_connect_endpoint`. These are described in further detail below.
+2. The type of policy. For IP filter policies, set `type` to `ip`.
 :::
 
 :::{applies-item} ece:
@@ -258,7 +259,7 @@ serverless:
 Learn how to create a private connection policy using the {{ecloud}} API. In the API, a VPC filter in a private connection policy is referred to as a rule.
 
 :::{tip}
-Private connection policies are optional for AWS PrivateLink and GCP Private Service Connect. After the VPC endpoint and DNS record are created, private connectivity is established. For these services, a private connection policy is only required to filter traffic to your deployment or project using VPC filters.
+Private connection policies are optional for AWS PrivateLink and GCP Private Service Connect. After the VPC endpoint and DNS record are created, private connectivity is established. For these services, a private connection policy is only required to filter traffic to your deployment or project using VPC filters, or to record that you've established private connectivity.
 
 A private connection policy is always required to establish a private connection with Azure Private Link.
 :::
@@ -271,37 +272,11 @@ serverless:
 
 To create a private connection, cloud service providers require connectivity metadata, including a service name. For {{serverless-full}}, you can retrieve this metadata from an endpoint, optionally filtered by region or cloud service provider (`csp`).
 
-Filter by cloud service provider, for example `?csp=azure`, or by region using the prefixed region ID, for example `?region=azure-eastus2` or `?region=aws-eu-west-1`.
+Filter by cloud service provider, for example `?csp=azure`, or by region using the prefixed region ID, for example `?region=azure-eastus2`, `?region=aws-eu-west-1`, or `?region=gcp-us-central1`.
 
-#### Azure metadata
+::::::{tab-set}
 
-**Request:**
-
-```json
-curl \
-  --request GET 'https://api.elastic-cloud.com/api/v1/serverless/traffic-filters/metadata?csp=azure' \
-  --header "Authorization: ApiKey $API_KEY"
-```
-
-**Response:**
-
-```json
-{
-  "regions": [
-    {
-      "availability_zones": [],
-      "csp": "azure",
-      "private_hosted_zone_domain_name": "private.eastus2.azure.elastic.cloud",
-      "private_service_name": "eastus2-prod-privatelink-serverless.46552e7f-8404-48e2-8c79-66801ef74a76.eastus2.azure.privatelinkservice",
-      "region": "azure-eastus2",
-      "vpc_service_name": ""
-    }
-  ]
-}
-```
-
-#### AWS metadata
-
+:::::{tab-item} AWS
 **Request:**
 
 ```json
@@ -336,13 +311,66 @@ curl \
   ]
 }
 ```
+:::::
+
+:::::{tab-item} Azure
+**Request:**
+
+```json
+curl \
+  --request GET 'https://api.elastic-cloud.com/api/v1/serverless/traffic-filters/metadata?csp=azure' \
+  --header "Authorization: ApiKey $API_KEY"
+```
+
+**Response:**
+
+```json
+{
+  "regions": [
+    {
+      "availability_zones": [],
+      "csp": "azure",
+      "private_hosted_zone_domain_name": "private.eastus2.azure.elastic.cloud",
+      "private_service_name": "eastus2-prod-privatelink-serverless.46552e7f-8404-48e2-8c79-66801ef74a76.eastus2.azure.privatelinkservice",
+      "region": "azure-eastus2",
+      "vpc_service_name": ""
+    }
+  ]
+}
+```
+:::::
+
+:::::{tab-item} Google Cloud
+**Request:**
+
+```json
+curl \
+  --request GET 'https://api.elastic-cloud.com/api/v1/serverless/traffic-filters/metadata?region=gcp-us-central1' \
+  --header "Authorization: ApiKey $API_KEY"
+```
+
+**Response:**
+
+```json
+{
+  "regions": [
+    {
+      "availability_zones": [],
+      "csp": "gcp",
+      "private_hosted_zone_domain_name": "private.us-central1.gcp.elastic.cloud",
+      "private_service_name": "projects/esp-prod-usc1-ecp-privatelink/regions/us-central1/serviceAttachments/us-central1-production-privatelink-serverless",
+      "region": "gcp-us-central1"
+    }
+  ]
+}
+```
+
+In the response, `private_service_name` is the Service Attachment URI to use as the target service when you create your Private Service Connect endpoint.
+:::::
+
+::::::
 
 ### AWS PrivateLink [private-connection-policy-aws]
-```{applies_to}
-serverless:
-deployment:
-  ess:
-```
 
 Send a request like the following to create an AWS PrivateLink private connection policy:
 
@@ -403,11 +431,6 @@ https://api.elastic-cloud.com/api/v1/deployments/traffic-filter/rulesets \
 
 
 ### Azure Private Link [private-connection-policy-azure]
-```{applies_to}
-deployment:
-  ess:
-serverless:
-```
 
 Send a request like the following to create an Azure Private Link private connection policy:
 
@@ -470,13 +493,37 @@ https://api.elastic-cloud.com/api/v1/deployments/traffic-filter/rulesets \
 
 
 ### GCP Private Service Connect [private-connection-policy-gcp]
-```{applies_to}
-deployment:
-  ess:
-```
 
 Send a request like the following to create a GCP Private Service Connect private connection policy:
 
+::::{applies-switch}
+
+:::{applies-item} serverless:
+```json
+curl \
+  --request POST 'https://api.elastic-cloud.com/api/v1/serverless/traffic-filters' \
+  --header "Authorization: ApiKey $API_KEY" \
+  --header "Content-Type: application/json" \
+  -d '
+{
+  "name": "GCP Private Service Connect private connection policy (serverless)",
+  "region": "gcp-us-central1",
+  "description": "",
+  "type": "psc_endpoint",
+  "rules": [
+    {
+      "source": "18446744072646845332" <1>
+    }
+  ],
+  "include_by_default": false
+}
+'
+```
+
+1. To learn how to find the value for `source` for type `psc_endpoint`, refer to [Find your Private Service Connect connection ID](private-connectivity-gcp.md#ec-find-your-psc-connection-id). The value must be the numeric PSC connection ID as a decimal string. This setting is supported only in GCP regions.
+:::
+
+:::{applies-item} ess:
 ```json
 curl -XPOST \
 -H "Authorization: ApiKey $API_KEY" \
@@ -499,6 +546,74 @@ https://api.elastic-cloud.com/api/v1/deployments/traffic-filter/rulesets \
 ```
 
 1. To learn how to find the value for `source` for type `gcp_private_service_connect_endpoint`, refer to [Find your Private Service Connect connection ID](private-connectivity-gcp.md#ec-find-your-psc-connection-id). This setting is supported only in GCP regions.
+:::
+::::
+
+
+## Create a remote cluster filter [create-remote-cluster-filter]
+```{applies_to}
+deployment:
+  ech: ga
+  ece: ga
+```
+
+Use the {{ecloud}} or {{ece}} API to create a [remote cluster filter](remote-cluster-filtering.md). Set `type` to `remote_cluster` and specify at least one of the following fields in each rule:
+
+* `remote_cluster_org_id`: The organization ID ({{ech}}) or environment ID ({{ece}}) of the local cluster that initiates the connection.
+* `remote_cluster_id`: The {{es}} cluster ID of the local cluster that initiates the connection. This is different from the deployment ID.
+
+Set `region` to the region of the remote deployment where you want to apply the filter.
+
+The following requests create a filter that allows connections from a specific local cluster. Replace `<LOCAL_ELASTICSEARCH_CLUSTER_ID>` with that cluster's {{es}} ID:
+
+::::{applies-switch}
+
+:::{applies-item} ech:
+
+```bash
+curl -X POST \
+  -H "Authorization: ApiKey $API_KEY" \
+  -H 'Content-Type: application/json' \
+  https://api.elastic-cloud.com/api/v1/deployments/traffic-filter/rulesets \
+  -d '{
+    "name": "My remote cluster filter",
+    "region": "azure-japaneast",
+    "type": "remote_cluster",
+    "rules": [
+      {
+        "remote_cluster_id": "<LOCAL_ELASTICSEARCH_CLUSTER_ID>"
+      }
+    ],
+    "include_by_default": false
+  }'
+```
+
+:::
+
+:::{applies-item} ece:
+
+```bash
+curl -X POST \
+  -H "Authorization: ApiKey $API_KEY" \
+  -H 'Content-Type: application/json' \
+  "https://$COORDINATOR_HOST:12443/api/v1/deployments/traffic-filter/rulesets" \
+  -d '{
+    "name": "My remote cluster filter",
+    "region": "ece-region",
+    "type": "remote_cluster",
+    "rules": [
+      {
+        "remote_cluster_id": "<LOCAL_ELASTICSEARCH_CLUSTER_ID>"
+      }
+    ],
+    "include_by_default": false
+  }'
+```
+
+:::
+::::
+
+Use the returned `id` to [associate the filter with the remote deployment](#associate-policy-rs-with-deployment). To update or delete the filter, use the [update](#update-policy-rs) or [delete](#delete-policy-rs) operations. When updating, keep `type` set to `remote_cluster` and provide the complete list of remote cluster rules.
 
 
 ## Update a policy or rule set [update-policy-rs]

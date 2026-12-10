@@ -49,7 +49,7 @@ The Alerts page is your central hub for triaging and investigating detection ale
 | KQL search | Enter queries like `kibana.alert.rule.name: "SSH from the Internet"`. Autocomplete is available for `.alerts-security.alerts-*` indices. |
 | Date/time picker | Set a specific time range (default: last 24 hours). |
 | Drop-down controls | Filter by status, severity, user, host, or [custom fields](#drop-down-filter-controls). |
-| Additional filters | Include [building block alerts](/solutions/security/detect-and-alert/about-building-block-rules.md) or show only indicator match rule alerts. |
+| Additional filters | Include [building block alerts](/solutions/security/detect-and-alert/about-building-block-rules.md#security-building-block-rules-view-building-block-alerts-in-the-ui) or show only indicator match rule alerts. |
 | Visualization section | Group and visualize alerts by field. Refer to [Visualize detection alerts](/solutions/security/detect-and-alert/visualize-detection-alerts.md). |
 
 ### Inline actions
@@ -71,7 +71,7 @@ Hover over any value in the Alerts table to see inline actions. Click the expand
 
 ### View rule-specific alerts
 
-Go to **Rules** → **{{siem-rules-ui}}**, then select a rule name. The rule details page shows all alerts from that rule, including alerts from previous rule revisions.
+Go to **Rules** → **{{siem-rules-ui}}**, then select a rule name. The rule details page shows all alerts from that rule, including alerts from previous rule revisions. For a [building block rule](/solutions/security/detect-and-alert/about-building-block-rules.md), the page includes its building block alerts by default.
 
 
 ## Edit drop-down filter controls [drop-down-filter-controls]
@@ -145,18 +145,18 @@ Access actions from the **More actions** (**…**) menu in the Alerts table, or 
 | Action | Description |
 |--------|-------------|
 | [Change status](#detection-alert-status) | Mark as open, acknowledged, or closed |
-| [Add to case](/explore-analyze/cases/attach-objects-to-cases.md) | Attach alert to a new or existing case |
-| {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` [Add to chat](#add-alerts-to-chat) | Send up to 100 selected alerts to {{agent-builder}} for triage |
-| {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` [Run a workflow from an alert](#run-workflow-from-alert) | Run an Elastic workflow for on-demand response or investigation |
-| [Add rule exception](#add-exception-from-alerts) | Prevent rule from generating similar alerts |
-| [Add {{elastic-endpoint}} exception](/solutions/security/manage-elastic-defend/elastic-endpoint-exceptions.md) | Prevent {{elastic-endpoint}} alerts for specific conditions |
-| [Apply alert tags](#apply-alert-tags) | Categorize alerts for filtering |
 | [Assign users](#assign-users-to-alerts) | Assign analysts to investigate |
-| [Investigate in Timeline](#signals-to-timelines) | Open alert in Timeline for analysis |
-| [Analyze process tree](/solutions/security/investigate/visual-event-analyzer.md) | Visualize process relationships |
+| [Add to case](/explore-analyze/cases/attach-objects-to-cases.md) | Attach alert to a new or existing case |
+| [Apply alert tags](#apply-alert-tags) | Categorize alerts for filtering |
+| [Add {{elastic-endpoint}} exception](/solutions/security/manage-elastic-defend/elastic-endpoint-exceptions.md) | Prevent {{elastic-endpoint}} alerts for specific conditions |
+| [Add rule exception](#add-exception-from-alerts) | Prevent rule from generating similar alerts |
+| [Run a workflow from an alert](#run-workflow-from-alert) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Run an Elastic workflow for on-demand response or investigation |
 | [Isolate host](/solutions/security/endpoint-response-actions/isolate-host.md) | Isolate the alert's host from the network |
-| [Run Osquery](/solutions/security/investigate/run-osquery-from-alerts.md) | Query the host for additional context |
 | [Response actions](/solutions/security/endpoint-response-actions.md) | Execute response actions on the host |
+| [Run Osquery](/solutions/security/investigate/run-osquery-from-alerts.md) | Query the host for additional context |
+| [Investigate in Timeline](#signals-to-timelines) | Open alert in Timeline for analysis |
+| [Add to chat](#add-alerts-to-chat) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Send up to 100 selected alerts to {{agent-builder}} for triage |
+| [Analyze process tree](/solutions/security/investigate/visual-event-analyzer.md) | Visualize process relationships |
 
 ### Change alert status [detection-alert-status]
 
@@ -176,11 +176,6 @@ Alert statuses track investigation progress:
 | Multiple alerts | Select alerts → **Selected *x* alerts** → select status |
 | Grouped alerts | **Take actions** menu on group row → select status |
 | From flyout | **Take action** → select status |
-
-:::{image} /solutions/images/security-alert-change-status.png
-:alt: Bulk action menu with multiple alerts selected
-:screenshot:
-:::
 
 #### Closing reasons
 ```yaml {applies_to}
@@ -236,7 +231,7 @@ You can run an [Elastic workflow](/explore-analyze/workflows.md) directly from a
 To run a workflow on an individual alert, do one of the following:
 
 * In the Alerts table, click **More actions** ({icon}`boxes_vertical`) in an alert's row, then click **Run workflow**. Use the search bar to select a workflow, then click **Run workflow**.
-* In an alert's details flyout, click **Take action → Run workflow**. Use the search bar to select a workflow, then click **Run workflow**.
+* In an alert's details flyout, click **Take action** → **Run workflow**. Use the search bar to select a workflow, then click **Run workflow**.
 
 ::::{note}
 You can select only enabled workflows.

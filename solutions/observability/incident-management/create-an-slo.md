@@ -25,13 +25,15 @@ products:
 To create an SLO, find **SLOs** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md):
 
 * If you’re creating your first SLO, you’ll see an introductory page. Click the **Create SLO** button.
-* If you’ve created SLOs before, click the **Create new SLO** button in the upper-right corner of the page.
+* If you’ve created SLOs before, select **Create SLO**, then, from the menu, select **Create SLO**.
 
 From here, complete the following steps:
 
 1. [Define your service-level indicator (SLI)](/solutions/observability/incident-management/create-an-slo.md#define-sli).
 2. [Set your objectives](/solutions/observability/incident-management/create-an-slo.md#set-slo).
 3. [Describe your SLO](/solutions/observability/incident-management/create-an-slo.md#slo-describe).
+
+{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` To start from a predefined configuration instead, refer to [Create an SLO from a template](#slo-from-template).
 
 :::{agent-skill}
 :url: https://github.com/elastic/agent-skills@observability-service-reliability
@@ -50,19 +52,19 @@ From the **Choose the SLI type** dropdown, select the type of SLI to use.
 
 The type of SLI to use depends on the location of your data:
 
-* [Custom KQL](/solutions/observability/incident-management/create-an-slo.md#custom-kql): Create an SLI based on raw logs coming from your services.
+* [Custom Query](/solutions/observability/incident-management/create-an-slo.md#custom-kql): Create an SLI based on raw logs coming from your services.
 * [Timeslice metric](/solutions/observability/incident-management/create-an-slo.md#timeslice-metric): Create an SLI based on a custom equation that uses multiple aggregations.
 * [Custom metric](/solutions/observability/incident-management/create-an-slo.md#custom-metric): Create an SLI to define custom equations from metric fields in your indices.
 * [Histogram metric](/solutions/observability/incident-management/create-an-slo.md#histogram-metric): Create an SLI based on histogram metrics.
 * [APM latency and APM availability](/solutions/observability/incident-management/create-an-slo.md#apm-latency-and-availability): Create an SLI based on services using application performance monitoring (APM).
 
-### Custom KQL [custom-kql]
+### Custom Query [custom-kql]
 
 Create an indicator based on any of your {{es}} indices or data views. You define two queries: one that yields the good events from your index, and one that yields the total events from your index.
 
-**Example:** You can define a custom KQL indicator based on the `service-logs` index with the **good query** defined as `nested.field.response.latency <= 100 and nested.field.env : “production”` and the **total query** defined as `nested.field.env : “production”`.
+**Example:** You can define a Custom Query indicator based on the `service-logs` index with the **good query** defined as `nested.field.response.latency <= 100 and nested.field.env : “production”` and the **total query** defined as `nested.field.env : “production”`.
 
-When defining a custom KQL SLI, set the following fields:
+When defining a Custom Query SLI, set the following fields:
 
 * **Index:** The data view or index pattern you want to base the SLI on. For example, `service-logs`.
 * **Timestamp field:** The timestamp field used by the index.
@@ -273,6 +275,30 @@ The SLO target objective as a percentage.
 
 After setting your objectives, give your SLO a name, a short description, and add any relevant tags.
 
+## Create an SLO from a template [slo-from-template]
+```{applies_to}
+stack: ga 9.4+
+serverless: ga
+```
+
+An SLO template is a predefined SLO configuration that comes bundled with some [{{product.integrations}}](integration-docs://reference/index.md) and is available after you install the integration. When you create an SLO from a template, the SLO form opens with the template's values already filled in, so you can review and adjust them instead of setting every field yourself.
+
+Not all integrations include SLO templates. If no templates are available, refer to [Install integration assets](/reference/fleet/install-uninstall-integration-assets.md#install-integration-assets).
+
+To create an SLO from a template:
+
+1. Find **SLOs** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+1. Depending on whether you have existing SLOs:
+
+    * If you're creating your first SLO, select **Create from template** on the introductory page.
+    * If you've created SLOs before, select **Create SLO**, then select **Create from template**.
+
+1. In the **Create SLO from template** flyout, search for the template by name, or use **Filter tags** to narrow the list by tag.
+1. In the **Actions** column for the template, select {icon}`plus_circle` **Create SLO**.
+1. In the SLO form, review the template values and change any that you need to. Refer to the steps in [Define your SLI](#define-sli), [Set your objectives](#set-slo), and [Describe your SLO](#slo-describe) for details on each field.
+1. Select **Create SLO**.
+
+
 
 ## SLO burn rate alert rule [slo-alert-checkbox]
 
@@ -285,7 +311,7 @@ For more information about configuring the rule, see [Create an SLO burn rate ru
 After you’ve created your SLO, you can monitor it from the *SLOs* page in Observability, but you can also add an *SLO Overview* panel to a custom dashboard. Read more about dashboards in [Dashboard and visualizations](/explore-analyze/dashboards.md).
 
 :::{image} /solutions/images/observability-slo-overview-embeddable-widget.png
-:alt: Using the Add panel button to add an SLO Overview widget to a dashboard
+:alt: The Add to dashboard flyout next to a dashboard in edit mode, with SLO Overview selected in the Observability group
 :screenshot:
 :::
 

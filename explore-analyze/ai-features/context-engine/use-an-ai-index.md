@@ -30,18 +30,15 @@ Use the following guides to retrieve context through an agent or application:
 | Configure and test an agent that uses an AI index | [Configure agents to use an AI index](use-context-engine-with-agents.md) |
 | Use an AI index with an {{agent-builder}} agent | [Use {{context-engine}} with {{agent-builder}}](use-context-engine-with-agent-builder.md) |
 | Query an AI index from LangChain or LangGraph | [Query AI indices from LangChain](langchain-integration.md) |
-
-<!--
 | Use an AI index from Claude Code with the {{context-engine}} skill and the `elastic` CLI | [Use {{context-engine}} with Claude Code](use-context-engine-with-claude-code.md) |
--->
 
 ## How retrieval works
 
-Each supported access path lists the AI indices available to the caller, describes the relevant AI index, and queries it for Knowledge Indicators (KIs) or memories. This discovery-first flow provides the correct backing index, field names, and available context instead of requiring the agent or application to guess them. For the complete workflow, refer to [Retrieve context from an AI index](retrieve-context-from-ai-index.md).
+Each supported access path lists the AI indices available to the caller, describes the relevant AI index, and queries it for knowledge documents or memories. This discovery-first flow provides the correct backing index, field names, and available context instead of requiring the agent or application to guess them. For the complete workflow, refer to [Retrieve context from an AI index](retrieve-context-from-ai-index.md).
 
 ## Related pages
 
 The following pages provide reference and maintenance guidance:
 
 - [{{context-engine}} APIs](context-engine-api.md) lists the available operations and links to their complete {{kib}} API reference.
-- [Evaluate and improve Knowledge Indicators](evaluate-and-improve-knowledge-indicators.md) explains how to test retrieved context and improve its automations.
+- [Evaluate and improve knowledge documents](evaluate-and-improve-knowledge-documents.md) explains how to test retrieved context and improve its automations.

@@ -54,29 +54,38 @@ This is the default temporality for [`histogram`](time-series-data-stream-tsds.m
 
 ## Configure temporality [configure-temporality]
 
-If you use the [HTTP OTLP endpoint](/manage-data/data-store/data-streams/tsds-ingest-otlp.md), [managed OTLP intake](opentelemetry://reference/motlp.md), or [Prometheus remote write](/manage-data/data-store/data-streams/tsds-ingest-prometheus-remote-write.md), you don't have to configure anything.
-Both OTLP intakes come with a dimension called `temporality` preconfigured in the mappings and preserve the temporality of ingested metrics from the OTLP [temporality metadata](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#temporality).
-Prometheus remote write V1 only supports counters and classic Prometheus histograms (represented as counters), which are always cumulative. As this matches the default temporality for counters, the {{es}} remote write endpoint does not set up a temporality field.
+How you configure temporality depends on the ingestion path. The OTLP endpoints and Prometheus remote write need no configuration. If you ingest metrics into custom indices, you set a temporality field on the data stream.
 
-If you are manually ingesting metrics into custom indices (for example via `_bulk`), you have to explicitly configure temporality on your data stream.
-To do so, use the [`index.time_series.temporality_field`](elasticsearch://reference/elasticsearch/index-settings/time-series.md#index-time-series-temporality-field) index setting. This setting specifies the name of the field that stores the temporality for each document.
+### Ingestion paths that need no configuration [temporality-no-configuration]
 
-The temporality field must:
+You don't have to configure anything for these ingestion paths:
 
-- Be mapped as [`keyword`](elasticsearch://reference/elasticsearch/mapping-reference/keyword.md#keyword-field-type)
-- Be configured as a [dimension](time-series-data-stream-tsds.md#time-series-dimension) (`time_series_dimension: true`)
+* **OTLP.** The [{{es}} OTLP endpoint](/manage-data/data-store/data-streams/tsds-ingest-otlp.md) and [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) both come with a `temporality` dimension preconfigured in the mappings. They preserve the temporality of ingested metrics from the OTLP [temporality metadata](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#temporality).
 
-Its value must be one of:
+  On {{ech}}, the {{motlp}} preserves temporality for deployments running {{stack}} 9.5.3 or later.
 
-- `delta`: metrics in the document use delta temporality
-- `cumulative`: metrics in the document use cumulative temporality
+* **Prometheus remote write.** [Prometheus remote write](/manage-data/data-store/data-streams/tsds-ingest-prometheus-remote-write.md) V1 supports only counters and classic Prometheus histograms (represented as counters), which are always cumulative. Because this matches the default temporality for counters, the {{es}} remote write endpoint doesn't set up a temporality field.
+
+For temporality support across all ingestion paths and deployment types, refer to [Histogram and counter temporality](opentelemetry://reference/compatibility/limitations.md#histogram-and-counter-temporality).
+
+### Set the temporality field for custom indices [set-temporality-field]
+
+If you ingest metrics into custom indices, for example using `_bulk`, set [`index.time_series.temporality_field`](elasticsearch://reference/elasticsearch/index-settings/time-series.md#index-time-series-temporality-field) on the data stream. This setting names the field that stores the temporality of each document.
+
+You don't need to define the mapping for this field yourself. {{es}} creates it from the index setting. If you do map the field, it must:
+
+* Be mapped as [`keyword`](elasticsearch://reference/elasticsearch/mapping-reference/keyword.md#keyword-field-type)
+* Be configured as a [dimension](time-series-data-stream-tsds.md#time-series-dimension) (`time_series_dimension: true`)
+
+Set the field to one of these values:
+
+* `delta`: metrics in the document use delta temporality.
+* `cumulative`: metrics in the document use cumulative temporality.
 
 If the field is absent or contains any other value, {{es}} uses the default temporality for each metric type: cumulative for counters and delta for histograms.
-You don't need to explicitly define the mapping for the field. It's created automatically based on the index setting.
 
-:::{note} 
-Because `temporality` is a dimension, you can have mixed temporalities per metric: Some series can have `delta` temporality, while others are `cumulative`.
-This is automatically handled when the data is queried or downsampled.
+:::{note}
+Because `temporality` is a dimension, a metric can mix temporalities. Some time series can use `delta` while others use `cumulative`. Queries and downsampling handle this automatically.
 :::
 
 ## How temporality affects queries [temporality-and-queries]

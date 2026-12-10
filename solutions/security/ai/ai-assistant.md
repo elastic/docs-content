@@ -3,22 +3,22 @@ mapped_pages:
   - https://www.elastic.co/guide/en/security/current/security-assistant.html
   - https://www.elastic.co/guide/en/serverless/current/security-ai-assistant.html
 applies_to:
-  stack: ga
+  stack: deprecated 9.6+, ga 9.0-9.5
   serverless:
-    security: ga
+    security: deprecated
 products:
   - id: security
   - id: cloud-serverless
 navigation_title: AI Assistant for Security
+description: Use AI Assistant for Security to investigate alerts, respond to incidents, and generate queries. Agent Builder is the recommended replacement.
 ---
 
 # Elastic AI Assistant for Security
 
-Elastic AI Assistant for Security helps you interact with your {{elastic-sec}} data and assists with tasks such as alert investigation, incident response, and query generation. It provides a chat interface where you can ask questions about the {{stack}} and your data, and provides contextual insights throughout {{kib}} that explain errors and messages and suggest remediation steps.
+::::{include} /solutions/_snippets/security-ai-assistant-deprecated.md
+::::
 
-:::{important}
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Starting in 9.4, [{{agent-builder}}](/solutions/security/ai/agent-builder/agent-builder.md) is the default chat experience in {{elastic-sec}}. To continue using AI Assistant, switch chat experiences in **GenAI Settings**. Refer to [Compare Agent Builder and AI Assistant](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md) for the differences and switching steps.
-:::
+Elastic AI Assistant for Security helps you interact with your {{elastic-sec}} data and assists with tasks such as alert investigation, incident response, and query generation. It provides a chat interface where you can ask questions about the {{stack}} and your data, and provides contextual insights throughout {{kib}} that explain errors and messages and suggest remediation steps.
 
 :::{image} /solutions/images/security-assistant-basic-view.png
 :alt: Image of AI Assistant chat window
@@ -27,7 +27,7 @@ Elastic AI Assistant for Security helps you interact with your {{elastic-sec}} d
 :::
 
 ::::{warning}
-The Elastic AI Assistant is designed to enhance your analysis with smart dialogues. Its capabilities are still developing. You should exercise caution as the quality of its responses might vary. Your insights and feedback will help us improve this feature. Always cross-verify AI-generated advice for accuracy.
+The Elastic AI Assistant is designed to enhance your analysis with smart dialogues. You should exercise caution as the quality of its responses might vary. Always cross-verify AI-generated advice for accuracy.
 ::::
 
 ::::{admonition} Requirements
@@ -406,13 +406,16 @@ When you send alert data to AI Assistant, you may want to obfuscate sensitive in
 
 The **Anonymization** tab of the Security AI settings menu allows you to define default data anonymization behavior for events you send to AI Assistant. Fields with **Allowed** toggled on are included in events provided to AI Assistant. **Allowed** fields with **Anonymized** set to **Yes** are included, but with their values obfuscated (replaced by placeholders), so AI Assistant won't have access to their actual values.
 
+{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` These field-level settings are separate from the [**Anonymization** page for AI requests](/explore-analyze/ai-features/anonymize-ai-requests.md), which masks values that match patterns in requests from features that use {{kib}}'s shared AI integration.
+
 This can help with:
 - **Compliance**: Avoid sending PII or sensitive data to third-party LLM providers.
 - **Privacy**: Protect internal data while still enabling AI analysis.
 - **Policy**: Meet your organization's data handling requirements.
 
 ::::{note}
-You can access anonymization settings directly from the **Attack Discovery** page by clicking the settings (![Settings icon](/solutions/images/security-icon-settings.png "title =20x20")) button next to the model selection dropdown menu.
+:applies_to: {"serverless": {"security": "removed"}, "stack": "removed 9.6+, deprecated =9.5, ga 9.0-9.4"}
+You can access anonymization settings directly from the **Attack Discovery** page by selecting the settings (![Settings icon](/solutions/images/security-icon-settings.png "title =20x20")) button next to the model selection dropdown menu. In {{serverless-short}}, only [Elastic AI SOC Engine (EASE)](/solutions/security/ai/ease/ease-intro.md) projects include the **Attack Discovery** page.
 ::::
 
 :::{image} /solutions/images/security-assistant-anonymization-menu.png

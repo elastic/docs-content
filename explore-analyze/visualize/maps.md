@@ -31,7 +31,7 @@ Use multiple layers and indices to show all your data in a single map. Show how 
 :screenshot:
 :::
 
-To learn about specific types of layers, check out [Heat map layer](../../explore-analyze/visualize/maps/heatmap-layer.md), [Tile layer](../../explore-analyze/visualize/maps/tile-layer.md), and [Vector layer](../../explore-analyze/visualize/maps/vector-layer.md).
+To learn about specific types of layers, check out [Heat map layer](../../explore-analyze/visualize/maps/heatmap-layer.md), [Tile layer](../../explore-analyze/visualize/maps/tile-layer.md), [Vector layer](../../explore-analyze/visualize/maps/vector-layer.md), and [{{esql}} layer](../../explore-analyze/visualize/maps/maps-esql-layer.md).
 
 
 ## Animate spatial temporal data [_animate_spatial_temporal_data]
@@ -64,7 +64,7 @@ This choropleth map shows the density of non-emergency service requests in San D
 :::
 
 $$$maps-esql-fast-mode$$$
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` If the map has an {{esql}} layer, toggling the dashboard's {icon}`bolt` [Fast mode](../query-filter/languages/esql-kibana.md#esql-kibana-fast-mode-toggle) option has no effect on the map. To approximate a `STATS` query on the map, add the [SET approximation directive](../query-filter/languages/esql-kibana.md#esql-kibana-approximation) to the layer query.
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` If the map has an {{esql}} layer, toggling the dashboard's {icon}`bolt` [Fast mode](../query-filter/languages/esql-kibana.md#esql-kibana-fast-mode-toggle) option has no effect on the map. To approximate a `STATS` query on the map, add the [SET approximation directive](../query-filter/languages/esql-kibana.md#esql-kibana-approximation) to the layer query. When {{es}} applies approximation, the map shows a {icon}`bolt` badge in its panel header. Refer to [Interpret approximate results](../query-filter/languages/esql-kibana.md#esql-kibana-approximation-columns).
 
 
 ## Symbolize features using data values [_symbolize_features_using_data_values]

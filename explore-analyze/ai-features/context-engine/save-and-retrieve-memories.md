@@ -54,7 +54,7 @@ You can enable memory when you create an AI index or on an existing user-created
 3. In **Memory**, confirm that **Enable memory** is on. When the global memory setting is enabled, memory is on by default for user-created AI indices, including existing ones.
 4. Confirm that the AI index description identifies the task context that belongs in the index and the questions it should support.
 
-An AI index can contain both automation-generated [Knowledge Indicators (KIs)](concepts.md#knowledge-indicators) and agent-written memories. You cannot enable memory for a managed AI index in {{kib}}. Memory writes are not supported for an AI index whose destination is an index pattern.
+An AI index can contain both automation-generated [knowledge documents](concepts.md#knowledge-documents) and agent-written memories. You cannot enable memory for a managed AI index in {{kib}}. Memory writes are not supported for an AI index whose destination is an index pattern.
 
 ## Add the AI index to an agent
 
@@ -66,7 +66,7 @@ Assign the memory-enabled AI index to a custom agent:
 4. In **AI Indices**, select the memory-enabled AI index under **Additional indices**.
 5. Save the agent, then start a new conversation with it.
 
-With {{context-engine}} enabled, {{agent-builder}} automatically includes the `ki-retrieval` skill for chat agents. When the agent loads the skill, it receives the following retrieval tools:
+With {{context-engine}} enabled and at least one AI index assigned, {{agent-builder}} automatically makes the hidden `ki-retrieval` skill available to the agent, regardless of its type. When the agent loads the skill, it receives the following retrieval tools:
 
 - `platform.context_engine.list_ai_indices`
 - `platform.context_engine.describe_ai_index`
@@ -92,7 +92,7 @@ Confirm that the agent calls `platform.context_engine.remember` and selects the 
 To inspect the memory in {{kib}}:
 
 1. Open **Context**, then select the AI index.
-2. Open the **Knowledge Indicators** tab.
+2. Open the **Knowledge documents** tab.
 3. Filter the list to the `memory.session_fact` type.
 4. Confirm that the title, description, and content identify the saved fact.
 
@@ -111,7 +111,7 @@ Test cross-conversation retrieval so the answer cannot come from the original co
 
 3. Confirm that the agent queries the intended AI index and uses the stored memory in its answer.
 
-The agent recalls active, unexpired memories through the same AI index query operation used to retrieve KIs.
+The agent recalls active, unexpired memories through the same AI index query operation used to retrieve knowledge documents.
 
 ## Forget a memory
 

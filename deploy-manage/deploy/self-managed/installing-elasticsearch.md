@@ -26,6 +26,12 @@ This section includes information on how to set up {{es}} and get it running, in
 
 To quickly set up {{es}} and {{kib}} in Docker for local development or testing, jump to [](/deploy-manage/deploy/self-managed/local-development-installation-quickstart.md).
 
+::::{admonition} Looking for something else?
+This section describes how to download and install the {{es}} software on infrastructure that you manage.
+
+For documentation about using {{es}} after you install it, go to the [{{es}} documentation hub](/products/elasticsearch.md).
+::::
+
 :::{include} /deploy-manage/deploy/_snippets/deploy-options.md
 :::
 
@@ -35,6 +41,8 @@ If you want to install and manage {{es}} yourself, you can:
 
 * Run {{es}} using a [Linux, MacOS, or Windows install package](#elasticsearch-install-packages).
 * Run {{es}} in a [Docker container](#elasticsearch-docker-images).
+
+Which method you choose depends on your company's infrastructure policies and environment. If you don't have an existing preference, Docker containers and Linux packages (`deb` and `rpm`) offer the most straightforward setup. Archive installations (`tar.gz` and `zip`) require more manual effort for installation, upgrades, and ongoing maintenance.
 
 ::::{tip}
 To try out {{stack}} on your own machine, we recommend using Docker and running both {{es}} and {{kib}}. For more information, see [](/deploy-manage/deploy/self-managed/local-development-installation-quickstart.md). This setup is not suitable for production use.

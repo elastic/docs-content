@@ -32,15 +32,12 @@ You must have the **Trusted Applications** [privilege](/solutions/security/confi
 Trusted applications are blindspots for {{elastic-defend}}, because they are not monitored for threats. One avenue attackers use to exploit these blindspots is by DLL (Dynamic Link Library) side-loading, where they leverage processes signed by trusted vendors — such as antivirus software — to execute malicious DLLs. Such activity appears to originate from the trusted application’s process.
 
 ::::{applies-switch}
-
-:::{applies-item} { stack: ga 9.0-9.1}
-Trusted applications can still generate alerts if the application’s process events indicate malicious behavior. To reduce false positive alerts, add an [Endpoint alert exception](/solutions/security/manage-elastic-defend/elastic-endpoint-exceptions.md), which prevents {{elastic-defend}} from generating alerts. To compare trusted applications with other endpoint artifacts, refer to [](/solutions/security/manage-elastic-defend/optimize-elastic-defend.md).
-:::
-
 :::{applies-item} { stack: ga 9.2.5+, serverless: ga }
 Trusted applications are not monitored for malicious behavior, which improves performance.
 :::
-
+:::{applies-item} { stack: ga 9.0-9.1}
+Trusted applications can still generate alerts if the application’s process events indicate malicious behavior. To reduce false positive alerts, add an [Endpoint alert exception](/solutions/security/manage-elastic-defend/elastic-endpoint-exceptions.md), which prevents {{elastic-defend}} from generating alerts. To compare trusted applications with other endpoint artifacts, refer to [](/solutions/security/manage-elastic-defend/optimize-elastic-defend.md).
+:::
 ::::
 
 
@@ -77,7 +74,7 @@ To add a trusted application:
         * `Signature`: (Windows and macOS only) The name of the application’s digital signer.
 
             ::::{tip}
-            To find the signer’s name for an application, go to **Discover** and query the process name of the application’s executable (for example, `process.name : "mctray.exe"` for a McAfee security binary). Then, search the results for the `process.code_signature.subject_name` field, which contains the signer’s name (for example, `McAfee, Inc.`).
+            To find the signer’s name for an application, go to **Discover** and query the process name of the application’s executable. For example, for a McAfee security binary, enter `FROM logs-endpoint.events.* | WHERE process.name == "mctray.exe"` in {{esql}} mode, or `process.name : "mctray.exe"` in classic mode. Then, search the results for the `process.code_signature.subject_name` field, which contains the signer’s name (for example, `McAfee, Inc.`).
             ::::
 
             ::::{note}

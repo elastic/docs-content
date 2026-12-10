@@ -1,0 +1,151 @@
+# Content for the {whats-new} panel on hub pages, keyed by product.
+#
+# This file lives at the root of the documentation set, alongside changelog.yml and
+# redirects.yml. A hub page renders a panel from it with one line: `:product: <key>`.
+#
+# Schema: https://elastic.github.io/docs-builder/syntax/whats-new/
+# Refresh with the docs-hub-whats-new skill. Source the cards from the published
+# release notes and the official what's-new blog, not from changelog YAML.
+
+products:
+  elasticsearch:
+    title: What's new in Elasticsearch
+    id: whats-new
+    intro: Highlights from recent releases.
+    release-links:
+      - label: '{{version.stack}}'
+        url: elasticsearch://release-notes/index.md
+      - label: Serverless
+        url: /release-notes/elastic-cloud-serverless/index.md
+    upgrade-link:
+      label: Upgrade Elasticsearch
+      url: /deploy-manage/upgrade/deployment-or-cluster.md
+    items:
+      - title: ES|QL Data Federation
+        description: Query Parquet, CSV, TSV, and NDJSON files in Amazon S3 with ES|QL, without ingesting them into Elasticsearch. Technical preview.
+        link: elasticsearch://reference/query-languages/esql/esql-data-federation.md
+        availability:
+          - '9.6'
+          - Serverless
+        tag: ES|QL
+        featured: true
+      - title: Flattened fields in ES|QL
+        description: Read flattened fields in ES|QL and extract sub-fields by key with FIELD_EXTRACT, for data such as OpenTelemetry attributes. Generally available.
+        link: elasticsearch://reference/query-languages/esql/esql-flattened-fields.md
+        availability:
+          - '9.6'
+          - Serverless
+        tag: ES|QL
+      - title: Document extraction
+        description: Convert PDFs, images, and web pages into Markdown with Elastic Inference Service (EIS), to prepare them for search and RAG. Technical preview.
+        link: /explore-analyze/elastic-inference/eis.md#document-extraction-on-eis
+        availability:
+          - '9.6'
+          - Serverless
+        tag: Inference
+      - title: Metric exemplars
+        description: Store exemplars sent to the OTLP and Prometheus remote write endpoints, so you can trace a metric back to the request that produced it. Generally available.
+        link: /manage-data/ingest/otlp-endpoint.md#metric-exemplars
+        availability:
+          - '9.6'
+          - Serverless
+        tag: Metrics
+      - title: Native Prometheus and PromQL
+        description: Query Prometheus metrics with PromQL in Elasticsearch. Generally available.
+        link: elasticsearch://reference/query-languages/promql.md
+        availability:
+          - '9.5'
+          - Serverless
+        tag: Metrics
+  kibana:
+    title: What's new in Kibana
+    id: whats-new
+    intro: Highlights from recent releases.
+    release-links:
+      - label: '{{version.stack}}'
+        url: kibana://release-notes/index.md
+      - label: Serverless
+        url: /release-notes/elastic-cloud-serverless/index.md
+    upgrade-link:
+      label: Upgrade Kibana
+      url: /deploy-manage/upgrade/deployment-or-cluster.md
+    items:
+      - title: Custom panels for dashboards
+        description: Add HTML panels to a dashboard with Liquid templates and ES|QL queries, or generate them in Agent Builder chat. Technical preview.
+        link: /explore-analyze/visualize/custom-panels.md
+        availability:
+          - '9.6'
+          - Serverless
+        tag: Dashboards
+        featured: true
+      - title: Data views and Discover sessions APIs
+        description: Define data views and Discover sessions as JSON, so you can review them in Git and deploy them together with your dashboards as code. Generally available.
+        link: https://www.elastic.co/docs/api/doc/kibana/group/endpoint-discover-sessions
+        availability:
+          - '9.6'
+          - Serverless
+        tag: APIs
+      - title: Kibana Universal Alerting
+        description: Write ES|QL rules that track each match as an alert from detection through recovery, and route notifications with reusable action policies. Generally available.
+        link: /explore-analyze/alerting/esql/system-overview.md
+        availability:
+          - '9.6'
+          - Serverless
+        tag: Alerting
+      - title: Share Agent Builder conversations
+        description: Share a conversation with specific people or make it public, so others can read the full history and continue it. Generally available.
+        link: /explore-analyze/ai-features/agent-builder/chat.md#share-a-conversation
+        availability:
+          - '9.6'
+          - Serverless
+        tag: Agent Builder
+      - title: Enhance dashboards using AI
+        description: Let an AI agent tidy the text, layout, and chart styling of a dashboard, then keep or discard the changes. Technical preview.
+        link: /explore-analyze/dashboards/enhance-dashboard-with-ai.md
+        availability:
+          - '9.6'
+          - Serverless
+        tag: Dashboards
+
+  logstash:
+    title: What's new in Logstash
+    id: whats-new
+    intro: Highlights from recent releases.
+    release-links:
+      - label: '{{version.stack}}'
+        url: logstash://release-notes/index.md
+    upgrade-link:
+      label: Upgrade Logstash
+      url: logstash://reference/upgrading-logstash.md
+    items:
+      - title: OTLP metrics export
+        description: Export Logstash monitoring metrics to any OpenTelemetry-compatible endpoint. Technical preview.
+        link: logstash://reference/monitoring-with-opentelemetry.md
+        availability:
+          - '9.5'
+        tag: Monitoring
+        featured: true
+      - title: Kafka integration plugin 12
+        description: The plugin now uses Kafka client 4.x, supports an opt-in consumer group protocol, and drops two partitioner options. Review the breaking changes before you upgrade.
+        link: logstash-docs-md://lsr/plugins-integrations-kafka.md
+        availability:
+          - '9.5'
+        tag: Integrations
+      - title: TLS certificate auto-reload
+        description: Pipelines reload when TLS certificates rotate on disk, without a full pipeline restart.
+        link: logstash://reference/reloading-config.md
+        availability:
+          - '9.5'
+        tag: Security
+      - title: cgroup v2 awareness
+        description: Read resource limits from cgroup v2 as well as v1, for modern Linux hosts and Kubernetes.
+        link: logstash://release-notes/index.md
+        availability:
+          - '9.5'
+        tag: Containers
+      - title: Cloud API keys in Elasticsearch plugins
+        description: The Elasticsearch input, filter, and output plugins accept Elastic Cloud API keys in the api_key option.
+        link: logstash-docs-md://lsr/plugins-outputs-elasticsearch.md
+        availability:
+          - '9.5'
+        tag: Elasticsearch

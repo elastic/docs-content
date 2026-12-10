@@ -25,10 +25,10 @@ To run Attack Discovery from a workflow, you need:
 * The [`securitySolution:enableAttackDiscoveryWorkflows`](kibana://reference/advanced-settings.md#kibana-siem-settings) advanced setting turned on.
 * A [configured LLM connector](/explore-analyze/ai-features/llm-guides/llm-connectors.md), unless your subscription or project already includes an Elastic Managed LLM.
 * A role with the [index privileges](/solutions/security/ai/attack-discovery/grant-access.md#ad-index-privileges) required to generate and read discoveries, and these [{{kib}} privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-role-management.md#adding_kibana_privileges) at minimum:
-  * **Security → Attack discovery**: `All`
-  * **Security → Rules and Exceptions**: `Read`
-  * **Security → Alerts**: `Read`
-  * **Analytics → Workflows**: `All`
+  * **Security** → **Attack discovery**: `All`
+  * **Security** → **Rules and Exceptions**: `Read`
+  * **Security** → **Alerts**: `Read`
+  * **Analytics** → **Workflows**: `All`
 
 ## Configure the Attack Discovery step [run-ad-workflow-configure-step]
 
@@ -80,6 +80,11 @@ steps:
         start: now-24h
         end: now
 ```
+
+:::{note}
+:applies_to: {stack: preview 9.6+, serverless: preview}
+Masking that you configure on the [**Anonymization** page for AI requests](/explore-analyze/ai-features/anonymize-ai-requests.md) applies only to requests that a workflow sends to an AI Connector. It doesn't apply to requests sent to any other connector type, such as OpenAI, Amazon Bedrock, or Google Gemini, or to scheduled Attack Discovery runs. The `anonymizationFields` setting in the request still controls which alert fields are sent to the LLM.
+:::
 
 To limit which alerts are analyzed, add a `filter` (an {{es}} query DSL object) to the request body. Reference the returned run ID in later steps with `{{ steps.generate_discoveries.output.data.execution_uuid }}`, or retrieve the finished discoveries with the [Attack discovery API]({{kib-apis}}group/endpoint-security-attack-discovery-api) once generation completes.
 
