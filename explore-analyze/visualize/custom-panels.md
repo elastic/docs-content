@@ -283,6 +283,10 @@ When a custom panel has a query, it responds to filters and options active on th
 - The time filter. Refer to [Connect the panel to the time filter](#custom-panels-time-filter).
 - The query bar and filter pills. The query fields are also available for suggestions in the query bar and filter editor.
 - [Controls](dashboard-controls.md), including [{{esql}} variable controls](add-variable-controls.md).
+- The [time slider control](add-time-slider-controls.md), if the dashboard has one:
+
+  - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` When a viewer moves the slider, the panel's query runs over the selected range if the query is [connected to the time filter](#custom-panels-time-filter). A panel with **Apply custom time range** turned on keeps its own range and ignores the slider.
+  - {applies_to}`stack: preview =9.6` The panel ignores the slider and follows only the dashboard time filter.
 - [Fast mode](/explore-analyze/query-filter/languages/esql-kibana.md#esql-kibana-fast-mode-toggle) for approximate `STATS` results. A {icon}`bolt` badge in the panel header shows when approximation was applied. Refer to [Interpret approximate results](/explore-analyze/query-filter/languages/esql-kibana.md#esql-kibana-approximation-columns).
 
 A panel without a query renders the same content regardless of the dashboard state.
