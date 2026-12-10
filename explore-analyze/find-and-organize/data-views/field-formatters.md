@@ -10,7 +10,7 @@ products:
 
 # Format data view fields
 
-{{kib}} uses the same field types as {{es}}. Some {{es}} field types are unsupported in {{kib}}. To customize how {{kib}} displays data view fields, use the formatting options.
+You can change how {{kib}} displays a data view field. A formatter changes how its values look, such as showing 5150000 as 4.9MB. A custom label gives the field a different name. {{kib}} uses the same field types as {{es}}, and some {{es}} field types are unsupported in {{kib}}.
 
 ## Before you begin [format-fields-prereqs]
 
@@ -67,7 +67,7 @@ With **- None -**, which is the default, {{kib}} doesn't convert the point.
 
 ## Number field formatters [field-formatters-numeric]
 
-Numeric fields support the [**Boolean**](#field-formatters-boolean), [**Bytes and Bits**](#numeric-pattern-formatters), [**Color / Badge**](#color-badge-field-formatter), [**Currency**](#currency-field-formatter), [**Duration**](#duration-field-formatter), [**Number**](#numeric-pattern-formatters), [**Percentage**](#numeric-pattern-formatters), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
+Number fields support the [**Boolean**](#field-formatters-boolean), [**Bytes and Bits**](#numeric-pattern-formatters), [**Color / Badge**](#color-badge-field-formatter), [**Currency**](#currency-field-formatter), [**Duration**](#duration-field-formatter), [**Number**](#numeric-pattern-formatters), [**Percentage**](#numeric-pattern-formatters), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), and [`Url`](#url-field-formatter) formatters.
 
 ### Bytes and Bits, Number, and Percentage [numeric-pattern-formatters]
 
@@ -145,7 +145,7 @@ The **Static lookup** formatter replaces stored values with labels. It works for
 
 To set it up, select **Add entry**. Enter the stored value in **Key** and the label to show in **Value**. For boolean fields, use `true` or `false` as the key. To label values that have no entry, enter a label in **Value for unknown key**. If you leave that field empty, {{kib}} shows the stored value.
 
-### String transformations [string-transformations]
+### String [string-transformations]
 
 The **String** field formatter applies a transform to any field that supports it. In **Transform**, select one of the supported transformations:
 
@@ -172,13 +172,13 @@ For example, when:
 
 * A field contains a user ID
 * A field uses the `Url` field formatter
-* The URI template is `http://company.net/profiles?user_id={­{{value}}­}`
+* The **URL template** is `http://company.net/profiles?user_id={­{{value}}­}`
 
 The resulting URL replaces `{{value}}` with the user ID from the field.
 
 The `{{value}}` template string URL-encodes the contents of the field. When a field encoded into a URL contains non-ASCII characters, the characters are replaced with a `%` character and the appropriate hexadecimal code. For example, field contents `users/admin` result in the URL template adding `users%2Fadmin`.
 
-When the formatter type is **Image**, the `{{value}}` template string specifies the name of an image at the specified URI.
+When the formatter type is **Image**, the `{{value}}` template string specifies the name of an image at the specified URL.
 
 You can render base64 images from data within a document by using the following **URL template**:
 
@@ -200,7 +200,7 @@ This configuration renders a PNG file in Discover as follows:
 :screenshot:
 :::
 
-When the formatter type is **Audio**, the `{{value}}` template string specifies the name of an audio file at the specified URI.
+When the formatter type is **Audio**, the `{{value}}` template string specifies the name of an audio file at the specified URL.
 
 To pass values directly to the URL without encoding them, use the `{{rawValue}}` string.
 
