@@ -3,7 +3,7 @@ navigation_title: "Configure agents"
 description: Configure source access, instructions, and testing for an agent that retrieves context from AI indices.
 type: overview
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch

@@ -3,7 +3,7 @@ navigation_title: "Manage automations"
 description: Create, inspect, run, schedule, update, and remove the workflow automations that generate knowledge documents.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch

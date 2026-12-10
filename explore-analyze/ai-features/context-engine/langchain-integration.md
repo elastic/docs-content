@@ -3,7 +3,7 @@ navigation_title: "LangChain"
 description: Wrap the Context Engine APIs as LangChain tools, so a LangChain agent can retrieve knowledge documents from your AI Indices.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: kibana

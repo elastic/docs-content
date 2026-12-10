@@ -3,7 +3,7 @@ navigation_title: "Manage sources"
 description: Add Elasticsearch data or connector sources to an AI index, then replace or remove them as its scope changes.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
