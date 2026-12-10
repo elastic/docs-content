@@ -39,16 +39,6 @@ If Synthetics browser data streams are storing data longer than necessary, you c
 To find Synthetics data streams:
 
 ::::{applies-switch}
-
-:::{applies-item} stack:
-
-1. In {{kib}}, navigate to [Index Management](/manage-data/data-store/perform-index-operations.md#manage-indices).
-2. Filter the list of data streams for those containing the term `synthetics`.
-
-    1. In the UI there will be three types of browser data streams: `synthetics-browser-*`, `synthetics-browser.network-*`, and `synthetics-browser.screenshot-*`.
-
-:::
-
 :::{applies-item} serverless:
 
 1. Navigate to **Project settings** → **Management** → **Index Management** → **Data Streams**.
@@ -57,7 +47,14 @@ To find Synthetics data streams:
     1. In the UI there will be three types of browser data streams: `synthetics-browser-*`, `synthetics-browser.network-*`, and `synthetics-browser.screenshot-*`.
 
 :::
+:::{applies-item} stack:
 
+1. In {{kib}}, navigate to [Index Management](/manage-data/data-store/perform-index-operations.md#manage-indices).
+2. Filter the list of data streams for those containing the term `synthetics`.
+
+    1. In the UI there will be three types of browser data streams: `synthetics-browser-*`, `synthetics-browser.network-*`, and `synthetics-browser.screenshot-*`.
+
+:::
 ::::
 
 Then, you can refer to [](/reference/fleet/data-streams-ilm-tutorial.md) to learn how to apply a custom {{ilm-init}} policy to the browser data streams.
