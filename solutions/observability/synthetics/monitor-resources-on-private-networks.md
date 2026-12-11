@@ -113,12 +113,8 @@ docker run \
   --env FLEET_ENROLL=1 \
   --env FLEET_URL={fleet_server_host_url} \
   --env FLEET_ENROLLMENT_TOKEN={enrollment_token} \
-  --cap-add=NET_RAW \
-  --cap-add=SETUID \
   --rm docker.elastic.co/elastic-agent/elastic-agent-complete:{{version.stack}}
 ```
-
-The `elastic-agent-complete` container, when running as Synthetics Private Locations, requires additional capabilities to operate correctly. Ensure `NET_RAW` and `SETUID` are enabled on the container.
 
 :::
 
@@ -130,16 +126,18 @@ docker run \
   --env FLEET_ENROLL=1 \
   --env FLEET_URL={fleet_server_host_url} \
   --env FLEET_ENROLLMENT_TOKEN={enrollment_token} \
-  --cap-add=NET_RAW \
-  --cap-add=SETUID \
   --rm docker.elastic.co/elastic-agent/elastic-agent:{{version.stack}}
 ```
-
-The `elastic-agent` container, when running as Synthetics Private Locations, requires additional capabilities to operate correctly. Ensure `NET_RAW` and `SETUID` are enabled on the container.
 
 :::
 
 ::::
+
+Add container capabilities based on the monitor types and the user that runs {{agent}}:
+
+* **ICMP monitors**: Add `--cap-add=NET_RAW` to let Heartbeat open ICMP sockets. On Linux, you can instead allow unprivileged ping by setting `net.ipv4.ping_group_range` for the user that runs Heartbeat. If you do not run ICMP monitors, you do not need `NET_RAW`.
+* **Browser and API monitors**: If {{agent}} runs as root, add `--cap-add=SETUID`. Heartbeat uses it to start the Node.js process as the user named by `BEAT_SETUID_AS`. If {{agent}} runs as a non-root user, it does not need to change its user ID and does not need `SETUID` for this purpose.
+* **TCP and HTTP monitors**: These monitor types do not need `NET_RAW` or `SETUID`.
 
 ::::{note}
 You may need to set other environment variables. Learn how in [{{agent}} environment variables guide](/reference/fleet/agent-environment-variables.md).
