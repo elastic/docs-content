@@ -390,6 +390,16 @@ stack: preview 9.3
 :::{include} ../../_snippets/multi-value-esql-controls.md
 :::
 
+% Link from the product
+### Make selection optional [esql-any-controls]
+```{applies_to}
+serverless: preview
+stack: preview 9.7
+```
+
+:::{include} ../../_snippets/any-esql-controls.md
+:::
+
 
 ## Manage queries
 
