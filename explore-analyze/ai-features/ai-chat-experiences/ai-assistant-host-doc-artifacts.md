@@ -53,6 +53,8 @@ For example, when {{kib}} is 9.1, the ZIP files are:
 
 Download the ZIP files from [kibana-knowledge-base-artifacts.elastic.co](https://kibana-knowledge-base-artifacts.elastic.co/) when you can reach that host, or copy them from another trusted source that already hosts the same ZIP files if you’re fully offline.
 
+To also serve Security labs content, refer to [Include Security labs content](#include-security-labs-content-in-the-artifact-repository).
+
 ::::
 
 ::::{step} Upload the ZIP files to your bucket
@@ -147,6 +149,8 @@ For example, when {{kib}} is 9.1, the ZIP files are:
 * `kb-product-doc-security-9.1.zip`
 
 Download the ZIP files from [kibana-knowledge-base-artifacts.elastic.co](https://kibana-knowledge-base-artifacts.elastic.co/) when you can reach that host, or copy them from another trusted source that already hosts the same ZIP files if you’re fully offline.
+
+To also serve Security labs content, refer to [Include Security labs content](#include-security-labs-content-in-the-artifact-repository).
 
 ::::
 
@@ -247,6 +251,8 @@ For example, when {{kib}} is 9.1:
 
 Download the ZIP files from [kibana-knowledge-base-artifacts.elastic.co](https://kibana-knowledge-base-artifacts.elastic.co/) when you can reach that host, or copy them from another trusted source that already hosts the same ZIP files if you’re fully offline.
 
+To also serve Security labs content, refer to [Include Security labs content](#include-security-labs-content-in-the-artifact-repository).
+
 ::::
 
 ::::{step} Create the `index.xml` listing file
@@ -318,3 +324,32 @@ The steps to install Elastic documentation depend on the AI chat experience that
 ::::::
 
 :::::::
+
+## Include Security labs content [include-security-labs-content-in-the-artifact-repository]
+
+```{applies_to}
+self: preview =9.3, ga 9.4+
+```
+
+[Security labs content](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#security-labs-content) is published as separate ZIP files whose names start with `security-labs-`. Unlike the product documentation ZIP files, they aren't tied to your {{kib}} version. {{kib}} installs the newest Security labs ZIP file that it can read for your version and {{infer}} endpoint, and ignores the others.
+
+To serve Security labs content from your repository:
+
+1. Find the most recent publish date in the `security-labs-` file names at [kibana-knowledge-base-artifacts.elastic.co](https://kibana-knowledge-base-artifacts.elastic.co/), for example `2026.11.20`.
+2. Copy every `security-labs-` ZIP file with that date into the same location as your product documentation ZIP files. Each publish includes several variants for different {{kib}} versions and {{infer}} endpoints, so copying all of them ensures that your {{kib}} version finds one it can read.
+3. Add a `<Contents>` entry for each Security labs ZIP file to `index.xml`. For example:
+
+    ```xml
+    <Contents>
+        <Key>security-labs-2026.11.20.zip</Key>
+    </Contents>
+    ```
+
+4. Install Security labs content from **GenAI Settings**. To get newer content later, repeat these steps with the newer files.
+
+:::{note}
+Security labs articles describe real malware and attack techniques, so some antivirus software flags the Security labs ZIP files. If your antivirus software quarantines them, exclude these folders from scanning, or leave Security labs content out of your repository:
+
+* The folder that holds your artifact repository.
+* The `ai-kb-artifacts` folder in the {{kib}} data path, where {{kib}} temporarily downloads ZIP files during installation.
+:::
