@@ -36,6 +36,7 @@ AutoOps diagnoses issues in {{es}} by analyzing hundreds of metrics, providing r
     * Resource utilization.
 * Multi-deployment dashboard to quickly spot issues across all clusters.
 * Possibility to customize event triggers and connect to different notification services such as PagerDuty, Slack, MS Teams, and webhooks.
+* An API to retrieve detected issues programmatically and use them in scripts, internal dashboards, and AI agents.
 * Coming soon: Long-term reports for sustained evaluation.
 
 For a full list of what AutoOps can detect and help you resolve, refer to [AutoOps insights](autoops-insights://elasticsearch/index.md).
@@ -77,4 +78,5 @@ In this section, you'll find the following information:
 * [Regions](/deploy-manage/monitor/autoops/ec-autoops-regions.md) where AutoOps is available.
 * Which [views](/deploy-manage/monitor/autoops/views.md) AutoOps offers to gain insight into your deployment.
 * What AutoOps [events](/deploy-manage/monitor/autoops/ec-autoops-events.md) are and how you can configure [event settings](/deploy-manage/monitor/autoops/ec-autoops-event-settings.md) and [notifications](/deploy-manage/monitor/autoops/ec-autoops-notifications-settings.md).
+* How to retrieve detected events and recommendations with the [Insights API](/deploy-manage/monitor/autoops/autoops-insights-api.md).
 * [Frequently asked questions](/deploy-manage/monitor/autoops/ec-autoops-faq.md) about AutoOps.
