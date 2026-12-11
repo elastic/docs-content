@@ -1,4 +1,5 @@
 ---
+description: Fix Elasticsearch rejected requests and HTTP 429 TOO_MANY_REQUESTS errors, including es_rejected_execution_exception. Identify whether thread pools, circuit breakers, or indexing pressure are saturated.
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/rejected-requests.html
 applies_to:
@@ -8,15 +9,17 @@ products:
   - id: elasticsearch
 ---
 
-# Rejected requests [rejected-requests]
+# Fix rejected requests and HTTP 429 errors in {{es}} [rejected-requests]
+
+{{es}} rejects requests with an HTTP `429` `TOO_MANY_REQUESTS` response, often an `es_rejected_execution_exception`, when a resource is depleted. To fix it, identify which one is saturated: [thread pools](#check-threadpools), [circuit breakers](#check-circuit-breakers), or [indexing pressure](#check-indexing-pressure). Then follow [how to prevent rejected requests](#prevent-rejected-requests).
 
 When {{es}} rejects a request, it stops the operation and returns an HTTP `429` response code for a `TOO_MANY_REQUESTS` error. The returned HTTP response body includes information on why the operation was rejected. You can retry HTTP `429` errors, but it's generally best to implement [exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff) to avoid exacerbating performance issues.
 
-## Check rejected tasks [check-rejected-tasks]
+## How to find what is causing rejected requests [check-rejected-tasks]
 
 Rejected requests are frequently caused by depleted resources. The most common of these are described here.
 
-### Review thread pools [check-threadpools]
+### How to check for thread pool rejections [check-threadpools]
 
 To check the number of rejected tasks for each thread pool, use the [cat thread pool API]({{es-apis}}operation/operation-cat-thread-pool):
 
@@ -50,7 +53,7 @@ The following examples demonstrate typical `queue capacity` errors.
 
 To troubleshoot ongoing thread pool rejection errors, check [task queue backlog due to thread pool](task-queue-backlog.md#diagnose-task-queue-thread-pool). Refer to the [Threadpool Rejections video](https://www.youtube.com/watch?v=auZJRXoAVpI) for a troubleshooting walkthrough.
 
-## Inspect circuit breakers [check-circuit-breakers]
+## How to check for circuit breaker rejections [check-circuit-breakers]
 
 To check the number of tripped [circuit breakers](elasticsearch://reference/elasticsearch/configuration-reference/circuit-breaker-settings.md), use the [node stats API]({{es-apis}}operation/operation-nodes-stats).
 
@@ -62,7 +65,7 @@ These statistics are cumulative from node startup. For more information, see [ci
 
 Refer to the [Circuit Breaker Error video](https://www.youtube.com/watch?v=k3wYlRVbMSw) for a troubleshooting walkthrough.
 
-## Analyze indexing pressure [check-indexing-pressure]
+## How to check for indexing pressure rejections [check-indexing-pressure]
 
 {{es}} reserves part of its JVM for indexing. An error can occur if heap usage exceeds the [`indexing_pressure.memory.limit` setting](elasticsearch://reference/elasticsearch/configuration-reference/indexing-pressure-settings.md#memory-limits). To check the number of [indexing pressure](elasticsearch://reference/elasticsearch/configuration-reference/indexing-pressure-settings.md) rejections, use the [node stats API]({{es-apis}}operation/operation-nodes-stats).
 
@@ -109,7 +112,7 @@ These errors are often related to:
 
 Refer to the [Index Pressure Rejections video](https://www.youtube.com/watch?v=QuV8QqSfc0c) for a troubleshooting walkthrough.
 
-## Prevent rejected requests [prevent-rejected-requests]
+## How to prevent rejected requests [prevent-rejected-requests]
 
 :::{include} /deploy-manage/_snippets/autoops-callout-with-ech.md
 :::
