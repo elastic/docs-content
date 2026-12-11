@@ -99,7 +99,7 @@ Partially mounted index
     Indices managed by {{ilm-init}} are prefixed with `partial-` when partially mounted.
 
 
-To partially mount an index, you must have one or more nodes with a shared cache available. By default, dedicated frozen data tier nodes (nodes with the `data_frozen` role and no other data roles) have a shared cache configured using the greater of 90% of total disk space and total disk space subtracted a headroom of 100GB.
+To partially mount an index, you must have one or more nodes with a shared cache available. By default, dedicated frozen data tier nodes (nodes with the `data_frozen` role and no other data roles) have a shared cache configured using the greater of 90% of total disk space and total disk space subtracted a headroom of 100 GiB.
 
 Using a dedicated [frozen data tier](/manage-data/lifecycle/data-tiers.md#frozen-tier) is highly recommended for production use. If you do not have a dedicated frozen tier, you must configure the `xpack.searchable.snapshot.shared_cache.size` setting to reserve space for the cache on one or more nodes. Partially mounted indices are only allocated to nodes that have a shared cache.
 
@@ -123,12 +123,12 @@ $$$searchable-snapshots-shared-cache$$$
 :   ([Static](../../deploy/self-managed/configure-elasticsearch.md#static-cluster-setting)) Disk space reserved for the shared cache of partially mounted indices. Accepts a percentage of total disk space or an absolute [byte value](elasticsearch://reference/elasticsearch/rest-apis/api-conventions.md#byte-units). Defaults to `90%` of total disk space for dedicated frozen data tier nodes. Otherwise defaults to `0b`.
 
 `xpack.searchable.snapshot.shared_cache.size.max_headroom`
-:   ([Static](../../deploy/self-managed/configure-elasticsearch.md#static-cluster-setting), [byte value](elasticsearch://reference/elasticsearch/rest-apis/api-conventions.md#byte-units)) For dedicated frozen tier nodes, the max headroom to maintain. If `xpack.searchable.snapshot.shared_cache.size` is not explicitly set, this setting defaults to `100GB`. Otherwise it defaults to `-1` (not set). You can only configure this setting if `xpack.searchable.snapshot.shared_cache.size` is set as a percentage.
+:   ([Static](../../deploy/self-managed/configure-elasticsearch.md#static-cluster-setting), [byte value](elasticsearch://reference/elasticsearch/rest-apis/api-conventions.md#byte-units)) For dedicated frozen tier nodes, the max headroom to maintain. If `xpack.searchable.snapshot.shared_cache.size` is not explicitly set, this setting defaults to `100GB` (100 GiB). Otherwise it defaults to `-1` (not set). You can only configure this setting if `xpack.searchable.snapshot.shared_cache.size` is set as a percentage.
 
 To illustrate how these settings work in concert let us look at two examples when using the default values of the settings on a dedicated frozen node:
 
-* A 4000 GB disk will result in a shared cache sized at 3900 GB. 90% of 4000 GB is 3600 GB, leaving 400 GB headroom. The default `max_headroom` of 100 GB takes effect, and the result is therefore 3900 GB.
-* A 400 GB disk will result in a shared cache sized at 360 GB.
+* A 4000 GiB disk will result in a shared cache sized at 3900 GiB. 90% of 4000 GiB is 3600 GiB, leaving 400 GiB headroom. The default `max_headroom` of 100 GiB takes effect, and the result is therefore 3900 GiB.
+* A 400 GiB disk will result in a shared cache sized at 360 GiB.
 
 You can configure the settings in [`elasticsearch.yml`](/deploy-manage/stack-settings.md):
 
@@ -138,6 +138,12 @@ xpack.searchable.snapshot.shared_cache.size: 4TB
 
 ::::{important}
 You can only configure these settings on nodes with the [`data_frozen`](../../distributed-architecture/clusters-nodes-shards/node-roles.md#data-frozen-node) role. Additionally, nodes with a shared cache can only have a single [data path](/deploy-manage/deploy/self-managed/important-settings-configuration.md#path-settings).
+::::
+
+::::{note}
+When a node starts, {{es}} preallocates the shared cache as a single file in the data path. {{es}} calculates the size of this file from the total size of the filesystem, as in the previous examples, but it can only use space that is available to the user that runs {{es}}. Space that the filesystem reserves for the `root` user is not available. For example, `ext4` reserves 5% of the filesystem by default. On the 4000 GiB disk in the first example, the shared cache is 3900 GiB, but a 5% reservation leaves only 3800 GiB available, so the node fails to start even though the disk is empty. For more information, refer to [Path settings](elasticsearch://reference/elasticsearch/configuration-reference/path.md).
+
+% TODO: Once https://github.com/elastic/elasticsearch/pull/169455 merges, link to the new section instead: [Filesystem requirements for nodes with a shared cache](elasticsearch://reference/elasticsearch/configuration-reference/path.md#shared-cache-filesystem)
 ::::
 
 
