@@ -124,7 +124,7 @@ Yes. {{managed-integrations}} support traffic filtering, and no additional confi
 
 ### Are {{managed-integrations}} supported in environments with Private Link enabled?
 
-Yes. {{managed-integrations}} are supported with AWS PrivateLink, Azure Private Link, and GCP Private Service Connect across both {{serverless-full}} and {{ech}} deployments.
+{{managed-integrations}} support AWS PrivateLink, Azure Private Link, and GCP Private Service Connect in both {{serverless-full}} and {{ech}} deployments. Data sent to your project or cluster can travel over Private Link. However, {{managed-integrations}} can't pull data from cloud data sources over Private Link. Because Private Link is unidirectional, only data sent to Elastic uses it. All other traffic goes over the public internet. 
 
 ## Limits and behavior [managed-integrations-faq-limits]
 
