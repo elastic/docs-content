@@ -42,7 +42,10 @@ Color-coded indicators appear on the left side of each row in the data table, he
 
 ### Default columns for alert data
 
-When you use a {{data-source}} that includes security alerts data, such as the default {{elastic-sec}} {{data-source}}, **Discover** displays pre-configured columns optimized for alert triage.
+When you explore security alerts data, **Discover** displays pre-configured columns optimized for alert triage. What counts as security alerts data depends on your query mode:
+
+- {applies_to}`security: ga` {applies_to}`stack: ga 9.6+` In {{esql}} mode, the columns appear when the `FROM` command names an alerts index, such as `FROM .alerts-security.alerts-default`. By default, the query that **Discover** opens with in the {{elastic-sec}} solution view already names the alerts index.
+- In classic mode, the columns appear when you select a {{data-source}} that includes security alerts data, such as the default {{elastic-sec}} {{data-source}}.
 
 ### Alert and event details flyout
 
@@ -54,6 +57,8 @@ When you expand an alert or event row in **Discover**, a details flyout opens. T
 The document flyout includes an overview tab, plus **Table** and **JSON** tabs. The **Take action** button at the bottom lets you interact with the document.
 
 For alerts, the header also displays the status, risk score, assignees, and attached notes. Click **Add note** to open the [Notes](/solutions/security/detect-and-alert/view-detection-alert-details.md#expanded-notes-view) flyout, where you can view and add notes using a markdown editor.
+
+In {{esql}} mode, the Security flyout opens for rows that have an `event.kind` value. If your query drops that field, for example with `KEEP`, **Discover** opens the default document flyout instead. If the flyout shows a message that asks for `METADATA _id, _index`, add them on the `FROM` line and run the query again.
 
 The overview tab includes the following sections:
 
