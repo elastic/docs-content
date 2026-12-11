@@ -88,6 +88,7 @@ The Cases steps group into seven operational categories. Jump to any step:
 [`cases.setDescription`](#cases-setdescription) ·
 [`cases.setCategory`](#cases-setcategory) ·
 [`cases.setCustomField`](#cases-setcustomfield) ·
+[`cases.setExtendedFields`](#cases-setextendedfields) ·
 [`cases.closeCase`](#cases-closecase)
 
 **Attach content**
@@ -134,7 +135,9 @@ Create a case with a title, description, severity, tags, and optional assignees.
 | `tags` | `with` | `string[]` | No | Tags to apply to the case. |
 | `assignees` | `with` | array | No | Array of `{ uid }` objects. |
 | `category` | `with` | string | No | Case category. |
-| `customFields` | `with` | array | No | Custom field values. |
+| `customFields` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` | `with` | array | No | Custom field values for the case. Use `extended_fields` instead. |
+| `extended_fields` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | `with` | object | No | Custom field values, keyed by storage key. Refer to [Use workflows to set and update custom case field values](/explore-analyze/cases/set-custom-case-field-values.md). |
+| `template` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | `with` | object | No | Template to create the case from, as `{ id, version? }`. To find the ID, use the [Get all case templates]({{kib-apis}}operation/operation-getcasetemplatesdefaultspace) API. |
 | `settings` | `with` | object | No | Case settings, for example `syncAlerts`. |
 
 ```yaml
@@ -148,19 +151,23 @@ Create a case with a title, description, severity, tags, and optional assignees.
     owner: "securitySolution"
 ```
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To create the case from a [case template](/explore-analyze/cases/manage-case-templates.md), set `template`. To also use the template's title and description, use [`cases.createCaseFromTemplate`](#cases-createcasefromtemplate) instead. For how the template and `extended_fields` fill in the case, refer to [Set values on a new case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create).
+
 ### `cases.createCaseFromTemplate` [cases-createcasefromtemplate]
 
-Create a case from a configured case template. Useful when a team has pre-defined case shapes (default title, description, tags, severity) for common scenarios.
+Create a case from a case template. Use this step when your team relies on templates to set the title, description, tags, and severity of common cases.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `case_template_id` | `with` | string | Yes | ID of the template to apply. |
-| `overwrites` | `with` | object | No | Fields to override on the templated case, for example `title`, `tags`. |
+| `owner` | `with` | string | Yes | Case owner: `securitySolution`, `observability`, or `cases`. Must match the owner of the template. |
+| `case_template_id` | `with` | string | Yes | ID of the template to apply.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To find the ID of a [case template](/explore-analyze/cases/manage-case-templates.md), use the [Get all case templates]({{kib-apis}}operation/operation-getcasetemplatesdefaultspace) API. For how the step finds the template, refer to [Create a case with the template's title and description](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create-from-template). |
+| `overwrites` | `with` | object | No | Fields to override on the templated case, for example `title`, `tags`. If the template has no default title, include `title`. If it has no default description, include `description`.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields`. Refer to [Create a case with the template's title and description](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create-from-template). |
 
 ```yaml
 - name: create_from_template
   type: cases.createCaseFromTemplate
   with:
+    owner: "securitySolution"
     case_template_id: "malware-triage-template"
     overwrites:
       title: "Malware: {{ event.alerts[0].host.name }}"
@@ -168,19 +175,18 @@ Create a case from a configured case template. Useful when a team has pre-define
 
 ### `cases.getCase` [cases-getcase]
 
-Retrieve a complete case object by ID. Optionally include comments and attachments in the response.
+Retrieve a complete case object by ID. To get the case's comments and other attachments, use [`cases.getAllAttachments`](#cases-getallattachments).
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
-| `include_comments` | `with` | boolean | Yes | Whether to include comments and attachments in the response. |
+| `include_comments` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.5+, ga =9.4` | `with` | boolean | No | Whether to include comments and attachments in the response. Defaults to `false`. Use [`cases.getAllAttachments`](#cases-getallattachments) instead. |
 
 ```yaml
 - name: fetch_case
   type: cases.getCase
   with:
     case_id: "{{ inputs.case_id }}"
-    include_comments: true
 ```
 
 ### `cases.getCases` [cases-getcases]
@@ -293,7 +299,7 @@ Update one case's fields. Changes go inside a required `updates` object. To avoi
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
-| `updates` | `with` | object | Yes | Fields to update. At least one field required. Includes `title`, `description`, `status`, `severity`, `category`, `tags`, `assignees`, `settings`, and more. |
+| `updates` | `with` | object | Yes | Fields to update. At least one field required. Includes `title`, `description`, `status`, `severity`, `category`, `tags`, `assignees`, `settings`, and more.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields`. Refer to [Update or clear values on an existing case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-update).<br>{applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` `customFields`: Custom field values for the case. Use `extended_fields` instead. |
 
 ```yaml
 - name: escalate
@@ -305,6 +311,8 @@ Update one case's fields. Changes go inside a required `updates` object. To avoi
       severity: "critical"
       tags: ["escalated"]
 ```
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To switch or remove the case's [case template](/explore-analyze/cases/manage-case-templates.md), set `updates.template`. Refer to [Switch or remove a case's template](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-switch-template).
 
 :::{important}
 Update fields must sit inside the `updates` object, not at the top level of `with`. `updates: { status: open }` is valid; `with: { status: open, case_id: ... }` is not.
@@ -392,6 +400,13 @@ Set a case's category.
 
 ### `cases.setCustomField` [cases-setcustomfield]
 
+```{applies_to}
+serverless: deprecated
+stack: deprecated 9.6+, ga 9.4-9.5
+```
+
+In new workflows, use [`cases.setExtendedFields`](#cases-setextendedfields) instead, and set each field by its [storage key](/explore-analyze/cases/set-custom-case-field-values.md#case-field-values-storage-keys). Workflows that already use this step keep working.
+
 Set a single custom-field value on a case. The `field_name` parameter is the system-set custom-field identifier (a UUID-style string), not the human-readable label you see in the UI.
 
 | Parameter | Location | Type | Required | Description |
@@ -409,6 +424,33 @@ Set a single custom-field value on a case. The `field_name` parameter is the sys
     case_id: "{{ steps.create_case.output.case.id }}"
     field_name: "4b8c9d2e-1a5f-4f7a-9c3b-2d6e8f1a3b5c"
     value: "soc-team"
+```
+
+### `cases.setExtendedFields` [cases-setextendedfields]
+
+```{applies_to}
+serverless: ga
+stack: ga 9.5+
+```
+
+Set or clear one or more custom field values on an existing case. For how to find each field's storage key, format its value, and check the result, refer to [Use workflows to set and update custom case field values](/explore-analyze/cases/set-custom-case-field-values.md).
+
+| Parameter | Location | Type | Required | Description |
+|---|---|---|---|---|
+| `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `fields` | `with` | object | Yes | Map of storage key to value. |
+| `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
+
+Output: `{ case: object }` (the updated case).
+
+```yaml
+- name: set_case_fields
+  type: cases.setExtendedFields
+  with:
+    case_id: "{{ steps.create_case.output.case.id }}"
+    fields:
+      ticket_number_as_keyword: "INC-4287"
+      attack_types_as_keyword: '["phishing","malware"]'
 ```
 
 ### `cases.closeCase` [cases-closecase]

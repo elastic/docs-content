@@ -31,7 +31,7 @@ When you create a field, leave **Global field** cleared for a reusable field, or
 
 When you create a field, set its type to control what input appears on the case form and what kind of value it accepts. For example, set the type to Text for a single line of text, Number for a numeric value, or Dropdown for a list of choices.
 
-In YAML, the type is the `control` key (for example, `INPUT_TEXT` for Text or `SELECT_BASIC` for Dropdown). Refer to [Field types and metadata](yaml-template-schema-reference.md#case-templates-field-types-ref) for the full mapping.
+In YAML, the type is the `control` key (for example, `INPUT_TEXT` for Text or `SELECT_BASIC` for Dropdown). Refer to [Field types and metadata](yaml-template-schema-reference.md#case-templates-field-types-ref) for the full mapping. For the format of the value that each type stores, refer to [Field value formats](yaml-template-schema-reference.md#case-templates-field-value-formats).
 
 | Type | Description |
 | --- | --- |
@@ -41,7 +41,7 @@ In YAML, the type is the `control` key (for example, `INPUT_TEXT` for Text or `S
 | Dropdown | A single choice from a list of options. |
 | Radio buttons | A single choice from 2 to 20 options. |
 | Checkboxes | A multi-select from up to 30 options. |
-| Date/time picker | A date, optionally with a time and time zone. |
+| Date picker | A date, optionally with a time and time zone. |
 | User selection | One or more {{kib}} users. |
 | Toggle | An on/off toggle. |
 | Markdown (display only) | A display-only Markdown block. |
@@ -96,7 +96,8 @@ You can also show or hide a field, or make it required, based on the value of an
 
 ## What to do next with the field library [case-field-library-next-steps]
 
-From here, you can add fields to templates and look up YAML keys.
+From here, you can add fields to templates, look up YAML keys, and set field values from workflows or the API.
 
 - [Create case templates](create-case-templates.md): Add your library fields to a template and set their default values.
 - [YAML schema reference](yaml-template-schema-reference.md): Look up supported keys, field types, and validation options.
+- [Use workflows to set and update custom case field values](set-custom-case-field-values.md): Set and clear field values on cases by their storage keys.
