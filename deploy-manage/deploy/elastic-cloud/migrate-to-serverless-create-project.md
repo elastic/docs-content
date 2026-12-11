@@ -10,13 +10,9 @@ type: how-to
 
 # Create the destination project [migrate-to-serverless-create]
 
-**Serverless migration process**
+![Serverless migration process, step 2 of 4. Assess, create project, prepare and test, and switch to production. The preparation cycle runs from Prepare to Transfer data to Test and validate and back to Prepare. Create project is the current phase.](/deploy-manage/images/serverless-migration-navigation-grouped-create-project.svg)
 
-:::{image} /deploy-manage/images/serverless-migration-navigation-grouped-create-project.svg
-:alt: Assess, create project, prepare and test, and switch to production. The preparation cycle runs from Prepare to Transfer data to Test and validate and back to Prepare. Create project is the current phase.
-:::
-
-Previous: [Assess](migrate-to-serverless-assess.md) · Next: [Prepare destination](migrate-to-serverless-prepare.md)
+Previous: [1. Assess](migrate-to-serverless-assess.md) · Next: [3.1 Prepare destination](migrate-to-serverless-prepare.md)
 
 * * *
 
