@@ -28,7 +28,7 @@ For details, refer to [{{agent-builder}} permissions](/explore-analyze/ai-featur
 ::::
 
 [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) replaces Elastic AI Assistants:
-- {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: deprecated` {{obs-ai-assistant}}
+- {applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: { observability: deprecated }` {{obs-ai-assistant}}
 - {applies_to}`stack: ga 9.0-9.5, deprecated 9.6+` {applies_to}`serverless: deprecated` AI Assistant for Security
 
 Switching changes the chat experience only. It doesn't migrate your AI Assistant conversations, prompts, or knowledge base entries, and {{agent-builder}} can't be configured to access these resources. Use the [feature replacements](#feature-differences-between-agent-builder-and-ai-assistant) to re-create what you need.
@@ -37,6 +37,11 @@ Switching changes the chat experience only. It doesn't migrate your AI Assistant
 
 - {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Agent Builder is the default chat experience for all solutions.
 - {applies_to}`stack: ga =9.3` Agent Builder is the default for {{es}} solution users. {{product.observability}} and {{product.security}} solution users can switch to Agent Builder to opt in.
+
+:::{note}
+:applies_to: {"serverless": {"elasticsearch": "ga", "vectordb": "ga"}}
+In {{es}} and {{es}} {{vectordb}} projects, {{agent-builder}} is the only chat experience, so the steps to switch don't apply. If you used the AI Assistant in these projects before, you can re-create what you stored in its knowledge base by following [Replace knowledge base content](#replace-knowledge-base-content).
+:::
 
 {{kib}} might prompt you to switch when your deployment supports it and you have sufficient privileges. You can also switch at any time:
 
@@ -58,7 +63,7 @@ Most AI Assistant features have an {{agent-builder}} equivalent. Availability va
 | :--- | :--- |
 | **Chat sharing and duplication** | {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Conversations can be shared with specific users or publicly. Only the owner of a conversation can [share it](/explore-analyze/ai-features/agent-builder/chat.md#share-a-conversation). Members can continue a shared conversation. Duplication isn't available. |
 | **Chat archiving**<br>({{observability}}) | Not available.<br>{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` [Pin conversations](/explore-analyze/ai-features/agent-builder/chat.md#pin-conversations) instead. |
-| **Data anonymization** | {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` Pattern-based and off by default. Unlike AI Assistant, you choose patterns to mask, not alert fields. Built-in patterns cover email addresses, IP addresses, host names, and account names (off by default), and you can add your own regular expressions. To turn it on, open **Stack Management**, select **Anonymization** in the **AI** section, then turn on **Mask PII in AI requests** on the **Settings** tab. This page requires an Enterprise [subscription](https://www.elastic.co/pricing) or the equivalent {{serverless-short}} [project feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md), and the **Advanced Settings: All** and **Actions and Connectors** [privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-management). Masking doesn't apply to data sent directly to a connector, for example from a workflow connector step. |
+| **Data anonymization** | {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` Available in {{agent-builder}} and other AI features that use {{kib}}'s shared AI integration. Configure masking for each space on the **Anonymization** page. Refer to [](/explore-analyze/ai-features/anonymize-ai-requests.md). Data that you send directly to a connector, for example with a workflow connector step, isn't masked. Refer to [What gets masked](/explore-analyze/ai-features/anonymize-ai-requests.md#anonymize-ai-requests-scope). |
 | **Knowledge base** | Refer to [Replace knowledge base content](#replace-knowledge-base-content). |
 | **Alerting rule connector action**<br>({{observability}}) | {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Partial. Use an [action policy to run a workflow](/explore-analyze/alerting/esql/workflows-alerting.md) that calls an agent with the [`ai.agent`](/explore-analyze/workflows/steps/ai-steps.md#ai-agent) step. |
 | **Audit logging** | {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` {{kib}} records audit events when agents, tools, and skills are created, updated, or deleted. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` {{kib}} also records when a conversation is created. |
@@ -75,7 +80,7 @@ Most AI Assistant features have an {{agent-builder}} equivalent. Availability va
 | :--- | :--- |
 | Elastic product documentation | Install **Elastic documentation** from [**GenAI Settings**](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#give-agent-builder-access-to-elastic-documentation).<br>{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` {{kib}} installs docs automatically when [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md) is available and **Use AI features** is turned on. |
 | Security Labs articles<br>({{elastic-sec}}) | Install **Security labs** from [**GenAI Settings**](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#give-agent-builder-access-to-elastic-documentation). |
-| Indices and content connector indices | Create an [index search tool](/explore-analyze/ai-features/agent-builder/tools/index-search-tools.md) for the index and assign it to your agent. |
+| Indices and content crawler indices | Create an [index search tool](/explore-analyze/ai-features/agent-builder/tools/index-search-tools.md) for the index and assign it to your agent. |
 | Markdown entries created in the settings UI | Index the content yourself, then create an [index search tool](/explore-analyze/ai-features/agent-builder/tools/index-search-tools.md). |
 | "Remember this" in chat | {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental` Not a direct replacement. [{{context-engine}} memories](/explore-analyze/ai-features/context-engine/save-and-retrieve-memories.md) need {{context-engine}} turned on and a memory-enabled AI index assigned to your agent. |
 | Required knowledge and retrieval on every prompt | Add the knowledge to your [custom agent's instructions](/explore-analyze/ai-features/agent-builder/custom-agents.md). The agent decides when to call a tool, so include guidance if it should search specific knowledge regularly. |

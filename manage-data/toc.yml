@@ -151,13 +151,17 @@ toc:
               - hidden: ingest/streams/destinations/remote-elasticsearch.md
               - hidden: ingest/streams/destinations/s3.md
           - hidden: ingest/streams/process-data.md
+          - hidden: ingest/streams/route-data.md
+          - hidden: ingest/streams/processors/index.md
             children:
               - hidden: ingest/streams/processors/add-fields.md
+              - hidden: ingest/streams/processors/delete-fields.md
               - hidden: ingest/streams/processors/filter.md
+              - hidden: ingest/streams/processors/move-fields.md
               - hidden: ingest/streams/processors/rename-fields.md
               - hidden: ingest/streams/processors/set.md
               - hidden: ingest/streams/processors/transform.md
-          - hidden: ingest/streams/route-data.md
+          - hidden: ingest/streams/fields-and-conditions.md
           - hidden: ingest/streams/monitor-streams.md
           - hidden: ingest/streams/security.md
           - hidden: ingest/streams/troubleshooting.md

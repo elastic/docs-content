@@ -252,6 +252,7 @@ subs:
   managed-integrations:   "Elastic Managed integrations"
   package-registry:   "Elastic Package Registry"
   artifact-registry:   "Elastic Artifact Registry"
+  container-registry:   "Elastic Container Registry"
   aws:   "AWS"
   gcp:   "GCP"
   stack:   "Elastic Stack"
@@ -382,6 +383,8 @@ subs:
   es-pull:   "https://github.com/elastic/elasticsearch/pull/"
   kib-pull:   "https://github.com/elastic/kibana/pull/"
   eck_helm_minimum_version: 3.2.0
+  eck_helm_oci_minimum_version: 3.8.0
+  eck_helm_stack_chart_version: 0.21.0
   eck_resources_list: "Elasticsearch, Kibana, APM Server, Beats, Elastic Agent, Elastic Maps Server, Logstash, AutoOps Agent Policy and Package Registry"
   eck_resources_list_short: "APM Server, Beats, Elastic Agent, Elastic Maps Server, and Logstash"
   heroku: "Elasticsearch Add-on for Heroku"
@@ -457,8 +460,8 @@ subs:
   daybreak: "Daybreak"
   kube-stack-version: 0.16.0
   helm-version: 4.3.0
-  ece-docker-images-8: 8.19.24
-  ece-docker-images-9: 9.5.6
+  ece-docker-images-8: 8.19.26
+  ece-docker-images-9: 9.5.7
   search-platform: "Search AI Platform"
   fedramp-mod: "FedRAMP Moderate"
   fedramp-high: "FedRAMP High"
@@ -466,5 +469,8 @@ subs:
   tsdses: "time series data streams"
   tsds-cap: "Time series data stream"
   tsds-init: "TSDS"
+  mcp-service: "Elastic MCP Service"
+  mcp-service-url:   "MCP_SERVICE_URL"
+  mcp-service-mcp-url: "MCP_SERVICE_MCP_URL"
 release_notes:
   - product: cloud-serverless

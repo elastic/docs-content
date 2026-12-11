@@ -82,7 +82,7 @@ The easiest way to run {{es}} as a vector database is on {{serverless-full}}, us
 
 Once you've implemented any of these approaches, you can combine them with full-text search to create [hybrid search](hybrid-search.md) solutions that leverage both meaning-based and keyword-based matching.
 
-For a broader view of when each search approach fits your goals, refer to [Search approaches](search-approaches.md). To explore AI-powered features across the {{stack}}, including the AI Assistant and {{agent-builder}}, refer to [AI-powered features](/explore-analyze/ai-features.md).
+For a broader view of when each search approach fits your goals, refer to [Search approaches](search-approaches.md). To explore AI-powered features across the {{stack}}, including {{agent-builder}}, refer to [AI-powered features](/explore-analyze/ai-features.md).
 
 ## Field types and queries [vector-queries-and-field-types]
 

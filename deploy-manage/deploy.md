@@ -16,7 +16,13 @@ Whether you're planning to use Elastic's pre-built solutions or Serverless proje
 
 This page will help you understand your deployment options and choose the approach that best fits your needs.
 
-## Core components
+::::{admonition} Looking for something else?
+This section describes the ways that you can run {{es}} and other Elastic products, whether on {{ecloud}} or on your own infrastructure.
+
+For documentation about using {{es}}, go to the [{{es}} documentation hub](/products/elasticsearch.md).
+::::
+
+## What you'll deploy
 
 All deployments include **{{es}}**. {{es}} is the distributed search and analytics engine, scalable data store, and vector database at the heart of all Elastic solutions.
 
@@ -24,7 +30,8 @@ In most cases, you also need to deploy **{{kib}}**. {{kib}} provides the user in
 
 Your choice of deployment type determines how you'll set up and manage these core components, as well as any additional components you need.
 
-:::{admonition} Other {{stack}} components
+### Other {{stack}} components
+
 This section focuses on deploying and managing {{es}} and {{kib}}, as well as supporting orchestration technologies. However, depending on your use case, you might need to deploy [other {{stack}} components](/get-started/the-stack.md). For example, you might need to add components to ingest logs or metrics.
 
 To learn how to deploy optional {{stack}} components, refer to the following sections:
@@ -32,7 +39,6 @@ To learn how to deploy optional {{stack}} components, refer to the following sec
 * [APM](/solutions/observability/apm/index.md)
 * [Beats](beats://reference/index.md)
 * [Logstash](logstash://reference/index.md)
-:::
 
 ## Choosing your deployment type
 
@@ -52,7 +58,7 @@ If you want to focus on using Elastic products rather than managing infrastructu
 - **{{serverless-full}}**: Zero operational overhead, automatic scaling and updates, latest features
 - **{{ech}}**: Balance of control and managed operations, choice of resources and regions
 
-Both of these options use [{{ecloud}}](/deploy-manage/deploy/elastic-cloud.md) as the orchestration platform.
+Both of these options use [{{ecloud}}](/deploy-manage/deploy/elastic-cloud.md) as the orchestration platform. In {{ecloud}}, your hosted deployments and serverless projects can belong to the same [organization](/deploy-manage/cloud-organization.md), where you centrally manage shared settings like user access, security, and billing.
 
 #### Self-hosted options
 
