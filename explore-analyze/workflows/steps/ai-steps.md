@@ -292,6 +292,7 @@ Invoke an {{agent-builder}} agent as a workflow step. Useful when you want a mul
 | `schema` | `with` | object | No | JSON Schema for structured output. |
 | `conversation_id` | `with` | string | No | Continue an existing conversation by ID. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` With `ephemeral: true`, the conversation is read and not updated. |
 | `attachments` | `with` | array | No | Attachments to provide to the agent. Each attachment has `{ id?, type, data?, origin?, hidden? }`. |
+| `configuration_overrides` {applies_to}`stack: ga 9.5.3+` {applies_to}`serverless: ga` | `with` | object | No | Replaces selected fields on the agent for this step. The agent saved in {{agent-builder}} keeps its configuration. Refer to [Override the agent's configuration](#ai-agent-configuration-overrides). |
 
 **Output shape:**
 
@@ -356,6 +357,73 @@ The following step summarizes the `investigate` conversation without changing it
     conversation_id: "{{ steps.investigate.output.conversation_id }}"
     message: "Summarize this conversation in five bullet points."
 ```
+
+### Override the agent's configuration [ai-agent-configuration-overrides]
+
+```{applies_to}
+stack: ga 9.5.3+
+serverless: ga
+```
+
+`configuration_overrides` replaces the agent fields you include, for this step only. The agent saved in {{agent-builder}} keeps its configuration. Omit a field to keep the value saved on the agent.
+
+| Field | Type and limits | Replaces |
+|---|---|---|
+| `instructions` | String, up to 2048 characters | The instructions saved on the agent. |
+| `tools` | Array of up to 50 objects. Each object has a `tool_ids` array of tool IDs, and each ID can be up to 100 characters. | The tools saved on the agent. |
+| `skill_ids` | Array of up to 50 skill IDs. Each ID can be up to 100 characters. | The skills saved on the agent. |
+| `enable_elastic_capabilities` | Boolean | Whether [Elastic capabilities](/explore-analyze/ai-features/agent-builder/agent-builder-agents.md#elastic-capabilities) are turned on for this run. The saved setting on the agent stays as it is. |
+
+The following example overrides all four fields:
+
+```yaml
+- name: investigate
+  type: ai.agent
+  agent-id: "my-custom-agent"
+  with:
+    message: "Investigate the root cause of the issue."
+    configuration_overrides:
+      instructions: "Focus on the security implications."
+      enable_elastic_capabilities: false
+      skill_ids:
+        - "discover-data-analysis"
+      tools:
+        - tool_ids:
+            - "platform.core.search"
+            - "platform.core.list_indices"
+```
+
+#### What overrides don't change
+
+- A later `ai.agent` step uses the saved agent again, unless that step sets `configuration_overrides` too.
+- Agents whose agent type defines a base configuration, such as some built-in or solution agents, might still receive instructions, tools, or skills from that base configuration.
+
+#### Elastic capabilities and built-in content
+
+While Elastic capabilities are turned on for the run:
+
+- Built-in Elastic tools stay available, even when you set `tools`.
+- {{agent-builder}} also includes the built-in Elastic skills that those capabilities assign, even when they are not in `skill_ids`.
+
+The default Elastic AI Agent has Elastic capabilities turned on, so `skill_ids` alone doesn't restrict its skills. To leave those built-in skills out of the run, set `enable_elastic_capabilities` to `false`.
+
+#### Skill loading
+
+- The agent can load only skills that are available for the run. The `load_skill` tool returns an error for any other skill.
+- {applies_to}`stack: preview 9.5.3+` {applies_to}`serverless: preview` {{agent-builder}} limits skills from [plugins](/explore-analyze/ai-features/agent-builder/plugins.md) assigned to the agent to the IDs in `skill_ids`. If you omit `skill_ids`, all skills from assigned plugins stay available.
+
+#### Automatic `ki-retrieval` skill
+
+```{applies_to}
+stack: experimental 9.6
+serverless: experimental
+```
+
+When the agent uses an AI index for the run, {{agent-builder}} can add the [`ki-retrieval`](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#agent-builder-ki-retrieval-skill) skill automatically.
+
+- The skill is added based on the AI indices the agent uses, independent of the saved skill list, `skill_ids`, and `enable_elastic_capabilities`.
+- Those indices include the ones saved on the agent. They can also include a default index that the agent type adds. {applies_to}`serverless: experimental` The agent type adds its default index only when the `agentBuilder:experimentalFeatures` [advanced setting](/explore-analyze/ai-features/agent-builder/get-started.md#enable-experimental-features-optional) is turned on.
+- {{agent-builder}} doesn't add the skill when {{context-engine}} is turned off in the space.
 
 ## `ai.conversation.create` [ai-conversation-create]
 
