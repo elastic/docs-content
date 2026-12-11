@@ -195,6 +195,8 @@ The syntax slightly differs so that it stays inline: `` {applies_to}`ech: ga` {a
 
 When your content has requirements that span multiple [dimensions](/contribute-docs/how-to/cumulative-docs/guidelines.md), choose one dimension as the primary for the page-level `applies_to` frontmatter, and document secondary dimension information as requirements, prerequisites, or in tagged sections.
 
+Overview pages that disambiguate which features are available in which contexts can tag keys from more than one dimension at the page level. Refer to [Overview pages and dimensions](/contribute-docs/how-to/cumulative-docs/guidelines.md#overview-pages-and-dimensions).
+
 #### Example: A stack/serverless feature with deployment-specific requirements
 
 For example, a page about a Kibana feature (Stack/Serverless dimension) might have deployment-specific configuration requirements. Use the Stack/Serverless dimension at the page level, and document deployment-specific information in prose or tagged sections:
@@ -253,6 +255,55 @@ The product feature adds functionality. You can use it.
   * An Elastic Observability Serverless project
 
 ## Configuration 
+...
+```
+
+#### Example: A Cloud Connect feature for specific deployment types [primary-dimension-cloud-connect]
+
+A page about connecting a cluster to a Cloud Connect service, such as AutoOps, describes a feature that only users with ECE, ECK, or self-managed deployments can use. The deployment types define who the page is for, so tag the `deployment` keys at the page level. {{ecloud}} is a requirement, so list it as a prerequisite:
+
+```markdown
+---
+applies_to:
+  deployment:
+    ece: ga
+    eck: ga
+    self: ga
+---
+
+# Connect your cluster to a Cloud Connect service
+
+The Cloud Connect service adds functionality to your cluster.
+
+## Prerequisites
+
+* An {{ecloud}} account
+
+## Connect your cluster
+...
+```
+
+#### Example: An overview page that disambiguates a feature [primary-dimension-disambiguation]
+
+An overview page that disambiguates a feature describes the feature and its equivalents in other contexts, and routes readers to the page for their context. For example, the [API keys](https://www.elastic.co/docs/deploy-manage/api-keys) page points readers to the type of API key that applies to them. Tag the keys for each context that the page points to:
+
+```markdown
+---
+applies_to:
+  cloud: ga
+  stack: ga
+  serverless: ga
+  deployment:
+    ech: ga
+    ece: ga
+---
+
+# API keys
+
+Different types of API keys are available, depending on what you need to access.
+
+* [Elastic Cloud API keys](...)
+* [Elasticsearch API keys](...)
 ...
 ```
 
