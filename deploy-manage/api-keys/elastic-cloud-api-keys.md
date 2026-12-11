@@ -221,8 +221,8 @@ To set the access level through the API, set `role_id` and `application_roles` o
 | Access | `role_id` | `application_roles` | Example |
 | --- | --- | --- | --- |
 | **Cloud API** | `<project-type>-<role-name>`, such as `elasticsearch-admin` | `[]`, or exclude `application_roles` | [View request](#key-example-cloud-api) |
-| **Cloud, {{es}}, and {{kib}} API** | `<project-type>-<role-name>` | The application role to grant, such as `["admin"]` | [View request](#key-example-cloud-es-kib) |
-| **{{es}} and {{kib}} API** | `<project-type>-application-only` | The application role to grant, such as `["admin"]` | [View request](#key-example-es-kib) |
+| **Cloud, {{es}}, and {{kib}} API** | `<project-type>-<role-name>` | [The application role to grant](/deploy-manage/users-roles/cloud-organization/user-roles.md#serverless-role-api-values), such as `["admin"]` | [View request](#key-example-cloud-es-kib) |
+| **{{es}} and {{kib}} API** | `<project-type>-application-only` | [The application role to grant](/deploy-manage/users-roles/cloud-organization/user-roles.md#serverless-role-api-values), such as `["admin"]` | [View request](#key-example-es-kib) |
 
 An application-only assignment without `application_roles` is rejected with the error `role_assignments.missing_application_roles`.
 :::

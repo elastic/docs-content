@@ -104,7 +104,7 @@ When you invite a member, the `role_id` and `application_roles` values in each r
 | Access | `role_id` | `application_roles` | Example |
 | --- | --- | --- | --- |
 | **Cloud Console, {{es}}, and {{kib}}** | `<project-type>-<role-name>` | Exclude | [View request](#invite-project-access) |
-| **{{es}} and {{kib}}** | `<project-type>-application-only` | The application role to grant, such as `["admin"]` | [View request](#invite-es-kib-access) |
+| **{{es}} and {{kib}}** | `<project-type>-application-only` | [The application role to grant](/deploy-manage/users-roles/cloud-organization/user-roles.md#serverless-role-api-values), such as `["admin"]` | [View request](#invite-es-kib-access) |
 | **Cloud Console** | `<project-type>-<role-name>` | `[]` | [View request](#invite-project-access) |
 
 $$$invite-console-access$$$

@@ -156,6 +156,30 @@ You can optionally [create custom roles in a project](/deploy-manage/users-roles
 | Detections admin | Viewer | All available detection engine permissions to include creating rule actions, such as notifications to third-party systems. | {applies_to}`security: ga` |
 | Endpoint policy manager | Viewer | Access to endpoint policy management and related artifacts. Can manage {{fleet}} and integrations. | {applies_to}`security: ga` |
 
+$$$serverless-role-api-values$$$
+
+:::{dropdown} Cloud API values for predefined roles
+
+Use these values for the `role_id` and `application_roles` fields of a role assignment in the {{ecloud}} API. Specify `application_roles` when you [create an API key](/deploy-manage/api-keys/elastic-cloud-api-keys.md#ec-api-keys) that needs {{es}} or {{kib}} access, and when you use a `<project-type>-application-only` role ID. When you invite a user with a `<project-type>-<role-name>` role ID, you can exclude it.
+
+| Role name | `role_id` | `application_roles` |
+| --- | --- | --- |
+| Admin | `<project-type>-admin` | `admin` |
+| Developer | `<project-type>-developer` | `developer` |
+| Viewer | `<project-type>-viewer` | `viewer` |
+| Editor | `<project-type>-editor` | `editor` |
+| Tier 1 analyst | `security-t1-analyst` | `t1_analyst` |
+| Tier 2 analyst | `security-t2-analyst` | `t2_analyst` |
+| Tier 3 analyst | `security-t3-analyst` | `t3_analyst` |
+| Threat intelligence analyst | `security-threat-intel-analyst` | `threat_intelligence_analyst` |
+| Rule author | `security-rule-author` | `rule_author` |
+| SOC manager | `security-soc-manager` | `soc_manager` |
+| Endpoint operations analyst | `security-endpoint-operations-analyst` | `endpoint_operations_analyst` |
+| Platform engineer | `security-platform-engineer` | `platform_engineer` |
+| Detections admin | `security-detections-admin` | `detections_admin` |
+| Endpoint policy manager | `security-endpoint-policy-manager` | `endpoint_policy_manager` |
+:::
+
 ## Role scopes [ec-role-scoping]
 
 Roles are assigned to every member of an organization. Depending on the role type, assignments can be scoped to specific {{ech}} deployments or {{serverless-short}} projects, connected clusters, or to all resources of a given type. When a role is scoped to all resources, it grants permissions on all existing and future resources of that type.
@@ -188,7 +212,7 @@ To set the access level through the API, set `role_id` and `application_roles` o
 | Access | `role_id` | `application_roles` | Example |
 | --- | --- | --- | --- |
 | **Cloud Console, {{es}}, and {{kib}}** | `<project-type>-<role-name>` | Exclude | [View request](/deploy-manage/users-roles/cloud-organization/manage-users.md#invite-console-access) |
-| **{{es}} and {{kib}}** | `<project-type>-application-only` | The application role to grant, such as `["admin"]` | [View request](/deploy-manage/users-roles/cloud-organization/manage-users.md#invite-es-kib-access) |
+| **{{es}} and {{kib}}** | `<project-type>-application-only` | [The application role to grant](#serverless-role-api-values), such as `["admin"]` | [View request](/deploy-manage/users-roles/cloud-organization/manage-users.md#invite-es-kib-access) |
 | **Cloud Console** | `<project-type>-<role-name>` | `[]` | [View request](/deploy-manage/users-roles/cloud-organization/manage-users.md#invite-console-access) |
 
 :::
