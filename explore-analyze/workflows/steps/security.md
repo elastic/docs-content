@@ -3,7 +3,7 @@ navigation_title: Security
 applies_to:
   stack: ga 9.5+
   serverless: ga
-description: Named security.* workflow action steps for Elastic Security operations such as attack triage and detection rule management.
+description: Named security.* workflow action steps for Elastic Security operations such as alert and attack triage, detection rule management, exceptions, and notes.
 products:
   - id: kibana
   - id: cloud-serverless
@@ -50,11 +50,36 @@ Use them to:
 
 Refer to [Detection rules action steps](/explore-analyze/workflows/steps/detection-rules.md) for shared conventions, parameters, output fields, and YAML examples.
 
-## Related
+## Exceptions
 
-- [Alert triage action steps](/explore-analyze/workflows/steps/alert-triage.md): Status, assignee, and tag management for individual alerts.
-- [Attack triage action steps](/explore-analyze/workflows/steps/attack-triage.md): Status, assignee, and tag management for attacks.
-- [Detection rules action steps](/explore-analyze/workflows/steps/detection-rules.md): Enable or disable detection rules by ID list or query.
-- [Kibana action steps](/explore-analyze/workflows/steps/kibana.md): Generic `kibana.request` and older PascalCase alert steps.
-- [Cases action steps](/explore-analyze/workflows/steps/cases.md): Hand off a triaged alert or attack to a case.
-- [Step type index](/explore-analyze/workflows/reference/step-types.md): Alphabetical lookup of every step type.
+```{applies_to}
+serverless: ga
+stack: ga 9.6+
+```
+
+Exceptions steps stop detection rules from generating alerts for events that match conditions you set.
+
+Use them to:
+
+* Add an exception to a single detection rule (`security.createRuleException`)
+* Add an item to an existing exception list (`security.createExceptionListItem`)
+
+Refer to [Exceptions action steps](/explore-analyze/workflows/steps/exceptions.md) for shared conventions, parameters, output fields, and YAML examples.
+
+## Notes
+
+```{applies_to}
+serverless: preview
+stack: preview 9.6+
+```
+
+Notes steps manage notes on alerts, attacks, and other documents.
+
+Use them to:
+
+* Add a note (`security.createNote`)
+* Get every note on a document (`security.getNotes`)
+* Replace a note's text (`security.updateNote`)
+* Delete one or more notes (`security.deleteNote`)
+
+Refer to [Notes action steps](/explore-analyze/workflows/steps/notes.md) for shared conventions, parameters, output fields, and YAML examples.
