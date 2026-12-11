@@ -10,34 +10,28 @@ products:
 ---
 # Plan your upgrade
 
-There are several important factors to consider before starting the upgrade process. Use the following recommendations to build your upgrade plan:
+Use this guide to choose a target {{stack}} version, check which components need to change, and decide the order in which to upgrade them. It covers {{ech}}, {{ece}}, {{eck}}, and self-managed clusters. Once you have a plan, follow the [preparation steps](./prepare-to-upgrade.md) to get your {{es}} deployment or cluster ready for the upgrade.
 
-* Plan for an appropriate amount of time to complete the upgrade. Depending on your configuration and the size of your cluster, the process might take just a few minutes or several hours. In more complex environments, the process can take up to a few weeks or more to complete.
+* Plan for an appropriate amount of time to complete the upgrade. Depending on your configuration and the size of your cluster, the process might take a few minutes or several hours. In more complex environments, the process can take up to a few weeks or more to complete.
 * Consider opening a [support case](https://support.elastic.co/) with Elastic to alert our Elastic Support team of your system change. If you need additional assistance, [Elastic Consulting Services](https://www.elastic.co/consulting) provides the technical expertise and step-by-step approach for upgrading your environment.
 * Schedule a system maintenance window within your organization.
-* When possible, perform testing of the upgrade process in a non-production environment.
-
-The objective of this section is to facilitate the creation of an upgrade plan that addresses all the necessary steps and preparations needed for upgrading your deployment or cluster.
+* When possible, test the upgrade in a non-production environment first.
 
 ## Compatibility checks
 
-Before upgrading, verify that your current environment supports the version you plan to upgrade to. If not, identify any required intermediate upgrades or component changes and include them in your upgrade plan.
+Verify that the components that interact with your deployment or cluster are compatible with your target version of {{es}}.
+
+### Checks for all deployment types
 
 **{{es}} upgrade path**
-:   Check the [upgrade paths](../upgrade.md#upgrade-paths) to determine whether you must upgrade through an intermediate version (such as 8.19.x before moving 9.1+), or if you can upgrade directly to the target version.
-
-**System requirements**
-:   Ensure your current operating system is supported by the target versions of {{es}}, {{kib}}, and any ingest components. Refer to the [Product and Operating System support matrix](https://www.elastic.co/support/matrix#matrix_os).
-
-**OpenJDK compatibility and FIPS compliance**
-:   By default, {{es}} is built using Java and includes a bundled version of [OpenJDK](https://openjdk.java.net/) in each distribution. While we strongly recommend using the bundled Java Virtual Machine (JVM) in all installations of {{es}}, if you choose to use your own JVM, ensure it’s compatible by reviewing the [Product and JVM support matrix](https://www.elastic.co/support/matrix#matrix_jvm).
-
-    If you’re running {{es}} in FIPS 140-2 mode, we recommend using [Bouncy Castle](https://www.bouncycastle.org/java.html) as a Java security provider when running {{es}}.
+:   Check the [supported upgrade paths](../upgrade.md#upgrade-paths) to determine whether you can upgrade directly to your target version. Include any required intermediate versions in your plan.
 
 **Ingest component compatibility**
 :   Confirm that your ingest components, such as {{beats}}, {{ls}}, or {{agent}}, are compatible with the target {{es}} version. If they’re not, upgrade them first. Refer to [conduct a component inventory](#conduct-a-component-inventory) for guidance.
 
-**Rest API compatibility**
+    For ingest tools you install directly on a host, check the [operating system support matrix](https://www.elastic.co/support/matrix#matrix_os) for the version you plan to run.
+
+**Client and REST API compatibility**
 :   If you use custom-developed applications or clients, ensure the [{{es}} client libraries](/reference/elasticsearch-clients/index.md) are compatible with the target version. If your applications use deprecated or removed APIs, then you might need to update the client code first.
 
     :::{note}
@@ -45,15 +39,28 @@ Before upgrading, verify that your current environment supports the version you 
     REST API compatibility is a per-request opt-in feature that can help REST clients mitigate non-compatible (breaking) changes to the REST API.
     :::
 
-**Index compatibility**
-:   {{es}} provides full query and write support for indices created in the previous major version. If you have indices created in 7.x or earlier, you must reindex, delete, or [archive](/deploy-manage/upgrade/deployment-or-cluster/reading-indices-from-older-elasticsearch-versions.md) them before upgrading to 9.x.
+**Index compatibility for major upgrades**
+:   When you plan a major upgrade, check which version of {{es}} created your indices. For an upgrade from 8.x to 9.x, set aside time to resolve incompatibilities for indices created in 7.x or earlier. Follow the [preparation steps for upgrades from 8.x](./prepare-to-upgrade.md#prepare-upgrade-from-8.x) to identify and resolve incompatible indices with the Upgrade Assistant.
 
-    This topic is covered during the [upgrade preparations](prepare-to-upgrade.md#prepare-upgrade-from-8.x), with help from the Upgrade Assistant.
+### Checks by deployment type
 
-**Orchestrator compatibility**
-:   If you’re using an orchestrator like {{ece}} or {{eck}}, verify that it supports the target {{stack}} version. If not, [upgrade the orchestrator](/deploy-manage/upgrade/orchestrator.md) before upgrading your cluster. Refer to:
-    * [ECE – Stack packs compatibility](/deploy-manage/deploy/cloud-enterprise/manage-elastic-stack-versions.md#ece_most_recent_elastic_stack_packs)
-    * [ECK – {{stack}} compatibility](/deploy-manage/deploy/cloud-on-k8s.md#stack-compatibility)
+#### {{ech}}
+
+In the {{ecloud}} console, you can select only target versions that support a direct upgrade from your deployment's current version. A version that requires an intermediate upgrade can appear as an unavailable option.
+
+#### {{ece}}
+
+Check that your ECE version [supports the target {{stack}} version](/deploy-manage/deploy/cloud-enterprise/manage-elastic-stack-versions.md#ece_most_recent_elastic_stack_packs). If the target requires a later ECE version, [upgrade ECE first](/deploy-manage/upgrade/orchestrator/upgrade-cloud-enterprise.md).
+
+#### {{eck}}
+
+Check that your ECK operator version [supports the target {{stack}} version](/deploy-manage/deploy/cloud-on-k8s.md#stack-compatibility). If the target requires a later operator version, [upgrade ECK first](/deploy-manage/upgrade/orchestrator/upgrade-cloud-on-k8s.md).
+
+#### Self-managed clusters
+
+* **Operating system support.** Verify that the target versions of {{es}} and {{kib}} support the operating systems you run them on. Refer to the [Product and Operating System support matrix](https://www.elastic.co/support/matrix#matrix_os).
+* **OpenJDK compatibility.** We strongly recommend using the OpenJDK Java Virtual Machine (JVM) bundled with {{es}}. If you use your own JVM, check the [Product and JVM support matrix](https://www.elastic.co/support/matrix#matrix_jvm) to verify that your JVM is supported by the target {{es}} version.
+* **FIPS compliance.** If you run {{es}} in FIPS mode, verify that your JDK and FIPS-certified Java security provider are supported by the target version. Review the [FIPS requirements](/deploy-manage/security/fips.md) and [upgrade considerations](/deploy-manage/security/fips-es.md#fips-upgrade-considerations) for configuration changes you might need to make.
 
 
 ## Conduct a component inventory
@@ -129,10 +136,10 @@ In general, you should upgrade the components of your {{stack}} in the following
 3. {{fleet-server}} and Elastic APM (if used)
 4. Ingest tools ({{beats}}, {{agent}}, {{ls}}, etc.) and {{es}} client libraries
 
-If your deployment runs on {{ech}} or {{ece}}, the platform handles the upgrade and component order automatically in a single plan execution, including the {{fleet-server}} and APM as part of the Integrations Server. You only need to upgrade any external ingest tools afterward.
+If your deployment runs on {{ech}} or {{ece}}, the platform upgrades the components it hosts in the required order as part of a single plan. This includes {{fleet-server}} and APM when they run as part of the Integrations Server. Plan upgrades for any external components separately, based on their compatibility with the target {{es}} version.
 
 ::::{note}
-If you use a separate [monitoring cluster](/deploy-manage/monitor/stack-monitoring/elasticsearch-monitoring-self-managed.md), upgrade the monitoring cluster before the production cluster.
+If you use a separate [monitoring cluster](/deploy-manage/monitor/stack-monitoring.md#production-architecture), upgrade the monitoring cluster before the production cluster.
 
 The monitoring cluster should be running the same version, or a newer one, than the clusters being monitored. It cannot monitor clusters running a newer version of the {{stack}}. If necessary, the monitoring cluster can monitor clusters running the latest release of the previous major version.
 ::::
