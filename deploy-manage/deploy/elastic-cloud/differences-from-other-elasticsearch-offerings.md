@@ -319,3 +319,4 @@ When attempting to use an unavailable index setting, you'll receive this error:
 - [{{ecloud}} pricing](https://www.elastic.co/pricing/): Understand pricing for {{ech}} and Serverless projects
   - [Serverless project billing](/deploy-manage/cloud-organization/billing/serverless-project-billing-dimensions.md): Understand billing dimensions for Serverless projects.
   - [{{ech}} billing](/deploy-manage/cloud-organization/billing/cloud-hosted-deployment-billing-dimensions.md): Understand billing dimensions for {{ech}} deployments.
+- [Estimate search costs](/solutions/search/estimate-search-costs.md) for full-text, vector, and hybrid workloads on {{ech}} and {{serverless-full}}.
