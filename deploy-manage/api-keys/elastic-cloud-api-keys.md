@@ -179,7 +179,13 @@ curl -XPOST \
 1. Log in to [{{ecloud}}](https://cloud.elastic.co?page=docs&placement=docs-body).
 2. From the navigation menu, select **Organization** → **API keys**.
 3. Find the key you want to revoke, and click the trash icon under **Actions**.
-   
+
+## Replace an API key [ec_replace_an_api_key]
+
+You can't change the roles or expiration of an API key after you create it. To change them, create a new key with the roles and expiration that you need, move your clients to the new key, and then revoke the old key.
+
+If you created or updated an alerting rule through the {{kib}} API with the old key, the rule is bound to that key and stops running when the key expires. Refer to [Rules and {{ecloud}} API keys](/explore-analyze/alerting/alerts/rules-and-elastic-cloud-api-keys.md) to update the rule's key.
+
 ## API key expiration [expiration]
 
 By default, API keys expire after three months. You can set the expiration to a different preset value or to a specific date, up to one year. If you need the key to work indefinitely, you can set its expiration to **Never**. 
