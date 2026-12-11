@@ -46,7 +46,7 @@ In Serverless, Elastic automatically manages:
 
 Because Elastic fully manages sharding, several shard-related operations, including custom routing, are not supported. You can't set a `routing` value on document or search requests, and you can't create indices that require routing with the [`_routing` field](elasticsearch://reference/elasticsearch/mapping-reference/mapping-routing-field.md). This applies to all {{serverless-short}} project types.
 
-For what these differences mean feature by feature, refer to [Compare features](#elasticsearch-differences-serverless-infrastructure-management).
+For what these differences mean feature by feature, refer to [Compare features](#elasticsearch-differences-serverless-infrastructure-management). To learn how {{serverless-short}} projects store, index, search, and scale your data, refer to [](/deploy-manage/deploy/elastic-cloud/serverless-architecture.md).
 
 ## Compare features [elasticsearch-differences-serverless-infrastructure-management]
 
@@ -69,11 +69,11 @@ These capabilities cover identity and access, security and networking, infrastru
 | **Authentication and SSO** | Deployment-level [authentication realms](/deploy-manage/users-roles/cluster-or-deployment-auth/authentication-realms.md) and organization-level [SAML SSO](/deploy-manage/users-roles/cloud-organization/configure-saml-authentication.md) | Organization-level [user management](/deploy-manage/users-roles/cloud-organization/manage-users.md) and [SAML SSO](/deploy-manage/users-roles/cloud-organization/configure-saml-authentication.md) | Serverless does not provide deployment-level realm configuration. |
 | **BYO-Key for encryption at rest** | ✅ | **Planned** | Anticipated in a future release; data in Serverless is stored on cloud-provider encrypted object storage |
 | **Cloud provider support** | - AWS <br>- GCP <br>- Azure | - AWS <br>- Azure <br>- GCP | - [{{ech}} regions](cloud://reference/cloud-hosted/regions.md)<br>- [Serverless regions](/deploy-manage/deploy/elastic-cloud/regions.md) |
-| **Cluster scaling** | Manual with autoscaling option | Managed | Automatic scaling eliminates capacity planning - [Learn more](https://www.elastic.co/blog/elastic-serverless-architecture) |
+| **Cluster scaling** | Manual with autoscaling option | Managed | Automatic scaling eliminates capacity planning - [Learn more](/deploy-manage/deploy/elastic-cloud/serverless-architecture.md#serverless-architecture-autoscaling) |
 | **Custom ML nodes** | ✅ | ✅ (partial) | Custom models on ML nodes are not available in {{vectordb}} projects. |
 | **Custom roles** | ✅ | ✅ | Managed through [{{ecloud}} roles](/deploy-manage/users-roles/cloud-organization/user-roles.md) and [{{serverless-short}} custom roles](/deploy-manage/users-roles/serverless-custom-roles.md). |
 | **Deployment health monitoring** | [AutoOps](/deploy-manage/monitor/autoops.md) or monitoring cluster | Managed by Elastic | - No monitoring cluster required <br>- Automatically handled by Elastic |
-| **Deployment model** | Single deployments with multiple solutions | Separate projects for specific use cases | Fundamental architectural difference - [Learn more](https://www.elastic.co/blog/elastic-serverless-architecture) |
+| **Deployment model** | Single deployments with multiple solutions | Separate projects for specific use cases | Fundamental architectural difference - [Learn more](/deploy-manage/deploy/elastic-cloud/serverless-architecture.md) |
 | **Deployment monitoring** | [AutoOps](/deploy-manage/monitor/autoops.md) or monitoring cluster | Managed by Elastic <br><br> [AutoOps](/deploy-manage/monitor/autoops/autoops-for-serverless.md) is also available | Elastic automatically monitors Serverless projects, but you can additionally use AutoOps to [monitor usage patterns and resource consumption](/deploy-manage/monitor/autoops/autoops-for-serverless.md#how-autoops-monitors-your-serverless-short-project).|
 | **Hardware configuration** | Limited control | Managed | Hardware choices are managed by Elastic |
 | **High availability** | ✅ | ✅ | Automatic resilience. [Learn more](/deploy-manage/production-guidance/availability-and-resilience/resilience-in-serverless.md) |
@@ -109,7 +109,7 @@ These capabilities cover how data is ingested, stored, replicated, queried, and 
 | $$$elasticsearch-differences-synonyms$$$ [**Synonyms**](/solutions/search/full-text/search-with-synonyms.md) | Managed synonym sets at search time<br>File-based and inline rules at index or search time | Managed synonym sets at search time through the [synonyms API]({{es-serverless-apis}}group/endpoint-synonyms)<br>Inline rules at index or search time | File-based rules are unavailable in {{serverless-short}}. |
 | **Web crawler** | ❌ (Managed Elastic Crawler discontinued with Enterprise Search in 9.0) | Self-managed only | Use [**self-managed crawler**](https://github.com/elastic/crawler). |
 
-^1^ $$$footnote-1$$$ In {{serverless-short}}, Elastic ensures [data durability](/deploy-manage/production-guidance/availability-and-resilience/resilience-in-serverless.md#resilience-serverless-data-durability) by storing indexed data in an [object store](https://www.elastic.co/blog/elastic-serverless-architecture) rather than local replicas. Writes are batched over a 200ms window to ensure durability while optimizing performance and cost, which means that single-document indexing can appear slower than in {{ech}}. However, this design makes {{serverless-short}} more scalable and resilient to high indexing loads without relying on in-cluster replication for fault tolerance. Because of a higher baseline write latency, {{serverless-short}} indexing can be scaled by increasing concurrent indexing clients.
+^1^ $$$footnote-1$$$ In {{serverless-short}}, Elastic ensures [data durability](/deploy-manage/production-guidance/availability-and-resilience/resilience-in-serverless.md#resilience-serverless-data-durability) by storing indexed data in an [object store](/deploy-manage/deploy/elastic-cloud/serverless-architecture.md#serverless-architecture-object-storage) rather than local replicas. Writes are batched over a 200ms window to ensure durability while optimizing performance and cost, which means that single-document indexing can appear slower than in {{ech}}. However, this design makes {{serverless-short}} more scalable and resilient to high indexing loads without relying on in-cluster replication for fault tolerance. Because of a higher baseline write latency, {{serverless-short}} indexing can be scaled by increasing concurrent indexing clients.
 
 #### Alerting, reporting, and AI [alerting-and-ai]
 
@@ -311,6 +311,7 @@ When attempting to use an unavailable index setting, you'll receive this error:
 
 ## Learn more
 
+- [](/deploy-manage/deploy/elastic-cloud/serverless-architecture.md): Learn how {{serverless-full}} projects store, index, search, and scale your data.
 - [{{serverless-full}} roadmap](https://www.elastic.co/cloud/serverless/roadmap): See upcoming features and development plans for the Serverless platform. The roadmap primarily focuses on platform capabilities rather than project-specific features.
 - [Elasticsearch Serverless API reference]({{es-serverless-apis}}): Check out the complete list of available APIs in {{serverless-full}}.
 - [Project settings](/deploy-manage/deploy/elastic-cloud/project-settings.md): Configure project settings in {{serverless-full}}.

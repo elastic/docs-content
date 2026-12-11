@@ -52,7 +52,7 @@ A: In addition to the standard {{ecloud}} endpoints, ensure users can access `ki
 A: Connections and configurations are unaffected by upgrades. To ensure compatibility between software versions, quality testing and API versioning are used.
 
 **Q: Can I convert a {{serverless-full}} project into an {{ech}} deployment, or a hosted deployment into a {{serverless-short}} project?**  
-A: No, you cannot convert, because projects and deployments are based on different architectures.
+A: No, you cannot convert, because projects and deployments are based on [different architectures](/deploy-manage/deploy/elastic-cloud/serverless-architecture.md).
 
 **Q: Can I convert a {{serverless-short}} project into a project of a different type?**  
 A: No, you cannot convert your project to a different project type, but you can create as many projects as you’d like.

@@ -45,6 +45,11 @@ Time series data refers to any document in standard indices or data streams that
 
 Each project type offers different settings that let you adjust the performance and volume of search-ready data available in your projects.
 
+The following table summarizes how each project type determines search-ready data and sizes search capacity:
+
+:::{include} /deploy-manage/deploy/elastic-cloud/_snippets/serverless-search-capacity-by-project-type.md
+:::
+
 ### Search Power [elasticsearch-manage-project-search-power-settings]
 
 Search Power controls the search resources that are provisioned for your project. How it works, and the values you can choose from, depend on your project type.

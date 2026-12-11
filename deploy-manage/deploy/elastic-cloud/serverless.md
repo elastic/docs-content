@@ -18,7 +18,7 @@ type: overview
 
 In {{serverless-short}}, the resource you work with is a _project_, and each project is dedicated to a single use case. Projects belong to an {{ecloud}} organization, where users, roles, and billing are managed.
 
-Serverless projects use the core components of the {{stack}}, such as {{es}} and {{kib}}, and are based on an architecture that decouples compute and storage. Search and indexing operations are separated, which offers high flexibility for scaling your workloads while ensuring a high level of performance.
+Serverless projects use the core components of the {{stack}}, such as {{es}} and {{kib}}, and are based on an architecture that decouples compute and storage. Search and indexing operations are separated, which offers high flexibility for scaling your workloads while ensuring a high level of performance. To learn how projects store, index, search, and scale your data, refer to [](/deploy-manage/deploy/elastic-cloud/serverless-architecture.md).
 
 Rather than provisioning resources as needed, {{serverless-short}} scales to your actual usage in real time, so you don't size resources for peak load.
 
@@ -161,5 +161,6 @@ Elastic backs up your projects and is responsible for business continuity, so yo
 Use these resources to go deeper on how {{serverless-short}} is built, what's planned, and how projects compare to other deployment types.
 
 * [](/deploy-manage/deploy/elastic-cloud/serverless-faq.md): Find answers to common questions about pricing, regions, moving data, backups, authentication, converting between project types, and support.
+* [](/deploy-manage/deploy/elastic-cloud/serverless-architecture.md): Learn how projects store, index, search, and scale your data, and which {{es}} concepts Elastic manages for you.
 * [{{serverless-full}} architecture blog](https://www.elastic.co/blog/elastic-cloud-serverless): More background on the product and architecture.
 * [{{serverless-full}} roadmap](https://github.com/orgs/elastic/projects/2066/views/2?sliceBy%5Bvalue%5D=Serverless&filterQuery=): Upcoming features.
