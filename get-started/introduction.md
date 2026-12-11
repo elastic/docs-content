@@ -12,7 +12,9 @@ applies_to:
 
 # Elastic solutions overview [introduction]
 
-Elastic offers four search-powered solution and project types, all built on an open source, extensible [platform](/get-started/the-stack.md): {{es}}, {{es}} {{vectordb}}, Elastic {{observability}}, and {{elastic-sec}}.
+A solution is a package of Elastic capabilities optimized for a use case. Solutions run on the [Elastic platform](/get-started/index.md), which includes {{es}} and {{kib}}.
+
+Elastic offers four search-powered solution and project types: {{es}}, {{es}} {{vectordb}}, Elastic {{observability}}, and {{elastic-sec}}.
 
 Whether you're building a search or retrieval experience, monitoring your infrastructure, or securing your environment, there is a solution or project type that is right for your business needs.
 
