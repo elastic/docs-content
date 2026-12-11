@@ -67,6 +67,8 @@ The following Search Power settings are available:
 **High availability**
 :   Maintains consistent low query latency across most search workloads, from steady baseline to peak demand.
 
+To set a preset through the [API]({{cloud-serverless-apis}}operation/operation-patchelasticsearchproject), set `search_lake.search_power` to 28 for On-demand, 100 for Performant, or 250 for High availability.
+
 During a trial, some limits apply to {{es-serverless}} projects. Refer to [Trial limitations](/deploy-manage/deploy/elastic-cloud/create-an-organization.md#general-sign-up-trial-what-limits-are-in-place-during-a-trial).
 :::
 
