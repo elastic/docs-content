@@ -68,7 +68,7 @@ Resume production activity against the destination.
 
 ::::
 
-::::{step} Validate the solution in production
+::::{step} Validate the new environment in production
 :anchor: migrate-to-serverless-production-validation
 
 Confirm that production reads and writes use the destination and that the required application, ingestion, and solution workflows meet the validation criteria.

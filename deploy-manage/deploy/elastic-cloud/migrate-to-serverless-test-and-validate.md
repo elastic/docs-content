@@ -25,7 +25,7 @@ Before testing the destination:
 - [Prepare the configuration and assets](migrate-to-serverless-prepare.md) your solution uses.
 - [Transfer representative data](migrate-to-serverless-transfer-data.md) for the queries and workflows you need to test.
 
-## Verify the solution with test clients [migrate-to-serverless-test]
+## Verify the destination with test clients [migrate-to-serverless-test]
 
 The checks for each asset during preparation confirm that individual resources are ready. Use test clients to verify that they work together as a solution before changing production connections.
 

@@ -1,6 +1,6 @@
 ---
-navigation_title: Assess your existing solution
-description: Assess your existing solution and inventory the assets and compatibility requirements for a Serverless migration.
+navigation_title: Assess your existing environment
+description: Assess your existing environment and inventory the assets and compatibility requirements for a Serverless migration.
 applies_to:
   serverless: ga
 products:
@@ -8,7 +8,7 @@ products:
 type: how-to
 ---
 
-# Assess your existing solution [migrate-to-serverless-assess]
+# Assess your existing environment [migrate-to-serverless-assess]
 
 ![Serverless migration process, step 1 of 4. Assess is the current phase, followed by Create project, Prepare and test, and Switch to production. The preparation cycle runs from Prepare to Transfer data to Test and validate and back to Prepare.](/deploy-manage/images/serverless-migration-navigation-grouped-assess.svg)
 
@@ -16,7 +16,7 @@ Previous: [Migration overview](migrate-to-serverless.md) · Next: [2. Create pro
 
 * * *
 
-Review how people and applications use your existing solution, which components and resources it relies on, and how they work together. Use this assessment to identify which {{serverless-short}} project type could support your solution, determine what you can transfer and what you need to recreate or adapt, and flag anything that could block the migration.
+Review how people and applications use Elastic in your existing environment and which resources and dependencies support those use cases. Use this assessment to identify a candidate {{serverless-short}} project type, determine what you can transfer and what you need to recreate or adapt, and identify anything that could block the migration.
 
 ## Before you begin [migrate-to-serverless-assess-before-you-begin]
 
@@ -32,17 +32,17 @@ The `superuser` role is an optional alternative. If you use a narrower role, con
 
 ## Identify your use cases and candidate project type [migrate-to-serverless-use-cases]
 
-Identify the main use cases your solution supports: general search and analytics, vector search or AI retrieval, {{observability}}, {{elastic-sec}}, or a combination. Use the [project type comparison](serverless.md#get-started) to identify the candidate project type for each workload.
+Identify the main use cases you need to support, such as general search and analytics, vector search or AI retrieval, {{observability}}, and {{elastic-sec}}. Use the [project type comparison](serverless.md#get-started) to identify the candidate project type for each workload.
 
 Classify each workload by its primary purpose, not by an individual feature or asset type. Embeddings, {{ml}}, {{fleet}}, {{agent}}, integrations, and alerting can support several use cases and do not determine the destination on their own.
 
 ## Inventory your assets [migrate-to-serverless-inventory]
 
-Identify the data, configuration, integrations, applications, and external dependencies your solution uses. Record each resource's name or ID, owner, and dependencies.
+Identify the data, configuration, integrations, applications, and external dependencies you rely on. Record each resource's name or ID, owner, and dependencies.
 
 Focus on user-created resources and customizations, including direct changes to Elastic-managed assets. The destination integrations and components recreate the resources they provide, so you can generally omit those managed, system, or internal assets from your inventory and transfer.
 
-Use the checklists that apply to your solution and add any resources they don't cover. For help with specific assets, including managed assets that need special handling, refer to [Prepare and test the destination](migrate-to-serverless-prepare.md). Look for **Identify** instructions to find source resources and retrieve their configuration.
+Use the checklists that apply to your environment and add any other resources you rely on. For help with specific assets, including managed assets that need special handling, refer to [Prepare and test the destination](migrate-to-serverless-prepare.md). Look for **Identify** instructions to find source resources and retrieve their configuration.
 
 % TODO: Add migration guidance in Prepare for transforms, Watcher, SLOs, Synthetics monitors, reporting schedules, Streams, Attack Discovery, and Endpoint artifacts.
 
@@ -73,7 +73,7 @@ Related procedures: [Prepare data structures and processing](migrate-to-serverle
 - [ ] Transforms.
 :::
 
-:::{dropdown} Kibana objects and solution configuration
+:::{dropdown} Kibana objects and configuration
 
 Related procedures: [Migrate content and configuration in {{kib}}](migrate-to-serverless-prepare.md#migrate-to-serverless-kibana).
 
@@ -155,7 +155,7 @@ Related procedures: [Configure security and access](migrate-to-serverless-prepar
 
 **Remote clusters**
 
-- [ ] {applies_to}`serverless: unavailable` Remote cluster connections and cross-cluster searches. Review whether cross-project search can replace the searches your solution needs.
+- [ ] {applies_to}`serverless: unavailable` Remote cluster connections and cross-cluster searches. Review whether cross-project search can support the searches your workloads rely on.
 - [ ] {applies_to}`serverless: unavailable` Cross-cluster replication.
 :::
 
@@ -168,7 +168,7 @@ Related procedures: [Configure security and access](migrate-to-serverless-prepar
 Identify where each client's endpoints and credentials are configured and who can change them.
 :::
 
-Review the inventory with the people who configure and use each part of the solution. Record any requirements that could affect your migration approach, such as performance, compliance, data retention, and how much interruption or data loss your solution can tolerate.
+Review the inventory with the people who configure and use these resources. Record any requirements that could affect your migration approach, such as performance, compliance, data retention, and how much interruption or data loss your environment can tolerate.
 
 ## Check compatibility [migrate-to-serverless-compatibility]
 
