@@ -53,7 +53,23 @@ When you delete a space where {{alertzero}} was on, the scheduled runs of its {{
 Before you delete a space, turn off its {{az-workers}} on the **Watches** page. If the space is already deleted, create a space with the same ID and the Security solution view, turn on the **AlertZero** advanced setting, turn off the {{az-workers}}, and then delete the space again.
 :::
 
-:::{dropdown} Filtering the Add Elastic rules page by tag or search can install an outdated prebuilt rule version
+:::{dropdown} Osquery fails to start when the installation path contains spaces
+**Applies to: {{stack}} 9.6.0**
+
+**Impact**<br>
+On Elastic Stack 9.6.0, Osquery can fail to start because of malformed arguments. This affects all platforms, but is most likely on Windows, where the default installation path contains spaces.
+
+**Workaround**<br>
+To keep Osquery running, you can use a previous version of the stack until 9.6.1 is available.
+:::
+
+**Resolved**<br>
+
+A fix is planned for Elastic Stack 9.6.1. For more information, refer to [elastic/beats#55033](https://github.com/elastic/beats/pull/55033).
+:::
+
+
+:::{dropdown} Filtering the Add Elastic rules page by tag or search can install an outdated prebuilt rule version 
 **Applies to: {{stack}} 9.3.0-9.3.8, 9.4.0-9.4.7, 9.5.0-9.5.4**
 
 **Impact**<br>
