@@ -211,5 +211,5 @@ If your organization uses [{{cps}}](/deploy-manage/cross-project-search-config.m
 For details on the permissions granted for each role, refer to the [predefined roles table](#general-assign-user-roles-table).
 
 :::{tip}
-When inviting a user to your organization with the {{ecloud}} API, you can set their access surfaces in the invitation request. To grant {{ecloud}} Console-only access, pass an empty `application_id` array in the role assignment. For an example, refer to [Manage users](/deploy-manage/users-roles/cloud-organization/manage-users.md#ec-api-organizations).
+When inviting a user to your organization with the {{ecloud}} API, you can set their access surfaces in the invitation request. To grant {{ecloud}} Console-only access, pass an empty `application_roles` array in the role assignment. For an example, refer to [Manage users](/deploy-manage/users-roles/cloud-organization/manage-users.md#ec-api-organizations).
 :::
