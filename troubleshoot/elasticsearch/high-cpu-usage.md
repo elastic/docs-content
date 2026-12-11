@@ -1,5 +1,6 @@
 ---
 navigation_title: High CPU usage
+description: Diagnose and fix high CPU usage on Elasticsearch nodes. Check CPU per node, use the hot threads API to find the cause, then reduce load by fixing oversharding, expensive tasks, or node sizing.
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/high-cpu-usage.html
 applies_to:
@@ -8,7 +9,11 @@ products:
   - id: elasticsearch
 ---
 
-# Symptom: High CPU usage [high-cpu-usage]
+# Fix high CPU usage in {{es}} [high-cpu-usage]
+
+High CPU usage in {{es}} usually means a node is undersized or overloaded, or is running [expensive or backlogged tasks](task-queue-backlog.md). To fix it, [check CPU usage per node](#check-cpu-usage), use [hot threads](#check-hot-threads) to find what is consuming the CPU, and then [reduce CPU usage](#reduce-cpu-usage) by addressing oversharding, node sizing, or the expensive task.
+
+## Why {{es}} CPU usage gets high [high-cpu-usage-causes]
 
 {{es}} uses [thread pools](elasticsearch://reference/elasticsearch/configuration-reference/thread-pool-settings.md) to manage node CPU and JVM resources for concurrent operations. The thread pools are portioned different numbers of threads, frequently based off of the total processors allocated to the node. This helps the node remain responsive while processing either [expensive tasks or a task queue backlog](task-queue-backlog.md). {{es}} [rejects requests](rejected-requests.md) related to a thread pool while its queue is saturated.
 
@@ -24,9 +29,9 @@ To mitigate performance outages, we default recommend pulling an [{{es}} diagnos
 
 Refer to the sections below to troubleshoot degraded CPU performance.
 
-## Diagnose high CPU usage [diagnose]
+## How to diagnose high CPU usage [diagnose]
 
-### Check CPU usage [check-cpu-usage]
+### How to check CPU usage per node [check-cpu-usage]
 
 To check the CPU usage per node, use the [cat nodes API]({{es-apis}}operation/operation-cat-nodes):
 
@@ -50,7 +55,7 @@ These alerting thresholds for these metrics depend on your team's workload-vs-du
 If CPU usage is deemed concerning, we recommend checking this output for traffic patterns either segmented by or [hot spotted](/troubleshoot/elasticsearch/hotspotting.md) in the columns `role` and `master`. CPU issues spanning an entire data tier suggest a configuration issue or the tier being undersized. CPU issues spanning a subset of nodes within one or more data tiers suggest [hot spotting](/troubleshoot/elasticsearch/hotspotting.md) tasks.
 
 
-### Check hot threads [check-hot-threads]
+### How to find which threads are using the CPU [check-hot-threads]
 
 High CPU usage frequently correlates to [a long-running task or a backlog of tasks](task-queue-backlog.md). When a node is reporting elevated CPU usage, to correlate the thread to a task use the [nodes hot threads API]({{es-apis}}operation/operation-nodes-hot-threads) to check for resource-intensive threads running on it.
 
@@ -107,14 +112,14 @@ Although `ELASTIC_CPU` is the main driver of elevated `TOTAL_CPU`, you should al
 
 If your team would like assistance correlating hot threads and node tasks, kindly [capture your {{es}} diagnostics](/troubleshoot/elasticsearch/diagnostic.md) when you [contact us](/troubleshoot/index.md#contact-us).
 
-### Check garbage collection [check-garbage-collection]
+### How to check whether garbage collection is the cause [check-garbage-collection]
 
 High CPU usage is often caused by excessive JVM garbage collection (GC) activity. This excessive GC typically arises from configuration problems or inefficient queries causing increased heap memory usage. 
 
 For troubleshooting information, refer to [high JVM memory pressure](/troubleshoot/elasticsearch/high-jvm-memory-pressure.md).
 
 
-## Monitor CPU usage [monitor]
+## How to monitor CPU usage over time [monitor]
 
 :::{include} /deploy-manage/_snippets/autoops-callout-with-ech.md
 :::
@@ -150,11 +155,11 @@ To track CPU usage over time, we recommend enabling monitoring:
 You might also consider enabling [slow logs](elasticsearch://reference/elasticsearch/index-settings/slow-log.md) to review as part of the [task backlog](task-queue-backlog.md).
 
 
-## Reduce CPU usage [reduce-cpu-usage]
+## How to reduce high CPU usage [reduce-cpu-usage]
 
 High CPU usage usually correlates to live [expensive tasks or back-logged tasks](task-queue-backlog.md) running against the node. The following tips outline common causes and solutions for heightened CPU usage occurring even during periods of low or no traffic.
 
-### Oversharding [high-cpu-usage-oversharding]
+### Reduce CPU usage caused by oversharding [high-cpu-usage-oversharding]
 
 Oversharding occurs when a cluster has too many shards, often times caused by shards being smaller than optimal. We recommend the following best practices:
 
@@ -171,7 +176,7 @@ If you have too many small shards, you can address this by doing the following:
 
 If your shards are sized correctly but you are still experiencing oversharding, creating a more aggressive [index lifecycle management strategy](/manage-data/lifecycle/index-lifecycle-management.md) or deleting old indices can help reduce the number of shards.
 
-### Overrode allocated processors [high-cpu-usage-allocated]
+### Fix CPU usage caused by overridden allocated processors [high-cpu-usage-allocated]
 
 By default, {{es}} allocates processors equal to the number reported available by the operating system. You can override this behaviour by adjusting the value of [`node.processors`](elasticsearch://reference/elasticsearch/configuration-reference/thread-pool-settings.md#node.processors), but this advanced setting should be configured only after you've performed load testing.
 
