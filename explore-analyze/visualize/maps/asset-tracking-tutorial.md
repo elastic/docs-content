@@ -479,7 +479,7 @@ You might want to tweak this Data View to adjust the field names and number or d
 ### Step 4: Explore the Portland TriMet data [_step_4_explore_the_portland_trimet_data]
 
 1. Go to **Discover**.
-2. Set the data view to **TriMet Positions**.
+2. In {{esql}} mode, enter `FROM logs-httpjson.trimet-*`. In classic mode, set the data view to **TriMet Positions**.
 3. Open the [time filter](../../query-filter/filtering.md), and set the time range to the last 15 minutes.
 4. Expand a document and explore some of the fields that you will use later in this tutorial: `trimet.bearing`, `trimet.inCongestion`, `trimet.location`, and `trimet.vehicleID`.
 
