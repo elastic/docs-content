@@ -18,6 +18,8 @@ type: how-to
 
 Previous: [Test and validate](migrate-to-serverless-test-and-validate.md) · [Transfer data](migrate-to-serverless-transfer-data.md)
 
+* * *
+
 After validating the destination, complete the remaining data and configuration transfer and switch production clients to your {{serverless-short}} project.
 
 The proposed cutover approach requires pausing all source writes and configuration changes during the final transfer. If this pause is unsuitable for your workload, evaluate the [alternative migration approaches](#migrate-to-serverless-alternatives).

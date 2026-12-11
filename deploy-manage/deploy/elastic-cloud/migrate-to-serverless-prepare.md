@@ -18,6 +18,8 @@ type: how-to
 
 Previous: [Create project](migrate-to-serverless-create-project.md) · Next: [Transfer data](migrate-to-serverless-transfer-data.md) | [Test and validate](migrate-to-serverless-test-and-validate.md)
 
+* * *
+
 Use your inventory to migrate or recreate the assets your solution needs in the destination project. The following sections describe the methods, APIs, and tools for each resource type, including compatibility considerations and changes needed to adapt your configuration or data to {{serverless-short}}.
 
 The suggested sequence helps you avoid resource creation errors caused by missing dependencies. You can follow a different sequence, provided you satisfy the creation prerequisites for each resource.

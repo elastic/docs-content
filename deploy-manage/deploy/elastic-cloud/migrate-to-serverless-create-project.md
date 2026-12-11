@@ -18,6 +18,8 @@ type: how-to
 
 Previous: [Assess](migrate-to-serverless-assess.md) · Next: [Prepare destination](migrate-to-serverless-prepare.md)
 
+* * *
+
 Confirm the project type you selected during assessment. For {{observability}} and {{elastic-sec}} projects, choose an [{{observability}} feature tier](/solutions/observability/observability-serverless-feature-tiers.md) or a [Security feature tier](/solutions/security/security-serverless-feature-tiers.md) that supports the capabilities your solution needs.
 
 1. [Create the destination project](create-serverless-project.md) of the selected type in {{ecloud}}. Use an account with permission to create {{serverless-short}} projects. Then [find the project's connection details](find-connection-details-serverless.md), including the {{es}} and {{kib}} endpoints.

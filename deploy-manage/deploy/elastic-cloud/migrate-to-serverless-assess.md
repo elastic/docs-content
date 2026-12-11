@@ -18,6 +18,8 @@ type: how-to
 
 Previous: [Migration overview](migrate-to-serverless.md) · Next: [Create project](migrate-to-serverless-create-project.md)
 
+* * *
+
 Review how people and applications use your existing solution, which components and resources it relies on, and how they work together. Use this assessment to identify which {{serverless-short}} project type could support your solution, determine what you can transfer and what you need to recreate or adapt, and flag anything that could block the migration.
 
 ## Before you begin [migrate-to-serverless-assess-before-you-begin]

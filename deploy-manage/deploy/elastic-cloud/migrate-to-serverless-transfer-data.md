@@ -18,6 +18,8 @@ type: how-to
 
 Previous: [Prepare destination](migrate-to-serverless-prepare.md) · Next: [Test and validate](migrate-to-serverless-test-and-validate.md)
 
+* * *
+
 This section explains how to transfer data from your source deployment to the destination {{serverless-short}} project. It helps you decide which data to transfer at each stage of the migration and describes how to prepare the destination, transfer the selected data, and verify the results.
 
 ## Before you begin

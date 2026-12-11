@@ -18,6 +18,8 @@ type: how-to
 
 Previous: [Prepare destination](migrate-to-serverless-prepare.md) · Next: [Switch to production](migrate-to-serverless-production.md)
 
+* * *
+
 At this stage of the migration, test your solution end to end in {{serverless-short}} to validate that it works as expected before switching to production.
 
 ## Before you begin
