@@ -53,6 +53,17 @@ Deployment manager
 Deployment viewer
 :   Can view non-system deployments, including their activity. Can prepare the diagnostic bundle, inspect the files, and download the bundle as a ZIP file.
 
+Requests that {{ece}} sends to a deployment on a user's behalf, such as calls from the [{{es}} API console](/deploy-manage/deploy/cloud-enterprise/tools-apis.md#ece-api-console), use the built-in {{es}} role mapped to the user's {{ece}} role:
+
+| {{ece}} role | Built-in {{es}} role |
+| --- | --- |
+| Platform admin | `superuser` |
+| Deployment manager | `superuser` |
+| Platform viewer | `viewer` |
+| Deployment viewer | `viewer` |
+
+The `viewer` role can read data but has no cluster privileges, so platform viewers and deployment viewers can't call cluster APIs such as `_cluster/health` or `_cat/nodes` from the API console.
+
 
 ## Step 1: Configure the security deployment [ece-configure-security-deployment]
 
