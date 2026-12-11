@@ -143,6 +143,14 @@ This value can rise when the [task queue backlog](/troubleshoot/elasticsearch/ta
 
 
 ## Index design and maintenance [search-speed-index-design]
+```yaml {applies_to}
+deployment:
+  ess: all
+  ece: all
+  eck: all
+  self: all
+serverless: ga
+```
 
 These recommendations apply to all {{es}} query languages, including ES|QL. They affect how data is stored and structured at index time, and benefit any query that runs against the index.
 
@@ -366,6 +374,13 @@ If your field uses [`match_only_text`](elasticsearch://reference/elasticsearch/m
 ::::
 
 ### Force-merge read-only indices [_force_merge_read_only_indices]
+```yaml {applies_to}
+deployment:
+  ess: all
+  ece: all
+  eck: all
+  self: all
+```
 
 Indices that are read-only might benefit from being [merged down to a single segment]({{es-apis}}operation/operation-indices-forcemerge). This is typically the case with time-based indices: only the index for the current time frame gets new documents while older indices are read-only. Shards that have been force-merged into a single segment can use more efficient data structures to perform searches.
 
@@ -375,6 +390,14 @@ Don't force-merge indices to which you're still writing, or to which you plan to
 
 
 ## Query DSL optimizations [search-speed-query-dsl]
+```yaml {applies_to}
+deployment:
+  ess: all
+  ece: all
+  eck: all
+  self: all
+serverless: ga
+```
 
 The following recommendations apply only to [Query DSL](elasticsearch://reference/query-languages/querydsl.md) queries. If you use ES|QL or another query interface, refer to [Other query languages](#search-speed-other-languages) in this guide.
 
@@ -532,6 +555,14 @@ ES|QL has its own profiling mechanism. Set `"profile": true` in the ES|QL reques
 
 
 ## Other query languages [search-speed-other-languages]
+```yaml {applies_to}
+deployment:
+  ess: all
+  ece: all
+  eck: all
+  self: all
+serverless: ga
+```
 
 The sections above cover optimizations for all query languages and for Query DSL specifically. For guidance specific to other query languages, refer to the following resources.
 
