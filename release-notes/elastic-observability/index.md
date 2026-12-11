@@ -180,6 +180,34 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes the Synthetics monitors API ignoring an explicit `namespace` when creating a monitor [#277720]({{kib-pull}}277720).
 * Fixes slow daily Synthetics private location clean up on large deployments, and bumps every private location's agent policy even when a {{fleet}} delete fails partway [#294989]({{kib-pull}}294989).
 
+## 9.5.8 [elastic-observability-9.5.8-release-notes]
+
+### Fixes [elastic-observability-9.5.8-fixes]
+
+#### AI Assistant and Agent Builder [elastic-observability-9.5.8-fixes-ai-assistant-and-agent-builder]
+
+* Fixes {{observability}} Agent Builder tools and AI insights using the `default` space's logs, {{product.apm}}, and metrics data sources instead of the current space's data sources [#307240]({{kib-pull}}307240).
+
+#### Alerting and SLOs [elastic-observability-9.5.8-fixes-alerting-and-slos]
+
+* Fixes memory use and the number of queries for SLO burn rate rules on grouped SLOs with many breaching instances by stopping the evaluation once the rule reaches its alert limit [#307098]({{kib-pull}}307098).
+* Fixes the SLO burn rate rule missing alerts for grouped SLOs with more than 1,000 instances [#306568]({{kib-pull}}306568).
+
+#### {{product.apm}} [elastic-observability-9.5.8-fixes-apm]
+
+* Fixes transaction names being hidden in the **Transactions** table of the {{product.apm}} service map flyout on smaller screens [#310227]({{kib-pull}}310227).
+* Fixes the horizontal scrollbar of a trace waterfall row being hidden behind the next row when the transaction result wraps onto two lines [#309528]({{kib-pull}}309528).
+* Fixes broken documentation links on the {{product.apm}} tutorial page and in the RUM (JS) agent instructions of the {{fleet}} {{product.apm}} integration [#308905]({{kib-pull}}308905).
+
+#### Infrastructure [elastic-observability-9.5.8-fixes-infrastructure]
+
+* Fixes the **Processes** tab in the host details flyout loading indefinitely when auto-refresh is on, or when auto-refresh is turned off right after opening the tab [#306998]({{kib-pull}}306998).
+* Fixes the Infrastructure settings page reporting that the metric index pattern matches no index when the index status check times out [#306731]({{kib-pull}}306731).
+
+#### Synthetics [elastic-observability-9.5.8-fixes-synthetics]
+
+* Fixes saving Synthetics **Alerting defaults** settings removing actions that you added to the default monitor status and TLS rules, such as email actions [#305594]({{kib-pull}}305594).
+
 ## 9.5.7 [elastic-observability-9.5.7-release-notes]
 
 :::{important}
