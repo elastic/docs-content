@@ -59,7 +59,7 @@ Create the AI index:
 2. Enter a name that identifies the knowledge the AI index will contain. For example, enter `ecommerce-orders` if you are using the sample data.
 3. Select **Create AI index**.
 
-   If memory is enabled, the **Set up dreaming** page opens. Select **Skip for now**, because this tutorial doesn't use dreaming.
+   If memory is enabled, the **Settings** tab opens.
 
 4. Open the **Settings** tab. In the **General** section, enter a **Description** that identifies the data and the questions it should support. For example:
 
