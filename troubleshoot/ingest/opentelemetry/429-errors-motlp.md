@@ -4,13 +4,17 @@ description: Resolve HTTP 429 `Too Many Requests` errors when sending data throu
 applies_to:
   stack:
   serverless:
+    elasticsearch:
     observability:
+    security:
   product:
     edot_collector:
 products:
   - id: cloud-serverless
   - id: cloud-hosted
+  - id: elasticsearch
   - id: observability
+  - id: security
   - id: edot-collector
 ---
 

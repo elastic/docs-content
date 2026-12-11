@@ -123,19 +123,15 @@ To index `float` or `bfloat16` vectors with a smaller memory footprint, use [qua
 Unless you set `index_options.type`, {{es}} quantizes `float` and `bfloat16` fields automatically:
 
 ::::{applies-switch}
-
-:::{applies-item} stack: ga 9.0
-`int8_hnsw`
+:::{applies-item} { "stack": "ga 9.4+", "serverless": "ga" }
+`bbq_disk` when available under the current license. On {{stack}}, this requires an [Enterprise subscription]({{subscriptions}}). For fewer than 384 dimensions, that default uses 4-bit quantization (`bits: 4`).
 :::
-
 :::{applies-item} stack: ga 9.1-9.3
 `bbq_hnsw` for 384 or more dimensions, otherwise `int8_hnsw`
 :::
-
-:::{applies-item} { "stack": "ga 9.4+", "serverless": "ga" }
-`bbq_disk` when available under the current license. On {{stack}}, this requires an [Enterprise subscription](https://www.elastic.co/subscriptions). For fewer than 384 dimensions, that default uses 4-bit quantization (`bits: 4`).
+:::{applies-item} stack: ga 9.0
+`int8_hnsw`
 :::
-
 ::::
 
 `byte` and `bit` fields are not quantized. They default to `hnsw`.

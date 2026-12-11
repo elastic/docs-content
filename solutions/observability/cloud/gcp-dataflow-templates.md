@@ -10,16 +10,14 @@ products:
 
 # GCP Dataflow templates [gcp-dataflow]
 
-In this tutorial, you’ll learn how to ship logs directly from the Google Cloud Console with the Dataflow template for analyzing GCP Audit Logs in the {{stack}}.
+In this tutorial, you'll learn how to ship logs directly from the Google Cloud Console with the Dataflow template for analyzing GCP Audit Logs in the {{stack}}.
 
+## What you'll learn [_what_youll_learn_3]
 
-## What you’ll learn [_what_youll_learn_3]
-
-You’ll learn how to:
+You'll learn how to:
 
 * Export GCP audit logs through Pub/Sub topics and subscriptions.
 * Ingest logs using [Google Dataflow](https://cloud.google.com/dataflow) and view those logs in {{kib}}.
-
 
 ## Before you begin [_before_you_begin_3]
 
@@ -28,15 +26,6 @@ Create an [{{ech}}](https://cloud.elastic.co/registration?page=docs&placement=do
 This tutorial assumes the {{es}} cluster is already running.
 
 :::::{applies-switch}
-
-::::{applies-item} stack: ga
-For {{ech}} deployments, you need your **Cloud ID** and an **API Key**.
-
-To find the Cloud ID of your [deployment](https://cloud.elastic.co/deployments), go to the deployment’s **Overview** page.
-
-![Cloud ID](/solutions/images/observability-monitor-gcp-cloud-id.png "")
-::::
-
 ::::{applies-item} serverless: ga
 For {{obs-serverless}} projects, you need your **{{es}} endpoint URL** and an **API key**.
 
@@ -45,18 +34,24 @@ For {{obs-serverless}} projects, you need your **{{es}} endpoint URL** and an **
 
 You can also copy the endpoint from {{kib}}, and create an API key. Refer to [](/deploy-manage/deploy/elastic-cloud/find-connection-details-serverless.md).
 ::::
+::::{applies-item} stack: ga
+For {{ech}} deployments, you need your **Cloud ID** and an **API Key**.
 
+To find the Cloud ID of your [deployment](https://cloud.elastic.co/deployments), go to the deployment's **Overview** page.
+
+![Cloud ID](/solutions/images/observability-monitor-gcp-cloud-id.png "")
+::::
 :::::
 
 Use {{kib}} to [create a Base64-encoded API key](/deploy-manage/api-keys/elasticsearch-api-keys.md#create-api-key) to authenticate on your deployment.
 
 ::::{important}
-You can optionally restrict the privileges of your API Key; otherwise they’ll be a point in time snapshot of permissions of the authenticated user. For this tutorial the data is written to the `logs-gcp.audit-default` data streams.
+You can optionally restrict the privileges of your API Key; otherwise they'll be a point in time snapshot of permissions of the authenticated user. For this tutorial the data is written to the `logs-gcp.audit-default` data streams.
 ::::
 
 ## Step 1: Install the GCP integration [_step_1_install_the_gcp_integration]
 
-You’ll start with installing the Elastic GCP integration to add pre-built dashboards, ingest node configurations, and other assets that help you get the most of the GCP logs you ingest.
+You'll start with installing the Elastic GCP integration to add pre-built dashboards, ingest node configurations, and other assets that help you get the most of the GCP logs you ingest.
 
 1. Find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Search for and select **Google Cloud Platform**.
@@ -117,8 +112,6 @@ Before configuring the Dataflow template, create a Pub/Sub topic and subscriptio
 
     Finally, scroll down and click **Create**.
 
-
-
 ## Step 3: Configure the Google Dataflow template [_step_3_configure_the_google_dataflow_template]
 
 After creating a Pub/Sub topic and subscription, go to the **Dataflow Jobs** page and configure your template to use them. Use the search bar to find the page:
@@ -146,10 +139,9 @@ For **Cloud Pub/Sub subscription**, use the subscription you created in the prev
 * For {{serverless-short}}, your **{{es}} endpoint URL in the format https://hostname:[port]**.
 * **Base64-encoded API Key**.
 
-If you don’t have an **Error output topic**, create one like you did in the previous step.
+If you don't have an **Error output topic**, create one like you did in the previous step.
 
 ::::
-
 
 After filling the required parameters, click **Show Optional Parameters** and add `audit` as the log type parameter.
 

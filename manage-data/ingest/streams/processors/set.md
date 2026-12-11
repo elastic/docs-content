@@ -2,14 +2,59 @@
 navigation_title: Set processor
 description: Write to any field of a record in a Streams pipeline by its location or full OTTL path, with a literal value or an OTTL expression.
 applies_to:
-  serverless:
-    elasticsearch: preview
-    observability: preview
-    security: preview
-  stack: unavailable
+  serverless: preview
 products:
   - id: kibana
   - id: cloud-serverless
 ---
 
 # Set processor
+
+The Set processor writes a value to a field addressed by its path. It covers everything [Add fields](add-fields.md) does and also reaches fields of the record itself, such as a log record's `severity_text`, a span's `name`, or a metric's `unit`, and any field you can name with a full OTTL path. Use it when the field you need isn't an attribute.
+
+:::{include} /manage-data/ingest/streams/_snippets/private-preview-note.md
+:::
+
+## Configuration [streams-set-config]
+
+**Condition**
+:   An OTTL condition that must hold for the operations to run. Without it, they run on every record of the selected signals.
+
+**Operations**
+:   One row per field to write. Each row has:
+
+    * **Target**: what the path is relative to:
+      * **Location**: pick **Attributes**, **Record** (the default), **Body** (logs only), **Resource**, **Scope**, **Metadata** (metrics and documents only), or **Document** (documents only). Only the locations that exist for the processor's signals are offered.
+      * **Context**: address a field through an explicit OTTL context instead, such as **Log**, **Span**, or **Data point**.
+      * **Not set**: write a full OTTL path.
+    * **Path**: the field's path within the location or context, such as `attributes["key"]`, `event_name`, or `trace_id.string`, or a full OTTL path when neither is set.
+    * **Value**: a literal value, with its type selected from **String**, **Integer**, **Number**, **Boolean**, or **Null**. To use an OTTL expression evaluated in the applicable context instead, choose **OTTL value** in the selector next to it.
+    * **Action**: **Upsert** writes unconditionally. **Update** writes only when the field already exists. **Insert** writes only when the field is absent.
+
+    Select **Add item** to add another operation.
+
+**Signals**
+:   Which of the signals the pipeline carries the processor applies to. All are selected by default. Refer to [Processors](index.md#streams-processors-shared).
+
+## Examples [streams-set-examples]
+
+Normalize the severity of logs that arrive with a numeric level but no text:
+
+* Condition: `severity_text == "" and severity_number >= 17`
+* Operations: Location Record, Path `severity_text`, Value `ERROR`, Action Upsert
+
+Copy the trace ID into an attribute so you can filter on it in Discover:
+
+* Operations: Location Attributes, Path `trace.id`, OTTL value `trace_id.string`, Action Insert
+
+Set a span's status message from one of its attributes, with an explicit context:
+
+* Operations: Context Span, Path `status.message`, OTTL value `attributes["error.message"]`, Action Update
+
+## Related pages [streams-set-related]
+
+* [Processors](index.md): See every processor you can add and the fields they share.
+* [Process data](../process-data.md): Learn how pipelines run and how to add and manage processors.
+* [Fields and conditions](../fields-and-conditions.md): Learn what each location means, how to refer to fields in OTTL, and how to write conditions.
+* [Add fields](add-fields.md): Use the simpler processor when you only need to add named fields within a location.
+* [Transform](transform.md): Run OTTL statements of your choice when a single assignment isn't enough.
