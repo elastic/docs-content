@@ -58,13 +58,18 @@ claude mcp add --transport http --scope user elastic {{mcp-service-mcp-url}}
 
 :::{tab-item} Cursor
 
-Add the following to `.cursor/mcp.json` in your project or home directory:
+Create a client ID in the {{ecloud}} Console at [**Organization** → **Application connections**](https://cloud.elastic.co/organization/application-connections), then copy that client ID.
+
+Add the following to `.cursor/mcp.json` in your project or home directory, and replace `<CLIENT_ID>` with the client ID you copied:
 
 ```json subs=true
 {
   "mcpServers": {
     "elastic": {
-      "url": "{{mcp-service-mcp-url}}"
+      "url": "{{mcp-service-mcp-url}}",
+      "auth": {
+        "CLIENT_ID": "<CLIENT_ID>"
+      }
     }
   }
 }
