@@ -30,7 +30,7 @@ Most formats add options when you select them. Before you save, use the **Sample
 
 ## Formatters by field type [field-formatters-by-field-type]
 
-$$$field-formatters-several-types$$$To see which formatters you can use with a field, find its type in this table. Select a formatter to see its options and examples. {{kib}} uses the same field types as {{es}}, and some {{es}} field types are unsupported in {{kib}}.
+$$$field-formatters-several-types$$$To see which formatters you can use with a field, find its type in this table. Select a formatter to see how it works. {{kib}} uses the same field types as {{es}}, and some {{es}} field types are unsupported in {{kib}}.
 
 | Field type | Formatters |
 |---|---|
