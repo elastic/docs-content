@@ -67,6 +67,8 @@ The following Search Power settings are available:
 **High availability**
 :   Maintains consistent low query latency across most search workloads, from steady baseline to peak demand.
 
+To set a preset through the [API]({{cloud-serverless-apis}}operation/operation-patchelasticsearchproject), set `search_lake.search_power` to 28 for On-demand, 100 for Performant, or 250 for High availability.
+
 During a trial, some limits apply to {{es-serverless}} projects. Refer to [Trial limitations](/deploy-manage/deploy/elastic-cloud/create-an-organization.md#general-sign-up-trial-what-limits-are-in-place-during-a-trial).
 :::
 
@@ -242,12 +244,14 @@ PATCH /api/v1/serverless/projects/elasticsearch/1234 <1>
   "metadata": {
     "tags": {
       "dept": "support_eng",
-      "env": "staging",
+      "env": "staging"
     }
   }
 }
 ```
 1. `/api/v1/serverless/projects/{project-type}/{project-id}`
+
+A `PATCH` request changes only the tags that it names. The project keeps any existing tags that you leave out.
 
 ##### Remove custom tags
 
@@ -256,11 +260,10 @@ To remove a custom tag, pass a `null` value for that tag:
 ```console
 PATCH /api/v1/serverless/projects/elasticsearch/1234 <1>
 
-
 {
   "metadata": {
     "tags": {
-      "dept": null,
+      "dept": null
     }
   }
 }
