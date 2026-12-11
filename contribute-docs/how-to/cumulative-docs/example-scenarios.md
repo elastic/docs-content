@@ -533,11 +533,11 @@ Using a code callout is the lightest-touch solution, but might not be sufficient
 * Try not to include information surrounding a code block in the tabs.
   Make the tab content as small as possible apart from the procedure itself.
 
-**Example**: On the [Upstream OpenTelemetry Collectors and language SDKs](https://www.elastic.co/docs/solutions/observability/apm/upstream-opentelemetry-collectors-language-sdks#apm-connect-open-telemetry-collector) page, we use tabs to show two different code blocks: one for Serverless and one for Elastic Stack (stateful).
+**Example**: On the [Upstream OpenTelemetry Collectors and language SDKs](https://www.elastic.co/docs/solutions/observability/apm/upstream-opentelemetry-collectors-language-sdks#apm-connect-open-telemetry-collector) page, separate tabs show the Serverless and Elastic Stack code blocks. The code sample puts the Serverless tab first, which is the order to write.
 
 ::::::{tab-set}
 :::::{tab-item} Image
-::::{image} ./images/example-code-block-tabs.png
+::::{image} images/example-code-block-tabs.png
 :screenshot:
 ::::
 :::::
@@ -549,14 +549,14 @@ Connect your OpenTelemetry Collector instances to Elastic {{observability}}
 or {{obs-serverless}} using the OTLP exporter:
 
 ::::{applies-switch}
-:::{applies-item} stack: ga
+:::{applies-item} serverless: ga
 
 ```
 [...]
 ```
 
 :::
-:::{applies-item} serverless: ga
+:::{applies-item} stack: ga
 
 ```
 [...]
@@ -624,6 +624,8 @@ Applies switch tabs are minimally disruptive in many situations.
 
 **Best practices**:
 
+* Write alternative tabs newest first.
+  Refer to [Newest-first alternatives](guidelines.md#order-alternatives).
 * Try to minimize the number of tabs where possible. Try to work around small differences by
   rewording or adding context in prose or in `note` style admonitions.
 * Try not to include information surrounding a procedure in the tabs.
@@ -699,14 +701,17 @@ Sometimes the UI differs between versions, deployment types or other conditions.
 #### Solution A: Use applies switch tabs [screenshot-tabs]
 
 **When to use applies switch tabs**:
+
 * When the screenshot shows significantly different interfaces or workflows for each product, deployment type, or version.
 * When the screenshot represents a specific, interactive action, like clicking a button or navigating a UI that changes meaningfully between contexts.
 
 **Best practices**:
+
 * Keep any explanatory text outside the tab unless it's specific to the screenshot inside.
 
-**Example**: As of the Elastic Stack 9.1.0 release, there are no examples of this approach being used in live docs
-except for with images used in workflows.
+**Example**:
+
+On the [Update the lifecycle of a data stream](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md) page, we use applies switch tabs to describe (and show screenshots for) the different user interfaces across versions.
 
 #### Solution B: Add a note [screenshot-note]
 

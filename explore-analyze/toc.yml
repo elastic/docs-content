@@ -276,8 +276,8 @@ toc:
               - hidden: ai-features/context-engine/create-and-manage-ai-indices.md
               - hidden: ai-features/context-engine/add-and-manage-sources.md
               - hidden: ai-features/context-engine/create-and-manage-automations.md
-              - hidden: ai-features/context-engine/inspect-and-manage-knowledge-indicators.md
-              - hidden: ai-features/context-engine/evaluate-and-improve-knowledge-indicators.md
+              - hidden: ai-features/context-engine/inspect-and-manage-knowledge-documents.md
+              - hidden: ai-features/context-engine/evaluate-and-improve-knowledge-documents.md
           - hidden: ai-features/context-engine/use-an-ai-index.md
             children:
               - hidden: ai-features/context-engine/retrieve-context-from-ai-index.md
@@ -292,11 +292,15 @@ toc:
                     #   - file: ai-features/context-engine/send-claude-code-telemetry.md
           - hidden: ai-features/context-engine/context-engine-api.md
       - file: ai-features/manage-access-to-ai-assistant.md
+      - file: ai-features/anonymize-ai-requests.md
       - file: ai-features/agent-skills.md
       - file: ai-features/agent-plugins.md
         children:
           - file: ai-features/agent-plugins/claude-plugin.md
           - file: ai-features/agent-plugins/cursor-plugin.md
+      - hidden: ai-features/elastic-mcp-service.md
+        children:
+          - hidden: ai-features/connect-elastic-mcp-service.md
       - file: ai-features/claude-connector.md
       - file: ai-features/llm-guides/llm-connectors.md
         children:
@@ -426,6 +430,7 @@ toc:
               - file: visualize/maps/vector-style.md
               - file: visualize/maps/maps-vector-style-properties.md
               - file: visualize/maps/vector-tooltip.md
+          - file: visualize/maps/maps-esql-layer.md
           - file: visualize/maps/maps-aggregations.md
             children:
               - file: visualize/maps/maps-grid-aggregation.md
@@ -540,6 +545,7 @@ toc:
                 children:
                   - file: alerting/esql/alerts/triage-alert-episodes.md
                   - file: alerting/esql/alerts/investigate-alert-episodes.md
+              - file: alerting/esql/alerts/receive-external-alerts.md
               - file: alerting/esql/alerts/query-alerts-and-signals-in-discover.md
               - file: alerting/esql/alerts/query-signals.md
               - file: alerting/esql/alerts/field-reference.md
@@ -728,7 +734,9 @@ toc:
           - file: workflows/authoring-techniques/use-yaml-editor.md
           - file: workflows/authoring-techniques/anatomy.md
           - file: workflows/authoring-techniques/settings.md
+          - file: workflows/authoring-techniques/run-workflow-as-service-account.md
           - file: workflows/authoring-techniques/choose-the-right-step.md
+          - file: workflows/authoring-techniques/add-conditions-to-workflows.md
           - file: workflows/authoring-techniques/pass-data-handle-errors.md
           - file: workflows/authoring-techniques/compose-workflows.md
           - file: workflows/authoring-techniques/human-in-the-loop.md

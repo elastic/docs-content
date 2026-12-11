@@ -40,7 +40,7 @@ Many {{elastic-sec}} histograms, graphs, and tables display an **Inspect** butto
 :screenshot:
 :::
 
-Other visualizations display an options menu (![Three-dot menu icon](/solutions/images/security-three-dot-icon.png "title =20x20")), which allows you to inspect the visualization’s queries, add it to a new or existing case, or open it in Lens for customization.
+Other visualizations display an options menu ({icon}`boxes_vertical`), which allows you to inspect the visualization’s queries, add it to a case, save it to the library, or open it in Lens for customization.
 
 :::{image} /solutions/images/security-viz-options-menu-open.png
 :alt: Options menu opened
@@ -84,7 +84,7 @@ stack: ga 9.5+
 serverless: ga
 ```
 
-Throughout the {{security-app}}, clicking an alert, event, attack, host, user, or other item opens its details in a flyout over the current page.
+Throughout the {{security-app}}, clicking an alert, event, attack, host, user, or other item opens its details in a flyout. By default, the flyout displays over the current page.
 
 From within a details flyout, selecting certain elements (such as a rule name, a related entity, or an investigation tool like **Correlations** or **Analyzer**) opens a **child flyout** that layers on top of the current one, instead of expanding or replacing it.
 
@@ -96,9 +96,10 @@ Use these controls, which appear at the top of the flyout, to navigate:
 
 | Icon | Name | Action |
 |------|------|--------|
-| {icon}`share` | Share | Available on some flyouts, such as alert, event, and attack details. Copies a shareable URL. Don't copy from the browser address bar, since it might include filters or relative time ranges that produce inconsistent results. |
+| {icon}`link` or {icon}`share` (depending on your version) | Copy link or Share (depending on your version) | Available on some flyouts, such as alert, event, and attack details. Copies a shareable URL. Don't copy from the browser address bar, since it might include filters or relative time ranges that produce inconsistent results. |
 | {icon}`undo` | Back | Appears after you open a child flyout. Select to return to the previous flyout. |
 | {icon}`clock_counter` | History | Appears after you've navigated through more than one flyout. View the flyouts you've opened in this session and select one to jump back to it. |
+| {icon}`chevron_limit_left` {icon}`chevron_single_left` {icon}`chevron_single_right` {icon}`chevron_limit_right` {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | First, previous, next, and last page | Appear in the header of an alert or event details flyout that you open from the Alerts table or a Timeline table with more than one result, along with your position, such as **1** of **12**. Select an arrow to move to another alert or event without closing the flyout. |
 
 Most details flyouts also have a footer with:
 
@@ -109,6 +110,13 @@ Most details flyouts also have a footer with:
 :applies_to: stack: ga 9.0-9.4
 In these versions, some details flyouts are organized into a right panel, a left panel, and preview panels, instead of the single flyout with child flyouts described here.
 ::::
+
+### Flyout settings [flyout-settings]
+
+Use the **Flyout settings** menu to change how details flyouts, such as alert, event, host, user, and rule details flyouts, appear. To change these settings, click {icon}`gear` **Flyout settings** in the flyout header. The menu isn't available in child flyouts, or when a flyout opens from Discover.
+
+* **Flyout type**: Select **Overlay** to display the flyout over the page (the default), or **Push** to display it next to the page. The change applies immediately, and your browser remembers it for flyouts you open later.
+* **Flyout size**: Drag the left edge of a flyout to resize it. Your browser remembers the width, and details flyouts open at that width. Click **Reset size** to return to the default width. **Reset size** is unavailable until you resize a flyout. Child flyouts always open at their default width.
 
 ## {{security-app}} pages [_security_app_pages]
 
@@ -187,7 +195,12 @@ Create and manage workflows that automate tasks such as incident response, case 
 
 ### Attack discovery
 
-Use large language models (LLMs) to analyze alerts in your environment and identify threats. Refer to [](/solutions/security/ai/attack-discovery/index.md) for more information.
+```yaml {applies_to}
+serverless: removed
+stack: removed 9.6+, deprecated =9.5, ga 9.0-9.4
+```
+
+Use large language models (LLMs) to analyze alerts in your environment and identify threats. Refer to [](/solutions/security/ai/attack-discovery/index.md) for more information. In {{serverless-short}}, only [Elastic AI SOC Engine (EASE)](/solutions/security/ai/ease/ease-intro.md) projects include this section.
 
 
 ### Assets [security-ui-assets]
