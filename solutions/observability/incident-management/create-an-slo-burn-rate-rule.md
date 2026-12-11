@@ -40,7 +40,7 @@ This rule queries the SLO Observability SLI and summary indices. The defaults ar
 
 These steps show how to use the **Alerts** UI. You can also create an SLO burn rate rule directly from **Observability** → **SLOs**. Click the more options icon ({icon}`boxes_vertical`) to the right of the SLO you want to add a burn rate rule for, and select {icon}`bell` **Create new alert rule** from the menu.
 
-When you use the UI to create an SLO, a default SLO burn rate alert rule is created automatically. The burn rate rule will use the default configuration and no connector. You must configure a connector if you want to receive alerts for SLO breaches.
+When you create an SLO in the UI, {{kib}} also creates a default SLO burn rate rule. The rule uses the [default windows](#slo-burn-rate-default-windows) and has no connector. You must configure a connector if you want to receive alerts for SLO breaches.
 
 To create an SLO burn rate rule:
 
@@ -55,6 +55,15 @@ To create an SLO burn rate rule:
     * **Short lookback (min)**: Enter the short lookback period for this window, in minutes. It can't be longer than the long lookback period. A good starting point is 1/12th of the long lookback period. For example, use 5 minutes for a 1-hour long lookback period.
     * **% Budget consumed**: Enter how much of the error budget is consumed before the first alert fires. To enter a burn rate instead, turn on **Burn rate mode** below the windows, then set the **Burn rate threshold**.
     * **Action Group**: Select a severity for this window.
+
+    $$$slo-burn-rate-default-windows$$$
+    By default, the rule has one window per action group. Each action group has the same lookback for every SLO, shown in parentheses in the following table. The burn rate threshold depends on the SLO's time window:
+
+    | SLO time window | Critical (1 hour) | High (6 hours) | Medium (24 hours) | Low (72 hours) |
+    | --- | --- | --- | --- | --- |
+    | 7 days rolling, or weekly calendar aligned | 3.36 | 1.4 | 0.7 | 0.234 |
+    | 30 days rolling, or monthly calendar aligned | 14.4 | 6 | 3 | 1 |
+    | 90 days rolling | 43.2 | 18 | 9 | 3 |
 
 7. Define the interval to check the rule for example check every 1 minute.
 8. (Optional) Set up **Actions**.
