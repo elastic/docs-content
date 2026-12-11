@@ -3,7 +3,7 @@ navigation_title: "APIs"
 description: Use the Context Engine APIs to manage, inspect, and query AI indices programmatically.
 type: reference
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
@@ -17,7 +17,7 @@ products:
 :::{include} _snippets/hidden-docs-notice.md
 :::
 
-Use the {{context-engine}} APIs to manage AI indices, inspect their configuration, and query their knowledge documents with {{esql}}. The {{kib}} API reference provides their complete parameters, request and response schemas, and errors.
+Use the {{context-engine}} APIs to manage AI indices, inspect their configuration, and query their knowledge documents with {{esql}}. The memory APIs save, recall, and forget session memory and session events. The {{kib}} API reference provides their complete parameters, request and response schemas, and errors.
 
 ## Before you begin
 
@@ -40,5 +40,10 @@ The following operations are available:
 | [Create or update an AI index](https://www.elastic.co/docs/api/doc/kibana/operation/operation-put-context-engine-ai-index-aiindexid) | `PUT /api/context_engine/ai_index/{aiIndexId}` |
 | [Delete an AI index](https://www.elastic.co/docs/api/doc/kibana/operation/operation-delete-context-engine-ai-index-aiindexid) | `DELETE /api/context_engine/ai_index/{aiIndexId}` |
 | [Describe an AI index](https://www.elastic.co/docs/api/doc/kibana/operation/operation-get-context-engine-ai-index-aiindexid-describe) | `GET /api/context_engine/ai_index/{aiIndexId}/_describe` |
+| [Recall context](https://www.elastic.co/docs/api/kibana/next/operation/operation-post-context-engine-recall) | `POST /api/context_engine/_recall` |
+| [List session memories](https://www.elastic.co/docs/api/kibana/next/operation/operation-get-context-engine-memory) | `GET /api/context_engine/memory` |
+| [Remember a session memory](https://www.elastic.co/docs/api/kibana/next/operation/operation-post-context-engine-memory-remember) | `POST /api/context_engine/memory/_remember` |
+| [Forget session memories](https://www.elastic.co/docs/api/kibana/next/operation/operation-post-context-engine-memory-forget) | `POST /api/context_engine/memory/_forget` |
+| [Save session events](https://www.elastic.co/docs/api/kibana/next/operation/operation-post-context-engine-memory-save-event) | `POST /api/context_engine/memory/_save_event` |
 
-For task-oriented examples, refer to [Create and manage AI indices](create-and-manage-ai-indices.md), [Add and manage sources](add-and-manage-sources.md), and [Retrieve context from an AI index](retrieve-context-from-ai-index.md).
+For task-oriented examples, refer to [Create and manage AI indices](create-and-manage-ai-indices.md), [Add and manage sources](add-and-manage-sources.md), [Retrieve context from an AI index](retrieve-context-from-ai-index.md), and [Save and retrieve memories with {{context-engine}}](save-and-retrieve-memories.md).

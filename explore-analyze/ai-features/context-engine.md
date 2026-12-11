@@ -3,7 +3,7 @@ navigation_title: "Context Engine"
 description: Learn how AI indices, sources, automations, and knowledge documents make context available to agents.
 type: overview
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
@@ -53,7 +53,7 @@ To build and use context with {{context-engine}}:
 :::::{stepper}
 
 ::::{step} Create an AI index
-Create an [AI index](context-engine/concepts.md#ai-indices) for a defined area of context. Enable memory for the AI index if agents should be able to save context from their interactions.
+Create an [AI index](context-engine/concepts.md#ai-indices) for a defined area of context. To let agents turn what they learn into knowledge documents, enable [memory](context-engine/concepts.md#memory) and configure dreaming for the AI index.
 ::::
 
 ::::{step} Add source data
@@ -69,7 +69,7 @@ Make the AI index available to an [agent or application](context-engine/concepts
 ::::
 
 ::::{step} Configure context retrieval
-Configure the agent or application with the appropriate [tools and instructions](context-engine/concepts.md#tools-system-instructions-and-skills) to retrieve knowledge documents and memories. For a memory-enabled AI index, give the agent operations to write and forget memories. Provide source-query tools when the agent should use knowledge document guidance to retrieve more detailed or up-to-date information directly from source data.
+Configure the agent or application with the appropriate [tools and instructions](context-engine/concepts.md#tools-system-instructions-and-skills) to retrieve knowledge documents. When memory is enabled, give the agent operations to remember, recall, and forget memories. Provide source-query tools when the agent should use knowledge document guidance to retrieve more detailed or up-to-date information directly from source data.
 ::::
 
 ::::{step} Evaluate and improve the context

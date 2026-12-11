@@ -3,7 +3,7 @@ navigation_title: "Manage knowledge documents"
 description: Find and inspect knowledge documents, then create, update, or delete them through supported Context Engine workflow steps.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch

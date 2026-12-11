@@ -3,7 +3,7 @@ navigation_title: "Evaluate knowledge documents"
 description: Inspect knowledge document content, provenance, freshness, and retrieval behavior, then refine the automation that generates it.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch

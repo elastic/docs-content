@@ -3,7 +3,7 @@ navigation_title: "Claude Code"
 description: Use the Context Engine skill and Elastic CLI to retrieve context from an AI index in Claude Code.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
@@ -27,7 +27,7 @@ For guidance that applies to every agent integration, refer to [Configure agents
 
 You need:
 
-- An {{stack}} 9.6 deployment with an Enterprise license, or an {{serverless-full}} project.
+- An {{stack}} 9.7 deployment with an Enterprise license, or an {{serverless-full}} project.
 - Claude Code installed.
 - Node.js 22.12.0 or later to install the Elastic CLI.
 - The `contextEngine:enabled` advanced setting turned on in the {{kib}} space you want to query.
