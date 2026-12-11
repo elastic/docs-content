@@ -34,13 +34,13 @@ $$$field-formatters-several-types$$$To see which formatters you can use with a f
 
 | Field type | Formatters |
 |---|---|
-| Boolean | [**Boolean**](#field-formatters-boolean), [**Color / Badge**](#color-badge-field-formatter), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), [**URL**](#url-field-formatter) |
-| Date | [**Date**](#field-formatters-date), [**Date nanos**](#date-nanos-field-formatter), [**Relative date**](#relative-date-field-formatter), [**String**](#string-transformations), [**URL**](#url-field-formatter) |
-| Geographic point | [**Geo point**](#field-formatters-geopoint), [**String**](#string-transformations) |
-| [Histogram](elasticsearch://reference/elasticsearch/mapping-reference/histogram.md) | [**Histogram**](#field-formatters-histogram) |
-| IP address | [**IP address**](#field-formatters-ip), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), [**URL**](#url-field-formatter) |
-| Number | [**Boolean**](#field-formatters-boolean), [**Bytes and Bits**](#numeric-pattern-formatters), [**Color / Badge**](#color-badge-field-formatter), [**Currency**](#currency-field-formatter), [**Duration**](#duration-field-formatter), [**Number**](#numeric-pattern-formatters), [**Percentage**](#numeric-pattern-formatters), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), [**URL**](#url-field-formatter) |
-| String | [**Boolean**](#field-formatters-boolean), [**Color / Badge**](#color-badge-field-formatter), [**Static lookup**](#static-lookup-field-formatter), [**String**](#string-transformations), [**Truncated string**](#truncated-string-field-formatter), [**URL**](#url-field-formatter) |
+| Boolean | [Boolean](#field-formatters-boolean), [Color / Badge](#color-badge-field-formatter), [Static lookup](#static-lookup-field-formatter), [String](#string-transformations), [URL](#url-field-formatter) |
+| Date | [Date](#field-formatters-date), [Date nanos](#date-nanos-field-formatter), [Relative date](#relative-date-field-formatter), [String](#string-transformations), [URL](#url-field-formatter) |
+| Geographic point | [Geo point](#field-formatters-geopoint), [String](#string-transformations) |
+| Histogram | [Histogram](#field-formatters-histogram) |
+| IP address | [IP address](#field-formatters-ip), [Static lookup](#static-lookup-field-formatter), [String](#string-transformations), [URL](#url-field-formatter) |
+| Number | [Boolean](#field-formatters-boolean), [Bytes and Bits](#numeric-pattern-formatters), [Color / Badge](#color-badge-field-formatter), [Currency](#currency-field-formatter), [Duration](#duration-field-formatter), [Number](#numeric-pattern-formatters), [Percentage](#numeric-pattern-formatters), [Static lookup](#static-lookup-field-formatter), [String](#string-transformations), [URL](#url-field-formatter) |
+| String | [Boolean](#field-formatters-boolean), [Color / Badge](#color-badge-field-formatter), [Static lookup](#static-lookup-field-formatter), [String](#string-transformations), [Truncated string](#truncated-string-field-formatter), [URL](#url-field-formatter) |
 
 ### Boolean [field-formatters-boolean]
 
