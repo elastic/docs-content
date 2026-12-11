@@ -430,7 +430,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes an issue in {{elastic-defend}} where files extracted from a `runscript` ZIP archive on Windows could get unexpected file attributes.
 * Fixes a small memory leak when {{elastic-defend}} collects disk image metadata on macOS.
 * Fixes an issue where {{elastic-defend}} occasionally permitted the parsing of incorrect JSON.
-* Updates an OpenSSL dependency in {{elastic-defend}} to resolve CVE-2026-75805.
+* Updates an OpenSSL dependency in {{elastic-defend}} to resolve [CVE-2026-75805](https://github.com/advisories/GHSA-gpg3-m652-f2vc).
 * Updates a `curl` dependency in {{elastic-defend}} to resolve multiple CVEs.
 
 ## 9.5.7 [elastic-security-9.5.7-release-notes]
