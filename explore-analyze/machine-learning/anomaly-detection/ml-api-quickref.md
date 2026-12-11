@@ -27,6 +27,8 @@ The main resources can be accessed with a variety of endpoints:
 * [`/datafeeds/`]({{es-apis}}operation/operation-ml-get-datafeeds): Select data from {{es}} to be analyzed
 * [`/filters/`]({{es-apis}}operation/operation-ml-get-filters-1): Create and manage filters for custom rules
 * [`/results/`]({{es-apis}}operation/operation-ml-get-buckets): Access the results of an {{anomaly-job}}
-* [`/model_snapshots/`]({{es-apis}}operation/operation-ml-get-model-snapshots): Manage model snapshots
+* {applies_to}`stack: ga` {applies_to}`serverless: unavailable` [`/model_snapshots/`]({{es-apis}}operation/operation-ml-get-model-snapshots): Manage model snapshots
+
+On {{serverless-short}}, the `/model_snapshots/` endpoints aren't available, and neither are the `/results/` endpoints except [get overall buckets]({{es-apis}}operation/operation-ml-get-overall-buckets). Requests to them return a `410` error. To read the results of an {{anomaly-job}} there, use the **Anomaly Explorer** or the **Single Metric Viewer** in {{kib}}, or [query the results with {{esql}}](/explore-analyze/machine-learning/anomaly-detection/ml-ad-view-results.md#ml-ad-view-results-esql). To manage model snapshots, use the **Model snapshots** tab of the job in {{kib}}.
 
 For a full list, see [{{ml-cap}} {{anomaly-detect}} APIs]({{es-apis}}group/endpoint-ml-anomaly).
