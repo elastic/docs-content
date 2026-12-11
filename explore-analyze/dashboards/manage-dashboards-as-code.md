@@ -91,6 +91,7 @@ For every attribute and panel type, refer to the [`elasticstack_kibana_dashboard
 To put this workflow into practice, choose the path that matches your tooling:
 
 - **Use the Dashboards API directly**: see the [Dashboards API reference](https://www.elastic.co/docs/api/kibana/group/endpoint-dashboards) for the request schema and authentication, or [Create dashboards programmatically](create-dashboards-programmatically.md) for an overview of the supported panel types and limits.
+- **Start from a dashboard built in {{kib}}**: follow [Edit a dashboard with the Dashboards API](edit-dashboard-with-api.md) to export it, edit the JSON, and save it back.
 - **Manage dashboards with Terraform**: follow [Getting started with Kibana dashboards](https://registry.terraform.io/providers/elastic/elasticstack/latest/docs/guides/kibana-dashboard-getting-started) to build your first dashboard as code.
 
 For the background on this workflow and a worked Terraform example, see the [Kibana dashboards as code: GitOps with Terraform](https://www.elastic.co/search-labs/blog/kibana-dashboards-as-code-terraform-api) blog (May 2026).
