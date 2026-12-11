@@ -40,8 +40,6 @@ This service can't reach a project that uses [private connectivity](/deploy-mana
 
 :::::{step} Add the server
 
-Add {{mcp-service-mcp-url}} to your host.
-
 Choose the instructions for your host.
 
 ::::{tab-set}
@@ -169,7 +167,7 @@ You can create and update projects through this service. You can't delete a proj
 
 ChatGPT, Gemini Enterprise, and Amazon Bedrock AgentCore need you to register an OAuth application in that host, not only add a URL.
 
-Unlike when you [connect a host to {{agent-builder}}](/deploy-manage/app-connections/connect-mcp-host.md), this service does not use a {{kib}} OAuth client. Use {{mcp-service-mcp-url}} as the server URL and follow the host's documentation for a remote MCP server that requires sign-in.
+Unlike when you [connect a host to {{agent-builder}}](/deploy-manage/app-connections/connect-mcp-host.md), this service does not use a {{kib}} OAuth client. Use [{{mcp-service-mcp-url}}]({{mcp-service-mcp-url}}) as the server URL and follow the host's documentation for a remote MCP server that requires sign-in.
 
 ## Next steps [connect-elastic-mcp-service-next-steps]
 
