@@ -248,11 +248,11 @@ The product feature adds functionality. You can use it.
 
 ## Prerequisites
 
-* One of the following: 
+* One of the following:
   * A deployment running Elastic Stack 9.0 or later
   * An Elastic Observability Serverless project
 
-## Configuration 
+## Configuration
 ...
 ```
 
@@ -468,6 +468,24 @@ For example, on the [HTTP JSON input](https://www.elastic.co/docs/reference/beat
 * `terminate`: exits the template without falling back to the default value
   and without causing an error. It takes a single string argument that is
   logged in debug logging. {applies_to}`stack: ga 9.0+`
+```
+::::
+:::::
+
+However, if the exact patch versions are critical for users, keep the badge at the earlier minor version and state the patch versions in plain text.
+
+For example, on the [OpenTelemetry intake API](https://www.elastic.co/docs/solutions/observability/apm/opentelemetry-intake-api) page, the OTLP request size limit was added to a 9.4.x and 9.5.x patch version at the same time. The badge uses the earlier version, 9.4.x, and the text states the exact patch versions.
+
+:::::{tab-set}
+::::{tab-item} Image
+:::{image} ./images/example-multiple-patch-exception.png
+:screenshot:
+:alt:
+:::
+::::
+::::{tab-item} Code
+```markdown
+{applies_to}`stack: ga 9.4+` {{apm-server}} accepts OTLP requests of up to 64 MiB, after decompression when applicable, as recommended in the [OpenTelemetry Protocol (OTLP) specification](https://opentelemetry.io/docs/specs/otlp/). This limit was added in 9.4.9 and 9.5.6, and is in place from 9.6.0.
 ```
 ::::
 :::::
