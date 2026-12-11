@@ -62,7 +62,7 @@ Requests that {{ece}} sends to a deployment on a user's behalf, such as calls fr
 | Platform viewer | `viewer` |
 | Deployment viewer | `viewer` |
 
-A user with more than one {{ece}} role gets the combined permissions of those roles in the Cloud UI and the {{ece}} API, but only one {{es}} role: the one for the highest {{ece}} role in this table. For example, a user with both **Platform viewer** and **Deployment viewer** uses `viewer`.
+The `viewer` role can read data but has no cluster privileges, so platform viewers and deployment viewers can't call cluster APIs such as `_cluster/health` or `_cat/nodes` from the API console.
 
 
 ## Step 1: Configure the security deployment [ece-configure-security-deployment]
