@@ -179,6 +179,20 @@ When you grant **Organization owner** access, or **Cloud resource** access for o
 | **{{es}} and {{kib}}** | Grants access to project-level data and features for the applicable projects. This includes access to the {{kib}} interface and {{es}} service, but limited access to the {{ecloud}} Console. |
 | **Cloud Console** | Grants access to only the {{ecloud}} Console for the applicable {{serverless-short}} projects. |
 
+$$$user-access-levels-api$$$
+
+:::{dropdown} Set access levels through the API
+
+To set the access level through the API, set `role_id` and `application_roles` on each role assignment in the invitation request.
+
+| Access | `role_id` | `application_roles` | Example |
+| --- | --- | --- | --- |
+| **Cloud Console, {{es}}, and {{kib}}** | `<project-type>-<role-name>` | Exclude | [View request](/deploy-manage/users-roles/cloud-organization/manage-users.md#invite-console-access) |
+| **{{es}} and {{kib}}** | `<project-type>-application-only` | The application role to grant, such as `["admin"]` | [View request](/deploy-manage/users-roles/cloud-organization/manage-users.md#invite-es-kib-access) |
+| **Cloud Console** | `<project-type>-<role-name>` | `[]` | [View request](/deploy-manage/users-roles/cloud-organization/manage-users.md#invite-console-access) |
+
+:::
+
 ### Restrict access to the {{ecloud}} Console [restrict-console-access]
 
 To limit a user's access to only the {{serverless-short}} projects they work in, and restrict their access to the {{ecloud}} Console, set their access level to **{{es}} and {{kib}}** on every resource assignment. This is useful for multi-tenant organizations, managed service providers, or any setup where users should use their projects without seeing organization-level settings or other organization members.
