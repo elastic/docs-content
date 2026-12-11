@@ -22,7 +22,7 @@ After you authorize it, the host and any agent in it can find your projects, ans
 ## Use cases [use-cases]
 
 - **Manage your {{serverless-short}} projects from your everyday host**. Use your existing IDE, CLI, or chat app to sign in to the service, then ask it to create a {{serverless-short}} project and work with the data you add to it.
-- **Work with all projects you have access to from a single connection**. Unlike the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md), you do not need separate access to each project. This service is one URL, {{mcp-service-url}}. After you authorize the connection, your agents can take the same actions as you.
+- **Work with all projects you have access to from a single connection**. Unlike the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md), you do not need separate access to each project. This service is one URL, {{mcp-service-mcp-url}}. After you authorize the connection, your agents can take the same actions as you.
 
 Choose a different option when:
 
