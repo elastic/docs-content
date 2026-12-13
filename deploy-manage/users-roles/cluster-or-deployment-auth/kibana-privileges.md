@@ -269,7 +269,7 @@ Each of the following privileges controls access to a different feature.
 | Privilege | What it allows |
 | --- | --- |
 | **Streams** {applies_to}`stack: ga 9.1+` | Access [Streams](/solutions/observability/streams/streams.md), and change stream processing, retention, and routing.<br> {applies_to}`stack: ga =9.1` This privilege is in the **Observability** group. |
-| **AI Anonymization** {applies_to}`stack: ga 9.4+` | Change the anonymization rules that control which field values are masked before they're sent to a large language model. |
+| **AI Anonymization** {applies_to}`stack: ga 9.4+` | Access [**GenAI Settings**](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#genai-settings). This privilege doesn't control the anonymization of data sent to LLMs. |
 | **Dev Tools** | Access [Console](/explore-analyze/query-filter/tools/console.md), {{searchprofiler}}, and Grok Debugger. Users also need the matching {{es}} cluster and index privileges for the requests they run. |
 | **Advanced Settings** | Change the settings that control how {{kib}} behaves in a space, such as the default index pattern and date format. |
 | **Data View Management** | Create and edit [{{data-sources}}](/explore-analyze/find-and-organize/data-views.md). |
