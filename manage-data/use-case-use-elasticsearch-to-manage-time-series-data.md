@@ -93,7 +93,7 @@ spec:
       node.roles: [ data_hot, data_content, ingest ]
 ```
 
-On {{eck}}, your cluster also needs at least one node set with the `master` role.
+On {{eck}}, your {{es}} manifest also needs at least one node set that has the `master` role. A node set that doesn't set `node.roles` has all roles, including `master`.
 
 For more details, including how to remove a tier safely, refer to [Configure data tiers for self-managed and {{eck}} deployments](/manage-data/lifecycle/data-tiers/manage-data-tiers-self-managed-eck.md).
 ::::::
