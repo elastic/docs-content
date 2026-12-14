@@ -270,14 +270,14 @@ stack: ga 9.3+
 serverless: ga
 ```
 
-Standard chunking embeds each chunk in isolation and batches chunks across multiple documents. For external Jina AI `text_embedding` and `embedding` endpoints (`"service": "jinaai"`), you can enable [late chunking](https://jina.ai/news/late-chunking-in-long-context-embedding-models/) by setting `task_settings.late_chunking` to `true` (defaults to `false`).
+Standard chunking embeds each chunk in isolation and batches chunks across multiple documents. For external Jina AI `text_embedding` endpoints (and `embedding` endpoints in {{stack}} 9.4 and later) using `"service": "jinaai"`, you can enable [late chunking](https://jina.ai/news/late-chunking-in-long-context-embedding-models/) by setting `task_settings.late_chunking` to `true` (defaults to `false`).
 
-When `late_chunking` is enabled, {{es}} sends all chunks of a single document together in one request to the Jina API so the model can encode the full document context before pooling per-chunk embeddings. This helps preserve context when chunks reference earlier parts of the document.
+During automatic chunking (such as ingesting into `semantic_text` or `semantic` fields), enabling `late_chunking` on the endpoint causes {{es}} to send all chunks of a single document together in one request to the Jina API so the model can encode the full document context before pooling per-chunk embeddings. On direct `POST _inference` requests, {{es}} forwards the request's inputs together rather than isolating per document.
 
-Use `late_chunking` when chunks depend on surrounding context and lose meaning on their own, such as in technical manuals, legal contracts, or research papers. For self-contained content such as product catalogs or FAQs, keep standard chunking so unrelated items do not dilute each other's embeddings. Enabling `late_chunking` increases indexing latency and compute cost, while query-time latency and cost remain unchanged.
+Consider `late_chunking` when chunks depend on surrounding context and lose meaning on their own, such as in technical manuals, legal contracts, or research papers. For self-contained content where chunks already make sense in isolation, standard chunking is usually a better fit. Stopping cross-document batching can reduce indexing throughput and increase indexing latency, while query-time search behavior remains unchanged.
 
-{{es}} automatically falls back to standard chunking (`late_chunking: false`) for a document if it exceeds 5,500 words or contains non-text inputs (for example, in multimodal `embedding` tasks).
+{{es}} automatically sends `late_chunking: false` for an outgoing request if the combined text in that request exceeds 5,500 words (including any overlapping text between chunks) or if the request includes non-text entries (for example, in multimodal `embedding` tasks).
 
-`task_settings.late_chunking` is only supported on external Jina AI endpoints (`"service": "jinaai"`) with models that support late chunking on the Jina API (such as `jina-embeddings-v3`). It is not supported on [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md).
+`task_settings.late_chunking` is only supported on external Jina AI {{infer}} endpoints (`"service": "jinaai"`) with models whose Jina API schema supports it. It is not available on [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md), where `text_embedding` and `embedding` endpoints do not accept `task_settings`.
 
 For a complete configuration example, refer to [Late chunking](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md#jina-late-chunking) in the Jina models documentation or the [create a JinaAI {{infer}} endpoint]({{es-apis}}operation/operation-inference-put-jinaai) API reference.
