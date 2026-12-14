@@ -165,8 +165,28 @@ Model names within the path should be in singular form, not pluralized, even whe
 - DO: `/_ingest/pipeline`
 - DON'T: `/_ingest/pipelines`
 
+### Singular or plural collection names
+
+:::{note}
+This section is a placeholder. Elasticsearch paths use singular model names, such as `/_ingest/pipeline`. Kibana paths use plural collection names, such as `/api/my_domain/my_resources`. The rule for new endpoints is not decided yet.
+:::
+
 If a path prefix has a path parameter to request a given resource (like an ID or name) and includes an option to request "all" of a resource, instead of omitting the path parameter from the path for the "all" case the path parameter should be required to be set to "`*`" or a wildcard pattern ("`*foo`") to keep the number of path segments consistent:
 
 - DO: `/_searchable_snapshots/<id>/cache/stats`
 - DO: `/_searchable_snapshots/*/cache/stats`
 - DON'T: `/_searchable_snapshots/cache/stats`
+
+## Use stable operation IDs
+
+Every public endpoint has an `operationId` in the OpenAPI document. Set it explicitly. Do not rely on a name that a tool derives from the method and path.
+
+- Make the ID unique in the document, ignoring case. The API reference lowercases the ID to build the page URL, so `getFoo` and `GetFoo` point to the same page.
+- Match the endpoint name where one exists. For example, Elasticsearch writes `cat.allocation` as `cat-allocation`.
+- Do not rename or remove an ID after the endpoint is public. API reference pages, search results, and tools that generate code from the OpenAPI document depend on it. A rename is a [breaking change](compatibility.md#breaking-changes).
+
+### Style of operation IDs
+
+:::{note}
+This section is a placeholder. Elasticsearch, Cloud, and Elastic Cloud Enterprise mostly use hyphenated IDs, such as `cat-allocation`. The hand-written specs use camelCase, and Kibana uses a mix. The style for new endpoints is not decided yet.
+:::

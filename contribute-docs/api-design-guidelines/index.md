@@ -17,3 +17,4 @@ These guidelines are not hard rules. They are a set of best practices distilled 
 * [Naming](naming.md)
 * [Data modelling](data-modelling.md)
 * [Requests and responses](requests-responses.md)
+* [Compatibility](compatibility.md)

@@ -273,3 +273,9 @@ Values that are returned in responses (with the exception of user-specified valu
 | Date      | ISO 8601 | "2022-05-10"          |
 | Datetime  | ISO 8601 | "2022-05-10 16:00:00" |
 | Time zone | ISO 8601 | "Z", "-05:00"         |
+
+## Limit the size of strings and arrays
+
+:::{note}
+This section is a placeholder. Kibana guidelines require an upper bound on every array and on string lengths. Elasticsearch does not set such bounds in its API definitions. Whether new endpoints must declare bounds is not decided yet.
+:::

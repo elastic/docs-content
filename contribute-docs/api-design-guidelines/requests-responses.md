@@ -73,6 +73,12 @@ Many REST GET endpoints support fetching models using a single identifier, a com
 | Create or replace resource  | PUT    | 200 OK (on replace), 201 Created (on create), 400 Bad Request |
 | Delete resource             | DELETE | 200 OK, 404 Not Found                                         |
 
+### Status code for a successful delete
+
+:::{note}
+This section is a placeholder. The table lists `200 OK` for a delete. Kibana guidelines show `204 No Content` for a delete that returns no body. The rule for new endpoints is not decided yet.
+:::
+
 ### Blocking Remote Procedure Call (Blocking RPC)
 
 Blocking RPC is a style which treats the endpoint as a foreground data processor. Inputs are provided and processed and outputs are returned directly in the HTTP response. While the response may begin streaming back to the client before processing has been completed it is expected that completion have occurred by the time the response has been fully transmitted.
@@ -94,6 +100,16 @@ Given the wide variety of functionality that an RPC endpoint may potentially und
 | Behavior           | Method | Status Codes                                 |
 |--------------------|--------|----------------------------------------------|
 | Start an async RPC | `POST` | 202 Accepted, 400 Bad Request, 404 Not Found |
+
+## Declare the status codes that an endpoint returns
+
+List every success status code that an endpoint returns in the OpenAPI document. For example, if creating a resource returns `201 Created`, do not describe the response as `200 OK`. Documentation, generated clients, and tests use these codes.
+
+## Pagination
+
+:::{note}
+This section is a placeholder. Elasticsearch endpoints use `from` and `size`, with `search_after` and a point in time for deep paging. Kibana endpoints use `page` and `per_page`, and cursor-based paging for collections of 10,000 items or more. Guidance for new list endpoints is not decided yet.
+:::
 
 ## Avoid defining the same request parameter in path, query string, and body
 
@@ -127,6 +143,12 @@ Functions also only allow a single return / response type which is the "nominal 
   ...
 }
 ```
+
+### Error response format
+
+:::{note}
+This section is a placeholder. Elasticsearch uses an error structure with `type`, `reason`, and `stack_trace`. Kibana guidelines describe a different structure with `ok`, `error`, `message`, and `attributes`. The Cloud APIs return a list in an `errors` property. A shared format for new endpoints is not decided yet.
+:::
 
 ### Single versus multiple endpoints
 

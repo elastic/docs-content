@@ -61,4 +61,5 @@ toc:
       - file: naming.md
       - file: data-modelling.md
       - file: requests-responses.md
+      - file: compatibility.md
   - file: asciidoc-guide.md
