@@ -58,7 +58,7 @@ Leading and trailing underscores and casing shouldn't be taken into account when
 - `__nodes`
 - `__NODES__`
 
-Some programming languages place special meaning on underscore prefixes and suffixes. Casing rules and conventions are not flexible across languages in general. Prefer instead to use completely separate names and terms for distinct cases.
+Some programming languages place special meaning on underscore prefixes and suffixes. Casing rules and conventions are not flexible across languages in general. Prefer instead to use separate names and terms for distinct cases.
 
 See the following example with a JSON object with two properties `nodes` and `_nodes`:
 
@@ -101,7 +101,7 @@ Endpoint names and namespaces should only use lowercase Latin letters and unders
 
 Namespaces are useful to separate and contain related pieces of functionality. They are an abstraction that allows users to organize and locate parts of the product surface and reduce mental overhead.
 
-As such, there is no requirement for the organization of the product surface to reflect the structure of the underlying implementation. A module of code may expose APIs over multiple namespaces. Conversely, multiple modules may collaborate within the same namespace.
+As such, there is no requirement for the organization of the product surface to reflect the structure of the underlying implementation. A module of code can expose APIs over multiple namespaces. Conversely, multiple modules can collaborate within the same namespace.
 
 Care should be given to ensure that:
 

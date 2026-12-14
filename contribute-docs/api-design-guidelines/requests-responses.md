@@ -21,7 +21,7 @@ In these cases, **the API creator should always clearly denote which pieces of f
 
 ## Use HTTP methods correctly
 
-Methods such as GET and POST must be used consistently in adherance to HTTP standards. Failing to do this can result in third-party network hardware and software being unable to correctly route or handle requests and responses.
+Methods such as GET and POST must be used consistently in adherance to HTTP standards. Failing to do this can result in third-party network hardware and software that cannot route or handle requests and responses correctly.
 
 For example, if your request has an optional or required body then do not use GET as a method. From RFC 9110 Section 9.3.1:
 
@@ -47,7 +47,7 @@ The table shows which properties apply to which HTTP methods:
 | `PATCH`   | N    | Y/N²       | N         | Y                    | Y                     |
 | `OPTIONS` | Y    | Y          | N         | N                    | N³                    |
 
-- ¹ A peer cache does not store a POST response unless explicit freshness information is included. The server-side implementation may still make use of caching.
+- ¹ A peer cache does not store a POST response unless explicit freshness information is included. The server-side implementation can still use caching.
 - ² PATCH is not idempotent as defined in RFC 2616, but a note on idempotent use of PATCH can be found in RFC 5789
 - ³ RFC 7231 does not strictly disallow a response body for OPTIONS, but does not define its purpose either. A Content-Length header must be included in the response, however.
 
@@ -81,19 +81,19 @@ This section is a placeholder. The table lists `200 OK` for a delete. Kibana gui
 
 ### Blocking Remote Procedure Call (Blocking RPC)
 
-Blocking RPC is a style which treats the endpoint as a foreground data processor. Inputs are provided and processed and outputs are returned directly in the HTTP response. While the response may begin streaming back to the client before processing has been completed it is expected that completion have occurred by the time the response has been fully transmitted.
+Blocking RPC is a style which treats the endpoint as a foreground data processor. Inputs are provided and processed and outputs are returned directly in the HTTP response. While the response can begin streaming back to the client before processing has been completed it is expected that completion have occurred by the time the response has been fully transmitted.
 
-Given the wide variety of functionality that an RPC endpoint may undertake, there is no clear way to map status codes meaningfully. Therefore, only a small selection of status codes should be used with other detailed summary information (for success or failure) included within the error response body.
+Given the wide variety of functionality that an RPC endpoint can undertake, there is no clear way to map status codes meaningfully. Therefore, only a small selection of status codes should be used with other detailed summary information (for success or failure) included within the error response body.
 
 | Behavior               | Method | Status Codes            |
 |------------------------|--------|-------------------------|
-| Execute a blocking RPC | `POST` | 200 OK, 400 Bad Request |
+| Run a blocking RPC     | `POST` | 200 OK, 400 Bad Request |
 
 ### Async Remote Procedure Call (Async RPC)
 
 Async RPC is a style which treats the endpoint as a background data processor. Inputs are provided and processed is passed to a background task with only the acknowledgment of acceptance or rejection returned in the HTTP response. Following up on the background task and obtaining results from that task will require further exchanges between client and server. The exact nature of these exchanges is not defined here.
 
-Given the wide variety of functionality that an RPC endpoint may potentially undertake there is no clear way to map status codes meaningfully. Therefore, only a small selection of status codes should be used, with other detailed summary information for success or failure included within the response body.
+Given the wide variety of functionality that an RPC endpoint can undertake, there is no clear way to map status codes meaningfully. Therefore, only a small selection of status codes should be used, with other detailed summary information for success or failure included within the response body.
 
 **Note that unlike blocking RPC endpoints async RPC endpoints should return 202 Accepted to indicate that the work has been successfully accepted.**
 
@@ -125,7 +125,7 @@ It's best to use the body for large or high cardinality variable-length request 
 
 It is common within client-side architecture to provide a one-to-one mapping between API endpoint and client language function. This simplifies implementation and documentation, provides good developer experience, and makes tracking of endpoint usage straightforward.
 
-The semantics of HTTP and language functions typically differ in a number of ways, however, with HTTP generally allowing a broader range of functionality. The available semantics are constrained further when portability across multiple languages is concerned. It is therefore useful to consider these differences during API design in order to create a programmatic interface that is sympathetic to available client-side functionality.
+The semantics of HTTP and language functions typically differ in a number of ways, however, with HTTP generally allowing a broader range of functionality. The available semantics are constrained further when portability across multiple languages is concerned. It is therefore useful to consider these differences during API design to create a programmatic interface that is sympathetic to available client-side functionality.
 
 The generic form of a language client function is:
 

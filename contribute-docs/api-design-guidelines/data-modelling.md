@@ -83,7 +83,7 @@ In general, a solution to both of these problems is to permit numeric values to 
 
 If the API specification defines a field as having a type of int8, int16 or int32 (or equivalent numeric range) then corresponding values should always be encoded as JSON numbers, as no lossiness can occur within these ranges.
 
-If the API specification defines a field as having a type of int64 or uint64 (or equivalent numeric range) then corresponding values may be passed as either JSON numbers or JSON strings. Note that the smallest positive integer that is subject to potential lossiness is (2^53 + 1) and the smallest equivalent negative integer is (-2^53 - 1).
+If the API specification defines a field as having a type of int64 or uint64 (or equivalent numeric range) then corresponding values can be passed as either JSON numbers or JSON strings. Note that the smallest positive integer that is subject to potential lossiness is (2^53 + 1) and the smallest equivalent negative integer is (-2^53 - 1).
 
 ```python
 >>> 2**53+1, int(float(2**53+1))
@@ -97,7 +97,7 @@ In all integer cases, JSON numbers and equivalent JSON strings should only ever 
 
 ### Floating point values
 
-If the API specification defines a field as having a type of float32 or float64 then corresponding values may be passed as either JSON numbers or JSON strings. All such values should be written with a decimal point and fractional component, even if that fractional component is ".0". If a field is likely to need to pass special values, consider always encoding the values as strings, for simpler client-side processing.
+If the API specification defines a field as having a type of float32 or float64 then corresponding values can be passed as either JSON numbers or JSON strings. All such values should be written with a decimal point and fractional component, even if that fractional component is ".0". If a field is likely to need to pass special values, consider always encoding the values as strings, for simpler client-side processing.
 
 To ensure maximum portability, all special values must be passed as JSON strings and must be encoded precisely according to the following table, including casing.
 
@@ -177,7 +177,7 @@ The second is using **external tagging** where the inner object is wrapped with 
 }
 ```
 
-Internal tagging is a common way to identify variants and should usually be preferred. However, it may have performance implications when used to deserialize large objects in strongly-typed languages. In that case, external tagging should be considered instead, as it removes the requirement to buffer key-value pairs until the internal variant property is found. Using external tagging also improves discoverability of the API (for example, auto-complete) as properties can be anticipated without waiting for the discriminant property.
+Internal tagging is a common way to identify variants and should usually be preferred. However, it might have performance implications when used to deserialize large objects in strongly-typed languages. In that case, external tagging should be considered instead, as it removes the requirement to buffer key-value pairs until the internal variant property is found. Using external tagging also improves discoverability of the API (for example, auto-complete) as properties can be anticipated without waiting for the discriminant property.
 
 ## Model enumerations in a portable way
 
@@ -193,7 +193,7 @@ Enumerations should be modelled in a way that is most portable across programmin
 enum DynamicMapping {strict, runtime, true, false}
 ```
 
-Where the above type describes the value accepted by the "dynamic_mapping" parameter. While this may be useful for backwards compatibility, this arguably actually introduces a new value which has been conflated with the original. Additionally, changing a value from `boolean -> union[bool|enum]` isn’t backwards compatible for clients. An alternative might be:
+Where the above type describes the value accepted by the "dynamic_mapping" parameter. While this might be useful for backwards compatibility, this arguably actually introduces a new value which has been conflated with the original. Additionally, changing a value from `boolean -> union[bool|enum]` isn’t backwards compatible for clients. An alternative might be:
 
 ```ts
 bool DynamicMappingEnabled {true, false}
@@ -201,7 +201,7 @@ bool DynamicMappingEnabled {true, false}
 enum DynamicMapping {simple, strict, runtime}
 ```
 
-Or adding a "disabled" value to the enum:
+Or adding a `disabled` value to the enum:
 
 ```ts
 enum DynamicMapping {simple, strict, runtime, disabled}
@@ -242,7 +242,7 @@ For example: `{"start_date_in_millis": 1652296510000}` or `{"duration_in_millis"
 
 ² Note that Elasticsearch uses suffixes like "kb" (Kilobytes) instead of "kib" (`kibibytes`) despite scaling bytes values by factors of 1,024 instead of 1,000. Also note that the suffixes for these units in prose use an uppercase "B" to represent bytes (that is, kB and not kb) as lowercase "b" means bits instead of bytes.
 
-For the following measures consider using the default unit in order to be consistent with other areas in the API:
+For the following measures consider using the default unit to be consistent with other areas in the API:
 
 | Metric    | Recommended unit | Suffix examples      |
 |-----------|------------------|----------------------|
@@ -266,7 +266,7 @@ For the sake of user experience we should accept values in different formats. Fo
 {"type": "date", "format": "yyyy-MM-dd HH:mm:ss"}
 ```
 
-Values that are returned in responses (with the exception of user-specified values) must always be in the same format. Below is the set of formats to use to be consistent with other APIs:
+Values that are returned in responses (except for user-specified values) must always be in the same format. Below is the set of formats to use to be consistent with other APIs:
 
 | Metric    | Format   | Example(s)            |
 |-----------|----------|-----------------------|
