@@ -25,8 +25,10 @@ You install the plugin in ChatGPT, not in {{es}}, {{kib}}, or your {{serverless-
 
 Unlike the [Elastic plugin for Claude](claude-plugin.md) and the [Elastic plugin for Cursor](cursor-plugin.md), this plugin connects the agent to your data, not only to documentation and skills.
 
+The plugin's [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) connection works with {{serverless-full}} projects only. The plugin's agent skills aren't limited that way: most run their operations through the [Elastic CLI](cli://index.md), which also works with {{ech}} deployments and self-managed clusters.
+
 :::{important}
-After you sign in, the connection acts as you: it can reach every {{serverless-short}} project you have access to, and take the same actions you can.
+After you sign in, the connection acts as you: it can reach the {{serverless-short}} projects you have access to, apart from those with traffic filters attached, and take the same actions you can.
 You can't limit it to selected projects or to read-only actions.
 Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-it-works) for the service's access model and limitations.
 :::
@@ -36,6 +38,10 @@ Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-
 ### Work with {{es}} and {{kib}} from ChatGPT
 
 :::{include} _snippets/plugin-skills-use-case.md
+:::
+
+:::{note}
+In ChatGPT, type `@` to invoke the plugin or one of its bundled skills explicitly. The `/` syntax applies to Codex CLI, where skills are namespaced as `elastic:<skill>`.
 :::
 
 ### Work with your {{serverless-short}} projects
@@ -54,10 +60,12 @@ For the full picture of what the service can and can't do, including its [availa
 - An {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md).
 - A ChatGPT account that can install plugins. Your workspace admin can restrict which plugins members install.
 - To install the plugin in Codex CLI, version 0.147.0 or later. Earlier versions install the plugin's skills but silently omit the {{mcp-service}}, so the agent can't reach your projects.
-- To create a {{serverless-short}} project from ChatGPT, the `admin` [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) or an equivalent custom role.
+- To create a {{serverless-short}} project from ChatGPT, the **Organization owner** role, or the **Admin** [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) scoped to all projects of the type you're creating. A custom role isn't enough on its own: custom roles grant the same {{ecloud}} privileges as **Viewer**.
 
 :::{note}
-The {{mcp-service}} can't reach a project that uses [private connectivity](/deploy-manage/security/private-connectivity.md), and it doesn't cover {{ech}} deployments or self-managed clusters.
+The {{mcp-service}} can't run against a project that has traffic filters attached, including IP filters and [private connectivity](/deploy-manage/security/private-connectivity.md). These projects still appear when the agent lists your projects, marked as restricted, so pick one that isn't marked restricted.
+
+The service also doesn't cover {{ech}} deployments or self-managed clusters.
 :::
 
 ## Install the plugin
@@ -105,7 +113,9 @@ For more about installing and managing plugins, refer to [Plugins](https://learn
 
 3. If the agent asks for your approval before it runs a tool, approve the request.
 
-The agent lists the projects you can access. An empty list means the connection works and you don't have a project yet. You can ask the agent to create one.
+The agent lists the projects you can access.
+
+An empty list usually means the connection works and you don't have a project yet, and you can ask the agent to create one. If the agent also reports a warning or a partial result, check that before you create a project: the service might have failed to reach one project type while another responded.
 
 ## Approve destructive actions
 
@@ -120,7 +130,7 @@ Elastic publishes a plugin for several agent tools. They work independently, and
 
 | Plugin | What it connects the agent to | Scope |
 | --- | --- | --- |
-| Elastic plugin for ChatGPT (this page) {applies_to}`serverless: preview` | Agent skills and the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) | Knowledge about Elastic, plus every {{serverless-short}} project you can access |
+| Elastic plugin for ChatGPT (this page) {applies_to}`serverless: preview` | Agent skills and the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) | Knowledge about Elastic, plus the {{serverless-short}} projects you can access that don't have traffic filters |
 | [Elastic plugin for Claude](claude-plugin.md) {applies_to}`stack: ga` {applies_to}`serverless: ga` | Agent skills and the Elastic Docs MCP server | Knowledge about Elastic. Doesn't connect the agent to your data |
 | [Elastic plugin for Cursor](cursor-plugin.md) {applies_to}`stack: ga` {applies_to}`serverless: ga` | Agent skills and the Elastic Docs MCP server | Knowledge about Elastic. Doesn't connect the agent to your data |
 
@@ -128,7 +138,9 @@ To connect ChatGPT to a single project's [{{agent-builder}} tools](/explore-anal
 
 ## Manage or revoke the connection
 
-To stop ChatGPT from reaching your projects, uninstall the plugin in ChatGPT, or disconnect the {{mcp-service}} in the plugin's settings.
+To stop ChatGPT from reaching your projects, disconnect the {{mcp-service}} in ChatGPT.
+
+Uninstalling the plugin removes the plugin bundle from that ChatGPT or Codex environment, but a separately connected MCP server integration stays connected until you disconnect it. Disconnect the {{mcp-service}} as well as uninstalling the plugin.
 
 :::{note}
 The {{mcp-service}} doesn't use a {{kib}} OAuth client, so its authorization doesn't appear on the [Application connections](/deploy-manage/app-connections/manage-app-connections.md) page in the {{ecloud}} Console. That page manages the per-project OAuth clients used by the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md).
