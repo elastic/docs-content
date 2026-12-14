@@ -301,6 +301,7 @@ toc:
       - hidden: ai-features/elastic-mcp-service.md
         children:
           - hidden: ai-features/connect-elastic-mcp-service.md
+          - hidden: ai-features/elastic-mcp-claude-connector.md
       - file: ai-features/claude-connector.md
       - file: ai-features/llm-guides/llm-connectors.md
         children:
