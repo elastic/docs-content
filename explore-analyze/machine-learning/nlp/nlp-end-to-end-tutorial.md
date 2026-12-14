@@ -158,7 +158,7 @@ To deploy the model, upload it to {{es}} with Eland, then check that it's ready 
     4. The trained model task type. For this example, use `text_classification`.
     5. Deploys the model after the upload.
 
-    This script takes roughly 2-3 minutes to run.
+    This script is faster on a local cluster. On {{serverless-full}} and {{ech}}, it can take a few minutes.
 
 2. When the script finishes, go to the **Trained Models** page using the [global search field](../../find-and-organize/find-apps-and-objects.md) to verify that the model is ready.
 
