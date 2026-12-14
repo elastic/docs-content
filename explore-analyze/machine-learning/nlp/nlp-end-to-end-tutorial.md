@@ -100,6 +100,7 @@ docker build -t elastic/eland . <1>
 ```
 
 1. Builds the Docker image and tags it `elastic/eland`. The next step runs this image.
+
 ## Deploy the trained model [nlp-example-deploy-model]
 
 Now that you have a deployment and a way to upload models, choose a trained model that fits your data. [Hugging Face](https://huggingface.co/) has a large repository of publicly available trained models. The model you choose depends on your data and what you want to do with it.
