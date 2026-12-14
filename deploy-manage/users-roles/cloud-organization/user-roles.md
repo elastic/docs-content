@@ -160,7 +160,14 @@ $$$serverless-role-api-values$$$
 
 :::{dropdown} Cloud API values for predefined roles
 
-Use these values for the `role_id` and `application_roles` fields of a role assignment in the {{ecloud}} API. Specify `application_roles` when you [create an API key](/deploy-manage/api-keys/elastic-cloud-api-keys.md#ec-api-keys) that needs {{es}} or {{kib}} access, and when you use a `<project-type>-application-only` role ID. When you invite a user with a `<project-type>-<role-name>` role ID, you can exclude it.
+Use these values for the `role_id` and `application_roles` fields of a role assignment in the {{ecloud}} API. 
+
+Specify `application_roles` in the following cases:
+
+* When you [create an API key](/deploy-manage/api-keys/elastic-cloud-api-keys.md#ec-api-keys) that needs {{es}} or {{kib}} access
+* When you want to [grant access to only {{es}} and {{kib}}](#access), passing a `<project-type>-application-only` role ID. 
+
+When you invite a user with a `<project-type>-<role-name>` role ID, you can exclude `application_roles`.
 
 | Role name | `role_id` | `application_roles` |
 | --- | --- | --- |
