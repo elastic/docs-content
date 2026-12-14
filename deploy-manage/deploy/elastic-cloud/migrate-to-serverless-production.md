@@ -96,6 +96,8 @@ Use [AutoOps for Serverless](/deploy-manage/monitor/autoops/autoops-for-serverle
 
 Keep the source available for the agreed rollback period. If production validation fails and the transition cannot continue, follow the rollback procedure prepared before the switch. Retire the source only after the destination meets your validation criteria and any requirements to retain source data or state have been met.
 
+Before revoking the temporary migration API key, confirm that any active migrated rules use their intended credentials and run successfully in the new project. Revoke the key when the migration is complete. Then check that each active migrated rule succeeds on its next scheduled run.
+
 ::::
 
 :::::
