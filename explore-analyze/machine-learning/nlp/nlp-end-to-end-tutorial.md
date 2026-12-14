@@ -128,7 +128,7 @@ To deploy the model, upload it to {{es}} with Eland, then check that it's ready 
 
     1. The {{es}} endpoint. To find it, refer to [Find your {{es}} endpoint](../../../solutions/search/set-up/api-key-and-endpoints.md#find-your-elasticsearch-endpoint).
     2. The deployment username and password that you saved when you [set up your deployment](#nlp-example-cloud-deployment). The username is `elastic`. If you didn't save the password, [reset it](../../../deploy-manage/users-roles/cluster-or-deployment-auth/manage-elastic-user-cloud.md).
-    3. The trained model id. This comes from Hugging Face. This example uses the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english) model.
+    3. The trained model ID. This comes from Hugging Face. This example uses the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english) model.
     4. The trained model task type. This is the kind of machine learning task the model is designed to achieve. It's one of: `fill_mask`, `ner`, `text_classification`, `text_embedding`, and `zero_shot_classification`. For this use case, use `text_classification`.
 
     This script takes roughly 2-3 minutes to run.
