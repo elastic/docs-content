@@ -133,7 +133,7 @@ To deploy the model, upload it to {{es}} with Eland, then check that it's ready 
 
     This script takes roughly 2-3 minutes to run.
 
-2. Once your model is deployed to your Elastic deployment, go to the **Trained Models** page using the [global search field](../../find-and-organize/find-apps-and-objects.md) to verify that it's ready.
+2. Go to the **Trained Models** page using the [global search field](../../find-and-organize/find-apps-and-objects.md) and wait until the model is fully deployed before you continue.
 
 :::
 
