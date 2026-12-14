@@ -57,22 +57,9 @@ POST kbn:/api/context_engine/memory/_remember
 }
 ```
 
-The request takes the following fields:
+`ai_index_ids` lists the AI indices that dreaming can promote the memory into. Omit it to keep the memory out of every AI index. [Managed AI indices](concepts.md#managed-ai-indices) don't take memories. To revise a memory, send its `id` with the new content.
 
-- `session_id` (required): The session the memory comes from.
-- `content` (required): The memory text. It is indexed for semantic search.
-- `ai_index_ids`: The AI indices that dreaming can promote the memory into. Omit it or send an empty list to keep the memory out of every AI index.
-- `attributes`: Up to 50 string key-value hints for dreaming.
-- `id`: The ID of an existing memory to revise. The revision replaces the memory in full.
-- `user_id`: The user the memory belongs to. Omit it to save the memory for the caller.
-
-The API returns `202` with the memory `id` and writes the memory in the background. The memory becomes searchable after the write completes and {{es}} refreshes. A failed background write does not change the response. {{kib}} logs it and records a failure audit event.
-
-The API validates `ai_index_ids` before it writes anything:
-
-- An AI index that doesn't exist in the current space returns `404`.
-- An AI index whose backing index the caller can't write to returns `403`.
-- A [managed AI index](concepts.md#managed-ai-indices) returns `403`, because managed AI indices don't take memories.
+The API writes the memory in the background, so the memory becomes searchable shortly after the response.
 
 ## Save session events
 
@@ -90,17 +77,7 @@ POST kbn:/api/context_engine/memory/_save_event
 }
 ```
 
-Each event needs an `id`, a `turn_id`, an ISO 8601 `event_at`, and a `type`:
-
-- `user`: A user message. Requires `content`.
-- `assistant`: An assistant message, with optional `content` and `tool_calls`.
-- `tool`: A tool result. Requires `tool_call_id` and `tool_name`.
-- `reasoning`: Model reasoning. Its `content` is stored but not indexed.
-- `meta`: Custom session metadata.
-
-{{es}} indexes the content of `user` and `assistant` events for semantic search. Any extra field, such as a tool call's `args`, is stored as sent.
-
-A request takes 1 to 1,000 events. The response has a result for each event, in request order. An event with the `failed` status doesn't fail the request, so resend that event to retry. The API applies the same `ai_index_ids` checks as the remember API, except that it accepts managed AI indices.
+Tag the events with AI indices in `ai_index_ids` so dreaming can learn from the transcript. A failed event doesn't fail the request, so check the response and resend any event that failed.
 
 ## Recall context
 
@@ -115,16 +92,7 @@ POST kbn:/api/context_engine/_recall
 }
 ```
 
-The request takes the following fields:
-
-- `query` (required): The question to recall context for.
-- `user_id`: The user whose session memory and session events to search. Omit it to recall for the caller. It also limits AI index results to documents without a `user_id` or with a matching one.
-- `include` (required): The stores to search. Use `session_memory`, `session_events`, `ai_index:<ai_index_id>`, or `ai_index:*` for every AI index you can read.
-- `session_ids`: Limits session memory and session event results to these sessions.
-- `token_budget`: The approximate size of the returned context, from 1,000 to 25,000 tokens. Defaults to 6,000.
-- `format`: `yaml` (default) returns the results as a YAML document in `context`. `json` returns them as objects in `results`.
-
-The API ranks results from all stores together, most relevant first. It searches AI indices with your privileges, so an AI index whose backing index you can't read returns no results.
+Use `include` to choose what to search. Omit `user_id` to recall your own memories. Recall searches AI indices with your privileges and ranks results from all sources together.
 
 ## List session memories
 
@@ -133,8 +101,6 @@ Use the [list session memories API](https://www.elastic.co/docs/api/kibana/next/
 ```console
 GET kbn:/api/context_engine/memory?session_id=incident-4211
 ```
-
-Omit `session_id` to list memories from every session. Forgotten memories are left out. The list isn't paged and returns up to 1,000 memories, so a list of exactly 1,000 can omit older ones.
 
 ## Forget session memories
 
@@ -146,8 +112,6 @@ POST kbn:/api/context_engine/memory/_forget
   "ids": ["7c1f0b2e-5a43-4b0e-9a57-2f0f6f1d3a10"]
 }
 ```
-
-The response reports one outcome for each ID: `forgotten`, `already_forgotten`, `not_found`, or `failed`. A memory that belongs to another user or space returns `not_found`. Retry IDs that return `failed`.
 
 Forgetting writes a tombstone, so recall and list stop returning the memory after the next refresh. The stored revisions remain until data retention removes them. You can forget memories while **Context Engine memory** is disabled.
 
