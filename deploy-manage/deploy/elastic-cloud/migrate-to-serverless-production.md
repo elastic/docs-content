@@ -40,6 +40,10 @@ Define the validation criteria and rollback procedure before starting the transi
 ::::{step} Pause source writes and configuration changes
 :anchor: migrate-to-serverless-offline
 
+:::{important}
+If you created a clean project after testing, apply the [search capacity settings](migrate-to-serverless-create-project.md#migrate-to-serverless-initial-capacity) you validated for production before pausing source writes.
+:::
+
 Pause ingestion and other processes that create, update, or delete source data, including automated retention that could remove data selected for transfer. Pause edits to the configuration being transferred. Keep the source available for the reads needed by the final transfer.
 
 If you cannot pause writes while keeping the source available for reads, consider [switching to production before completing the historical transfer](#migrate-to-serverless-switch-before-history).
@@ -81,13 +85,7 @@ In {{es-serverless}} projects, [autoscaling](/deploy-manage/monitor/autoops/sear
 Contact [Elastic Support](/troubleshoot/index.md#contact-us) promptly if performance remains severely degraded, requests fail persistently, or {{kib}} becomes inaccessible.
 :::
 
-Review the capacity and settings that apply to your project type:
-
-- **{{es-serverless}}:** Review [Search Power](project-settings.md#elasticsearch-manage-project-search-power-settings) and [Minimum Search VCUs](project-settings.md#minimum-search-vcus). For time series data, the [Search Boost Window](project-settings.md#elasticsearch-search-boost-window) uses document `@timestamp` values. If many migrated documents have similar timestamps, a large volume can leave the window around the same time, changing capacity and search performance.
-- **{{obs-serverless}} and {{sec-serverless}}:** Search capacity is sized according to the volume of search-ready data and does not scale automatically with query load. Validate dashboards, rules, and other searches together, including queries over historical data outside the search-ready window. Refer to [Observability search capacity](/troubleshoot/observability/search-capacity.md) and [Security detection rule performance](/solutions/security/detect-and-alert/plan-rule-performance.md). Contact Elastic Support if you need more search capacity or a wider search-ready window.
-- **{{es}} {{vectordb}}:** [Search Power](project-settings.md#elasticsearch-manage-project-search-power-settings) reserves search capacity, which does not scale automatically with query load. Validate that the reserved capacity meets your query latency and concurrency requirements. These projects do not have a Search Boost Window.
-
-Use [AutoOps for Serverless](/deploy-manage/monitor/autoops/autoops-for-serverless.md), where available, to review performance and usage alongside the project's [billing dimensions](/deploy-manage/cloud-organization/billing/serverless-project-billing-dimensions.md).
+Use [AutoOps for Serverless](/deploy-manage/monitor/autoops/autoops-for-serverless.md), where available, to review performance and resource usage. If search performance falls short of your targets, review the [search capacity options for your project type](migrate-to-serverless-create-project.md#migrate-to-serverless-initial-capacity).
 
 ::::
 

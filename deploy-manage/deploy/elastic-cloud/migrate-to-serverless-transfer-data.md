@@ -94,7 +94,7 @@ When configuring the transfer:
 When copying already processed documents, use `dest.pipeline: "_none"` with reindex or `pipeline => "_none"` in the {{ls}} Elasticsearch output to skip the destination's default ingest pipeline. Any configured [`index.final_pipeline`](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#index-final-pipeline) still runs and could modify the documents again. Check that running it again produces the intended result.
 :::
 
-During the transfer, monitor source ingestion and query latency. Reduce the transfer rate or concurrency if production workloads are affected or the destination repeatedly returns `429`. Use [reindex throttling](elasticsearch://reference/elasticsearch/rest-apis/reindex-indices.md#docs-reindex-throttle) or adjust [{{ls}} batch sizes and parallel reads](/manage-data/migrate/migrate-with-logstash.md#additional-config). Review retry behavior and record failed documents.
+Measure the transfer rate on a representative copy to estimate how much data you can move during the final migration window. During the transfer, monitor source ingestion and query latency. Reduce the transfer rate or concurrency if production workloads are affected or the destination repeatedly returns [`429` responses](/troubleshoot/elasticsearch/rejected-requests.md). Use [reindex throttling](elasticsearch://reference/elasticsearch/rest-apis/reindex-indices.md#docs-reindex-throttle) or adjust [{{ls}} batch sizes and parallel reads](/manage-data/migrate/migrate-with-logstash.md#additional-config). Review retry behavior and record failed documents.
 
 :::{dropdown} Example: Transfer a backing index with remote reindex
 

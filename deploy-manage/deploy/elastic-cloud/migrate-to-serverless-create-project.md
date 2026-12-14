@@ -1,6 +1,6 @@
 ---
 navigation_title: Create the destination project
-description: Create a Serverless destination project and configure connectivity and access for migration.
+description: Choose a region for your Serverless migration, create the destination project, and configure access and initial search capacity.
 applies_to:
   serverless: ga
 products:
@@ -16,16 +16,16 @@ Previous: [1. Assess](migrate-to-serverless-assess.md) · Next: [3.1 Prepare des
 
 * * *
 
+## Choose the project type and region
+
 Confirm the project type you selected during assessment. For {{observability}} and {{elastic-sec}} projects, select an [{{observability}} feature tier](/solutions/observability/observability-serverless-feature-tiers.md) or a [Security feature tier](/solutions/security/security-serverless-feature-tiers.md) that supports the features you need.
 
-% TODO: Expand this page to cover decisions readers need to make when creating the project or before the first data transfer.
-% Cover three checks when choosing a cloud provider and region.
-% - Match data residency requirements and consider latency from clients and data sources.
-% - If private connectivity is required, confirm support for the provider, region, and feature tier.
-% - If using reindex from remote, verify that the new project can reach a supported source endpoint. Link to Transfer data for the procedure.
-% Cover initial capacity, cost, and performance by project type. Link to the relevant [project settings](project-settings.md), the [performance and capacity guidance](migrate-to-serverless-production.md#migrate-to-serverless-production-validation), and the [later validation checks](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test) for query latency and indexing throughput.
-% Review the performance guidance across Create project, Test and validate, and Production together. Explain where readers choose initial settings, test them with representative workloads, and confirm them with production traffic. Check for overlap and link to shared details.
-% Once the scope is clear, decide whether sequential tasks warrant a stepper or whether the decisions are easier to consult in subsections.
+Choose a cloud provider and [region](regions.md) that meets your data residency requirements and keeps the project close to your applications and ingestion tools. The region is fixed when you create the project.
+
+- If you require [private connectivity](/deploy-manage/security/private-connectivity.md), confirm that the provider, region, and feature tier support the connection you need.
+- If you plan to reindex from remote, check that the project can reach a supported source endpoint. If the source is inaccessible from the project, choose another [transfer method](migrate-to-serverless-transfer-data.md#migrate-to-serverless-transfer-documents).
+
+## Create the project and configure access
 
 1. [Create the destination project](create-serverless-project.md) of the selected type in {{ecloud}}. Use an account with permission to create {{serverless-short}} projects. Then [find the project's connection details](find-connection-details-serverless.md), including the {{es}} and {{kib}} endpoints.
 2. If you attach a [network security policy](/deploy-manage/security/network-security.md) to the destination, allow access from the environment where you run the migration. {{serverless-short}} projects accept public traffic by default, but after you attach a policy, traffic that does not match it is denied.
@@ -34,6 +34,16 @@ Confirm the project type you selected during assessment. For {{observability}} a
 :::{note}
 If you migrate [{{elastic-sec}} detection rules](migrate-to-serverless-prepare.md#migrate-to-serverless-security-rules) or [Elastic {{observability}} rules](migrate-to-serverless-prepare.md#migrate-to-serverless-observability-rules), plan the roles and credentials the rules need to run in the new project. Prepare that access before importing or enabling rules, as described in each procedure.
 :::
+
+## Choose initial search capacity [migrate-to-serverless-initial-capacity]
+
+Choose the initial [project settings](project-settings.md) based on your expected data volume, query latency targets, and peak search load. Review the [billing dimensions](/deploy-manage/cloud-organization/billing/serverless-project-billing-dimensions.md) for your project type when weighing capacity and cost.
+
+- **{{es-serverless}}:** Choose [Search Power](project-settings.md#elasticsearch-manage-project-search-power-settings) for your expected search load. Consider [Minimum Search VCUs](project-settings.md#minimum-search-vcus) if you need capacity ready ahead of a planned increase in traffic. For time series data, use document `@timestamp` values to check what will fall within the [Search Boost Window](project-settings.md#elasticsearch-search-boost-window). If many documents have similar timestamps, a large volume can leave the window at once, changing search capacity and performance.
+- **{{es}} {{vectordb}}:** Use [Search Power](project-settings.md#elasticsearch-manage-project-search-power-settings) to reserve search capacity for your peak query concurrency and latency requirements. Reserved capacity stays fixed as query load changes.
+- **{{obs-serverless}} and {{sec-serverless}}:** Search capacity is sized according to the volume of search-ready data and does not scale automatically with query load. Review [Observability search capacity](/troubleshoot/observability/search-capacity.md) or [Security detection rule performance](/solutions/security/detect-and-alert/plan-rule-performance.md) for your workload. Contact [Elastic Support](/troubleshoot/index.md#contact-us) if you need more capacity or a wider search-ready window.
+
+If you're unsure, start testing with the default settings. You can adjust the search settings available for your project type later based on your [performance test results](migrate-to-serverless-test-and-validate.md#performance-testing) or as part of [production validation](migrate-to-serverless-production.md#migrate-to-serverless-production-validation).
 
 ## Next step
 

@@ -64,9 +64,9 @@ Run controlled tests of the rules, workflows, machine learning jobs, and inferen
 
 ### Performance testing
 
-Validate query latency and indexing throughput against your requirements using representative workloads. Include queries over recent and historical data. Consider additional load testing based on your requirements and testing resources.
+Measure query latency and indexing throughput with representative workloads. Include queries over recent and historical data. If dashboards, rules, and application queries normally run together, test them together. Account for differences between test and production data volumes when interpreting the results.
 
-Review the [performance and capacity considerations](migrate-to-serverless-production.md#migrate-to-serverless-production-validation) for your project type when planning these tests.
+Compare the results with your performance requirements. If the results fall short, review the [search capacity options for your project type](migrate-to-serverless-create-project.md#migrate-to-serverless-initial-capacity) and repeat the affected tests after making changes.
 
 ## Evaluate the results and decide how to proceed [migrate-to-serverless-reuse]
 
