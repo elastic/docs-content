@@ -103,7 +103,7 @@ docker build -t elastic/eland . <1>
 
 ## Deploy the trained model [nlp-example-deploy-model]
 
-Now that you have a deployment and a way to upload models, choose a trained model that fits your data. [Hugging Face](https://huggingface.co/) has a large repository of publicly available trained models. The model you choose depends on your data and what you want to do with it.
+Now that {{es}} is set up and you have a way to upload models, choose a trained model that fits your data. [Hugging Face](https://huggingface.co/) has a large repository of publicly available trained models. The model you choose depends on your data and what you want to do with it.
 
 In this tutorial, you have a data set of photo comments. To promote a positive atmosphere on your platform, you want the first few comments on each photo to be positive comments. For this task, the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english?text=I+like+you.+I+love+you) model is a good fit.
 
