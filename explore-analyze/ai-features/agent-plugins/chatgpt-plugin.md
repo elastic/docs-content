@@ -26,8 +26,7 @@ It gives ChatGPT and Codex specialized knowledge of the {{stack}}, and, after yo
 You install the plugin in ChatGPT, not in {{es}}, {{kib}}, or your {{serverless-short}} project.
 
 Unlike the [Elastic plugin for Claude](claude-plugin.md) and the [Elastic plugin for Cursor](cursor-plugin.md), this plugin connects the agent to your data, not only to documentation and skills.
-
-The plugin's [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) connection works with {{serverless-full}} projects only. The plugin's agent skills aren't limited that way: most run their operations through the [Elastic CLI](cli://index.md), which also works with {{ech}} deployments and self-managed clusters.
+That connection covers {{serverless-full}} projects only. The skills aren't limited that way: most run through the [Elastic CLI](cli://index.md), which also works with {{ech}} deployments and self-managed clusters.
 
 :::{important}
 After you sign in, the connection acts as you: it can reach the {{serverless-short}} projects you have access to, apart from those with traffic filters attached, and take the same actions you can.
@@ -44,7 +43,7 @@ Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-
 
 ### Work with your {{serverless-short}} projects
 
-The plugin registers the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md), which connects the agent to the {{serverless-full}} projects you can access. For example, you can ask the agent to:
+The plugin registers the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md). For example, you can ask the agent to:
 
 - List the {{serverless-short}} projects you can access, and summarize what's in them.
 - Create a {{serverless-short}} project, then ingest data into it and query it.
@@ -61,7 +60,7 @@ For the full picture of what the service can and can't do, including its [availa
 - To create a {{serverless-short}} project from ChatGPT or Codex, the **Organization owner** role, or the **Admin** [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) scoped to all projects of the type you're creating. A custom role isn't enough on its own: custom roles grant the same {{ecloud}} privileges as **Viewer**.
 
 :::{note}
-The {{mcp-service}} can't run against a project that has traffic filters attached, including IP filters and [private connectivity](/deploy-manage/security/private-connectivity.md). These projects still appear when the agent lists your projects, marked as restricted, so pick one that isn't marked restricted.
+The {{mcp-service}} can't run against a project that has traffic filters attached, including IP filters and [private connectivity](/deploy-manage/security/private-connectivity.md). The agent still lists these projects, marked as restricted, so pick one without that mark.
 
 The service also doesn't cover {{ech}} deployments or self-managed clusters.
 :::
@@ -87,9 +86,9 @@ Connect the {{mcp-service}} when prompted. Some plugins ask you to authenticate 
 
 Skip this step if you only want the plugin's skills. They work without an {{ecloud}} account.
 
-Sign in to {{ecloud}}, review the organization and the access the connection will have, and then select **Authorize**.
+Sign in to {{ecloud}}. The **Connect and authorize** page names your organization and the access the connection will have, based on your current roles. Review it, and then select **Authorize**.
 
-The **Connect and authorize** page names your {{ecloud}} organization and the access the connection will have, based on your current roles. If you're unsure what those roles allow, refer to [User roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md).
+If you're unsure what those roles allow, refer to [User roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md).
 :::::
 
 :::::{step} Start a new chat
@@ -119,7 +118,7 @@ This check applies if you connected the {{mcp-service}}, in either ChatGPT or Co
 
 The agent lists the projects you can access.
 
-An empty list usually means the connection works and you don't have a project yet, and you can ask the agent to create one. If the agent also reports a warning or a partial result, check that before you create a project: the service might have failed to reach one project type while another responded.
+An empty list means the connection works and you don't have a project yet. You can ask the agent to create one. If the agent also reports a warning, check it first: the service might have failed to reach one project type while another responded.
 
 ## Review write and destructive actions
 
@@ -142,13 +141,12 @@ To connect ChatGPT to a single project's [{{agent-builder}} tools](/explore-anal
 
 ## Manage or revoke the connection
 
-Uninstalling the plugin doesn't disconnect the {{mcp-service}}.
-Uninstalling removes the plugin bundle from that ChatGPT or Codex environment, while the connection stays until you disconnect it, so do both.
+Uninstalling the plugin removes its bundle, but doesn't disconnect the {{mcp-service}}. Disconnect it as well.
 
-How you disconnect depends on where you signed in to the {{mcp-service}}. If you signed in from both ChatGPT and Codex, do both:
+How you disconnect depends on where you signed in. If you signed in from both ChatGPT and Codex, do both:
 
 - In ChatGPT, open the Elastic plugin from the **Plugins** tab and disconnect the {{mcp-service}} there. Refer to [Plugins](https://learn.chatgpt.com/docs/plugins#remove-a-plugin) in the ChatGPT documentation.
-- In Codex, whether you use Codex CLI or Codex in the ChatGPT desktop app, clear the stored credentials with `codex mcp logout elastic`. Codex authenticates against the service directly and keeps its own tokens on your computer, which both share, so disconnecting in ChatGPT doesn't clear them.
+- In Codex, in both Codex CLI and the ChatGPT desktop app, clear the stored credentials with `codex mcp logout elastic`. Codex authenticates against the service directly and keeps its own tokens, which both surfaces share, so disconnecting in ChatGPT doesn't clear them.
 
 :::{important}
 Run `codex mcp logout elastic` *before* you uninstall the plugin.
