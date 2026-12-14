@@ -19,8 +19,12 @@ Previous: [1. Assess](migrate-to-serverless-assess.md) · Next: [3.1 Prepare des
 Confirm the project type you selected during assessment. For {{observability}} and {{elastic-sec}} projects, select an [{{observability}} feature tier](/solutions/observability/observability-serverless-feature-tiers.md) or a [Security feature tier](/solutions/security/security-serverless-feature-tiers.md) that supports the features you need.
 
 % TODO: Expand this page to cover decisions readers need to make when creating the project or before the first data transfer.
-% Cover cloud provider and region selection for remote reindexing, private connectivity, and data residency requirements.
+% Cover three checks when choosing a cloud provider and region.
+% - Match data residency requirements and consider latency from clients and data sources.
+% - If private connectivity is required, confirm support for the provider, region, and feature tier.
+% - If using reindex from remote, verify that the new project can reach a supported source endpoint. Link to Transfer data for the procedure.
 % Cover initial capacity, cost, and performance by project type. Link to the relevant [project settings](project-settings.md), the [performance and capacity guidance](migrate-to-serverless-production.md#migrate-to-serverless-production-validation), and the [later validation checks](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test) for query latency and indexing throughput.
+% Review the performance guidance across Create project, Test and validate, and Production together. Explain where readers choose initial settings, test them with representative workloads, and confirm them with production traffic. Check for overlap and link to shared details.
 % Once the scope is clear, decide whether sequential tasks warrant a stepper or whether the decisions are easier to consult in subsections.
 
 1. [Create the destination project](create-serverless-project.md) of the selected type in {{ecloud}}. Use an account with permission to create {{serverless-short}} projects. Then [find the project's connection details](find-connection-details-serverless.md), including the {{es}} and {{kib}} endpoints.
