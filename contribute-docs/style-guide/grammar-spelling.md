@@ -101,7 +101,7 @@ Follow these guidelines:
 
 ✔️ **Do**: You can use a filter to narrow the results.
 
-✔️ **Do**: We recommend using at least 4GB RAM for dedicated master nodes.
+✔️ **Do**: You can authenticate with a password or an API key. We recommend API keys for automated scripts.
 
 ✔️ **Do**: After you restart the node, the request should return a `200` status code.
 :::
