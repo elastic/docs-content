@@ -103,10 +103,10 @@ Recreate the {{es}} configuration you use to structure, process, and search data
 
 ::::
 
-::::{dropdown} Synonym sets
+::::{dropdown} Synonyms
 :name: migrate-to-serverless-synonyms
 
-[Synonym sets](/solutions/search/full-text/search-with-synonyms.md) group rules that search analyzers use to match equivalent terms.
+[Synonym rules](/solutions/search/full-text/search-with-synonyms.md) let analyzers match equivalent terms. In the source deployment, these rules can come from managed sets, inline definitions, or files.
 
 - **Identify:** List API-managed sets with [the get synonym sets API]({{es-apis}}operation/operation-synonyms-get-synonyms-sets), `GET /_synonyms`, and retrieve their rules with [the get synonym set API]({{es-apis}}operation/operation-synonyms-get-synonym), `GET /_synonyms/{id}`. Retrieve all pages of both sets and rules.
 - **Prepare:** File-based synonym rules are unavailable in {{serverless-short}}. For search-time analysis, move file-based rules to API-managed sets and update the [analyzer references](/solutions/search/full-text/search-with-synonyms.md#synonyms-synonym-token-filters). Create those sets before you create indices that reference them. For index-time analysis, define the rules [inline](/solutions/search/full-text/search-with-synonyms.md#synonyms-store-synonyms-inline) with the `synonym` token filter.
@@ -118,7 +118,7 @@ Recreate the {{es}} configuration you use to structure, process, and search data
 ::::{dropdown} Enrich policies and reference data
 :name: migrate-to-serverless-enrich
 
-The [enrich processor](/manage-data/ingest/transform-enrich/data-enrichment.md) adds information from reference indices to incoming documents, such as product details matched by product ID. An enrich policy specifies which indices to use, how to match documents, and which fields to add. If any of your pipelines use this processor, transfer their reference data and recreate and run the policies in the destination before migrating those pipelines.
+An [enrich processor](/manage-data/ingest/transform-enrich/data-enrichment.md) adds fields from reference data to incoming documents. For each enrich policy your pipelines use, transfer the reference data, then recreate and run the policy in the destination before migrating those pipelines.
 
 The following steps use the {{es}} APIs. You can also view, create, and run enrich policies in {{kib}} under **Index Management** → **Enrich Policies**.
 
@@ -138,9 +138,11 @@ The following steps use the {{es}} APIs. You can also view, create, and run enri
 ::::{dropdown} Ingest pipelines
 :name: migrate-to-serverless-pipelines
 
-[Ingest pipelines](/manage-data/ingest/transform-enrich/ingest-pipelines.md) transform incoming documents before indexing by running a sequence of processors. The following guidance uses the {{es}} APIs. You can also create, manage, and test pipelines on {{kib}}'s **Ingest pipelines** management page.
+[Ingest pipelines](/manage-data/ingest/transform-enrich/ingest-pipelines.md) transform incoming documents before indexing. Migrate your custom pipelines, including `@custom` integration extensions. The [integration packages you install](#migrate-to-serverless-integrations) provide their managed pipelines.
 
-- **Identify:** Retrieve source definitions with [the get pipeline API]({{es-apis}}operation/operation-ingest-get-pipeline), `GET /_ingest/pipeline` or `GET /_ingest/pipeline/{id}`. Migrate your custom pipelines, including `@custom` integration extensions. Do not migrate integration-managed pipelines manually. They are installed automatically when you [install the corresponding integration packages](#migrate-to-serverless-integrations).
+The following guidance uses the {{es}} APIs. You can also create, manage, and test pipelines on {{kib}}'s **Ingest pipelines** management page.
+
+- **Identify:** Retrieve source definitions with [the get pipeline API]({{es-apis}}operation/operation-ingest-get-pipeline), `GET /_ingest/pipeline` or `GET /_ingest/pipeline/{id}`.
 - **Prepare:** Resolve the references in each pipeline's processors:
 
     - For `enrich` processors, complete the [enrich policy and reference data migration](#migrate-to-serverless-enrich) first.
@@ -416,11 +418,11 @@ In {{observability}} projects, {{ml}} jobs require [Observability Complete](/sol
 :name: migrate-to-serverless-analytics-jobs
 :applies_to: { serverless: { vectordb: unavailable } }
 
-[Data frame analytics jobs](/explore-analyze/machine-learning/data-frame-analytics.md) perform outlier detection, regression, or classification and write the analysis results to a destination index. Regression and classification also produce trained models.
+[Data frame analytics jobs](/explore-analyze/machine-learning/data-frame-analytics.md) write their results to an index. The job export contains only the configuration. To retain a trained model from a regression or classification job, transfer the model separately as described in [Trained models](#migrate-to-serverless-trained-models).
 
 - **Identify:** View source jobs on **Data Frame Analytics Jobs** in {{kib}}, or use the [get data frame analytics jobs API]({{es-apis}}operation/operation-ml-get-data-frame-analytics).
 - **Prepare:** Transfer the required source data before importing the jobs.
-- **Migrate:** Follow [Export and import data frame analytics jobs](/explore-analyze/machine-learning/setting-up-machine-learning.md#move-dataframe-analytics-jobs), adapting source and destination index references. To retain an existing trained model, transfer it separately as described in [Trained models](#migrate-to-serverless-trained-models).
+- **Migrate:** Follow [Export and import data frame analytics jobs](/explore-analyze/machine-learning/setting-up-machine-learning.md#move-dataframe-analytics-jobs), adapting source and destination index references.
 - **Verify:** Run the required analyses against destination data and check the output indices and results.
 
 ::::
