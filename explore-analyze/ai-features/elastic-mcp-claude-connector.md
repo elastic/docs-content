@@ -41,7 +41,7 @@ For the full picture of what the service can and can't do, refer to [](/explore-
 ## Requirements [elastic-mcp-claude-connector-requirements]
 
 - An {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md).
-- A Claude account. Connectors are available on the Free, Pro, Max, Team, and Enterprise plans.
+- A Claude account on a plan that supports connectors. To check, refer to [Get started with connectors](https://claude.com/docs/connectors/getting-started) in the Claude documentation.
 - To create a {{serverless-short}} project from Claude, the `admin` [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) or an equivalent custom role.
 
 :::{note}
@@ -60,9 +60,15 @@ You add it, then sign in to {{ecloud}} in the browser.
 ::::::{stepper}
 
 :::::{step} Find the connector in Claude
-Open [Claude plugins](https://claude.ai/plugins/), search for **Elastic**, and then select the **Elastic MCP** connector.
+Open [Claude plugins](https://claude.ai/plugins/), search for **Elastic**, and then select **Elastic MCP**.
 
 You can also reach it from Claude's settings: go to **Settings** → **Connectors**, and then search for **Elastic**.
+
+:::{note}
+Searching for **Elastic** also returns the [Elastic plugin for Claude](agent-plugins/claude-plugin.md), which is a different thing.
+The plugin gives Claude agent skills and access to Elastic documentation, but doesn't connect it to your data.
+Select the entry named **Elastic MCP**, which shows `mcp.elastic.co` as its source.
+:::
 :::::
 
 :::::{step} Add it to Claude
