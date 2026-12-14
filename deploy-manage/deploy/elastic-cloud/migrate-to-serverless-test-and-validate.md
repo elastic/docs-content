@@ -31,7 +31,7 @@ The checks you ran during preparation confirm that individual resources are read
 
 Use the following checks as a starting point and adapt or extend them to cover your use cases.
 
-**Client connections and permissions**
+### Client connections and permissions
 
 Use the same types of clients you rely on to read or index data, such as Beats, {{agent}}, {{ls}}, and your own applications. Test at least one instance of each client type:
 
@@ -41,7 +41,7 @@ Use the same types of clients you rely on to read or index data, such as Beats, 
 
 Where possible, rehearse moving test clients from the source to the destination using the procedure you plan to follow during the production transition. For {{fleet}}-managed {{agent}}s, use a test agent enrolled in the source and follow the [agent migration instructions](/reference/fleet/migrate-elastic-agent.md#migrate-elastic-agent-migrated-agents) to move it to the destination. Confirm that it uses the intended policy and continues collecting and delivering data.
 
-**Indexing and processing**
+### Indexing and processing
 
 Send representative documents and confirm that they reach the intended indices or data streams with the expected fields and values. Include the processing features you use:
 
@@ -50,19 +50,19 @@ Send representative documents and confirm that they reach the intended indices o
 
 To investigate pipeline processing, use [the simulate pipeline API]({{es-serverless-apis}}operation/operation-ingest-simulate) with documents as they arrive before processing.
 
-**Application queries**
+### Application queries
 
 Run representative searches, filters, and aggregations used by your applications. Compare source and destination results for the same transferred dataset and time range, considering any intentional changes.
 
-**Kibana experience**
+### Kibana experience
 
 Open the dashboards and views your users rely on in each required space. Check that they show the expected data and that filters, links, and navigation work with the migrated resources.
 
-**Elastic solution features**
+### Elastic solution features
 
 Run controlled tests of the rules, workflows, machine learning jobs, and inference features you use. Confirm the expected results and use test destinations for notifications or other external actions.
 
-**Performance testing**
+### Performance testing
 
 Validate query latency and indexing throughput against your requirements using representative workloads. Include queries over recent and historical data. Consider additional load testing based on your requirements and testing resources.
 
