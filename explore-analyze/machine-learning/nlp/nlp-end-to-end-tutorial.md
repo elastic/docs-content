@@ -94,7 +94,7 @@ Elastic's [Eland](https://github.com/elastic/eland) tool makes it easy to upload
 To clone and build Eland using Docker, run the following commands:
 
 ```sh
-git clone git@github.com:elastic/eland.git
+git clone https://github.com/elastic/eland.git
 cd eland
 docker build -t elastic/eland . <1>
 ```
