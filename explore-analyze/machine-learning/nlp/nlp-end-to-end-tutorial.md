@@ -184,7 +184,7 @@ To deploy the model, upload it to {{es}} with Eland, then check that it's ready 
     3. The trained model id. This comes from Hugging Face. This example uses the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english) model.
     4. The trained model task type. This is the kind of machine learning task the model is designed to achieve. It's one of: `fill_mask`, `ner`, `text_classification`, `text_embedding`, and `zero_shot_classification`. For this use case, use `text_classification`.
 
-    This script takes roughly 2-3 minutes to run.
+    This script is faster on a local cluster. On {{serverless-full}} and {{ech}}, it can take a few minutes.
 
 2. Once your model is deployed, go to the **Trained Models** page using the [global search field](../../find-and-organize/find-apps-and-objects.md) to verify that it's ready.
 
