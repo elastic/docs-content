@@ -4,7 +4,10 @@ description: Configure the Managed OTLP Endpoint to send logs, metrics, and trac
 mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/collect-data-with-native-otlp.html
 applies_to:
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
   deployment:
     ech: ga
 products:
@@ -47,7 +50,8 @@ Follow these steps to send data to Elastic using the {{motlp}}.
 4. Copy the **Direct endpoint** value from the flyout.
 
 :::{tip}
-Alternatively, from within your project, go to **Add data** and select **OpenTelemetry** under **Applications**. In **Configure the OpenTelemetry SDK**, copy the `OTEL_EXPORTER_OTLP_ENDPOINT` value. The same step shows an `OTEL_EXPORTER_OTLP_HEADERS` value in the form `Authorization=ApiKey <key>`, which contains a pre-configured API key for the {{motlp}}. Copy the `<key>` part to skip the next step.
+:applies_to: {"serverless": {"observability": "ga"}}
+Alternatively, from within your Observability project, go to **Add data** and select **OpenTelemetry** under **Applications**. In **Configure the OpenTelemetry SDK**, copy the `OTEL_EXPORTER_OTLP_ENDPOINT` value. The same step shows an `OTEL_EXPORTER_OTLP_HEADERS` value in the form `Authorization=ApiKey <key>`, which contains a pre-configured API key for the {{motlp}}. Copy the `<key>` part to skip the next step.
 :::
 ::::
 

@@ -1,7 +1,7 @@
 ---
 layout: hub
 navigation_title: Kibana
-description: Kibana documentation. Explore and visualize your data, build dashboards, set up alerts, automate tasks with AI, and use purpose-built solutions for Search, Observability, and Security.
+description: Use Kibana to explore and visualize your data, build dashboards, set up alerts, automate tasks with AI, and work with purpose-built solutions for Search, Observability, and Security.
 products:
   - id: kibana
 ---
@@ -9,7 +9,7 @@ products:
 :::{hero}
 :icon: kibana
 :title: Kibana documentation hub
-:description: The UI for the Elasticsearch platform. Explore and visualize your data, build dashboards, set up alerts, automate tasks with AI, and use purpose-built solutions for Search, Observability, and Security.
+:description: The UI for the Elastic platform. Explore and visualize your data, build dashboards, set up alerts, automate tasks with AI, and use purpose-built solutions for Search, Observability, and Security.
 :::
 
 :::{on-this-page}
@@ -61,7 +61,7 @@ links:
     url: /explore-analyze/ai-features/elastic-agent-builder.md
   - label: Query rules
     url: /solutions/elasticsearch-solution-project/query-rules-ui.md
-  - label: Content connectors
+  - label: Content crawlers
     url: elasticsearch://reference/search-connectors/index.md
   - label: Index management
     url: /manage-data/data-store/perform-index-operations.md
@@ -369,6 +369,8 @@ links:
     url: /explore-analyze/alerting/esql/rules.md
   - label: Alerts
     url: /explore-analyze/alerting/esql/alerts.md
+  - label: Action policies
+    url: /explore-analyze/alerting/esql/action-policies/about-action-policies.md
 :::
 
 :::{link-card}
@@ -428,6 +430,8 @@ links:
     url: /explore-analyze/ai-features/agent-builder/models.md
   - label: MCP server
     url: /explore-analyze/ai-features/agent-builder/mcp-server.md
+  - label: MCP server API keys
+    url: /explore-analyze/ai-features/agent-builder/mcp-server-api-keys.md
 :::
 
 :::{link-card}
