@@ -14,6 +14,7 @@ products:
 sub:
   plugin-host: "Cursor"
   skill-invocation-prefix: "/"
+  skill-invocation-alternate: ""
   skill-command-example: "/elasticsearch-esql"
 ---
 

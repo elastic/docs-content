@@ -16,6 +16,7 @@ sub:
   plugin-host: "ChatGPT"
   skill-invocation-prefix: "@"
   skill-command-example: "@elastic:elasticsearch-esql"
+  skill-invocation-alternate: "In Codex, mention a skill with <code>$</code> instead of <code>@</code>, for example <code>$elastic:elasticsearch-esql</code>."
 ---
 
 # Elastic plugin for ChatGPT [elastic-chatgpt-plugin]
@@ -36,12 +37,10 @@ Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-
 
 ## Use cases
 
-### Work with {{es}} and {{kib}} from ChatGPT
+### Work with {{es}} and {{kib}} from ChatGPT or Codex
 
 :::{include} _snippets/plugin-skills-use-case.md
 :::
-
-In Codex, mention a skill with `$` instead of `@`, for example `$elastic:elasticsearch-esql`.
 
 ### Work with your {{serverless-short}} projects
 
@@ -107,7 +106,9 @@ For more about installing and managing plugins, refer to [Plugins](https://learn
 
 ## Check that the plugin works
 
-1. In ChatGPT, start a new chat.
+This check applies if you connected the {{mcp-service}}, in either ChatGPT or Codex. If you installed the plugin for its skills only, ask the agent to run one instead.
+
+1. In ChatGPT or Codex, start a new chat.
 2. Ask a question that needs the service:
 
    ```text
@@ -144,10 +145,15 @@ To connect ChatGPT to a single project's [{{agent-builder}} tools](/explore-anal
 Uninstalling the plugin doesn't disconnect the {{mcp-service}}.
 Uninstalling removes the plugin bundle from that ChatGPT or Codex environment, while the connection stays until you disconnect it, so do both.
 
-How you disconnect depends on where you installed the plugin:
+How you disconnect depends on where you signed in to the {{mcp-service}}. If you signed in from both ChatGPT and Codex, do both:
 
 - In ChatGPT, open the Elastic plugin from the **Plugins** tab and disconnect the {{mcp-service}} there. Refer to [Plugins](https://learn.chatgpt.com/docs/plugins#remove-a-plugin) in the ChatGPT documentation.
-- In Codex CLI, clear the stored credentials with `codex mcp logout elastic`, and do this *before* you uninstall the plugin. Codex CLI authenticates against the service directly and keeps its own tokens, so disconnecting in ChatGPT doesn't clear them. The command looks the server up in your configuration, so it fails once the plugin that defines it is gone.
+- In Codex, whether you use Codex CLI or Codex in the ChatGPT desktop app, clear the stored credentials with `codex mcp logout elastic`. Codex authenticates against the service directly and keeps its own tokens on your computer, which both share, so disconnecting in ChatGPT doesn't clear them.
+
+:::{important}
+Run `codex mcp logout elastic` *before* you uninstall the plugin.
+The command looks the server up in your configuration, so it fails once the plugin that defines it is gone, leaving the stored tokens behind.
+:::
 
 :::{note}
 The {{mcp-service}} doesn't use a {{kib}} OAuth client, so its authorization doesn't appear on the [Application connections](/deploy-manage/app-connections/manage-app-connections.md) page in the {{ecloud}} Console. That page manages the per-project OAuth clients used by the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md).

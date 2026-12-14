@@ -4,6 +4,7 @@ Refer to [AI agent skills for Elastic](/explore-analyze/ai-features/agent-skills
 
 The agent decides when to use a skill based on your request.
 You can also run a skill directly by typing {subs}`{{skill-invocation-prefix}}` followed by the skill name in the chat, for example {subs}`{{skill-command-example}}`.
+{{skill-invocation-alternate}}
 
 After you install the plugin, these skills give the agent the procedural knowledge to perform common Elastic tasks without leaving {{plugin-host}}:
 
