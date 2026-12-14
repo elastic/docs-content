@@ -32,14 +32,17 @@ Open a knowledge document as described in [Inspect and manage knowledge document
 | Field | Field type | What to review |
 |---|---|---|
 | `id` | `keyword` | The knowledge document's logical identity. An automation can reuse the ID to update the same knowledge document on later runs. |
+| `user_id` | `keyword` | The user the knowledge document belongs to, if any. When a query request includes `user_id`, the query operation returns only knowledge documents with that `user_id` or without one. |
 | `type` | `keyword` with a lowercase normalizer | What the knowledge document represents, such as `index_metadata`, `document`, or `detection`. A type classifies the result. It is not the automation's generation strategy. |
-| `title` and `description` | `text`, with a `semantic` sub-field of type `semantic_text` | Whether an agent can identify the subject and intended use of the knowledge document before reading its full content. |
+| `title` | `text`, with a `semantic` sub-field of type [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) | Whether an agent can identify the subject of the knowledge document before reading its full content. |
+| `description` | `text`, with a `semantic` sub-field of type `semantic_text` | Whether an agent can identify the intended use of the knowledge document before reading its full content. |
 | `content` | `text`, with a `semantic` sub-field of type `semantic_text` | The knowledge the automation generated, including its meaning, findings, limitations, or usage guidance. |
 | `tags` | `keyword` with a lowercase normalizer | Terms an agent can use to narrow retrieval to relevant knowledge documents. |
 | `attributes` | `flattened` | Structured values associated with the knowledge document, such as verified {{esql}} queries or use-case-specific metadata. Store verified {{esql}} queries in the `esql` key, as one query string or an array of query strings. |
-| `references` | `object` | Related source material or other resources and how each reference relates to the knowledge document. |
+| `references` | `object` with `uri` and `relation` (`keyword`) and `description` (`text`) sub-fields | Related source material or other resources and how each reference relates to the knowledge document. |
 | `expires_at` | `date` | An optional expiration timestamp. Confirm that it matches the useful lifetime of the content. |
-| `@timestamp` and `updated_at` | `date` | When the knowledge document was created and most recently updated. |
+| `@timestamp` | `date` | When the knowledge document was created. |
+| `updated_at` | `date` | When the knowledge document was most recently updated. |
 | `governance.provenance` | `object` | The Workflow, Workflow version, run, and space that created or most recently updated the knowledge document. |
 | `governance.lifecycle.status` | `keyword` | Whether the knowledge document is `active`, `deleted`, or `verification_failed`. The query operation treats a knowledge document without a status as active. |
 
