@@ -69,10 +69,10 @@ Network throttling for browser based monitors is disabled. See this [documentati
 `--no-headless`
 :   Runs with the browser in headful mode.
 
-    This is the same as setting [Playwright’s `headless` option](https://playwright.dev/docs/api/class-testoptions#test-options-headless) to `false` by running `--playwright-options '{"headless": false}'`.
+    This is the same as setting [Playwright's `headless` option](https://playwright.dev/docs/api/class-testoptions#test-options-headless) to `false` by running `--playwright-options '{"headless": false}'`.
 
 ::::{note}
-Headful mode should only be used locally to see the browser and interact with DOM elements directly for testing purposes. Do not attempt to run in headful mode when running through Elastic’s global managed testing infrastructure or {{private-location}}s as this is not supported.
+Headful mode should only be used locally to see the browser and interact with DOM elements directly for testing purposes. Do not attempt to run in headful mode when running through Elastic's global managed testing infrastructure or {{private-location}}s as this is not supported.
 
 ::::
 
@@ -99,7 +99,7 @@ This will create a template Node.js project that includes the synthetics agent, 
 npx @elastic/synthetics init <name-of-project>
 ```
 
-Read more about what’s included in a template Synthetics project in [Create a Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md).
+Read more about what's included in a template Synthetics project in [Create a Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md).
 
 ## `@elastic/synthetics push` [elastic-synthetics-push-command]
 
@@ -113,7 +113,7 @@ SYNTHETICS_API_KEY=<api-key> npx @elastic/synthetics push --url <kibana-url> --i
 The `push` command includes interactive prompts to prevent you from accidentally deleting or duplicating monitors. You will see a prompt when:
 
 * You `push` a Synthetics project that used to contain one or more monitors but either no longer contains previously running monitors or has any monitors. Select `yes` to delete the monitors associated with the project ID being pushed.
-* You `push` a Synthetics project that’s already been pushed using one Synthetics project ID and then try to `push` it using a *different* ID. Select `yes` to create duplicates of all monitors in the project. You can set `DEBUG=synthetics` environment variable to capture the deleted monitors.
+* You `push` a Synthetics project that's already been pushed using one Synthetics project ID and then try to `push` it using a *different* ID. Select `yes` to create duplicates of all monitors in the project. You can set `DEBUG=synthetics` environment variable to capture the deleted monitors.
 
 ::::
 
@@ -167,14 +167,14 @@ If the journey contains external NPM packages other than the `@elastic/synthetic
     This can also be set in the configuration file using [`monitor.locations` in the configuration file](/solutions/observability/synthetics/configure-projects.md#synthetics-configuration-monitor). The value defined via the CLI will take precedence.
 
 `--private-locations Array<string>`
-:   The [{{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md) to which the monitors will be deployed. These {{private-location}}s refer to locations hosted and managed by you, whereas `locations` are hosted by Elastic. You can specify a {{private-location}} using the location’s name.
+:   The [{{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md) to which the monitors will be deployed. These {{private-location}}s refer to locations hosted and managed by you, whereas `locations` are hosted by Elastic. You can specify a {{private-location}} using the location's name.
 
     To list available {{private-location}}s, refer to [`@elastic/synthetics locations`](/solutions/observability/synthetics/cli.md#elastic-synthetics-locations-command).
 
     This can also be set in the configuration file using [`monitor.privateLocations` in the configuration file](/solutions/observability/synthetics/configure-projects.md#synthetics-configuration-monitor). The value defined via the CLI will take precedence.
 
 `--fields <string>`
-:   A list of key-value pairs that will be sent with each monitor event. The `fields` are appended to {{es}} documents as `labels`, and those labels are displayed in {{kib}} in the *Monitor details* panel in the [individual monitor’s *Overview* tab](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-individual-monitors-overview).
+:   A list of key-value pairs that will be sent with each monitor event. The `fields` are appended to {{es}} documents as `labels`, and those labels are displayed in {{kib}} in the *Monitor details* panel in the [individual monitor's *Overview* tab](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-individual-monitors-overview).
 
     Example: `--fields '{ "foo": bar", "team": "synthetics" }'`
 
@@ -191,7 +191,7 @@ If the journey contains external NPM packages other than the `@elastic/synthetic
 :   The `push` command includes interactive prompts to prevent you from accidentally deleting or duplicating monitors. If running the CLI non-interactively, you can override these prompts using the `--yes` option. When the `--yes` option is passed to `push`:
 
     * If you `push` a Synthetics project that used to contain one or more monitors but no longer contains any monitors, all monitors associated with the Synthetics project ID being pushed will be deleted.
-    * If you `push` a Synthetics project that’s already been pushed using one Synthetics project ID and then try to `push` it using a *different* ID, it will create duplicates of all monitors in the Synthetics project.
+    * If you `push` a Synthetics project that's already been pushed using one Synthetics project ID and then try to `push` it using a *different* ID, it will create duplicates of all monitors in the Synthetics project.
 
 `--proxy-uri`
 :   The proxy URL to be used when connecting to Kibana on your deployment or Observability Serverless project.
@@ -270,7 +270,7 @@ npx @elastic/synthetics locations --url <host> --auth <api-key>
 
 Run `npx @elastic/synthetics locations` with no flags to list all the available global locations managed by Elastic for running synthetics monitors.
 
-To list both locations on Elastic’s global managed infrastructure and {{private-locations}}, include:
+To list both locations on Elastic's global managed infrastructure and {{private-locations}}, include:
 
 `--url <string>`
 :   The URL for the {{kib}} deployment or Observability Serverless project from which to fetch all available public and {{private-location}}s.
@@ -279,7 +279,7 @@ To list both locations on Elastic’s global managed infrastructure and {{privat
 :   API key used for [authentication](/deploy-manage/api-keys/elasticsearch-api-keys.md).
 
 `--proxy-uri`
-:   The proxy URL to be used when connecting to Kibana on your deployment or Observability Serverless project.
+:   The proxy URL to be used when connecting to {{kib}} on your deployment or {{observability}} {{serverless-short}} project.
 
     This can also be set in the configuration file using [`proxy.uri` in the configuration file](/solutions/observability/synthetics/configure-projects.md#synthetics-configuration-proxy). The value defined via the CLI will take precedence.
 
@@ -298,9 +298,8 @@ To list both locations on Elastic’s global managed infrastructure and {{privat
 
     This can also be set in the configuration file using [`proxy.noVerify` in the configuration file](/solutions/observability/synthetics/configure-projects.md#synthetics-configuration-proxy). The value defined via the CLI will take precedence.
 
-
 ::::{note}
-If an administrator has disabled Elastic managed locations for the role you are assigned and you do *not* include `--url` and `--auth`, all global locations managed by Elastic will be listed. However, you will not be able to push to these locations with your API key and will see an error: *You don’t have permission to use Elastic managed global locations*. For more details, refer to the [troubleshooting docs](/troubleshoot/observability/troubleshooting-synthetics.md#synthetics-troubleshooting-public-locations-disabled).
+If an administrator has disabled Elastic managed locations for the role you are assigned and you do *not* include `--url` and `--auth`, all global locations managed by Elastic will be listed. However, you will not be able to push to these locations with your API key and will see an error: *You don't have permission to use Elastic managed global locations*. For more details, refer to the [troubleshooting docs](/troubleshoot/observability/troubleshooting-synthetics.md#synthetics-troubleshooting-public-locations-disabled).
 ::::
 
 ## `@elastic/synthetics totp <secret>` [elastic-synthetics-totp-command]
@@ -308,7 +307,13 @@ If an administrator has disabled Elastic managed locations for the role you are 
 Generate a Time-based One-Time Password (TOTP) for multifactor authentication (MFA) in Synthetics.
 
 ::::{applies-switch}
+:::{applies-item} serverless:
 
+```sh
+npx @elastic/synthetics totp <secret> --issuer <issuer> --label <label>
+```
+
+:::
 :::{applies-item} stack:
 
 ```sh
@@ -317,15 +322,6 @@ npx @elastic/synthetics totp <secret> --issuer <string> --label <string>
 ```
 
 :::
-
-:::{applies-item} serverless:
-
-```sh
-npx @elastic/synthetics totp <secret> --issuer <issuer> --label <label>
-```
-
-:::
-
 ::::
 
 `secret`

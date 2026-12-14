@@ -21,7 +21,11 @@ Continue with this guide for instructions on manual configuration.
 ## Prerequisites [logs-stream-prereq]
 
 ::::{applies-switch}
+:::{applies-item} serverless:
 
+The **Admin** role or higher is required to onboard log data. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+
+:::
 :::{applies-item} stack:
 
 To follow the steps in this guide, you need an {{stack}} deployment that includes:
@@ -33,15 +37,7 @@ To follow the steps in this guide, you need an {{stack}} deployment that include
 
 To get started quickly, create an {{ech}} deployment and host it on AWS, GCP, or Azure. [Try it out for free](https://cloud.elastic.co/registration?page=docs&placement=docs-body).
 
-
 :::
-
-:::{applies-item} serverless:
-
-The **Admin** role or higher is required to onboard log data. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
-
-:::
-
 ::::
 
 ## Install and configure the standalone {{agent}} [logs-stream-install-config-agent]
@@ -64,6 +60,7 @@ On your host, download and extract the installation package that corresponds wit
 curl -L -O https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-{{version.stack}}-darwin-x86_64.tar.gz
 tar xzvf elastic-agent-{{version.stack}}-darwin-x86_64.tar.gz
 ```
+
 ::::
 
 ::::{tab-item} Linux
@@ -97,6 +94,7 @@ You can install Elastic Agent in an unprivileged mode that does not require root
 curl -L -O https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-{{version.stack}}-amd64.deb
 sudo dpkg -i elastic-agent-{{version.stack}}-amd64.deb
 ```
+
 ::::
 
 ::::{tab-item} RPM
@@ -110,6 +108,7 @@ You can install Elastic Agent in an unprivileged mode that does not require root
 curl -L -O https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-{{version.stack}}-x86_64.rpm
 sudo rpm -vi elastic-agent-{{version.stack}}-x86_64.rpm
 ```
+
 ::::
 
 :::::
@@ -122,7 +121,6 @@ After downloading and extracting the installation package, you're ready to insta
 On macOS, Linux (tar package), and Windows, run the `install` command to install and start {{agent}} as a managed service and start the service. The DEB and RPM packages include a service unit for Linux systems with systemd. For these systems, you must enable and start the service.
 :::
 
-
 :::::{tab-set}
 
 ::::{tab-item} macOS
@@ -130,10 +128,10 @@ On macOS, Linux (tar package), and Windows, run the `install` command to install
 You must run this command as the root user because some integrations require root privileges to collect sensitive data.
 :::
 
-
 ```shell
 sudo ./elastic-agent install
 ```
+
 ::::
 
 ::::{tab-item} Linux
@@ -141,10 +139,10 @@ sudo ./elastic-agent install
 You must run this command as the root user because some integrations require root privileges to collect sensitive data.
 :::
 
-
 ```shell
 sudo ./elastic-agent install
 ```
+
 ::::
 
 ::::{tab-item} Windows
@@ -155,6 +153,7 @@ From the PowerShell prompt, change to the directory where you installed {{agent}
 ```shell
 .\elastic-agent.exe install
 ```
+
 ::::
 
 ::::{tab-item} DEB
@@ -162,20 +161,19 @@ From the PowerShell prompt, change to the directory where you installed {{agent}
 You must run this command as the root user because some integrations require root privileges to collect sensitive data.
 :::
 
-
 ```shell
 sudo systemctl enable elastic-agent <1>
 sudo systemctl start elastic-agent
 ```
 
 1. The DEB package includes a service unit for Linux systems with systemd. On these systems, you can manage {{agent}} by using the usual systemd commands. If you don't have systemd, run `sudo service elastic-agent start`.
+
 ::::
 
 ::::{tab-item} RPM
 :::{tip}
 You must run this command as the root user because some integrations require root privileges to collect sensitive data.
 :::
-
 
 ```shell
 sudo systemctl enable elastic-agent <1>
@@ -192,11 +190,9 @@ During installation, you're prompted with some questions:
 1. When asked if you want to install the agent as a service, enter `Y`.
 2. When asked if you want to enroll the agent in Fleet, enter `n`.
 
-
 ### Step 3: Configure the {{agent}} [logs-stream-agent-config]
 
 With your agent installed, configure it by updating the `elastic-agent.yml` file.
-
 
 #### Locate your configuration file [logs-stream-yml-location]
 
@@ -272,7 +268,6 @@ Next, set the values for these fields:
 * `data_stream.dataset`: The name for your dataset data stream. Name this data stream anything that signifies the source of the data. In this configuration, the dataset is set to `example`. The default value is `generic`.
 * `paths`: The path to your log files. You can also use a pattern like `/var/log/your-logs.log*`.
 
-
 #### Restart the {{agent}} [logs-stream-restart-agent]
 
 After updating your configuration file, you need to restart the {{agent}}:
@@ -282,6 +277,7 @@ First, stop the {{agent}} and its related executables using the command that wor
 :::::{tab-set}
 
 ::::{tab-item} macOS
+
 ```shell
 sudo launchctl unload /Library/LaunchDaemons/co.elastic.elastic-agent.plist
 ```
@@ -292,6 +288,7 @@ sudo launchctl unload /Library/LaunchDaemons/co.elastic.elastic-agent.plist
 ::::
 
 ::::{tab-item} Linux
+
 ```shell
 sudo service elastic-agent stop
 ```
@@ -302,6 +299,7 @@ sudo service elastic-agent stop
 ::::
 
 ::::{tab-item} Windows
+
 ```shell
 Stop-Service Elastic Agent
 ```
@@ -359,21 +357,27 @@ Next, restart the {{agent}} using the command that works with your system:
 ::::{tab-set}
 
 :::{tab-item} macOS
+
 ```shell
 sudo launchctl load /Library/LaunchDaemons/co.elastic.elastic-agent.plist
 ```
+
 :::
 
 :::{tab-item} Linux
+
 ```shell
 sudo service elastic-agent start
 ```
+
 :::
 
 :::{tab-item} Windows
+
 ```shell
 Start-Service Elastic Agent
 ```
+
 :::
 
 :::{tab-item} DEB
@@ -390,6 +394,7 @@ Otherwise, use:
 ```shell
 sudo service elastic-agent start
 ```
+
 :::
 
 :::{tab-item} RPM
@@ -406,6 +411,7 @@ Otherwise, use:
 ```shell
 sudo service elastic-agent start
 ```
+
 :::
 
 ::::
@@ -418,7 +424,6 @@ If you're not seeing your log files in the UI, verify the following in the `elas
 * Your API key is in `<id>:<key>` format. If not, your API key may be in an unsupported format, and you'll need to create an API key in **Beats** format.
 
 If you're still running into issues, see [](/troubleshoot/ingest/fleet/common-problems.md) and [Configure standalone Elastic Agents](/reference/fleet/configure-standalone-elastic-agents.md).
-
 
 ## Next steps [logs-stream-next-steps]
 

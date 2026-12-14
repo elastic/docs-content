@@ -115,9 +115,14 @@ If your data goes to an index that doesn't match the default index patterns, suc
 
 Whichever method you use, confirm that your data reaches {{elastic-sec}}:
 
-- In [Discover](/solutions/security/investigate/discover-security.md), filter for documents from your source. In {{esql}} mode, query your index, for example `FROM logs-* | WHERE data_stream.dataset == "okta.system"` for integration data, or `FROM filebeat-*` for data from other methods. In classic mode, select or create a {{data-source}} that includes your index, then filter on the `data_stream.dataset` field for integration data, for example `data_stream.dataset : "okta.system"`, or on the index name for data from other methods, for example `_index : filebeat-*`.
+- In [Discover](/solutions/security/investigate/discover-security.md), filter for documents from your source:
 
-  - If no documents appear, refer to [Common problems with {{fleet}} and {{agent}}](/troubleshoot/ingest/fleet/common-problems.md). For {{managed-integrations}}, refer to the [{{managed-integrations}} FAQ](/reference/managed-integrations/managed-integrations-faq.md#managed-integrations-faq-health).
+  - In {{esql}} mode, query the index or data stream that receives your data. For integration data, filter on the dataset, for example `FROM logs-* | WHERE data_stream.dataset == "okta.system"`. For data from other methods, name the index or pattern that your shipper or collector writes to, such as `FROM filebeat-*` for {{filebeat}} or `FROM my-custom-index` for a custom index.
+  - In classic mode, select or create a {{data-source}} that includes your index. For integration data, filter on the `data_stream.dataset` field, for example `data_stream.dataset : "okta.system"`. For data from other methods, filter on the index name, such as `_index : filebeat-*` for {{filebeat}} or `_index : my-custom-index` for a custom index.
+
+  To find out why your data doesn't show up where you expect it:
+
+  - If no documents appear and you used an integration, refer to [Common problems with {{fleet}} and {{agent}}](/troubleshoot/ingest/fleet/common-problems.md). For {{managed-integrations}}, refer to the [{{managed-integrations}} FAQ](/reference/managed-integrations/managed-integrations-faq.md#managed-integrations-faq-health). If you used another method, check the logs of your shipper or collector, and make sure that the index in its output settings matches the index you queried.
   - If documents appear in Discover but not on {{elastic-sec}} pages, the {{data-source}} that {{elastic-sec}} uses doesn't include their index. To fix this, [add the index to that {{data-source}}](#security-ingest-other-methods).
 
 - If you used an integration, open a dashboard that it installed. To find one, go to **Dashboards** and search for the integration's name.

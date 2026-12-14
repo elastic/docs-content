@@ -3,8 +3,10 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-server-api.html
 applies_to:
   serverless:
+    observability:
 products:
   - id: cloud-serverless
+  - id: observability
 ---
 
 # Managed inputs APM intake event API [observability-apm-server-api]
