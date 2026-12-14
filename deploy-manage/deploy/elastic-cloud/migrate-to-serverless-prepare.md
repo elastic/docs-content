@@ -16,7 +16,7 @@ Previous: [2. Create project](migrate-to-serverless-create-project.md) · Next: 
 
 * * *
 
-Use your inventory to migrate or recreate the assets your solution needs in the destination project. The following sections describe the methods, APIs, and tools for each resource type, including compatibility considerations and changes needed to adapt your configuration or data to {{serverless-short}}.
+Use your inventory to migrate or recreate the assets you need in the new project. The following sections describe the methods, APIs, and tools for each resource type, including compatibility considerations and changes needed to adapt your configuration or data to {{serverless-short}}.
 
 The suggested sequence helps you avoid resource creation errors caused by missing dependencies. You can follow a different sequence, provided you satisfy the creation prerequisites for each resource.
 
@@ -24,24 +24,24 @@ The suggested sequence helps you avoid resource creation errors caused by missin
 % Use entry labels only when they provide concrete actions. Omit Prepare when no additional preparation is needed.
 
 :::{image} /deploy-manage/images/serverless-migration-assets.svg
-:alt: Prepare integration packages and Fleet configuration, data structures, a subset of data for testing, Kibana and solution resources, AI and machine learning, and access. Test and validate the destination. Refine or recreate the project and repeat preparation, or continue to complete the migration and switch to production.
+:alt: Prepare integration packages and Fleet configuration, data structures, a subset of data for testing, Kibana content, Observability and Security resources, AI and machine learning, and access. Test and validate the destination. Refine or recreate the project and repeat preparation, or continue to complete the migration and switch to production.
 :::
 
-[Test the migrated configuration and data](migrate-to-serverless-test-and-validate.md) with representative read and indexing workflows to confirm that the solution works before changing production connections.
+Before changing production connections, [test the migrated configuration and data](migrate-to-serverless-test-and-validate.md) with representative read and indexing operations.
 
 ::::::{stepper}
 
 :::::{step} Configure {{fleet}} and integrations
 :anchor: migrate-to-serverless-configure-fleet
 
-Install the integration packages and recreate the {{fleet}} configuration your solution uses. If you organize integration assets or policies by [{{kib}} space](/deploy-manage/manage-spaces-fleet.md), create the required spaces in the destination before proceeding.
+Install the integration packages and recreate the {{fleet}} configuration you rely on. If you organize integration assets or policies by [{{kib}} space](/deploy-manage/manage-spaces-fleet.md), create the required spaces in the destination before proceeding.
 
 ::::{dropdown} Install integration packages
 :name: migrate-to-serverless-integrations
 
 [Integration packages](/reference/fleet/install-uninstall-integration-assets.md) supply {{es}} and {{kib}} assets, such as templates, ingest pipelines, and dashboards. Install the required packages in the destination instead of copying their managed assets from the source.
 
-- **Identify:** Review the installed integrations and their versions in the source {{kib}}, or use the [installed packages API]({{kib-apis}}operation/operation-get-fleet-epm-packages-installed) where available. Retrieve all pages when using the API. Select the packages your solution still needs.
+- **Identify:** Review the installed integrations and their versions in the source {{kib}}, or use the [installed packages API]({{kib-apis}}operation/operation-get-fleet-epm-packages-installed) where available. Retrieve all pages when using the API. Select the packages you need in the new project.
 - **Prepare:** Find each required package in the destination's [Integrations catalog](/reference/fleet/install-uninstall-integration-assets.md#install-integration-assets) and select an available version. If the package is already installed, compare its version with the one you intend to use before changing it. Record customizations for the separate [template](#migrate-to-serverless-component-templates) and [pipeline](#migrate-to-serverless-pipelines) migration procedures, including any direct edits to managed resources.
 - **Migrate:** Follow [Install integration assets](/reference/fleet/install-uninstall-integration-assets.md#install-integration-assets) in the destination {{kib}}, or use the [package installation API]({{kib-serverless-apis}}operation/operation-post-fleet-epm-packages-pkgname-pkgversion), `POST /api/fleet/epm/packages/{pkgName}/{pkgVersion}`. API requests go to the {{kib}} endpoint. Install packages separately from configuring agent policies.
 - **Verify:** Confirm that each selected package and version is installed successfully and inspect its supplied assets. Check that dashboards and other {{kib}} assets are available in the [required space](/deploy-manage/manage-spaces-fleet.md#spaces-manage-assets).
@@ -61,15 +61,15 @@ Install only the integrations you still need. For example, omit the {{es}} or {{
 
 Outputs, proxies, and Fleet Server hosts are shared across the deployment or project. With [space-aware {{fleet}}](/deploy-manage/manage-spaces-fleet.md), agent and integration policies are associated with spaces and can be shared across them. Older source deployments might still use the global policy model.
 
-- **Identify:** In the source {{fleet}}, review the outputs, agent policies, and integration policies your solution uses. You can also use the {{kib}} APIs to retrieve [outputs]({{kib-apis}}operation/operation-get-fleet-outputs), [agent policies]({{kib-apis}}operation/operation-get-fleet-agent-policies), and [integration policies]({{kib-apis}}operation/operation-get-fleet-package-policies). For space-aware policies, use the corresponding space and record their space assignments, counting shared policies once. Retrieve all pages of policy results. Record the associations between policies, package versions, enabled inputs and streams, and output assignments for both collected data and agent monitoring. Distinguish explicit output assignments from inherited defaults.
+- **Identify:** Review the outputs, agent policies, and integration policies in your source {{fleet}} configuration. You can also use the {{kib}} APIs to retrieve [outputs]({{kib-apis}}operation/operation-get-fleet-outputs), [agent policies]({{kib-apis}}operation/operation-get-fleet-agent-policies), and [integration policies]({{kib-apis}}operation/operation-get-fleet-package-policies). For space-aware policies, use the corresponding space and record their space assignments, counting shared policies once. Retrieve all pages of policy results. Record the associations between policies, package versions, enabled inputs and streams, and output assignments for both collected data and agent monitoring. Distinguish explicit output assignments from inherited defaults.
 - **Prepare:** Decide which outputs should send data to the new project and which external destinations you still need. Review the [{{fleet}} and {{agent}} restrictions for {{serverless-short}}](/reference/fleet/fleet-agent-serverless-restrictions.md). Obtain the credentials, certificates, and secret values needed to recreate outputs and integration settings. Source secret references are not transferable. Prepare any required [proxies](/reference/fleet/fleet-agent-proxy-support.md) before creating outputs that reference them. Compare source integration settings with the package versions installed in the destination, and adapt the configuration where those versions differ. Use the project's provided Fleet Server hosts instead of copying the source hosts.
 - **Migrate:** Recreate the resources in this order, using the creation APIs linked below or the corresponding {{fleet}} configuration pages. For API requests, build the documented creation payloads rather than submitting complete GET responses. If you use the APIs, record the destination output and agent policy IDs. You will need them to recreate the policy associations in the following steps.
 
-    1. **Prepare destination outputs.** Use the project's provided output for data that should go to the new project. Recreate required custom outputs from **Fleet** → **Settings**, or with the [create output API]({{kib-serverless-apis}}operation/operation-post-fleet-outputs), `POST /api/fleet/outputs`. Restore their connection settings and secrets, and replace proxy references with destination IDs. New outputs of type `elasticsearch` must use the project's default {{es}} URL. For external destinations, use a supported type such as [Logstash](/reference/fleet/ls-output-settings.md), [Kafka](/reference/fleet/kafka-output-settings.md), or [Remote Elasticsearch](/reference/fleet/remote-elasticsearch-output.md), following its configuration requirements and restrictions. Configure the default outputs for data and agent monitoring according to your solution.
+    1. **Prepare destination outputs.** Use the project's provided output for data that should go to the new project. Recreate required custom outputs from **Fleet** → **Settings**, or with the [create output API]({{kib-serverless-apis}}operation/operation-post-fleet-outputs), `POST /api/fleet/outputs`. Restore their connection settings and secrets, and replace proxy references with destination IDs. New outputs of type `elasticsearch` must use the project's default {{es}} URL. For external destinations, use a supported type such as [Logstash](/reference/fleet/ls-output-settings.md), [Kafka](/reference/fleet/kafka-output-settings.md), or [Remote Elasticsearch](/reference/fleet/remote-elasticsearch-output.md), following its configuration requirements and restrictions. Set the default outputs for integration data and agent monitoring.
     2. **Recreate agent policies.** [Create each policy](/reference/fleet/agent-policy.md#create-a-policy) in its intended destination space, or use the [create agent policy API]({{kib-serverless-apis}}operation/operation-post-fleet-agent-policies), `POST /api/fleet/agent_policies?sys_monitoring=false`. The query parameter avoids adding a System integration automatically. [Assign shared policies to the required spaces](/deploy-manage/manage-spaces-fleet.md#spaces-manage-policies) instead of creating a copy per space. Reproduce the required policy settings and replace explicit `data_output_id` and `monitoring_output_id` references with destination output IDs. Keep inherited assignments unset so they use the destination defaults.
     3. **Recreate integration policies.** [Add each integration to its agent policies](/reference/fleet/add-integration-to-policy.md), or use the [create package policy API]({{kib-serverless-apis}}operation/operation-post-fleet-package-policies), `POST /api/fleet/package_policies`. Use the destination package version and agent policy IDs in `policy_ids`. Restore the integration settings, secret values, and enabled or disabled state of inputs and streams. Replace any explicit `output_id` with the corresponding destination ID. If a policy is shared, recreate it once and associate it with the required destination agent policies.
 
-- **Verify:** Confirm that the destination outputs and policies exist and have the expected settings, package versions, policy associations, space assignments, and enabled inputs and streams. Check output assignments for both collected data and agent monitoring, including [output precedence](/reference/fleet/integration-level-outputs.md#_order_of_precedence). Verify actual collection and delivery later, when you [test the solution with test clients](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test). Keep production agents connected to the source until the [production transition](migrate-to-serverless-production.md).
+- **Verify:** Confirm that the destination outputs and policies exist and have the expected settings, package versions, policy associations, space assignments, and enabled inputs and streams. Check output assignments for both collected data and agent monitoring, including [output precedence](/reference/fleet/integration-level-outputs.md#_order_of_precedence). When you [validate the new environment](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test), use test clients to confirm that agents collect and deliver data. Keep production agents connected to the source until the [production transition](migrate-to-serverless-production.md).
 
 ::::
 
@@ -78,7 +78,7 @@ Outputs, proxies, and Fleet Server hosts are shared across the deployment or pro
 :::::{step} Prepare data structures and processing
 :anchor: migrate-to-serverless-set-up
 
-Recreate the {{es}} configuration your solution uses to structure, process, and search data, including index templates, ingest pipelines, stored scripts, synonym sets, and enrich policies.
+Recreate the {{es}} configuration you use to structure, process, and search data, including index templates, ingest pipelines, stored scripts, synonym sets, and enrich policies.
 
 % TODO: Develop the procedures for transforms and other data structures and processing resources as their procedures are verified.
 % Editorial grouping informed by Elevate Knowledge; retain only verified creation prerequisites, not the executor's entire ordering.
@@ -90,7 +90,7 @@ Recreate the {{es}} configuration your solution uses to structure, process, and 
 
 - **Identify:** Collect the script IDs used by your applications, queries, and pipelines. Retrieve each definition with [the get script API]({{es-apis}}operation/operation-get-script), `GET /_scripts/{id}`. This API requires a known ID; it does not list all stored scripts.
 - **Migrate:** Recreate each definition with [the create or update script API]({{es-serverless-apis}}operation/operation-put-script), `PUT /_scripts/{id}`, using the same script ID to preserve existing references. Use the returned `script` object as the request's `script` value, excluding response fields such as `_id` and `found`.
-- **Verify:** Retrieve the destination script and compare its definition with the source. Test its use in queries, search templates, or pipelines when you [verify the solution](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test).
+- **Verify:** Retrieve the destination script and compare its definition with the source. When you [validate the new environment](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test), test the script in the queries, search templates, or pipelines that use it.
 
 ::::
 
@@ -138,14 +138,14 @@ The following steps use the {{es}} APIs. You can also view, create, and run enri
     - For `script` processors using `id`, migrate the referenced [stored scripts](#migrate-to-serverless-scripts).
 
 - **Migrate:** Recreate each pipeline with the same ID and configuration using [the create or update pipeline API]({{es-serverless-apis}}operation/operation-ingest-put-pipeline), `PUT /_ingest/pipeline/{id}`. Use the definition under that ID in the GET response as the request body. Omit the system-generated root fields `created_date`, `created_date_millis`, `modified_date`, and `modified_date_millis` if present. Update resource references if their IDs changed in the destination.
-- **Verify:** Retrieve the destination pipeline definitions and compare them with the source, accounting for any updated resource references. Test their processing when you [verify the solution](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test).
+- **Verify:** Retrieve the destination pipeline definitions and compare them with the source, accounting for any updated resource references. When you [validate the new environment](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test), send representative documents through the pipelines and confirm that the processed documents contain the expected fields and values.
 
 ::::
 
 ::::{dropdown} Component templates
 :name: migrate-to-serverless-component-templates
 
-[Component templates](/manage-data/data-store/templates.md#component-templates) define reusable mappings, settings, and aliases that index templates apply to new indices and data streams. Many integration package index templates reference `@custom` component templates as supported extension points for mapping and setting customizations. Account for these customizations and any other component templates your solution relies on when preparing the destination.
+[Component templates](/manage-data/data-store/templates.md#component-templates) define reusable mappings, settings, and aliases that index templates apply to new indices and data streams. Many integration package index templates reference `@custom` component templates as supported extension points for mapping and setting customizations. When preparing the new project, account for these customizations and any other component templates you rely on.
 
 The following guidance uses the {{es}} APIs. You can also view, create, and manage component templates in {{kib}} under **Index Management** → **Component Templates**.
 
@@ -402,7 +402,7 @@ Workflows are available across {{serverless-short}} project types with the appro
 :::::{step} Prepare AI and {{ml}} resources
 :anchor: migrate-to-serverless-inference
 
-Prepare the {{ml}} jobs and datafeeds, trained models, and {{infer}} endpoints your solution uses. Include resources configured directly in **Machine Learning** and those created from {{observability}} or {{elastic-sec}} features.
+Prepare the {{ml}} jobs and datafeeds, trained models, and {{infer}} endpoints you need in the new project. Include resources configured directly in **Machine Learning** and those created from {{observability}} or {{elastic-sec}} features.
 
 Of the resources covered here, {{es}} {{vectordb}} projects support only [{{infer}} endpoints](#migrate-to-serverless-inference-endpoints), backed by Elastic Inference Service (EIS) or external providers.
 
@@ -416,7 +416,7 @@ serverless:
   vectordb: unavailable
 ```
 
-[Anomaly detection jobs](/explore-analyze/machine-learning/anomaly-detection.md) learn patterns in time series data and identify unusual behavior. Their datafeeds define which data they analyze. Jobs can be custom or supplied by a solution or integration.
+[Anomaly detection jobs](/explore-analyze/machine-learning/anomaly-detection.md) learn patterns in time series data and identify unusual behavior. Their datafeeds define which data they analyze. You can create custom jobs or use prebuilt jobs from {{observability}}, {{elastic-sec}}, or an integration.
 
 - **Identify:** View source jobs and {{dfeeds}} on **Anomaly Detection Jobs** in {{kib}}, or use the [get anomaly detection jobs API]({{es-apis}}operation/operation-ml-get-jobs) and [get {{dfeeds}} API]({{es-apis}}operation/operation-ml-get-datafeeds).
 - **Prepare:** Recreate required filter lists before importing jobs. Missing referenced filter lists cause the import to fail.
@@ -514,7 +514,7 @@ Prepare [API keys](/deploy-manage/api-keys.md) for the applications and ingestio
 
 - **Identify:** Review which clients use source API keys or usernames and passwords, and the operations and resources they need to access.
 - **Migrate:** Create [{{serverless-short}} project API keys](/deploy-manage/api-keys/serverless-project-api-keys.md) with the required privileges. You can also use [{{ecloud}} API keys with project API access](/deploy-manage/api-keys/elastic-cloud-api-keys.md#project-access), which support access to multiple projects and are required for programmatic cross-project search. Prepare the clients' credential changes for testing and the production transition.
-- **Verify:** Confirm that the keys grant the intended permissions. Test client connections and operations during [solution validation](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test).
+- **Verify:** Confirm that the keys grant the intended permissions. When you [validate the new environment](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test), test client connections and operations.
 
 ::::
 
@@ -545,7 +545,7 @@ If the available controls meet your network security requirements, configure the
 
 {{serverless-short}} does not support [remote cluster connections](/deploy-manage/remote-clusters.md) to or from {{ech}}, {{ece}}, {{eck}}, or self-managed clusters.
 
-If your solution uses cross-cluster search (CCS) and you plan to migrate all participating deployments to compatible {{serverless-short}} projects within the same {{ecloud}} organization, evaluate [cross-project search (CPS)](/deploy-manage/cross-project-search-config.md) as an alternative. Refer to [Compare CPS and CCS](/explore-analyze/cross-project-search/cps-compared-to-ccs.md) to review the differences.
+If you use cross-cluster search (CCS) and plan to migrate all participating deployments to compatible {{serverless-short}} projects within the same {{ecloud}} organization, evaluate [cross-project search (CPS)](/deploy-manage/cross-project-search-config.md) as an alternative. Refer to [Compare CPS and CCS](/explore-analyze/cross-project-search/cps-compared-to-ccs.md) to review the differences.
 
 Cross-cluster replication (CCR) is not supported and has no direct replacement in {{serverless-short}}.
 
@@ -563,7 +563,7 @@ Review the [Serverless architectural differences](differences-from-other-elastic
 - Remove custom `routing` parameters from document and search requests, and replace any application behavior that depends on them.
 - If browser applications send requests directly to {{es}}, route those requests through a backend service because cross-origin resource sharing (CORS) is unavailable.
 
-The next section covers testing these changes as part of validating the complete solution.
+Include these changes in your end-to-end tests.
 
 ::::
 
@@ -571,4 +571,4 @@ The next section covers testing these changes as part of validating the complete
 
 ## Next step
 
-Continue to [Test and validate the destination](migrate-to-serverless-test-and-validate.md) to verify the complete solution and decide how to proceed.
+Continue to [Test and validate the destination](migrate-to-serverless-test-and-validate.md) to check that the migrated resources work together and decide how to proceed.

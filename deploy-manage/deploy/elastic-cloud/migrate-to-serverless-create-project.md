@@ -16,7 +16,7 @@ Previous: [1. Assess](migrate-to-serverless-assess.md) · Next: [3.1 Prepare des
 
 * * *
 
-Confirm the project type you selected during assessment. For {{observability}} and {{elastic-sec}} projects, choose an [{{observability}} feature tier](/solutions/observability/observability-serverless-feature-tiers.md) or a [Security feature tier](/solutions/security/security-serverless-feature-tiers.md) that supports the capabilities your solution needs.
+Confirm the project type you selected during assessment. For {{observability}} and {{elastic-sec}} projects, select an [{{observability}} feature tier](/solutions/observability/observability-serverless-feature-tiers.md) or a [Security feature tier](/solutions/security/security-serverless-feature-tiers.md) that supports the features you need.
 
 1. [Create the destination project](create-serverless-project.md) of the selected type in {{ecloud}}. Use an account with permission to create {{serverless-short}} projects. Then [find the project's connection details](find-connection-details-serverless.md), including the {{es}} and {{kib}} endpoints.
 2. If you attach a [network security policy](/deploy-manage/security/network-security.md) to the destination, allow access from the environment where you run the migration. {{serverless-short}} projects accept public traffic by default, but after you attach a policy, traffic that does not match it is denied.

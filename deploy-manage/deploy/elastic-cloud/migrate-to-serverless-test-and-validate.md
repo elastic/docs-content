@@ -1,6 +1,6 @@
 ---
 navigation_title: Test and validate
-description: Test the migrated solution with representative clients and decide whether to refine, recreate, or keep the Serverless destination.
+description: Validate the new environment with test clients and decide whether to refine, recreate, or keep the Serverless project.
 applies_to:
   serverless: ga
 products:
@@ -16,24 +16,24 @@ Previous: [3.1 Prepare destination](migrate-to-serverless-prepare.md) · Next: [
 
 * * *
 
-At this stage of the migration, test your solution end to end in {{serverless-short}} to validate that it works as expected before switching to production.
+Test the new environment end to end before switching to production.
 
 ## Before you begin
 
 Before testing the destination:
 
-- [Prepare the configuration and assets](migrate-to-serverless-prepare.md) your solution uses.
+- [Prepare the configuration and assets](migrate-to-serverless-prepare.md) you need in the new project.
 - [Transfer representative data](migrate-to-serverless-transfer-data.md) for the queries and workflows you need to test.
 
 ## Verify the destination with test clients [migrate-to-serverless-test]
 
-The checks for each asset during preparation confirm that individual resources are ready. Use test clients to verify that they work together as a solution before changing production connections.
+The checks you ran during preparation confirm that individual resources are ready. Use test clients to verify that those resources work together.
 
-Use the following areas as a reference, and adapt or extend the checks to cover your solution's workflows.
+Use the following checks as a starting point and adapt or extend them to cover your use cases.
 
 **Client connections and permissions**
 
-Test clients include any tools or applications your solution uses to read or index data, such as Beats, {{agent}}, {{ls}}, and your own applications. Test at least one instance of each client type:
+Use the same types of clients you rely on to read or index data, such as Beats, {{agent}}, {{ls}}, and your own applications. Test at least one instance of each client type:
 
 - Confirm that it connects to the destination and authenticates.
 - Perform its required operations and confirm that its permissions allow them.
@@ -43,7 +43,7 @@ Where possible, rehearse moving test clients from the source to the destination 
 
 **Indexing and processing**
 
-Send representative documents and confirm that they reach the intended indices or data streams with the expected fields and values. Include the processing features your solution uses:
+Send representative documents and confirm that they reach the intended indices or data streams with the expected fields and values. Include the processing features you use:
 
 - Exercise enrich, inference, and failure handling where applicable.
 - Test any `@custom` extensions through the integration pipeline that calls them.
@@ -58,7 +58,7 @@ Run representative searches, filters, and aggregations used by your applications
 
 Open the dashboards and views your users rely on in each required space. Check that they show the expected data and that filters, links, and navigation work with the migrated resources.
 
-**Solution features**
+**Elastic solution features**
 
 Run controlled tests of the rules, workflows, machine learning jobs, and inference features you use. Confirm the expected results and use test destinations for notifications or other external actions.
 
@@ -72,7 +72,7 @@ Review the [performance and capacity considerations](migrate-to-serverless-produ
 
 Use the test results to decide your next action:
 
-- **Continue preparing:** If the solution needs changes, return to the relevant [preparation steps](migrate-to-serverless-prepare.md) and repeat the affected tests.
-- **Prepare for production:** If the solution works as expected, decide whether to keep the tested project or [create a clean destination](migrate-to-serverless-create-project.md). If you keep it, identify test data and provisional copies to remove, verified copies of stable data to retain, and any configuration to update. If you create a new project, repeat preparation and validation.
+- **Continue preparing:** If the new environment needs changes, return to the relevant [preparation steps](migrate-to-serverless-prepare.md) and repeat the affected tests.
+- **Prepare for production:** If the new environment works as expected, decide whether to keep the tested project or [create a clean destination](migrate-to-serverless-create-project.md). If you keep it, identify test data and provisional copies to remove, verified copies of stable data to retain, and any configuration to update. If you create a new project, repeat preparation and validation.
 
 Once the destination is validated, continue to [Complete the migration and switch to production](migrate-to-serverless-production.md) to plan the remaining transfers and the production transition.

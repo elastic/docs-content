@@ -71,7 +71,7 @@ Resume production activity against the destination.
 ::::{step} Validate the new environment in production
 :anchor: migrate-to-serverless-production-validation
 
-Confirm that production reads and writes use the destination and that the required application, ingestion, and solution workflows meet the validation criteria.
+Confirm that production reads and writes go to the new project. Check that your applications, ingestion tools, and migrated Elastic features meet the validation criteria.
 
 Check application errors, ingestion rates, query latency, and resource consumption through representative production workload cycles, including quiet periods and peaks.
 
@@ -121,19 +121,19 @@ For the available mechanisms and their limitations, refer to [Incremental transf
 
 Switch production clients and ingestion to the destination before transferring all historical data. New data goes to the destination, and the remaining data is copied from the source afterward.
 
-- **When to consider it:** Only use this approach if your solution can operate temporarily with an incomplete dataset. This can work for some time series workloads, but is generally unsuitable for critical search applications that require complete, current data.
+- **When to consider it:** Only use this approach if your workloads can operate temporarily with an incomplete dataset. This can work for some time series workloads, but is generally unsuitable for critical search applications that require complete, current data.
 - **Considerations:** Keep the source data selected for transfer stable. Define how applications behave with incomplete history and handle any interruption during the switch. Prevent historical copies from overwriting newer destination data or restoring deleted documents.
 
 ### Parallel ingestion [migrate-to-serverless-parallel]
 
-Design and test a solution that sends write operations to both environments in parallel during preparation. Production continues using the source while the destination receives live data for testing and validation, reducing the work required for the final switch.
+Design and test a way to send writes to both environments in parallel during preparation. Production continues using the source while the destination receives live data for testing and validation, reducing the work required for the final switch.
 
 - **When to consider it:** You want to validate the destination with live data while production continues using the source, and your clients or pipelines can support delivery to both environments.
 - **Considerations:** Define how to handle writes that succeed in only one environment and retry failures without creating duplicates. Include updates and deletes where required, and coordinate historical transfers with live ingestion to avoid gaps or duplicate data.
 
 ### Phased migration [migrate-to-serverless-phased]
 
-Divide the solution into workloads or applications that can migrate independently. Prepare, transfer, switch, and validate one part at a time while the remaining workloads continue running in the source.
+Identify workloads or applications that can migrate independently. Prepare, transfer, switch, and validate one part at a time while the remaining workloads continue running in the source.
 
-- **When to consider it:** Workloads can operate independently, so you can migrate them without switching the whole solution at once.
+- **When to consider it:** You can switch individual workloads while keeping the rest of the environment running in the source.
 - **Considerations:** Identify shared data, queries, and dependencies that span migrated and unmigrated workloads. Define which environment receives each workload's writes and how clients access its data during the transition.
