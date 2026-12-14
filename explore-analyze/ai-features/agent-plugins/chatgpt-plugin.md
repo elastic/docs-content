@@ -15,8 +15,8 @@ products:
 sub:
   plugin-host: "ChatGPT"
   skill-invocation-prefix: "@"
-  skill-command-example: "@elastic:elasticsearch-esql"
   skill-invocation-alternate: "In Codex, mention a skill with <code>$</code> instead of <code>@</code>, for example <code>$elastic:elasticsearch-esql</code>."
+  skill-command-example: "@elastic:elasticsearch-esql"
 ---
 
 # Elastic plugin for ChatGPT [elastic-chatgpt-plugin]
@@ -58,7 +58,7 @@ For the full picture of what the service can and can't do, including its [availa
 - A ChatGPT account that can install plugins. Your workspace admin can restrict which plugins members install.
 - To use the {{mcp-service}}, an {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md). You don't need one to use the plugin's skills, which work with any cluster you can reach through the [Elastic CLI](cli://index.md).
 - To install the plugin in Codex CLI, version 0.147.0 or later. Earlier versions install the plugin's skills but silently omit the {{mcp-service}}, so the agent can't reach your projects.
-- To create a {{serverless-short}} project from ChatGPT, the **Organization owner** role, or the **Admin** [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) scoped to all projects of the type you're creating. A custom role isn't enough on its own: custom roles grant the same {{ecloud}} privileges as **Viewer**.
+- To create a {{serverless-short}} project from ChatGPT or Codex, the **Organization owner** role, or the **Admin** [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) scoped to all projects of the type you're creating. A custom role isn't enough on its own: custom roles grant the same {{ecloud}} privileges as **Viewer**.
 
 :::{note}
 The {{mcp-service}} can't run against a project that has traffic filters attached, including IP filters and [private connectivity](/deploy-manage/security/private-connectivity.md). These projects still appear when the agent lists your projects, marked as restricted, so pick one that isn't marked restricted.
