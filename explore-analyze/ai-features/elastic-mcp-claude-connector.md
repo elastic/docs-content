@@ -47,19 +47,17 @@ For the full picture of what the service can and can't do, refer to [](/explore-
 
 - An {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md).
 - A Claude account on a plan that supports connectors. To check, refer to [Get started with connectors](https://claude.com/docs/connectors/getting-started) in the Claude documentation.
+- On Claude Team and Enterprise plans, an organization Owner must enable the connector for the organization before members can connect to it. Your organization might also restrict which connectors members can add.
 - To create a {{serverless-short}} project from Claude, the **Organization owner** role, or the **Admin** [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) assigned to all projects of the relevant type. Custom roles grant only `Viewer` {{ecloud}} privileges, so they can't create projects.
 
 :::{note}
-The {{mcp-service}} can't reach the {{es}} or {{kib}} APIs of a project that has traffic filters attached, whether they're [IP filters](/deploy-manage/security/ip-filtering-cloud.md) or [private connectivity](/deploy-manage/security/private-connectivity.md).
+The {{mcp-service}} can't reach a project that uses [private connectivity](/deploy-manage/security/private-connectivity.md).
 `list_projects` marks these projects as restricted, and calls to their data refuse with `project_restricted`.
 Claude can still manage such a project, because {{ecloud}} calls take a different route.
 
 The service also doesn't cover {{ech}} deployments or self-managed clusters.
 To connect Claude to one of those, use the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md) with an [API key](/explore-analyze/ai-features/agent-builder/mcp-server-api-keys.md).
 :::
-
-On Claude Team and Enterprise plans, an organization Owner must enable the connector for the organization before members can connect to it.
-Your organization might also restrict which connectors members can add.
 
 ## Add the connector [elastic-mcp-claude-connector-setup]
 
@@ -74,8 +72,9 @@ Open [Claude plugins](https://claude.ai/plugins/), search for **Elastic**, and t
 You can also reach it from Claude's settings: go to **Settings** → **Connectors**, and then search for **Elastic**.
 
 :::{note}
-Searching for **Elastic** also returns the [Elastic plugin for Claude](agent-plugins/claude-plugin.md), which is a different thing.
+Searching for **Elastic** also returns the [Elastic plugin for Claude](/explore-analyze/ai-features/agent-plugins/claude-plugin.md), which is a different thing.
 The plugin gives Claude agent skills and access to Elastic documentation, but doesn't connect it to your data.
+% The host below is the source label Claude shows in its UI, not the MCP endpoint, so it isn't the mcp-service-mcp-url substitution. Recheck it when the service URL is confirmed.
 Select the entry named **Elastic MCP**, which shows `mcp.elastic.co` as its source.
 :::
 :::::
@@ -169,4 +168,4 @@ To learn more, refer to [Manage or disconnect a connector](https://claude.com/do
 - [](/explore-analyze/ai-features/elastic-mcp-service.md)
 - [](/explore-analyze/ai-features/connect-elastic-mcp-service.md)
 - [](/explore-analyze/ai-features/claude-connector.md)
-- [](agent-plugins/claude-plugin.md)
+- [](/explore-analyze/ai-features/agent-plugins/claude-plugin.md)
