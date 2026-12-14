@@ -53,6 +53,7 @@ For the full picture of what the service can and can't do, including its [availa
 
 - An {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md).
 - A ChatGPT account that can install plugins. Your workspace admin can restrict which plugins members install.
+- To install the plugin in Codex CLI, version 0.147.0 or later. Earlier versions install the plugin's skills but silently omit the {{mcp-service}}, so the agent can't reach your projects.
 - To create a {{serverless-short}} project from ChatGPT, the `admin` [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) or an equivalent custom role.
 
 :::{note}
@@ -61,7 +62,7 @@ The {{mcp-service}} can't reach a project that uses [private connectivity](/depl
 
 ## Install the plugin
 
-Plugins are available in ChatGPT on the web, desktop, and mobile, and in Codex in the ChatGPT desktop app. ChatGPT and Codex share one plugin directory, so the Elastic plugin is discoverable from any of these surfaces. The IDE extension doesn't support plugins.
+Plugins are available in ChatGPT on the web, desktop, and mobile, and in Codex in the ChatGPT desktop app and Codex CLI. ChatGPT and Codex share one plugin directory, so the Elastic plugin is discoverable from any of these surfaces. The Codex IDE extension doesn't support plugins.
 
 ::::::{stepper}
 
@@ -127,10 +128,11 @@ To connect ChatGPT to a single project's [{{agent-builder}} tools](/explore-anal
 
 ## Manage or revoke the connection
 
-To stop ChatGPT from reaching your projects, uninstall the plugin in ChatGPT, or revoke the authorization in {{ecloud}}.
-Revoking in {{ecloud}} takes effect for every host that used the same authorization.
+To stop ChatGPT from reaching your projects, uninstall the plugin in ChatGPT, or disconnect the {{mcp-service}} in the plugin's settings.
 
-To learn more, refer to [](/deploy-manage/app-connections/manage-app-connections.md).
+:::{note}
+The {{mcp-service}} doesn't use a {{kib}} OAuth client, so its authorization doesn't appear on the [Application connections](/deploy-manage/app-connections/manage-app-connections.md) page in the {{ecloud}} Console. That page manages the per-project OAuth clients used by the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md).
+:::
 
 ## Next steps
 
