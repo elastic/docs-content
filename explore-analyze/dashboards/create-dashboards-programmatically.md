@@ -57,7 +57,7 @@ Panel types without a defined schema, such as Maps, aren't supported yet and ret
 
 ### Check warnings before you update a dashboard [dashboards-api-warnings]
 
-A `GET` response doesn't always contain the whole dashboard. It leaves out panels that the API can't return, such as Maps and other panel types without a defined schema. It also leaves out any dashboard setting that fails validation, such as the time range, or resets the setting to its default, as it does for the tags. The `warnings` field of the response lists each panel and setting that the response left out or reset.
+A `GET` response doesn't always contain the whole dashboard. It leaves out panels that the API can't return, such as Maps and other panel types without a defined schema. It also leaves out dashboard settings that fail validation, such as the time range, or resets them to their default values, such as the tags. The `warnings` field of the response lists each panel and setting that the response left out or reset.
 
 Because `PUT` replaces the whole dashboard, sending a `GET` response back removes those panels and settings from the dashboard, or overwrites the settings with their default values. Before you send a response back, check its `warnings` field:
 
