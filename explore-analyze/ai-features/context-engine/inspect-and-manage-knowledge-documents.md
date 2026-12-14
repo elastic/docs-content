@@ -38,7 +38,7 @@ Requirements depend on what you want to do:
     - Permission to edit and run workflows.
     - {{es}} write access to the backing index. If an operation creates the backing index, you also need permission to create it.
 
-You can inspect knowledge documents in a [managed AI index](concepts.md#managed-ai-indices), but you cannot manage them directly. The Elastic feature that provides the AI index controls their lifecycle.
+You can inspect knowledge documents in a [managed AI index](concepts.md#managed-ai-indices), such as the one {{agent-builder}} provides, but you should not change them. Elastic writes the knowledge documents in a managed AI index.
 
 ## Inspect a knowledge document in {{kib}}
 
