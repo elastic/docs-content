@@ -12,7 +12,7 @@ This document aims to provide a set of design guidelines for drawing up HTTP API
 
 While it is also desirable and beneficial to align existing APIs with these design principles, this is very much recognised as a complex secondary concern, which can only happen gradually over a longer period of time.
 
-All guidelines are just that: guidelines. These should not be read as hard rules, but as a set of best practices distilled from our collective experience. As such, deviation from these guidelines is acceptable, but must be accompanied by a solid reasoning for that deviation.
+These guidelines are not hard rules. They are a set of best practices distilled from our collective experience. As such, deviation from these guidelines is acceptable, but must be accompanied by a solid reasoning for that deviation.
 
 * [Naming](naming.md)
 * [Data modelling](data-modelling.md)

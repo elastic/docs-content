@@ -50,11 +50,11 @@ Ordering of keys in JSON objects should be consistent when serialized into a res
 
 ## JSON objects and query parameters must not have duplicate keys
 
-JSON objects and query string parameters must not use duplicate keys. The behaviour of most JSON libraries and language modules is undefined in this regard, and therefore unexpected consequences are likely to occur if duplicate keys are passed.
+JSON objects and query string parameters must not use duplicate keys. The behavior of most JSON libraries and language modules is undefined in this regard, and therefore unexpected consequences are likely to occur if duplicate keys are passed.
 
 ## Avoid null and empty string to mark a value as missing
 
-Nulls are sometimes used to mark a value as "missing" or "not available". Instead of returning `null` as a value in JSON prefer to omit the field in the response. Empty strings (`""`) should similarly not be used to denote a missing string value as they can be confused for an explicit value of the empty string. It is fine to accept `null` in the request if they have special semantics such as unsetting a value. Otherwise fields that would have null or empty string values should also be omitted in the request.
+Nulls are sometimes used to mark a value as "missing" or "not available." Instead of returning `null` as a value in JSON prefer to omit the field in the response. Empty strings (`""`) should similarly not be used to denote a missing string value as they can be confused for an explicit value of the empty string. It is fine to accept `null` in the request if they have special semantics such as unsetting a value. Otherwise fields that would have null or empty string values should also be omitted in the request.
 
 - DON'T:
   ```yaml
@@ -99,7 +99,7 @@ In all integer cases, JSON numbers and equivalent JSON strings should only ever 
 
 If the API specification defines a field as having a type of float32 or float64 then corresponding values may be passed as either JSON numbers or JSON strings. All such values should be written with a decimal point and fractional component, even if that fractional component is ".0". If a field is likely to need to pass special values, consider always encoding the values as strings, for simpler client-side processing.
 
-To ensure maximum portability, all special values must be passed as JSON strings and must be encoded precisely according to the table below, including casing.
+To ensure maximum portability, all special values must be passed as JSON strings and must be encoded precisely according to the following table, including casing.
 
 | JSON output   | Description       |
 |---------------|-------------------|
@@ -126,7 +126,7 @@ An example of mixed static and dynamic keys can be seen in the `indices.field_us
 }
 ```
 
-The key `"my-index"` is user-defined wheras `"_shards"` is static. This API would be easier to model by keeping all dynamic keys in their own object:
+The key `"my-index"` is user-defined whereas `"_shards"` is static. This API would be easier to model by keeping all dynamic keys in their own object:
 
 ```yaml
 {
@@ -177,7 +177,7 @@ The second is using **external tagging** where the inner object is wrapped with 
 }
 ```
 
-Internal tagging is a common way to identify variants and should usually be preferred. However, it may have performance implications when used to deserialize large objects in strongly-typed languages. In that case, external tagging should be considered instead, as it removes the requirement to buffer key-value pairs until the internal variant property is found. Using external tagging also improves traversability of the API (ie auto-complete) as properties can be anticipated without waiting for the discriminant property.
+Internal tagging is a common way to identify variants and should usually be preferred. However, it may have performance implications when used to deserialize large objects in strongly-typed languages. In that case, external tagging should be considered instead, as it removes the requirement to buffer key-value pairs until the internal variant property is found. Using external tagging also improves discoverability of the API (for example, auto-complete) as properties can be anticipated without waiting for the discriminant property.
 
 ## Model enumerations in a portable way
 
@@ -209,7 +209,7 @@ enum DynamicMapping {simple, strict, runtime, disabled}
 
 ## Units
 
-Below is the complete set of units that are accepted by Elasticsearch along with their canonicalized suffix or abbreviation. Note that these units are case-sensitive as there can be collisions within a category (e.g. minute versus month)
+Below is the complete set of units that are accepted by Elasticsearch along with their canonicalized suffix or abbreviation. Note that these units are case-sensitive as there can be collisions within a category (for example, minute versus month)
 
 | Category  | Unit                    | Suffix(es) / Abbreviation |
 |-----------|-------------------------|---------------------------|
@@ -229,18 +229,18 @@ Below is the complete set of units that are accepted by Elasticsearch along with
 | Distance  | Inch                    | in, inches                |
 | Distance  | Foot                    | ft, feet                  |
 | Distance  | Mile                    | mi, miles                 |
-| Distance  | Nautical Mile           | nmi, nautical_miles       |
+| Distance  | Nautical Mile           | `nmi`, nautical_miles     |
 | Byte size | Byte                    | b, bytes                  |
-| Byte size | Kilobyte ("kibibyte") ² | kb                        |
-| Byte size | Metabyte ("mibibyte") ² | mb                        |
-| Byte size | Gigabyte ("gibibyte") ² | gb                        |
-| Byte size | Terabyte ("tebibyte") ² | tb                        |
-| Byte size | Petabyte ("pebibyte") ² | pb                        |
+| Byte size | Kilobyte (`kibibyte`) ² | kb                        |
+| Byte size | Megabyte (`mebibyte`) ² | mb                        |
+| Byte size | Gigabyte (`gibibyte`) ² | gb                        |
+| Byte size | Terabyte (`tebibyte`) ² | tb                        |
+| Byte size | Petabyte (`pebibyte`) ² | `pb`                      |
 
 ¹ "millis" and "nanos" are used already in the API as a suffix for field names to either represent a datetime value in terms of "units since the epoch" or a duration of time.
 For example: `{"start_date_in_millis": 1652296510000}` or `{"duration_in_millis": 10}`
 
-² Note that Elasticsearch uses suffixes like "kb" (Kilobytes) instead of "kib" (Kibibytes) despite scaling bytes values by factors of 1,024 instead of 1,000. Also note that the suffixes for these units in prose use an uppercase "B" to represent bytes (ie kB, not kb) as lowercase "b" means bits instead of bytes.
+² Note that Elasticsearch uses suffixes like "kb" (Kilobytes) instead of "kib" (`kibibytes`) despite scaling bytes values by factors of 1,024 instead of 1,000. Also note that the suffixes for these units in prose use an uppercase "B" to represent bytes (that is, kB and not kb) as lowercase "b" means bits instead of bytes.
 
 For the following measures consider using the default unit in order to be consistent with other areas in the API:
 

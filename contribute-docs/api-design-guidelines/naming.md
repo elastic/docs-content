@@ -60,7 +60,7 @@ Leading and trailing underscores and casing shouldn't be taken into account when
 
 Some programming languages place special meaning on underscore prefixes and suffixes. Casing rules and conventions are not flexible across languages in general. Prefer instead to use completely separate names and terms for distinct cases.
 
-See the below example with a JSON object with two properties `nodes` and `_nodes`:
+See the following example with a JSON object with two properties `nodes` and `_nodes`:
 
 ```yaml
 {
@@ -139,7 +139,7 @@ The following parameters are conventionally used for pagination:
 
 Every endpoint must have a request path that uniquely identifies the endpoint from other endpoints. A request path is made up of zero or more path segments delimited by a forward slash character (`/`). Path segments will either be a set value (like `_search`) or will be a dynamic segment which are referred to as "path parameters" where a value can be supplied to target specific resources on the server.
 
-If the endpoint belongs to a namespace (e.g. `async_search.submit` belongs to the `async_search` namespace) then the endpoint must have it's first path segment be the namespace prefixed with an underscore:
+If the endpoint belongs to a namespace (for example, `async_search.submit` belongs to the `async_search` namespace) then the endpoint must have its first path segment be the namespace prefixed with an underscore:
 
 - `async_search` namespace → `/_async_search/` path prefix
 

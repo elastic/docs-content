@@ -37,7 +37,7 @@ Use instead an alternative method which does support a request body such as POST
 
 The table shows which properties apply to which HTTP methods:
 
-| Method    | Safe | Idempotent | Cacheable | Request body allowed | Response body allowed |
+| Method    | Safe | Idempotent | `Cacheable` | Request body allowed | Response body allowed |
 |-----------|------|------------|-----------|----------------------|-----------------------|
 | `GET`     | Y    | Y          | Y         | N                    | Y                     |
 | `HEAD`    | Y    | Y          | Y         | N                    | N                     |
@@ -47,8 +47,8 @@ The table shows which properties apply to which HTTP methods:
 | `PATCH`   | N    | Y/N²       | N         | Y                    | Y                     |
 | `OPTIONS` | Y    | Y          | N         | N                    | N³                    |
 
-- ¹ A POST response is not HTTP cacheable by peers unless explicit freshness information is included. The server-side implementation may still make use of caching.
-- ² PATCH is not idemptotent as defined in RFC 2616, but a note on idempotent use of PATCH can be found in RFC 5789
+- ¹ A peer cache does not store a POST response unless explicit freshness information is included. The server-side implementation may still make use of caching.
+- ² PATCH is not idempotent as defined in RFC 2616, but a note on idempotent use of PATCH can be found in RFC 5789
 - ³ RFC 7231 does not strictly disallow a response body for OPTIONS, but does not define its purpose either. A Content-Length header must be included in the response, however.
 
 ## Use appropriate HTTP methods and status codes
@@ -63,7 +63,7 @@ When designing an endpoint, consider which style of interaction is most appropri
 
 Under REST each endpoint is treated as a remote resource or collection of resources and HTTP methods are employed similarly to CRUD operations.
 
-Many REST GET endpoints support fetching models using a single identifier, a comma-separated list of identifiers, and sometimes identififer patterns including wildcards. In order to avoid running into problems with maximum response sizes, consider adding support for fetching results over multiple requests using pagination (`size`/`from`) or a cursor (`scroll`, `search_after`).
+Many REST GET endpoints support fetching models using a single identifier, a comma-separated list of identifiers, and sometimes identifier patterns including wildcards. To avoid running into problems with maximum response sizes, consider adding support for fetching results over multiple requests using pagination (`size`/`from`) or a cursor (`scroll`, `search_after`).
 
 | Behavior                    | Method | Status Codes                                                  |
 |-----------------------------|--------|---------------------------------------------------------------|
@@ -75,7 +75,7 @@ Many REST GET endpoints support fetching models using a single identifier, a com
 
 ### Blocking Remote Procedure Call (Blocking RPC)
 
-Blocking RPC is a style which treats the endpoint as a foreground data processor. Inputs are provided and proceeded and outputs are returned directly in the HTTP response. While the response may begin streaming back bto the client before processing has been completed it is expected that completion have occurred by the time the response hnas been fully transmitted.
+Blocking RPC is a style which treats the endpoint as a foreground data processor. Inputs are provided and processed and outputs are returned directly in the HTTP response. While the response may begin streaming back to the client before processing has been completed it is expected that completion have occurred by the time the response has been fully transmitted.
 
 Given the wide variety of functionality that an RPC endpoint may undertake, there is no clear way to map status codes meaningfully. Therefore, only a small selection of status codes should be used with other detailed summary information (for success or failure) included within the error response body.
 
@@ -85,7 +85,7 @@ Given the wide variety of functionality that an RPC endpoint may undertake, ther
 
 ### Async Remote Procedure Call (Async RPC)
 
-Async RPC is a style which treatts the endpoint as a background data processor. Inputs are provided and processed is passed to a background task with only the acknowledgement of acceptance or rejection returned in the HTTP response. Following up on the background task and obtaining results from that task will require further exchanges between client and server. The exact nature of these exchanges is not defined here.
+Async RPC is a style which treats the endpoint as a background data processor. Inputs are provided and processed is passed to a background task with only the acknowledgment of acceptance or rejection returned in the HTTP response. Following up on the background task and obtaining results from that task will require further exchanges between client and server. The exact nature of these exchanges is not defined here.
 
 Given the wide variety of functionality that an RPC endpoint may potentially undertake there is no clear way to map status codes meaningfully. Therefore, only a small selection of status codes should be used, with other detailed summary information for success or failure included within the response body.
 
@@ -99,7 +99,7 @@ Given the wide variety of functionality that an RPC endpoint may potentially und
 
 There should be only a single canonical way to pass each request parameter. Allowing the same parameter to be supplied in the path, the query string, and the body adds complexity and ambiguity to the API definition wherein custom rules must be defined for resolving conflicts.
 
-It's best to use the body for large or high cardinality variable-length request components, such as lists of fields, query definitions, etc. Servers often place a limit on the URI length, which can prevent users from passing this data through a path or query string. Some examples of values that should be sent in the request bodies are given below:
+It's best to use the body for large or high cardinality variable-length request components, such as lists of fields, query definitions, and so on. Servers often place a limit on the URI length, which can prevent users from passing this data through a path or query string. Some examples of values that should be sent in the request bodies are given below:
 
 - Large values (Scroll ID, Point in Time ID)
 - Large objects (Query DSL, aggregations, machine learning models)
@@ -117,7 +117,7 @@ The generic form of a language client function is:
 
 The `name` of the function is typically restricted to alphanumeric characters and underscores. Naming is discussed in detail elsewhere in the guidelines.
 
-Functions also only allow a single return / response type which is the "nominal successful response". Error responses can vary based on status code but at a minimum should match the following structure:
+Functions also only allow a single return / response type which is the "nominal successful response." Error responses can vary based on status code but at a minimum should match the following structure:
 
 ```yaml
 {
@@ -128,10 +128,10 @@ Functions also only allow a single return / response type which is the "nominal 
 }
 ```
 
-### Single vs. Multiple endpoints
+### Single versus multiple endpoints
 
 While dynamically-typed languages can support typing variation and union types with relative ease, doing so is much more complex for statically-typed languages, such as Java, and often leads to a poor developer experience.
 
 On this basis, if an endpoint can return multiple 2xx (success) responses, then all corresponding payloads **must be structurally compatible**. In other words, it should be possible to comfortably store the body of any possible 2xx response within the same data structure. If this is not feasible, then multiple endpoints should be considered instead.
 
-Consequently, if it is desired that an operation can be carried out both synchronously and asynchronously, then each of these methods should be implemented as separate endpoints, since function signatures for these two approaches will necessarily be quite different.
+Consequently, if it is desired that an operation can be carried out both synchronously and asynchronously, then each of these methods should be implemented as separate endpoints, since function signatures for these two approaches will necessarily differ.
