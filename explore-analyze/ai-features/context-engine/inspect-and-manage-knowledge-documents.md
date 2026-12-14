@@ -3,7 +3,7 @@ navigation_title: "Manage knowledge documents"
 description: Find and inspect knowledge documents, edit, delete, or restore them in Kibana, and manage them through Context Engine workflow steps.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
