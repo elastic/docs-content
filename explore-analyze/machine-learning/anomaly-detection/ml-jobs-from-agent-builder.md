@@ -2,7 +2,10 @@
 navigation_title: Anomaly detection jobs with AI
 description: Create anomaly detection jobs with an AI agent in Elastic Agent Builder. It tests a setup on historical data, then creates real-time jobs after you approve.
 applies_to:
-  serverless: experimental
+  serverless:
+    elasticsearch: experimental
+    observability: experimental
+    security: experimental
   stack: experimental 9.6
 type: how-to
 products:

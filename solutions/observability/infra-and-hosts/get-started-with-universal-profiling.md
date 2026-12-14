@@ -174,26 +174,25 @@ To install the Universal Profiling Agent using the {{agent}} and the Universal P
 
 5. Click **Save and continue**.
 
-#### Deploy {{agent}} using `Kubernetes` with the Universal Profiling Agent integration
+#### Deploy {{agent}} using `Kubernetes` with the Universal Profiling Agent integration [deploy-agent-using-kubernetes-with-the-universal-profiling-agent-integration]
 
 To deploy {{agent}} with the Universal Profiling Agent integration using Kubernetes,
 make sure that the following options are set in the manifest.
 
-```console
+```yaml
 hostPID: true
 securityContext:
   readOnlyRootFilesystem: true
   privileged: true
   runAsUser: 0
   runAsGroup: 0
-  capabilities:
-    add:
-      - SYS_ADMIN
 ```
+
+A [privileged container](https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/#privileged-containers) has all Linux capabilities, including `CAP_SYS_ADMIN`, so you don't need to add capabilities separately.
 
 ## Install the Universal Profiling Agent in standalone mode [profiling-install-agent-standalone]
 
-The Universal Profiling Agent profiles your fleet. You need to install and configure it on every machine that you want to profile. The Universal Profiling Agent needs  `root` / `CAP_SYS_ADMIN` privileges to run.
+The Universal Profiling Agent profiles your fleet. You need to install and configure it on every machine that you want to profile. The Universal Profiling Agent needs `root` / `CAP_SYS_ADMIN` privileges to run.
 
 After clicking **Set up Universal Profiling** in the previous step, you’ll see the instructions for installing the Universal Profiling Agent. You can also find these instructions by clicking the **Add data** button in the top-right corner of the page.
 

@@ -24,7 +24,7 @@ version and deployment type differences in your docs:
 * **Paragraphs**: Call out a single sentence or short passage that's version- or deployment-specific when the rest of the surrounding content isn't.
 * **Lists**: Identify features in a list of features that are exclusive to a specific context, or that were introduced in a specific version or comparing differing requirements, limits, and other simple, mirrored facts.
 * **Definition lists**: Identify settings or options that are exclusive to a specific context, or that were introduced in a specific version.
-* **Tabs**: Provide two sets of procedures when one or more steps in a process differs between contexts. For differences per version or deployment type, you should use [`applies-switch`](https://elastic.github.io/docs-builder/syntax/applies-switch/) instead of a generic [`tab-set`](https://elastic.github.io/docs-builder/syntax/tabs/).
+* **Tabs**: Provide two sets of procedures when one or more steps in a process differs between contexts. For differences per version or deployment type, you should use [`applies-switch`](https://elastic.github.io/docs-builder/syntax/applies-switch/) instead of a generic [`tab-set`](https://elastic.github.io/docs-builder/syntax/tabs/). Write alternative tabs newest first. Refer to [Newest-first alternatives](/contribute-docs/how-to/cumulative-docs/guidelines.md#order-alternatives).
 * **Admonitions**: Draw attention to happy differences and basic clarifications.
 * **Sibling pages**: When the information is too complex to be addressed with only the other content patterns.
 
