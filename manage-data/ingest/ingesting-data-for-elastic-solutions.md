@@ -42,7 +42,7 @@ To use [Elastic Agent](/reference/fleet/index.md) and [Elastic integrations](htt
     * [{{es}} document APIs]({{es-apis}}group/endpoint-document)
     * [{{es}} language clients](/reference/elasticsearch-clients/index.md)
     * [Elastic web crawler](https://www.elastic.co/web-crawler)
-    * [Elastic connectors](elasticsearch://reference/search-connectors/index.md)
+    * [Content crawlers](elasticsearch://reference/search-connectors/index.md)
 
 
 
@@ -102,5 +102,5 @@ Bring your ideas and use {{es}} and the {{stack}} to store, search, and visualiz
     * [{{es}} document APIs]({{es-apis}}group/endpoint-document)
     * [{{es}} language clients](/reference/elasticsearch-clients/index.md)
     * [Elastic web crawler](https://www.elastic.co/web-crawler)
-    * [Elastic connectors](elasticsearch://reference/search-connectors/index.md)
+    * [Content crawlers](elasticsearch://reference/search-connectors/index.md)
 

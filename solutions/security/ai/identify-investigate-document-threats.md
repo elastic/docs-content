@@ -69,7 +69,9 @@ serverless:
   security: ga
 ```
 
-[Cases](/solutions/security/investigate/security-cases.md) centralize relevant details in one place for easy sharing with stakeholders. To add a discovery and its alerts to a case, select **Take action** → **Add to new case** or **Add to existing case** on the discovery. {applies_to}`stack: preview =9.4, ga 9.5+` {applies_to}`serverless: ga` Or, on the **Attacks** view, select **Take actions** → **Add to new case** or **Add to existing case** on the attack.
+[Cases](/solutions/security/investigate/security-cases.md) centralize relevant details in one place for easy sharing with stakeholders. To add a discovery and its alerts to a case, select **Take action** → **Add to case** (or, depending on your version, **Add to new case** or **Add to existing case**) on the discovery.
+
+{applies_to}`stack: preview =9.4, ga 9.5+` {applies_to}`serverless: ga` On the **Attacks** view, select **Take actions** → **Add to case** (or, depending on your version, **Add to new case** or **Add to existing case**) on the attack.
 
 Ask the agent for an incident report, remediation steps, or a summary, then add them to the case.
 
