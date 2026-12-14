@@ -21,8 +21,8 @@ A change is breaking when a client that worked before can fail after the change.
 - Adding a new required property.
 - Making an optional property required.
 - Adding or deleting a security requirement.
-- Changing a default value, in some cases.
-- Changing a behavior that is part of the contract, in some cases.
+- Sometimes, changing a default value.
+- Sometimes, changing a behavior that is part of the contract.
 
 ## Non-breaking changes
 
@@ -45,7 +45,7 @@ An experimental or technical preview API can change faster. Plan a graceful path
 
 ## Help for users during an upgrade
 
-- **Elasticsearch:** a client can opt in per request to the behavior of the previous major version. The client sets the `Accept` and `Content-Type` headers to a value such as `application/vnd.elasticsearch+json;compatible-with=8`. Elasticsearch honors this across one major version. It is a bridge for upgrades, not a long-term strategy.
+- **Elasticsearch:** a client can opt in per request to the behavior of the previous major version. The client sets the `Accept` and `Content-Type` headers to the Elasticsearch media type with a `compatible-with` parameter, for example `compatible-with=8`. Elasticsearch honors this across one major version. It is a bridge for upgrades, not a long-term strategy.
 - **Kibana:** public APIs in Serverless are versioned with a date in the `elastic-api-version` header. The date marks the last breaking change.
 
 ### One versioning mechanism for all products
