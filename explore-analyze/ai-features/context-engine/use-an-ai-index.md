@@ -3,7 +3,7 @@ navigation_title: "Use an AI index"
 description: Learn how to retrieve context from an AI index through the Context Engine APIs, tools, and supported integrations.
 type: overview
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch

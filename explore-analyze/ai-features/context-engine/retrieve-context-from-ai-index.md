@@ -3,7 +3,7 @@ navigation_title: "Retrieve context"
 description: Retrieve knowledge documents from an AI index through the Context Engine APIs or tools.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
