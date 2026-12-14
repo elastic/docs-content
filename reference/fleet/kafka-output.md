@@ -138,7 +138,7 @@ The `kafka` output supports the following settings, grouped by category. Many of
 
     If `sasl.mechanism` is not set, `PLAIN` is used if `username` and `password` are provided. Otherwise, SASL authentication isn't used.
 
-    To authenticate with Kerberos, leave `sasl.mechanism` unset and use the [Kerberos settings](#output-kafka-kerberos-settings).
+    {applies_to}`stack: ga 9.7+` To authenticate with Kerberos, leave `sasl.mechanism` unset and use the [Kerberos settings](#output-kafka-kerberos-settings).
 
 `ssl` $$$kafka-ssl-setting$$$
 :   When sending data to a secured cluster through the `kafka` output, {{agent}} can use SSL/TLS. For a list of available settings, refer to [SSL/TLS](/reference/fleet/elastic-agent-ssl-configuration.md), specifically the settings under [Table 7, Common configuration options](/reference/fleet/elastic-agent-ssl-configuration.md#common-ssl-options) and [Table 8, Client configuration options](/reference/fleet/elastic-agent-ssl-configuration.md#client-ssl-options).
@@ -255,7 +255,7 @@ The following settings apply only to the JWT bearer grant:
 
 ### Kerberos settings [output-kafka-kerberos-settings]
 ```{applies_to}
-stack: beta
+stack: ga 9.7+
 ```
 
 If your Kafka cluster uses Kerberos, {{agent}} can authenticate to it as a Kerberos principal, with either a password or a keytab file. To set this up, add a `kerberos` section to the output. This section holds all the credentials that {{agent}} needs, and {{agent}} selects the matching SASL mechanism (GSSAPI) for you. Leave `sasl.mechanism` and the output's `username` and `password` settings unset.
