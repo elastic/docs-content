@@ -138,7 +138,7 @@ The `kafka` output supports the following settings, grouped by category. Many of
 
     If `sasl.mechanism` is not set, `PLAIN` is used if `username` and `password` are provided. Otherwise, SASL authentication isn't used.
 
-    To authenticate with Kerberos, leave `sasl.mechanism` unset and use the [Kerberos settings](#output-kafka-kerberos-settings).
+    {applies_to}`stack: ga 9.7+` To authenticate with Kerberos, leave `sasl.mechanism` unset and use the [Kerberos settings](#output-kafka-kerberos-settings).
 
     {applies_to}`stack: ga 9.7+` To authenticate with an access token that you get outside of {{agent}}, set `sasl.mechanism` to `OAUTHBEARER` and use the [bearer token settings](#output-kafka-bearer-token-settings).
 
@@ -322,7 +322,7 @@ outputs:
 
 ### Kerberos settings [output-kafka-kerberos-settings]
 ```{applies_to}
-stack: beta
+stack: ga 9.7+
 ```
 
 If your Kafka cluster uses Kerberos, {{agent}} can authenticate to it as a Kerberos principal, with either a password or a keytab file. To set this up, add a `kerberos` section to the output. This section holds all the credentials that {{agent}} needs, and {{agent}} selects the matching SASL mechanism (GSSAPI) for you. Leave `sasl.mechanism` and the output's `username` and `password` settings unset.
