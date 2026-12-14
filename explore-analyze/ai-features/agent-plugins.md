@@ -23,6 +23,7 @@ You install a plugin in the AI tool, not in {{es}}, {{kib}}, or your {{serverles
 
 | Plugin | Install from | Source |
 | --- | --- | --- |
+| [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md) | The ChatGPT **Plugins** tab, or `/plugins` in Codex CLI | [elastic/agent-plugin](https://github.com/elastic/agent-plugin) |
 | [Elastic plugin for Claude](agent-plugins/claude-plugin.md) | Claude **Settings** → **Plugins** → **Discover** | [elastic/claude-plugin](https://github.com/elastic/claude-plugin) |
 | [Elastic plugin for Cursor](agent-plugins/cursor-plugin.md) | Cursor **Customize**, or the [Cursor Marketplace](https://cursor.com/marketplace/elastic) | [elastic/cursor-plugins](https://github.com/elastic/cursor-plugins) |
 
@@ -39,7 +40,10 @@ Agent skills
 Elastic Docs MCP server
 :   A connection to the public [Elastic Docs MCP server](/get-started/machine-readable-docs.md#docs-mcp-server), which lets the agent search and retrieve Elastic documentation during a conversation.
 
-Elastic plugins currently don't include credentials or a connection to your deployment or project.
+{{mcp-service}}
+:   A connection to the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md), which lets the agent work with the {{serverless-full}} projects you can access after you sign in. Only the [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md) currently includes this.
+
+Except for the [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md), Elastic plugins don't include credentials or a connection to your deployment or project.
 To let the agent work with your data, install and configure the [Elastic CLI](cli://index.md). Most skills that act on a cluster or on {{ecloud}} run their operations through it.
 
 ## Plugins compared to installing skills directly

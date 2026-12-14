@@ -296,6 +296,7 @@ toc:
       - file: ai-features/agent-skills.md
       - file: ai-features/agent-plugins.md
         children:
+          - file: ai-features/agent-plugins/chatgpt-plugin.md
           - file: ai-features/agent-plugins/claude-plugin.md
           - file: ai-features/agent-plugins/cursor-plugin.md
       - hidden: ai-features/elastic-mcp-service.md
