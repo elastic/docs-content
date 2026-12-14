@@ -119,7 +119,7 @@ To deploy the model, upload it to {{es}} with Eland, then check that it's ready 
     docker run -it --rm --network host \
         elastic/eland \
         eland_import_hub_model \
-          --url https://ml-test.es.us-west1.gcp.cloud.es.io:443 \ <1>
+          --url https://ml-test.es.us-west1.gcp.cloud.es.io \ <1>
           -u elastic -p <PASSWORD> \ <2>
           --hub-model-id distilbert-base-uncased-finetuned-sst-2-english \ <3>
           --task-type text_classification \ <4>
