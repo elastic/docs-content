@@ -15,7 +15,7 @@ products:
 sub:
   plugin-host: "ChatGPT"
   skill-invocation-prefix: "@"
-  skill-command-example: "@Elastic"
+  skill-command-example: "@elasticsearch-esql"
 ---
 
 # Elastic plugin for ChatGPT [elastic-chatgpt-plugin]
@@ -41,7 +41,7 @@ Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-
 :::{include} _snippets/plugin-skills-use-case.md
 :::
 
-In Codex CLI, run a skill with `/` instead, where skills are namespaced as `elastic:<skill>`, for example `/elastic:elasticsearch-esql`.
+In Codex, mention a skill with `$` instead of `@`, for example `$elasticsearch-esql`.
 
 ### Work with your {{serverless-short}} projects
 
@@ -139,9 +139,13 @@ To connect ChatGPT to a single project's [{{agent-builder}} tools](/explore-anal
 
 ## Manage or revoke the connection
 
-To stop ChatGPT from reaching your projects, disconnect the {{mcp-service}} in ChatGPT.
+Uninstalling the plugin doesn't disconnect the {{mcp-service}}.
+Uninstalling removes the plugin bundle from that ChatGPT or Codex environment, while the connection stays until you disconnect it, so do both.
 
-Uninstalling the plugin doesn't disconnect the {{mcp-service}}. Uninstalling removes the plugin bundle from that ChatGPT or Codex environment, while the connection stays until you disconnect it in ChatGPT, so do both.
+How you disconnect depends on where you installed the plugin:
+
+- In ChatGPT, disconnect the {{mcp-service}} in ChatGPT.
+- In Codex CLI, clear the stored credentials with `codex mcp logout elastic`. Codex CLI authenticates against the service directly and keeps its own tokens, so disconnecting in ChatGPT doesn't clear them.
 
 :::{note}
 The {{mcp-service}} doesn't use a {{kib}} OAuth client, so its authorization doesn't appear on the [Application connections](/deploy-manage/app-connections/manage-app-connections.md) page in the {{ecloud}} Console. That page manages the per-project OAuth clients used by the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md).
@@ -152,5 +156,4 @@ The {{mcp-service}} doesn't use a {{kib}} OAuth client, so its authorization doe
 - [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md): Learn what the service can do after you connect.
 - [AI agent skills for Elastic](../agent-skills.md): Install individual skills without a plugin, or learn about the skills format.
 - [Elastic CLI](cli://index.md): Install and configure the CLI that most skills use to work with your deployment or project.
-- [Connect an MCP host to the {{mcp-service}}](/explore-analyze/ai-features/connect-elastic-mcp-service.md): Connect Codex or another host to the same service without the plugin.
 - [elastic/agent-plugin on GitHub](https://github.com/elastic/agent-plugin): Source code, changelog, and contribution guide.
