@@ -1,5 +1,5 @@
 ---
-navigation_title: Claude connector
+navigation_title: Claude connector for the Elastic MCP Service
 description: "Connect Claude to the Elastic MCP Service so Claude can find your Elastic Cloud Serverless projects and work with them using your own permissions."
 type: overview
 # Lifecycle is unconfirmed. preview is a placeholder until product names preview, beta, or ga.
@@ -16,7 +16,7 @@ products:
 
 # Claude connector for the {{mcp-service}} [elastic-mcp-claude-connector]
 
-The Elastic MCP connector connects Claude on the web and in the desktop app to the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md).
+The **Elastic MCP** connector connects Claude on the web and in the desktop app to the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md).
 After you add it and sign in, Claude can find the {{serverless-full}} projects you have access to and work with them through the service's [tools](/explore-analyze/ai-features/elastic-mcp-service.md#available-tools).
 
 This connector is one way to reach the {{mcp-service}}. To connect an IDE, a CLI, or another MCP host instead, refer to [](/explore-analyze/ai-features/connect-elastic-mcp-service.md).
@@ -43,6 +43,11 @@ For the full picture of what the service can and can't do, refer to [](/explore-
 - An {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md).
 - A Claude account. Connectors are available on the Free, Pro, Max, Team, and Enterprise plans.
 - To create a {{serverless-short}} project from Claude, the `admin` [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) or an equivalent custom role.
+
+:::{note}
+The {{mcp-service}} can't reach a project that uses [private connectivity](/deploy-manage/security/private-connectivity.md), and it doesn't cover {{ech}} deployments or self-managed clusters.
+To connect Claude to one of those, use the [{{serverless-full}} connector for Claude](/explore-analyze/ai-features/claude-connector.md) instead.
+:::
 
 On Claude Team and Enterprise plans, an organization Owner must enable the connector for the organization before members can connect to it.
 Your organization might also restrict which connectors members can add.
