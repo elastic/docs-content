@@ -133,7 +133,7 @@ docker run \
 
 ::::
 
-Add container capabilities based on the monitor types and the user that runs {{agent}}:
+Add container capabilities to the previous `docker run` command based on the monitor types and the user that runs {{agent}}:
 
 * **ICMP monitors**: Add `--cap-add=NET_RAW` to let Heartbeat open ICMP sockets. On Linux, you can instead allow unprivileged ping by setting `net.ipv4.ping_group_range` for the user that runs Heartbeat. If you do not run ICMP monitors, you do not need `NET_RAW`.
 * **Browser and API monitors**: If {{agent}} runs as root, add `--cap-add=SETUID`. Heartbeat uses this capability to start the Node.js process as the user named by `BEAT_SETUID_AS`. If {{agent}} runs as a non-root user, it does not need to change its user ID and does not need `SETUID`.
