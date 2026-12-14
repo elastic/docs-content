@@ -8,7 +8,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-create-a-new-case.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
+    security: ga
 products:
   - id: kibana
   - id: security
@@ -149,6 +151,8 @@ To set auto-extraction in advance for new cases:
 
 ::::
 
+{applies_to}`stack: ga 9.6+` To run a workflow when {{kib}} extracts new observables, use the [`cases.observablesAdded`](/explore-analyze/workflows/triggers/event-driven-triggers.md#cases-observablesadded-trigger) trigger.
+
 ### Find similar cases [cases-similar-cases]
 
 To find other cases that share observables with this one, open the **Similar cases** tab. The **Similar observable values** column shows which values they have in common.
@@ -171,7 +175,7 @@ You can change which columns the table shows and how it sorts the cases. By defa
 stack: beta
 ```
 
-Add Lens visualizations to case descriptions or comments to portray event and alert data through charts and graphs. You can add them from dashboard panels or create visualizations directly in a case. To add a visualization from a dashboard, open a panel's menu, select the action menu {icon}`boxes_horizontal`, then **Add to existing case** or **Add to new case**.
+Add Lens visualizations to case descriptions or comments to portray event and alert data through charts and graphs. You can add them from dashboard panels or create visualizations directly in a case. To add a visualization from a dashboard, open a panel's menu, select the action menu {icon}`boxes_horizontal`, then **Add to case** (or, depending on your version, **Add to new case** or **Add to existing case**).
 
 To create a visualization in a case:
 

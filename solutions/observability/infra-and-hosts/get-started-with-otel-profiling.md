@@ -118,8 +118,6 @@ If you run {{agent}} on {{k8s}} managed by {{fleet}}, follow [Run {{agent}} on {
       elasticsearch:
         endpoint: <ELASTICSEARCH_ENDPOINT>
         api_key: <ELASTICSEARCH_API_KEY>
-        mapping:
-          mode: otel
 
     service:
       pipelines:
@@ -152,8 +150,6 @@ Optionally, you can collect metrics instead of raw profiles. The `profilingmetri
       elasticsearch:
         endpoint: <ELASTICSEARCH_ENDPOINT>
         api_key: <ELASTICSEARCH_API_KEY>
-        mapping:
-          mode: otel
 
     service:
       pipelines:
@@ -203,8 +199,6 @@ To profile every node in a cluster, run the Collector as a DaemonSet. The [OpenT
         elasticsearch:
           endpoint: <ELASTICSEARCH_ENDPOINT>
           api_key: <ELASTICSEARCH_API_KEY>
-          mapping:
-            mode: otel
       service:
         pipelines:
           profiles:

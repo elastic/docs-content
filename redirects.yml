@@ -1,4 +1,9 @@
 redirects:
+  # related to https://github.com/elastic/docs-content/pull/9209
+  'solutions/security/get-started/content-connectors.md': 'solutions/security/get-started/content-crawlers.md'
+  # Context Engine renamed Knowledge Indicators to knowledge documents
+  'explore-analyze/ai-features/context-engine/inspect-and-manage-knowledge-indicators.md': 'explore-analyze/ai-features/context-engine/inspect-and-manage-knowledge-documents.md'
+  'explore-analyze/ai-features/context-engine/evaluate-and-improve-knowledge-indicators.md': 'explore-analyze/ai-features/context-engine/evaluate-and-improve-knowledge-documents.md'
   # related to https://github.com/elastic/docs-content/pull/9392
   'explore-analyze/ai-features/claude-plugin.md': 'explore-analyze/ai-features/agent-plugins/claude-plugin.md'
   # related to https://github.com/elastic/docs-content/pull/9157

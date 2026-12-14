@@ -21,26 +21,6 @@ You can upload files, analyze their fields and metrics, and import their data in
 3. Depending on your version and deployment:
 
     ::::{applies-switch}
-
-    :::{applies-item} stack: ga 9.0.0-9.1.8
-
-    1. Drag a file into the upload area or select **Select or drag and drop a file** to choose a file from your computer.
-
-        You can upload different file formats for analysis with the {{data-viz}}.
-
-        The supported file formats are:
-          * CSV, TSV, NDJSON, log files
-            * Up to 500 MB by default
-          * PDF, TXT, RTF, ODF, Microsoft Office files (up to 60 MB)
-
-        After you upload a file, you can inspect its data and make any necessary changes before importing it.
-
-    2. Select **Import**.
-
-    3. Enter a name for the index where the data will be stored, then select **Import** again to complete the process.
-
-    :::
-
     :::{applies-item} { "serverless": "ga", "stack": "ga 9.2" }
 
     1. Select **New index** or **Existing index**.
@@ -62,7 +42,24 @@ You can upload files, analyze their fields and metrics, and import their data in
        {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` While the import is in progress, select **Cancel** to stop it.
 
     :::
+    :::{applies-item} stack: ga 9.0.0-9.1.8
 
+    1. Drag a file into the upload area or select **Select or drag and drop a file** to choose a file from your computer.
+
+        You can upload different file formats for analysis with the {{data-viz}}.
+
+        The supported file formats are:
+          * CSV, TSV, NDJSON, log files
+            * Up to 500 MB by default
+          * PDF, TXT, RTF, ODF, Microsoft Office files (up to 60 MB)
+
+        After you upload a file, you can inspect its data and make any necessary changes before importing it.
+
+    2. Select **Import**.
+
+    3. Enter a name for the index where the data will be stored, then select **Import** again to complete the process.
+
+    :::
     ::::
 
 After the uploaded data is imported into the specified {{es}} index, you can start exploring it. For more details, refer to [Explore and analyze](/explore-analyze/index.md).
