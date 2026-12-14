@@ -28,20 +28,18 @@ The authorization itself can't be limited to selected projects or to read-only a
 Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-it-works) for the service's access model and limitations.
 
 To stop Claude from changing anything, set the `execute_write` and `execute_destructive` tools to **Blocked** in the connector's tool permissions.
-This restricts Claude, not the authorization, so it doesn't reduce what the connection could do if those tools were allowed again.
+This restricts Claude rather than the authorization, so you can allow those tools again at any time.
 :::
 
 ## Use cases [elastic-mcp-claude-connector-use-cases]
 
-Because the connector exposes the {{mcp-service}}, you can ask Claude to work across {{ecloud}} rather than within a single project.
+You can ask Claude to work across {{ecloud}} rather than within a single project.
 For example:
 
 - List the {{serverless-short}} projects you can access, and summarize what's in them.
 - Create a {{serverless-short}} project, then ingest data into it and query it.
 - Find the {{es}}, {{kib}}, or {{ecloud}} API that does what you're asking for, and run it.
 - Investigate data across several projects in one conversation, without configuring each one.
-
-For the full picture of what the service can and can't do, refer to [](/explore-analyze/ai-features/elastic-mcp-service.md).
 
 ## Requirements [elastic-mcp-claude-connector-requirements]
 
@@ -71,10 +69,9 @@ Open [Claude plugins](https://claude.ai/plugins/), search for **Elastic**, and t
 
 You can also reach it from Claude's settings: go to **Settings** → **Connectors**, and then search for **Elastic**.
 
+% mcp.elastic.co below is the source label Claude shows in its UI, not the MCP endpoint, so it isn't the mcp-service-mcp-url substitution. Recheck it when the service URL is confirmed.
 :::{note}
-Searching for **Elastic** also returns the [Elastic plugin for Claude](/explore-analyze/ai-features/agent-plugins/claude-plugin.md), which is a different thing.
-The plugin gives Claude agent skills and access to Elastic documentation, but doesn't connect it to your data.
-% The host below is the source label Claude shows in its UI, not the MCP endpoint, so it isn't the mcp-service-mcp-url substitution. Recheck it when the service URL is confirmed.
+Searching for **Elastic** also returns the [Elastic plugin for Claude](/explore-analyze/ai-features/agent-plugins/claude-plugin.md), which gives Claude agent skills and documentation access but doesn't connect it to your data.
 Select the entry named **Elastic MCP**, which shows `mcp.elastic.co` as its source.
 :::
 :::::
@@ -140,11 +137,8 @@ Claude can reach your Elastic data through two different MCP servers. **Use the 
 | Tools | Built-in tools that reach the {{es}}, {{kib}}, and {{ecloud}} APIs | [{{agent-builder}} tools](/explore-analyze/ai-features/agent-builder/tools.md), including custom tools you create |
 | Deployments | {{serverless-short}} projects only | {{serverless-short}}, {{ech}}, and self-managed |
 
-Use the {{agent-builder}} MCP server instead when you want [{{agent-builder}} tools](/explore-analyze/ai-features/agent-builder/tools.md), including tools you created, or when you need to reach an {{ech}} deployment or a self-managed cluster.
-How you connect Claude to it depends on the deployment:
-
-- For an {{serverless-full}} project, use the [{{serverless-full}} connector for Claude](/explore-analyze/ai-features/claude-connector.md), which authenticates with an OAuth client.
-- For an {{ech}} deployment or a self-managed cluster, connect to the MCP server with an [API key](/explore-analyze/ai-features/agent-builder/mcp-server-api-keys.md).
+To connect Claude to the {{agent-builder}} MCP server of an {{serverless-full}} project, use the [{{serverless-full}} connector for Claude](/explore-analyze/ai-features/claude-connector.md).
+For an {{ech}} deployment or a self-managed cluster, connect with an [API key](/explore-analyze/ai-features/agent-builder/mcp-server-api-keys.md).
 
 ## Manage or revoke the connection [elastic-mcp-claude-connector-revoke]
 
