@@ -105,15 +105,15 @@ docker build -t elastic/eland . <1>
 
 Now that {{es}} is set up and you have a way to upload models, choose a trained model that fits your data. [Hugging Face](https://huggingface.co/) has a large repository of publicly available trained models. The model you choose depends on your data and what you want to do with it.
 
-In this tutorial, you have a data set of photo comments. To promote a positive atmosphere on your platform, you want the first few comments on each photo to be positive comments. For this task, the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english?text=I+like+you.+I+love+you) model is a good fit.
+In this tutorial, you have a data set of photo comments. To promote a positive atmosphere on your platform, you want the first few comments on each photo to be positive comments.
 
-To deploy the model, upload it to {{es}} with Eland, then check that it's ready to use. The connection details you pass to Eland depend on your deployment:
+The following example uses the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english?text=I+like+you.+I+love+you) model from Hugging Face with the `text_classification` task type to classify each comment as positive or negative.
 
-::::{applies-switch}
+1. Run the command for your deployment to upload the model to {{es}} with Eland. The `--start` option deploys the model after the upload.
 
-:::{applies-item} ess: ga
+    ::::{applies-switch}
 
-1. Upload the model to {{es}} by providing these options to Eland:
+    :::{applies-item} ess: ga
 
     ```sh
     docker run -it --rm --network host \
@@ -121,25 +121,17 @@ To deploy the model, upload it to {{es}} with Eland, then check that it's ready 
         eland_import_hub_model \
           --url https://ml-test.es.us-west1.gcp.cloud.es.io \ <1>
           -u elastic -p <PASSWORD> \ <2>
-          --hub-model-id distilbert-base-uncased-finetuned-sst-2-english \ <3>
-          --task-type text_classification \ <4>
+          --hub-model-id distilbert-base-uncased-finetuned-sst-2-english \
+          --task-type text_classification \
           --start
     ```
 
     1. The {{es}} endpoint. To find it, refer to [Find your {{es}} endpoint](../../../solutions/search/set-up/api-key-and-endpoints.md#find-your-elasticsearch-endpoint).
     2. The deployment username and password that you saved when you [set up your deployment](#nlp-example-cloud-deployment). The username is `elastic`. If you didn't save the password, [reset it](../../../deploy-manage/users-roles/cluster-or-deployment-auth/manage-elastic-user-cloud.md).
-    3. The trained model ID. This comes from Hugging Face. This example uses the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english) model.
-    4. The trained model task type. This is the kind of machine learning task the model is designed to achieve. It's one of: `fill_mask`, `ner`, `text_classification`, `text_embedding`, and `zero_shot_classification`. For this use case, use `text_classification`.
 
-    This script is faster on a local cluster. On {{serverless-full}} and {{ech}}, it can take a few minutes.
+    :::
 
-2. Go to the **Trained Models** page using the [global search field](../../find-and-organize/find-apps-and-objects.md) and wait until the model is fully deployed before you continue.
-
-:::
-
-:::{applies-item} serverless: ga
-
-1. Upload the model with Eland:
+    :::{applies-item} serverless: ga
 
     ```sh
     docker run -it --rm --network host \
@@ -147,26 +139,17 @@ To deploy the model, upload it to {{es}} with Eland, then check that it's ready 
         eland_import_hub_model \
           --url <ELASTICSEARCH_URL> \ <1>
           --es-api-key <API_KEY> \ <2>
-          --hub-model-id distilbert-base-uncased-finetuned-sst-2-english \ <3>
-          --task-type text_classification \ <4>
-          --start <5>
+          --hub-model-id distilbert-base-uncased-finetuned-sst-2-english \
+          --task-type text_classification \
+          --start
     ```
 
     1. The {{es}} endpoint. To find it, refer to [Find your {{es}} endpoint](../../../solutions/search/set-up/api-key-and-endpoints.md#find-your-elasticsearch-endpoint).
     2. An API key, used in place of a username and password. Create one from the **API key** tab of the **Connection details** panel, or from the **API keys** page, which you can open with the [global search field](../../find-and-organize/find-apps-and-objects.md).
-    3. The trained model ID. This comes from Hugging Face. This example uses the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english) model.
-    4. The trained model task type. For this example, use `text_classification`.
-    5. Deploys the model after the upload.
 
-    This script is faster on a local cluster. On {{serverless-full}} and {{ech}}, it can take a few minutes.
+    :::
 
-2. When the script finishes, go to the **Trained Models** page using the [global search field](../../find-and-organize/find-apps-and-objects.md) to verify that the model is ready.
-
-:::
-
-:::{applies-item} self: ga
-
-1. Upload the model to {{es}} by providing these options to Eland:
+    :::{applies-item} self: ga
 
     ```sh
     docker run -it --rm --network host \
@@ -174,23 +157,21 @@ To deploy the model, upload it to {{es}} with Eland, then check that it's ready 
         eland_import_hub_model \
           --url http://localhost:9200 \ <1>
           -u elastic -p <PASSWORD> \ <2>
-          --hub-model-id distilbert-base-uncased-finetuned-sst-2-english \ <3>
-          --task-type text_classification \ <4>
+          --hub-model-id distilbert-base-uncased-finetuned-sst-2-english \
+          --task-type text_classification \
           --start
     ```
 
     1. The {{es}} endpoint.
     2. The password of the `elastic` user. You can find it in the `.env` file of the `elastic-start-local` folder.
-    3. The trained model ID. This comes from Hugging Face. This example uses the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english) model.
-    4. The trained model task type. This is the kind of machine learning task the model is designed to achieve. It's one of: `fill_mask`, `ner`, `text_classification`, `text_embedding`, and `zero_shot_classification`. For this use case, use `text_classification`.
+
+    :::
+
+    ::::
 
     This script is faster on a local cluster. On {{serverless-full}} and {{ech}}, it can take a few minutes.
 
-2. Once your model is deployed, go to the **Trained Models** page using the [global search field](../../find-and-organize/find-apps-and-objects.md) to verify that it's ready.
-
-:::
-
-::::
+2. Go to the **Trained Models** page using the [global search field](../../find-and-organize/find-apps-and-objects.md) and wait until the model is fully deployed before you continue.
 
 ## Create an index and define an ML inference pipeline [nlp-example-create-index-and-define-ml-inference-pipeline]
 
