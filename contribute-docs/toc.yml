@@ -55,4 +55,10 @@ toc:
           - file: kibana-api-docs-quickstart.md
       - file: workflows.md
       - file: help.md
+  - folder: api-design-guidelines
+    children:
+      - file: index.md
+      - file: naming.md
+      - file: data-modelling.md
+      - file: requests-responses.md
   - file: asciidoc-guide.md
