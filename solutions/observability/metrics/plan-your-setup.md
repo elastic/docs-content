@@ -65,6 +65,6 @@ Your deployment type determines the recommended path. Use {{agent}} integrations
 |---|---|---|
 | {{serverless-full}} | Managed OTLP Endpoint | - Managed Prometheus Remote Write endpoint<br>- {{agent}} integrations |
 | {{ech}} | Managed OTLP Endpoint | - Managed Prometheus Remote Write endpoint {applies_to}`stack: ga 9.4+`<br>- {{agent}} integrations |
-| Self-managed {{stack}}, {{ece}}, {{eck}} | {{agent}} configured as an OTel Collector gateway | - {{es}} OTLP/HTTP endpoint {applies_to}`stack: ga 9.2+`<br>- {{es}} Prometheus remote write endpoint {applies_to}`stack: ga 9.5+, preview =9.4`<br>- {{agent}} integrations |
+| Self-managed {{stack}}, {{ece}}, {{eck}} | {{agent}} configured as an OTel Collector gateway | - {{es}} OTLP/HTTP endpoint {applies_to}`stack: preview =9.2, ga 9.3+`<br>- {{es}} Prometheus remote write endpoint {applies_to}`stack: ga 9.5+, preview =9.4`<br>- {{agent}} integrations |
 
 For configuration details for each path, refer to [Ingest metrics](/solutions/observability/metrics/ingest.md).
