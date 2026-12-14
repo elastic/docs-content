@@ -51,7 +51,7 @@ The API supports any panel type that has a defined schema:
 - {applies_to}`stack: ga 9.5` Links
 - {applies_to}`stack: ga 9.5` APM service map
 - {applies_to}`stack: ga 9.5` Machine learning and AIOps panels: single metric viewer, anomaly swim lane, anomaly charts, log rate analysis, change point detection, pattern analysis, and field statistics table
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` [Custom panels](../visualize/custom-panels.md)
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` [Custom panels](../visualize/custom-panels.md) made from an HTML template and an optional {{esql}} query
 - {applies_to}`stack: ga 9.7+` Vega panels
 - {applies_to}`stack: ga 9.7+` Change point charts that you add to a dashboard from Discover
 
