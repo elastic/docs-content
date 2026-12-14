@@ -16,7 +16,8 @@ products:
 # Elastic plugins for AI agents [elastic-agent-plugins]
 
 Elastic publishes official, open-source plugins for AI agent tools.
-A plugin packages Elastic components, such as [agent skills](agent-skills.md) and a connection to the [Elastic Docs MCP server](/get-started/machine-readable-docs.md#docs-mcp-server), so you can add them to your agent in one step from the tool's own plugin marketplace.
+A plugin packages Elastic components, such as [agent skills](agent-skills.md) and a connection to an Elastic MCP server, so you can add them to your agent in one step from the tool's own plugin marketplace.
+Which components a plugin includes depends on the tool, as described in [What a plugin can include](#what-a-plugin-can-include).
 You install a plugin in the AI tool, not in {{es}}, {{kib}}, or your {{serverless-short}} project.
 
 ## Available plugins
