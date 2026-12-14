@@ -56,8 +56,8 @@ For the full picture of what the service can and can't do, including its [availa
 
 ## Requirements
 
-- An {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md).
 - A ChatGPT account that can install plugins. Your workspace admin can restrict which plugins members install.
+- To use the {{mcp-service}}, an {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md). You don't need one to use the plugin's skills, which work with any cluster you can reach through the [Elastic CLI](cli://index.md).
 - To install the plugin in Codex CLI, version 0.147.0 or later. Earlier versions install the plugin's skills but silently omit the {{mcp-service}}, so the agent can't reach your projects.
 - To create a {{serverless-short}} project from ChatGPT, the **Organization owner** role, or the **Admin** [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) scoped to all projects of the type you're creating. A custom role isn't enough on its own: custom roles grant the same {{ecloud}} privileges as **Viewer**.
 
@@ -85,6 +85,8 @@ Search for **Elastic**, open its details, and then select the plus button to ins
 
 :::::{step} Sign in to {{ecloud}}
 Connect the {{mcp-service}} when prompted. Some plugins ask you to authenticate during install, and others wait until the first time you use them.
+
+Skip this step if you only want the plugin's skills. They work without an {{ecloud}} account.
 
 Sign in to {{ecloud}}, review the organization and the access the connection will have, and then select **Authorize**.
 
@@ -145,7 +147,7 @@ Uninstalling removes the plugin bundle from that ChatGPT or Codex environment, w
 How you disconnect depends on where you installed the plugin:
 
 - In ChatGPT, open the Elastic plugin from the **Plugins** tab and disconnect the {{mcp-service}} there. Refer to [Plugins](https://learn.chatgpt.com/docs/plugins#remove-a-plugin) in the ChatGPT documentation.
-- In Codex CLI, clear the stored credentials with `codex mcp logout elastic`. Codex CLI authenticates against the service directly and keeps its own tokens, so disconnecting in ChatGPT doesn't clear them.
+- In Codex CLI, clear the stored credentials with `codex mcp logout elastic`, and do this *before* you uninstall the plugin. Codex CLI authenticates against the service directly and keeps its own tokens, so disconnecting in ChatGPT doesn't clear them. The command looks the server up in your configuration, so it fails once the plugin that defines it is gone.
 
 :::{note}
 The {{mcp-service}} doesn't use a {{kib}} OAuth client, so its authorization doesn't appear on the [Application connections](/deploy-manage/app-connections/manage-app-connections.md) page in the {{ecloud}} Console. That page manages the per-project OAuth clients used by the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md).
