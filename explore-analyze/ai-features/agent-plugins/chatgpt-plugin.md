@@ -100,6 +100,8 @@ In Codex CLI, start a new session before using the plugin's skills or tools.
 
 ::::::
 
+You can also open the [Elastic plugin page in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b19b5adbb048191b4f3b550d0733507) directly and install it from there. You need to be signed in to ChatGPT.
+
 For more about installing and managing plugins, refer to [Plugins](https://learn.chatgpt.com/docs/plugins) in the ChatGPT documentation.
 
 ## Check that the plugin works
