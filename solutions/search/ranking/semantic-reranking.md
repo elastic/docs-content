@@ -145,11 +145,12 @@ Use the {{esql}} [`RERANK` command](elasticsearch://reference/query-languages/es
 
 ::::{dropdown} Example: ES|QL-based semantic reranking
 ```esql
-FROM books
+FROM books METADATA _score
 | WHERE title : "search query"
 | SORT _score DESC
 | LIMIT 100
 | RERANK "search query" ON title
+| SORT _score DESC
 ```
 ::::
 
