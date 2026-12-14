@@ -1,7 +1,7 @@
 ---
 navigation_title: Claude connector
 description: "Connect Claude to the Elastic MCP Service so Claude can find your Elastic Cloud Serverless projects and work with them using your own permissions."
-type: how-to
+type: overview
 # Lifecycle is unconfirmed. preview is a placeholder until product names preview, beta, or ga.
 applies_to:
   stack: unavailable
@@ -120,6 +120,12 @@ To stop Claude from reaching your projects, remove the connector in Claude, or r
 Revoking in {{ecloud}} takes effect for every host that used the same authorization.
 
 To learn more, refer to [](/deploy-manage/app-connections/manage-app-connections.md).
+
+## Next steps [elastic-mcp-claude-connector-next-steps]
+
+- Learn what the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) can do after you connect, including the full list of [available tools](/explore-analyze/ai-features/elastic-mcp-service.md#available-tools).
+- If you don't have a project yet, ask Claude to create one, or [create an {{serverless-full}} project](/deploy-manage/deploy/elastic-cloud/create-serverless-project.md) in the console.
+- [Connect another MCP host](/explore-analyze/ai-features/connect-elastic-mcp-service.md), such as an IDE or a CLI, to the same service.
 
 ## Related pages [elastic-mcp-claude-connector-related]
 
