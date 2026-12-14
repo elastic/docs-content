@@ -179,4 +179,4 @@ The following mechanisms and configuration options can help you design an increm
 
 Refer to the [reindex API]({{es-apis}}operation/operation-reindex) for configuration details. Test retries, updates, and deletes relevant to your workload before relying on incremental transfer.
 
-Return to [Prepare and test the destination](migrate-to-serverless-prepare.md#migrate-to-serverless-data) or [Complete the migration and switch to production](migrate-to-serverless-production.md#migrate-to-serverless-final-transfer).
+Return to [Prepare the destination](migrate-to-serverless-prepare.md#migrate-to-serverless-data) or [Complete the migration and switch to production](migrate-to-serverless-production.md#migrate-to-serverless-final-transfer).

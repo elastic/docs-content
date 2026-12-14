@@ -40,9 +40,9 @@ Classify each workload by its primary purpose, not by an individual feature or a
 
 Identify the data, configuration, integrations, applications, and external dependencies you rely on. Record each resource's name or ID, owner, and dependencies.
 
-Focus on user-created resources and customizations, including direct changes to Elastic-managed assets. The destination integrations and components recreate the resources they provide, so you can generally omit those managed, system, or internal assets from your inventory and transfer.
+Focus on resources you created or customized, including direct changes to Elastic-managed assets. You can generally leave out system and internal assets, along with unmodified assets that Elastic or your integrations provide in the new project. For example, when you install an integration in the new project, it installs its managed templates and ingest pipelines.
 
-Use the checklists that apply to your environment and add any other resources you rely on. For help with specific assets, including managed assets that need special handling, refer to [Prepare and test the destination](migrate-to-serverless-prepare.md). Look for **Identify** instructions to find source resources and retrieve their configuration.
+Use the checklists that apply to your environment and add any other resources you rely on. For help with specific assets, including managed assets that need special handling, refer to [Prepare the destination](migrate-to-serverless-prepare.md). Look for **Identify** instructions to find source resources and retrieve their configuration.
 
 % TODO: Add migration guidance in Prepare for transforms, Watcher, SLOs, Synthetics monitors, reporting schedules, Streams, Attack Discovery, and Endpoint artifacts.
 
@@ -54,7 +54,7 @@ Use the checklists that apply to your environment and add any other resources yo
 
 Record which applications or jobs write to each index or data stream, how often they write, and whether they only add documents or also update or delete existing ones.
 
-Identify stable historical indices and backing indices that no longer receive new documents, updates, or deletes. Use these patterns to plan your data transfer: determine what you can copy during preparation and what needs a final copy or an incremental transfer.
+Identify stable historical indices and backing indices that no longer receive new documents, updates, or deletes. Decide which data you need in the new project based on your workloads and retention requirements. For the data you plan to transfer, use these write patterns to determine what you can copy during preparation and what needs a final copy or an incremental transfer.
 :::
 
 :::{dropdown} Data structures and processing
@@ -62,8 +62,8 @@ Identify stable historical indices and backing indices that no longer receive ne
 Related procedures: [Prepare data structures and processing](migrate-to-serverless-prepare.md#migrate-to-serverless-set-up).
 
 - [ ] Stored scripts and search templates.
-- [ ] API-managed synonym sets.
-- [ ] {applies_to}`serverless: unavailable` File-based or index-time synonyms. Convert to API-managed search-time synonym sets or adapt the analyzers.
+- [ ] API-managed synonym sets and inline synonym rules.
+- [ ] {applies_to}`serverless: unavailable` File-based synonym rules. See [migration options in Prepare](migrate-to-serverless-prepare.md#migrate-to-serverless-synonyms).
 - [ ] Enrich policies and reference data.
 - [ ] Custom ingest pipelines and `@custom` extensions, including referenced scripts, enrich policies, and inference endpoints.
 - [ ] Custom component templates, including integration `@custom` components.
@@ -173,6 +173,11 @@ Review the inventory with the people who configure and use these resources. Reco
 ## Check compatibility [migrate-to-serverless-compatibility]
 
 Use [Compare {{ech}} and {{serverless-short}}](differences-from-other-elasticsearch-offerings.md) to check whether your required features and capabilities are available in the destination project. Identify dependencies that need an alternative and any blockers to the migration. The [destination preparation guidance](migrate-to-serverless-prepare.md) explains how to adapt individual resources.
+
+% TODO: Consider explaining here which source versions this guide covers and how the source version affects migration.
+% Aim to help readers find a migration path regardless of their source version. Document version-specific API limits and verified alternatives, such as manual recreation.
+% When viable, recommend upgrading the source deployment to the latest 9.x release for the best compatibility with the API-based export and import procedures in this guide.
+% For migrations from Elastic Stack 8.x, call out features that are unavailable in Serverless and link to migration guidance where it exists. For example, see [Migrating to 9.x from Enterprise Search 8.x](https://www.elastic.co/guide/en/enterprise-search/current/upgrading-to-9-x.html) for App Search and Workplace Search.
 
 If the source version limits your options for exporting or importing configuration, consider [upgrading the source deployment](/deploy-manage/upgrade.md).
 

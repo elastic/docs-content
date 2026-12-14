@@ -1,5 +1,5 @@
 ---
-navigation_title: Prepare and test the destination
+navigation_title: Prepare the destination
 description: Migrate and adapt your assets, transfer historical data, and test the Serverless destination before production.
 applies_to:
   serverless: ga
@@ -8,7 +8,7 @@ products:
 type: how-to
 ---
 
-# Prepare and test the destination [migrate-to-serverless-prepare]
+# Prepare the destination [migrate-to-serverless-prepare]
 
 ![Serverless migration process, step 3 of 4. Assess, create project, prepare and test, and switch to production. The preparation cycle runs from Prepare to Transfer data to Test and validate and back to Prepare. Prepare is highlighted for the destination preparation page.](/deploy-manage/images/serverless-migration-navigation-grouped-prepare.svg)
 
@@ -100,7 +100,7 @@ Recreate the {{es}} configuration you use to structure, process, and search data
 [Synonym sets](/solutions/search/full-text/search-with-synonyms.md) group rules that search analyzers use to match equivalent terms.
 
 - **Identify:** List API-managed sets with [the get synonym sets API]({{es-apis}}operation/operation-synonyms-get-synonyms-sets), `GET /_synonyms`, and retrieve their rules with [the get synonym set API]({{es-apis}}operation/operation-synonyms-get-synonym), `GET /_synonyms/{id}`. Retrieve all pages of both sets and rules.
-- **Prepare:** File-based synonyms are unavailable in {{serverless-short}}. Convert their rules to API-managed sets and update [analyzer references](/solutions/search/full-text/search-with-synonyms.md#synonyms-synonym-token-filters). These sets are search-time only, so review any index-time synonym usage separately. Sets must exist before you create indices that reference them.
+- **Prepare:** File-based synonym rules are unavailable in {{serverless-short}}. For search-time analysis, move file-based rules to API-managed sets and update the [analyzer references](/solutions/search/full-text/search-with-synonyms.md#synonyms-synonym-token-filters). Create those sets before you create indices that reference them. For index-time analysis, define the rules [inline](/solutions/search/full-text/search-with-synonyms.md#synonyms-store-synonyms-inline) with the `synonym` token filter.
 - **Migrate:** Recreate each set with [the create or update synonym set API]({{es-serverless-apis}}operation/operation-synonyms-put-synonym), `PUT /_synonyms/{id}`, sending all its rules in `synonyms_set`. Preserve the set ID or update analyzer references. You can also recreate sets through the [Synonyms UI](/solutions/search/full-text/search-with-synonyms.md#synonyms-store-synonyms-kibana) where available.
 - **Verify:** Retrieve the destination rules and compare them with the source. After preparing the dependent index, [test its analyzer](/solutions/search/full-text/search-with-synonyms.md#synonyms-test-analyzer) and run representative synonym queries.
 
