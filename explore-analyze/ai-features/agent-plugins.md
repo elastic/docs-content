@@ -22,11 +22,13 @@ You install a plugin in the AI tool, not in {{es}}, {{kib}}, or your {{serverles
 
 ## Available plugins
 
-| Plugin | Install from | Source |
-| --- | --- | --- |
-| [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md) {applies_to}`serverless: preview` | The ChatGPT **Plugins** tab, `/plugins` in Codex CLI, or the [plugin page in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b19b5adbb048191b4f3b550d0733507) | [elastic/agent-plugin](https://github.com/elastic/agent-plugin) |
-| [Elastic plugin for Claude](agent-plugins/claude-plugin.md) | Claude **Settings** → **Plugins** → **Discover** | [elastic/claude-plugin](https://github.com/elastic/claude-plugin) |
-| [Elastic plugin for Cursor](agent-plugins/cursor-plugin.md) | Cursor **Customize**, or the [Cursor Marketplace](https://cursor.com/marketplace/elastic) | [elastic/cursor-plugins](https://github.com/elastic/cursor-plugins) |
+The plugins work independently, and you can use more than one at a time.
+
+| Plugin | What it connects the agent to | Install from | Source |
+| --- | --- | --- | --- |
+| [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md) {applies_to}`serverless: preview` | Agent skills and the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md), so the agent can work with the {{serverless-short}} projects you can access | The ChatGPT **Plugins** tab, `/plugins` in Codex CLI, or the [plugin page in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b19b5adbb048191b4f3b550d0733507) | [elastic/agent-plugin](https://github.com/elastic/agent-plugin) |
+| [Elastic plugin for Claude](agent-plugins/claude-plugin.md) | Agent skills and the Elastic Docs MCP server. Doesn't connect the agent to your data | Claude **Settings** → **Plugins** → **Discover** | [elastic/claude-plugin](https://github.com/elastic/claude-plugin) |
+| [Elastic plugin for Cursor](agent-plugins/cursor-plugin.md) | Agent skills and the Elastic Docs MCP server. Doesn't connect the agent to your data | Cursor **Customize**, or the [Cursor Marketplace](https://cursor.com/marketplace/elastic) | [elastic/cursor-plugins](https://github.com/elastic/cursor-plugins) |
 
 ## What a plugin can include
 

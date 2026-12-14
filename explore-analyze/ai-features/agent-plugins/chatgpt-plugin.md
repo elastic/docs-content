@@ -127,18 +127,6 @@ The {{mcp-service}} separates read, write, and destructive calls into different 
 Review what the agent is about to run before you approve a write or delete.
 A tool call acts with your permissions, so it can change or remove data in any project you can write to.
 
-## Compare the Elastic plugins
-
-Elastic publishes a plugin for several agent tools. They work independently, and you can use more than one at a time.
-
-| Plugin | What it connects the agent to | Scope |
-| --- | --- | --- |
-| Elastic plugin for ChatGPT (this page) {applies_to}`serverless: preview` | Agent skills and the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) | Knowledge about Elastic, plus the {{serverless-short}} projects you can access that don't have traffic filters |
-| [Elastic plugin for Claude](claude-plugin.md) {applies_to}`stack: ga` {applies_to}`serverless: ga` | Agent skills and the Elastic Docs MCP server | Knowledge about Elastic. Doesn't connect the agent to your data |
-| [Elastic plugin for Cursor](cursor-plugin.md) {applies_to}`stack: ga` {applies_to}`serverless: ga` | Agent skills and the Elastic Docs MCP server | Knowledge about Elastic. Doesn't connect the agent to your data |
-
-To connect ChatGPT to a single project's [{{agent-builder}} tools](/explore-analyze/ai-features/agent-builder/tools.md), including tools you created, or to reach an {{ech}} deployment or a self-managed cluster, use the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md) instead.
-
 ## Manage or revoke the connection
 
 Uninstalling the plugin removes its bundle, but doesn't disconnect the {{mcp-service}}. Disconnect it as well.
@@ -160,6 +148,8 @@ The {{mcp-service}} doesn't use a {{kib}} OAuth client, so its authorization doe
 ## Next steps
 
 - [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md): Learn what the service can do after you connect.
+- [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md): Connect to a single project's [{{agent-builder}} tools](/explore-analyze/ai-features/agent-builder/tools.md), including tools you created, or to an {{ech}} deployment or a self-managed cluster.
+- [Elastic plugins for AI agents](../agent-plugins.md): Compare this plugin with the ones for Claude and Cursor.
 - [AI agent skills for Elastic](../agent-skills.md): Install individual skills without a plugin, or learn about the skills format.
 - [Elastic CLI](cli://index.md): Install and configure the CLI that most skills use to work with your deployment or project.
 - [elastic/agent-plugin on GitHub](https://github.com/elastic/agent-plugin): Source code, changelog, and contribution guide.
