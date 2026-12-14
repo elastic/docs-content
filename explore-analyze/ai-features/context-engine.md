@@ -19,10 +19,10 @@ products:
 
 {{context-engine}} enables you to distill raw source data into context optimized for retrieval by agents and applications. Without reusable context, agents can spend each run rediscovering which data to use, what it means, and how to query it. Building this context up front reduces repeated source data scanning and interpretation, helping agents respond faster and use fewer model tokens.
 
-Automations distill source data into knowledge documents. Agents and applications retrieve knowledge documents and memories from an AI index, and agents can write memories to it:
+Automations distill source data into knowledge documents, and dreaming distills what agents remember. Agents and applications retrieve knowledge documents from an AI index, and save and recall their own memories:
 
 :::{image} context-engine/images/context-engine-flow.svg
-:alt: Automations analyze sources and generate knowledge documents in an AI index. Agents and applications retrieve knowledge documents and memories, and agents write memories. Agents can use knowledge document guidance to query sources directly. Agent traces can reveal where knowledge documents need improvement.
+:alt: Automations analyze sources and generate knowledge documents in an AI index. Agents and applications retrieve knowledge documents, and remember and recall session memory, which is stored outside the AI index. Dreaming turns session memory into knowledge documents. Agents can use knowledge document guidance to query sources directly. Agent traces can reveal where knowledge documents need improvement.
 :width: 100%
 :::
 
