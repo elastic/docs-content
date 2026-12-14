@@ -92,12 +92,21 @@ Recreate the {{es}} configuration you use to structure, process, and search data
 % TODO: Develop the procedures for transforms and other data structures and processing resources as their procedures are verified.
 % Editorial grouping informed by Elevate Knowledge; retain only verified creation prerequisites, not the executor's entire ordering.
 
-::::{dropdown} Stored scripts
+::::{dropdown} Stored scripts and search templates
 :name: migrate-to-serverless-scripts
 
 [Stored scripts](/explore-analyze/scripting/modules-scripting-store-and-retrieve.md) let applications and other resources reference reusable scripts by ID. Stored search templates also use the script APIs.
 
-- **Identify:** Collect the script IDs used by your applications, queries, and pipelines. Retrieve each definition with [the get script API]({{es-apis}}operation/operation-get-script), `GET /_scripts/{id}`. This API requires a known ID; it does not list all stored scripts.
+- **Identify:** Retrieve each stored script or search template you need by ID with the [get stored script API]({{es-apis}}operation/operation-get-script), `GET /_scripts/{id}`.
+
+    If you're unsure what the source deployment stores, use the [cluster state API]({{es-apis}}operation/operation-cluster-state) to list its stored scripts and search templates.
+
+    ```console
+    GET /_cluster/state/metadata?filter_path=metadata.stored_scripts
+    ```
+
+    Check which IDs your applications, queries, and ingest pipelines reference to decide which resources to migrate.
+
 - **Migrate:** Recreate each definition with [the create or update script API]({{es-serverless-apis}}operation/operation-put-script), `PUT /_scripts/{id}`, using the same script ID to preserve existing references. Use the returned `script` object as the request's `script` value, excluding response fields such as `_id` and `found`.
 - **Verify:** Retrieve the destination script and compare its definition with the source. When you [validate the new environment](migrate-to-serverless-test-and-validate.md#migrate-to-serverless-test), test the script in the queries, search templates, or pipelines that use it.
 
@@ -108,7 +117,10 @@ Recreate the {{es}} configuration you use to structure, process, and search data
 
 [Synonym rules](/solutions/search/full-text/search-with-synonyms.md) let analyzers match equivalent terms. In the source deployment, these rules can come from managed sets, inline definitions, or files.
 
-- **Identify:** List API-managed sets with [the get synonym sets API]({{es-apis}}operation/operation-synonyms-get-synonyms-sets), `GET /_synonyms`, and retrieve their rules with [the get synonym set API]({{es-apis}}operation/operation-synonyms-get-synonym), `GET /_synonyms/{id}`. Retrieve all pages of both sets and rules.
+- **Identify:** Find managed sets on the [**Synonyms** page](/solutions/search/full-text/search-with-synonyms.md#synonyms-store-synonyms-kibana) in the source {{kib}}, where available. To retrieve them through APIs, list the sets with [the get synonym sets API]({{es-apis}}operation/operation-synonyms-get-synonyms-sets), `GET /_synonyms`, and retrieve their rules with [the get synonym set API]({{es-apis}}operation/operation-synonyms-get-synonym), `GET /_synonyms/{id}`. Retrieve all pages of both sets and rules.
+
+    For inline or file-based rules, review the analyzers in the source index settings and templates. Collect the inline definitions and the files referenced by `synonyms_path`.
+
 - **Prepare:** File-based synonym rules are unavailable in {{serverless-short}}. For search-time analysis, move file-based rules to API-managed sets and update the [analyzer references](/solutions/search/full-text/search-with-synonyms.md#synonyms-synonym-token-filters). Create those sets before you create indices that reference them. For index-time analysis, define the rules [inline](/solutions/search/full-text/search-with-synonyms.md#synonyms-store-synonyms-inline) with the `synonym` token filter.
 - **Migrate:** Recreate each set with [the create or update synonym set API]({{es-serverless-apis}}operation/operation-synonyms-put-synonym), `PUT /_synonyms/{id}`, sending all its rules in `synonyms_set`. Preserve the set ID or update analyzer references. You can also recreate sets through the [Synonyms UI](/solutions/search/full-text/search-with-synonyms.md#synonyms-store-synonyms-kibana) where available.
 - **Verify:** Retrieve the destination rules and compare them with the source. After preparing the dependent index, [test its analyzer](/solutions/search/full-text/search-with-synonyms.md#synonyms-test-analyzer) and run representative synonym queries.

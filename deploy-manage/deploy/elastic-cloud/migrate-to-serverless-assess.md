@@ -32,154 +32,188 @@ The `superuser` role is an optional alternative. If you use a narrower role, con
 
 ## Identify your use cases and candidate project type [migrate-to-serverless-use-cases]
 
-Identify the main use cases you need to support, such as general search and analytics, vector search or AI retrieval, {{observability}}, and {{elastic-sec}}. Use the [project type comparison](serverless.md#get-started) to identify the candidate project type for each workload.
+Identify the main use cases you need to support, such as general search and analytics, vector search or AI retrieval, {{observability}}, and {{elastic-sec}}. Use the [project type comparison](serverless.md#get-started) to identify a candidate project type based on those use cases.
 
 Classify each workload by its primary purpose, not by an individual feature or asset type. Embeddings, {{ml}}, {{fleet}}, {{agent}}, integrations, and alerting can support several use cases and do not determine the destination on their own.
 
 ## Inventory your assets [migrate-to-serverless-inventory]
 
-Identify the data, configuration, integrations, applications, and external dependencies you rely on. Record each resource's name or ID, owner, and dependencies.
+For each workload you identified, list the resources it relies on. Copy this header into a spreadsheet or document and add a row for each resource you need to track.
 
-Focus on resources you created or customized, including direct changes to Elastic-managed assets. You can generally leave out system and internal assets, along with unmodified assets that Elastic or your integrations provide in the new project. For example, when you install an integration in the new project, it installs its managed templates and ingest pipelines.
+```text
+Resource type | Name or ID | Workload | Owner | Dependencies | Migration notes
+```
 
-Use the checklists that apply to your environment and add any other resources you rely on. For help with specific assets, including managed assets that need special handling, refer to [Prepare the destination](migrate-to-serverless-prepare.md). Look for **Identify** instructions to find source resources and retrieve their configuration.
+Adapt the suggested columns to your needs. For example, you can use the Dependencies column to record the names or IDs of resources or services that an asset relies on or is directly linked to. These references show how the assets in your inventory relate to one another.
+
+Use the Migration notes column to record what you plan to do with an asset or what you still need to decide. For example, note when an asset needs to be converted to a supported type during migration.
+
+:::{important}
+Include the data you need to keep and the configuration you created or customized, including changes to Elastic-managed assets. You can generally omit system and internal assets, along with unmodified assets that will be available in the new project, such as templates and ingest pipelines installed by an integration.
+:::
+
+Use only the sections that apply to your environment. The inventory covers resources across different Elastic use cases.
 
 % TODO: Add migration guidance in Prepare for transforms, Watcher, SLOs, Synthetics monitors, reporting schedules, Streams, Attack Discovery, and Endpoint artifacts.
 
 :::{dropdown} Data
-- [ ] Regular indices, including mappings and settings. Exclude system and internal indices.
-- [ ] Data streams and backing indices, including the current write index. Include data streams that store data collected by your integrations. Exclude system and internal data streams.
-- [ ] Index and data stream aliases, including filters and write targets.
-- [ ] Stored vectors and `semantic_text` data, including vector mappings and inference references.
 
-Record which applications or jobs write to each index or data stream, how often they write, and whether they only add documents or also update or delete existing ones.
+To identify the data you need to migrate, review the **Indices** and **Data Streams** tabs in [**Index Management**](/manage-data/data-store/perform-index-operations.md#navigate-the-index-management-page) in the source {{kib}}, or use the [cat indices API]({{es-apis}}operation/operation-cat-indices) and [get data streams API]({{es-apis}}operation/operation-indices-get-data-stream).
+
+- Regular indices that contain data you need in the new project. Exclude system and internal indices.
+- Data streams, including those that store data collected by your integrations. Open each stream to list its backing indices, including the current write index. Exclude system and internal data streams.
+- Index and data stream aliases your workloads use, including their write targets. Use the [get aliases API]({{es-apis}}operation/operation-indices-get-alias) to find them.
+
+Record which applications or jobs write to each index or data stream, how often they write, and whether they only add documents or also update or delete existing ones. This helps you identify the clients involved and plan the switch to production later in the migration.
+
+If your workloads use stored vectors or `semantic_text`, flag the affected indices and data streams in your inventory. Record any inference endpoints or models they depend on. For guidance on identifying these dependencies and verifying them in the new project, refer to [Inference endpoints in Prepare](migrate-to-serverless-prepare.md#migrate-to-serverless-inference-endpoints).
 
 Identify stable historical indices and backing indices that no longer receive new documents, updates, or deletes. Decide which data you need in the new project based on your workloads and retention requirements. For the data you plan to transfer, use these write patterns to determine what you can copy during preparation and what needs a final copy or an incremental transfer.
 :::
 
 :::{dropdown} Data structures and processing
 
-Related procedures: [Prepare data structures and processing](migrate-to-serverless-prepare.md#migrate-to-serverless-set-up).
+To inventory the resources that define your data schema or process your data, start in **{{stack-manage-app}}** in the source {{kib}}. For examples of retrieving these resources through APIs, refer to [Prepare data structures and processing](migrate-to-serverless-prepare.md#migrate-to-serverless-set-up).
 
-- [ ] Stored scripts and search templates.
-- [ ] API-managed synonym sets and inline synonym rules.
-- [ ] {applies_to}`serverless: unavailable` File-based synonym rules. See [migration options in Prepare](migrate-to-serverless-prepare.md#migrate-to-serverless-synonyms).
-- [ ] Enrich policies and reference data.
-- [ ] Custom ingest pipelines and `@custom` extensions, including referenced scripts, enrich policies, and inference endpoints.
-- [ ] Custom component templates, including integration `@custom` components.
-- [ ] Composable index templates, including patterns, priorities, component order, and data stream configuration.
-- [ ] {applies_to}`serverless: unavailable` Legacy index templates still in use. Convert to composable index templates.
-- [ ] {applies_to}`serverless: unavailable` {{ilm-cap}} policies, data tiers, and lifecycle actions. Use data stream lifecycle for retention and downsampling where applicable.
-- [ ] Transforms.
+- In **Index Management**, review the following resources.
+
+    - In **Index Templates**, list the composable index templates you created or modified. Omit unmodified templates provided by integrations.
+    - In the **Legacy index templates** section of Index Templates, list the templates you still use. During migration, any templates you need in the new project must be converted to [composable index templates](migrate-to-serverless-prepare.md#migrate-to-serverless-legacy-templates).
+    - In **Component Templates**, list the component templates you created or modified, including any `@custom` components for integrations. Omit unmodified component templates provided by integrations.
+    - In **Enrich Policies**, list the policies you use and the indices that supply their reference data.
+
+- In **Ingest Pipelines**, list the pipelines you created or modified, including any `@custom` pipelines for integrations. Omit unmodified default pipelines provided by integrations.
+- In **Transforms**, list the transforms you use.
+- If you use stored scripts or search templates and know their IDs, retrieve them with the [get stored script API]({{es-apis}}operation/operation-get-script). If you're unsure what's stored in the source deployment, refer to [Stored scripts and search templates in Prepare](migrate-to-serverless-prepare.md#migrate-to-serverless-scripts).
+- If you use [synonyms](/solutions/search/full-text/search-with-synonyms.md), inventory the managed sets, inline rules, and file-based rules you want to keep. File-based rules must be converted to a supported type during migration. For details, refer to [Synonyms in Prepare](migrate-to-serverless-prepare.md#migrate-to-serverless-synonyms).
+- In **Index Lifecycle Policies**, list the {{ilm-cap}} policies you use and note any workloads that depend on data tiers or lifecycle actions. In {{serverless-short}}, data stream lifecycle replaces ILM for retention and downsampling. For guidance on adapting your lifecycle settings during migration, refer to [Lifecycle policies in Prepare](migrate-to-serverless-prepare.md#migrate-to-serverless-lifecycle).
 :::
 
 :::{dropdown} Kibana objects and configuration
 
-Related procedures: [Migrate content and configuration in {{kib}}](migrate-to-serverless-prepare.md#migrate-to-serverless-kibana).
+Review the content and features you use in each source {{kib}} space. For guidance and APIs to identify content and export supported objects, refer to [Migrate content and configuration in {{kib}}](migrate-to-serverless-prepare.md#migrate-to-serverless-kibana).
 
 **Content and automation**
 
-- [ ] Spaces, including IDs, settings, and access requirements.
-- [ ] Dashboards, visualizations, and maps.
-- [ ] Discover sessions, data views, saved queries, tags, and annotation groups.
-- [ ] Cases, including comments, configuration, attachments, related alerts, and Timelines.
-- [ ] Connectors, including IDs, secrets, and authorization.
-- [ ] Maintenance windows, including schedules, recurrence, filters, and rule-category restrictions.
-- [ ] User-managed workflows, including triggers, schedules, connectors, and dependencies.
-- [ ] Reporting schedules.
-- [ ] {applies_to}`serverless: unavailable` {{es}} watches. Replace with {{kib}} alerting rules where applicable.
+- In **Spaces**, list the spaces you need in the new project.
+- In **{{saved-objects-app}}**, list the dashboards, visualizations, maps, Discover sessions, data views, saved queries, tags, and annotation groups you rely on.
+- In **Cases**, list the cases you need to retain. In **Timelines**, list any saved timelines you need to keep.
+- In **{{connectors-ui}}**, list the connectors your rules, workflows, and other features use.
+- In **Maintenance Windows** and **Workflows**, list the windows and user-managed workflows you use.
+- In **Reporting** → **Schedules**, list the reporting schedules you need to keep.
+- In **Watcher**, list the {{es}} watches you rely on. Watcher is unavailable in {{serverless-short}}. When you [check compatibility](#migrate-to-serverless-compatibility), evaluate whether {{kib}} alerting rules can replace those watches and flag any required watch without a viable replacement as a potential blocker.
 
 **Observability configuration**
 
-- [ ] Observability rules, including actions and referenced {{ml}} jobs.
-- [ ] SLOs.
-- [ ] Synthetics monitors.
-- [ ] Streams.
+- In **{{rules-ui}}**, list the Observability rules you use, or use the [get rules API]({{kib-apis}}operation/operation-get-alerting-rules-find).
+- Review **SLOs**, **Synthetics**, and **Streams** to list the service-level objectives, synthetic monitors, and streams you use. Include monitors managed from a [Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md).
 
 **Security configuration**
 
-- [ ] Security detection rules, including actions and referenced data views and {{ml}} jobs.
-- [ ] Rule exception lists, value lists, and Endpoint exceptions.
-- [ ] Attack Discovery schedules and alert selection settings.
-- [ ] Endpoint artifacts, including trusted applications, event filters, and blocklist entries.
+- In **{{siem-rules-ui}}** (**Rules** in earlier versions), list the detection rules you rely on and their rule exceptions. Use **Shared exception lists** and **Manage value lists** to identify the shared lists, Endpoint exceptions, and value lists in use.
+- In the Attack Discovery scheduling view, list the schedules you use. Find this view from [**Attacks**](/solutions/security/ai/attack-discovery/schedule-runs-from-attacks-page.md) or **Attack Discovery**, depending on your version.
+- In **Artifacts** or the individual **Trusted applications**, **Event filters**, and **Blocklist** pages, depending on your version, list the Endpoint artifacts your policies use.
 :::
 
 :::{dropdown} AI and machine learning
 
-Related procedures: [Prepare AI and {{ml}} resources](migrate-to-serverless-prepare.md#migrate-to-serverless-inference).
+In the source {{kib}}, start in **Machine Learning** to inventory the jobs and trained models you use. For API options and migration details, refer to [Prepare AI and {{ml}} resources](migrate-to-serverless-prepare.md#migrate-to-serverless-inference).
 
-- [ ] Anomaly detection jobs and datafeeds, including source indices and space assignments. Learned model state must be rebuilt.
-- [ ] {{ml-cap}} filter lists and calendars, including scheduled events and job associations.
-- [ ] Data frame analytics jobs, including source and output indices.
-- [ ] Data frame analytics trained models, including model IDs and aliases.
-- [ ] Built-in NLP models.
-- [ ] Custom NLP models, including vocabularies, model IDs, and deployment IDs.
-- [ ] Inference endpoints, including services, settings, model references, and provider credentials.
+- In **Anomaly Detection Jobs**, list the jobs you need and their datafeeds. In **Anomaly Detection** → **Settings**, list the filter lists and calendars those jobs use.
+- In **Data Frame Analytics Jobs**, list the analytics jobs you use.
+- In **{{models-app}}**, list the models your workloads use, including models trained by data frame analytics jobs and built-in or custom NLP models.
+- List the inference endpoints your workloads use from **Elastic Inference** and **External Inference** (**Inference endpoints** in earlier versions), or use the [get inference endpoints API]({{es-apis}}operation/operation-inference-get).
 :::
 
 :::{dropdown} Fleet and integrations
 
-Related procedures: [Configure {{fleet}} and integrations](migrate-to-serverless-prepare.md#migrate-to-serverless-configure-fleet).
+If you use {{fleet}} or Elastic integrations, identify the resources you need in the source {{kib}}.
 
-- [ ] Integration packages and versions.
-- [ ] Direct modifications to managed integration assets.
-- [ ] {{fleet}} outputs and proxies, including defaults and external destinations.
-- [ ] Agent policies, including settings and space assignments.
-- [ ] Integration policies, including enabled inputs, streams, output assignments, and required credentials.
-- [ ] Enrolled {{agent}}s.
+- In **Integrations** → **Installed integrations**, list the integrations you use.
+- In **{{fleet}}** → **Agent policies**, list the policies you use and the integrations each one includes.
+- In **{{fleet}}** → **Settings**, list the configured outputs.
+- In **{{fleet}}** → **Agents**, list the enrolled {{agent}}s you need to move.
+
+For API-based discovery and migration details, see [Configure {{fleet}} and integrations](migrate-to-serverless-prepare.md#migrate-to-serverless-configure-fleet).
 :::
 
 :::{dropdown} Security and access
 
-Related procedures: [Configure security and access](migrate-to-serverless-prepare.md#migrate-to-serverless-access).
+Some security and access features in your source deployment are unavailable in {{serverless-short}}. Note which features you can adapt or leave out, and flag any required capability without a viable alternative as a potential blocker. For migration options, refer to [Configure security and access](migrate-to-serverless-prepare.md#migrate-to-serverless-access).
 
 **Users and roles**
 
-- [ ] Cloud organization users and access assignments, where applicable.
-- [ ] {applies_to}`serverless: unavailable` Deployment-local users. Replace with organization users.
-- [ ] Custom roles and their assignments.
+- In the source {{kib}}, go to **Users** and list the [native users](/deploy-manage/users-roles/cluster-or-deployment-auth/native.md#managing-native-users) who still need access. If you use the [file realm](/deploy-manage/users-roles/cluster-or-deployment-auth/file-based.md), review its configuration for any other accounts you need. These deployment-local accounts are unavailable in {{serverless-short}}, so evaluate [organization users and project roles](migrate-to-serverless-prepare.md#migrate-to-serverless-users-and-roles) for people and [project API keys](migrate-to-serverless-prepare.md#migrate-to-serverless-application-api-keys) for applications.
+- In **Roles** or the source deployment's role configuration, list the custom roles you use and who needs them.
+- For an {{ech}} source deployment, use **Organization** → **Members** in the {{ecloud}} console to identify which organization users have access to that deployment and which roles grant it.
 
 **Service accounts and API keys**
 
-- [ ] User-managed service accounts, including assigned roles and the workloads that use them.
-- [ ] API keys.
+- In **Service accounts**, list the user-managed service accounts in use and their workloads. In {{serverless-short}}, these accounts are limited to {{kib}} applications. For external applications, evaluate [project API keys](migrate-to-serverless-prepare.md#migrate-to-serverless-application-api-keys).
+- In **API keys**, list the keys your workloads rely on and record which clients use each key.
 
 **External authentication**
 
-- [ ] {applies_to}`serverless: unavailable` Authentication realms and role mappings. Configure authentication at the organization level.
+- In the source deployment's {{es}} configuration, identify the external authentication realms you use. Review **Role mappings** and any file-based mappings for those realms. Deployment-level authentication realms are unavailable in {{serverless-short}}. If your identity provider supports SAML 2.0, evaluate [organization-level SAML SSO](migrate-to-serverless-prepare.md#migrate-to-serverless-external-authentication). Flag any required authentication flow without a viable alternative as a potential blocker.
 
 **Network security**
 
-- [ ] Network policies, firewall rules, and allowlists.
-- [ ] Private connectivity and proxies.
+- Review the source deployment's network controls. For {{ech}}, start with [**Network security**](/deploy-manage/security/network-security-policies.md#review-the-policies-associated-with-a-resource) in the {{ecloud}} console. In your own network infrastructure, identify any firewall rules, allowlists, private connections, and proxies that clients rely on.
 
 **Remote clusters**
 
-- [ ] {applies_to}`serverless: unavailable` Remote cluster connections and cross-cluster searches. Review whether cross-project search can support the searches your workloads rely on.
-- [ ] {applies_to}`serverless: unavailable` Cross-cluster replication.
+- In **Remote Clusters**, list the connections you use and identify the workloads that search across them. Remote cluster connections to {{stack}} deployments are unavailable in {{serverless-short}}. If all participating deployments can move to compatible projects in the same {{ecloud}} organization, evaluate [cross-project search](migrate-to-serverless-prepare.md#migrate-to-serverless-remote-clusters). Flag any required cross-cluster searches without a viable alternative as potential blockers.
+- In **Cross Cluster Replication**, list the follower indices and auto-follow patterns your workloads depend on. Cross-cluster replication is unavailable in {{serverless-short}} and has no direct replacement. Flag any requirement that depends on it as a potential blocker.
 :::
 
 :::{dropdown} Applications and ingestion tools
-- [ ] Applications and client libraries, including versions.
-- [ ] Beats, {{ls}}, OpenTelemetry, APM, and standalone agents.
-- [ ] Content connectors and crawlers.
-- [ ] Scheduled jobs and administrative scripts that create, update, or delete source data or configuration.
 
-Identify where each client's endpoints and credentials are configured and who can change them.
+List the application clients and ingestion tools that connect to your source deployment. For each client, record where its connection settings are configured and who can update them when you switch to production. Include the following clients where applicable.
+
+- Applications that query or write to the source. Record the {{es}} client library and version if you know them.
+- Ingestion tools that send data to the source, such as Beats, {{ls}}, OpenTelemetry collectors, APM services, and standalone {{agent}}s.
+- Content connectors and crawlers that index data in the source.
+- Scheduled jobs and administrative scripts that change source data or configuration.
+
+For guidance on updating client connections, refer to [Prepare client applications and ingestion tools](migrate-to-serverless-prepare.md#migrate-to-serverless-prepare-clients).
 :::
-
-Review the inventory with the people who configure and use these resources. Record any requirements that could affect your migration approach, such as performance, compliance, data retention, and how much interruption or data loss your environment can tolerate.
 
 ## Check compatibility [migrate-to-serverless-compatibility]
 
-Use [Compare {{ech}} and {{serverless-short}}](differences-from-other-elasticsearch-offerings.md) to check whether your required features and capabilities are available in the destination project. Identify dependencies that need an alternative and any blockers to the migration. The [destination preparation guidance](migrate-to-serverless-prepare.md) explains how to adapt individual resources.
+Use your inventory to decide whether {{serverless-short}} can meet your environment's requirements. If you decide to migrate, choose a destination project type.
+
+### Review capabilities and alternatives
+
+Use the {{serverless-short}} column in [Compare features](differences-from-other-elasticsearch-offerings.md#elasticsearch-differences-serverless-infrastructure-management) as a starting point for checking the capabilities in your inventory, regardless of your source deployment type.
+
+- Compare the number of indices and volume of data you plan to migrate with the [index sizing guidance and project limits](differences-from-other-elasticsearch-offerings.md#elasticsearch-differences-serverless-index-size).
+- Check the [available {{es}} APIs](differences-from-other-elasticsearch-offerings.md#elasticsearch-differences-serverless-apis-availability) for operations your clients and automation rely on. For specific operations, refer to the [{{es-serverless}} API reference]({{es-serverless-apis}}) or the [{{kib}} {{serverless-short}} API reference]({{kib-serverless-apis}}).
+- Review the [available {{es}} settings](differences-from-other-elasticsearch-offerings.md#elasticsearch-differences-serverless-settings-availability). To check a specific index setting, use the [list of supported index settings](elasticsearch://reference/elasticsearch/index-settings/serverless.md).
+
+Review the resources you flagged in your inventory, along with any other limitations you find. For documented alternatives, refer to [Prepare the destination](migrate-to-serverless-prepare.md). In your inventory's Migration notes, record whether you can use an alternative or leave out the capability. If an alternative needs testing, record what you need to verify.
+
+If your data must stay in a specific region, check the [available {{serverless-short}} regions](regions.md). If a workload requires uninterrupted ingestion, record that constraint for production planning.
+
+### Decide whether to migrate
+
+A required capability without a viable alternative can block the migration. A partial migration is an option if the rest of your environment can run in {{serverless-short}} and you can keep the affected workloads on the source deployment, move them elsewhere, or retire them.
+
+For example, the following requirements can block a migration.
+
+- **Watcher.** A critical watch relies on logic that {{kib}} alerting rules can't reproduce, and redesigning it is outside the scope of the migration.
+- **External authentication.** A required sign-in flow depends on a deployment-level realm, and [organization-level SAML SSO](migrate-to-serverless-prepare.md#migrate-to-serverless-external-authentication) can't meet that requirement.
+- **Cross-cluster search.** A workload depends on live cross-cluster searches over data that must remain in a self-managed cluster. [Cross-project search](/deploy-manage/cross-project-search-config.md#cps-compatibility) runs only across compatible {{serverless-short}} projects.
 
 % TODO: Consider explaining here which source versions this guide covers and how the source version affects migration.
 % Aim to help readers find a migration path regardless of their source version. Document version-specific API limits and verified alternatives, such as manual recreation.
 % When viable, recommend upgrading the source deployment to the latest 9.x release for the best compatibility with the API-based export and import procedures in this guide.
 % For migrations from Elastic Stack 8.x, call out features that are unavailable in Serverless and link to migration guidance where it exists. For example, see [Migrating to 9.x from Enterprise Search 8.x](https://www.elastic.co/guide/en/enterprise-search/current/upgrading-to-9-x.html) for App Search and Workplace Search.
 
-If the source version limits your options for exporting or importing configuration, consider [upgrading the source deployment](/deploy-manage/upgrade.md).
+### Confirm the destination project type
+
+Use the [project type comparison](serverless.md#get-started) to confirm that the candidate project type supports the workloads you plan to migrate and any alternatives you've identified. Record the project type you select in your inventory.
+
+If a workload relies on a model deployed on {{ml}} nodes, check whether the candidate project type can host that model. For search workloads, refer to the [comparison of {{es}} and {{es}} {{vectordb}}](/solutions/vector-database.md#when-to-use-this-project-type) when choosing where to run custom models.
 
 :::{note}
 Some source deployments combine use cases that a single destination project cannot support. In that case, evaluate separate destination projects and decide which workloads and assets to migrate to each one. Apply the rest of this guide separately to each destination project.
@@ -187,4 +221,4 @@ Some source deployments combine use cases that a single destination project cann
 
 ## Next step
 
-Continue to [Create the destination project](migrate-to-serverless-create-project.md).
+Once you confirm that the migration is viable and select a project type, continue to [Create the destination project](migrate-to-serverless-create-project.md).
