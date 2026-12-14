@@ -20,6 +20,7 @@ Use your inventory to migrate or recreate the assets you need in the new project
 
 The suggested sequence helps you avoid resource creation errors caused by missing dependencies. You can follow a different sequence, provided you satisfy the creation prerequisites for each resource.
 
+% TODO: Revisit this diagram with Yuvi's feedback. Keep the high-level overview of resources, make the suggested order clear, and evaluate whether a separate view of prerequisites adds value. Revisit Mermaid separately.
 % Diagram scope includes planned entries whose supported procedures still need to be developed from the research notes.
 % Use entry labels only when they provide concrete actions. Omit Prepare when no additional preparation is needed.
 
@@ -247,7 +248,7 @@ serverless: unavailable
 ::::{step} Transfer data for testing
 :anchor: migrate-to-serverless-data
 
-Select the data you want to transfer to the destination. We recommend starting with a representative subset to validate the destination and rehearse the transfer.
+You can transfer a representative subset of data before migrating Kibana content. This lets you verify your data structures and ingest pipelines and check Kibana content as you migrate it. You can also transfer the test data after preparing the remaining resources and before validating the destination.
 
 If you plan to keep this project for production, you can also transfer all the historical data you need that no longer changes. Follow [Transfer data to {{serverless-full}}](migrate-to-serverless-transfer-data.md) for instructions on selecting, copying, and verifying the data.
 
@@ -571,4 +572,4 @@ Include these changes in your end-to-end tests.
 
 ## Next step
 
-Continue to [Test and validate the destination](migrate-to-serverless-test-and-validate.md) to check that the migrated resources work together and decide how to proceed.
+If you still need data for testing, [transfer a representative subset](migrate-to-serverless-transfer-data.md#select-the-data-to-transfer). Then [test and validate the destination](migrate-to-serverless-test-and-validate.md) to check that the migrated resources work together and decide how to proceed.
