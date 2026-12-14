@@ -14,7 +14,8 @@ products:
   - id: cloud-serverless
 sub:
   plugin-host: "ChatGPT"
-  skill-command-example: "/elastic:elasticsearch-esql"
+  skill-invocation-prefix: "@"
+  skill-command-example: "@Elastic"
 ---
 
 # Elastic plugin for ChatGPT [elastic-chatgpt-plugin]
@@ -28,7 +29,7 @@ Unlike the [Elastic plugin for Claude](claude-plugin.md) and the [Elastic plugin
 The plugin's [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md) connection works with {{serverless-full}} projects only. The plugin's agent skills aren't limited that way: most run their operations through the [Elastic CLI](cli://index.md), which also works with {{ech}} deployments and self-managed clusters.
 
 :::{important}
-After you sign in, the connection acts as you: it can reach the {{serverless-short}} projects you have access to, apart from those with traffic filters attached, and take the same actions you can.
+After you sign in, the connection acts as you: it can reach the {{serverless-short}} projects you have access to, apart from the ones listed under [Requirements](#requirements), and take the same actions you can.
 You can't limit it to selected projects or to read-only actions.
 Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-it-works) for the service's access model and limitations.
 :::
@@ -40,9 +41,7 @@ Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-
 :::{include} _snippets/plugin-skills-use-case.md
 :::
 
-:::{note}
-In ChatGPT, type `@` to invoke the plugin or one of its bundled skills explicitly. The `/` syntax applies to Codex CLI, where skills are namespaced as `elastic:<skill>`.
-:::
+In Codex CLI, run a skill with `/` instead, where skills are namespaced as `elastic:<skill>`, for example `/elastic:elasticsearch-esql`.
 
 ### Work with your {{serverless-short}} projects
 
@@ -119,9 +118,9 @@ The agent lists the projects you can access.
 
 An empty list usually means the connection works and you don't have a project yet, and you can ask the agent to create one. If the agent also reports a warning or a partial result, check that before you create a project: the service might have failed to reach one project type while another responded.
 
-## Approve destructive actions
+## Review write and destructive actions
 
-The {{mcp-service}} separates read, write, and destructive calls into different tools, so that a destructive call can be confirmed before it runs.
+The {{mcp-service}} separates read, write, and destructive calls into different tools, so that a write or a destructive call can be confirmed before it runs.
 
 Review what the agent is about to run before you approve a write or delete.
 A tool call acts with your permissions, so it can change or remove data in any project you can write to.
@@ -142,7 +141,7 @@ To connect ChatGPT to a single project's [{{agent-builder}} tools](/explore-anal
 
 To stop ChatGPT from reaching your projects, disconnect the {{mcp-service}} in ChatGPT.
 
-Uninstalling the plugin removes the plugin bundle from that ChatGPT or Codex environment, but a separately connected MCP server integration stays connected until you disconnect it. Disconnect the {{mcp-service}} as well as uninstalling the plugin.
+Uninstalling the plugin doesn't disconnect the {{mcp-service}}. Uninstalling removes the plugin bundle from that ChatGPT or Codex environment, while the connection stays until you disconnect it in ChatGPT, so do both.
 
 :::{note}
 The {{mcp-service}} doesn't use a {{kib}} OAuth client, so its authorization doesn't appear on the [Application connections](/deploy-manage/app-connections/manage-app-connections.md) page in the {{ecloud}} Console. That page manages the per-project OAuth clients used by the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md).
