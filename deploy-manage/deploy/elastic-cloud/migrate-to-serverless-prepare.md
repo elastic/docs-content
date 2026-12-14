@@ -321,11 +321,7 @@ Use [{{kib}} saved object export and import](/explore-analyze/find-and-organize/
 
 ::::{dropdown} {{observability}} rules
 :name: migrate-to-serverless-observability-rules
-
-```{applies_to}
-serverless:
-  observability: ga
-```
+:applies_to: { serverless: { observability: ga } }
 
 [{{observability}} rules](/solutions/observability/incident-management/alerting.md) use the same saved object export and import mechanism and APIs as dashboards. Exported rules are inactive, and their execution history and operational state are not included.
 
@@ -337,11 +333,7 @@ serverless:
 
 ::::{dropdown} Security detection rules
 :name: migrate-to-serverless-security-rules
-
-```{applies_to}
-serverless:
-  security: ga
-```
+:applies_to: { serverless: { security: ga } }
 
 [Security detection rules](/solutions/security/detect-and-alert/detection-rule-concepts.md) have dedicated export and import workflows and APIs. These workflows cover rule definitions and related resources such as actions, connectors, and exception lists. Do not migrate detection rules with the generic saved object APIs.
 
@@ -360,12 +352,7 @@ serverless:
 
 ::::{dropdown} Cases
 :name: migrate-to-serverless-cases
-
-```{applies_to}
-serverless:
-  observability: ga
-  security: ga
-```
+:applies_to: { serverless: { observability: ga, security: ga } }
 
 Cases are available in {{observability}} and {{elastic-sec}} projects. Migrate them in their original space and solution context.
 
@@ -377,12 +364,7 @@ Cases are available in {{observability}} and {{elastic-sec}} projects. Migrate t
 
 ::::{dropdown} Maintenance windows
 :name: migrate-to-serverless-maintenance-windows
-
-```{applies_to}
-serverless:
-  observability: ga
-  security: ga
-```
+:applies_to: { serverless: { observability: ga, security: ga } }
 
 Maintenance windows are available in {{observability}} and {{elastic-sec}} projects. They are not included in saved object export and import.
 
@@ -419,11 +401,7 @@ In {{observability}} projects, {{ml}} jobs require [Observability Complete](/sol
 
 ::::{dropdown} Anomaly detection jobs and datafeeds
 :name: migrate-to-serverless-anomaly-jobs
-
-```{applies_to}
-serverless:
-  vectordb: unavailable
-```
+:applies_to: { serverless: { vectordb: unavailable } }
 
 [Anomaly detection jobs](/explore-analyze/machine-learning/anomaly-detection.md) learn patterns in time series data and identify unusual behavior. Their datafeeds define which data they analyze. You can create custom jobs or use prebuilt jobs from {{observability}}, {{elastic-sec}}, or an integration.
 
@@ -436,11 +414,7 @@ serverless:
 
 ::::{dropdown} Data frame analytics jobs
 :name: migrate-to-serverless-analytics-jobs
-
-```{applies_to}
-serverless:
-  vectordb: unavailable
-```
+:applies_to: { serverless: { vectordb: unavailable } }
 
 [Data frame analytics jobs](/explore-analyze/machine-learning/data-frame-analytics.md) perform outlier detection, regression, or classification and write the analysis results to a destination index. Regression and classification also produce trained models.
 
@@ -453,11 +427,7 @@ serverless:
 
 ::::{dropdown} Trained models hosted in the project
 :name: migrate-to-serverless-trained-models
-
-```{applies_to}
-serverless:
-  vectordb: unavailable
-```
+:applies_to: { serverless: { vectordb: unavailable } }
 
 [Trained models](/explore-analyze/machine-learning/data-frame-analytics/ml-trained-models.md) perform {{infer}} inside your project for tasks such as classification, regression, and text embedding generation. They include models produced by data frame analytics jobs and pretrained NLP models used by ingest pipelines and applications.
 
