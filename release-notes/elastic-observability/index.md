@@ -190,7 +190,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 #### Alerting and SLOs [elastic-observability-9.5.8-fixes-alerting-and-slos]
 
-* Fixes memory use and the number of queries for SLO burn rate rules on grouped SLOs with many breaching instances by stopping the evaluation once the rule reaches its alert limit [#307098]({{kib-pull}}307098).
+* Fixes high memory use and excess queries when an SLO burn rate rule evaluates a grouped SLO with many breaching instances. The rule now stops evaluating once it reaches its alert limit [#307098]({{kib-pull}}307098).
 * Fixes the SLO burn rate rule missing alerts for grouped SLOs with more than 1,000 instances [#306568]({{kib-pull}}306568).
 
 #### {{product.apm}} [elastic-observability-9.5.8-fixes-apm]
@@ -202,11 +202,10 @@ To check for security updates, go to [Security announcements for the Elastic sta
 #### Infrastructure [elastic-observability-9.5.8-fixes-infrastructure]
 
 * Fixes the **Processes** tab in the host details flyout loading indefinitely when auto-refresh is on, or when auto-refresh is turned off right after opening the tab [#306998]({{kib-pull}}306998).
-* Fixes the Infrastructure settings page reporting that the metric index pattern matches no index when the index status check times out [#306731]({{kib-pull}}306731).
 
 #### Synthetics [elastic-observability-9.5.8-fixes-synthetics]
 
-* Fixes saving Synthetics **Alerting defaults** settings removing actions that you added to the default monitor status and TLS rules, such as email actions [#305594]({{kib-pull}}305594).
+* Fixes saving the Synthetics **Alerting** settings removing actions that you added to the default monitor status and TLS rules [#305594]({{kib-pull}}305594).
 
 ## 9.5.7 [elastic-observability-9.5.7-release-notes]
 
