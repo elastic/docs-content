@@ -485,7 +485,7 @@ For example, on the [OpenTelemetry intake API](https://www.elastic.co/docs/solut
 ::::
 ::::{tab-item} Code
 ```markdown
-{applies_to}`stack: ga 9.4+` {{apm-server}} accepts OTLP requests of up to 64 MiB, after decompression when applicable, as recommended in the [OpenTelemetry Protocol (OTLP) specification](https://opentelemetry.io/docs/specs/otlp/). This limit was added in 9.4.9 and 9.5.6, and is in place from 9.6.0.
+{applies_to}`stack: ga 9.4+` {{apm-server}} accepts OTLP requests of up to 64 MiB, after decompression when applicable, as recommended in the [OpenTelemetry Protocol (OTLP) specification](https://opentelemetry.io/docs/specs/otlp/). This limit was added in 9.4.9, 9.5.6, and 9.6.0.
 ```
 ::::
 :::::
