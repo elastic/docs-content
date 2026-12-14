@@ -154,7 +154,7 @@ To deploy the model, upload it to {{es}} with Eland, then check that it's ready 
 
     1. The {{es}} endpoint. To find it, refer to [Find your {{es}} endpoint](../../../solutions/search/set-up/api-key-and-endpoints.md#find-your-elasticsearch-endpoint).
     2. An API key, used in place of a username and password. Create one from the **API key** tab of the **Connection details** panel, or from the **API keys** page, which you can open with the [global search field](../../find-and-organize/find-apps-and-objects.md).
-    3. The trained model id. This comes from Hugging Face. This example uses the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english) model.
+    3. The trained model ID. This comes from Hugging Face. This example uses the [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english) model.
     4. The trained model task type. For this example, use `text_classification`.
     5. Deploys the model after the upload.
 
