@@ -52,11 +52,16 @@ To deploy the ECK operator:
     ```sh
     customresourcedefinition.apiextensions.k8s.io/agents.agent.k8s.elastic.co created
     customresourcedefinition.apiextensions.k8s.io/apmservers.apm.k8s.elastic.co created
+    customresourcedefinition.apiextensions.k8s.io/autoopsagentpolicies.autoops.k8s.elastic.co created
     customresourcedefinition.apiextensions.k8s.io/beats.beat.k8s.elastic.co created
     customresourcedefinition.apiextensions.k8s.io/elasticmapsservers.maps.k8s.elastic.co created
+    customresourcedefinition.apiextensions.k8s.io/elasticsearchautoscalers.autoscaling.k8s.elastic.co created
     customresourcedefinition.apiextensions.k8s.io/elasticsearches.elasticsearch.k8s.elastic.co created
+    customresourcedefinition.apiextensions.k8s.io/enterprisesearches.enterprisesearch.k8s.elastic.co created
     customresourcedefinition.apiextensions.k8s.io/kibanas.kibana.k8s.elastic.co created
     customresourcedefinition.apiextensions.k8s.io/logstashes.logstash.k8s.elastic.co created
+    customresourcedefinition.apiextensions.k8s.io/packageregistries.packageregistry.k8s.elastic.co created
+    customresourcedefinition.apiextensions.k8s.io/stackconfigpolicies.stackconfigpolicy.k8s.elastic.co created
     ```
 
 2. Using [`kubectl apply`](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/), install the operator with its RBAC rules:
