@@ -71,8 +71,8 @@ You can also reach it from Claude's settings: go to **Settings** → **Connector
 
 % mcp.elastic.co below is the source label Claude shows in its UI, not the MCP endpoint, so it isn't the mcp-service-mcp-url substitution. Recheck it when the service URL is confirmed.
 :::{note}
-Searching for **Elastic** also returns the [Elastic plugin for Claude](/explore-analyze/ai-features/agent-plugins/claude-plugin.md), which gives Claude agent skills and documentation access but doesn't connect it to your data.
-Select the entry named **Elastic MCP**, which shows `mcp.elastic.co` as its source.
+Searching for **Elastic** also returns the [Elastic plugin for Claude](/explore-analyze/ai-features/agent-plugins/claude-plugin.md), which bundles agent skills and documentation access along with this same service.
+Select the entry named **Elastic MCP**, which shows `mcp.elastic.co` as its source, to add the connector on its own.
 :::
 :::::
 
