@@ -68,6 +68,8 @@ If you want to use {{serverless-full}}:
 
 You don't need to add machine learning capacity. The project provides it automatically when you deploy the model.
 
+You also need an API key to upload the model. Create one from the **API key** tab of the **Connection details** panel, or from the **API keys** page, which you can open with the [global search field](../../find-and-organize/find-apps-and-objects.md).
+
 :::
 
 :::{applies-item} self: ga
