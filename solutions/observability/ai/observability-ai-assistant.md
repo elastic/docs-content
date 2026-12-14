@@ -75,7 +75,7 @@ It's important to understand how your data is handled when using the AI Assistan
 :   Elastic does not use customer data for model training, but all data is processed by third-party AI providers.
 
 **Anonymization**
-:   By default, data sent to the AI Assistant is *not* anonymized, including alert data, configurations, queries, logs, and chat interactions. If you need to anonymize data, refer to [Anonymization](#obs-ai-anonymization).
+:   By default, data sent to the AI Assistant is *not* anonymized, including alert data, configurations, queries, logs, and chat interactions. If you need to anonymize data, refer to [Anonymize AI Assistant data](#obs-ai-anonymization).
 
 **Permission context**
 :   When the AI Assistant performs searches, it uses the same permissions as the current user.
@@ -518,7 +518,7 @@ Enable this feature from the **Settings** tab in AI Assistant Settings by using 
 For air-gapped environments or environments where outbound traffic must go through an HTTP proxy, installing product documentation requires special configuration. Refer to the [Knowledge base artifact settings for AI Assistants](kibana://reference/configuration-reference/ai-assistant-settings.md) for `kibana.yml` settings and proxy options. To mirror the artifact repository to your own infrastructure (S3-compatible bucket, CDN, or local path), refer to [Host an artifact repo for Elastic product documentation](../../../explore-analyze/ai-features/ai-chat-experiences/ai-assistant-host-doc-artifacts.md).
 ::::
 
-## Anonymization [obs-ai-anonymization]
+## Anonymize AI Assistant data [obs-ai-anonymization]
 ```{applies_to}
 serverless: preview
 stack: preview 9.1
@@ -527,9 +527,10 @@ stack: preview 9.1
 Anonymization masks personally identifiable or otherwise sensitive information before chat messages leave Kibana for a third-party LLM.
 Enabled rules substitute deterministic tokens (for example `EMAIL_ee4587…`) so the model can keep context without ever seeing the real value.
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` Configure anonymization on the **Anonymization** page. Masking is off by default. Refer to [](/explore-analyze/ai-features/anonymize-ai-requests.md).
+How you configure anonymization depends on your deployment type and version:
 
-{applies_to}`stack: preview 9.1-9.5` When all rules are turned off (the default), data is forwarded unchanged. The following sections describe how to configure rules in these versions.
+- {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` Use the [**Anonymization** page](/explore-analyze/ai-features/anonymize-ai-requests.md). Masking is off by default.
+- {applies_to}`stack: preview 9.1-9.5` Use the rules described in the following sections. All rules are turned off by default, so data is forwarded unchanged until you turn one on.
 
 ### How it works [obs-ai-anonymization-how]
 ```{applies_to}
