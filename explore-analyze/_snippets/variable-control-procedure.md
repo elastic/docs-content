@@ -20,4 +20,4 @@
 
 3. Save the control.
 
-The control is created. If you created it while editing a query, its variable is inserted into that query, which you can keep editing.
+The control is created. If you created it while editing a query, its variable is inserted into that query, which you can keep editing. When you select an option in the control, {{esql}} uses it in place of the variable in your query.
