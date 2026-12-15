@@ -57,7 +57,7 @@ For the full picture of what the service can and can't do, including its [availa
 ## Requirements
 
 - A ChatGPT account that can install plugins. Your workspace admin can restrict which plugins members install.
-- To use the {{mcp-service}}, an {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md). You don't need one to use the plugin's skills, which work with any cluster you can reach through the [Elastic CLI](cli://index.md).
+- To use the {{mcp-service}}, an {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md). You don't need one for the skills that work with a cluster you can reach through the [Elastic CLI](cli://index.md), though the skills that manage {{ecloud}} resources do need one.
 - To install the plugin in Codex CLI, version 0.147.0 or later. Earlier versions install the plugin's skills but silently omit the {{mcp-service}}, so the agent can't reach your projects.
 - To create a {{serverless-short}} project from ChatGPT or Codex, the **Organization owner** role, or the **Admin** [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) scoped to all projects of the type you're creating. A custom role isn't enough on its own: custom roles grant the same {{ecloud}} privileges as **Viewer**.
 

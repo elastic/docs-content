@@ -47,7 +47,7 @@ Elastic Docs MCP server
 :   A connection to the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md), which lets the agent work with the {{serverless-full}} projects you can access after you sign in.
     Of the Elastic plugins, only the [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md) includes this.
 
-Except for the [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md), which connects to {{serverless-short}} projects, Elastic plugins don't include credentials or a connection to your deployment or project.
+Elastic plugins don't include credentials. Apart from the [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md), which connects to {{serverless-short}} projects after you sign in, they don't include a connection to your deployment or project either.
 To let the agent work with your data, install and configure the [Elastic CLI](cli://index.md). Most skills that act on a cluster or on {{ecloud}} run their operations through it.
 
 ## Plugins compared to installing skills directly
