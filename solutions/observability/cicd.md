@@ -4,6 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/ci-cd-observability.html
 applies_to:
   stack: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
 ---

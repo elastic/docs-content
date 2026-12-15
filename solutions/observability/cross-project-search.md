@@ -1,7 +1,8 @@
 ---
 applies_to:
   stack: unavailable
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
 navigation_title: "Cross-project search"

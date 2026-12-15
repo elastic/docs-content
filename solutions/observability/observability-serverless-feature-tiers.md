@@ -1,7 +1,8 @@
 ---
 navigation_title: Serverless feature tiers
 applies_to:
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
 ---
@@ -35,7 +36,7 @@ The following table compares features available in Observability Complete and Ob
 | **[Rate and pattern analysis](/explore-analyze/machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md)** | ✅ | ❌ |
 | **[Service level objectives (SLO)](/solutions/observability/incident-management/service-level-objectives-slos.md)** | ✅ | ❌ |
 | **[Infrastructure and hosts](/solutions/observability/infra-and-hosts.md)** | ✅ | ❌ |
-| **[Profiling](/solutions/observability/infra-and-hosts/profiling.md)** (OpenTelemetry profiling only) {applies_to}`serverless: preview` | ✅ | ❌ |
+| **[Profiling](/solutions/observability/infra-and-hosts/profiling.md)** (OpenTelemetry profiling only) {applies_to}`serverless: { observability: preview }` | ✅ | ❌ |
 | **[APM](/solutions/observability/apm/index.md)** | ✅ | ❌ |
 | **[AI Assistant](/solutions/observability/ai/observability-ai-assistant.md)** including Elastic Managed LLMs | ✅ | ❌ |
 | **[Agent Builder](/solutions/observability/ai/agent-builder-observability.md)** | ✅ | ❌ |
