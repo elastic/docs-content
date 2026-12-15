@@ -15,14 +15,14 @@ Search capacity is made up of the compute and cache resources that {{serverless-
 In {{serverless-full}}, you don't size nodes or pick hardware. Instead, {{serverless-short}} provisions the resources, and depending on your project type, you can choose settings that influence capacity. This page explains the concepts that apply to every project type, compares how each project type determines search capacity, and links to the pages that document each project type in detail.
 
 :::{note}
-Search capacity is separate from indexing capacity. {{serverless-short}} separates search from indexing, so the two use different resources, are driven by different factors, and are billed as different VCU types.
+Search capacity is separate from indexing capacity. {{serverless-short}} separates search from indexing, so the two use different resources and are driven by different factors.
 :::
 
 ## Search capacity concepts [search-capacity-concepts]
 
 {{serverless-short}} is built on the [Search AI Lake](https://www.elastic.co/cloud/serverless/search-ai-lake) architecture, which separates storage from compute. Your data lives in durable object storage, and indexing and search run on separate tiers that scale independently. The search tier doesn't hold your data permanently. It reads from object storage through a cache on local disk.
 
-Search capacity is the size of the search tier: how much compute and cache {{serverless-short}} provisions to run your searches. The following terms describe what the search tier is, what it needs to hold, what puts demand on it, and how its size is measured:
+Search capacity is the size of the search tier: how much compute and cache {{serverless-short}} provisions to run your searches. The following terms describe what the search tier is, what it needs to hold, and what puts demand on it:
 
 The search tier
 :   The compute that runs your search queries, together with its cache. {{serverless-short}} adds and removes search resources as your project's needs change.
@@ -32,9 +32,6 @@ Search-ready data
 
 Search load
 :   The demand that active searches place on the search tier. It grows with the number of searches per second, the complexity of each search, and how much of your data each search has to scan. The higher the load, the more compute the search tier needs.
-
-Virtual compute units (VCUs)
-:   The unit that measures search capacity in {{es-serverless}} projects. Each VCU represents a fraction of RAM, CPU, and local disk for caching. VCUs are allocated in steps rather than continuously, so a change in workload doesn't always change how many VCUs your project uses.
 
 {{serverless-short}} sizes the search tier based on the volume of search-ready data and the search load. How much each one influences it depends on your project type. Depending on your project type, you can control how much data is search-ready and how much capacity is kept ready as a baseline. The next sections explain what you can adjust and which controls your project type gives you.
 
@@ -59,7 +56,9 @@ In {{es-serverless}} projects, you control search capacity with project settings
 
 All of your non-time series data is search-ready, along with the time series data inside the [Search Boost Window](/deploy-manage/deploy/elastic-cloud/project-settings.md#elasticsearch-search-boost-window). To set a minimum level that capacity never drops below, for example ahead of an expected increase in traffic, use [Minimum Search VCUs](/deploy-manage/deploy/elastic-cloud/project-settings.md#minimum-search-vcus).
 
-Search capacity is measured in Search VCUs, which are a [billing dimension](/deploy-manage/cloud-organization/billing/elasticsearch-billing-dimensions.md). You aren't charged per search request. Search VCUs follow the compute resources needed for your searchable data, search load, and performance.
+Search capacity is measured in virtual compute units (VCUs). Each VCU represents a fraction of RAM, CPU, and local disk for caching. {{serverless-short}} allocates VCUs in steps rather than continuously, so a change in workload doesn't always change how many VCUs your project uses.
+
+Search VCUs are a [billing dimension](/deploy-manage/cloud-organization/billing/elasticsearch-billing-dimensions.md). You aren't charged per search request. Search VCUs follow the compute resources needed for your searchable data, search load, and performance.
 
 ### {{es}} {{vectordb}} projects [search-capacity-vectordb]
 

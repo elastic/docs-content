@@ -63,7 +63,9 @@ The **Boost profiles** tab in **{{index-manage-app}}** lists the profiles in you
 6. Set the options for the profile type.
 
     * **Index profiles** have these options:
+        <!-- TODO: add back when the One extra copy option is available.
         * **One extra copy**: keeps an additional copy of the data, so search isn't affected if one copy becomes unavailable.
+        -->
         * **Prewarm**: loads data into cache ahead of time, so the first query doesn't wait. Cached data can still be evicted unless it is also pinned.
         * **Pinned**: keeps cached data from being evicted.
     * **Data stream profiles** set min boost and max boost for each of three phases, based on the age of the data. All three phases are required:
