@@ -1,6 +1,6 @@
 ---
 navigation_title: "Context Engine"
-description: Learn how AI indices, sources, automations, and Knowledge Indicators make context available to agents.
+description: Learn how AI indices, sources, automations, and knowledge documents make context available to agents.
 type: overview
 applies_to:
   stack: experimental 9.6
@@ -19,10 +19,10 @@ products:
 
 {{context-engine}} enables you to distill raw source data into context optimized for retrieval by agents and applications. Without reusable context, agents can spend each run rediscovering which data to use, what it means, and how to query it. Building this context up front reduces repeated source data scanning and interpretation, helping agents respond faster and use fewer model tokens.
 
-Automations distill source data into Knowledge Indicators (KIs). Agents and applications retrieve KIs and memories from an AI index, and agents can write memories to it:
+Automations distill source data into knowledge documents. Agents and applications retrieve knowledge documents and memories from an AI index, and agents can write memories to it:
 
 :::{image} context-engine/images/context-engine-flow.svg
-:alt: Automations analyze sources and generate Knowledge Indicators in an AI index. Agents and applications retrieve KIs and memories, and agents write memories. Agents can use KI guidance to query sources directly. Agent traces can reveal where KIs need improvement.
+:alt: Automations analyze sources and generate knowledge documents in an AI index. Agents and applications retrieve knowledge documents and memories, and agents write memories. Agents can use knowledge document guidance to query sources directly. Agent traces can reveal where knowledge documents need improvement.
 :width: 100%
 :::
 
@@ -41,10 +41,10 @@ For example, consider an agent asked to summarize the issues affecting your larg
 
 | Without {{context-engine}} | With {{context-engine}} |
 | --- | --- |
-| Discover the relevant sources and inspect their structure during the agent run. | Retrieve KIs that describe the relevant sources and when to use them. |
+| Discover the relevant sources and inspect their structure during the agent run. | Retrieve knowledge documents that describe the relevant sources and when to use them. |
 | Infer business meaning, relationships between customers, and known limitations. | Reuse context that automations generated from the source data. |
 | Develop and test queries before addressing the task. | Follow verified query guidance when source data must be queried directly. |
-| Repeat the same interpretation in later runs or other agents. | Refine the automation and regenerate its KIs so future runs can use the improvement. |
+| Repeat the same interpretation in later runs or other agents. | Refine the automation and regenerate its knowledge documents so future runs can use the improvement. |
 
 ## How {{context-engine}} works
 
@@ -60,8 +60,8 @@ Create an [AI index](context-engine/concepts.md#ai-indices) for a defined area o
 Add one or more [sources](context-engine/concepts.md#sources) that contain the relevant data.
 ::::
 
-::::{step} Generate Knowledge Indicators
-Configure [automations](context-engine/concepts.md#automations-and-workflows), implemented as [Elastic Workflows](/explore-analyze/workflows.md), to generate and refresh [KIs](context-engine/concepts.md#knowledge-indicators) from those sources.
+::::{step} Generate knowledge documents
+Configure [automations](context-engine/concepts.md#automations-and-workflows), implemented as [Elastic Workflows](/explore-analyze/workflows.md), to generate and refresh [knowledge documents](context-engine/concepts.md#knowledge-documents) from those sources.
 ::::
 
 ::::{step} Make the context available
@@ -69,26 +69,26 @@ Make the AI index available to an [agent or application](context-engine/concepts
 ::::
 
 ::::{step} Configure context retrieval
-Configure the agent or application with the appropriate [tools and instructions](context-engine/concepts.md#tools-system-instructions-and-skills) to retrieve KIs and memories. For a memory-enabled AI index, give the agent operations to write and forget memories. Provide source-query tools when the agent should use KI guidance to retrieve more detailed or up-to-date information directly from source data.
+Configure the agent or application with the appropriate [tools and instructions](context-engine/concepts.md#tools-system-instructions-and-skills) to retrieve knowledge documents and memories. For a memory-enabled AI index, give the agent operations to write and forget memories. Provide source-query tools when the agent should use knowledge document guidance to retrieve more detailed or up-to-date information directly from source data.
 ::::
 
 ::::{step} Evaluate and improve the context
-Review KIs and [agent traces](context-engine/concepts.md#agent-traces) to identify missing, misleading, or underused context. Refine the sources or automations, regenerate the KIs, and repeat as questions and source data change. Forget memories when they are no longer valid or useful.
+Review knowledge documents and [agent traces](context-engine/concepts.md#agent-traces) to identify missing, misleading, or underused context. Refine the sources or automations, regenerate the knowledge documents, and repeat as questions and source data change. Forget memories when they are no longer valid or useful.
 ::::
 
 :::::
 
 ## {{context-engine}} quickstart
 
-Follow the [{{context-engine}} quickstart](context-engine/quickstart.md) to create an AI index from existing {{es}} data, generate your first KI, and test how an {{agent-builder}} agent uses it.
+Follow the [{{context-engine}} quickstart](context-engine/quickstart.md) to create an AI index from existing {{es}} data, generate your first knowledge document, and test how an {{agent-builder}} agent uses it.
 
 ## {{context-engine}} concepts
 
-Learn how AI indices, sources, automations, KIs, memories, and agent access fit together in [{{context-engine}} concepts](context-engine/concepts.md).
+Learn how AI indices, sources, automations, knowledge documents, memories, and agent access fit together in [{{context-engine}} concepts](context-engine/concepts.md).
 
 ## Build and maintain an AI index
 
-Learn how to choose source data, select a KI generation strategy, review automations, and maintain useful context in [Build and maintain an AI index](context-engine/build-and-maintain-ai-index.md).
+Learn how to choose source data, select a knowledge document generation strategy, review automations, and maintain useful context in [Build and maintain an AI index](context-engine/build-and-maintain-ai-index.md).
 
 ## Use an AI index
 
