@@ -69,7 +69,7 @@ stack: ga 9.6+
 serverless: ga
 ```
 
-You can send up to 100,000 characters in a single message. If your message is longer, the chat input shows a "Message is too long" warning with the current character count, and you can't send the message until you shorten it. Each [attached image](#attach-images-to-a-message) and [slash command](skills.md#how-skills-are-invoked) adds a short text reference to the count, such as the file name or skill ID, so the count can be slightly higher than the visible text. The image itself doesn't count toward the limit.
+You can send up to 100,000 characters in a single message. If your message is longer, the chat input shows a "Message is too long" warning with the current character count, and you can't send the message until you shorten it. Each [attached file](#agent-builder-attach-files) and [slash command](skills.md#how-skills-are-invoked) adds a short text reference to the count, such as the file name or skill ID, so the count can be slightly higher than the visible text. The file itself doesn't count toward the limit.
 
 #### Select a different agent
 
@@ -105,22 +105,27 @@ The following screenshot shows the model selector in the chat interface.
 :screenshot:
 :::
 
-### Attach images to a message
+### Attach files to a message [agent-builder-attach-files]
 
 ```{applies_to}
 stack: ga 9.6+
 serverless: ga
 ```
 
-Paste an image from your clipboard into the chat input to give the agent visual context, such as a screenshot, a photo, or a diagram.
+Attach files to a message to give the agent more context. You can attach:
 
-To attach an image:
+- Images, such as a screenshot, a photo, or a diagram.
+- {applies_to}`stack: ga 9.7+` Documents: Markdown, plain text, CSV, and [PDF](#agent-builder-attach-pdf-limits) files.
 
-1. Copy the image to your clipboard.
-2. In the chat input, press {kbd}`ctrl|cmd+v`. A chip with the file name appears in the message text, and a thumbnail appears above the message text when the upload finishes.
-3. Wait for all attached images to finish uploading, then submit the message. You can't submit it while an upload is in progress.
+To attach a file, do one of the following:
 
-The following example shows a pasted image attached to a message, ready to send:
+- Copy the file to your clipboard, then press {kbd}`ctrl|cmd+v` in the chat input.
+- {applies_to}`stack: ga 9.7+` Drag the file onto the chat input and drop it.
+- {applies_to}`stack: ga 9.7+` Select the **Attach files** icon {icon}`plus` below the chat input, then select one or more files.
+
+A chip with the file name appears in the message text, and a thumbnail appears above it when the upload finishes. Wait for all files to finish uploading before you submit the message. You can't attach files while the agent is responding.
+
+The following example shows an image attached to a message, ready to send:
 
 :::{image} images/agent-builder-image-attachment.png
 :alt: Chat input with an image thumbnail above the message text, followed by an image.png file chip, with the model selector and send button below
@@ -128,16 +133,43 @@ The following example shows a pasted image attached to a message, ready to send:
 :screenshot:
 :::
 
-To remove an image before you submit the message, hover over its thumbnail and select the **Remove attachment** icon {icon}`cross`, or delete the image's chip from the message text.
+To remove a file before you submit the message, hover over its thumbnail and select the **Remove attachment** icon {icon}`cross`, or delete the file's chip from the message text.
 
-After you submit the message, the image appears in the conversation history. In later messages, the agent can look at the image again if it needs to.
+After you submit the message, the file appears in the conversation history. In later messages, the agent can look at the file again if it needs to.
 
-#### Requirements and limits
+#### Image requirements and limits [agent-builder-attach-image-limits]
 
 - The selected [model](models.md) must support image input. {{agent-builder}} doesn't check this before sending. If the model doesn't support images, the agent might fail partway through its response, or ignore the image without saying so.
 - You can attach up to 10 images to a single message.
 - Each image must be a PNG or JPEG file no larger than 3.5 MB.
-- Pasting is the only way to attach an image. You can't drag a file onto the input or select one from a file picker.
+
+#### Document requirements and limits [agent-builder-attach-document-limits]
+
+```{applies_to}
+stack: ga 9.7+
+serverless: ga
+```
+
+The agent reads the text of a document, not the file itself. {{agent-builder}} reads Markdown, plain text, and CSV files in your browser when you attach them.
+
+- You can attach up to 10 documents to a single message.
+- Markdown, plain text, and CSV files must use UTF-8 encoding. For example, to export a CSV file from Microsoft Excel, save it as **CSV UTF-8**.
+- The text of each document must be no longer than 60,000 characters, roughly 10 to 15 pages of dense text. For a Markdown, plain text, or CSV file with English text, that's about 60 KB.
+
+#### PDF requirements and limits [agent-builder-attach-pdf-limits]
+
+```{applies_to}
+stack: preview 9.7+
+serverless: preview
+```
+
+{{agent-builder}} uploads a PDF when you attach it, and extracts its text after you submit the message. Extracting the text can take up to about 90 seconds for each PDF.
+
+- Reading a PDF requires an {{infer}} endpoint for the `document_extraction` task type, such as the preconfigured `.jina-reader` endpoint on the [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md#document-extraction-on-eis). On {{ece}}, {{eck}}, or self-managed clusters, you can use EIS through [Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md). If no such endpoint is available, you can't attach PDF files.
+- Each PDF file must be no larger than 10 MB.
+- PDF files count toward the limit of 10 documents per message.
+- The text extracted from each PDF must be no longer than 60,000 characters.
+- {{agent-builder}} can't read text from scanned PDFs, where each page is an image.
 
 ### Chat with data from multiple projects [agent-builder-cps-scope]
 ```{applies_to}
