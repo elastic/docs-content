@@ -3,7 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-azure-native.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
 ---

@@ -3,7 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/gcp-dataflow.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
 ---
@@ -26,7 +27,7 @@ Create an [{{ech}}](https://cloud.elastic.co/registration?page=docs&placement=do
 This tutorial assumes the {{es}} cluster is already running.
 
 :::::{applies-switch}
-::::{applies-item} serverless: ga
+::::{applies-item} { serverless: { observability: ga } }
 For {{obs-serverless}} projects, you need your **{{es}} endpoint URL** and an **API key**.
 
 :::{include} /deploy-manage/deploy/elastic-cloud/_snippets/find-endpoint-serverless-console.md
