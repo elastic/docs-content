@@ -10,9 +10,9 @@ type: overview
 
 # Migrate to {{serverless-full}}
 
-The Serverless migration guide brings together the procedures for moving your Elastic environment to {{serverless-full}}, whether you start from {{ech}}, {{ece}}, {{eck}}, or a self-managed {{es}} cluster. It takes you from assessing your current setup to running your workloads in production.
-
 With {{serverless-short}}, Elastic manages the underlying infrastructure, scaling, and backups. Elastic continuously updates your project, so you get new features and improvements as they become available for your project without having to schedule upgrades.
+
+Use this guide to move your Elastic environment to {{serverless-full}} from {{ech}}, {{ece}}, {{eck}}, or a self-managed {{es}} cluster. It takes you from assessing your current setup to running your workloads in production.
 
 Moving an entire environment can be complex. With a representative subset of your data and configuration, you might have a working test environment in a few hours or a couple of days. Testing and validating your workflows and moving to production can take days or weeks, depending on the size and complexity of your environment.
 
