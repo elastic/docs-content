@@ -158,7 +158,9 @@ POST /logs.otel/_bulk
 
 After configuring your data source, confirm data is appearing in Discover.
 
-For wired streams, you first need to make the index pattern available:
+In Discover's {{esql}} mode, query the endpoint you sent data to, for example `FROM logs.otel`. This query doesn't need a {{data-source}} or the `observability:logSources` setting.
+
+In Discover's classic mode, you first need to make the index pattern available for wired streams:
 
 1. Manually [create a {{data-source}}](../../../explore-analyze/find-and-organize/data-views/create-data-view.md) for the wired streams index pattern (`logs,logs.*`).
 1. Add the wired streams index pattern (`logs,logs.*`) to the `observability:logSources` {{kib}} advanced setting, which you can open from the navigation menu or by using the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).

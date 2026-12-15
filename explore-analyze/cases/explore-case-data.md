@@ -25,8 +25,11 @@ Case analytics data behaves like any other {{es}} data in [Discover](../discover
 The first time a case is created or used in a space, {{kib}} creates a managed **Case Analytics** {{data-source}} that covers all three analytics indices and is ready to use in Discover and Lens.
 
 1. Go to [Discover](../discover.md) or [Lens](../visualize/lens.md).
-2. Select the **Case Analytics** {{data-source}}.
-3. Search, filter, and visualize case fields. To find typed case fields in the field list, filter by `_as_` (for example, `case.effort_as_integer`).
+2. Select the case data:
+
+   - In Discover's {{esql}} mode, enter `FROM .cases` to query cases. To query the actions taken on cases or the items attached to them, use `.cases-activity` or `.cases-attachments` instead.
+   - In Discover's classic mode, or in Lens, select the **Case Analytics** {{data-source}}.
+3. Search, filter, and visualize case fields. To find typed case fields in the {{data-source}}, filter its field list by `_as_` (for example, `case.effort_as_integer`). In {{esql}} mode, refer to [Analyze case fields](analyze-case-fields.md) to query case template and custom field values.
 
 You can save visualizations to dashboards and use the same indices as the basis for [alerting rules](../alerting.md), like any other {{es}} data.
 ::::

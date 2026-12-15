@@ -20,8 +20,15 @@ The steps to follow are:
 
 * copy the `session.id` from the relevant document.
 * Open the Discover page.
-* If Discover opens in {{esql}} mode, [switch to classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode). Then select the appropriate data view (use `APM` to search all data streams)
-* set filter to the copied `session.id`
+* In {{esql}} mode, enter the following query:
+
+  ```esql
+  FROM traces-apm*,logs-apm*,traces-*.otel-*,logs-*.otel-*
+  | WHERE session.id == "<copied session id guid>"
+  ```
+
+  The query reads the default APM indices for spans and events. If you changed the APM indices, use your own index patterns instead.
+* In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), select the appropriate data view (use `APM` to search all data streams). Then set the filter to the copied `session.id`.
 
 Here we can see the `session.id` guid in the metadata viewer in the error detail view:
 
@@ -37,14 +44,14 @@ Copy this value and open the Discover page:
 :screenshot:
 :::
 
-Set the data view. `APM` selected in the example:
+In classic mode, set the data view. `APM` selected in the example:
 
 :::{image} /solutions/images/observability-mobile-session-explorer-apm.png
 :alt: Example view of Explorer selecting APM data view
 :screenshot:
 :::
 
-Filter using the `session.id`: `session.id: "<copied session id guid>"`:
+In classic mode, filter using the `session.id`: `session.id: "<copied session id guid>"`:
 
 :::{image} /solutions/images/observability-mobile-session-filter-discover.png
 :alt: Filter Explor using session.id
