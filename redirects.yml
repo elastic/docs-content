@@ -1804,7 +1804,7 @@ redirects:
   'reference/autoops-insights/loaded_data_nodes.md': 'autoops-insights://elasticsearch/loaded_data_nodes.md'
   'reference/autoops-insights/loaded_frozen_tier_data_nodes.md': 'autoops-insights://elasticsearch/loaded_frozen_tier_data_nodes.md'
   'reference/autoops-insights/loaded_hot_tier_data_nodes.md': 'autoops-insights://elasticsearch/loaded_hot_tier_data_nodes.md'
-  'reference/autoops-insights/loaded_master_eligible_nodes.md': 'autoops-insights://elasticsearch/loaded_master_eligible_nodes.md'
+  'reference/autoops-insights/loaded_master_eligible_nodes.md': 'autoops-insights://elasticsearch/master_eligible_nodes_under_extra_load.md'
   'reference/autoops-insights/loaded_warm_tier_data_nodes.md': 'autoops-insights://elasticsearch/loaded_warm_tier_data_nodes.md'
   'reference/autoops-insights/long_running_bulk_index_task.md': 'autoops-insights://elasticsearch/long_running_bulk_index_task.md'
   'reference/autoops-insights/long_running_delete_by_query_task.md': 'autoops-insights://elasticsearch/long_running_delete_by_query_task.md'
