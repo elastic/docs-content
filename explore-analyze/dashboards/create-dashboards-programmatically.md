@@ -61,7 +61,7 @@ Panel types without a defined schema, such as Maps, aren't supported yet and ret
 
 A `GET` response doesn't always contain the whole dashboard. It leaves out panels that the API can't return, such as Maps and other panel types without a defined schema. It also leaves out dashboard settings that fail validation, such as the time range, or resets them to their default values, such as the tags. The `warnings` field of the response lists each panel and setting that the response left out or reset.
 
-`PUT` replaces the whole dashboard. If you use the `data` object of a `GET` response as the body of a `PUT` request, the dashboard loses the panels and settings that the response left out, and the settings that the response reset are saved with their default values. Before you send that request, check the `warnings` field of the `GET` response:
+`PUT` replaces the whole dashboard. If you use the `data` object of a `GET` response as the body of a `PUT` request, the dashboard loses the panels and settings that the response left out. The settings that the response reset are saved with their default values. Before you send that request, check the `warnings` field of the `GET` response:
 
 - If the field lists panels, edit that dashboard in {{kib}} instead.
 - If the field lists only settings, set the values you want for them in the request body.
