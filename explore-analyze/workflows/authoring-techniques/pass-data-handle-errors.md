@@ -163,7 +163,7 @@ on-failure:
   continue: true
 ```
 
-A step that fails with `continue` doesn't fail the run. If no later step fails, the run ends with the **Success** status and [`workflows.failed` handler workflows](#workflows-cross-workflow-handler) don't start. To react to the failure, check `steps.<name>.error` in a later step. To see it afterward, open the run in the **Executions** tab.
+A step that fails with `continue` doesn't fail the run. If no later step fails, the run ends with the **Success** status and [`workflows.failed` handler workflows](#workflows-cross-workflow-handler) don't start. To see the failure afterward, open the run in the **Executions** tab. To run different steps when the step fails, add an [`if` step](/explore-analyze/workflows/steps/if.md) later in the workflow that checks `steps.<name>.error`. For an example, refer to [`steps.<name>.error`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-step-error).
 
 ### Abort [workflows-on-failure-abort]
 
