@@ -3,7 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/logs-index-template.html
 applies_to:
   stack: all
-  serverless: all
+  serverless:
+    observability: all
 products:
   - id: observability
 ---

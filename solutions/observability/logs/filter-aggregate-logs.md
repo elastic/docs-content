@@ -4,7 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-filter-and-aggregate-logs.html
 applies_to:
   stack: all
-  serverless: all
+  serverless:
+    observability: all
 products:
   - id: observability
   - id: cloud-serverless
