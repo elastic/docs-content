@@ -115,6 +115,8 @@ The `transform-to-openapi` command (run by `make contrib`) is used for client li
 
 [OpenAPI overlays](https://github.com/OAI/Overlay-Specification?tab=readme-ov-file#overlay-specification) are used to handle publisher-specific requirements or work around rendering limitations. For example, they define the tags with their descriptions and display names, and they add the `info` text.
 
+The overlays are applied with the [BinkyLabs OpenAPI Overlays CLI](https://github.com/BinkyLabs/openapi-overlays-dotnet), so you need the [.NET SDK](https://dotnet.microsoft.com/download) 8 or later. The `make` target installs the pinned version of the tool.
+
 ```shell
 make overlay-api-explorer
 ```
