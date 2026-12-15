@@ -27,7 +27,7 @@ For **serverless Observability projects**, you must be signed in as a user with 
 
 For **Elastic Stack deployments**, you must be signed into {{kib}} as a user with at least [synthetics write permissions](/solutions/observability/synthetics/writer-role.md), and Monitor Management must be enabled by an administrator as described in [Setup role](/solutions/observability/synthetics/setup-role.md).
 
-Working with a Synthetics project requires working with the Elastic Synthetics CLI tool, which can be invoked via the `npx @elastic/synthetics` command. Before getting started you’ll need to:
+Working with a Synthetics project requires working with the Elastic Synthetics CLI tool, which can be invoked via the `npx @elastic/synthetics` command. Before getting started you'll need to:
 
 1. Install [Node.js](https://nodejs.dev/en/)
 2. Install the package:
@@ -44,7 +44,7 @@ Working with a Synthetics project requires working with the Elastic Synthetics C
 
 You should also decide where you want to run the monitors before getting started. You can run monitors in Synthetics projects on one or both of the following:
 
-* **Elastic’s global managed testing infrastructure**: With Elastic’s global managed testing infrastructure, you can create and run monitors in multiple locations without having to manage your own infrastructure. Elastic takes care of software updates and capacity planning for you.
+* **Elastic's global managed testing infrastructure**: With Elastic's global managed testing infrastructure, you can create and run monitors in multiple locations without having to manage your own infrastructure. Elastic takes care of software updates and capacity planning for you.
 * **{{private-location}}s**: {{private-location}}s allow you to run monitors from your own premises. To use {{private-location}}s you must create a {{private-location}} before continuing. For step-by-step instructions, refer to [Monitor resources on private networks](/solutions/observability/synthetics/monitor-resources-on-private-networks.md).
 
 % Stateful only for following note?
@@ -72,7 +72,7 @@ Then, follow the prompts on screen to set up the correct default variables for y
     4. Click **Generate Project API key**. You must be logged in as a user with [Editor](/solutions/observability/synthetics/grant-access-to-secured-resources.md) access to generate a key.
 
         ::::{note}
-        To use an API key to push to Elastic’s global managed testing infrastructure, the *Elastic managed locations enabled* toggle must be on when generating the API key. If the *Elastic managed locations enabled* toggle is disabled, an administrator has restricted access to Elastic’s global managed testing infrastructure.
+        To use an API key to push to Elastic's global managed testing infrastructure, the *Elastic managed locations enabled* toggle must be on when generating the API key. If the *Elastic managed locations enabled* toggle is disabled, an administrator has restricted access to Elastic's global managed testing infrastructure.
 
         ::::
 
@@ -80,22 +80,21 @@ Then, follow the prompts on screen to set up the correct default variables for y
 
 Then, take a look at key files and directories inside your Synthetics project:
 
-* `journeys` is where you’ll add `.ts` and `.js` files defining your browser monitors. When you create a new Synthetics project, this directory will contain files defining sample monitors.
-* `lightweight` is where you’ll add `.yaml` files defining your lightweight monitors. When you create a new Synthetics project, this directory will contain a file defining sample monitors.
+* `journeys` is where you'll add `.ts` and `.js` files defining your browser monitors. When you create a new Synthetics project, this directory will contain files defining sample monitors.
+* `lightweight` is where you'll add `.yaml` files defining your lightweight monitors. When you create a new Synthetics project, this directory will contain a file defining sample monitors.
 * `synthetics.config.ts` contains settings for your Synthetics project. When you create a new Synthetics project, it will contain some basic configuration options that you can customize later.
 
     ::::{note}
-    The `synthetics.config.ts` in the sample Synthetics project uses a location on Elastic’s global managed testing infrastructure. Administrators can restrict access to Elastic’s global managed testing infrastructure. When you attempt to [`push` the sample monitors](/solutions/observability/synthetics/create-monitors-with-projects.md#synthetics-get-started-project-test-and-connect-to-your-observability-project), if you see an error stating that you don’t have permission to use Elastic managed global locations, refer to the [troubleshooting guide](/troubleshoot/observability/troubleshooting-synthetics.md#synthetics-troubleshooting-no-locations) for guidance.
+    The `synthetics.config.ts` in the sample Synthetics project uses a location on Elastic's global managed testing infrastructure. Administrators can restrict access to Elastic's global managed testing infrastructure. When you attempt to [`push` the sample monitors](/solutions/observability/synthetics/create-monitors-with-projects.md#synthetics-get-started-project-test-and-connect-to-your-observability-project), if you see an error stating that you don't have permission to use Elastic managed global locations, refer to the [troubleshooting guide](/troubleshoot/observability/troubleshooting-synthetics.md#synthetics-troubleshooting-no-locations) for guidance.
 
     ::::
 
 * `package.json` contains NPM settings for your Synthetics project. Learn more in the [NPM documentation](https://docs.npmjs.com/about-packages-and-modules).
 * `.github` contains sample workflow files to use with GitHub Actions.
 
-
 ## Examine sample monitors [synthetics-get-started-project-examine-sample-monitors]
 
-Inside the `lightweight` directory you’ll find sample lightweight monitors. Here’s an example of a YAML file defining a lightweight monitor:
+Inside the `lightweight` directory you'll find sample lightweight monitors. Here's an example of a YAML file defining a lightweight monitor:
 
 ```yaml
 # lightweight.yml
@@ -109,7 +108,7 @@ heartbeat.monitors:
 
 For more details on lightweight monitor configuration options, refer to [Configure lightweight monitors](/solutions/observability/synthetics/configure-lightweight-monitors.md).
 
-Inside the `journeys` directory you’ll find sample browser monitors. Here’s an example of a TypeScript file defining a browser monitor:
+Inside the `journeys` directory you'll find sample browser monitors. Here's an example of a TypeScript file defining a browser monitor:
 
 ```ts
 // example.journey.ts
@@ -137,34 +136,6 @@ For more details on writing journeys and configuring browser monitors, refer to 
 ## Test and connect to your Observability project or Elastic Stack deployment[synthetics-get-started-project-test-and-connect-to-your-observability-project]
 
 :::::{applies-switch}
-
-::::{applies-item} stack:
-
-While inside the project directory you can do two things with the `npx @elastic/synthetics` command:
-
-* Test browser-based monitors locally. To run all journeys defined in `.ts` and `.js` files:
-
-    ```sh
-    npx @elastic/synthetics journeys
-    ```
-
-* Push all monitor configurations to an Elastic deployment. Run the following command from inside your project:
-
-    ```sh
-    npx @elastic/synthetics push --auth $SYNTHETICS_API_KEY --url <kibana-url>
-    ```
-
-One monitor will appear in the {{synthetics-app}} for each journey or lightweight monitor, and you’ll manage all monitors from your local environment. For more details on using the `push` command, refer to [`@elastic/synthetics push`](/solutions/observability/synthetics/cli.md#elastic-synthetics-push-command).
-
-:::{note}
-If you’ve [added a {{private-location}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md), you can `push` to that {{private-location}}.
-
-To list available {{private-location}}s, run the [`elastic-synthetics locations` command](/solutions/observability/synthetics/cli.md#elastic-synthetics-locations-command) with the {{kib}} URL for the deployment from which to fetch available locations.
-
-:::
-
-::::
-
 ::::{applies-item} serverless:
 
 While inside the Synthetics project directory you can do two things with the `npx @elastic/synthetics` command:
@@ -181,17 +152,40 @@ While inside the Synthetics project directory you can do two things with the `np
     npx @elastic/synthetics push --auth $SYNTHETICS_API_KEY --url <observability-project-url>
     ```
 
-One monitor will appear in the Synthetics UI for each journey or lightweight monitor, and you’ll manage all monitors from your local environment. For more details on using the `push` command, refer to [`@elastic/synthetics push`](/solutions/observability/synthetics/cli.md#elastic-synthetics-push-command).
+One monitor will appear in the Synthetics UI for each journey or lightweight monitor, and you'll manage all monitors from your local environment. For more details on using the `push` command, refer to [`@elastic/synthetics push`](/solutions/observability/synthetics/cli.md#elastic-synthetics-push-command).
 
 :::{note}
-If you’ve [added a {{private-location}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md), you can `push` to that {{private-location}}.
+If you've [added a {{private-location}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md), you can `push` to that {{private-location}}.
 
 To list available {{private-location}}s, run the [`elastic-synthetics locations` command](/solutions/observability/synthetics/cli.md#elastic-synthetics-locations-command) with the URL for the Observability project from which to fetch available locations.
 
 :::
-
 ::::
+::::{applies-item} stack:
 
+While inside the project directory you can do two things with the `npx @elastic/synthetics` command:
+
+* Test browser-based monitors locally. To run all journeys defined in `.ts` and `.js` files:
+
+    ```sh
+    npx @elastic/synthetics journeys
+    ```
+
+* Push all monitor configurations to an Elastic deployment. Run the following command from inside your project:
+
+    ```sh
+    npx @elastic/synthetics push --auth $SYNTHETICS_API_KEY --url <kibana-url>
+    ```
+
+One monitor will appear in the {{synthetics-app}} for each journey or lightweight monitor, and you'll manage all monitors from your local environment. For more details on using the `push` command, refer to [`@elastic/synthetics push`](/solutions/observability/synthetics/cli.md#elastic-synthetics-push-command).
+
+:::{note}
+If you've [added a {{private-location}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md), you can `push` to that {{private-location}}.
+
+To list available {{private-location}}s, run the [`elastic-synthetics locations` command](/solutions/observability/synthetics/cli.md#elastic-synthetics-locations-command) with the {{kib}} URL for the deployment from which to fetch available locations.
+
+:::
+::::
 :::::
 
 ## View in the Synthetics UI [synthetics-get-started-project-view-in-your-observability-project]
@@ -199,7 +193,7 @@ To list available {{private-location}}s, run the [`elastic-synthetics locations`
 Then, go to **Synthetics** in your serverless Observability project or in {{kib}}. You should see your newly pushed monitors running. You can also go to the **Management** tab to see the monitors' configuration settings.
 
 ::::{note}
-When a monitor is created or updated, the first run might not occur immediately, but the time it takes for the first run to occur will be less than the monitor’s configured frequency. For example, if you create a monitor and configure it to run every 10 minutes, the first run will occur within 10 minutes of being created. After the first run, the monitor will begin running regularly based on the configured frequency. You can run a manual test if you want to see the results more quickly.
+When a monitor is created or updated, the first run might not occur immediately, but the time it takes for the first run to occur will be less than the monitor's configured frequency. For example, if you create a monitor and configure it to run every 10 minutes, the first run will occur within 10 minutes of being created. After the first run, the monitor will begin running regularly based on the configured frequency. You can run a manual test if you want to see the results more quickly.
 
 ::::
 

@@ -1,5 +1,5 @@
 ---
-navigation_title: "EIS for {{ece}}, {{eck}}, and self-managed clusters"
+navigation_title: "ECE, ECK, & self-managed"
 applies_to:
   deployment:
     self:
