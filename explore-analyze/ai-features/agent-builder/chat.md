@@ -115,7 +115,7 @@ serverless: ga
 Attach files to a message to give the agent more context. You can attach:
 
 - Images, such as a screenshot, a photo, or a diagram.
-- {applies_to}`stack: ga 9.7+` Documents: PDF, Markdown, plain text, and CSV files.
+- {applies_to}`stack: ga 9.7+` Documents: Markdown, plain text, CSV, and [PDF](#agent-builder-attach-pdf-limits) files.
 
 To attach a file, do one of the following:
 
@@ -123,7 +123,7 @@ To attach a file, do one of the following:
 - {applies_to}`stack: ga 9.7+` Drag the file onto the chat input and drop it.
 - {applies_to}`stack: ga 9.7+` Select the **Attach files** icon {icon}`plus` below the chat input, then select one or more files.
 
-Wait for all files to finish uploading before you submit the message.
+A chip with the file name appears in the message text, and a thumbnail appears above it when the upload finishes. Wait for all files to finish uploading before you submit the message. You can't attach files while the agent is responding.
 
 The following example shows an image attached to a message, ready to send:
 
@@ -137,36 +137,39 @@ To remove a file before you submit the message, hover over its thumbnail and sel
 
 After you submit the message, the file appears in the conversation history. In later messages, the agent can look at the file again if it needs to.
 
-You can't attach files while the agent is responding.
+#### Image requirements and limits [agent-builder-attach-image-limits]
 
-#### How the agent reads documents [agent-builder-attach-documents]
+- The selected [model](models.md) must support image input. {{agent-builder}} doesn't check this before sending. If the model doesn't support images, the agent might fail partway through its response, or ignore the image without saying so.
+- You can attach up to 10 images to a single message.
+- Each image must be a PNG or JPEG file no larger than 3.5 MB.
+
+#### Document requirements and limits [agent-builder-attach-document-limits]
 
 ```{applies_to}
 stack: ga 9.7+
 serverless: ga
 ```
 
-The agent reads the text of a document, not the file itself:
+The agent reads the text of a document, not the file itself. {{agent-builder}} reads Markdown, plain text, and CSV files in your browser when you attach them.
 
-- **Markdown, plain text, and CSV files**: {{agent-builder}} reads the text in your browser when you attach the file.
-- {applies_to}`stack: preview 9.7+` {applies_to}`serverless: preview` **PDF files**: {{agent-builder}} uploads the file when you attach it, and extracts its text after you submit the message. Extracting the text can take up to about 90 seconds for each PDF before the agent starts to respond.
-
-#### Requirements and limits [agent-builder-attach-limits]
-
-For images:
-
-- The selected [model](models.md) must support image input. {{agent-builder}} doesn't check this before sending. If the model doesn't support images, the agent might fail partway through its response, or ignore the image without saying so.
-- You can attach up to 10 images to a single message.
-- Each image must be a PNG or JPEG file no larger than 3.5 MB.
-
-For documents {applies_to}`stack: ga 9.7+`:
-
-- {applies_to}`stack: preview 9.7+` {applies_to}`serverless: preview` Reading a PDF requires an {{infer}} endpoint for the `document_extraction` task type, such as the preconfigured `.jina-reader` endpoint on the [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md#document-extraction-on-eis). On {{ece}}, {{eck}}, or self-managed clusters, you can use EIS through [Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md). If no such endpoint is available, you can't attach PDF files. Markdown, plain text, and CSV files don't need an endpoint.
 - You can attach up to 10 documents to a single message.
-- Each PDF file must be no larger than 10 MB.
 - Markdown, plain text, and CSV files must use UTF-8 encoding. For example, to export a CSV file from Microsoft Excel, save it as **CSV UTF-8**.
 - The text of each document must be no longer than 60,000 characters, roughly 10 to 15 pages of dense text. For a Markdown, plain text, or CSV file with English text, that's about 60 KB.
-- {applies_to}`stack: preview 9.7+` {applies_to}`serverless: preview` {{agent-builder}} can't read text from scanned PDFs, where each page is an image.
+
+#### PDF requirements and limits [agent-builder-attach-pdf-limits]
+
+```{applies_to}
+stack: preview 9.7+
+serverless: preview
+```
+
+{{agent-builder}} uploads a PDF when you attach it, and extracts its text after you submit the message. Extracting the text can take up to about 90 seconds for each PDF.
+
+- Reading a PDF requires an {{infer}} endpoint for the `document_extraction` task type, such as the preconfigured `.jina-reader` endpoint on the [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md#document-extraction-on-eis). On {{ece}}, {{eck}}, or self-managed clusters, you can use EIS through [Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md). If no such endpoint is available, you can't attach PDF files.
+- Each PDF file must be no larger than 10 MB.
+- PDF files count toward the limit of 10 documents per message.
+- The text extracted from each PDF must be no longer than 60,000 characters.
+- {{agent-builder}} can't read text from scanned PDFs, where each page is an image.
 
 ### Chat with data from multiple projects [agent-builder-cps-scope]
 ```{applies_to}
