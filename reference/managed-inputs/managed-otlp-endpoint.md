@@ -3,13 +3,17 @@ navigation_title: Managed OTLP Endpoint
 description: Reference documentation for the Elastic Cloud Managed OTLP Endpoint.
 applies_to:
   serverless:
+    elasticsearch: ga
     observability: ga
     security: ga
   deployment:
     ech: ga
 products:
   - id: cloud-serverless
+  - id: cloud-hosted
+  - id: elasticsearch
   - id: observability
+  - id: security
   - id: edot-collector
 ---
 
@@ -19,15 +23,17 @@ The {{motlp}} allows you to send OpenTelemetry data directly to {{ecloud}} using
 
 The endpoint provides a resilient ingestion layer that integrates with serverless autoscaling and offloads ingestion processing from {{ech}} clusters.
 
+The {{motlp}} has its own ingestion host, separate from the {{es}} endpoint of your deployment or project. It isn't the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md), which accepts OTLP requests on the `/_otlp` path of the {{es}} host itself. The two differ in what they do with your data as well as in where you send it: the {{motlp}} enriches traces and produces pre-aggregated {{product.apm}} metrics, while `/_otlp` is a native ingest API that stores records as it receives them.
+
 :::{important}
-The {{motlp}} endpoint is not available for Elastic [self-managed](/deploy-manage/deploy/self-managed.md), [ECE](/deploy-manage/deploy/cloud-enterprise.md), or [ECK](/deploy-manage/deploy/cloud-on-k8s.md) clusters. To send OTLP data to any of these cluster types, deploy and expose an OTLP-compatible endpoint using the [{{agent}} as a gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway).
+The {{motlp}} isn't available for [self-managed](/deploy-manage/deploy/self-managed.md), [{{ece}}](/deploy-manage/deploy/cloud-enterprise.md), or [{{eck}}](/deploy-manage/deploy/cloud-on-k8s.md) clusters. To send OTLP data to any of these cluster types, deploy and expose an OTLP-compatible endpoint using the [{{agent}} as a gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway). The gateway runs the `elasticapm` processor and connector, then writes to {{es}} through the bulk API or `/_otlp`.
 :::
 
 ## Prerequisites
 
 To use the {{ecloud}} {{motlp}} you need the following:
 
-- An {{serverless-full}} project or an {{ech}} (ECH) deployment.
+- An {{serverless-full}} {{es}}, Observability, or Security project, or an {{ech}} (ECH) deployment.
 - An OTLP-compliant shipper capable of forwarding logs, metrics, or traces in OTLP format. This can include:
   - [OpenTelemetry Collector](elastic-agent://reference/edot-collector/index.md) ({{edot}}, Contrib, or other distributions)
   - [OpenTelemetry SDKs](opentelemetry://reference/edot-sdks/index.md) ({{edot}}, upstream, or other distributions)
@@ -42,8 +48,32 @@ To send data to Elastic through the {{motlp}}, follow the [Send data to the Elas
 
 ### Find your {{motlp}}
 
-:::{include} _snippets/find-motlp-endpoint.md
+To retrieve your {{motlp}} endpoint and generate an API key to authenticate your OTLP shipper, follow the steps for your environment.
+
+:::::{applies-switch}
+::::{applies-item} serverless:
+**Find your endpoint**
+
+1. Log in to the {{ecloud}} Console.
+2. Find your project and select **Manage**.
+3. In the **Application endpoints** section, select **OpenTelemetry**.
+4. Copy the **Direct endpoint** value.
+
+:::{tip}
+:applies_to: {"serverless": {"observability": "ga"}}
+Alternatively, from within your Observability project, go to **Add data**, select **Applications**, then **OpenTelemetry**, and copy the endpoint value. The Add data wizard also generates a pre-configured API key for authentication with the {{motlp}}.
 :::
+::::
+
+::::{applies-item} ech:
+**Find your endpoint**
+
+1. Log in to the {{ecloud}} Console.
+2. From the home page, find your deployment in **Hosted deployments**, and select **Manage**. Or, on the **Hosted deployments** page, select your deployment.
+3. In the **Application endpoints, cluster and component IDs** section, select **Managed OTLP**.
+4. Copy the **Direct endpoint** value.
+::::
+:::::
 
 ### Configure SDKs to send data directly
 
@@ -56,41 +86,16 @@ export OTEL_EXPORTER_OTLP_ENDPOINT="https://<motlp-endpoint>"
 export OTEL_EXPORTER_OTLP_HEADERS="Authorization=ApiKey <key>"
 ```
 
-### Routing telemetry to dedicated datasets or namespace
+## Data routing
 
-You can route signals to dedicated datasets by setting the `data_stream.dataset` attribute on the record. This attribute is used to route the signal to the corresponding dataset.
-
-For example, if you want to route the {{edot-cf}} logs to custom datasets, you can add the following attributes to the log records:
-
-```yaml
-processors:
-  transform:
-    log_statements:
-      - set(log.attributes["data_stream.dataset"], "aws.cloudtrail") where log.attributes["aws.cloudtrail.event_id"] != nil
-```
-
-You can also set the `OTEL_RESOURCE_ATTRIBUTES` environment variable to set the `data_stream.dataset` attribute for all logs. For example:
-
-```bash
-export OTEL_RESOURCE_ATTRIBUTES="data_stream.dataset=app.orders"
-```
-
-The  `data_stream.namespace` attributes is also honored for all signals: logs, metrics, and traces.
-
-:::{important}
-Any `data_stream.dataset` or `data_stream.namespace` resource attribute present in an OTLP payload overrides mOTLP's default routing for that signal. This applies whether the attribute is set intentionally or by a collector, SDK, or integration.
-
-If data is landing in an unexpected data stream, inspect a sample document from that data stream for the field `resource.attributes.data_stream.dataset`. If the field is present and matches the unexpected data stream name, the attribute was set in the payload, not by the pipeline.
-
-To restore default routing, remove the `data_stream.dataset` and `data_stream.namespace` resource attributes from your OTLP payload configuration. Once removed, mOTLP falls back to routing based on `service.name`.
-:::
+By default, the {{motlp}} routes each signal to a data stream based on its signal type. To route telemetry to dedicated datasets or namespaces, or to a specific index, refer to [Data routing with the Managed OTLP Endpoint](data-routing.md).
 
 ## Authentication
 
 Managed inputs use a shared authentication model. Refer to [Authentication](authentication-delivery-and-failure-handling.md#authentication) for the required API key format and generation steps.
 
 :::{note}
-Index-level privilege scoping is not supported for managed inputs.
+Index-level privilege scoping is not supported for managed inputs. Through the {{motlp}}, the API key can write to any data stream with a `logs-`, `metrics-`, or `traces-` prefix, and any client that holds the key can route data to any of them using the [routing attributes](data-routing.md). Take this into consideration when you decide how to distribute the key.
 :::
 
 ## OTLP client configuration
@@ -140,9 +145,12 @@ For a detailed comparison of how OTel data streams differ from classic Elastic A
 
 ## Metrics ingestion on {{ech}}
 
-For {{ech}} deployments running Elastic Stack 9.5.3 or later, the {{motlp}} routes metrics to the native {{es}} OTLP endpoint. Deployments running Elastic Stack 9.0 through 9.5.2 use the {{es}} bulk API compatibility path instead. This routing is automatic and does not require client-side configuration changes.
+On {{ech}}, the {{motlp}} routes metrics based on the deployment's {{stack}} version. The route determines which metric temporality is supported:
 
-The native {{es}} OTLP endpoint supports both `delta` and `cumulative` temporality starting in Elastic Stack 9.5. When sending metrics through the {{motlp}} on {{ech}}, use Elastic Stack 9.5.3 or later to access these capabilities. Refer to [Histogram and counter temporality](opentelemetry://reference/compatibility/limitations.md#histogram-and-counter-temporality) for details.
+* **{{stack}} 9.5.3 or later:** metrics go to the native {{es}} OTLP endpoint, which supports both `delta` and `cumulative` temporality.
+* **{{stack}} 9.0 through 9.5.2:** metrics go through the {{es}} bulk API compatibility path. Send histograms with `delta` temporality and counters with `cumulative` temporality, which all versions support.
+
+This routing is internal to {{ecloud}} and is automatic: you still send data to the {{motlp}} host, and no client-side configuration changes are required. For temporality support across all ingestion paths and deployment types, refer to [Histogram and counter temporality](opentelemetry://reference/compatibility/limitations.md#histogram-and-counter-temporality).
 
 ## Indexing errors and the failure store
 

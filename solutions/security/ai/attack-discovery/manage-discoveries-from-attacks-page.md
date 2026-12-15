@@ -66,7 +66,7 @@ The Attacks table lists both manually generated and scheduled discoveries. Both 
 | Type | What it is | How to recognize it |
 |---|---|---|
 | **Scheduled** | Created by a recurring Attack Discovery schedule. | A calendar icon appears in the attack title column and in the Attack flyout header. Hover for the **Scheduled Attack discovery** tooltip. Select the icon to open schedule details, including execution history and configuration. |
-| **Manually generated** | Created when you select **Run** on the Attacks view or the Attack Discovery page. | The attack subtitle shows who ran it: detected time, **Run by** with the user's avatar, and the attack summary. The same **Run by** details appear in the Attack flyout summary. |
+| **Manually generated** | Created when you select **Run** on the Attacks view. | The attack subtitle shows who ran it: detected time, **Run by** with the user's avatar, and the attack summary. The same **Run by** details appear in the Attack flyout summary. |
 
 :::
 
@@ -149,15 +149,15 @@ Attack group statistics in the Attacks table, such as the total alert count, con
 Access actions from the **Take actions** menu on an attack's row in the Attacks table.
 
 :::{note}
-When you change an attack's status, assign or unassign it, or apply attack tags, a modal lets you apply the action to the attack only, or to both the attack and its associated alerts. This is the same choice available when [changing a discovery's status](/solutions/security/ai/attack-discovery/manage-discoveries-from-attack-discovery-page.md#discovery-status).
+When you change an attack's status, assign or unassign it, or apply attack tags, a modal lets you apply the action to the attack only, or to both the attack and its associated alerts.
 :::
 
 | Action | How to do it | Notes |
 |--------|--------------|-------|
-| Change status | **Take actions** → **Mark as acknowledged** or **Mark as closed** | Status lifecycle matches [discoveries](/solutions/security/ai/attack-discovery/manage-discoveries-from-attack-discovery-page.md#discovery-status): **Open** (default), **Acknowledged**, or **Closed**. |
+| Change status | **Take actions** → **Mark as acknowledged** or **Mark as closed** | Status values are **Open** (default), **Acknowledged**, or **Closed**. |
 | Run workflow | **Take actions** → **Run workflow** → select a workflow → **Run workflow** | Requires [workflows prerequisites](/explore-analyze/workflows/get-started.md). You can select only enabled workflows. |
 | Assign or unassign | **Take actions** → **Assign attack** or **Unassign attack** | Users are not notified when assigned or unassigned. |
 | Apply attack tags | **Take actions** → **Apply attack tags** | Use tags to categorize attacks for filtering. |
 | Investigate in timeline | **Take actions** → **Investigate in timeline** | Includes all alerts originally correlated when the attack was created. It does not reflect your current page filters or time range. |
-| Add to case | **Take actions** → **Add to new case** or **Add to existing case** | Attaches the attack to a [case](/solutions/security/investigate/security-cases.md). |
+| Add to case | **Take actions**, then select a new or existing case | Collects the attack's alerts in a [case](/solutions/security/investigate/security-cases.md#cases-add-attacks) so your team can review them together. |
 | Add to chat | **Take actions** → **Add to chat** | Attaches the attack to an [{{agent-builder}}](/solutions/security/ai/agent-builder/agent-builder.md) conversation so you can ask follow-up questions about the attack or its alerts. If your space uses AI Assistant instead of {{agent-builder}}, this action is **View in AI Assistant**. |

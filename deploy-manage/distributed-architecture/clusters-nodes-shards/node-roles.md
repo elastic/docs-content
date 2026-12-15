@@ -155,6 +155,10 @@ node.roles: [ master ]
 
 A voting-only master-eligible node is a node that participates in [master elections](../discovery-cluster-formation.md) but which will not act as the cluster’s elected master node. In particular, a voting-only node can serve as a tiebreaker in elections.
 
+:::{note}
+In {{ech}} and {{ece}}, the tiebreaker is a managed *tiebreaker instance*. When you deploy across two zones, the platform adds one automatically, so you don't configure `voting_only` yourself. Refer to [Resiliency in ECH and ECE deployments](/deploy-manage/production-guidance/availability-and-resilience/resilience-in-ech.md) for details.
+:::
+
 It may seem confusing to use the term "master-eligible" to describe a voting-only node since such a node is not actually eligible to become the master at all. This terminology is an unfortunate consequence of history: master-eligible nodes are those nodes that participate in elections and perform certain tasks during cluster state publications, and voting-only nodes have the same responsibilities even if they can never become the elected master.
 
 To configure a master-eligible node as a voting-only node, include `master` and `voting_only` in the list of roles. For example to create a voting-only data node:

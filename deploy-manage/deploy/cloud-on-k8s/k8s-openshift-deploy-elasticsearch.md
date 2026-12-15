@@ -13,7 +13,7 @@ products:
 Use the following code to create an {{es}} cluster `elasticsearch-sample` and a "passthrough" route to access it:
 
 ::::{note}
-A namespace other than the default namespaces (default, kube-system, kube-**, openshift-**, etc) is required such that default [Security Context Constraint](https://docs.openshift.com/container-platform/4.12/authentication/managing-security-context-constraints.html) (SCC) permissions are applied automatically. Elastic resources will not work properly in any of the default namespaces.
+A namespace other than the default namespaces (default, kube-system, kube-**, openshift-**, etc) is required such that default [Security Context Constraint](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/authentication_and_authorization/managing-pod-security-policies) (SCC) permissions are applied automatically. Elastic resources will not work properly in any of the default namespaces.
 ::::
 
 
@@ -30,7 +30,7 @@ spec:
   - name: default
     count: 1
     config:
-      node.store.allow_mmap: false
+      node.store.allow_mmap: false # Disables memory mapping, so that Elasticsearch doesn't depend on the `vm.max_map_count` kernel setting
 ---
 apiVersion: route.openshift.io/v1
 kind: Route
@@ -46,6 +46,8 @@ spec:
     name: elasticsearch-sample-es-http
 EOF
 ```
+
+OpenShift sets `vm.max_map_count` to `262144` on its nodes by default, which is enough for {{es}} to start. To use the recommended value `1048576`, refer to [Virtual memory](virtual-memory.md#k8s_using_the_node_tuning_operator_to_set_virtual_memory).
 
 ## {{es}} plugins [k8s-openshift-es-plugins]
 

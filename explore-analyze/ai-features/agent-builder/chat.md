@@ -69,7 +69,7 @@ stack: ga 9.6+
 serverless: ga
 ```
 
-You can send up to 100,000 characters in a single message. If your message is longer, the chat input shows a "Message is too long" warning with the current character count, and you can't send the message until you shorten it. Each [attached image](#attach-images-to-a-message) and [slash command](skills.md#how-skills-are-invoked) adds a short text reference to the count, such as the file name or skill ID, so the count can be slightly higher than the visible text. The image itself doesn't count toward the limit.
+You can send up to 100,000 characters in a single message. If your message is longer, the chat input shows a "Message is too long" warning with the current character count, and you can't send the message until you shorten it. Each [attached file](#agent-builder-attach-files) and [slash command](skills.md#how-skills-are-invoked) adds a short text reference to the count, such as the file name or skill ID, so the count can be slightly higher than the visible text. The file itself doesn't count toward the limit.
 
 #### Select a different agent
 
@@ -79,7 +79,9 @@ stack: ga 9.3+
 
 Use the agent selector to switch agents, to navigate to the agent management section, or to create a new agent. An agent's behavior is defined by its custom instructions and available tools. Switch agents when you need different capabilities for your tasks.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` [Hidden agents](agent-builder-agents.md#hidden-agents) aren't listed in the agent selector, even when you turn on **Show hidden agents** on the **Agents** page. If you start a chat with a hidden agent, for example from the **Agents** page, the selector still shows it as the current agent.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` [Hidden agents](agent-builder-agents.md#hidden-agents) aren't listed in the agent selector, even when you turn on **Show hidden agents** on the **Agents** page. If you start a chat with a hidden agent, for example from the **Agents** page, the selector still shows it as the current agent.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If the space has a [space default agent](agent-builder-agents.md#space-default-agent) and you don't have the privilege to create and edit agents, the agent selector lists only that agent, as long as you can view it.
 
 :::{image} images/agent-builder-agent-selector.png
 :screenshot:
@@ -95,28 +97,35 @@ stack: ga 9.3+
 
 Use the model selector to switch the underlying [model](models.md) the agent uses to generate responses. Switch models to prioritize faster responses, lower costs, or more complex reasoning, depending on your use case.
 
+The following screenshot shows the model selector in the chat interface.
+
 :::{image} images/model-selector.png
-:alt: Model selector dropdown showing available models
+:alt: Model selector dropdown showing recommended and other available models
 :width: 650px
 :screenshot:
 :::
 
-### Attach images to a message
+### Attach files to a message [agent-builder-attach-files]
 
 ```{applies_to}
 stack: ga 9.6+
 serverless: ga
 ```
 
-Paste an image from your clipboard into the chat input to give the agent visual context, such as a screenshot, a photo, or a diagram.
+Attach files to a message to give the agent more context. You can attach:
 
-To attach an image:
+- Images, such as a screenshot, a photo, or a diagram.
+- {applies_to}`stack: ga 9.7+` Documents: Markdown, plain text, CSV, and [PDF](#agent-builder-attach-pdf-limits) files.
 
-1. Copy the image to your clipboard.
-2. In the chat input, press {kbd}`ctrl|cmd+v`. A chip with the file name appears in the message text, and a thumbnail appears above the message text when the upload finishes.
-3. Wait for all attached images to finish uploading, then submit the message. You can't submit it while an upload is in progress.
+To attach a file, do one of the following:
 
-The following example shows a pasted image attached to a message, ready to send:
+- Copy the file to your clipboard, then press {kbd}`ctrl|cmd+v` in the chat input.
+- {applies_to}`stack: ga 9.7+` Drag the file onto the chat input and drop it.
+- {applies_to}`stack: ga 9.7+` Select the **Attach files** icon {icon}`plus` below the chat input, then select one or more files.
+
+A chip with the file name appears in the message text, and a thumbnail appears above it when the upload finishes. Wait for all files to finish uploading before you submit the message. You can't attach files while the agent is responding.
+
+The following example shows an image attached to a message, ready to send:
 
 :::{image} images/agent-builder-image-attachment.png
 :alt: Chat input with an image thumbnail above the message text, followed by an image.png file chip, with the model selector and send button below
@@ -124,16 +133,43 @@ The following example shows a pasted image attached to a message, ready to send:
 :screenshot:
 :::
 
-To remove an image before you submit the message, hover over its thumbnail and select the **Remove attachment** icon {icon}`cross`, or delete the image's chip from the message text.
+To remove a file before you submit the message, hover over its thumbnail and select the **Remove attachment** icon {icon}`cross`, or delete the file's chip from the message text.
 
-After you submit the message, the image appears in the conversation history. In later messages, the agent can look at the image again if it needs to.
+After you submit the message, the file appears in the conversation history. In later messages, the agent can look at the file again if it needs to.
 
-#### Requirements and limits
+#### Image requirements and limits [agent-builder-attach-image-limits]
 
 - The selected [model](models.md) must support image input. {{agent-builder}} doesn't check this before sending. If the model doesn't support images, the agent might fail partway through its response, or ignore the image without saying so.
 - You can attach up to 10 images to a single message.
 - Each image must be a PNG or JPEG file no larger than 3.5 MB.
-- Pasting is the only way to attach an image. You can't drag a file onto the input or select one from a file picker.
+
+#### Document requirements and limits [agent-builder-attach-document-limits]
+
+```{applies_to}
+stack: ga 9.7+
+serverless: ga
+```
+
+The agent reads the text of a document, not the file itself. {{agent-builder}} reads Markdown, plain text, and CSV files in your browser when you attach them.
+
+- You can attach up to 10 documents to a single message.
+- Markdown, plain text, and CSV files must use UTF-8 encoding. For example, to export a CSV file from Microsoft Excel, save it as **CSV UTF-8**.
+- The text of each document must be no longer than 60,000 characters, roughly 10 to 15 pages of dense text. For a Markdown, plain text, or CSV file with English text, that's about 60 KB.
+
+#### PDF requirements and limits [agent-builder-attach-pdf-limits]
+
+```{applies_to}
+stack: preview 9.7+
+serverless: preview
+```
+
+{{agent-builder}} uploads a PDF when you attach it, and extracts its text after you submit the message. Extracting the text can take up to about 90 seconds for each PDF.
+
+- Reading a PDF requires an {{infer}} endpoint for the `document_extraction` task type, such as the preconfigured `.jina-reader` endpoint on the [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md#document-extraction-on-eis). On {{ece}}, {{eck}}, or self-managed clusters, you can use EIS through [Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md). If no such endpoint is available, you can't attach PDF files.
+- Each PDF file must be no larger than 10 MB.
+- PDF files count toward the limit of 10 documents per message.
+- The text extracted from each PDF must be no longer than 60,000 characters.
+- {{agent-builder}} can't read text from scanned PDFs, where each page is an image.
 
 ### Chat with data from multiple projects [agent-builder-cps-scope]
 ```{applies_to}
@@ -161,24 +197,27 @@ Click the three-dot menu icon in the top-right corner to access additional optio
 :::
 
 :::::{applies-switch}
+::::{applies-item} serverless: ga
 
-::::{applies-item} stack: ga 9.4-9.5
+In [standalone mode](standalone-and-flyout-modes.md#standalone-mode), the options menu in the conversation header provides access to the following actions:
 
-The options menu provides access to:
+- **Chat details**: View the conversation's title, author, creation and last edited times, visibility, members, and type.
+- **Activity log**: View a timeline of events, such as when the chat was created and when its title changed.
+- **Download chat**: Save the conversation as a JSON file named after the conversation title.
+- **Delete**: Permanently delete the conversation after you confirm. You can't undo this action.
+- **Feedback**: Open a form to send feedback about the chat.
 
-- **Agent details**: View information about the currently selected agent.
-- **GenAI Settings**: Open the global GenAI settings page to configure default connectors and other AI settings. Refer to [](/explore-analyze/ai-features/manage-access-to-ai-assistant.md).
+The following image shows the standalone mode menu:
 
-In [sidebar mode](standalone-and-flyout-modes.md#sidebar-mode), the menu also includes **Open in full screen**. The following image shows the options menu in standalone mode:
-
-:::{image} images/more-actions-menu-options-9.4.png
+:::{image} images/more-actions-menu-options-serverless.png
 :screenshot:
-:alt: Options menu showing Agent details and GenAI Settings
+:alt: Options menu in standalone mode showing Chat details, Activity log, Download chat, Delete, and Feedback
 :width: 250px
 :::
 
-::::
+In [sidebar mode](standalone-and-flyout-modes.md#sidebar-mode), the options menu provides access to **Agent details**, **Open in full screen**, **GenAI Settings**, and **Download conversation**. {{serverless-short}} doesn't include **Load trace from file**.
 
+::::
 ::::{applies-item} stack: ga 9.6+
 
 The options menu provides access to:
@@ -208,29 +247,22 @@ In [standalone mode](standalone-and-flyout-modes.md#standalone-mode), the option
 :::
 
 ::::
+::::{applies-item} stack: ga 9.4-9.5
 
-::::{applies-item} serverless: ga
+The options menu provides access to:
 
-In [standalone mode](standalone-and-flyout-modes.md#standalone-mode), the options menu in the conversation header provides access to the following actions:
+- **Agent details**: View information about the currently selected agent.
+- **GenAI Settings**: Open the global GenAI settings page to configure default connectors and other AI settings. Refer to [](/explore-analyze/ai-features/manage-access-to-ai-assistant.md).
 
-- **Chat details**: View the conversation's title, author, creation and last edited times, visibility, members, and type.
-- **Activity log**: View a timeline of events, such as when the chat was created and when its title changed.
-- **Download chat**: Save the conversation as a JSON file named after the conversation title.
-- **Delete**: Permanently delete the conversation after you confirm. You can't undo this action.
-- **Feedback**: Open a form to send feedback about the chat.
+In [sidebar mode](standalone-and-flyout-modes.md#sidebar-mode), the menu also includes **Open in full screen**. The following image shows the options menu in standalone mode:
 
-The following image shows the standalone mode menu:
-
-:::{image} images/more-actions-menu-options-serverless.png
+:::{image} images/more-actions-menu-options-9.4.png
 :screenshot:
-:alt: Options menu in standalone mode showing Chat details, Activity log, Download chat, Delete, and Feedback
+:alt: Options menu showing Agent details and GenAI Settings
 :width: 250px
 :::
 
-In [sidebar mode](standalone-and-flyout-modes.md#sidebar-mode), the options menu provides access to **Agent details**, **Open in full screen**, **GenAI Settings**, and **Download conversation**. {{serverless-short}} doesn't include **Load trace from file**.
-
 ::::
-
 ::::{applies-item} { stack: ga =9.3 }
 
 This menu provides links to key actions and management pages, including agent management, tool management, agent editing, and duplication. The following image shows the options menu:
@@ -374,7 +406,7 @@ The chat history panel shows the status of each conversation at a glance, so you
 |------|--------|---------|
 | ![In progress spinner](images/agent-builder-status-in-progress.svg "=20x20") | **In progress** | The agent is generating a response. |
 | ![Awaiting your input icon](images/agent-builder-status-awaiting.svg "=20x20") | **Awaiting your input** | The agent paused and needs you to respond before it can continue, for example to answer a [human-in-the-loop prompt](#human-in-the-loop-prompts). |
-| ![Unread icon](images/agent-builder-status-unread.svg "=20x20") | **Unread** | The agent finished responding in a conversation you weren't viewing.<br>{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Each user has their own read status. In a [shared or public conversation](#share-a-conversation), any new message, including one posted with **Skip agent**, marks the conversation as unread for everyone who can open it and isn't viewing it. |
+| ![Unread icon](images/agent-builder-status-unread.svg "=20x20") | **Unread** | The agent finished responding in a conversation you weren't viewing.<br> {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+`Each user has their own read status. In a [shared or public conversation](#share-a-conversation), any new message, including one posted with **Skip agent**, marks the conversation as unread for everyone who can open it and isn't viewing it. |
 | ![Error icon](images/agent-builder-status-error.svg "=20x20") | **Error** {applies_to}`stack: ga =9.5, removed 9.6+` {applies_to}`serverless: removed` | The agent stopped because of an error. |
 
 For example, the following chat history panel shows one conversation in progress and another with unread activity:
@@ -385,7 +417,7 @@ For example, the following chat history panel shows one conversation in progress
 :width: 450px
 :::
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` There's no status for stopped or failed responses. If a response stops or fails in a conversation you aren't viewing, that conversation shows as **Unread**, like any other new activity. To see the stopped response or the error, open the conversation. For more information, refer to [Stopped and failed responses](#stopped-and-failed-responses).
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` There's no status for stopped or failed responses. If a response stops or fails in a conversation you aren't viewing, that conversation shows as **Unread**, like any other new activity. To see the stopped response or the error, open the conversation. For more information, refer to [Stopped and failed responses](#stopped-and-failed-responses).
 
 Opening a conversation marks it as read. To change the read status of a conversation:
 
@@ -400,7 +432,7 @@ Conversations run independently, so you can work in several at the same time: st
 
 The agent's progress appears only in the chat where you sent the message or answered a [human-in-the-loop prompt](#human-in-the-loop-prompts), and only while that chat stays open. The agent keeps working if you reload the page, close the sidebar, or open the conversation in another browser tab or in the other [chat mode](standalone-and-flyout-modes.md). In those cases, the conversation doesn't show **In progress** and doesn't update while the agent works. After the agent finishes, its steps and response appear when you switch back to that browser tab, reopen the conversation, or reload the page.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The agent also keeps working without showing progress if you go to another app from standalone mode. After the agent finishes, its steps and response appear the next time you interact with the conversation, for example, when you reopen the sidebar, come back from another app, or select another conversation and return. In a [shared or public conversation](#share-a-conversation), the conversation also updates automatically a few seconds after the agent finishes, in any browser tab.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The agent also keeps working without showing progress if you go to another app from standalone mode. After the agent finishes, its steps and response appear the next time you interact with the conversation, for example, when you reopen the sidebar, come back from another app, or select another conversation and return. In a [shared or public conversation](#share-a-conversation), the conversation also updates automatically a few seconds after the agent finishes, in any browser tab.
 
 ### Conversation templates [conversation-templates]
 
@@ -428,7 +460,7 @@ Inline reasoning events replace the [Reasoning panel](glossary.md#reasoning-pane
 
 The agent runs tools in a loop until it achieves its goal or [exceeds the maximum conversation length](limitations-known-issues.md#conversation-length-exceeded).
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Agent responses show reasoning, tool calls, and the final response inline as a single sequence. Events appear in the order they happen, so you can follow how the agent handles your request in context.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Agent responses show reasoning, tool calls, and the final response inline as a single sequence. Events appear in the order they happen, so you can follow how the agent handles your request in context.
 
 Tool call events show whether a tool is still running or has returned a response. How you inspect tool calls and reasoning depends on your version:
 
@@ -502,9 +534,9 @@ For example, the following **Reasoning** panel shows a tool call with its **Insp
 
 :::::
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` After the agent finishes responding, use the response metadata menu to view timing and token usage details, or select **View response JSON**, which opens a flyout titled **Raw response**. For more information, refer to [Monitor token usage](monitor-usage.md).
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` After the agent finishes responding, use the response metadata menu to view timing and token usage details, or select **View response JSON**, which opens a flyout titled **Raw response**. For more information, refer to [Monitor token usage](monitor-usage.md).
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The JSON includes `conversation_id` and `agent_id`, and an `execution` object for that response.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The JSON includes `conversation_id` and `agent_id`, and an `execution` object for that response.
 
 ### Rate a response [rate-a-response]
 ```{applies_to}
@@ -619,7 +651,7 @@ Each conversation round can record OpenTelemetry traces of how the agent ran. To
 
 The flyout is titled with the trace id and reports the span count and total duration. Each row in the waterfall shows the span's kind and duration, and model calls also show their input and output token counts.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The header includes the **Download trace** icon {icon}`download`. Select it to save the spans as a JSON file:
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The header includes the **Download trace** icon {icon}`download`. Select it to save the spans as a JSON file:
 
 - **File name**: `trace-` followed by the trace id in lowercase, plus `.json`. When the flyout has no trace id, the file is named `trace-trace.json`.
 - **Contents**: A `spans` array. When the flyout has a trace id, the file also includes `trace_id`.
@@ -628,7 +660,7 @@ Select a span to open its details, including its generative AI attributes and an
 
 The **View Trace** icon appears only when trace collection is enabled and the conversation round has a trace. If trace collection is off, or the round produced no trace, the icon doesn't appear.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The icon also doesn't appear on [stopped or failed responses](#stopped-and-failed-responses), even when the round has a trace.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The icon also doesn't appear on [stopped or failed responses](#stopped-and-failed-responses), even when the round has a trace.
 
 To learn how traces are collected, configured, and secured, refer to [Collect agent traces](collect-traces.md).
 
@@ -684,12 +716,12 @@ These prompts require an interactive conversation, so [a subagent that another a
 
 Some tools and skills pause for confirmation before they perform consequential actions. Elastic-built tools and skills decide for themselves when to ask.
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` For custom tools, you decide when the agent asks by setting **Require user confirmation** to **Never**, **Once**, or **Always**: in the UI for workflow and MCP tools, or through the API for any custom tool type. For details, refer to [Require confirmation before a tool runs](tools/custom-tools.md#require-confirmation-before-a-tool-runs).
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` For custom tools, you decide when the agent asks by setting **Require user confirmation** to **Never**, **Once**, or **Always**: in the UI for workflow and MCP tools, or through the API for any custom tool type. For details, refer to [Require confirmation before a tool runs](tools/custom-tools.md#require-confirmation-before-a-tool-runs).
 
 The prompt you get depends on the tool:
 
 * **Change preview**: Some Elastic-built tools and skills show the proposed change before it takes effect. Review the preview, then confirm the action to proceed or deny it to cancel. The preview format and the button labels vary by tool or skill.
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` **API confirmation**: The built-in `execute_api` tool shows an API confirmation prompt. Refer to [Confirm an API operation](#confirm-an-api-operation).
+* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **API confirmation**: The built-in `execute_api` tool shows an API confirmation prompt. Refer to [Confirm an API operation](#confirm-an-api-operation).
 * **Generic prompt**: Other tools, including all custom tools, show a prompt that names the tool and asks whether to proceed. Click **Allow** to proceed or **Deny** to cancel. The prompt identifies the tool by its ID and doesn't show the parameters that the agent passes to it, so give custom tools [descriptive IDs](tools/custom-tools.md#naming-conventions).
 
 When an agent updates a workflow, it shows the proposed change as a diff and waits for your review before applying it, as in the following screenshot:
@@ -700,7 +732,7 @@ When an agent updates a workflow, it shows the proposed change as a diff and wai
 :width: 700px
 :::
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` The following screenshot shows the Streams management skill previewing the configuration of a new stream:
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` The following screenshot shows the Streams management skill previewing the configuration of a new stream:
 
 :::{image} images/agent-builder-confirm-create-stream.png
 :screenshot:
@@ -710,7 +742,7 @@ When an agent updates a workflow, it shows the proposed change as a diff and wai
 
 For irreversible actions, the prompt highlights the consequences before you proceed.
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` The following screenshot shows the Streams management skill prompting you to delete a stream:
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` The following screenshot shows the Streams management skill prompting you to delete a stream:
 
 :::{image} images/agent-builder-confirm-delete-stream.png
 :screenshot:
@@ -804,7 +836,7 @@ Creating a resource from chat is a [human-in-the-loop](#human-in-the-loop-prompt
 
 When you create a workflow, include details such as its trigger, inputs, data sources, conditions, and connectors. The agent asks for any missing information, generates and validates the workflow YAML, and shows the proposed changes for you to review. You can continue refining the draft in the conversation before you open the preview.
 
-For example, the following response includes the generated workflow definition and a summary of its trigger and steps. Select **Preview** to review and save the workflow:
+For example, the following screenshot shows a response that includes the generated workflow definition and a summary of its trigger and steps. Select **Preview** to review and save the workflow:
 
 :::{image} images/create-workflow-from-chat.png
 :screenshot:
@@ -812,7 +844,7 @@ For example, the following response includes the generated workflow definition a
 :width: 720px
 :::
 
-For example, the following preview shows a skill draft that you can review before selecting **Create skill**:
+For example, the following screenshot shows a skill draft that you can review before selecting **Create skill**:
 
 :::{image} images/create-skill-from-chat.png
 :screenshot:
@@ -820,9 +852,12 @@ For example, the following preview shows a skill draft that you can review befor
 :width: 750px
 :::
 
-You need the same privileges that are required to create the resource in its management UI. For resource-specific fields, limitations, and alternative creation methods, refer to:
+You can also ask the agent to view or edit a custom skill in your library, then review the changes and save them from the conversation. For the steps, refer to [Edit a custom skill from Agent Chat](custom-skills.md#edit-a-skill-from-chat).
+
+You need the same privileges that are required to create or update the resource in its management UI. For resource-specific fields, limitations, and alternative creation methods, refer to:
 
 - [Create and manage custom skills](custom-skills.md#create-a-skill-from-chat)
+- [Edit a custom skill from Agent Chat](custom-skills.md#edit-a-skill-from-chat)
 - [Create and manage workflows](/explore-analyze/workflows.md)
 
 ## Customize your agent [customize-your-agent]
@@ -836,25 +871,25 @@ The **Customize** accordion in the left sidebar provides agent-scoped configurat
 **Overview**
 :   Displays a summary of the selected agent, including the total count of assigned skills and tools. Use the quick links to edit the agent's instructions or settings. The page also shows a row of agent metadata that includes the agent's ID, followed by the access control level for custom agents or a **Read-only** badge for built-in agents. Select the copy icon {icon}`copy` to copy the ID.
 
-    {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The row begins with **Created by** and, when available, **Updated by**. These values correspond to the **Created by** and **Last updated by** columns in the [agent list](#manage-components). If a timestamp is available, a relative time is shown. Point to or focus on it to view the exact date and time. **Created by** displays **Unknown** if no creator was recorded.
+    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The row begins with **Created by** and, when available, **Updated by**. These values correspond to the **Created by** and **Last updated by** columns in the [agent list](#manage-components). If a timestamp is available, a relative time is shown. Point to or focus on it to view the exact date and time. **Created by** displays **Unknown** if no creator was recorded.
 
 **Skills**
 :   Lists the skills assigned to the current agent. Click a skill to open a read-only detail panel on the right side. To assign new skills, click **Add skill**. To view and manage all skills across the deployment, click **Manage all skills**. Skills you import into the library must be turned on with their toggle in this list before the agent can use them. For how skills work and how to manage them, refer to [Skills in {{agent-builder}}](skills.md).
 
-**Plugins** {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`
+**Plugins** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+`
 :   Lists the plugins assigned to the current agent. Each plugin bundles a set of related skills that install together. To assign a plugin, click **Add plugins**. To view and manage all plugins, click **Manage all plugins**. 
 
 :::{note}
 The **Plugins** option is hidden until you turn on the `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) in {{kib}}.
 :::
 
-**Connectors** {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview`
+**Connectors** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+`
 :   Lists the [connectors](connectors.md) assigned to the current agent. Select a connector to open a detail panel that shows its sub-actions. To assign a connector, select **Add connector**. To view and manage the connectors library, select **Manage all connectors**. For details, refer to [Assign connectors to an agent](connectors.md#assign-connectors-to-an-agent).
 
 **Tools**
 :   Lists the [tools](tools.md) assigned to the current agent. Click a tool to open a read-only detail panel. To view and manage all tools, click **Manage all tools**.
 
-    {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Click **Add tool** to import an existing tool from the tool library, or to create a tool and attach it to the agent. Refer to [Assign tools to agents](tools/custom-tools.md#assign-tools-to-agents) and [Create and attach a tool](tools/custom-tools.md#create-and-attach-a-tool).
+    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Click **Add tool** to import an existing tool from the tool library, or to create a tool and attach it to the agent. Refer to [Assign tools to agents](tools/custom-tools.md#assign-tools-to-agents) and [Create and attach a tool](tools/custom-tools.md#create-and-attach-a-tool).
 
     {applies_to}`stack: ga =9.4` Click **Add tool** to assign tools from the tool library. Refer to [Assign tools to agents](tools/custom-tools.md#assign-tools-to-agents).
 
@@ -877,26 +912,28 @@ The **Manage components** link at the bottom of the left sidebar exits the singl
 **Agents**
 :   View the agents available in the current {{kib}} space. The list displays each agent's name and access control level (**Public**, **Shared**, or **Private**), a **Read-only** badge for built-in agents, and any labels. From this page, you can create new agents, edit existing ones, or start a chat.
 
-    {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The list doesn't include [hidden agents](agent-builder-agents.md#hidden-agents) until you turn on **Show hidden agents**.
+    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The list doesn't include [hidden agents](agent-builder-agents.md#hidden-agents) until you turn on **Show hidden agents**.
 
-    {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Agents that individual users have been granted access to also show a badge with the number of those users.
+    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Agents that individual users have been granted access to also show a badge with the number of those users.
 
-    {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The list also includes **Created by** and **Last updated by** columns. When available, each column displays the user's name and a relative time, such as **3 months ago**. Point to or focus on the relative time to view the exact date and time. If the user's full name is unavailable, their username appears instead. The default agent and other agents installed automatically by {{kib}} display **Elastic**. Read-only built-in agents display a dash in both columns because no creator or editor is recorded for them. If only one value is recorded, only the corresponding column displays a value.
+    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The list also includes **Created by** and **Last updated by** columns. When available, each column displays the user's name and a relative time, such as **3 months ago**. Point to or focus on the relative time to view the exact date and time. If the user's full name is unavailable, their username appears instead. The default agent and other agents installed automatically by {{kib}} display **Elastic**. Read-only built-in agents display a dash in both columns because no creator or editor is recorded for them. If only one value is recorded, only the corresponding column displays a value.
+
+    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` The [space default agent](agent-builder-agents.md#space-default-agent), if one is set, shows a **Space default** badge.
 
 **Skills**
 :   View and manage all skills available in the deployment. Create new skills or edit existing ones.
 
-**Plugins** {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`
+**Plugins** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+`
 :   View and install plugins across the deployment. Install a plugin from a URL or by uploading a ZIP file. Each plugin bundles related skills that you can assign to agents.
 
 :::{note}
 The **Plugins** option is hidden until you turn on the `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) in {{kib}}.
 :::
 
-**Connectors** {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview`
+**Connectors** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+`
 :   View and manage the {{agent-builder}} connectors library, which gives agents access to external data sources and systems.
 
-    {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` To let an agent use a connector, [assign it to the agent](connectors.md#assign-connectors-to-an-agent).
+    {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` To let an agent use a connector, [assign it to the agent](connectors.md#assign-connectors-to-an-agent).
 
     {applies_to}`stack: preview 9.4-9.5` The **Connectors** option is hidden until you turn on the `agentBuilder:experimentalFeatures` [advanced setting](get-started.md#enable-experimental-features-optional) in {{kib}}.
 
@@ -916,7 +953,7 @@ You can also reach the global agents list from the **Manage agents** button in t
 
 Agents can create and manage dashboards and visualizations directly in the conversation. To learn more, refer to [Dashboards and visualizations in chat](agent-builder-dashboards-and-visualizations.md).
 
-{applies_to}`stack: experimental 9.6+` {applies_to}`serverless: experimental` Agents can also show matching documents in an interactive **Discover** table in the conversation. Refer to [Discover tables in chat](agent-builder-discover-tables.md).
+{applies_to}`serverless: experimental` {applies_to}`stack: experimental 9.6+` Agents can also show matching documents in an interactive **Discover** table in the conversation. Refer to [Discover tables in chat](agent-builder-discover-tables.md).
 
 ## Agent Chat API
 

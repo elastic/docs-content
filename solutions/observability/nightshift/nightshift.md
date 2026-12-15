@@ -2,59 +2,72 @@
 applies_to:
   serverless:
     observability: preview
-description: Elastic nightshift provides automated investigations and on-call assistance for Elastic Observability, triggered from your alerts and significant events.
+description: Learn what Elastic nightshift is, why you'd use it, how it works, and where to start.
 products:
   - id: observability
   - id: cloud-serverless
 ---
 
-# Elastic nightshift AI SRE
+# {{nightshift}} [nightshift-overview]
 
-Elastic nightshift AI SRE is built into {{observability}} to find, investigate, and fix production problems alongside your team. It helps monitor your systems, lets you start investigations from your alerts and significant events to find likely causes, and helps remediate incidents.
+{{nightshift}} is an AI site reliability engineer (SRE) available in {{product.serverless-observability}} that helps you detect, investigate, and resolve problems in your production systems:
 
-Elastic nightshift is made up of the following engines, which work together to detect problems in your systems and investigate them:
+- **It finds problems your alerts miss.** It analyzes your logs to detect problems that you'd otherwise find too late.
+- **It automatically investigates problems.** It picks up your alerts, including alerts that other tools post in Slack, and gives your team a summary of what happened, the impact, and what to do next.
+- **It knows your systems.** Give it access to your code, your runbooks, and your other tools, and it investigates like an SRE who knows your systems.
+- **It learns.** After each investigation, it saves what it learned, including what worked and which paths were dead ends, so the next investigation starts further ahead.
 
-1. **Detection engine**: Learns your systems, then tells you when something worth knowing has happened. Elastic nightshift extracts [Knowledge Indicators](./significant-events/knowledge-indicators.md) from your data, such as which services are running, what infrastructure they use, and how they depend on each other. It generates detection rules from them and runs those rules continuously. When rule firings add up to something meaningful, it surfaces a [significant event](./significant-events/index.md) as an alert, so you can manage and route it like any other Elastic alert.
-2. **Investigation engine**: Works out what's behind an alert. You can start an [investigation](./investigations.md) from an alert, a significant event, or the home page. The investigation gathers evidence from your data and from what Elastic nightshift knows about your systems, determines the likely cause, and reports its findings with proposed actions.
-3. **Context engine**: The shared knowledge layer the other engines draw on. It stores what Elastic nightshift knows about your systems, including the Knowledge Indicators that detection produces, and makes that knowledge available when an investigation starts. Through [Context](./memory.md), you can review and correct that knowledge at any time, and add knowledge of your own for investigations to use.
+## How it works [nightshift-overview-how]
 
-## Requirements [nightshift-requirements]
-
-:::{include} _snippets/requirements.md
+:::{image} ../../images/nightshift-how-it-works.png
+:alt: How an investigation flows from a trigger, through detection and context, to the proposed actions you decide on.
 :::
 
-## Elastic nightshift UI [nightshift-landing-page]
+1. **An investigation starts.** The trigger can be a question, selecting **Investigate** on an alert or significant event, or an automation.
+1. **{{nightshift}} investigates.** It queries your data, reads connected code, and tests hypotheses, ranked by confidence.
+1. **It uses and builds context.** It reads its Wiki and Memory first to get context, and saves what it learns.
+1. **It proposes actions.** It provides a likely cause, the evidence, proposed actions, and what it was unsure of.
+1. **You decide.** {{nightshift}} doesn't change your environment unless you let it run your workflows. Refer to [Remediate with workflows](./investigation/extend.md#nightshift-extend-remediate). You apply or decline each action. Administrators set run limits and can pause detection in [Settings and limits](./settings.md).
 
-The home page is your central view of your investigations. It shows your [investigations](./investigations.md) grouped by severity, so you can see what's being investigated and what needs your attention.
+Conclusions can be wrong. Before you act, check the reasoning in the hypothesis tree. Refer to [How investigations work](./investigation/index.md#nightshift-investigations-accuracy).
 
-From the home page you can:
+To learn more about each part, refer to:
 
-- Select an investigation and view more details about its findings.
-- Select **Start investigation** to trigger a manual investigation.
-- Select **Show all events** to view significant events.
+- [Investigations](./investigation/index.md): Where investigations start, and how to read one and check its reasoning.
+- [Detection](./detection/index.md): How {{nightshift}} analyzes your logs and groups unusual changes into significant events.
+- [Context](./context/index.md): What {{nightshift}} knows about your systems, and how to review or correct it.
 
-### Look deeper into investigations [nightshift-investigation-flyout]
+## Get started [nightshift-overview-get-started]
 
-Select an investigation from the home page to view more information. A flyout opens showing the investigation's status, such as **Running** or **Completed**, its severity, and its findings: what happened, the impact, the conclusion, a hypothesis tree, and proposed actions.
+To set up {{nightshift}} for the first time, follow the [Get started](./get-started.md) guide. It takes you from enabling {{nightshift}} to your first investigation in a few steps.
 
-### Knowledge page [nightshift-knowledge-page]
+## Example use cases [nightshift-overview-why]
 
-To review, edit, and add to what Elastic nightshift knows about your systems, select {icon}`boxes_vertical` → **Knowledge**. Refer to [Context](./memory.md).
+You can use {{nightshift}} in the following ways. For step-by-step guides, refer to [{{nightshift}} use cases](./use-cases/index.md).
 
-### Management page [nightshift-management-page]
+- [Detect problems your alerts miss](./use-cases/detect-problems.md): Turn on detection, and {{nightshift}} analyzes your logs and groups unusual changes into a significant event before your users tell you.
+- [Automatically investigate your alerts](./use-cases/auto-investigate-alerts.md): Have an automation pick up each alert when it fires, so a summary of what happened, the impact, and what to do next is ready when you open it.
+- [Investigate your alerts](./use-cases/investigate-alerts.md): Select **Investigate** on an alert, instead of piecing together what changed from dashboards and traces.
+- [Investigate anything](./use-cases/investigate-anything.md): Ask a question about your system. {{nightshift}} queries your data, tests explanations, and gives you a likely cause with evidence.
+- [Investigate in Slack](./use-cases/investigate-in-slack.md): Mention `@Elastic` in a channel, and get the answer in the thread instead of copying charts and links.
+- [Set up GitHub](./investigation/set-up.md#nightshift-set-up-github): Give {{nightshift}} access to your repositories, and it reads the relevant code and pull requests in a temporary sandbox, without copying or indexing them.
 
-Go to **Elastic nightshift** → **Management** to manage how Elastic nightshift runs. From the management page, you can manage Significant Events settings. Refer to the [operator guide](./significant-events/operator-guide.md).
+## What it costs [nightshift-overview-cost]
+
+{{nightshift}} is billed by the model tokens it uses, and daily run limits keep spending predictable. Refer to [Cost and models](./cost-and-models.md).
+
+## Availability [nightshift-overview-availability]
+
+{{nightshift}} is available on {{obs-serverless}} projects on the Complete tier, in the default space only. Refer to [Limitations](./known-issues.md).
 
 ## Give feedback [nightshift-feedback]
 
-Use the **Submit feedback** {icon}`comment` button at the top of the page to share your experience. Your feedback goes directly to the team.
+On the {{nightshift}} home page, open the {icon}`boxes_vertical` menu and select **Feedback**.
 
-## Learn more [nightshift-landing-page-nav]
+## Learn more [nightshift-overview-start]
 
-- [Get started with Elastic nightshift](./get-started.md): Start an investigation and review the results
-- [Investigations](./investigations.md): Learn how Elastic nightshift investigates problems and how to read the results
-- [Context](./memory.md): Learn how Elastic nightshift stores and uses system knowledge to improve investigation quality over time
-- [Significant Events](./significant-events/index.md): Get an overview of how Elastic nightshift detects significant events in your data
-- [How Significant Events works](./significant-events/how-it-works.md): Pipeline internals for KI extraction, rule generation, detection, and discovery
-- [Knowledge Indicators](./significant-events/knowledge-indicators.md): Get an in-depth overview of how KIs work
-- [Operator guide](./significant-events/operator-guide.md): Learn more about system impact, cost drivers, and operational procedures
+- [Reference architecture](./reference-architecture.md): Check what works with your deployment, whether {{serverless-short}}, {{ech}}, or self-managed.
+- [The home page](./homepage.md): Find your investigations, sorted by severity, so you know what to look at first.
+- [Connect data and tools to your {{nightshift}} investigations](./investigation/set-up.md): Connect your {{es}} data, GitHub code, other APIs, and Slack.
+- [Automations](./investigation/automations.md): Start investigations when an alert fires, when a message arrives in a Slack channel, or on a schedule.
+- [Grant access to {{nightshift}}](./privileges.md): Give each person on your team the access their work needs.

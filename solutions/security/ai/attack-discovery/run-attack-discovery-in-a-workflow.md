@@ -81,6 +81,11 @@ steps:
         end: now
 ```
 
+:::{note}
+:applies_to: {stack: preview 9.6+, serverless: preview}
+Masking that you configure on the [**Anonymization** page for AI requests](/explore-analyze/ai-features/anonymize-ai-requests.md) applies only to requests that a workflow sends to an AI Connector. It doesn't apply to requests sent to any other connector type, such as OpenAI, Amazon Bedrock, or Google Gemini, or to scheduled Attack Discovery runs. The `anonymizationFields` setting in the request still controls which alert fields are sent to the LLM.
+:::
+
 To limit which alerts are analyzed, add a `filter` (an {{es}} query DSL object) to the request body. Reference the returned run ID in later steps with `{{ steps.generate_discoveries.output.data.execution_uuid }}`, or retrieve the finished discoveries with the [Attack discovery API]({{kib-apis}}group/endpoint-security-attack-discovery-api) once generation completes.
 
 ## View runs and approve detection gap proposals [run-ad-workflow-when-it-runs]

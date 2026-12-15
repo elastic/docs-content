@@ -32,7 +32,7 @@ By the end of this quickstart, you can:
   * [Cluster privilege](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster): `manage_index_templates`
   * [Index privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices): `create_doc`, `create_index`, `read`, and `delete_index`
 
-* Familiarity with [time series data stream concepts](time-series-data-stream-tsds.md) and [{{es}} index and search basics](/solutions/search/get-started.md)
+* Familiarity with [time series data stream concepts](time-series-data-stream-tsds.md), [{{es}} index fundamentals](/manage-data/data-store/index-basics.md), and [{{es}} search concepts](/solutions/search.md)
 
 You can follow this guide using any {{es}} deployment.
 To see all deployment options, refer to [](/deploy-manage/deploy.md#choosing-your-deployment-type).
@@ -93,13 +93,16 @@ PUT _index_template/quickstart-tsds-template
 
 This example defines a `@timestamp` field for illustration purposes. Usually, you can use the default `@timestamp` field (which has a default type of `date`) instead of defining a timestamp in the mapping.
 
+{applies_to}`stack: ga 9.6+` In this example, the template does not include any data stream lifecycle settings. If you do not add them when you create a data stream, it uses a [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md), which rolls over and tail merges the stream.
+
 The response includes `"acknowledged": true`, which confirms the template was created.
 
 ::::
 
 ::::{step} Create a data stream and add sample data
 
-In this step, create a new data stream called `quickstart-weather` based on the index template defined in Step 1. You can create the data stream and add documents in a single API call.
+In this step, create a new data stream called `quickstart-weather` based on the index template defined in the preceding step.
+You can create the data stream and add documents in a single API call.
 
 Use the [bulk API]({{es-apis}}operation/operation-bulk) to add multiple documents at once. Before you run the request, set each `@timestamp` to within a few minutes of the current time:
 

@@ -15,72 +15,34 @@ products:
 In this guide you can learn how to onboard system metrics data from a machine or server using {{fleet}}-managed {{agent}}.
 
 :::{tip}
-To get started quickly without {{fleet}}, follow the steps described in the [quickstarts](/solutions/observability/get-started/quickstarts.md). We recommend using the [{{edot}} Collector](/solutions/observability/get-started/quickstart-monitor-hosts-with-opentelemetry.md) as the preferred way to collect system metrics and logs.
+To get started quickly without {{fleet}}, follow the steps described in the [quickstarts](/solutions/observability/get-started/quickstarts.md). We recommend the [{{edot}} quickstarts](/solutions/observability/get-started/opentelemetry/quickstart/index.md) to collect system metrics and logs.
 :::
 
 ## Prerequisites [logs-metrics-prereqs]
 
 ::::{applies-switch}
+:::{applies-item} serverless:
 
+The **Admin** role or higher is required to onboard system metrics data. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+
+:::
 :::{applies-item} stack:
 
 To follow the steps in this guide, you need an {{stack}} deployment that includes:
 
 * {{es}} for storing and searching data
 * {{kib}} for visualizing and managing data
-* Kibana user with `All` privileges on {{fleet}} and Integrations. For the minimum privileges and how they apply across spaces, refer to [](/reference/fleet/fleet-roles-privileges.md).
-* Integrations Server (included by default in every {{ech}} deployment)
+* {{kib}} user with `All` privileges on {{fleet}} and {{integrations}}. For the minimum privileges and how they apply across spaces, refer to [](/reference/fleet/fleet-roles-privileges.md).
+* {{integrations-server}} (included by default in every {{ech}} deployment)
 
 To get started quickly, create an {{ech}} deployment and host it on AWS, GCP, or Azure. [Try it out for free](https://cloud.elastic.co/registration?page=docs&placement=docs-body).
 
 :::
-
-:::{applies-item} serverless:
-
-The **Admin** role or higher is required to onboard system metrics data. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
-
-:::
-
 ::::
-
 
 ## Onboard system metrics data [add-system-integration]
 
 ::::{applies-switch}
-
-:::{applies-item} stack:
-
-{{agent}} is a single, unified way to add monitoring for logs, metrics, and other types of data to a host. It can also protect hosts from security threats, query data from operating systems, forward data from remote services or hardware, and more. A single agent makes it easier and faster to deploy monitoring across your infrastructure. Each agent has a single policy you can update to add integrations for new data sources, security protections, and more.
-
-In this step, add the System integration to monitor host logs and metrics.
-
-1. Find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
-2. Search for and select **System**.
-3. If the integration's **Overview** page opens, select **Add System**.
-4. If the **Ready to add your first integration?** page opens, select **Add integration only (skip agent installation)**.
-5. Configure the integration name and optionally add a description. Make sure that **Collect logs from System instances** and **Collect metrics from System instances** are turned on.
-6. Expand each configuration section to verify that the settings are correct for your host. For example, if you're deploying {{agent}} on macOS hosts, you need to add a new path to the *System syslog logs* section by clicking **Add row** and specifying `/var/log/system.log`.
-
-    :::{image} /solutions/images/observability-kibana-agent-add-log-path.png
-    :alt: Configuration page for adding log paths to the {{agent}} System integration
-    :screenshot:
-    :::
-
-7. Select **Save and continue**. This step takes a minute or two to complete. When it's done, the new agent policy contains a system integration policy for the configuration you specified.
-
-    :::{image} /solutions/images/observability-kibana-system-policy.png
-    :alt: Configuration page for adding the {{agent}} System integration
-    :screenshot:
-    :::
-
-8. In the dialog, select **Add {{agent}} to your hosts** to open the **Add agent** flyout.
-
-    ::::{tip}
-    If you accidentally close the popup, go to **{{fleet}}** → **Agents**, then select **Add agent** to access the flyout.
-    ::::
-
-:::
-
 :::{applies-item} serverless:
 
 1. [Create a new {{obs-serverless}} project](/solutions/observability/get-started.md), or open an existing one.
@@ -122,15 +84,43 @@ Don't try to deploy a second {{agent}} to the same system. You have a couple opt
 * **Configure your existing standalone agent to collect metrics.** To do this, edit the deployed {{agent}}'s YAML file and add metric inputs to the configuration manually. Manual configuration is a time-consuming process. To save time, you can follow the in-product steps that describe how to deploy a standalone {{agent}}, and use the generated configuration as source for the input configurations that you need to add to your standalone config file.
 
 ::::
-
-
 :::
 
+:::{applies-item} stack:
+
+{{agent}} is a single, unified way to add monitoring for logs, metrics, and other types of data to a host. It can also protect hosts from security threats, query data from operating systems, forward data from remote services or hardware, and more. A single agent makes it easier and faster to deploy monitoring across your infrastructure. Each agent has a single policy you can update to add integrations for new data sources, security protections, and more.
+
+In this step, add the System integration to monitor host logs and metrics.
+
+1. Find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Search for and select **System**.
+3. If the integration's **Overview** page opens, select **Add System**.
+4. If the **Ready to add your first integration?** page opens, select **Add integration only (skip agent installation)**.
+5. Configure the integration name and optionally add a description. Make sure that **Collect logs from System instances** and **Collect metrics from System instances** are turned on.
+6. Expand each configuration section to verify that the settings are correct for your host. For example, if you're deploying {{agent}} on macOS hosts, you need to add a new path to the *System syslog logs* section by clicking **Add row** and specifying `/var/log/system.log`.
+
+    :::{image} /solutions/images/observability-kibana-agent-add-log-path.png
+    :alt: Configuration page for adding log paths to the {{agent}} System integration
+    :screenshot:
+    :::
+
+7. Select **Save and continue**. This step takes a minute or two to complete. When it's done, the new agent policy contains a system integration policy for the configuration you specified.
+
+    :::{image} /solutions/images/observability-kibana-system-policy.png
+    :alt: Configuration page for adding the {{agent}} System integration
+    :screenshot:
+    :::
+
+8. In the dialog, select **Add {{agent}} to your hosts** to open the **Add agent** flyout.
+
+    ::::{tip}
+    If you accidentally close the popup, go to **{{fleet}}** → **Agents**, then select **Add agent** to access the flyout.
+    ::::
+
+:::
 ::::
 
-
 After the agent is installed and successfully streaming metrics data, go to **Infrastructure** → **Infrastructure inventory** or **Hosts** to see a metrics-driven view of your infrastructure. To learn more, refer to [View infrastructure metrics by resource type](/solutions/observability/infra-and-hosts/view-infrastructure-metrics-by-resource-type.md) or [Analyze and compare hosts](/solutions/observability/infra-and-hosts/analyze-compare-hosts.md).
-
 
 ## Next steps [observability-get-started-with-metrics-next-steps]
 

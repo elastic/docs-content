@@ -14,6 +14,8 @@ products:
 
 Synonyms are words or phrases that have the same or similar meaning. When you configure synonyms in {{product.elasticsearch}}, a search for one term automatically matches documents that use an equivalent term. For example, you can define synonym rules to match different terms for the same concept, surface results for domain-specific jargon, or handle common misspellings.
 
+In {{es}}, synonyms are applied through [analyzers](../../../manage-data/data-store/text-analysis/anatomy-of-an-analyzer.md). Analyzers process both documents and search queries, so you can apply synonyms at [index time or search time](../../../manage-data/data-store/text-analysis/index-search-analysis.md). For guidance on choosing between these approaches, refer to [Index-time and search-time synonyms](#synonyms-index-search-time).
+
 This page walks you through defining synonym rules, grouping them into reusable synonym sets, configuring {{product.elasticsearch}} to apply them during text analysis, and verifying that queries return the expanded results you expect.
 
 % TODO: these bundle links do not belong here — migration artifacts kept to avoid broken builds
@@ -47,11 +49,21 @@ Synonym rules define which terms should be treated as equivalent. Each rule uses
 
 For full format details, refer to the [synonym graph token filter](elasticsearch://reference/text-analysis/analysis-synonym-graph-tokenfilter.md) reference.
 
+## Index-time and search-time synonyms [synonyms-index-search-time]
+
+Search-time synonyms apply rules when analyzing queries. This makes synonym management more flexible because you can update rules without reindexing documents.
+
+Index-time synonyms apply rules when indexing documents. The resulting terms, including any added synonyms, are stored in the inverted index. This can reduce query-time processing, but it can increase indexing work and storage and affect the term statistics used for relevance scoring. To apply updated rules to existing documents, you must [reindex]({{es-apis}}operation/operation-reindex) those documents.
+
+Use search-time synonyms in most use cases for their balance of overall performance and flexibility. Consider index-time synonyms only for specific workloads where tests show that their benefits justify these trade-offs.
+
+In {{serverless-short}}, use managed synonym sets for search-time analysis. If you need index-time synonyms, use inline rules with the [`synonym` token filter](elasticsearch://reference/text-analysis/analysis-synonym-tokenfilter.md). File-based synonyms are unavailable. For deployment-specific support, refer to [Compare Elastic Cloud Hosted and Serverless](/deploy-manage/deploy/elastic-cloud/differences-from-other-elasticsearch-offerings.md).
+
 ## Step 1: Create synonym sets and rules [synonyms-store-synonyms]
 
 You have multiple options for creating synonym sets and rules.
 
-Synonym sets created through the API or the {{kib}} UI can only be used at search time. For index-time synonyms, use a file-based or inline approach with the [`synonym` token filter](elasticsearch://reference/text-analysis/analysis-synonym-tokenfilter.md).
+Synonym sets created through the API or the {{kib}} UI can only be used at search time. For index-time synonyms, configure the [`synonym` token filter](elasticsearch://reference/text-analysis/analysis-synonym-tokenfilter.md) with inline rules or, in {{stack}} deployments, a synonym file.
 
 ::::::{tab-set}
 
@@ -59,7 +71,7 @@ Synonym sets created through the API or the {{kib}} UI can only be used at searc
 
 $$$synonyms-store-synonyms-api$$$
 
-You can use the [synonyms APIs]({{es-apis}}group/endpoint-synonyms) to manage synonym sets. This is the most flexible approach, as it allows you to dynamically define and modify synonym sets.
+Use the synonyms API for [{{stack}}]({{es-apis}}group/endpoint-synonyms) or [{{serverless-short}}]({{es-serverless-apis}}group/endpoint-synonyms) to create and update managed synonym sets.
 The following example creates a synonym set named `my-synonym-set`. Later steps on this page use this set.
 
 ```console
@@ -94,13 +106,11 @@ To create a synonym set using the UI:
 
 1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find Synonyms, then select **Synonyms / Synonyms** from the results.
 2. Select **Get started**.
-3. Enter a name for your synonym set.
-4. Add your synonym rules in the editor by adding terms to match against:
-   - Add **Equivalent rules** by adding multiple equivalent terms. For example: `ipod, i-pod, i pod`
-   - Add **Explicit rules** by adding multiple terms that map to a single term. For example: `i-pod, i pod => ipod`
+3. Enter `my-synonym-set` as the name.
+4. Select **Add equivalent rule**. Enter `laptop` and `notebook` as separate terms or together as `laptop, notebook`.
 5. Select **Save** to save your rules.
 
-The UI supports the same synonym rule formats as the file-based approach. Changes made through the UI automatically reload the associated analyzers.
+The editor also supports [explicit mappings](#synonym-rule-formats). Changes made through the UI automatically reload the associated analyzers.
 
 :::::
 
@@ -144,7 +154,7 @@ This manual syncing and reloading makes this approach less flexible than using t
 
 $$$synonyms-store-synonyms-inline$$$
 
-You can define synonyms directly in your token filter using the `synonyms` parameter. This is useful for testing, but not recommended for production.
+Use the `synonyms` parameter to define rules directly in a token filter. The following example uses `synonym_graph` for search-time analysis. For index-time analysis, set the filter type to `synonym` and keep the rules in the `synonyms` parameter. Refer to the [inline synonym rules example](elasticsearch://reference/text-analysis/analysis-synonym-tokenfilter.md#inline-synonym-rules).
 
 ```json
 "synonyms_filter": {
@@ -154,7 +164,7 @@ You can define synonyms directly in your token filter using the `synonyms` param
 ```
 
 ::::{warning}
-A large number of inline synonyms increases cluster size unnecessarily and can lead to performance issues. For production workloads, use the REST API or file-based approach instead.
+Large sets of inline rules increase the size of the cluster state and can affect performance. For search-time analysis in production, use managed synonym sets. {{stack}} deployments also support file-based synonyms.
 ::::
 
 :::::
@@ -162,7 +172,7 @@ A large number of inline synonyms increases cluster size unnecessarily and can l
 ::::::
 
 ::::{warning}
-Synonym sets must exist before you reference them in an index. An index that references a nonexistent synonym set becomes inoperable and must be deleted and re-created, or closed and re-opened.
+Create a managed synonym set before referencing it in an index. If a missing set leaves an index inoperable, create the missing set first. If the index remains unavailable, follow the recovery instructions in the [synonym graph token filter reference](elasticsearch://reference/text-analysis/analysis-synonym-graph-tokenfilter.md#analysis-synonym-graph-configure-sets).
 ::::
 
 ## Step 2: Configure synonym token filters and analyzers [synonyms-synonym-token-filters]
@@ -184,9 +194,9 @@ When `lenient` is `false`, invalid synonym rules cause errors: analyzer changes 
 
 ## Step 3: Create an index with your synonym analyzer [synonyms-apply-synonyms]
 
-Synonyms can be applied at [search time or index time](../../../manage-data/data-store/text-analysis/index-search-analysis.md). Search time is recommended because you can update your synonym sets without [reindexing]({{es-apis}}operation/operation-reindex). If token filters are configured with `"updateable": true`, search analyzers can be [reloaded]({{es-apis}}operation/operation-indices-reload-search-analyzers) when you make changes.
+The following example uses the recommended [search-time approach](#synonyms-index-search-time). It configures `synonyms_analyzer` as the search analyzer for `title` and references `my-synonym-set`, which you created [in an earlier step](#synonyms-store-synonyms).
 
-The following example creates an index with `synonyms_analyzer` as a search analyzer on the `title` field.
+The analyzer combines the `standard` tokenizer, which splits text into tokens, with token filters that process those tokens in order. The `lowercase` filter converts tokens to lowercase before `synonyms_filter` applies the synonym rules.
 
 ```console
 PUT /my-index
@@ -220,8 +230,10 @@ PUT /my-index
 ```
 
 1. For [file-based synonym sets](#synonyms-store-synonyms-file), use `"synonyms_path": "analysis/synonym-set.txt"` instead. {applies_to}`serverless: unavailable`
-2. Applies synonyms at search time only, not when indexing documents.
+2. The [`search_analyzer`](elasticsearch://reference/elasticsearch/mapping-reference/search-analyzer.md) applies synonyms when analyzing queries, not when indexing documents.
 3. Required when you use `synonyms_set`: synonym sets can only be loaded into search-time analyzers. It also lets you [reload]({{es-apis}}operation/operation-indices-reload-search-analyzers) the analyzer when the set changes, without reindexing.
+
+To apply synonyms at index time, set the field's [`analyzer`](elasticsearch://reference/elasticsearch/mapping-reference/analyzer.md) to a [custom analyzer that uses the `synonym` token filter](elasticsearch://reference/text-analysis/analysis-synonym-tokenfilter.md#analysis-synonym-analizers-configure). To apply the rules only during indexing, set `search_analyzer` to an analyzer without those rules.
 
 ## Step 4: Test your analyzer [synonyms-test-analyzer]
 
@@ -239,7 +251,7 @@ The response contains tokens for both `laptop` and `notebook`, because `my-synon
 
 ## Step 5: Search with synonyms [synonyms-search-example]
 
-After you configure synonyms for a field, queries against that field automatically expand to include synonym terms. Queries that support synonym expansion include [match](elasticsearch://reference/query-languages/query-dsl/query-dsl-match-query.md), [query_string](elasticsearch://reference/query-languages/query-dsl/query-dsl-query-string-query.md), and [simple_query_string](elasticsearch://reference/query-languages/query-dsl/query-dsl-simple-query-string-query.md).
+After you configure search-time synonyms for a field, full-text queries against that field expand to include synonym terms. Queries that support synonym expansion include [match](elasticsearch://reference/query-languages/query-dsl/query-dsl-match-query.md), [query_string](elasticsearch://reference/query-languages/query-dsl/query-dsl-query-string-query.md), and [simple_query_string](elasticsearch://reference/query-languages/query-dsl/query-dsl-simple-query-string-query.md).
 
 Index a document so the search has something to match:
 
@@ -264,6 +276,8 @@ GET /my-index/_search
 ```
 
 The response includes the document, even though its `title` doesn't contain the word `laptop`: `synonyms_analyzer` expanded the query term to `notebook` at search time.
+
+If the query doesn't return the expected document, refer to [Fix synonyms not applying](/troubleshoot/elasticsearch/troubleshooting-search-relevance.md#troubleshooting-relevance-synonyms).
 
 ## Next steps
 

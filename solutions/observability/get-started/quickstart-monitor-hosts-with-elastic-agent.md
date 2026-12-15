@@ -16,21 +16,27 @@ products:
 
 # Quickstart: Monitor hosts with {{agent}} [quickstart-monitor-hosts-with-elastic-agent]
 
-In this quickstart guide, you’ll learn how to scan your host to detect and collect logs and metrics, then navigate to dashboards to further analyze and explore your observability data. You’ll also learn how to get value out of your observability data.
+In this quickstart guide, you'll learn how to scan your host to detect and collect logs and metrics, then navigate to dashboards to further analyze and explore your observability data. You'll also learn how to get value out of your observability data.
 
-To scan your host, you’ll run an auto-detection script that downloads and installs {{agent}}, which is used to collect observability data from the host and send it to Elastic.
+To scan your host, you'll run an auto-detection script that downloads and installs {{agent}}, which is used to collect observability data from the host and send it to Elastic.
 
 The script also generates an {{agent}} configuration file that you can use with your existing Infrastructure-as-Code tooling.
 
 :::{tip}
-We recommend using the [{{agent}}](/solutions/observability/get-started/quickstart-monitor-hosts-with-opentelemetry.md) as the preferred way to collect system metrics and logs using OpenTelemetry.
+We recommend the [{{edot}} quickstarts](/solutions/observability/get-started/opentelemetry/quickstart/index.md) to collect system metrics and logs using OpenTelemetry.
 :::
-
 
 ## Prerequisites [_prerequisites]
 
 ::::{applies-switch}
+:::{applies-item} serverless:
 
+* An {{obs-serverless}} project. To learn more, refer to [Create an {{observability}} project](/solutions/observability/get-started.md).
+* An Elastic deployment. If you don't have one yet, go to [cloud.elastic.co](https://cloud.elastic.co/). Within **Hosted deployments**, select **Create hosted deployment**.
+* A user with the **Admin** role or higher—required to onboard system logs and metrics. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+* Root privileges on the host—required to run the auto-detection script used in this quickstart.
+
+:::
 :::{applies-item} stack:
 
 * An {{es}} cluster for storing and searching your data, and {{kib}} for visualizing and managing your data. This quickstart is available for all Elastic deployment models. To get started quickly, try out [{{ecloud}}](https://cloud.elastic.co/registration?page=docs&placement=docs-body).
@@ -46,55 +52,17 @@ We recommend using the [{{agent}}](/solutions/observability/get-started/quicksta
 * Root privileges on the host—required to run the auto-detection script used in this quickstart.
 
 :::
-
-:::{applies-item} serverless:
-
-* An {{obs-serverless}} project. To learn more, refer to [Create an Observability project](/solutions/observability/get-started.md).
-* An Elastic deployment. If you don’t have one yet, go to [cloud.elastic.co](https://cloud.elastic.co/). Within **Hosted deployments**, select **Create hosted deployment**.
-* A user with the **Admin** role or higher—required to onboard system logs and metrics. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
-* Root privileges on the host—required to run the auto-detection script used in this quickstart.
-
-:::
-
 ::::
-
 
 ## Limitations [_limitations]
 
 * The auto-detection script works on Linux and MacOS only. Support for the `lsof` command is also required if you want to detect custom log files.
-* If you’ve installed Apache or Nginx in a non-standard location, you’ll need to specify log file paths manually when you run the scan.
+* If you've installed Apache or Nginx in a non-standard location, you'll need to specify log file paths manually when you run the scan.
 * Because Docker Desktop runs in a VM, its host-level logs and metrics are not auto-detected.
-
 
 ## Collect your data [_collect_your_data]
 
 ::::{applies-switch}
-
-:::{applies-item} stack:
-
-1. In {{kib}}, go to the **Observability** UI and click **Add Data**.
-2. Under **What do you want to monitor?** select **Host**, and then select **Elastic Agent: Logs & Metrics**.
-
-3. Copy the install command.
-
-    You’ll run this command to download the auto-detection script, scan your system for observability data, and install {{agent}}.
-
-    :::{tip}
-    If you've previously installed {{agent}}, you may need to uninstall it first:
-
-    `sudo elastic-agent uninstall`
-
-    If uninstalling fails or the agent is stuck, rerun the install with the `--force` flag.
-    :::
-
-4. Open a terminal on the host you want to scan, and run the command.
-5. Review the list of log files:
-
-    * Enter `Y` to ingest all the log files listed.
-    * Enter `n` to either exclude log files or specify additional log paths. Enter `Y` to confirm your selections.
-
-:::
-
 :::{applies-item} serverless:
 
 1. [Create a new {{obs-serverless}} project](/solutions/observability/get-started.md), or open an existing one.
@@ -102,7 +70,7 @@ We recommend using the [{{agent}}](/solutions/observability/get-started/quicksta
 3. Under **What do you want to monitor?** select **Host**, and then select **Elastic Agent: Logs & Metrics**.
 4. Copy the install command.
 
-    You’ll run this command to download the auto-detection script, scan your system for observability data, and install {{agent}}.
+    You'll run this command to download the auto-detection script, scan your system for observability data, and install {{agent}}.
 
     :::{tip}
     If you've previously installed {{agent}}, you may need to uninstall it first:
@@ -119,11 +87,33 @@ We recommend using the [{{agent}}](/solutions/observability/get-started/quicksta
     * Enter `n` to either exclude log files or specify additional log paths. Enter `Y` to confirm your selections.
 
 :::
+:::{applies-item} stack:
 
+1. In {{kib}}, go to the **Observability** UI and click **Add Data**.
+2. Under **What do you want to monitor?** select **Host**, and then select **Elastic Agent: Logs & Metrics**.
+
+3. Copy the install command.
+
+    You'll run this command to download the auto-detection script, scan your system for observability data, and install {{agent}}.
+
+    :::{tip}
+    If you've previously installed {{agent}}, you may need to uninstall it first:
+
+    `sudo elastic-agent uninstall`
+
+    If uninstalling fails or the agent is stuck, rerun the install with the `--force` flag.
+    :::
+
+4. Open a terminal on the host you want to scan, and run the command.
+5. Review the list of log files:
+
+    * Enter `Y` to ingest all the log files listed.
+    * Enter `n` to either exclude log files or specify additional log paths. Enter `Y` to confirm your selections.
+
+:::
 ::::
 
-
-When the script is done, you’ll see a message like "{{agent}} is configured and running."
+When the script is done, you'll see a message like "{{agent}} is configured and running."
 
 There might be a slight delay before logs and other data are ingested.
 
@@ -133,8 +123,6 @@ There might be a slight delay before logs and other data are ingested.
 The auto-detection script (`auto_detect.sh`) is downloaded to the directory where you ran the installation command. You can re-run the script on the same host to detect additional logs. The script will scan the host and reconfigure {{agent}} with any additional logs that are found. If the script misses any custom logs, you can add them manually by entering `n` after the script has finished scanning the host.
 
 ::::
-
-
 
 ## Visualize your data [_visualize_your_data]
 
@@ -154,29 +142,28 @@ For example, you can navigate the **Host overview** dashboard to explore detaile
 
 ## Get value out of your data [_get_value_out_of_your_data]
 
-After using the dashboards to examine your data and confirm you’ve ingested all the host logs and metrics you want to monitor, you can use Elastic {{observability}} to gain deeper insight into your data.
+After using the dashboards to examine your data and confirm you've ingested all the host logs and metrics you want to monitor, you can use Elastic {{observability}} to gain deeper insight into your data.
 
 For host monitoring, the following capabilities and features are recommended:
 
 * In the [Infrastructure UI](/solutions/observability/infra-and-hosts/analyze-infrastructure-host-metrics.md), analyze and compare data collected from your hosts. You can also:
 
-    * [Detect anomalies](/solutions/observability/infra-and-hosts/detect-metric-anomalies.md) for memory usage and network traffic on hosts.
-    * [Create alerts](/solutions/observability/incident-management/alerting.md) that notify you when an anomaly is detected or a metric exceeds a given value.
+  * [Detect anomalies](/solutions/observability/infra-and-hosts/detect-metric-anomalies.md) for memory usage and network traffic on hosts.
+  * [Create alerts](/solutions/observability/incident-management/alerting.md) that notify you when an anomaly is detected or a metric exceeds a given value.
 
 * In [Discover](/solutions/observability/logs/discover-logs.md), search and filter your log data, get information about the structure of log fields, and display your findings in a visualization. You can also:
 
-    * [Monitor log data set quality](/solutions/observability/data-set-quality-monitoring.md) to find degraded documents.
-    * [Run a pattern analysis](/explore-analyze/machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#log-pattern-analysis) to find patterns in unstructured log messages.
-    * [Create alerts](/solutions/observability/incident-management/alerting.md) that notify you when an Observability data type reaches or exceeds a given value.
+  * [Monitor log data set quality](/solutions/observability/data-set-quality-monitoring.md) to find degraded documents.
+  * [Run a pattern analysis](/explore-analyze/machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#log-pattern-analysis) to find patterns in unstructured log messages.
+  * [Create alerts](/solutions/observability/incident-management/alerting.md) that notify you when an {{observability}} data type reaches or exceeds a given value.
 
-* Use [machine learning](/explore-analyze/machine-learning/machine-learning-in-kibana.md) to apply predictive analytics to your data:
+* Use [{{ml}}](/explore-analyze/machine-learning/machine-learning-in-kibana.md) to apply predictive analytics to your data:
 
-    * [Detect anomalies](/explore-analyze/machine-learning/anomaly-detection.md) by comparing real-time and historical data from different sources to look for unusual, problematic patterns.
-    * [Analyze log spikes and drops](/explore-analyze/machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#log-rate-analysis).
-    * [Detect change points](/explore-analyze/machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#change-point-detection) in your time series data.
+  * [Detect anomalies](/explore-analyze/machine-learning/anomaly-detection.md) by comparing real-time and historical data from different sources to look for unusual, problematic patterns.
+  * [Analyze log spikes and drops](/explore-analyze/machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#log-rate-analysis).
+  * [Detect change points](/explore-analyze/machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#change-point-detection) in your time series data.
 
-
-Refer to the [Observability overview](/solutions/observability.md) for a description of other useful features.
+Refer to the [{{observability}} overview](/solutions/observability.md) for a description of other useful features.
 
 ## Manage your data [_manage_your_data]
 
