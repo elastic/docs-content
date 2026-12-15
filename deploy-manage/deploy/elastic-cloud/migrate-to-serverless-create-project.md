@@ -38,7 +38,9 @@ If a single project can't support all the use cases you plan to migrate, conside
 
 :::::{step} Choose a cloud provider and region
 
-Choose a cloud provider and [region](regions.md) that meet your data residency requirements and keep the project close to your applications and ingestion tools. The region is fixed when you create the project. If you require [private connectivity](/deploy-manage/security/private-connectivity.md), confirm that the provider, region, and feature tier support the connection you need.
+Choose a cloud provider and [region](regions.md) that meet your data residency requirements and keep the project close to your applications and ingestion tools. The region is fixed when you create the project.
+
+If you require [private connectivity](/deploy-manage/security/private-connectivity.md), confirm that the provider and region support the connection you need.
 
 :::::
 
@@ -48,7 +50,7 @@ Choose a cloud provider and [region](regions.md) that meet your data residency r
 
 :::::
 
-:::::{step} Configure network access, if needed
+:::::{step} (Optional) Configure network access
 
 If you attach a [network security policy](/deploy-manage/security/network-security.md) to the destination, allow access from the environment where you run the migration. {{serverless-short}} projects accept public traffic by default, but after you attach a policy, traffic that does not match it is denied.
 
