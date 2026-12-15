@@ -133,7 +133,7 @@ To set up dreaming for an AI index:
 
 After you save, adjust how dreaming runs in the **Effort and cost** panel:
 
-- **Budget**: **Light**, **Normal**, or **Heavy** sets how much background AI work every managed automation of the AI index does. **Normal** is the default. **Light** learns every 48 hours, without linking relationships or tidying up. **Heavy** learns and tidies up every 6 hours. Changing any setting below switches the budget to **Custom**.
+- **Budget**: **Light**, **Normal**, or **Heavy** sets how much background AI work every managed automation of the AI index does. **Normal** is the default. **Light** learns every 48 hours, without tidying up. **Heavy** learns and tidies up every 6 hours. Changing any setting below switches the budget to **Custom**.
 - **Run automations**: Turn off to pause every automation of the AI index.
 - **Learn every**: How often dreaming runs. The default is 24 hours, and the minimum is 15 minutes.
 - **Link relationships**: Whether dreaming builds links between entities.
