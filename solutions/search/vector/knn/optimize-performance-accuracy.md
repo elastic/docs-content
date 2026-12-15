@@ -276,7 +276,7 @@ serverless: ga
 
 By default, {{es}} does not quantize `byte` vectors. To reduce their memory footprint further, set `index_options.type` to `bbq_disk`. On {{stack}}, this requires an [Enterprise subscription]({{subscriptions}}) and is only supported for indices created in 9.7 or later.
 
-`byte` fields that use `bbq_disk` do not support `cosine` similarity. Use `dot_product`, `l2_norm`, or `max_inner_product` instead. For an example mapping, refer to [Byte vectors](elasticsearch://reference/elasticsearch/mapping-reference/bbq.md#bbq-disk-byte) in the `bbq_disk` reference.
+`byte` fields that use `bbq_disk` do not support `cosine` similarity. Use `dot_product`, `l2_norm`, or `max_inner_product` instead. If you don't set `similarity`, it defaults to `dot_product`. For an example mapping, refer to [Byte vectors](elasticsearch://reference/elasticsearch/mapping-reference/bbq.md#bbq-disk-byte) in the `bbq_disk` reference.
 
 ### BFloat16 vector encoding [knn-search-bfloat16]
 ```{applies_to}
