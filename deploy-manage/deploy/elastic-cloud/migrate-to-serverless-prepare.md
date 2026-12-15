@@ -28,8 +28,6 @@ The suggested sequence helps you avoid resource creation errors caused by missin
 :alt: Follow the suggested sequence for the resources you use. Prepare Fleet and integrations, data structures, test data, Kibana content, Observability configuration, Security configuration, machine learning, inference endpoints, access, and client applications and ingestion tools. Test and validate the destination. Refine or recreate the project and repeat preparation if needed, or complete the migration and switch to production after validation.
 :::
 
-Before changing production connections, [test the migrated configuration and data](migrate-to-serverless-test-and-validate.md) with representative read and indexing operations.
-
 ::::::{stepper}
 
 :::::{step} Configure {{fleet}} and integrations
