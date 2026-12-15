@@ -279,7 +279,7 @@ If you plan to keep this project for production, you can also transfer all the h
 :::::{step} Migrate content and configuration in {{kib}}
 :anchor: migrate-to-serverless-kibana
 
-Use this section to migrate or recreate user-managed content and configuration in {{kib}}, including spaces, dashboards and visualizations, and resources specific to {{observability}} and {{elastic-sec}}. For each resource, use its supported mechanism: saved object export and import, a dedicated workflow or public API, or manual recreation.
+Use this section to migrate or recreate user-managed content and configuration in {{kib}}, including spaces, dashboards and visualizations, and resources specific to search, {{observability}}, and {{elastic-sec}}. For each resource, use its supported mechanism: saved object export and import, a dedicated workflow or public API, or manual recreation.
 
 The following procedures group related {{kib}} assets by functionality. Assets that use the same mechanism can be migrated together, while the separate procedures highlight considerations specific to each group.
 
@@ -407,15 +407,39 @@ Workflows are available across {{serverless-short}} project types with the appro
 % TODO: Develop SLOs, Timelines, Synthetics, Reporting schedules, Streams, Endpoint artifacts, Attack Discovery, and other feature-specific configuration from the research notes without implying saved object coverage.
 ::::
 
+::::{dropdown} Query rulesets
+:name: migrate-to-serverless-search-configuration
+:applies_to: { serverless: { elasticsearch: ga } }
+
+[Query rulesets](elasticsearch://reference/elasticsearch/rest-apis/searching-with-query-rules.md#query-rules) group rules that pin or exclude documents when a search query matches specific criteria. Use the {{es}} endpoint for this procedure.
+
+- **Identify:** Retrieve each ruleset from the source with the [get query ruleset API]({{es-apis}}operation/operation-query-rules-get-ruleset), `GET /_query_rules/{ruleset_id}`.
+- **Migrate:** Update the index names and document IDs referenced by rule actions if they change in the destination. Send the `rules` array in its original order with the [create or update query ruleset API]({{es-serverless-apis}}operation/operation-query-rules-put-ruleset), `PUT /_query_rules/{ruleset_id}`. Check for an existing ruleset before reusing the source ID. If you use a new ID, update the queries that reference it.
+- **Verify:** After transferring test data, run representative queries that use the ruleset and check that the expected documents are pinned or excluded.
+
+::::
+
+::::{dropdown} Search Applications
+:name: migrate-to-serverless-search-applications
+:applies_to: { serverless: { elasticsearch: beta } }
+
+[Search Applications](/solutions/elasticsearch-solution-project/search-applications.md) use a named search endpoint to run a search template over one or more indices. In {{es-serverless}} projects, manage them through the {{es}} API.
+
+- **Identify:** Retrieve each application with the [get search application API]({{es-apis}}operation/operation-search-application-get), `GET /_application/search_application/{name}`. Record the indices and search template it uses.
+- **Migrate:** Create the referenced indices before recreating the application. Use the [create or update search application API]({{es-serverless-apis}}operation/operation-search-application-put), `PUT /_application/search_application/{name}`, with the destination `indices`. Include the source `template` if present, and set `create=true` to protect any existing application with the same name. If you use a new name, update the clients that reference it.
+- **Verify:** After transferring test data, run representative requests with the [search application search API]({{es-serverless-apis}}operation/operation-search-application-search) and check the results.
+
+::::
+
 :::::
 
 
 :::::{step} Prepare AI and {{ml}} resources
 :anchor: migrate-to-serverless-inference
 
-Prepare the {{ml}} jobs and datafeeds, trained models, and {{infer}} endpoints you need in the new project. Include resources configured directly in **Machine Learning** and those created from {{observability}} or {{elastic-sec}} features.
+Prepare the {{ml}} jobs and datafeeds, trained models, {{infer}} endpoints, and custom {{agent-builder}} resources you need in the new project. Include {{ml}} resources configured directly in **Machine Learning** and those created from {{observability}} or {{elastic-sec}} features.
 
-Of the resources covered here, {{es}} {{vectordb}} projects support only [{{infer}} endpoints](#migrate-to-serverless-inference-endpoints), backed by Elastic Inference Service (EIS) or external providers.
+For model inference in {{es}} {{vectordb}} projects, use [{{infer}} endpoints](#migrate-to-serverless-inference-endpoints) backed by Elastic Inference Service (EIS) or external providers.
 
 In {{observability}} projects, {{ml}} jobs require [Observability Complete](/solutions/observability/observability-serverless-feature-tiers.md). In {{elastic-sec}} projects, they require [Security Analytics Essentials or Complete](/solutions/security/security-serverless-feature-tiers.md). The {{infer}} management UI is unavailable in Observability Logs Essentials.
 
@@ -476,6 +500,18 @@ For embedding generation during migration, review the [data transfer considerati
 - **Prepare:** Obtain provider credentials for external endpoints. The get endpoint API does not return stored secrets.
 - **Migrate:** Recreate custom endpoints with the [create {{infer}} endpoint API]({{es-serverless-apis}}operation/operation-inference-put), using the same service, model, and settings. Preserve `inference_id` or update its references. For default endpoints, use the destination's equivalent when its model and configuration meet your requirements.
 - **Verify:** Send representative inputs using the [{{infer}} API]({{es-serverless-apis}}group/endpoint-inference) and confirm that each endpoint produces the expected results.
+::::
+
+::::{dropdown} {{agent-builder}} agents and tools
+:name: migrate-to-serverless-agent-builder
+
+Recreate the custom agents and tools you need in each destination {{kib}} space. For API requests to a non-default space, include `/s/{space_id}` in the request path.
+
+- **Identify:** In each source space, review **Agents** and **Tools**, or use the [list agents API]({{kib-apis}}operation/operation-get-agent-builder-agents) and [list tools API]({{kib-apis}}operation/operation-get-agent-builder-tools). Record agent instructions, tool assignments, and dependencies such as indices, model settings, connectors, and workflows.
+- **Prepare:** Check that [{{agent-builder}}](/explore-analyze/ai-features/agent-builder/get-started.md) is available in the destination project. Create the required spaces and prepare the resources the agents and tools use. Update references that point to the source deployment.
+- **Migrate:** Recreate custom tools before the agents that use them. Use the **Tools** and **Agents** pages or the [create tool API]({{kib-serverless-apis}}operation/operation-post-agent-builder-tools) and [create agent API]({{kib-serverless-apis}}operation/operation-post-agent-builder-agents). Reuse tool and agent IDs when possible, or update any references to them.
+- **Verify:** After transferring test data, run representative prompts in each destination space. Confirm that the agents use the intended model and tools and return the expected results with a test user's privileges.
+
 ::::
 
 :::::
