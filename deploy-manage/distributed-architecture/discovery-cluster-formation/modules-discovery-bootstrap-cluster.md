@@ -84,14 +84,14 @@ Once an {{es}} node has joined an existing cluster, or bootstrapped a new cluste
 If you intended to add a node into an existing cluster but instead bootstrapped a separate single-node cluster then you must start again:
 
 1. Shut down the node.
-2. Completely wipe the node by deleting the contents of its [data folder](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#data-path).
+2. Completely wipe the node by deleting the contents of its [data folder](elasticsearch://reference/elasticsearch/configuration-reference/path.md).
 3. Configure `discovery.seed_hosts` or `discovery.seed_providers` and other relevant discovery settings. Ensure `cluster.initial_master_nodes` is not set on any node.
 4. Restart the node and verify that it joins the existing cluster rather than forming its own one-node cluster.
 
 If you intended to form a new multi-node cluster but instead bootstrapped a collection of single-node clusters then you must start again:
 
 1. Shut down all the nodes.
-2. Completely wipe each node by deleting the contents of their [data folders](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#data-path).
+2. Completely wipe each node by deleting the contents of their [data folders](elasticsearch://reference/elasticsearch/configuration-reference/path.md).
 3. Configure `cluster.initial_master_nodes` as described earlier on this page.
 4. Configure `discovery.seed_hosts` or `discovery.seed_providers` and other relevant discovery settings.
 5. Restart all the nodes and verify that they have formed a single cluster.

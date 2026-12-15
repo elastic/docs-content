@@ -2194,7 +2194,7 @@ You can also use {{esql}} inference capabilities to build search workflows:
 - [`TEXT_EMBEDDING`](elasticsearch://reference/query-languages/esql/functions-operators/dense-vector-functions/text_embedding.md) generates embeddings from text. For example, turn a reader's description of their ideal book into a query vector for similarity search.
 - [`EMBEDDING`](elasticsearch://reference/query-languages/esql/functions-operators/dense-vector-functions/embedding.md) generates embeddings from multimodal input. For example, use an image as the starting point for a search.
 - [`COMPLETION`](elasticsearch://reference/query-languages/esql/commands/completion.md) sends prompts to an LLM. For example, summarize retrieved books or explain why they match a reader's interests.
-- [`RERANK`](elasticsearch://reference/query-languages/esql/commands/rerank.md) re-scores search results with an inference model. For example, reorder books to better match a detailed reading request.
+- [`RERANK`](elasticsearch://reference/query-languages/esql/commands/rerank.md) re-scores search results with an inference model. For example, re-score books against a detailed reading request, then sort them by the new score.
 
 Availability and lifecycle status vary by version and deployment type. Refer to each linked page for details.
 
