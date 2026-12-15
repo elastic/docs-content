@@ -18,7 +18,7 @@ Previous: [2. Create project](migrate-to-serverless-create-project.md) · Next: 
 
 Use your inventory to migrate or recreate the assets you need in the new project. The following sections describe the methods, APIs, and tools for each resource type, including compatibility considerations and changes needed to adapt your configuration or data to {{serverless-short}}.
 
-The suggested sequence helps you avoid resource creation errors caused by missing dependencies. You can follow a different sequence, provided you satisfy the creation prerequisites for each resource.
+The suggested sequence helps you avoid resource creation errors caused by missing dependencies. If you follow a different sequence, check each procedure for resources that need to be in place first.
 
 % TODO: Revisit this diagram with Yuvi's feedback. Keep the high-level overview of resources, make the suggested order clear, and evaluate whether a separate view of prerequisites adds value. Revisit Mermaid separately.
 % Diagram scope includes planned entries whose supported procedures still need to be developed from the research notes.
