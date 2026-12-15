@@ -1,17 +1,21 @@
 You can create controls that let users select multiple values. To do that:
 
-1. Add the [`MV_CONTAINS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_contains.md) function to your query, with the field as the first parameter (superset) and a [variable](#add-variable-control) as the second parameter (subset). For example:
+1. Add the [`MV_CONTAINS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_contains.md) function to your query, with a [variable](#add-variable-control) as the first parameter and the field as the second. The query keeps the rows where the field's value is one of the selected values. For example:
 
     ```esql
-    FROM logs-* | WHERE MV_CONTAINS(field, ?values)
+    FROM logs-* | WHERE MV_CONTAINS(?values, field)
     ```
 
-    :::{note}
-    Multi-selection is only available for `?values` variables, not for `??fields` or `??functions` variables. 
-    
-    [`MV_CONTAINS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_contains.md) checks that _all_ subset values are present.
+    Rows where the field is null or missing also match, because `MV_CONTAINS` treats null as an empty set. To skip them, combine the function with `field IS NOT NULL` by using `AND`.
 
-    {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` If matching _any_ subset value is enough, use [`MV_INTERSECTS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_intersects.md) instead.
+    If a field holds several values in one row, `MV_CONTAINS` keeps the row only when every one of them is selected.
+
+    {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` To keep the row when at least one of its values is selected, use [`MV_INTERSECTS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_intersects.md) instead.
+
+    :::{note}
+    Multi-selection is only available for `?values` variables, not for `??fields` or `??functions` variables.
+
+    To keep only the rows whose field holds every selected value, put the field first: `MV_CONTAINS(field, ?values)`. With two or more selected values, only a multi-valued field can match. The {{esql}} editor doesn't suggest the variable in that position. Enter it manually.
     :::
 
 2. When defining the control, select the **Allow multiple selections** option.
