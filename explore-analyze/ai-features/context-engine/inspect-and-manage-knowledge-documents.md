@@ -116,7 +116,7 @@ How you change a knowledge document depends on how it was created and whether th
 | Situation | Recommended action |
 |---|---|
 | Generated content is incomplete or incorrect | Edit the source or owning automation, then run the automation again. |
-| One knowledge document needs a correction that no automation run will replace | [Edit its content in {{kib}}](#change-knowledge-document-in-kibana). |
+| One knowledge document needs a correction that no later automation run replaces | [Edit its content in {{kib}}](#change-knowledge-document-in-kibana). |
 | A deleted knowledge document must be retrieved again | [Restore it in {{kib}}](#restore-knowledge-document-in-kibana). |
 | A workflow maintains a long-lived knowledge document across runs | Use `context-engine.updateKi` with a stable knowledge document ID. |
 | A workflow must write a new knowledge document | Use `context-engine.createKi`. |
