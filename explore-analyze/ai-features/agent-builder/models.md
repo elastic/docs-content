@@ -168,16 +168,16 @@ There is no preconfigured fast model. To get one, [connect to EIS through Cloud 
 3. GPT-6 Luna
 
 :::
-:::{applies-item} { stack: ga 9.5.0!-9.5.2! }
-
-1. Claude Haiku 4.5
-2. Gemini 3.0 Flash
-
-:::
 :::{applies-item} { stack: ga 9.5.3!-9.6 }
 
 1. Gemini 3.5 Flash-Lite
 2. Claude Haiku 4.5
+
+:::
+:::{applies-item} { stack: ga 9.5.0!-9.5.2! }
+
+1. Claude Haiku 4.5
+2. Gemini 3.0 Flash
 
 :::
 :::::
@@ -359,18 +359,18 @@ The default main models depend on your version:
 - GPT-6 Sol
 
 :::
-:::{applies-item} { stack: ga 9.5.0!-9.5.2! }
-
-- Claude Sonnet 4.6
-- Claude Opus 4.6
-- GPT-5.2
-
-:::
 :::{applies-item} { stack: ga 9.5.3!-9.6 }
 
 - Claude Sonnet 5
 - Claude Opus 5
 - GPT-5.6 Sol
+
+:::
+:::{applies-item} { stack: ga 9.5.0!-9.5.2! }
+
+- Claude Sonnet 4.6
+- Claude Opus 4.6
+- GPT-5.2
 
 :::
 :::::
