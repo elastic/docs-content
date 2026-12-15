@@ -140,6 +140,10 @@ xpack.searchable.snapshot.shared_cache.size: 4TB
 You can only configure these settings on nodes with the [`data_frozen`](../../distributed-architecture/clusters-nodes-shards/node-roles.md#data-frozen-node) role. Additionally, nodes with a shared cache can only have a single [data path](/deploy-manage/deploy/self-managed/important-settings-configuration.md#path-settings).
 ::::
 
+::::{note}
+When a node starts, {{es}} preallocates the shared cache as a single file in the data path. {{es}} calculates the size of this file from the total size of the filesystem, as in the previous examples, but it can only use space that is available to the user that runs {{es}}. Space that the filesystem reserves for the `root` user is not available. For example, `ext4` reserves 5% of the filesystem by default. On the 4000 GiB disk in the first example, the shared cache is 3900 GiB, but a 5% reservation leaves only 3800 GiB available, so the node fails to start even though the disk is empty. For more information, refer to [Filesystem requirements for nodes with a shared cache](elasticsearch://reference/elasticsearch/configuration-reference/path.md#shared-cache-filesystem).
+::::
+
 
 {{es}} also uses a dedicated system index named `.snapshot-blob-cache` to speed up the recoveries of {{search-snap}} shards. This index is used as an additional caching layer on top of the partially or fully mounted data and contains the minimal required data to start the {{search-snap}} shards. {{es}} automatically deletes the documents that are no longer used in this index. This periodic clean up can be tuned using the following settings:
 
