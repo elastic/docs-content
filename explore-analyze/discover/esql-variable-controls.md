@@ -11,7 +11,7 @@ description: Add variable controls to an ES|QL query in Discover so you can chan
 
 # Add variable controls to Discover queries
 
-If you run the same query again and again with a different value each time, a variable control lets you pick that value from a list instead of editing the query. For example, a control can switch the field that a query groups by. The query holds a variable, such as `?field`, and the control fills it in.
+If you run the same query again and again with a different value each time, a variable control lets you pick that value from a list instead of editing the query. For example, a control can switch the field that a query groups by. The query holds a variable, such as `??field`, and the control fills it in.
 
 ## Before you begin
 

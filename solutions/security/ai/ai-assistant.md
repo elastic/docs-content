@@ -406,13 +406,16 @@ When you send alert data to AI Assistant, you may want to obfuscate sensitive in
 
 The **Anonymization** tab of the Security AI settings menu allows you to define default data anonymization behavior for events you send to AI Assistant. Fields with **Allowed** toggled on are included in events provided to AI Assistant. **Allowed** fields with **Anonymized** set to **Yes** are included, but with their values obfuscated (replaced by placeholders), so AI Assistant won't have access to their actual values.
 
+{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` These field-level settings are separate from the [**Anonymization** page for AI requests](/explore-analyze/ai-features/anonymize-ai-requests.md), which masks values that match patterns in requests from features that use {{kib}}'s shared AI integration.
+
 This can help with:
 - **Compliance**: Avoid sending PII or sensitive data to third-party LLM providers.
 - **Privacy**: Protect internal data while still enabling AI analysis.
 - **Policy**: Meet your organization's data handling requirements.
 
 ::::{note}
-You can access anonymization settings directly from the **Attack Discovery** page by clicking the settings (![Settings icon](/solutions/images/security-icon-settings.png "title =20x20")) button next to the model selection dropdown menu.
+:applies_to: {"serverless": {"security": "removed"}, "stack": "removed 9.6+, deprecated =9.5, ga 9.0-9.4"}
+You can access anonymization settings directly from the **Attack Discovery** page by selecting the settings (![Settings icon](/solutions/images/security-icon-settings.png "title =20x20")) button next to the model selection dropdown menu. In {{serverless-short}}, only [Elastic AI SOC Engine (EASE)](/solutions/security/ai/ease/ease-intro.md) projects include the **Attack Discovery** page.
 ::::
 
 :::{image} /solutions/images/security-assistant-anonymization-menu.png

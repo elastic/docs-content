@@ -105,7 +105,7 @@ This section explains what {{nightshift}} reads, what it sends to models, and wh
 :   When an investigation needs code, it clones the repository into a temporary sandbox, searches it, and discards it when the investigation ends. {{nightshift}} doesn't copy, sync, or index your repositories. The sandbox can only reach the hosts of your connectors and the hosts on the [sandbox egress allowlist](./settings.md#nightshift-settings-egress).
 
 **Who can read it**
-:   Everyone with the **Read** privilege for {{nightshift}} in the space can read its investigations, Wiki, and Memory. Everyone in a connected Slack channel can ask `@Elastic` and read its answers. Those answers come from what the service account and connectors can reach, not from the permissions of the person who asks.
+:   Everyone with the **Read** privilege for {{nightshift}} in the space can read its investigations, Wiki, and Memory. Investigations are also stored as public conversations in {{agent-builder}}, so anyone with read access to the {{nightshift}} agent in {{agent-builder}} can read them, even without the {{nightshift}} privilege. Everyone in a connected Slack channel can ask `@Elastic` and read its answers. Those answers come from what the service account and connectors can reach, not from the permissions of the person who asks.
 
 **Changes to your environment**
 :   {{nightshift}} reads and proposes. It doesn't change your systems: a person decides whether to apply each proposed action, and applies it.

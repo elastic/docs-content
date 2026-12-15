@@ -17,7 +17,7 @@ products:
 :::{include} _snippets/hidden-docs-notice.md
 :::
 
-Use the {{context-engine}} APIs to manage AI indices, inspect their configuration, and query their Knowledge Indicators (KIs) with {{esql}}. The {{kib}} API reference provides their complete parameters, request and response schemas, and errors.
+Use the {{context-engine}} APIs to manage AI indices, inspect their configuration, and query their knowledge documents with {{esql}}. The {{kib}} API reference provides their complete parameters, request and response schemas, and errors.
 
 ## Before you begin
 

@@ -22,9 +22,11 @@ To open the **SLO Management** page:
 1. Navigate to the **SLOs** page in the main menu, or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 1. Select **Manage SLOs**.
 
+{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The page has an **SLO Definitions** tab, which lists your SLOs, and an **SLO Templates** tab, which lists the [templates](#slo-templates-tab) you can create SLOs from.
+
 ## Permissions
 
-Actions like deleting SLOs and purging SLO data require [a role with edit privileges for SLOs](./configure-service-level-objective-slo-access.md##slo-all-access). Users with [read-only privileges](./configure-service-level-objective-slo-access.md##slo-read-access) can use the **SLO Management** page to find unhealthy SLOs that need attention.
+Actions like deleting SLOs and purging SLO data require [a role with edit privileges for SLOs](./configure-service-level-objective-slo-access.md#slo-all-access). Users with [read-only privileges](./configure-service-level-objective-slo-access.md#slo-read-access) can use the **SLO Management** page to find unhealthy SLOs that need attention.
 
 
 ## Filter SLOs
@@ -104,3 +106,15 @@ To purge {{rollup}} data from a specific SLO:
 1. Select **Purge {{rollup}} data**.
 1. Define which data to purge.
 1. Select **Purge**.
+
+## Browse SLO templates [slo-templates-tab]
+```{applies_to}
+stack: ga 9.4+
+serverless: ga
+```
+
+The **SLO Templates** tab on the **SLO Management** page lists the SLO templates available in your environment. SLO templates come bundled with some integrations and are available after you install the integration. If the tab is empty, refer to [Install integration assets](/reference/fleet/install-uninstall-integration-assets.md#install-integration-assets).
+
+To find a template, search by name, or use the **Filter tags** menu to show only templates with the selected tags.
+
+To create an SLO from a template, select {icon}`plus_circle` **Create SLO** in the **Actions** column. This requires [a role with edit privileges for SLOs](./configure-service-level-objective-slo-access.md#slo-all-access). Refer to [Create an SLO from a template](/solutions/observability/incident-management/create-an-slo.md#slo-from-template).
