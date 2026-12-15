@@ -4,7 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/synthetics-settings.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: cloud-serverless
   - id: observability
@@ -61,12 +62,13 @@ In the **Alerting** tab on the **Monitor** Settings page, you can:
 
 In the **{{private-location}}s** tab, you can add and manage {{private-location}}s. After you [Set up {{fleet-server}} and {{agent}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-fleet-agent) and [Connect to the {{stack}} or your serverless Observability project](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-connect), this is where you add the {{private-location}} so you can specify it as the location for a monitor created using the Synthetics UI or a Synthetics project.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` When a private location has monitors with broken {{fleet}} integrations, a badge showing the count of unhealthy monitors appears in the location's row. Click the badge to open a popover listing the affected monitors. From the popover, use **Reset monitors** to bulk-reset all monitors at that location that have a `missing_package_policy` status. Monitors with other failure types are excluded and must be resolved manually. Refer to [Monitor integration health](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-health) for details on failure types and remediation steps.
+{applies_to}`stack: ga 9.4+` {applies_to}`serverless: { observability: ga }` When a private location has monitors with broken {{fleet}} integrations, a badge showing the count of unhealthy monitors appears in the location's row. Click the badge to open a popover listing the affected monitors. From the popover, use **Reset monitors** to bulk-reset all monitors at that location that have a `missing_package_policy` status. Monitors with other failure types are excluded and must be resolved manually. Refer to [Monitor integration health](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-health) for details on failure types and remediation steps.
 
 ### Agents and health [synthetics-settings-private-locations-agents]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 The **{{private-location}}s** table shows the state of the {{agents}} that run each location's monitors:
@@ -131,7 +133,7 @@ To edit these settings, you must have the **All** privilege for the **Synthetics
 ::::
 
 ::::{admonition} View monitors from linked projects
-:applies_to: serverless: ga
+:applies_to: serverless: { observability: ga }
 On {{serverless-full}}, after you [link projects](/deploy-manage/cross-project-search-config/cps-config-link-and-manage.md), you can view monitors from those projects without any additional configuration. Refer to [Monitors from linked projects](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-linked-monitors).
 ::::
 
@@ -155,7 +157,8 @@ The **Spaces** field shows the current sharing configuration when you open the t
 ## Advanced [synthetics-settings-advanced]
 ```{applies_to}
 stack: ga 9.4+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 In the **Advanced** tab, you can configure advanced settings for your Synthetics deployment.
@@ -173,7 +176,8 @@ A separate callout appears when maintenance windows are modified or deleted but 
 ### Private location shard rebalancing [synthetics-settings-advanced-rebalancing]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 Synthetics regularly reassigns monitors across the healthy agents of [scalable {{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable). The **Rebalance private location shards** switch controls this for all {{kib}} spaces. It's on by default.

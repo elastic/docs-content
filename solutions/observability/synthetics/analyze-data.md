@@ -5,7 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-synthetics-analyze.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -23,7 +24,7 @@ To access this page, find `Synthetics` in the [global search field](/explore-ana
 
 This overview includes a snapshot of the current status of all monitors, plus:
 
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` A **Pings over time** chart covering the time range you select.
+* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: { observability: ga }` A **Pings over time** chart covering the time range you select.
 * {applies_to}`stack: ga =9.5` Separate **Errors** and **Alerts** panels covering the time range you select.
 * {applies_to}`stack: ga 9.0-9.4` The number of errors that occurred over the last 6 hours, and the number of alerts over the last 12 hours.
 
@@ -48,7 +49,8 @@ Then click an individual monitor to see some details in a flyout. From there, cl
 ### Monitors status and pings over time [synthetics-analyze-overview-activity]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 The **Monitors status** and **Pings over time** panels on the **Overview** tab summarize the monitors that match your current search, filters, and time range.
@@ -92,7 +94,7 @@ The **Overview** tab has information about the monitor availability, duration, a
 :screenshot:
 :::
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` For monitors that run on {{private-location}}s, the **Monitor details** panel also shows which {{agents}} run the monitor. If all the monitor's {{private-location}}s are [scalable](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable), the panel shows the **Assigned agent** that runs the monitor, or **Not yet assigned** if Synthetics hasn't assigned an agent yet. Otherwise, it shows the **Location agents**, which are all the agents enrolled on the location's agent policy.
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: { observability: ga }` For monitors that run on {{private-location}}s, the **Monitor details** panel also shows which {{agents}} run the monitor. If all the monitor's {{private-location}}s are [scalable](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable), the panel shows the **Assigned agent** that runs the monitor, or **Not yet assigned** if Synthetics hasn't assigned an agent yet. Otherwise, it shows the **Location agents**, which are all the agents enrolled on the location's agent policy.
 
 ### History [synthetics-analyze-individual-monitors-history]
 
@@ -248,7 +250,8 @@ You can also navigate between steps and checks at the top of the page to view th
 
 ## Monitors from linked projects [synthetics-analyze-linked-monitors]
 ```{applies_to}
-serverless: ga
+serverless:
+  observability: ga
 stack: unavailable
 ```
 
@@ -293,7 +296,8 @@ You can open a remote monitor's individual page the same way as a local monitor.
 ## Autodiscovered monitors [synthetics-analyze-autodiscovered-monitors]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 Monitors that [{{heartbeat}}](beats://reference/heartbeat/index.md) or {{agent}} runs can also appear in the Synthetics UI, as long as they write to `synthetics-*`. This includes monitors {{heartbeat}} creates through [autodiscovery](beats://reference/heartbeat/configuration-autodiscover.md) as hosts and pods come and go. You can see their status in Synthetics, including when you move off the deprecated {{uptime-app}}. Synthetics builds each entry from check data alone. The entry carries a **Heartbeat** badge next to the monitor type and is read-only.

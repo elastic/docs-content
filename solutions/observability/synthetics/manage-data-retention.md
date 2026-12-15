@@ -5,7 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-synthetics-manage-retention.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
   - id: cloud-serverless
