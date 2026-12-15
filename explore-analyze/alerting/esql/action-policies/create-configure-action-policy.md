@@ -132,7 +132,7 @@ serverless:
 stack: ga 9.7+
 ```
 
-To check what a workflow does with an action policy's payload before real alerts arrive, send a test notification. In the action policy list, open the policy's actions menu and select **Send test notification**. You can also find it in the **Take action** menu of the policy's details. On {{stack}}, the option is available only with an Enterprise license.
+To check what a workflow does with an action policy's payload before real alerts arrive, send a test notification. On {{stack}}, this needs an Enterprise license. In the action policy list, open the policy's actions menu and select **Send test notification**. You can also find it in the **Take action** menu of the policy's details.
 
 The test opens with the payload that the policy would send, built from sample alerts. To test other values, edit the payload before you send it. In the sample alerts, `data` holds values only for the fields that the policy groups by. If a step reads another `data` field, add that value to the payload before you send the test.
 
