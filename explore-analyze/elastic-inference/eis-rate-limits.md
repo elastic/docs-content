@@ -40,6 +40,7 @@ Reranking models are used at search time only.
 
 | Model                                             | Requests/minute | Tokens/minute |
 |---------------------------------------------------|-----------------|---------------|
+| Jina Reranker m0 {applies_to}`stack: ga 9.3+`     | 600             | 6,000,000     |
 | Jina Reranker v2 {applies_to}`stack: ga 9.3+`     | 600             | 6,000,000     |
 | Jina Reranker v3 {applies_to}`stack: ga 9.3+`     | 600             | 6,000,000     |
 | Jina Reranker v3.5 {applies_to}`stack: ga 9.5+`   | 600             | 6,000,000     |

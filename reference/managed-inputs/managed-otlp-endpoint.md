@@ -3,13 +3,17 @@ navigation_title: Managed OTLP Endpoint
 description: Reference documentation for the Elastic Cloud Managed OTLP Endpoint.
 applies_to:
   serverless:
+    elasticsearch: ga
     observability: ga
     security: ga
   deployment:
     ech: ga
 products:
   - id: cloud-serverless
+  - id: cloud-hosted
+  - id: elasticsearch
   - id: observability
+  - id: security
   - id: edot-collector
 ---
 
@@ -19,15 +23,17 @@ The {{motlp}} allows you to send OpenTelemetry data directly to {{ecloud}} using
 
 The endpoint provides a resilient ingestion layer that integrates with serverless autoscaling and offloads ingestion processing from {{ech}} clusters.
 
+The {{motlp}} has its own ingestion host, separate from the {{es}} endpoint of your deployment or project. It isn't the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md), which accepts OTLP requests on the `/_otlp` path of the {{es}} host itself. The two differ in what they do with your data as well as in where you send it: the {{motlp}} enriches traces and produces pre-aggregated {{product.apm}} metrics, while `/_otlp` is a native ingest API that stores records as it receives them.
+
 :::{important}
-The {{motlp}} endpoint is not available for Elastic [self-managed](/deploy-manage/deploy/self-managed.md), [ECE](/deploy-manage/deploy/cloud-enterprise.md), or [ECK](/deploy-manage/deploy/cloud-on-k8s.md) clusters. To send OTLP data to any of these cluster types, deploy and expose an OTLP-compatible endpoint using the [{{agent}} as a gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway).
+The {{motlp}} isn't available for [self-managed](/deploy-manage/deploy/self-managed.md), [{{ece}}](/deploy-manage/deploy/cloud-enterprise.md), or [{{eck}}](/deploy-manage/deploy/cloud-on-k8s.md) clusters. To send OTLP data to any of these cluster types, deploy and expose an OTLP-compatible endpoint using the [{{agent}} as a gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway). The gateway runs the `elasticapm` processor and connector, then writes to {{es}} through the bulk API or `/_otlp`.
 :::
 
 ## Prerequisites
 
 To use the {{ecloud}} {{motlp}} you need the following:
 
-- An {{serverless-full}} project or an {{ech}} (ECH) deployment.
+- An {{serverless-full}} {{es}}, Observability, or Security project, or an {{ech}} (ECH) deployment.
 - An OTLP-compliant shipper capable of forwarding logs, metrics, or traces in OTLP format. This can include:
   - [OpenTelemetry Collector](elastic-agent://reference/edot-collector/index.md) ({{edot}}, Contrib, or other distributions)
   - [OpenTelemetry SDKs](opentelemetry://reference/edot-sdks/index.md) ({{edot}}, upstream, or other distributions)
@@ -42,8 +48,32 @@ To send data to Elastic through the {{motlp}}, follow the [Send data to the Elas
 
 ### Find your {{motlp}}
 
-:::{include} _snippets/find-motlp-endpoint.md
+To retrieve your {{motlp}} endpoint and generate an API key to authenticate your OTLP shipper, follow the steps for your environment.
+
+:::::{applies-switch}
+::::{applies-item} serverless:
+**Find your endpoint**
+
+1. Log in to the {{ecloud}} Console.
+2. Find your project and select **Manage**.
+3. In the **Application endpoints** section, select **OpenTelemetry**.
+4. Copy the **Direct endpoint** value.
+
+:::{tip}
+:applies_to: {"serverless": {"observability": "ga"}}
+Alternatively, from within your Observability project, go to **Add data**, select **Applications**, then **OpenTelemetry**, and copy the endpoint value. The Add data wizard also generates a pre-configured API key for authentication with the {{motlp}}.
 :::
+::::
+
+::::{applies-item} ech:
+**Find your endpoint**
+
+1. Log in to the {{ecloud}} Console.
+2. From the home page, find your deployment in **Hosted deployments**, and select **Manage**. Or, on the **Hosted deployments** page, select your deployment.
+3. In the **Application endpoints, cluster and component IDs** section, select **Managed OTLP**.
+4. Copy the **Direct endpoint** value.
+::::
+:::::
 
 ### Configure SDKs to send data directly
 
@@ -120,7 +150,7 @@ On {{ech}}, the {{motlp}} routes metrics based on the deployment's {{stack}} ver
 * **{{stack}} 9.5.3 or later:** metrics go to the native {{es}} OTLP endpoint, which supports both `delta` and `cumulative` temporality.
 * **{{stack}} 9.0 through 9.5.2:** metrics go through the {{es}} bulk API compatibility path. Send histograms with `delta` temporality and counters with `cumulative` temporality, which all versions support.
 
-This routing is automatic and doesn't require client-side configuration changes. For temporality support across all ingestion paths and deployment types, refer to [Histogram and counter temporality](opentelemetry://reference/compatibility/limitations.md#histogram-and-counter-temporality).
+This routing is internal to {{ecloud}} and is automatic: you still send data to the {{motlp}} host, and no client-side configuration changes are required. For temporality support across all ingestion paths and deployment types, refer to [Histogram and counter temporality](opentelemetry://reference/compatibility/limitations.md#histogram-and-counter-temporality).
 
 ## Indexing errors and the failure store
 

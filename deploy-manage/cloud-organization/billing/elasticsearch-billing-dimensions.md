@@ -160,4 +160,4 @@ Add-ons are capabilities that are available across your {{serverless-short}} pro
 :::{include} _snippets/eis-billing.md
 :::
 
-[Elastic Managed LLMs](kibana://reference/connectors-kibana/elastic-managed-llm.md) can power AI features in {{es-serverless}} projects, such as Agent Builder and AI Assistant, and are enabled by default.
+[Elastic Managed LLMs](kibana://reference/connectors-kibana/elastic-managed-llm.md) can power AI features in {{es-serverless}} projects, such as Agent Builder, and are enabled by default.

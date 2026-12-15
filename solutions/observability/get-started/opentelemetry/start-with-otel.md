@@ -22,7 +22,7 @@ If you already use classic Elastic {{product.apm}} agents, {{beats}}, or {{agent
 
 ## Before you begin [start-with-otel-prereqs]
 
-EDOT SDKs and {{agent}} in OTel mode require {{stack}} 8.16 or later for basic compatibility. For a supported configuration, use:
+EDOT SDKs and {{agent}} configured as an OTel Collector require {{stack}} 8.16 or later for basic compatibility. For a supported configuration, use:
 
 * {{stack}} 9.x, or
 * {{stack}} 8.18 or 8.19 with {{agent}} version 9.x. You have to keep your configuration aligned to your Stack version, not the {{agent}} 9.x defaults.
@@ -53,7 +53,7 @@ Regardless of your deployment, do not point EDOT SDKs directly at the {{product.
 
 **Send data to the {{motlp}}.**
 
-The {{motlp}} is GA for {{serverless-full}} {{observability}} and Security projects. {{agent}} is not required for application telemetry, you can just point your EDOT SDK or any OTLP-compatible exporter directly at the managed endpoint.
+The {{motlp}} is GA for {{serverless-full}} {{es}}, Observability, and Security projects. {{agent}} is not required for application telemetry, you can point your EDOT SDK or any OTLP-compatible exporter directly at the managed endpoint.
 
 For infrastructure telemetry (host metrics, logs, {{k8s}}), run {{agent}} on your hosts or cluster and configure it to export data to the {{motlp}} using the OTLP exporter.
 
@@ -81,21 +81,25 @@ Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for the
 
 ::::{applies-item} self:
 
-**Run {{agent}} in gateway mode.**
+**Run {{agent}} configured as an OTel Collector gateway.**
 
-The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments. You need an {{agent}} running as a [gateway](elastic-agent://reference/edot-collector/modes.md).
+The {{motlp}} is not available for self-managed Elastic, ECE, or ECK deployments. You need {{agent}} configured as an OTel Collector and deployed as a [gateway](elastic-agent://reference/edot-collector/modes.md).
 
-{{agent}} running as a gateway is required for full {{product.apm}} functionality. It:
+The gateway is required for full {{product.apm}} functionality. It:
 
 * Exposes an OTLP endpoint that edge collectors, EDOT SDKs, and other OTLP sources send data to.
 * {applies_to}`edot_collector: ga 9.2+` Runs the `elasticapm` processor to enrich trace data with attributes the {{product.observability}} UIs rely on.
 * {applies_to}`edot_collector: ga 9.0-9.1` Runs the `elastictrace` processor to enrich trace data with attributes.
 * Runs the `elasticapm` connector to generate pre-aggregated {{product.apm}} metrics from traces.
-* Routes telemetry to the correct data streams and writes to {{es}} using the `elasticsearch` exporter in the `otel` mapping mode.
+* Routes telemetry to the correct data streams and writes it to {{es}}.
+
+{applies_to}`edot_collector: ga 9.6+` The gateway writes to {{es}} over two paths. It sends metrics, including the pre-aggregated {{product.apm}} metrics from the `elasticapm` connector, to the [{{es}} OTLP/HTTP endpoint](/manage-data/ingest/otlp-endpoint.md) on the `/_otlp` path using the OTLP/HTTP exporter. It sends traces and logs using the `elasticsearch` exporter in the `otel` mapping mode. The `/_otlp` endpoint doesn't run the `elasticapm` processor or connector, so both run in the gateway pipelines before the export.
+
+{applies_to}`edot_collector: ga 9.0-9.5` The gateway writes every signal to {{es}} through the `elasticsearch` exporter.
 
 For edge collectors running on your hosts, Kubernetes nodes, or alongside your applications, use the OTLP exporter to forward data to the gateway. The `elasticsearch` exporter is only recommended for the gateway itself, not for edge collectors.
 
-Refer to [{{agent}} modes](elastic-agent://reference/edot-collector/modes.md) and [Default standalone configurations](elastic-agent://reference/edot-collector/config/default-config-standalone.md) for step-by-step setup.
+Refer to [{{agent}} deployment patterns](elastic-agent://reference/edot-collector/modes.md) and [Default standalone configurations](elastic-agent://reference/edot-collector/config/default-config-standalone.md) for step-by-step setup.
 ::::
 
 :::::
@@ -132,7 +136,9 @@ For languages without an EDOT SDK (Go, C++, Ruby, and others), you can use the [
 
 ### Use the OTLP exporter at the edge [start-with-otel-otlp-exporter]
 
-Configure your EDOT SDKs and edge {{agent}} instances to use the OTLP exporter. Elastic recommends the `elasticsearch` exporter only for the {{agent}} gateway in a self-managed deployment. Using it at the edge can lead to data loss or incorrect mapping.
+Configure your EDOT SDKs and edge {{agent}} instances to use the OTLP exporter, pointing at the gateway or at the {{motlp}}. Elastic recommends the `elasticsearch` exporter only for the {{agent}} gateway in a self-managed deployment. Using it at the edge can lead to data loss or incorrect mapping.
+
+Don't point edge collectors or SDKs at the {{es}} `/_otlp` endpoint instead. It's a native {{es}} ingest API, so it stores traces without `elasticapm` enrichment and produces no pre-aggregated {{product.apm}} metrics, and many direct clients open many connections to {{es}} and send small batches. For details, refer to [When to use the {{es}} OTLP endpoint](/manage-data/ingest/otlp-endpoint.md#when-to-use).
 
 ### Know when to keep using classic Elastic components [start-with-otel-when-classic]
 
@@ -162,6 +168,7 @@ If data is missing, refer to [Troubleshoot {{edot}}](/troubleshoot/ingest/opente
 
 ## Next steps [start-with-otel-next-steps]
 
+* Walk through [Tutorial: Monitor a Java application](/solutions/observability/get-started/other-tutorials/tutorial-monitor-java-application.md) to instrument a Java application, send its traces, metrics, and logs to Elastic, and find and fix a real problem using the data.
 * Explore [OpenTelemetry use cases](/solutions/observability/get-started/opentelemetry/use-cases/index.md) for Kubernetes and LLM observability.
 * Learn about [{{edot}} compared to the upstream OpenTelemetry distributions](opentelemetry://reference/compatibility/edot-vs-upstream.md).
 * Review the [{{edot}} feature compatibility matrix](opentelemetry://reference/compatibility/features.md).

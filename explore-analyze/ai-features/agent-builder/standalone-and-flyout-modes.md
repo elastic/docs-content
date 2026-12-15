@@ -87,7 +87,7 @@ You can resize the sidebar by dragging its side edge. The sidebar persists when 
 
 {{agent-builder}} is the default chat experience for all solutions. It appears in the navigation automatically.
 
-If you need to revert to the legacy AI Assistant, you can opt out by changing your space's **Chat Experience** to **Classic AI Assistant** in the **GenAI Settings**. Learn more about how to [switch between chat experiences](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#switch-between-chat-experiences).
+If you need to revert to the legacy AI Assistant, you can opt out by changing your space's **Chat Experience** to **Classic AI Assistant** in the **GenAI Settings**. This option isn't available in serverless {{es}} and {{es}} {{vectordb}} projects, where {{agent-builder}} is the only chat experience. Learn more about how to [switch between chat experiences](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#switch-between-chat-experiences).
 
 :::
 

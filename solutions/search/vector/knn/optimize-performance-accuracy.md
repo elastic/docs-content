@@ -111,7 +111,7 @@ How you encode vectors is the main mapping-time trade-off between memory, disk, 
 | If your embeddings are... | Use | Effect |
 |---|---|---|
 | `float` (the usual case) | [Quantization](#knn-search-quantized-example) | Much less RAM for search. Disk use increases because original vectors stay on disk. Some recall loss, which you can recover by [rescoring](#dense-vector-knn-search-rescoring). |
-| Already 8-bit integers | [`element_type: byte`](#approximate-knn-using-byte-vectors) | Smaller memory footprint than `float`, without a separate quantization step. Query vectors must also be bytes. |
+| Already 8-bit integers | [`element_type: byte`](#approximate-knn-using-byte-vectors) | Smaller memory footprint than `float`, without a separate quantization step. Query vectors must also be bytes.<br>{applies_to}`{ stack: ga 9.7+, serverless: ga }` To compress further, use [`bbq_disk`](#bbq-disk-byte-vectors). |
 | Already bfloat16, or you need cheaper raw-vector storage {applies_to}`{ stack: ga 9.3+, serverless: ga }` | [`element_type: bfloat16`](#knn-search-bfloat16) | Halves raw vector storage compared with `float`. {{es}} can still quantize these fields. |
 
 Do not convert `float` embeddings to `byte` yourself to save memory. Use quantization instead.
@@ -123,19 +123,15 @@ To index `float` or `bfloat16` vectors with a smaller memory footprint, use [qua
 Unless you set `index_options.type`, {{es}} quantizes `float` and `bfloat16` fields automatically:
 
 ::::{applies-switch}
-
-:::{applies-item} stack: ga 9.0
-`int8_hnsw`
+:::{applies-item} { "stack": "ga 9.4+", "serverless": "ga" }
+`bbq_disk` when available under the current license. On {{stack}}, this requires an [Enterprise subscription]({{subscriptions}}). For fewer than 384 dimensions, that default uses 4-bit quantization (`bits: 4`).
 :::
-
 :::{applies-item} stack: ga 9.1-9.3
 `bbq_hnsw` for 384 or more dimensions, otherwise `int8_hnsw`
 :::
-
-:::{applies-item} { "stack": "ga 9.4+", "serverless": "ga" }
-`bbq_disk` when available under the current license. On {{stack}}, this requires an [Enterprise subscription](https://www.elastic.co/subscriptions). For fewer than 384 dimensions, that default uses 4-bit quantization (`bits: 4`).
+:::{applies-item} stack: ga 9.0
+`int8_hnsw`
 :::
-
 ::::
 
 `byte` and `bit` fields are not quantized. They default to `hnsw`.
@@ -271,6 +267,16 @@ POST byte-image-index/_search
 ```
 
 {applies_to}`{ stack: ga 9.4+, serverless: ga }` You can also pass a [base64-encoded query vector](elasticsearch://reference/query-languages/query-dsl/query-dsl-knn-query.md). Base64 supports `float`, `bfloat16`, `byte`, and `bit` encodings depending on the field type.
+
+#### Byte vectors with DiskBBQ [bbq-disk-byte-vectors]
+```{applies_to}
+stack: ga 9.7+
+serverless: ga
+```
+
+By default, {{es}} does not quantize `byte` vectors. To reduce their memory footprint further, set `index_options.type` to `bbq_disk`. On {{stack}}, this requires an [Enterprise subscription]({{subscriptions}}) and is only supported for indices created in 9.7 or later.
+
+`byte` fields that use `bbq_disk` do not support `cosine` similarity. Use `dot_product`, `l2_norm`, or `max_inner_product` instead. If you don't set `similarity`, it defaults to `dot_product`. For an example mapping, refer to [Byte vectors](elasticsearch://reference/elasticsearch/mapping-reference/bbq.md#bbq-disk-byte) in the `bbq_disk` reference.
 
 ### BFloat16 vector encoding [knn-search-bfloat16]
 ```{applies_to}
