@@ -132,9 +132,11 @@ serverless:
 stack: ga 9.7+
 ```
 
-To check what a workflow does with an action policy's payload before real alerts arrive, send a test notification. In the action policy list, open the policy's actions menu and select **Send test notification**. You can also find it in the **Take action** menu of the policy's details.
+To check what a workflow does with an action policy's payload before real alerts arrive, send a test notification. In the action policy list, open the policy's actions menu and select **Send test notification**. You can also find it in the **Take action** menu of the policy's details. On {{stack}}, the option is available only with an Enterprise license.
 
-The test opens with the payload that the policy would send, built from sample alerts. To test other values, edit the payload before you send it. In **Send to**, every workflow of the policy that you can run is selected. Clear the ones you don't want to run.
+The test opens with the payload that the policy would send, built from sample alerts. To test other values, edit the payload before you send it. In the sample alerts, `data` holds values only for the fields that the policy groups by. If a step reads another `data` field, add that value to the payload before you send the test.
+
+In **Send to**, every workflow of the policy that you can run is selected. Clear the ones you don't want to run.
 
 The test runs the workflows for real, so their steps reach real channels, such as an email inbox or a Slack channel. The sample alerts have IDs that start with `test-`, and their `alert_url` points to an alert that doesn't exist. To skip a step during a test, check [`execution.isTestRun`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-execution) in the workflow.
 

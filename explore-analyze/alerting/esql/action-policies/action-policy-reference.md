@@ -26,7 +26,7 @@ Use the following fields in the **Match conditions** expression to filter which 
 | `last_event_timestamp` | ISO 8601 timestamp of the most recent event recorded for the alert. | `last_event_timestamp > "2026-01-01"` <br> Match alerts with activity after a specific date. |
 | `data.*` | Dynamic payload fields sent by the rule. Available fields depend on the rule type and configuration. Use for rule-specific fields not covered by the standard fields in this table. | `data.host.name: "web-01"` <br> Match alerts from a specific host in a host-based rule. |
 
-If the expression has a syntax error or uses a field that isn't in this table, the policy matches no alerts, and {{kib}} doesn't show an error. If a policy never invokes its workflows, check its expression for typos and unsupported fields.
+If the expression has a syntax error, the policy matches no alerts. A condition on a field that isn't in this table is never true, which can make the policy match fewer or more alerts than you expect. {{kib}} doesn't show an error in either case. If a policy doesn't invoke its workflows as you expect, check its expression for typos and unsupported fields.
 
 :::{note}
 To apply a policy to alerts from a set of rules, give the policy and those rules the same routing tag. **Match conditions** can't select alerts by the rule's ID, name, or tags. To learn more, refer to [Apply the policy to alerts from specific rules](create-configure-action-policy.md#routing-tags).
