@@ -58,7 +58,12 @@ If you attach a [network security policy](/deploy-manage/security/network-securi
 
 :::::{step} Create a temporary migration API key
 
-While signed in with the [Admin role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) on the destination project, create a temporary [{{serverless-short}} project API key](/deploy-manage/api-keys/serverless-project-api-keys.md) to migrate data and configuration. Do not restrict its security privileges so it can access the {{es}} and {{kib}} resources required by the migration procedures in this guide. Store it securely.
+To migrate data and configuration, create an API key with administrative access to the destination project's {{es}} and {{kib}} APIs. This key is temporary and will be revoked when the migration is complete. Store it securely.
+
+Use either of the following options.
+
+- [{{serverless-short}} project API key](/deploy-manage/api-keys/serverless-project-api-keys.md). Sign in to {{kib}} on the destination project with the [**Admin** role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) and create the key without restricting its privileges.
+- [{{ecloud}} API key](/deploy-manage/api-keys/elastic-cloud-api-keys.md#project-access). Assign the **Admin** role for the destination project and set **API access** to **{{es}} and {{kib}} API**.
 
 :::{note}
 If you migrate [{{elastic-sec}} detection rules](migrate-to-serverless-prepare.md#migrate-to-serverless-security-rules) or [Elastic {{observability}} rules](migrate-to-serverless-prepare.md#migrate-to-serverless-observability-rules), plan the roles and credentials the rules need to run in the new project. Prepare that access before importing or enabling rules, as described in each procedure.
