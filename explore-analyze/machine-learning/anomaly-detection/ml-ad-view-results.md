@@ -39,11 +39,14 @@ In {{kib}}, each anomaly score falls into a severity. The severity sets the colo
 | 50 to 75 | Major |
 | 25 to 50 | Minor |
 | 3 to 25 | Warning |
-| 0 to 3 | {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` Low |
+| 0 to 3 | Low |
 
 Each range includes its lower bound. For example, a score of exactly 50 is major.
 
-{applies_to}`stack: ga 9.0` Warning covers scores from 0 to 25, and there's no low severity.
+:::{note}
+:applies_to: stack: ga =9.0 
+On {{stack}} 9.0, warning covers scores from 0 to 25, and there's no low severity.
+:::
 
 The {{ml}} analytics enhance the anomaly score for each bucket by considering contiguous buckets. This extra *multi-bucket analysis* effectively uses a sliding window to evaluate the events in each bucket relative to the larger context of recent events. When you review your {{ml}} results, there is a `multi_bucket_impact` property that indicates how strongly the final anomaly score is influenced by multi-bucket analysis. When the multi-bucket impact of an anomaly clearly outweighs its single bucket impact, {{kib}} shows the anomaly in the **Anomaly Explorer** and the **Single Metric Viewer** with a cross instead of a dot. For example:
 
