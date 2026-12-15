@@ -123,7 +123,7 @@ To attach a file, do one of the following:
 - {applies_to}`stack: ga 9.7+` Drag the file onto the chat input and drop it.
 - {applies_to}`stack: ga 9.7+` Select the **Attach files** icon {icon}`plus` below the chat input, then select one or more files.
 
-A chip with the file name appears in the message text, and a thumbnail appears above the message text. For a document, the thumbnail shows a document icon and the file type, such as `PDF` or `CSV`. Wait for all files to finish uploading before you submit the message. You can't submit it while an upload is in progress.
+Wait for all files to finish uploading before you submit the message.
 
 The following example shows an image attached to a message, ready to send:
 
@@ -161,11 +161,11 @@ For images:
 
 For documents {applies_to}`stack: ga 9.7+`:
 
-- {applies_to}`stack: preview 9.7+` {applies_to}`serverless: preview` Reading a PDF requires an {{infer}} endpoint for the `document_extraction` task type, such as the preconfigured `.jina-reader` endpoint on the [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md#document-extraction-on-eis). If no such endpoint is available, you can't attach PDF files. Markdown, plain text, and CSV files don't need an endpoint.
+- {applies_to}`stack: preview 9.7+` {applies_to}`serverless: preview` Reading a PDF requires an {{infer}} endpoint for the `document_extraction` task type, such as the preconfigured `.jina-reader` endpoint on the [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md#document-extraction-on-eis). On {{ece}}, {{eck}}, or self-managed clusters, you can use EIS through [Cloud Connect](/explore-analyze/elastic-inference/connect-self-managed-cluster-to-eis.md). If no such endpoint is available, you can't attach PDF files. Markdown, plain text, and CSV files don't need an endpoint.
 - You can attach up to 10 documents to a single message.
-- Each PDF file must be no larger than 10 MB. Each Markdown, plain text, or CSV file must be no larger than 256 KB.
+- Each PDF file must be no larger than 10 MB.
 - Markdown, plain text, and CSV files must use UTF-8 encoding. For example, to export a CSV file from Microsoft Excel, save it as **CSV UTF-8**.
-- The text of each document must be no longer than 60,000 characters, roughly 10 to 15 pages of dense text.
+- The text of each document must be no longer than 60,000 characters, roughly 10 to 15 pages of dense text. For a Markdown, plain text, or CSV file with English text, that's about 60 KB.
 - {applies_to}`stack: preview 9.7+` {applies_to}`serverless: preview` {{agent-builder}} can't read text from scanned PDFs, where each page is an image.
 
 ### Chat with data from multiple projects [agent-builder-cps-scope]
