@@ -113,6 +113,12 @@ Review the content and features you use in each source {{kib}} space. For guidan
 - In **{{siem-rules-ui}}** (**Rules** in earlier versions), list the detection rules you rely on and their rule exceptions. Use **Shared exception lists** and **Manage value lists** to identify the shared lists, Endpoint exceptions, and value lists in use.
 - In the Attack Discovery scheduling view, list the schedules you use. Find this view from [**Attacks**](/solutions/security/ai/attack-discovery/schedule-runs-from-attacks-page.md) or **Attack Discovery**, depending on your version.
 - In **Artifacts** or the individual **Trusted applications**, **Event filters**, and **Blocklist** pages, depending on your version, list the Endpoint artifacts your policies use.
+
+**Search configuration**
+
+- In **Query Rules** under **Relevance**, list the rulesets your workloads use, or use the [list query rulesets API]({{es-apis}}operation/operation-query-rules-list-rulesets). Note which queries reference them.
+- In **Search Applications** under **Build**, where available, list the applications you rely on and the indices they search. You can also find them with the [list search applications API]({{es-apis}}operation/operation-search-application-list).
+- If you use [App Search](https://www.elastic.co/guide/en/app-search/current/index.html) or [Workplace Search](https://www.elastic.co/guide/en/workplace-search/current/index.html), list the workloads that depend on them. Both products are unavailable in {{serverless-short}}, so flag those dependencies for compatibility review. For alternatives, refer to the [Enterprise Search migration guidance](https://www.elastic.co/guide/en/enterprise-search/current/upgrading-to-9-x.html).
 :::
 
 :::{dropdown} AI and machine learning
@@ -123,6 +129,7 @@ In the source {{kib}}, start in **Machine Learning** to inventory the jobs and t
 - In **Data Frame Analytics Jobs**, list the analytics jobs you use.
 - In **{{models-app}}**, list the models your workloads use, including models trained by data frame analytics jobs and built-in or custom NLP models.
 - List the inference endpoints your workloads use from **Elastic Inference** and **External Inference** (**Inference endpoints** in earlier versions), or use the [get inference endpoints API]({{es-apis}}operation/operation-inference-get).
+- If you use [Elastic Agent Builder](/explore-analyze/ai-features/elastic-agent-builder.md), list the custom agents and tools you want to keep in each space. Note which tools each agent uses.
 :::
 
 :::{dropdown} Fleet and integrations
@@ -208,7 +215,7 @@ For example, the following requirements can block a migration.
 % TODO: Consider explaining here which source versions this guide covers and how the source version affects migration.
 % Aim to help readers find a migration path regardless of their source version. Document version-specific API limits and verified alternatives, such as manual recreation.
 % When viable, recommend upgrading the source deployment to the latest 9.x release for the best compatibility with the API-based export and import procedures in this guide.
-% For migrations from Elastic Stack 8.x, call out features that are unavailable in Serverless and link to migration guidance where it exists. For example, see [Migrating to 9.x from Enterprise Search 8.x](https://www.elastic.co/guide/en/enterprise-search/current/upgrading-to-9-x.html) for App Search and Workplace Search.
+% For migrations from Elastic Stack 8.x, call out features that are unavailable in Serverless and link to migration guidance where it exists.
 
 ## Next step
 
