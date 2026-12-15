@@ -69,7 +69,8 @@ Use this path when you need existing ECS integrations, dashboards, and alerts to
 ### ECS and OpenTelemetry integrations [metrics-ingest-agent-integrations-otel]
 ```{applies_to}
 stack: preview 9.2+
-serverless: preview
+serverless:
+  observability: preview
 ```
 
 Some services have both an ECS integration and an OpenTelemetry integration, for example **Nginx** and **Nginx (OpenTelemetry)**. The **(OpenTelemetry)** integration is an OpenTelemetry input package: a {{fleet}}-managed {{agent}} runs the matching OTel Collector receiver. The integration without **(OpenTelemetry)** is the ECS integration.

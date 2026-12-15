@@ -37,7 +37,8 @@ To learn how TSDS storage, dimensions, and metric types work, refer to [Time ser
 :anchor: metrics-manage-storage-temporality
 ```{applies_to}
 stack: ga 9.5+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 When counters and histograms live in a TSDS, temporality is how each sample relates to the last one. Cumulative values are running totals since the process started. Delta values are the change since the previous sample. {{es}} needs the same temporality your producer uses. If they don't match, rates, aggregations, and downsampling can be wrong.

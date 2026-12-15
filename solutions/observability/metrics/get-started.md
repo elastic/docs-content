@@ -49,7 +49,7 @@ After the quickstart finishes, check that its metrics arrived in {{kib}}.
 
 :::::{applies-switch}
 
-::::{applies-item} { stack: ga 9.4+, serverless: ga }
+::::{applies-item} { stack: ga 9.4+, serverless: { observability: ga } }
 1. Find **Discover** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Select {icon}`code` **{{esql}}** to switch to {{esql}} mode, then run:
 
@@ -79,7 +79,7 @@ With data flowing, try a few common tasks to find the metrics that matter to you
 
 :::::{applies-switch}
 
-::::{applies-item} { stack: ga 9.4+, serverless: ga }
+::::{applies-item} { stack: ga 9.4+, serverless: { observability: ga } }
 From the chart grid in **Discover**:
 
 - **Search for a metric.** Select **Search metrics** ({icon}`magnify`) at the top right of the chart grid and enter part of a metric name, for example `cpu`. The grid shows only the metrics whose names match, which is faster than scrolling when your sources send hundreds of them.
