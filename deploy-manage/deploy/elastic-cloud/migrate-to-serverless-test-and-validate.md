@@ -12,7 +12,7 @@ type: how-to
 
 ![Serverless migration process, step 3 of 4. Assess, create project, prepare and test, and switch to production. The preparation cycle runs from Prepare to Transfer data to Test and validate and back to Prepare. Test and validate is the current procedure.](/deploy-manage/images/serverless-migration-navigation-grouped-test-and-validate.svg)
 
-Previous: [3.1 Prepare destination](migrate-to-serverless-prepare.md) · Next: [4. Switch to production](migrate-to-serverless-production.md)
+Previous: [3.1 Prepare destination](migrate-to-serverless-prepare.md) | [3.2 Transfer data](migrate-to-serverless-transfer-data.md) · Next: [4. Switch to production](migrate-to-serverless-production.md)
 
 * * *
 
