@@ -41,9 +41,16 @@ Use **Discover** to validate that metrics are successfully reported to {{kib}}.
 
 1. Open your Observability instance.
 2. Find **Discover** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
-3. If **Discover** opens in {{esql}} mode, [switch to classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode). Then click **All logs** → **Data Views** and select **APM**.
-4. Filter the data to only show documents with metrics: `processor.name :"metric"`
-5. Narrow your search with a known OpenTelemetry field. For example, if you have an `order_value` field, add `order_value: *` to your search to return only OpenTelemetry metrics documents.
+3. Show only the documents that contain metrics:
+
+   - In [{{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode), enter `FROM metrics-apm*,metrics-*.otel-*`.
+   - In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), select **All logs** → **Data Views** → **APM**, then filter the data with `processor.name :"metric"`.
+4. Narrow your search with a known OpenTelemetry field. For example, if you have an `order_value` field, you can return only the OpenTelemetry metrics documents that contain it:
+
+   - In {{esql}} mode, enter `FROM metrics-apm*,metrics-*.otel-* | WHERE order_value IS NOT NULL`.
+   - In classic mode, add `order_value: *` to your search.
+
+   If documents appear, your metric reached {{kib}}.
 
 ## Visualize your metrics[apm-open-telemetry-visualize]
 

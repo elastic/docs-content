@@ -206,7 +206,12 @@ curl -s https://artifacts.security.elastic.co/downloads/endpoint/manifest/artifa
 
 Replace `https://artifacts.security.elastic.co` in the command above with your local mirror server to validate that the artifacts are served correctly.
 
-After updating the {{elastic-endpoint}} configuration to read from the mirror server, use {{kib}}'s [Discover view](../../../explore-analyze/discover.md) in [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode) to search the `metrics-*` data view for `endpoint.policy` response documents, then check the installed version (`Endpoint.policy.applied.artifacts.global.version`) and compare with the output from the `curl` command:
+After updating the {{elastic-endpoint}} configuration to read from the mirror server, use {{kib}}'s [Discover view](../../../explore-analyze/discover.md) to look up the installed version of the global artifacts. The `endpoint.policy` response documents store it in the `Endpoint.policy.applied.artifacts.global.version` field:
+
+- In [{{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode), enter `FROM metrics-endpoint.policy-* | SORT @timestamp DESC | KEEP @timestamp, host.name, agent.version, Endpoint.policy.applied.artifacts.global.version, Endpoint.policy.applied.status`.
+- In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), select the `metrics-*` data view, then enter `event.dataset : "endpoint.policy"` in the KQL search bar, and add the `Endpoint.policy.applied.artifacts.global.version` field as a column.
+
+Compare the installed version with the output from the `curl` command:
 
 :::{image} /solutions/images/security-offline-endpoint-version-discover.png
 :alt: Searching for `endpoint.policy` in Discover
