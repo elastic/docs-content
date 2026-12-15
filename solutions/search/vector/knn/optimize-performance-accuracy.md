@@ -111,7 +111,7 @@ How you encode vectors is the main mapping-time trade-off between memory, disk, 
 | If your embeddings are... | Use | Effect |
 |---|---|---|
 | `float` (the usual case) | [Quantization](#knn-search-quantized-example) | Much less RAM for search. Disk use increases because original vectors stay on disk. Some recall loss, which you can recover by [rescoring](#dense-vector-knn-search-rescoring). |
-| Already 8-bit integers | [`element_type: byte`](#approximate-knn-using-byte-vectors) | Smaller memory footprint than `float`, without a separate quantization step. Query vectors must also be bytes. {applies_to}`{ stack: ga 9.7+, serverless: ga }` To compress further, use [`bbq_disk`](#bbq-disk-byte-vectors). |
+| Already 8-bit integers | [`element_type: byte`](#approximate-knn-using-byte-vectors) | Smaller memory footprint than `float`, without a separate quantization step. Query vectors must also be bytes.<br>{applies_to}`{ stack: ga 9.7+, serverless: ga }` To compress further, use [`bbq_disk`](#bbq-disk-byte-vectors). |
 | Already bfloat16, or you need cheaper raw-vector storage {applies_to}`{ stack: ga 9.3+, serverless: ga }` | [`element_type: bfloat16`](#knn-search-bfloat16) | Halves raw vector storage compared with `float`. {{es}} can still quantize these fields. |
 
 Do not convert `float` embeddings to `byte` yourself to save memory. Use quantization instead.
