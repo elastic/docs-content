@@ -216,7 +216,7 @@ For production-critical workflows, the final layer is a separate handler workflo
 |---|---|
 | "This API is flaky and should retry automatically." | Per-step `on-failure: retry`. |
 | "Every step in this workflow should get 2 retries by default." | Workflow-level `settings.on-failure: retry`. |
-| "This step is nice-to-have, so don't fail the workflow if it dies." | Per-step `on-failure: continue`. The run ends with the **Success** status even when the step fails. |
+| "This step is nice-to-have, so don't fail the workflow if it dies." | Per-step `on-failure: continue`. The step's failure doesn't fail the run. |
 | "Try the primary API, and if it fails, use the backup API." | Per-step `on-failure: fallback`. |
 | "When a production workflow fails, page on-call and open a case." | A separate [`workflows.failed` handler workflow](/explore-analyze/workflows/triggers/event-driven-triggers.md). |
 | "This workflow is critical and I want monitoring on its failure rate." | `workflows.failed` handler that writes to an index, plus your existing observability stack. |
