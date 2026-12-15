@@ -2,7 +2,9 @@
 navigation_title: YAML schema reference
 applies_to:
   stack: ga 9.5
-  serverless: ga
+  serverless:
+    observability: ga
+    security: ga
 products:
   - id: kibana
   - id: security

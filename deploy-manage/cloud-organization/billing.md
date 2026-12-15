@@ -18,7 +18,7 @@ Elastic charges a recurring fee for using our offerings on {{ecloud}}. In this s
 
 ## Pricing model
 
-{{ecloud}} pricing and billing is based on your usage across a number of dimensions. These dimensions are different for {{ech}} deployments and {{serverless-full}} projects. Each {{serverless-full}} project type also has its own billing dimensions.
+{{ecloud}} pricing and billing is based on your usage across a number of dimensions. These dimensions are different for {{ech}} deployments, {{serverless-full}} projects, and [Cloud Connect](/deploy-manage/cloud-connect.md) services. Each {{serverless-full}} project type also has its own billing dimensions.
 
 * [](/deploy-manage/cloud-organization/billing/cloud-hosted-deployment-billing-dimensions.md)
 * [](/deploy-manage/cloud-organization/billing/serverless-project-billing-dimensions.md)
@@ -26,6 +26,7 @@ Elastic charges a recurring fee for using our offerings on {{ecloud}}. In this s
   * [](/deploy-manage/cloud-organization/billing/vector-database-billing-dimensions.md)
   * [](/deploy-manage/cloud-organization/billing/elastic-observability-billing-dimensions.md)
   * [](/deploy-manage/cloud-organization/billing/security-billing-dimensions.md)
+* [](/deploy-manage/cloud-organization/billing/cloud-connect-billing-dimensions.md)
 
 For more information, you can also refer to our [{{ech}}](https://www.elastic.co/pricing) and [{{serverless-full}}](https://www.elastic.co/pricing/serverless-search) pricing pages.
 

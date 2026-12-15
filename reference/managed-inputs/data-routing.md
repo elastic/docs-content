@@ -3,13 +3,17 @@ navigation_title: Data routing
 description: How the Elastic Cloud Managed OTLP Endpoint routes telemetry to data streams, and how to override the default routing with data stream attributes or the elasticsearch.index attribute.
 applies_to:
   serverless:
+    elasticsearch: ga
     observability: ga
     security: ga
   deployment:
     ech: ga
 products:
   - id: cloud-serverless
+  - id: cloud-hosted
+  - id: elasticsearch
   - id: observability
+  - id: security
   - id: edot-collector
 ---
 
