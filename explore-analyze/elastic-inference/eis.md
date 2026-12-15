@@ -474,24 +474,24 @@ stack: preview 9.6
 serverless: preview
 ```
 
-The `decision` task type answers questions about a piece of text. Instead of generating free-form text, the model returns structured answers with probabilities. Use it to classify, route, or score content, such as support tickets, documents, or search results, without parsing a chat response. On EIS, the `jina-decision-v1` model runs the `decision` task type. For more information about the model, refer to the [model card](https://jina.ai/models/jina-decision-v1/).
+The `decision` task type answers questions about text. Instead of generating free-form text, the model returns structured answers with probabilities. Use it to classify, route, or score content, such as support tickets, documents, or search results, without parsing a chat response. On EIS, the `jina-decision-v1` model runs the `decision` task type. For more information about the model, refer to the [`jina-decision-v1` model card](https://jina.ai/models/jina-decision-v1/).
 
 #### Question types [decision-question-types]
 
 A decision request contains one or more named questions. Each question has a `type` and `instructions` that describe what to decide:
 
 `predicate`
-:   A yes or no question. The answer is the probability that the statement is true.
+:   A yes-or-no question. Returns the probability that the answer is yes.
 
 `choice`
-:   A question with a fixed set of options. Define the options in `choices`, with at least two. Each key is an option name, and its value is an optional description. The answer is the most likely option, the probability of each option, and a confidence value.
+:   A question with a fixed set of options. Define at least two options in `choices`. Each key is an option name, and its value is an optional description (set the value to `null` to omit it). Returns the most likely option, the probability of each option, and a confidence value.
 
 `score`
-:   A question about a position on an ordered scale. Define the scale in `levels`, with at least two entries ordered from lowest to highest. The answer is a score, the probability of each level, and a confidence value.
+:   A question about a position on an ordered scale. Define at least two labels in `levels`, ordered from lowest to highest (`0`-based). Returns a weighted score across those positions, the probability of each level, and a confidence value.
 
 #### Ask questions about text [decision-run]
 
-Use the preconfigured `.jina-decision-v1_decision` endpoint to send a decision request without creating an endpoint first. Send the text in `input` and the questions in `task_settings.questions`.
+Use the preconfigured `.jina-decision-v1_decision` endpoint to send requests without creating your own. Send the text in `input` and the questions in `task_settings.questions`.
 
 The following example asks three questions about a customer message:
 
@@ -524,7 +524,7 @@ POST _inference/decision/.jina-decision-v1_decision
 }
 ```
 
-The response contains one answer for each question, under `decision.answers`. The following response is an example, and your probabilities will differ:
+The response contains one answer for each question, under `decision.answers`. The following response is an example. Actual probabilities vary:
 
 ```console-result
 {
@@ -562,9 +562,7 @@ The response contains one answer for each question, under `decision.answers`. Th
 Keep these points in mind when you write requests:
 
 * `input` is text. The `jina-decision-v1` model doesn't accept images.
-* Question names are yours to choose, and they become the keys in the response.
-* Questions in a request replace any questions stored on the endpoint. They aren't merged.
-* If neither the request nor the endpoint has questions, the request fails with a `400` error.
+* Use any name for each question. Those names become the keys in `decision.answers`.
 
 #### Store questions on an endpoint [decision-create-endpoint]
 
@@ -588,8 +586,8 @@ PUT _inference/decision/my-ticket-triage
 }
 ```
 
-1. The model to run. Use `jina-decision-v1`.
-2. The questions to answer by default, in the same format as in a request.
+1. The `jina-decision-v1` model.
+2. The questions to answer by default, using the same format as a request.
 
 Send the input to the new endpoint:
 
@@ -599,6 +597,8 @@ POST _inference/decision/my-ticket-triage
   "input": "I was charged twice for my order and nobody has replied to my emails."
 }
 ```
+
+Questions in a request replace any questions stored on the endpoint. They aren't merged. If neither the request nor the endpoint has questions, the request fails with a `400` error.
 
 ### ELSER through Elastic {{infer-cap}} Service (ELSER on EIS) [elser-on-eis]
 
