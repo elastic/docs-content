@@ -77,7 +77,7 @@ A workflow assigned to a service account never falls back to the triggering user
 
 [Update the account or its roles](/deploy-manage/users-roles/cluster-or-deployment-auth/manage-service-accounts-in-kibana.md#update-service-account-kibana), or assign a different account, then run the workflow again.
 
-{applies_to}`self: ga` If every run fails with `Error occurred during service account token exchange (status 400)`, the {{es}} token service might be disabled. {{es}} disables it by default when HTTPS is off. To fix this, [set up HTTPS in {{es}}](/deploy-manage/security/set-up-basic-security-plus-https.md). If you set `xpack.security.authc.token.enabled` to `false` in `elasticsearch.yml`, remove that setting or change it to `true`. Then run the workflow again.
+{applies_to}`self: ga` If every run fails with `Error occurred during service account token exchange (status 400)`, the {{es}} token service might be disabled. {{es}} disables it by default when HTTPS is off. To fix this, [set up HTTPS in {{es}}](/deploy-manage/security/set-up-basic-security-plus-https.md). If `xpack.security.authc.token.enabled` is `false` in `elasticsearch.yml`, remove that setting or change it to `true`. Then run the workflow again.
 
 ## Remove the assignment [remove-workflow-service-account]
 
