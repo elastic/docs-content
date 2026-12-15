@@ -20,7 +20,11 @@ For more OpenTelemetry quickstarts, refer to [{{edot}} quickstarts](/solutions/o
 ## Prerequisites [logs-stream-edot-prereq]
 
 ::::{applies-switch}
+:::{applies-item} serverless:
 
+The **Admin** role or higher is required to onboard log data. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+
+:::
 :::{applies-item} stack:
 
 To follow the steps in this guide, you need an {{stack}} deployment that includes:
@@ -28,20 +32,12 @@ To follow the steps in this guide, you need an {{stack}} deployment that include
 * {{es}} for storing and searching data
 * {{kib}} for visualizing and managing data
 * A user with the `monitor` and `manage_own_api_key` cluster privileges, and the `auto_configure` and `create_doc` index privileges on `logs-*-*`, `logs`, `logs.*`, `metrics-*-*`, and `traces-*-*`. The OpenTelemetry onboarding page checks for these privileges before it creates an API key.
-    * {applies_to}`stack: ga 9.6+` The index privileges must also cover `exemplars-*-*`.
+  * {applies_to}`stack: ga 9.6+` The index privileges must also cover `exemplars-*-*`.
 * Integrations Server (included by default in every {{ech}} deployment)
 
 To get started quickly, create an {{ech}} deployment and host it on AWS, GCP, or Azure. [Try it out for free](https://cloud.elastic.co/registration?page=docs&placement=docs-body).
 
-
 :::
-
-:::{applies-item} serverless:
-
-The **Admin** role or higher is required to onboard log data. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
-
-:::
-
 ::::
 
 ## Install {{agent}} [logs-stream-edot-install-config]
@@ -62,6 +58,7 @@ On your host, download the {{agent}} installation package that corresponds with 
 curl -L -O https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-{{version.stack}}-linux-x86_64.tar.gz
 tar xzvf elastic-agent-{{version.stack}}-linux-x86_64.tar.gz
 ```
+
 :::
 
 :::{tab-item} macOS
@@ -70,6 +67,7 @@ tar xzvf elastic-agent-{{version.stack}}-linux-x86_64.tar.gz
 curl -L -O https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-{{version.stack}}-darwin-x86_64.tar.gz
 tar xzvf elastic-agent-{{version.stack}}-darwin-x86_64.tar.gz
 ```
+
 :::
 
 :::{tab-item} Windows
@@ -79,6 +77,7 @@ tar xzvf elastic-agent-{{version.stack}}-darwin-x86_64.tar.gz
 wget https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-{{version.stack}}-windows-x86_64.zip -OutFile elastic-agent-{{version.stack}}-windows-x86_64.zip
 Expand-Archive .\elastic-agent-{{version.stack}}-windows-x86_64.zip
 ```
+
 :::
 
 ::::
@@ -104,6 +103,7 @@ sed -i "s#\${env:STORAGE_DIR}#${PWD}/data/otelcol#g" ./otel.yml && \
 sed -i "s#\${env:ELASTIC_OTLP_ENDPOINT}#${ELASTIC_OTLP_ENDPOINT}#g" ./otel.yml && \
 sed -i "s#\${env:ELASTIC_API_KEY}#${ELASTIC_API_KEY}#g" ./otel.yml
 ```
+
 :::
 
 :::{tab-item} macOS
@@ -117,6 +117,7 @@ sed -i '' "s#\${env:STORAGE_DIR}#${PWD}/data/otelcol#g" ./otel.yml && \
 sed -i '' "s#\${env:ELASTIC_OTLP_ENDPOINT}#${ELASTIC_OTLP_ENDPOINT}#g" ./otel.yml && \
 sed -i '' "s#\${env:ELASTIC_API_KEY}#${ELASTIC_API_KEY}#g" ./otel.yml
 ```
+
 :::
 
 :::{tab-item} Windows
@@ -132,6 +133,7 @@ $content = $content -replace '\${env:ELASTIC_OTLP_ENDPOINT}', "<ELASTIC_OTLP_END
 $content = $content -replace '\${env:ELASTIC_API_KEY}', "<ELASTIC_API_KEY>"
 $content | Set-Content .\otel.yml
 ```
+
 :::
 ::::
 :::::
@@ -141,10 +143,87 @@ $content | Set-Content .\otel.yml
 To collect logs from specific log files, you need to modify the `otel.yml` configuration file. The configuration includes receivers, processors, and exporters that handle log data.
 
 ::::{applies-switch}
+:::{applies-item} serverless:
 
+Here's an example configuration for collecting log files with {{serverless-full}}:
+
+:::{dropdown} otel.yml for logs collection (Serverless)
+
+```yaml
+receivers:
+  # Receiver for platform specific log files
+  filelog/platformlogs:
+    include: [/var/log/*.log]
+    retry_on_failure:
+      enabled: true
+    start_at: end
+    storage: file_storage
+#   start_at: beginning
+
+extensions:
+  file_storage:
+    directory: ${env:STORAGE_DIR}
+
+processors:
+  resourcedetection:
+    detectors: ["system"]
+    system:
+      hostname_sources: ["os"]
+      resource_attributes:
+        host.name:
+          enabled: true
+        host.id:
+          enabled: false
+        host.arch:
+          enabled: true
+        host.ip:
+          enabled: true
+        host.mac:
+          enabled: true
+        host.cpu.vendor.id:
+          enabled: true
+        host.cpu.family:
+          enabled: true
+        host.cpu.model.id:
+          enabled: true
+        host.cpu.model.name:
+          enabled: true
+        host.cpu.stepping:
+          enabled: true
+        host.cpu.cache.l2.size:
+          enabled: true
+        os.description:
+          enabled: true
+        os.type:
+          enabled: true
+
+exporters:
+  # Exporter to print the first 5 logs/metrics and then every 1000th
+  debug:
+    verbosity: detailed
+    sampling_initial: 5
+    sampling_thereafter: 1000
+
+  # Exporter to send logs and metrics to Elasticsearch Managed OTLP Input
+  otlp/ingest:
+    endpoint: ${env:ELASTIC_OTLP_ENDPOINT}
+    headers:
+      Authorization: ApiKey ${env:ELASTIC_API_KEY}
+
+service:
+  extensions: [file_storage]
+  pipelines:
+    logs/platformlogs:
+      receivers: [filelog/platformlogs]
+      processors: [resourcedetection]
+      exporters: [debug, otlp/ingest]
+```
+
+:::
+:::
 :::{applies-item} stack:
 
-Here's an example configuration for collecting log files with Elastic Stack:
+Here's an example configuration for collecting log files with {{stack}}:
 
 :::{dropdown} otel.yml for logs collection (Elastic Stack)
 
@@ -219,84 +298,6 @@ service:
 
 :::
 :::
-
-:::{applies-item} serverless:
-
-Here's an example configuration for collecting log files with Elastic Cloud Serverless:
-
-:::{dropdown} otel.yml for logs collection (Serverless)
-
-```yaml
-receivers:
-  # Receiver for platform specific log files
-  filelog/platformlogs:
-    include: [/var/log/*.log]
-    retry_on_failure:
-      enabled: true
-    start_at: end
-    storage: file_storage
-#   start_at: beginning
-
-extensions:
-  file_storage:
-    directory: ${env:STORAGE_DIR}
-
-processors:
-  resourcedetection:
-    detectors: ["system"]
-    system:
-      hostname_sources: ["os"]
-      resource_attributes:
-        host.name:
-          enabled: true
-        host.id:
-          enabled: false
-        host.arch:
-          enabled: true
-        host.ip:
-          enabled: true
-        host.mac:
-          enabled: true
-        host.cpu.vendor.id:
-          enabled: true
-        host.cpu.family:
-          enabled: true
-        host.cpu.model.id:
-          enabled: true
-        host.cpu.model.name:
-          enabled: true
-        host.cpu.stepping:
-          enabled: true
-        host.cpu.cache.l2.size:
-          enabled: true
-        os.description:
-          enabled: true
-        os.type:
-          enabled: true
-
-exporters:
-  # Exporter to print the first 5 logs/metrics and then every 1000th
-  debug:
-    verbosity: detailed
-    sampling_initial: 5
-    sampling_thereafter: 1000
-
-  # Exporter to send logs and metrics to Elasticsearch Managed OTLP Input
-  otlp/ingest:
-    endpoint: ${env:ELASTIC_OTLP_ENDPOINT}
-    headers:
-      Authorization: ApiKey ${env:ELASTIC_API_KEY}
-
-service:
-  extensions: [file_storage]
-  pipelines:
-    logs/platformlogs:
-      receivers: [filelog/platformlogs]
-      processors: [resourcedetection]
-      exporters: [debug, otlp/ingest]
-```
-:::
-:::
 ::::
 
 Key configuration elements:
@@ -304,7 +305,7 @@ Key configuration elements:
 * `receivers.filelog/platformlogs.include`: Specifies the path to your log files. You can use patterns like `/var/log/*.log`.
 * `processors.resourcedetection`: Automatically detects and adds host system information to your logs.
 * `extensions.file_storage`: Provides persistent storage for the Collector's state.
-* `exporters`: Configures how data is sent to Elasticsearch (Elastic Stack) or OTLP endpoint (Serverless).
+* `exporters`: Configures how data is sent to {{es}} ({{stack}}) or OTLP endpoint ({{serverless-short}}).
 :::::
 
 :::::{step} Run {{agent}}
@@ -318,6 +319,7 @@ Run the following command to run {{agent}}:
 ```bash
 sudo ./otelcol --config otel.yml
 ```
+
 :::
 
 :::{tab-item} Windows
@@ -325,6 +327,7 @@ sudo ./otelcol --config otel.yml
 ```powershell
 .\elastic-agent.exe otel --config otel.yml
 ```
+
 :::
 
 ::::
@@ -354,6 +357,7 @@ After you have {{agent}} configured and are streaming log data to {{es}}:
 * Refer to the [Parse and organize logs](/solutions/observability/logs/parse-route-logs.md) documentation for information on extracting structured fields from your log data, rerouting your logs to different data streams, and filtering and aggregating your log data.
 * Refer to the [Filter and aggregate logs](/solutions/observability/logs/filter-aggregate-logs.md) documentation for information on filtering and aggregating your log data to find specific information, gain insight, and monitor your systems more efficiently.
 * To collect telemetry from applications and use {{agent}} as a gateway, instrument your target applications following the setup instructions:
+
   - [Android](https://www.elastic.co/docs/reference/opentelemetry/edot-sdks/android/)
   - [.NET](https://www.elastic.co/docs/reference/opentelemetry/edot-sdks/dotnet/setup/)
   - [iOS](https://www.elastic.co/docs/reference/opentelemetry/edot-sdks/ios/)
