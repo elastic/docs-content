@@ -15,7 +15,7 @@ products:
 
 # Classify text at ingest time with a trained NLP model [nlp-example]
 
-Learn how to load a machine learning trained model into {{es}} and use it to enrich your documents at ingest time. Because the model runs as each document is indexed, every new document is classified automatically, with no extra processing step afterwards. 
+Learn how to load a trained NLP model into {{es}} and use it in an ingest pipeline to enrich your documents. {{es}} classifies each document sent through this pipeline as it is indexed.
 
 In this tutorial, you classify photo comments as positive or negative and store the result alongside each comment.
 
@@ -68,7 +68,7 @@ If you want to use {{serverless-full}}:
 
 You don't need to add machine learning capacity. The project provides it automatically when you deploy the model.
 
-You also need an API key to upload the model. Create one from the **API key** tab of the **Connection details** panel, or from the **API keys** page, which you can open with the [global search field](../../find-and-organize/find-apps-and-objects.md).
+You also need an API key with the `manage_ml` and `monitor` cluster privileges to upload and deploy the model with Eland. Create one from the **API key** tab of the **Connection details** panel, or from the **API keys** page, which you can open with the [global search field](../../find-and-organize/find-apps-and-objects.md).
 
 :::
 
@@ -145,11 +145,13 @@ The following example uses the [`distilbert-base-uncased-finetuned-sst-2-english
     ```
 
     1. The {{es}} endpoint. To find it, refer to [Find your {{es}} endpoint](../../../solutions/search/set-up/api-key-and-endpoints.md#find-your-elasticsearch-endpoint).
-    2. An API key, used in place of a username and password. Create one from the **API key** tab of the **Connection details** panel, or from the **API keys** page, which you can open with the [global search field](../../find-and-organize/find-apps-and-objects.md).
+    2. The API key you created when you [set up your project](#nlp-example-cloud-deployment).
 
     :::
 
     :::{applies-item} self: ga
+
+    This example uses the local development quickstart. If you use Docker Desktop, you need version 4.34 or later with [host networking enabled](https://docs.docker.com/engine/network/drivers/host/#docker-desktop) to use `--network host`.
 
     ```sh
     docker run -it --rm --network host \
@@ -162,8 +164,8 @@ The following example uses the [`distilbert-base-uncased-finetuned-sst-2-english
           --start
     ```
 
-    1. The {{es}} endpoint.
-    2. The password of the `elastic` user. You can find it in the `.env` file of the `elastic-start-local` folder.
+    1. The {{es}} endpoint. If you use an existing cluster, replace `http://localhost:9200` with your cluster's endpoint. Make sure the Docker container can reach it.
+    2. For the local development quickstart, use `elastic` as the username and the password from `elastic-start-local/.env`. For an existing cluster, use your own username and password.
 
     :::
 
