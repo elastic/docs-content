@@ -51,7 +51,7 @@ An experimental or technical preview API can change faster. Plan a graceful path
 ### One versioning mechanism for all products
 
 :::{note}
-This section is a placeholder. Elasticsearch uses compatibility headers, Kibana uses a date-based version header, and some Cloud APIs put a version in the path, such as `/v1/`. 
+This section is a placeholder. Elasticsearch uses compatibility headers, Kibana uses a date-based version header, and the Cloud APIs put a version in the path, such as `/api/v1/`. 
 
 Proposed rule: each API uses one mechanism, and the API family decides which. Elasticsearch and Kibana use headers. Cloud services put the version in the path, such as `/v1/`. This rule is proposed and is not approved yet.
 :::
