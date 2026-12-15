@@ -4,7 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-agents-opentelemetry-opentelemetry-native-support.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
   - id: apm
@@ -79,7 +80,7 @@ service:
 5. URL of the [Managed OTLP endpoint](/reference/managed-inputs/managed-otlp-endpoint.md). Find your endpoint URL in the {{serverless-full}} project settings.
 6. Credential for Elastic API key authorization (`Authorization: "ApiKey an_api_key"`).
 7. Environment-specific configuration parameters can be conveniently passed in as environment variables documented in the [OpenTelemetry Collector environment variables reference](https://opentelemetry.io/docs/collector/configuration/#configuration-environment-variables) (for example, `ELASTIC_OTLP_ENDPOINT` and `ELASTIC_API_KEY`).
-8. To send OpenTelemetry logs to your project, declare a `logs` pipeline. {applies_to}`serverless: preview`
+8. To send OpenTelemetry logs to your project, declare a `logs` pipeline. {applies_to}`serverless: { observability: preview }`
 
 :::
 
@@ -168,7 +169,7 @@ java -javaagent:/path/to/opentelemetry-javaagent-all.jar \
      com.mycompany.checkout.CheckoutServiceServer
 ```
 
-1. The OpenTelemetry logs intake through Elastic is in technical preview. {applies_to}`serverless: preview`
+1. The OpenTelemetry logs intake through Elastic is in technical preview. {applies_to}`serverless: { observability: preview }`
 
 `OTEL_RESOURCE_ATTRIBUTES`
 :   Fields that describe the service and the environment that the service runs in. Refer to [attributes](/solutions/observability/apm/opentelemetry/attributes.md) for more information.

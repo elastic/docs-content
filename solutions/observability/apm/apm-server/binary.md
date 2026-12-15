@@ -3,6 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/get-started-with-apm-server-binary.html
 applies_to:
   stack: ga
+  serverless:
+    observability: unavailable
 products:
   - id: observability
   - id: apm

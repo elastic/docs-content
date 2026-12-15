@@ -5,7 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-integrate-with-machine-learning.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
   - id: apm
@@ -25,10 +26,10 @@ The {{ml}} integration creates predefined jobs to detect anomalies in {{product.
 
 Results from {{ml}} jobs are shown in multiple places throughout the Applications UI:
 
-* The **Services** inventory provides a quick-glance view of the general health of all of your services. {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Services are color coded to show services with active anomalies so you can quickly identify problem areas.
+* The **Services** inventory provides a quick-glance view of the general health of all of your services. {applies_to}`stack: ga 9.5+` {applies_to}`serverless: { observability: ga }` Services are color coded to show services with active anomalies so you can quickly identify problem areas.
 * The transaction duration chart shows the expected bounds and adds an annotation when the anomaly score is 75 or above.
 * Service Maps display a color-coded anomaly indicator on each service node based on the detected anomaly score.
-* {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Alert detail pages for {{product.apm}} anomaly alerts show RED metric charts and the service map, along with [a severity-colored callout](/solutions/observability/apm/service-map.md#service-maps-legend-anomaly-colors) identifying the anomaly type. For more information, refer to [View alerts](/solutions/observability/incident-management/view-alerts.md).
+* {applies_to}`stack: ga 9.5+` {applies_to}`serverless: { observability: ga }` Alert detail pages for {{product.apm}} anomaly alerts show RED metric charts and the service map, along with [a severity-colored callout](/solutions/observability/apm/service-map.md#service-maps-legend-anomaly-colors) identifying the anomaly type. For more information, refer to [View alerts](/solutions/observability/incident-management/view-alerts.md).
 
 :::{image} /solutions/images/observability-apm-service-map-anomaly-scores.png
 :alt: Service map showing color-coded anomaly score indicators on service nodes, with yellow and red borders indicating degraded or unhealthy services
@@ -50,7 +51,8 @@ After a few minutes, the job will begin calculating results; it might take addit
 ## Detect low transaction counts [apm-ml-low-transaction-count]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 New {{product.apm}} transaction {{ml}} jobs include four detectors: latency, throughput, failed transaction rate, and low transaction count. The `low_count` detector identifies unusually low transaction counts, including drops to zero. This helps detect when traffic stops reaching a service, even when there are no transactions from which to calculate latency or failed transaction rate.
@@ -60,7 +62,8 @@ Existing jobs retain the detectors they were created with, which means that upgr
 ## Add low-count detection to existing jobs [apm-ml-recreate-existing-jobs]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 Because a job's detectors are fixed at creation, the only way to add low-count detection is to delete the environment's {{product.apm}} transaction job and create a new one, which includes all four detectors. Your {{product.apm}} anomaly rules survive the deletion, but the environment's anomaly history and model are lost.

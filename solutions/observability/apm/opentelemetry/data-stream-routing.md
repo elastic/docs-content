@@ -2,7 +2,8 @@
 mapped_pages:
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
   - id: apm

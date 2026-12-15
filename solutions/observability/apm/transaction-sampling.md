@@ -4,7 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-transaction-sampling.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
   - id: apm
@@ -29,7 +30,8 @@ Elastic APM supports two types of sampling:
 
 ```{applies_to}
 stack: ga
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 In head-based sampling, the sampling decision for each trace is made when the trace is initiated. Each trace has a defined and equal probability of being sampled.
@@ -206,7 +208,8 @@ The tail-based sampling implementation in version 9.x offers significantly bette
 
 ```{applies_to}
 stack: ga
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 A sampled trace retains all data associated with it. A non-sampled trace drops all [span](/solutions/observability/apm/spans.md) and [transaction](/solutions/observability/apm/transactions.md) data.[^1^](#footnote-1) Regardless of the sampling decision, all traces retain [error](/solutions/observability/apm/errors.md) data.
@@ -227,7 +230,8 @@ These calculation methods ensure that the APM app provides the most accurate met
 
 ```{applies_to}
 stack: ga
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 What’s the best sampling rate? Unfortunately, there isn’t one. Sampling is dependent on your data, the throughput of your application, data retention policies, and other factors. A sampling rate from `.1%` to `100%` would all be considered normal. You’ll likely decide on a unique sample rate for different scenarios. Here are some examples:
@@ -243,7 +247,8 @@ Regardless of the above, cost conscious customers are likely to be fine with a l
 
 ```{applies_to}
 stack: ga
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 There are three ways to adjust the head-based sampling rate of your APM agents:

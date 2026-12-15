@@ -4,6 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-cross-cluster-search.html
 applies_to:
   stack: ga
+  serverless:
+    observability: unavailable
 products:
   - id: observability
   - id: apm

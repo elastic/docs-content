@@ -6,7 +6,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-open-telemetry.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: cloud-serverless
   - id: observability
@@ -17,7 +18,7 @@ products:
 OpenTelemetry is a set of APIs, SDKs, tooling, and integrations that enable the capture and management of telemetry data from your services and applications. You can use OpenTelemetry to collect application performance data in Elastic APM, whether you’re running serverless, self-managed, or hybrid deployments.
 
 :::{important}
-:applies_to: {"stack": "ga 9.2", "serverless": "ga"}
+:applies_to: {"stack": "ga 9.2", "serverless": { "observability": "ga" }}
 
 **Install OpenTelemetry content packs to work with OpenTelemetry data**
 
