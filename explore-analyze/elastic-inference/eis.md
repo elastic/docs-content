@@ -7,14 +7,14 @@ products:
   - id: cloud-enterprise
   - id: cloud-kubernetes
   - id: elastic-stack
-description: Use Elastic Inference Service (EIS) to run inference for search, embeddings, and chat without deploying models in your environment.
+description: Use Elastic Inference Service (EIS) to run search, embedding, chat, document extraction, and decision models without managing infrastructure.
 ---
 
 # Elastic {{infer-cap}} Service [elastic-inference-service-eis]
 
 Elastic {{infer-cap}} Service (EIS) enables you to leverage AI-powered search as a service without deploying a model in your environment.
 With EIS, you don't need to manage the infrastructure and resources required for {{ml}} {{infer}} by adding, configuring, and scaling {{ml}} nodes.
-Instead, you can use {{ml}} models for ingest, search, and chat independently of your {{es}} infrastructure.
+Instead, you can use {{ml}} models for ingest, search, chat, document extraction, and structured decisions independently of your {{es}} infrastructure.
 
 {applies_to}`stack: ga 9.3` You can use EIS with your [{{ece}}](/deploy-manage/deploy/cloud-enterprise.md), [{{eck}}](/deploy-manage/deploy/cloud-on-k8s.md), or [self-managed](/deploy-manage/deploy/self-managed.md) cluster through Cloud Connect. For details, refer to [](connect-self-managed-cluster-to-eis.md).
 
@@ -27,6 +27,10 @@ Instead, you can use {{ml}} models for ingest, search, and chat independently of
 * You can use [ELSER](/explore-analyze/machine-learning/nlp/ml-nlp-elser.md) to perform semantic search as a service (ELSER on EIS). {applies_to}`stack: preview =9.1, ga 9.2+` {applies_to}`serverless: ga`
 
 * You can use the [`jina-embeddings-v3`](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md#jina-text-embeddings) multilingual dense vector embedding model to perform semantic search through the Elastic {{infer-cap}} Service. {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview`
+
+* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` You can use [`jina-reader`](#document-extraction-on-eis) to extract Markdown from PDFs, images, and web pages for indexing and retrieval-augmented generation (RAG).
+
+* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` You can use [`jina-decision-v1`](#decision-on-eis) to answer structured yes/no, choice, and score questions about text with probabilities.
 
 ## Manage your models [manage-models]
 
