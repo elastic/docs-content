@@ -1,6 +1,6 @@
 :::::{applies-switch}
 
-::::{applies-item} serverless: preview
+::::{applies-item} { serverless: { observability: preview } }
 * An {{observability}} project. To learn more, refer to [Create an Observability project](/solutions/observability/get-started.md).
 * A user with the **Admin** role. To learn more, refer to [User roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md).
 * {{agent}} 9.2 or later installed on a Linux host.

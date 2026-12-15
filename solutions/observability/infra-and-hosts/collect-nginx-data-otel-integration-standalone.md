@@ -3,7 +3,8 @@ navigation_title: Collect NGINX data with OpenTelemetry integrations (standalone
 description: Collect NGINX logs and metrics with a standalone Elastic Agent using Elastic's Nginx integration and NGINX OpenTelemetry Input Package.
 applies_to:
   stack: preview 9.2+
-  serverless: preview
+  serverless:
+    observability: preview
 products:
   - id: fleet
   - id: elastic-agent
