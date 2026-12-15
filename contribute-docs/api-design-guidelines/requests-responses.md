@@ -76,7 +76,9 @@ Many REST GET endpoints support fetching models using a single identifier, a com
 ### Status code for a successful delete
 
 :::{note}
-This section is a placeholder. The table lists `200 OK` for a delete. Kibana guidelines show `204 No Content` for a delete that returns no body. The rule for new endpoints is not decided yet.
+This section is a placeholder. The table lists `200 OK` for a delete. Kibana guidelines show `204 No Content` for a delete that returns no body. 
+
+Proposed rule: follow [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.5). Return `200 OK` when the response describes the result, `202 Accepted` when the work is not finished, and `204 No Content` when there is nothing to return. This rule is proposed and is not approved yet.
 :::
 
 ### Blocking Remote Procedure Call (Blocking RPC)
@@ -108,7 +110,9 @@ List every success status code that an endpoint returns in the OpenAPI document.
 ## Pagination
 
 :::{note}
-This section is a placeholder. Elasticsearch endpoints use `from` and `size`, with `search_after` and a point in time for deep paging. Kibana endpoints use `page` and `per_page`, and cursor-based paging for collections of 10,000 items or more. Guidance for new list endpoints is not decided yet.
+This section is a placeholder. Elasticsearch endpoints use `from` and `size`, with `search_after` and a point in time for deep paging. Kibana endpoints use `page` and `per_page`, and cursor-based paging for collections of 10,000 items or more. 
+
+Proposed rule: new list endpoints use cursor paging with an opaque token. The request uses `size` and `page_token`, and the response returns `next_page_token`. Offset paging with `from` and `size` is for small, bounded collections only. This rule is proposed and is not approved yet.
 :::
 
 ## Avoid defining the same request parameter in path, query string, and body
@@ -147,7 +151,9 @@ Functions also only allow a single return / response type which is the "nominal 
 ### Error response format
 
 :::{note}
-This section is a placeholder. Elasticsearch uses an error structure with `type`, `reason`, and `stack_trace`. Kibana guidelines describe a different structure with `ok`, `error`, `message`, and `attributes`. The Cloud APIs return a list in an `errors` property. A shared format for new endpoints is not decided yet.
+This section is a placeholder. Elasticsearch uses an error structure with `type`, `reason`, and `stack_trace`. Kibana guidelines describe a different structure with `ok`, `error`, `message`, and `attributes`. The Cloud APIs return a list in an `errors` property. 
+
+Proposed rule: new APIs return problem details ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)) with the media type `application/problem+json`. An existing API keeps its structure until its next major version. This rule is proposed and is not approved yet.
 :::
 
 ### Single versus multiple endpoints

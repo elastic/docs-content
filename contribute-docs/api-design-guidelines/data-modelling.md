@@ -277,5 +277,7 @@ Values that are returned in responses (except for user-specified values) must al
 ## Limit the size of strings and arrays
 
 :::{note}
-This section is a placeholder. Kibana guidelines require an upper bound on every array and on string lengths. Elasticsearch does not set such bounds in its API definitions. Whether new endpoints must declare bounds is not decided yet.
+This section is a placeholder. Kibana guidelines require an upper bound on every array and on string lengths. Elasticsearch does not set such bounds in its API definitions. 
+
+Proposed rule: new request schemas declare `maxLength` for strings and `maxItems` for arrays. A field without a bound needs a written reason. This rule is proposed and is not approved yet.
 :::

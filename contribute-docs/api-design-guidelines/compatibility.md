@@ -51,11 +51,15 @@ An experimental or technical preview API can change faster. Plan a graceful path
 ### One versioning mechanism for all products
 
 :::{note}
-This section is a placeholder. Elasticsearch uses compatibility headers, Kibana uses a date-based version header, and some Cloud APIs put a version in the path, such as `/v1/`. Whether new APIs follow one mechanism is not decided yet.
+This section is a placeholder. Elasticsearch uses compatibility headers, Kibana uses a date-based version header, and some Cloud APIs put a version in the path, such as `/v1/`. 
+
+Proposed rule: each API uses one mechanism, and the API family decides which. Elasticsearch and Kibana use headers. Cloud services put the version in the path, such as `/v1/`. This rule is proposed and is not approved yet.
 :::
 
 ### Lifecycle stages
 
 :::{note}
-This section is a placeholder. Elasticsearch and Kibana both mark an API as stable, experimental, or in technical preview, and both mark deprecated APIs. The stages and their names are not yet the same in every product, and the shared list is not decided yet.
+This section is a placeholder. Elasticsearch and Kibana both mark an API as stable, experimental, or in technical preview, and both mark deprecated APIs. The stages and their names are not the same in every product.
+
+Proposed rule: use the stages of the docs [`applies_to` badges](../how-to/cumulative-docs/reference.md): `experimental`, `preview`, `ga`, `deprecated`, and `removed`. A `beta` API becomes `preview`. This rule is proposed and is not approved yet.
 :::

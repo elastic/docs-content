@@ -168,7 +168,9 @@ Model names within the path should be in singular form, not pluralized, even whe
 ### Singular or plural collection names
 
 :::{note}
-This section is a placeholder. Elasticsearch paths use singular model names, such as `/_ingest/pipeline`. Kibana paths use plural collection names, such as `/api/my_domain/my_resources`. The rule for new endpoints is not decided yet.
+This section is a placeholder. Elasticsearch paths use singular model names, such as `/_ingest/pipeline`. Kibana paths use plural collection names, such as `/api/my_domain/my_resources`. 
+
+Proposed rule: use plural names for collections, such as `/api/deployments`, and singular names only for singletons. An existing API keeps its current names until its next major version. This rule is proposed and is not approved yet.
 :::
 
 If a path prefix has a path parameter to request a given resource (like an ID or name) and includes an option to request "all" of a resource, instead of omitting the path parameter from the path for the "all" case the path parameter should be required to be set to "`*`" or a wildcard pattern ("`*foo`") to keep the number of path segments consistent:
@@ -188,5 +190,7 @@ Every public endpoint has an `operationId` in the OpenAPI document. Set it expli
 ### Style of operation IDs
 
 :::{note}
-This section is a placeholder. Elasticsearch, Cloud, and Elastic Cloud Enterprise mostly use hyphenated IDs, such as `cat-allocation`. The hand-written specs use camelCase, and Kibana uses a mix. The style for new endpoints is not decided yet.
+This section is a placeholder. Elasticsearch, Cloud, and Elastic Cloud Enterprise mostly use hyphenated IDs, such as `cat-allocation`. The hand-written specs use camelCase, and Kibana uses a mix. 
+
+Proposed rule: new hand-written specs use camelCase, such as `createDeployment`. A generated spec keeps the style of its generator. This rule is proposed and is not approved yet.
 :::
