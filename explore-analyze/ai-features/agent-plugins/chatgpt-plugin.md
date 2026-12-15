@@ -41,6 +41,8 @@ Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-
 :::{include} _snippets/plugin-skills-use-case.md
 :::
 
+In ChatGPT, you can also mention the plugin itself with `@Elastic` to direct a request to it without naming a skill.
+
 ### Work with your {{serverless-short}} projects
 
 The plugin registers the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md). For example, you can ask the agent to:
@@ -74,11 +76,17 @@ Plugins are available in ChatGPT on the web, desktop, and mobile, and in Codex i
 :::::{step} Open the plugin directory
 In ChatGPT on the web or in the desktop app, open the **Plugins** tab.
 
-In Codex CLI, enter `/plugins` to open the plugin browser.
+In Codex CLI, enter `/plugins` to open the plugin browser, and then select the **OpenAI Curated** tab.
 :::::
 
 :::::{step} Install Elastic
 Search for **Elastic**, open its details, and then select the plus button to install it.
+
+In Codex CLI, you can install the plugin in one command instead:
+
+```sh
+codex plugin add elastic@openai-curated-remote
+```
 :::::
 
 :::::{step} Sign in to {{ecloud}}
