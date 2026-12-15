@@ -404,7 +404,10 @@ To modify Anonymization settings, you need the **Elastic AI Assistant: All** pri
 
 When you send alert data to AI Assistant, you may want to obfuscate sensitive information before it reaches the LLM provider.
 
-The **Anonymization** tab of the Security AI settings menu allows you to define default data anonymization behavior for events you send to AI Assistant. Fields with **Allowed** toggled on are included in events provided to AI Assistant. **Allowed** fields with **Anonymized** set to **Yes** are included, but with their values obfuscated (replaced by placeholders), so AI Assistant won't have access to their actual values.
+The **Anonymization** tab of the Security AI settings menu allows you to define default data anonymization behavior for events you send to AI Assistant. Fields with **Allowed** toggled on are included in events provided to AI Assistant. **Allowed** fields with **Anonymized** set to **Yes** are included, but with their values obfuscated (replaced by placeholders), so AI Assistant won't have access to their actual values. 
+::::{note}
+These settings don't apply to [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md).
+::::
 
 {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` These field-level settings are separate from the [**Anonymization** page for AI requests](/explore-analyze/ai-features/anonymize-ai-requests.md), which masks values that match patterns in requests from features that use {{kib}}'s shared AI integration.
 
