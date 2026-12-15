@@ -15,7 +15,7 @@ Numeral formatting in {{kib}} is done through a pattern-based syntax. These patt
 Numeral formatting patterns are used in multiple places in {{kib}}, including:
 
 * [Advanced settings](kibana://reference/advanced-settings.md)
-* [Data view formatters](find-and-organize/data-views/field-formatters.md#field-formatters-numeric)
+* [Data view formatters](find-and-organize/data-views/field-formatters.md#numeric-pattern-formatters)
 * [**TSVB**](visualize/legacy-editors/tsvb.md)
 * [**Canvas**](visualize/canvas.md)
 
@@ -53,8 +53,8 @@ The default percentage formatter in {{kib}} is `0,0.[000]%`, which shows up to t
 
 | Input | Pattern | Locale | Output |
 | --- | --- | --- | --- |
-| 0.43 | 0,0.[000]% | en (English) | 43.00% |
-| 0.43 | 0,0.[000]% | fr (French) | 43,00% |
+| 0.4312 | 0,0.[000]% | en (English) | 43.12% |
+| 0.4312 | 0,0.[000]% | fr (French) | 43,12% |
 | 1 | 0% | en (English) | 100% |
 | -0.43 | 0 % | en (English) | -43 % |
 

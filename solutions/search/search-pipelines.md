@@ -7,22 +7,24 @@ applies_to:
     ess: ga
 products:
   - id: elasticsearch
+description: Control how Elasticsearch prepares content from your content crawlers for search, and customize the default ingest pipeline for a single index.
 ---
 
 # Ingest pipelines for search use cases [ingest-pipeline-search]
 
-You can manage ingest pipelines through Elasticsearch APIs or Kibana UIs.
+[Ingest pipelines](/manage-data/ingest/transform-enrich/ingest-pipelines.md) transform documents before {{es}} indexes them. For search use cases, {{es}} provides a default pipeline named `search-default-ingestion`, which [content crawlers](elasticsearch://reference/search-connectors/index.md) use by default. When a content crawler brings content from a source into {{es}}, the pipeline extracts text from binary files such as PDFs and Word documents and removes extra whitespace, so your content is ready to search.
 
-The **Pipelines** tab under **Connectors** lets you manage the ingest pipeline used by the connector’s destination index. Here you can view the managed pipeline and adjust its settings. For general pipeline authoring, go to the **Ingest Pipelines** management page using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+You can turn each of these features on or off for an index, apply the same pipeline to documents you index through the API, or copy it into index-specific pipelines that you can customize. To build a pipeline from scratch, use the **Ingest Pipelines** management page.
 
-## Find pipelines [ingest-pipeline-search-where]
+:::{include} /solutions/_snippets/content-crawlers-rename-note.md
+:::
 
-To work with ingest pipelines using these UI tools, open the **Pipelines** tab.
+## View and adjust a content crawler's pipeline [ingest-pipeline-search-where]
 
-To find this tab in the Kibana UI:
-1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find Connectors, then select **Build / Connectors** from the results.
-2. Select the connector you want to work with. For example, `azure-blob-storage`.
-3. On the connector’s page, open the **Pipelines** tab.
+The **Pipelines** tab of a content crawler shows the pipeline it uses and lets you change its settings. To find the tab in {{kib}}:
+1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Connectors** in earlier versions), then select **Build / Content crawlers** (or **Build / Connectors**) from the results.
+2. Select the content crawler you want to work with. For example, `azure-blob-storage`.
+3. On the content crawler’s page, open the **Pipelines** tab.
 4. From here, you can follow the instructions to create custom pipelines, and set up ML inference pipelines.
 
 The tab is highlighted in the following screenshot:
@@ -34,7 +36,7 @@ The tab is highlighted in the following screenshot:
 
 ## Overview [ingest-pipeline-search-in-enterprise-search]
 
-These tools can be particularly helpful by providing a layer of customization and post-processing of documents. For example:
+Ingest pipelines can be particularly helpful by providing a layer of customization and post-processing of documents. For example:
 
 * providing consistent extraction of text from binary data types
 * ensuring consistent formatting
@@ -42,11 +44,11 @@ These tools can be particularly helpful by providing a layer of customization an
 
 It can be a lot of work to set up and manage production-ready pipelines from scratch. Considerations such as error handling, conditional execution, sequencing, versioning, and modularization must all be taken into account.
 
-To this end, when you create indices for search use cases, (including connectors and API indices), each index already has a pipeline set up with several processors that optimize your content for search.
+To this end, {{es}} creates a pipeline for you with several processors that optimize your content for search. Content crawlers use it by default, and API indices use it when you name it in your indexing request.
 
 This pipeline is called `search-default-ingestion`. While it is a "managed" pipeline (meaning it should not be tampered with), you can view its details via the Kibana UI or the Elasticsearch API. You can also [read more about its contents below](#ingest-pipeline-search-details-generic-reference).
 
-You can control whether you run some of these processors. While all features are enabled by default, they are eligible for opt-out. For [connectors](elasticsearch://reference/search-connectors/index.md), you can opt out (or back in) per index, and your choices are saved. For API indices, you can opt out (or back in) by including specific fields in your documents. [See below for details](#ingest-pipeline-search-pipeline-settings-using-the-api).
+You can control whether you run some of these processors. While all features are enabled by default, they are eligible for opt-out. For [content crawlers](elasticsearch://reference/search-connectors/index.md), you can opt out (or back in) per index, and your choices are saved. For API indices, you can opt out (or back in) by including specific fields in your documents. [See below for details](#ingest-pipeline-search-pipeline-settings-using-the-api).
 
 At the deployment level, you can change the default settings for all new indices. This will not affect existing indices.
 
@@ -67,14 +69,14 @@ Aside from the pipeline itself, you have a few configuration options which contr
 * **Reduce Whitespace** - This controls whether or not consecutive, leading, and trailing whitespace should be removed. This can help to display more content in some search experiences.
 * **Run ML Inference** - Only available on index-specific pipelines. This controls whether or not the optional `<index-name>@ml-inference` pipeline will be run. Enabled by default.
 
-* For connectors, you can opt in or out per index. These settings are stored in Elasticsearch in the `.elastic-connectors` index, in the document that corresponds to the specific index. You can change these settings there directly. Alternatively, you can:
-  1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find Connectors, then select **Build / Connectors** from the results.
-  2. Choose your connector, then go to **Pipelines** → **Settings** to make changes.
+* For content crawlers, you can opt in or out per index. These settings are stored in Elasticsearch in the `.elastic-connectors` index, in the document that corresponds to the specific index. You can change these settings there directly. Alternatively, you can:
+  1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Connectors** in earlier versions), then select **Build / Content crawlers** (or **Build / Connectors**) from the results.
+  2. Choose your content crawler, then go to **Pipelines** → **Settings** to make changes.
 
 * You can also change the deployment-wide defaults. These settings are stored in the Elasticsearch mapping for `.elastic-connectors` in the `_meta` section. You can change these settings there directly.
 Alternatively, you can:
-  1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find Connectors, then select **Build / Connectors** from the results.
-  2. Choose your connector, then go to **Configuration** to make changes.
+  1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find **Content crawlers** (or **Connectors** in earlier versions), then select **Build / Content crawlers** (or **Build / Connectors**) from the results.
+  2. Choose your content crawler, then go to **Configuration** to make changes.
 
 Changing the deployment-wide defaults will not impact any existing indices, but will only impact any newly created indices defaults. Those defaults will still be able to be overridden by the index-specific settings.
 
@@ -138,7 +140,7 @@ The `search-default-ingestion` pipeline does not always run all processors. It u
 * `_extract_binary_content` - if this field is present and has a value of `true` on a source document, the pipeline will attempt to run the `attachment`, `set_body`, and `remove_replacement_chars` processors. Note that the document will also need an `_attachment` field populated with base64-encoded binary data in order for the `attachment` processor to have any output. If the `_extract_binary_content` field is missing or `false` on a source document, these processors will be skipped.
 * `_reduce_whitespace` - if this field is present and has a value of `true` on a source document, the pipeline will attempt to run the `remove_extra_whitespace` and `trim` processors. These processors only apply to the `body` field. If the `_reduce_whitespace` field is missing or `false` on a source document, these processors will be skipped.
 
-Connectors will automatically add these control flow parameters based on the settings in the index’s Pipeline tab. To control what settings any new indices will have upon creation, see the deployment-wide content settings. See [Pipeline Settings](#ingest-pipeline-search-pipeline-settings).
+Content crawlers will automatically add these control flow parameters based on the settings in the index’s Pipeline tab. To control what settings any new indices will have upon creation, see the deployment-wide content settings. See [Pipeline Settings](#ingest-pipeline-search-pipeline-settings).
 
 
 ### Index-specific ingest pipelines [ingest-pipeline-search-details-specific]
@@ -183,7 +185,7 @@ Like the `search-default-ingestion` pipeline, the `<index-name>` pipeline does n
 
 * `_run_ml_inference` - if this field is present and has a value of `true` on a source document, the pipeline will attempt to run the `index_ml_inference_pipeline` processor. If the `_run_ml_inference` field is missing or `false` on a source document, this processor will be skipped.
 
-Connectors will automatically add these control flow parameters based on the settings in the index’s Pipeline tab. To control what settings any new indices will have upon creation, see the deployment-wide content settings. See [Pipeline Settings](#ingest-pipeline-search-pipeline-settings).
+Content crawlers will automatically add these control flow parameters based on the settings in the index’s Pipeline tab. To control what settings any new indices will have upon creation, see the deployment-wide content settings. See [Pipeline Settings](#ingest-pipeline-search-pipeline-settings).
 
 
 #### `<index-name>@ml-inference` Reference [ingest-pipeline-search-details-specific-ml-reference]
@@ -224,6 +226,6 @@ You should not rename this pipeline.
 * `app_search_crawler` - Since 8.3, {{app-search-crawler}} has utilized this pipeline to power its binary content extraction. You can read more about this pipeline and its usage in the [App Search Guide](https://www.elastic.co/guide/en/app-search/current/web-crawler-reference.html#web-crawler-reference-binary-content-extraction). When upgrading from 8.3 to 8.5+, be sure to note any changes that you made to the `app_search_crawler` pipeline. These changes should be re-applied to each index’s `<index-name>@custom` pipeline in order to ensure a consistent data processing experience. In 8.5+, the [index setting to enable binary content](#ingest-pipeline-search-pipeline-settings) is required **in addition** to the configurations mentioned in the [App Search Guide](https://www.elastic.co/guide/en/app-search/current/web-crawler-reference.html#web-crawler-reference-binary-content-extraction).
 * `ent_search_crawler` - Since 8.4, the Elastic web crawler has utilized this pipeline to power its binary content extraction. You can read more about this pipeline and its usage in the [Elastic web crawler Guide](https://www.elastic.co/guide/en/enterprise-search/current/crawler-managing.html#crawler-managing-binary-content). When upgrading from 8.4 to 8.5+, be sure to note any changes that you made to the `ent_search_crawler` pipeline. These changes should be re-applied to each index’s `<index-name>@custom` pipeline in order to ensure a consistent data processing experience. In 8.5+, the [index setting to enable binary content](#ingest-pipeline-search-pipeline-settings) is required **in addition** to the configurations mentioned in the [Elastic web crawler Guide](https://www.elastic.co/guide/en/enterprise-search/current/crawler-managing.html#crawler-managing-binary-content).
 * `ent-search-generic-ingestion` - Since 8.5, Native Connectors, Connector Clients, and new (>8.4) Elastic web crawler indices all made use of this pipeline by default. This pipeline evolved into the `search-default-ingestion` pipeline.
-* `search-default-ingestion` - Since 9.0, Connectors have made use of this pipeline by default. You can [read more about this pipeline](#ingest-pipeline-search-details-generic-reference) above. As this pipeline is "managed", any modifications that were made to `app_search_crawler` and/or `ent_search_crawler` should NOT be made to `search-default-ingestion`. Instead, if such customizations are desired, you should utilize [Index-specific ingest pipelines](#ingest-pipeline-search-details-specific), placing all modifications in the `<index-name>@custom` pipeline(s).
+* `search-default-ingestion` - Since 9.0, content crawlers have made use of this pipeline by default. You can [read more about this pipeline](#ingest-pipeline-search-details-generic-reference) above. As this pipeline is "managed", any modifications that were made to `app_search_crawler` and/or `ent_search_crawler` should NOT be made to `search-default-ingestion`. Instead, if such customizations are desired, use [Index-specific ingest pipelines](#ingest-pipeline-search-details-specific), placing all modifications in the `<index-name>@custom` pipeline(s).
 
 ::::

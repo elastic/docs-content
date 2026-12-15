@@ -1,8 +1,9 @@
 ---
 navigation_title: Entity store
 applies_to:
+  serverless:
+    security: preview
   stack: preview 9.5+
-  serverless: preview
 description: Reference for the entityStore.* action step that lets workflows set, update, or remove the asset criticality of an entity store entity in Elastic Security.
 products:
   - id: kibana

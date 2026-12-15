@@ -52,27 +52,8 @@ Go to **Manage components** → **Skills**, then select **New skill**. This open
 
 From an agent's **Customize** → **Skills** page, select **Add skill**, then **Create a skill**. This opens the **Create skill** flyout. If the agent has no skills yet, the page shows **Add skills** instead, which only imports from the library. Refer to [Add the skill to an agent](#add-skill-to-agent).
 
-::::{applies-switch}
-
-:::{applies-item} stack: ga 9.4-9.5
-The **Create skill** flyout in 9.4 and 9.5 has separate **ID** and **Name** fields:
-
-:::{image} images/create-new-skill.png
-:alt: Create skill flyout with ID, Name, Description, Instructions, an Add file button, and Associated tools under Advanced options
-:width: 550px
-:screenshot:
-:::
-:::
-
-:::{applies-item} { stack: ga 9.6+, serverless: ga }
-The **Create skill** flyout in 9.6 and later has a single **Name** field:
-
-:::{image} images/create-skill-flyout-name.png
-:alt: Create skill flyout with a single Name field, Description, Instructions, a No reference files yet panel with an Add file button, and a collapsed Advanced options section
-:width: 550px
-:screenshot:
-:::
-
+:::::{applies-switch}
+::::{applies-item} { stack: ga 9.6+, serverless: ga }
 The **Create a new skill** page has the same fields in separate sections:
 
 :::{image} images/create-skill-page.png
@@ -80,10 +61,24 @@ The **Create a new skill** page has the same fields in separate sections:
 :width: 750px
 :screenshot:
 :::
+
+The **Create skill** flyout has a single **Name** field:
+
+:::{image} images/create-skill-flyout-name.png
+:alt: Create skill flyout with a single Name field, Description, Instructions, a No reference files yet panel with an Add file button, and a collapsed Advanced options section
+:width: 550px
+:screenshot:
 :::
-
 ::::
+::::{applies-item} stack: ga 9.4-9.5
+The **Create skill** flyout in 9.4 and 9.5 has separate **ID** and **Name** fields:
 
+:::{image} images/create-new-skill.png
+:alt: Create skill flyout with ID, Name, Description, Instructions, an Add file button, and Associated tools under Advanced options
+:width: 550px
+:screenshot:
+:::
+::::
 :::::
 
 :::::{step} Fill in the skill fields
@@ -91,20 +86,8 @@ The **Create a new skill** page has the same fields in separate sections:
 Complete the fields in the form. The identifier fields depend on your version:
 
 ::::{applies-switch}
-
-:::{applies-item} stack: ga 9.4-9.5
-- **ID**: Unique identifier for the skill.
-  - Use lowercase letters, numbers, hyphens, and underscores.
-  - Start and end with a lowercase letter or a number.
-  - The limit is 64 characters.
-  - You can set the ID when you create the skill. In an agent's edit flyout it's read-only, and the edit page doesn't show it as a field.
-- **Name**: Display name.
-  - Use letters, numbers, spaces, hyphens, and underscores.
-  - Start and end with a letter or a number.
-  - The limit is 64 characters.
-:::
-
 :::{applies-item} { stack: ga 9.6+, serverless: ga }
+
 - **Name**: Identifier for the skill.
   - Use lowercase letters, numbers, hyphens, and underscores.
   - Start and end with a lowercase letter or a number.
@@ -116,7 +99,17 @@ Complete the fields in the form. The identifier fields depend on your version:
   - Create and update messages show the name.
   - Delete confirmation dialog boxes show the name, and delete notifications use the ID.
 :::
-
+:::{applies-item} stack: ga 9.4-9.5
+- **ID**: Unique identifier for the skill.
+  - Use lowercase letters, numbers, hyphens, and underscores.
+  - Start and end with a lowercase letter or a number.
+  - The limit is 64 characters.
+  - You can set the ID when you create the skill. In an agent's edit flyout it's read-only, and the edit page doesn't show it as a field.
+- **Name**: Display name.
+  - Use letters, numbers, spaces, hyphens, and underscores.
+  - Start and end with a letter or a number.
+  - The limit is 64 characters.
+:::
 ::::
 
 The remaining fields are the same in all versions:

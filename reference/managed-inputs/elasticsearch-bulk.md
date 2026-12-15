@@ -3,15 +3,15 @@ navigation_title: "Managed Elasticsearch _bulk endpoint"
 description: "Ingest log data from Elasticsearch _bulk shippers through the Elastic Cloud Managed Elasticsearch _bulk endpoint, and decide when to choose direct Elasticsearch instead."
 applies_to:
   serverless:
+    elasticsearch: ga
     observability: ga
-    security: ga
   deployment:
     ech: ga
 products:
   - id: cloud-serverless
   - id: cloud-hosted
+  - id: elasticsearch
   - id: observability
-  - id: security
 ---
 
 # Ingest data with the Managed {{es}} _bulk endpoint [elasticsearch-bulk]
@@ -49,7 +49,7 @@ For the full list of constraints, refer to [Limitations](#limitations).
 
 ## Prerequisites [prerequisites]
 
-- An {{serverless-full}} Observability or Security project, or an {{ech}} deployment on {{stack}} version 9.0 or later.
+- An {{serverless-full}} {{es}} or Observability project, or an {{ech}} deployment running version 9.0 or later. Deployments created with the Security solution view don't provide the Managed {{es}} _bulk endpoint.
 - A `_bulk`-compatible shipper that sends `create` actions to log data streams, such as standalone {{product.elastic-agent}}, {{product.logstash}}, or another shipper with an {{es}} output.
 - An API key with the `event:write` privilege for the `apm` application. Refer to [Authentication](authentication-delivery-and-failure-handling.md#authentication) for the required key format and generation steps.
 - Any {{es}} index templates and {{kib}} assets your shipper relies on, installed beforehand. The endpoint doesn't install them for you. Refer to [Limitations](#limitations).

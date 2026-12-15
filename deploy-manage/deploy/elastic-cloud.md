@@ -11,9 +11,11 @@ products:
 
 # {{ecloud}} [intro]
 
-{{ecloud}} allows you to centrally manage [hosted deployments](elastic-cloud/cloud-hosted.md) of the {{stack}} and [serverless projects](elastic-cloud/serverless.md) for your Observability, Security, and Search use cases. 
+{{ecloud}} is Elastic's managed cloud service at [cloud.elastic.co](https://cloud.elastic.co/registration).
 
-These hosted deployments and serverless projects are hosted on {{ecloud}}, through the cloud provider and regions of your choice, and are tied to your organization account.
+From {{ecloud}}, you can create [{{ech}} deployments](elastic-cloud/cloud-hosted.md) and [{{serverless-full}} projects](elastic-cloud/serverless.md) for your Observability, Security, and Search use cases. Elastic hosts and manages them for you on the cloud provider and region of your choice. You can also connect clusters that you run yourself to services that Elastic runs on {{ecloud}}, such as AutoOps, through [Cloud Connect](/deploy-manage/cloud-connect.md).
+
+{{ecloud}} groups resources by [organization](/deploy-manage/cloud-organization.md). Your deployments, projects, and connected services belong to your organization. From the {{ecloud}} console, you can control users, authentication, and billing centrally for the entire organization. Organization-level settings, such as roles, can affect what happens inside each deployment or project.
 
 You can check the operational status of {{ecloud}} at any time from [status.elastic.co](https://status.elastic.co/). If you are on a FedRAMP High deployment, use the [FedRAMP High status page](https://ela.st/fedramphighstatus) instead. You must log in to view this page.
 
@@ -27,18 +29,22 @@ For more details on the available sign up options and trial information, go to [
 
 Some of the unique benefits of {{ecloud}} include:
 
+**For your deployments and projects:**
+
 - Regular updates and improvements automatically deployed or made available.
 - Built-in security, including encryption at rest.
-- Central management of billing and licensing.
 - Built-in tools for monitoring and scaling your {{ecloud}} resources.
+
+**For your organization:**
+
+- Central management of billing and licensing.
 - Central management of users, roles, and authentication, including integration with SSO providers.
 
 For more information, refer to [](/deploy-manage/cloud-organization.md).
 
 ## Compare {{ech}} and {{serverless-short}} [general-what-is-serverless-elastic-differences-between-serverless-projects-and-hosted-deployments-on-ecloud]
 
-You can have multiple hosted deployments and serverless projects in the same {{ecloud}} organization, and each deployment type has its own specificities.
-
+You can have multiple {{ech}} deployments and {{serverless-full}} projects in the same {{ecloud}} organization. The two deployment types differ in the following ways:
 
 | Option | Serverless | Hosted |
 | --- | --- | --- |
@@ -52,6 +58,8 @@ You can have multiple hosted deployments and serverless projects in the same {{e
 | **API support** | Subset of [APIs](https://www.elastic.co/docs/api). | All Elastic APIs. |
 | **Backups** | Projects automatically backed up by Elastic. | Your responsibility with Snapshot & Restore. |
 | **Data retention** | Editable on data streams. | Index Lifecycle Management. |
+
+For more information about the differences between {{ech}} and {{serverless-short}}, refer to [](elastic-cloud/differences-from-other-elasticsearch-offerings.md).
 
 ## APIs
 
