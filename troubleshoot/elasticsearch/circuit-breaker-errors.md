@@ -71,7 +71,7 @@ A parent circuit breaker error message contains the following fields:
 
 With `indices.breaker.total.use_real_memory` set to `true`, `would be` equals `real usage` plus `new bytes reserved`. In the earlier example, `120182112 + 3666526 = 123848638`.
 
-If `indices.breaker.total.use_real_memory` is `false`, the parent circuit breaker only adds up the memory tracked by child circuit breakers. In that case, the message has no `real usage` or `new bytes reserved` fields, as in the log example, and `would be` is based on the `usages` values.
+If `indices.breaker.total.use_real_memory` is `false`, the parent circuit breaker only adds up the memory tracked by child circuit breakers. In that case, the message has no `real usage` or `new bytes reserved` fields, and `would be` is based on the `usages` values.
 
 ::::{note}
 On nodes that use the G1 garbage collector, {{es}} tries to free memory before it rejects an operation. The message reports the heap usage measured before that attempt, so heap usage that you check after an error can be lower than the reported `real usage`.
@@ -126,7 +126,7 @@ GET _nodes/stats/breaker
 
 #### Compare monitored memory usage with the parent circuit breaker limit [compare-memory-usage-with-parent-limit]
 
-With `indices.breaker.total.use_real_memory` set to `true` , the parent circuit breaker compares the total JVM heap usage measured at the time of the check, plus the newly reserved bytes, with `indices.breaker.total.limit`. This limit defaults to 95% of the maximum JVM heap. For other configurations, refer to [Parent circuit breaker settings](elasticsearch://reference/elasticsearch/configuration-reference/circuit-breaker-settings.md#parent-circuit-breaker).
+With `indices.breaker.total.use_real_memory` set to `true` (the default), the parent circuit breaker compares the total JVM heap usage measured at the time of the check, plus the newly reserved bytes, with `indices.breaker.total.limit`. This limit defaults to 95% of the maximum JVM heap. For other configurations, refer to [Parent circuit breaker settings](elasticsearch://reference/elasticsearch/configuration-reference/circuit-breaker-settings.md#parent-circuit-breaker).
 
 A parent circuit breaker error doesn't require the memory usage that you see in monitoring to be 95% or higher:
 
@@ -148,7 +148,7 @@ Customized circuit breaker limits can cause {{es}} to reject requests at lower m
 
 3. Review the circuit breaker settings in the node configuration, for example in `elasticsearch.yml`. On {{ech}}, check the [user settings](/deploy-manage/deploy/elastic-cloud/edit-stack-settings.md) of your deployment.
 
-If a limit was lowered unintentionally, you can clear persistent and transient overrides by setting them to `null` with the [cluster update settings API]({{es-apis}}operation/operation-cluster-put-settings). {{es}} then uses the value from the node configuration, and otherwise the default value. This doesn't apply to `indices.breaker.total.use_real_memory`, which is a [static setting](/deploy-manage/stack-settings.md#static-cluster-setting) that you can only change in the node configuration.
+If a limit was lowered unintentionally, you can clear persistent and transient overrides by setting them to `null` with the [cluster update settings API]({{es-apis}}operation/operation-cluster-put-settings). {{es}} then uses the value from the node configuration, and otherwise the default value.
 
 Don't raise or reset a limit only because the monitored memory usage looks low. First find out why the limit was customized.
 
