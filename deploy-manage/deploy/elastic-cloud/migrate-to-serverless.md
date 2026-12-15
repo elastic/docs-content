@@ -20,8 +20,8 @@ Moving an entire environment can be complex. With a representative subset of you
 
 The migration process includes these phases:
 
-1. **[Assess your existing environment](migrate-to-serverless-assess.md):** Review your use cases to identify a candidate project type. Inventory the resources your environment depends on. Check what the destination supports and what you need to adapt.
-2. **[Create the destination project](migrate-to-serverless-create-project.md):** Confirm the project type and feature tier, then set up connectivity and access.
+1. **[Assess your existing environment](migrate-to-serverless-assess.md):** Identify your use cases and inventory the resources your environment depends on. Check what {{serverless-short}} supports and what you need to adapt.
+2. **[Create the destination project](migrate-to-serverless-create-project.md):** Choose a project type and region, then create the project and set up connectivity and access.
 3. **[Prepare and test the destination](migrate-to-serverless-prepare.md):** Migrate or recreate the assets you need, [transfer data](migrate-to-serverless-transfer-data.md), and [validate your workflows end to end](migrate-to-serverless-test-and-validate.md). Refine the project and retest as needed.
 4. **[Switch production traffic to {{serverless-short}}](migrate-to-serverless-production.md):** Complete the final data and configuration transfer, point your applications and ingestion tools to {{serverless-short}}, and validate your production workflows before retiring the source. The proposed approach pauses source writes and configuration changes during the final transfer. If that pause doesn't fit your workload, review the [alternative migration approaches](migrate-to-serverless-production.md#migrate-to-serverless-alternatives).
 

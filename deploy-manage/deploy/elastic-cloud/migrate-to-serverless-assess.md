@@ -16,7 +16,7 @@ Previous: [Migration overview](migrate-to-serverless.md) · Next: [2. Create pro
 
 * * *
 
-Review how people and applications use Elastic in your existing environment and which resources and dependencies support those use cases. Use this assessment to identify a candidate {{serverless-short}} project type, determine what you can transfer and what you need to recreate or adapt, and identify anything that could block the migration.
+Review how people and applications use Elastic in your existing environment and which resources and dependencies support those use cases. Use this assessment to determine what you can transfer, what you need to recreate or adapt, and what could block the migration to {{serverless-short}}.
 
 ## Before you begin [migrate-to-serverless-assess-before-you-begin]
 
@@ -30,9 +30,9 @@ For example, you can get broad access by [creating a custom role](/deploy-manage
 
 The `superuser` role is an optional alternative. If you use a narrower role, confirm that it covers the inventory and export operations for those assets.
 
-## Identify your use cases and candidate project type [migrate-to-serverless-use-cases]
+## Identify your use cases [migrate-to-serverless-use-cases]
 
-Identify the main use cases you need to support, such as general search and analytics, vector search or AI retrieval, {{observability}}, and {{elastic-sec}}. Use the [project type comparison](serverless.md#get-started) to identify a candidate project type based on those use cases.
+Identify the main use cases you need to support, such as general search and analytics, vector search or AI retrieval, {{observability}}, and {{elastic-sec}}.
 
 Classify each workload by its primary purpose, not by an individual feature or asset type. Embeddings, {{ml}}, {{fleet}}, {{agent}}, integrations, and alerting can support several use cases and do not determine the destination on their own.
 
@@ -180,7 +180,7 @@ For guidance on updating client connections, refer to [Prepare client applicatio
 
 ## Check compatibility [migrate-to-serverless-compatibility]
 
-Use your inventory to decide whether {{serverless-short}} can meet your environment's requirements. If you decide to migrate, choose a destination project type.
+Use your inventory to decide whether {{serverless-short}} can meet your environment's requirements.
 
 ### Review capabilities and alternatives
 
@@ -189,6 +189,7 @@ Use the {{serverless-short}} column in [Compare features](differences-from-other
 - Compare the number of indices and volume of data you plan to migrate with the [index sizing guidance and project limits](differences-from-other-elasticsearch-offerings.md#elasticsearch-differences-serverless-index-size).
 - Check the [available {{es}} APIs](differences-from-other-elasticsearch-offerings.md#elasticsearch-differences-serverless-apis-availability) for operations your clients and automation rely on. For specific operations, refer to the [{{es-serverless}} API reference]({{es-serverless-apis}}) or the [{{kib}} {{serverless-short}} API reference]({{kib-serverless-apis}}).
 - Review the [available {{es}} settings](differences-from-other-elasticsearch-offerings.md#elasticsearch-differences-serverless-settings-availability). To check a specific index setting, use the [list of supported index settings](elasticsearch://reference/elasticsearch/index-settings/serverless.md).
+- If a workload relies on a model deployed on {{ml}} nodes, check which {{serverless-short}} project types can host it. For search workloads, refer to the [comparison of {{es}} and {{es}} {{vectordb}}](/solutions/vector-database.md#when-to-use-this-project-type).
 
 Review the resources you flagged in your inventory, along with any other limitations you find. For documented alternatives, refer to [Prepare the destination](migrate-to-serverless-prepare.md). In your inventory's Migration notes, record whether you can use an alternative or leave out the capability. If an alternative needs testing, record what you need to verify.
 
@@ -209,16 +210,6 @@ For example, the following requirements can block a migration.
 % When viable, recommend upgrading the source deployment to the latest 9.x release for the best compatibility with the API-based export and import procedures in this guide.
 % For migrations from Elastic Stack 8.x, call out features that are unavailable in Serverless and link to migration guidance where it exists. For example, see [Migrating to 9.x from Enterprise Search 8.x](https://www.elastic.co/guide/en/enterprise-search/current/upgrading-to-9-x.html) for App Search and Workplace Search.
 
-### Confirm the destination project type
-
-Use the [project type comparison](serverless.md#get-started) to confirm that the candidate project type supports the workloads you plan to migrate and any alternatives you've identified. Record the project type you select in your inventory.
-
-If a workload relies on a model deployed on {{ml}} nodes, check whether the candidate project type can host that model. For search workloads, refer to the [comparison of {{es}} and {{es}} {{vectordb}}](/solutions/vector-database.md#when-to-use-this-project-type) when choosing where to run custom models.
-
-:::{note}
-Some source deployments combine use cases that a single destination project cannot support. In that case, evaluate separate destination projects and decide which workloads and assets to migrate to each one. Apply the rest of this guide separately to each destination project.
-:::
-
 ## Next step
 
-Once you confirm that the migration is viable and select a project type, continue to [Create the destination project](migrate-to-serverless-create-project.md).
+If you decide to migrate, continue to [Create the destination project](migrate-to-serverless-create-project.md).

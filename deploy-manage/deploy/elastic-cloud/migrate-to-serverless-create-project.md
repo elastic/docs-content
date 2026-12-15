@@ -1,6 +1,6 @@
 ---
 navigation_title: Create the destination project
-description: Choose a region for your Serverless migration, create the destination project, and configure access and initial search capacity.
+description: Choose a project type and region for your Serverless migration, then create the project and configure access and initial search capacity.
 applies_to:
   serverless: ga
 products:
@@ -20,22 +20,51 @@ Create the {{serverless-short}} project that receives your migrated data and con
 
 ## Before you begin [migrate-to-serverless-create-before-you-begin]
 
-Before you create the destination project, review the following requirements and decisions.
+Make sure your {{ecloud}} account has permission to create {{serverless-short}} projects.
 
-- Make sure your {{ecloud}} account has permission to create {{serverless-short}} projects.
-- Confirm the project type you selected during assessment. For {{observability}} and {{elastic-sec}} projects, select an [{{observability}} feature tier](/solutions/observability/observability-serverless-feature-tiers.md) or a [Security feature tier](/solutions/security/security-serverless-feature-tiers.md) that supports the features you need.
-- Choose a cloud provider and [region](regions.md) that meets your data residency requirements and keeps the project close to your applications and ingestion tools. The region is fixed when you create the project.
-- If you require [private connectivity](/deploy-manage/security/private-connectivity.md), confirm that the provider, region, and feature tier support the connection you need.
+## Choose a project type
+
+{{serverless-short}} projects are designed for specific use cases. The project type determines which features are available and how you work with them in {{kib}}. Use the [project type comparison](serverless.md#get-started) to find a fit for the use cases you plan to migrate. To check a specific capability from your assessment, refer to the table for that project type in [Compare features](differences-from-other-elasticsearch-offerings.md#elasticsearch-differences-serverless-infrastructure-management).
+
+For {{observability}} and {{elastic-sec}} projects, select an [{{observability}} feature tier](/solutions/observability/observability-serverless-feature-tiers.md) or a [Security feature tier](/solutions/security/security-serverless-feature-tiers.md) that supports the features you need.
+
+:::{note}
+If a single project can't support all the use cases you plan to migrate, consider separate projects. Decide which workloads and assets to migrate to each project, then follow the rest of this guide for each one.
+:::
 
 ## Create the project and configure access
 
-1. [Create the destination project](create-serverless-project.md) of the selected type in {{ecloud}}. Then [find the project's connection details](find-connection-details-serverless.md), including the {{es}} and {{kib}} endpoints.
-2. If you attach a [network security policy](/deploy-manage/security/network-security.md) to the destination, allow access from the environment where you run the migration. {{serverless-short}} projects accept public traffic by default, but after you attach a policy, traffic that does not match it is denied.
-3. While signed in with the [Admin role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) on the destination project, create a temporary [{{serverless-short}} project API key](/deploy-manage/api-keys/serverless-project-api-keys.md) to migrate data and configuration. Do not restrict its security privileges so it can access the {{es}} and {{kib}} resources required by the migration procedures in this guide. Store it securely.
+::::::{stepper}
+
+:::::{step} Choose a cloud provider and region
+
+Choose a cloud provider and [region](regions.md) that meet your data residency requirements and keep the project close to your applications and ingestion tools. The region is fixed when you create the project. If you require [private connectivity](/deploy-manage/security/private-connectivity.md), confirm that the provider, region, and feature tier support the connection you need.
+
+:::::
+
+:::::{step} Create the destination project
+
+[Create the destination project](create-serverless-project.md) of the selected type in {{ecloud}}. Then [find the project's connection details](find-connection-details-serverless.md), including the {{es}} and {{kib}} endpoints.
+
+:::::
+
+:::::{step} Configure network access, if needed
+
+If you attach a [network security policy](/deploy-manage/security/network-security.md) to the destination, allow access from the environment where you run the migration. {{serverless-short}} projects accept public traffic by default, but after you attach a policy, traffic that does not match it is denied.
+
+:::::
+
+:::::{step} Create a temporary migration API key
+
+While signed in with the [Admin role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) on the destination project, create a temporary [{{serverless-short}} project API key](/deploy-manage/api-keys/serverless-project-api-keys.md) to migrate data and configuration. Do not restrict its security privileges so it can access the {{es}} and {{kib}} resources required by the migration procedures in this guide. Store it securely.
 
 :::{note}
 If you migrate [{{elastic-sec}} detection rules](migrate-to-serverless-prepare.md#migrate-to-serverless-security-rules) or [Elastic {{observability}} rules](migrate-to-serverless-prepare.md#migrate-to-serverless-observability-rules), plan the roles and credentials the rules need to run in the new project. Prepare that access before importing or enabling rules, as described in each procedure.
 :::
+
+:::::
+
+::::::
 
 ## Search capacity and performance [migrate-to-serverless-initial-capacity]
 
