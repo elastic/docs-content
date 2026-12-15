@@ -96,7 +96,7 @@ When an action policy invokes a workflow, the workflow gets one notification in 
 | `groupKey` | Object that identifies the notification group. Its content depends on the **Notify per** setting. |
 | `alerts` | List of the alerts in the notification. For the fields of each alert, refer to the following table. |
 | `rules` | Object keyed by rule ID, with the `name` of each rule whose alerts are in the notification. For example, `{{ inputs.payload.rules[alert.rule_id].name }}` gives the name of an alert's rule. |
-| `rules.<rule_id>.grouping_fields` {applies_to}`serverless: observability: ga` {applies_to}`stack: ga 9.7+` | Fields the rule groups its alerts by. Empty when the rule has no grouping. A dotted name such as `host.name` is nested in the alert's `data`, as `data.host.name`. |
+| `rules.<rule_id>.grouping_fields` {applies_to}`serverless: { observability: ga }` {applies_to}`stack: ga 9.7+` | Fields the rule groups its alerts by. Empty when the rule has no grouping. A dotted name such as `host.name` is nested in the alert's `data`, as `data.host.name`. |
 
 Each item in `alerts` has these fields:
 
