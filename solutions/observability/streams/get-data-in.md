@@ -158,7 +158,13 @@ POST /logs.otel/_bulk
 
 After configuring your data source, confirm data is appearing in Discover.
 
-For wired streams, you first need to make the index pattern available:
+In Discover's {{esql}} mode, query the endpoint that you sent data to, together with its child streams, to list the documents that arrived. You don't need to create a {{data-source}} or change a {{kib}} setting first. Enter the following query. Replace `logs.otel` with the endpoint that you selected earlier, such as `logs.ecs` or, in {{stack}} 9.2 and 9.3, `logs`:
+
+```esql
+FROM logs.otel,logs.otel.*
+```
+
+In Discover's classic mode, you first need to make the wired streams index pattern available:
 
 1. Manually [create a {{data-source}}](../../../explore-analyze/find-and-organize/data-views/create-data-view.md) for the wired streams index pattern (`logs,logs.*`).
 1. Add the wired streams index pattern (`logs,logs.*`) to the `observability:logSources` {{kib}} advanced setting, which you can open from the navigation menu or by using the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
