@@ -7,6 +7,7 @@ applies_to:
   stack: ga 9.0-9.3, deprecated 9.4+
   serverless:
     observability: deprecated
+    security: unavailable
 products:
   - id: observability
 ---
@@ -14,7 +15,7 @@ products:
 # {{obs-ai-assistant}} [obs-ai-assistant]
 
 :::{warning}
-:applies_to: {"stack": "deprecated 9.4+", "serverless": "deprecated"}
+:applies_to: {"stack": "deprecated 9.4+", "serverless": { "observability": "deprecated" }}
 The {{obs-ai-assistant}} is deprecated. Use [{{agent-builder}}](/solutions/observability/ai/agent-builder-observability.md) instead. To switch, refer to [](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md).
 :::
 
@@ -58,7 +59,8 @@ To set up or use AI assistant, you need the following:
 
 ```{applies_to}
 stack: ga 9.2
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 The [**GenAI settings**](/explore-analyze/ai-features/manage-access-to-ai-assistant.md) page allows you to:
@@ -117,7 +119,8 @@ While the {{obs-ai-assistant}} is compatible with many different models, refer t
 
 ### Connect to a custom local LLM
 ```{applies_to}
-serverless: ga
+serverless:
+  observability: ga
 stack: ga 9.2
 ```
 
@@ -311,7 +314,8 @@ When the {{obs-ai-assistant}} performs searches in the cluster, the queries are 
 
 ```{applies_to}
 stack: preview
-serverless: preview
+serverless:
+  observability: preview
 ```
 
 The AI Assistant uses functions to include relevant context in the chat conversation through text, data, and visual components. Both you and the AI Assistant can suggest functions. You can also edit the AI Assistant’s function suggestions and inspect function responses.
@@ -520,7 +524,8 @@ For air-gapped environments or environments where outbound traffic must go throu
 
 ## Anonymize AI Assistant data [obs-ai-anonymization]
 ```{applies_to}
-serverless: preview
+serverless:
+  observability: preview
 stack: preview 9.1
 ```
 
@@ -529,7 +534,7 @@ Enabled rules substitute deterministic tokens (for example `EMAIL_ee4587…`) so
 
 How you configure anonymization depends on your deployment type and version:
 
-- {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` Use the [**Anonymization** page](/explore-analyze/ai-features/anonymize-ai-requests.md). Masking is off by default.
+- {applies_to}`stack: preview 9.6+` {applies_to}`serverless: { observability: preview }` Use the [**Anonymization** page](/explore-analyze/ai-features/anonymize-ai-requests.md). Masking is off by default.
 - {applies_to}`stack: preview 9.1-9.5` Use the rules described in the following sections. All rules are turned off by default, so data is forwarded unchanged until you turn one on.
 
 ### How it works [obs-ai-anonymization-how]
@@ -627,7 +632,7 @@ Anonymization has the following limitations:
 * **Performance (NER)**: Running an NER model can add latency depending on the request. To improve performance of the model, consider scaling up your ML nodes by adjusting deployment parameters: increase `number_of_allocations` for better throughput and `threads_per_allocation` for faster individual requests. For details, refer to [start trained model deployment API]({{es-apis}}operation/operation-ml-start-trained-model-deployment).
 * **Structured JSON**: The NER model we validated (`elastic/distilbert-base-uncased-finetuned-conll03-english`) is trained on natural English text and often misses entities inside JSON or other structured data. If thorough masking is required, prefer regex rules and craft them to account for JSON syntax.
 * **False negatives / positives**: No model or pattern is perfect. Model accuracy may vary depending on model and input.
-* **JSON malformation risk** {applies_to}`{stack: "removed 9.1.3", serverless: "removed"}`: Both NER inference and regex rules can potentially create malformed JSON when anonymizing JSON data such as function responses. This can occur by replacing text across character boundaries, which may break JSON structure causing the whole request to fail. If this occurs, you may need to adjust your regex pattern or disable the NER rule.
+* **JSON malformation risk** {applies_to}`{stack: "removed 9.1.3", serverless: { observability: "removed" }}`: Both NER inference and regex rules can potentially create malformed JSON when anonymizing JSON data such as function responses. This can occur by replacing text across character boundaries, which may break JSON structure causing the whole request to fail. If this occurs, you may need to adjust your regex pattern or disable the NER rule.
 
 
 ## Known issues [obs-ai-known-issues]

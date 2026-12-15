@@ -2,7 +2,8 @@
 navigation_title: AI for Observability
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
 ---
