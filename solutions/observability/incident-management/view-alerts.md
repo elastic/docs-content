@@ -5,7 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-view-alerts.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: "observability"
   - id: "serverless-observability"
@@ -69,7 +70,8 @@ To view the alert in the app that triggered it:
 ### Start an AI investigation [observability-alert-ai-investigation]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 Use {{agent-builder}} to investigate an alert and ask follow-up questions about the affected services. Before you start, refer to [Investigate an alert or the service map](/solutions/observability/ai/agent-builder-observability.md#observability-agent-investigation-requirements) for requirements.
@@ -83,7 +85,8 @@ Use {{agent-builder}} to investigate an alert and ask follow-up questions about 
 ### Alert detail actions [observability-alert-detail-actions]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 From the **Actions** menu {icon}`boxes_vertical` in the alert detail page header, you can:
@@ -98,7 +101,8 @@ Available actions depend on the rule type and your permissions. Case actions req
 
 ```{applies_to}
 stack: ga 9.5+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 Alert detail pages for {{product.apm}} rules include additional context to help you diagnose problems quickly:
@@ -116,7 +120,7 @@ For **{{product.apm}} anomaly** alerts specifically, the alert detail page also 
 :screenshot:
 :::
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` For **low transaction count** anomaly alerts, **Throughput** is the primary chart and displays the anomaly badge. **Latency** and **Failed transaction rate** are secondary charts.
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: { observability: ga }` For **low transaction count** anomaly alerts, **Throughput** is the primary chart and displays the anomaly badge. **Latency** and **Failed transaction rate** are secondary charts.
 
 ## Review related alerts [observability-view-alerts-find-related-alerts]
 ```{applies_to}
@@ -175,7 +179,8 @@ To filter for acknowledged alerts in the Alerts table, enter `kibana.alert.workf
 
 ```{applies_to}
 stack: ga 9.5+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 Snooze an active alert to stop that alert's actions, like email or Slack notifications, from running. Actions resume when you unsnooze it, the snooze expires, or an unsnooze condition is met. For snooze options, unsnooze conditions, and how to snooze or unsnooze an alert, refer to [Snooze alerts](/explore-analyze/alerting/alerts/view-alerts.md#snooze-alerts).
@@ -183,7 +188,7 @@ Snooze an active alert to stop that alert's actions, like email or Slack notific
 To affect the behavior of the rule rather than individual alerts, refer to [Snooze and disable rules](create-manage-rules.md#observability-create-manage-rules-snooze-and-disable-rules) instead.
 
 ::::{note}
-:applies_to: {"stack": "ga 9.5+", "serverless": "ga"}
+:applies_to: {"stack": "ga 9.5+", "serverless": { "observability": "ga" }}
 
 **Snooze** replaces the **Mute** action in {{stack}} 9.5+ and {{serverless-short}}. If you previously muted an alert, either in an earlier {{stack}} version or before {{serverless-short}} added per-alert snooze, it now appears as snoozed indefinitely in the UI. Select **Unsnooze** to resume alert actions.
 ::::

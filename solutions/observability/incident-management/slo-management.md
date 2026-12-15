@@ -2,7 +2,8 @@
 navigation_title: View and manage SLOs
 applies_to:
   stack: ga 9.1
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -22,7 +23,7 @@ To open the **SLO Management** page:
 1. Navigate to the **SLOs** page in the main menu, or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 1. Select **Manage SLOs**.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The page has an **SLO Definitions** tab, which lists your SLOs, and an **SLO Templates** tab, which lists the [templates](#slo-templates-tab) you can create SLOs from.
+{applies_to}`stack: ga 9.4+` {applies_to}`serverless: { observability: ga }` The page has an **SLO Definitions** tab, which lists your SLOs, and an **SLO Templates** tab, which lists the [templates](#slo-templates-tab) you can create SLOs from.
 
 ## Permissions
 
@@ -110,7 +111,8 @@ To purge {{rollup}} data from a specific SLO:
 ## Browse SLO templates [slo-templates-tab]
 ```{applies_to}
 stack: ga 9.4+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 The **SLO Templates** tab on the **SLO Management** page lists the SLO templates available in your environment. SLO templates come bundled with some integrations and are available after you install the integration. If the tab is empty, refer to [Install integration assets](/reference/fleet/install-uninstall-integration-assets.md#install-integration-assets).

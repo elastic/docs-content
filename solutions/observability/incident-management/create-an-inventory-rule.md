@@ -5,7 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-create-inventory-threshold-alert-rule.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -39,7 +40,7 @@ When you select **Create inventory rule**, the parameters you configured on the 
 To create inventory rules, you need the following:
 
 - {applies_to}`stack: ga` The permission for the [Infrastructure application](/solutions/observability/infra-and-hosts/get-started-with-system-metrics.md#logs-metrics-prereqs).
-- {applies_to}`serverless: ga` The **Editor** role or higher for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+- {applies_to}`serverless: { observability: ga }` The **Editor** role or higher for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
 
 :::{include} /solutions/_snippets/api-key-rules.md
 :::
@@ -62,7 +63,8 @@ In the following example, Kubernetes Pods is the selected inventory type. The co
 ### Data collection schema [inventory-conditions-schema]
 ```{applies_to}
 stack: ga 9.2+
-serverless: ga
+serverless:
+  observability: ga
 ```
 
 Most inventory types respect the default data collection method, for example the [Elastic System Integration](integration-docs://reference/system/index.md). For some inventory types, however, you can use the **Schema** dropdown menu to explicitly target data collected using **OpenTelemetry** or the **Elastic System Integration**.
@@ -77,7 +79,7 @@ Most inventory types respect the default data collection method, for example the
 {applies_to}`stack: ga 9.6+` For the **{{k8s}} Pods** inventory type, the selected schema also determines the field the rule groups on: `k8s.pod.uid` for **OpenTelemetry**, or `kubernetes.pod.uid` for the **Elastic System Integration**.
 
 :::{note}
-:applies_to: {"stack": "ga 9.6+", "serverless": "ga"}
+:applies_to: {"stack": "ga 9.6+", "serverless": { "observability": "ga" }}
 If you saved a **{{k8s}} Pods** rule with the **OpenTelemetry** schema before 9.6, that rule was evaluated against {{k8s}} integration data despite the saved schema. From 9.6, it evaluates and groups on OpenTelemetry data instead. After you upgrade, check any such rules to confirm they still alert on the pods you expect.
 :::
 

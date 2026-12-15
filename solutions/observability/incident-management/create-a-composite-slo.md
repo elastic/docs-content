@@ -2,7 +2,8 @@
 navigation_title: Create a composite SLO
 applies_to:
   stack: preview 9.5+
-  serverless: preview
+  serverless:
+    observability: preview
 products:
   - id: observability
   - id: cloud-serverless
