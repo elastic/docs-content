@@ -38,20 +38,15 @@ In {{ech}} and {{ece}}, you add data tiers by adding capacity to your deployment
 
 4. From the navigation menu, select **Edit**.
 5. Click **+ Add capacity** for each data tier you want to enable.
-6. Save your changes (**Save** in {{ech}}, **Save changes** in {{ece}}), then confirm if prompted.
+6. Save your changes, then confirm if prompted.
 
 For more details, including how to add tiers when you create a deployment and how to remove them safely, refer to [Add or remove data tiers in {{ech}} or {{ece}}](/manage-data/lifecycle/data-tiers/manage-data-tiers-ech-ece.md).
 
 To scale up automatically as your storage needs grow, turn on [autoscaling](/deploy-manage/autoscaling/autoscaling-in-ece-and-ech.md). Refer to [Enable or disable autoscaling](/deploy-manage/autoscaling/autoscaling-in-ece-and-ech.md#ec-autoscaling-enable).
 ::::::
 
-::::::{applies-item} { self:, eck: }
-To assign a node to a data tier, add the respective [node role](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#node-roles) to the node’s configuration:
-
-* On self-managed deployments, set `node.roles` in the node’s [`elasticsearch.yml`](/deploy-manage/stack-settings.md) file. Changing an existing node’s roles requires a [rolling restart](../deploy-manage/maintenance/start-stop-services/full-cluster-restart-rolling-restart-procedures.md#restart-cluster-rolling).
-* On {{eck}}, set `node.roles` in the `config` field of each node set in your {{es}} manifest (`spec.nodeSets[].config`). Refer to [Node configuration](/deploy-manage/deploy/cloud-on-k8s/node-configuration.md).
-
-The following examples show the `node.roles` values for each tier. On {{eck}}, put the same values under a node set's `config`.
+::::::{applies-item} self:
+To assign a node to a data tier, add the respective [node role](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#node-roles) to the node’s [`elasticsearch.yml`](/deploy-manage/stack-settings.md) file. Changing an existing node’s roles requires a [rolling restart](../deploy-manage/maintenance/start-stop-services/full-cluster-restart-rolling-restart-procedures.md#restart-cluster-rolling).
 
 ```yaml
 # Content tier
@@ -82,7 +77,11 @@ Assign your nodes any other roles needed for your cluster. For example, a small 
 node.roles: [ master, ingest, ml, data_hot, transform ]
 ```
 
-On {{eck}}, a node set for the hot and content tiers looks like this:
+For more details, including how to remove a tier safely, refer to [Configure data tiers for self-managed and {{eck}} deployments](/manage-data/lifecycle/data-tiers/manage-data-tiers-self-managed-eck.md).
+::::::
+
+::::::{applies-item} eck:
+To assign a node set to a data tier, set the respective [node role](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#node-roles) in the `config` field of the node set in your {{es}} manifest (`spec.nodeSets[].config`). For example, a node set for the hot and content tiers looks like this:
 
 ```yaml
 spec:
@@ -93,9 +92,11 @@ spec:
       node.roles: [ data_hot, data_content, ingest ]
 ```
 
-On {{eck}}, your {{es}} manifest also needs at least one node set that has the `master` role. A node set that doesn't set `node.roles` has all roles, including `master`.
+Use the same `node.roles` values as for self-managed deployments: `data_content`, `data_hot`, `data_warm`, `data_cold`, and `data_frozen`. We recommend you use dedicated nodes in the frozen tier.
 
-For more details, including how to remove a tier safely, refer to [Configure data tiers for self-managed and {{eck}} deployments](/manage-data/lifecycle/data-tiers/manage-data-tiers-self-managed-eck.md).
+Your {{es}} manifest also needs at least one node set that has the `master` role. A node set that doesn't set `node.roles` has all roles, including `master`.
+
+For more details, refer to [Node configuration](/deploy-manage/deploy/cloud-on-k8s/node-configuration.md) and [Configure data tiers for self-managed and {{eck}} deployments](/manage-data/lifecycle/data-tiers/manage-data-tiers-self-managed-eck.md).
 ::::::
 
 :::::::
@@ -148,9 +149,7 @@ Use any of the following repository types with searchable snapshots:
 * [Shared filesystems](../deploy-manage/tools/snapshot-and-restore/shared-file-system-repository.md) such as Network File System (NFS)
 * [Read-only HTTP and HTTPS repositories](../deploy-manage/tools/snapshot-and-restore/read-only-url-repository.md)
 
-You can also use alternative implementations of these repository types, for instance [MinIO](../deploy-manage/tools/snapshot-and-restore/s3-repository.md#repository-s3-client), as long as they are fully compatible.
-
-To check that your repository works with searchable snapshots, use the [Repository analysis]({{es-apis}}operation/operation-snapshot-repository-analyze) API.
+You can also use [alternative implementations of these repository types](/deploy-manage/tools/snapshot-and-restore/self-managed.md#self-managed-repo-types), as long as they are fully compatible. Use the [Repository analysis]({{es-apis}}operation/operation-snapshot-repository-analyze) API to analyze your repository’s suitability for use with searchable snapshots.
 ::::::
 
 :::::::
