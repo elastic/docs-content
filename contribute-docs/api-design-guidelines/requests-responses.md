@@ -81,6 +81,14 @@ This section is a placeholder. The table lists `200 OK` for a delete. Kibana gui
 Proposed rule: follow [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.5). Return `200 OK` when the response describes the result, `202 Accepted` when the work is not finished, and `204 No Content` when there is nothing to return. This rule is proposed and is not approved yet.
 :::
 
+### PATCH semantics
+
+:::{note}
+This section is a placeholder. Elasticsearch has no PATCH convention and uses update endpoints instead. Kibana guidelines say that a PATCH expects a partial resource but do not define how the server merges it. The merge rules for a partial update are not the same across products.
+
+Proposed rule: use JSON Merge Patch ([RFC 7396](https://www.rfc-editor.org/rfc/rfc7396)) with the media type `application/merge-patch+json`. A `null` removes a field, and an array replaces the existing array. The response is the updated object. This rule is proposed and is not approved yet.
+:::
+
 ### Blocking Remote Procedure Call (Blocking RPC)
 
 Blocking RPC is a style which treats the endpoint as a foreground data processor. Inputs are provided and processed and outputs are returned directly in the HTTP response. While the response can begin streaming back to the client before processing has been completed it is expected that completion have occurred by the time the response has been fully transmitted.
@@ -113,6 +121,30 @@ List every success status code that an endpoint returns in the OpenAPI document.
 This section is a placeholder. Elasticsearch endpoints use `from` and `size`, with `search_after` and a point in time for deep paging. Kibana endpoints use `page` and `per_page`, and cursor-based paging for collections of 10,000 items or more. 
 
 Proposed rule: new list endpoints use cursor paging with an opaque token. The request uses `size` and `page_token`, and the response returns `next_page_token`. Offset paging with `from` and `size` is for small, bounded collections only. This rule is proposed and is not approved yet.
+:::
+
+## Concurrency control
+
+:::{note}
+This section is a placeholder. Elasticsearch uses sequence numbers (`if_seq_no`) and a `version` parameter. Elastic Cloud APIs use a `version` query parameter. The Serverless API uses `ETag` and `If-Match`.
+
+Proposed rule: use `ETag` and `If-Match`, and return `412 Precondition Failed` when the tag does not match ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1)). An existing API keeps its mechanism until its next major version. This rule is proposed and is not approved yet.
+:::
+
+## Idempotent creates
+
+:::{note}
+This section is a placeholder. The Elastic Cloud API accepts an optional `request_id` token when it creates a deployment. Other APIs have no equivalent, and the `Idempotency-Key` header is still an IETF draft.
+
+Proposed rule: a POST that creates a resource accepts an optional `request_id` token. Two requests with the same token create one resource. Revisit the `Idempotency-Key` header when it becomes an RFC. This rule is proposed and is not approved yet.
+:::
+
+## Dry runs
+
+:::{note}
+This section is a placeholder. Elastic Cloud APIs accept a `validate_only` query parameter on some create and update operations. Other products have no equivalent.
+
+Proposed rule: create and update operations that provision resources accept `validate_only`. The server checks the request and returns the result without making a change. This rule is proposed and is not approved yet.
 :::
 
 ## Avoid defining the same request parameter in path, query string, and body

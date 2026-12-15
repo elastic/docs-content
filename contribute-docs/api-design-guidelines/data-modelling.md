@@ -281,3 +281,11 @@ This section is a placeholder. Kibana guidelines require an upper bound on every
 
 Proposed rule: new request schemas declare `maxLength` for strings and `maxItems` for arrays. A field without a bound needs a written reason. This rule is proposed and is not approved yet.
 :::
+
+## Secret and sensitive fields
+
+:::{note}
+This section is a placeholder. Kibana guidelines tell designers not to expose sensitive information in a response or a log, but they do not say how to mark or redact such fields.
+
+Proposed rule: mark secret fields with `format: password` in the OpenAPI document. Do not return a secret to a caller without elevated permission, and redact secrets in every log. This rule is proposed and is not approved yet.
+:::
