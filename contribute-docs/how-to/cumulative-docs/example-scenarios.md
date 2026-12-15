@@ -285,7 +285,15 @@ The Cloud Connect service adds functionality to your cluster.
 
 #### Example: An overview page that disambiguates a feature [primary-dimension-disambiguation]
 
-An overview page that disambiguates a feature describes the feature and its equivalents in other contexts, and routes readers to the page for their context. For example, the [API keys](https://www.elastic.co/docs/deploy-manage/api-keys) page points readers to the type of API key that applies to them. Tag the keys for each context that the page points to:
+An overview page that disambiguates a feature describes the feature and its equivalents in other contexts, and routes readers to the page for their context. For example, the [API keys](https://www.elastic.co/docs/deploy-manage/api-keys) page points readers to the type of API key that applies to them. Tag the keys for each context that the page points to. In this example, you manage and use each type of API key in a different context, so each context needs its own `applies_to` key:
+
+* `cloud`: {{ecloud}} API keys, which you manage in your {{ecloud}} organization and use with the {{ecloud}} APIs.
+* `stack`: {{es}} API keys, which you manage and use in a stack-versioned deployment.
+* `serverless`: {{serverless-short}} project API keys, which you manage and use in a {{serverless-short}} project.
+* `ece`: {{ece}} API keys, which you manage and use on the ECE platform.
+
+:::{tip}
+The `cloud` key doesn't replace `ech` or `serverless`. The `cloud` key describes the organization level, while `serverless` is present to describe a different key specific to that deployment type.
 
 ```markdown
 ---
@@ -294,7 +302,6 @@ applies_to:
   stack: ga
   serverless: ga
   deployment:
-    ech: ga
     ece: ga
 ---
 
@@ -304,6 +311,8 @@ Different types of API keys are available, depending on what you need to access.
 
 * [Elastic Cloud API keys](...)
 * [Elasticsearch API keys](...)
+* [Serverless project API keys](...)
+* [Elastic Cloud Enterprise API keys](...)
 ...
 ```
 
