@@ -325,7 +325,6 @@ Each document type uses a different extraction method by default:
 - PDFs: Converts the PDF's text layer to Markdown. Scanned PDFs have no text layer, so use OCR to extract their content. Refer to [](#document-extraction-parameters).
 - Images: Extracts text with optical character recognition (OCR).
 - Web pages: Converts the page content to Markdown.
-- `robots.txt`: Jina Reader always follows the `robots.txt` file of the website it fetches. Refer to [](#document-extraction-robots-txt).
 
 #### Change how documents are extracted [document-extraction-parameters]
 
@@ -387,12 +386,6 @@ PUT _inference/document_extraction/my-jina-reader
 1. The `elastic` service runs the endpoint on EIS.
 2. The Jina Reader model.
 3. Every request to this endpoint uses the `pdf+` preset, unless the request sets its own `preset`.
-
-#### Websites that block extraction with `robots.txt` [document-extraction-robots-txt]
-
-When you send a document by URL, Jina Reader checks the website's `robots.txt` file before it fetches the document. If the file disallows access, Jina Reader doesn't fetch the document and the request fails with a `409` status and a `ResourcePolicyDenyError` message that names the blocked URL. This applies to web pages and to PDFs and other files sent by URL.
-
-EIS always sets this behavior. You can't turn it off, and a request that sets the `robotsTxt` option in `task_settings.parameters` returns an error.
 
 #### Index the extracted content [document-extraction-index]
 
