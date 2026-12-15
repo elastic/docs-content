@@ -34,7 +34,7 @@ For more information on all available parameters and their meaning, refer to:
 
 * The provided `values.yaml` for your deployment type, which includes the default settings for the {{edot}} installation:
   * {applies_to}`self: ga` {applies_to}`ece: ga` {applies_to}`eck: ga` [Direct ingestion values file](https://github.com/elastic/elastic-agent/blob/main/deploy/helm/edot-collector/kube-stack/values.yaml)
-  * {applies_to}`serverless: ga` {applies_to}`ech: ga` [Managed OTLP values file](https://github.com/elastic/elastic-agent/blob/main/deploy/helm/edot-collector/kube-stack/managed_otlp/values.yaml)
+  * {applies_to}`serverless: { observability: ga }` {applies_to}`ech: ga` [Managed OTLP values file](https://github.com/elastic/elastic-agent/blob/main/deploy/helm/edot-collector/kube-stack/managed_otlp/values.yaml)
 * The official OpenTelemetry `kube-stack` Helm chart [values file](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-kube-stack/values.yaml), with explanations of all parameters.
 
 ## Cert-manager integrated installation

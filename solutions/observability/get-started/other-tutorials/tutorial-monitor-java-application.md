@@ -4,7 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-java-app.html
 applies_to:
   stack: ga 9.4+
-  serverless: ga
+  serverless:
+    observability: ga
 type: tutorial
 products:
   - id: observability
