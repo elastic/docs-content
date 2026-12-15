@@ -61,6 +61,15 @@ The **Create skill** flyout in 9.6 and later has a single **Name** field:
 :width: 550px
 :screenshot:
 :::
+
+The **Create a new skill** page has the same fields in separate sections:
+
+:::{image} images/create-skill-page.png
+:alt: Create a new skill page with Name and Description under Skill identity, followed by Instructions, Files, and Associated tools sections
+:width: 750px
+:screenshot:
+:::
+:::
 :::{applies-item} stack: ga 9.4-9.5
 The **Create skill** flyout in 9.4 and 9.5 has separate **ID** and **Name** fields:
 

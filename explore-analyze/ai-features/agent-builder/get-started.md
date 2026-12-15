@@ -52,7 +52,7 @@ You can also search for **Agents** in the [global search field](/explore-analyze
 ::::
 ::::{applies-item} stack: ga 9.4+
 
-On non-serverless deployments, {{agent-builder}} availability depends on the navigation mode of your {{kib}} space:
+{{agent-builder}} availability depends on the navigation mode of your {{kib}} space:
 
 :::{dropdown} {{es}} solution view
 {{agent-builder}} is enabled by default, replacing AI Assistant. You can access it from multiple entry points:
@@ -82,7 +82,7 @@ You can also search for **Agents** in the [global search field](/explore-analyze
 :::::{dropdown} Previous versions
 :applies_to: stack: preview =9.2, ga 9.3
 
-On non-serverless deployments, {{agent-builder}} availability depends on the navigation mode of your {{kib}} space:
+{{agent-builder}} availability depends on the navigation mode of your {{kib}} space:
 
 :::{dropdown} {{es}} solution view
 {{agent-builder}} is enabled by default, replacing Search Assistant. You can access it from multiple entry points:
