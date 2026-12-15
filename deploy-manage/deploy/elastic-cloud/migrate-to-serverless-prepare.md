@@ -20,12 +20,12 @@ Use your inventory to migrate or recreate the assets you need in the new project
 
 The suggested sequence helps you avoid resource creation errors caused by missing dependencies. If you follow a different sequence, check each procedure for resources that need to be in place first.
 
-% TODO: Revisit this diagram with Yuvi's feedback. Keep the high-level overview of resources, make the suggested order clear, and evaluate whether a separate view of prerequisites adds value. Revisit Mermaid separately.
+% TODO: Revisit Mermaid separately.
 % Diagram scope includes planned entries whose supported procedures still need to be developed from the research notes.
 % Use entry labels only when they provide concrete actions. Omit Prepare when no additional preparation is needed.
 
 :::{image} /deploy-manage/images/serverless-migration-assets.svg
-:alt: Prepare integration packages and Fleet configuration, data structures, a subset of data for testing, Kibana content, Observability and Security resources, AI and machine learning, and access. Test and validate the destination. Refine or recreate the project and repeat preparation, or continue to complete the migration and switch to production.
+:alt: Follow the suggested sequence for the resources you use. Prepare Fleet and integrations, data structures, test data, Kibana content, Observability configuration, Security configuration, machine learning, inference endpoints, access, and client applications and ingestion tools. Test and validate the destination. Refine or recreate the project and repeat preparation if needed, or complete the migration and switch to production after validation.
 :::
 
 Before changing production connections, [test the migrated configuration and data](migrate-to-serverless-test-and-validate.md) with representative read and indexing operations.
