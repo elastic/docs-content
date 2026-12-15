@@ -52,16 +52,8 @@ Go to **Manage components** → **Skills**, then select **New skill**. This open
 
 From an agent's **Customize** → **Skills** page, select **Add skill**, then **Create a skill**. This opens the **Create skill** flyout. If the agent has no skills yet, the page shows **Add skills** instead, which only imports from the library. Refer to [Add the skill to an agent](#add-skill-to-agent).
 
-::::{applies-switch}
-:::{applies-item} { stack: ga 9.6+, serverless: ga }
-The **Create skill** flyout in 9.6 and later has a single **Name** field:
-
-:::{image} images/create-skill-flyout-name.png
-:alt: Create skill flyout with a single Name field, Description, Instructions, a No reference files yet panel with an Add file button, and a collapsed Advanced options section
-:width: 550px
-:screenshot:
-:::
-
+:::::{applies-switch}
+::::{applies-item} { stack: ga 9.6+, serverless: ga }
 The **Create a new skill** page has the same fields in separate sections:
 
 :::{image} images/create-skill-page.png
@@ -69,8 +61,16 @@ The **Create a new skill** page has the same fields in separate sections:
 :width: 750px
 :screenshot:
 :::
+
+The **Create skill** flyout has a single **Name** field:
+
+:::{image} images/create-skill-flyout-name.png
+:alt: Create skill flyout with a single Name field, Description, Instructions, a No reference files yet panel with an Add file button, and a collapsed Advanced options section
+:width: 550px
+:screenshot:
 :::
-:::{applies-item} stack: ga 9.4-9.5
+::::
+::::{applies-item} stack: ga 9.4-9.5
 The **Create skill** flyout in 9.4 and 9.5 has separate **ID** and **Name** fields:
 
 :::{image} images/create-new-skill.png
@@ -78,19 +78,7 @@ The **Create skill** flyout in 9.4 and 9.5 has separate **ID** and **Name** fiel
 :width: 550px
 :screenshot:
 :::
-:::
-
-The **Create a new skill** page has the same fields in separate sections:
-
-:::{image} images/create-skill-page.png
-:alt: Create a new skill page with Name and Description under Skill identity, followed by Instructions, Files, and Associated tools sections
-:width: 750px
-:screenshot:
-:::
-:::
-
 ::::
-
 :::::
 
 :::::{step} Fill in the skill fields
@@ -99,6 +87,7 @@ Complete the fields in the form. The identifier fields depend on your version:
 
 ::::{applies-switch}
 :::{applies-item} { stack: ga 9.6+, serverless: ga }
+
 - **Name**: Identifier for the skill.
   - Use lowercase letters, numbers, hyphens, and underscores.
   - Start and end with a lowercase letter or a number.
