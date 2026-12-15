@@ -73,7 +73,6 @@ steps:
   - name: count_errors
     type: elasticsearch.esql.query
     with:
-      format: json
       query: 'FROM logs-* | WHERE log.level == "error" | STATS error_count = COUNT(*)'
 
   - name: report_errors

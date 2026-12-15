@@ -163,7 +163,7 @@ on-failure:
   continue: true
 ```
 
-When no later step fails, the run ends with the **Success** status, and [`workflows.failed` handlers](#workflows-cross-workflow-handler) don't start. To act on a step that failed this way, check `steps.<name>.error` in a later step, or review the run in the workflow's **Executions** tab.
+A step that fails with `continue` doesn't fail the run. If no later step fails, the run ends with the **Success** status and [`workflows.failed` handler workflows](#workflows-cross-workflow-handler) don't start. To react to the failure, check `steps.<name>.error` in a later step. To see it afterward, open the run in the **Executions** tab.
 
 ### Abort [workflows-on-failure-abort]
 
