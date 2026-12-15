@@ -17,6 +17,10 @@ The API docs workflow is complex, with many interdependent components. Don't hes
 When you find a bug or gap in the API docs open a PR in the [relevant repo](./workflows.md) if you're comfortable making the change.
 Alternatively, open an issue in [elastic/docs-content](https://www.github.com/elastic/docs-content/issues).
 
+### API Explorer rendering issues
+
+If the API Explorer renders your OpenAPI document incorrectly, open an issue in [elastic/docs-builder](https://github.com/elastic/docs-builder/issues).
+
 ### Contribution guide issues
 
 If you find a bug in the contribution guide itself, or you'd like to add information, open a PR.

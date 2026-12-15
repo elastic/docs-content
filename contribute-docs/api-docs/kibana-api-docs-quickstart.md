@@ -368,18 +368,9 @@ When you open a pull request to submit API documentation changes, this linter ru
 
 ::::{step} Preview the API docs
 
-Install [`bump-cli`](https://www.npmjs.com/package/bump-cli):
+When you open a pull request, the `docs-build` CI check builds a preview of the API Explorer from the files in `oas_docs/output` on your branch. Open the preview link from the pull request. Your changes appear under `/api/kibana/next/` for {{kib}} and `/api/kibana-serverless/` for {{kib}} Serverless.
 
-```bash
-npm install -g bump-cli
-```
-
-Run this command to generate short-lived previews:
-
-```bash
-make api-docs-preview
-```
-
+The preview shows your changes after the generated OpenAPI files are up to date, so run `make api-docs` first if you changed the OpenAPI files locally.
 ::::
 
 :::::{step} Open a pull request
