@@ -3,6 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-tune-data-ingestion.html
 applies_to:
   stack: all
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -19,6 +20,10 @@ This section explains how to adapt data ingestion according to your needs.
 * [Adjust anonymous auth rate limit](#apm-adjust-event-rate)
 
 ### Add APM Server or {{agent}} instances [apm-add-apm-server-instances]
+```{applies_to}
+stack: all
+observability: unavailable
+```
 
 If the APM Server cannot process data quickly enough, you will see request timeouts. One way to solve this problem is to increase processing power.
 
@@ -33,6 +38,10 @@ Optionally you can also [reduce the sample rate](/solutions/observability/apm/re
 Read more in the [agents documentation](/reference/apm-agents/index.md).
 
 ### Adjust anonymous auth rate limit [apm-adjust-event-rate]
+```{applies_to}
+stack: all
+observability: unavailable
+```
 
 Agents make use of long running requests and flush as many events over a single request as possible. Thus, the rate limiter for anonymous authentication is bound to the number of *events* sent per second, per IP.
 
@@ -46,6 +55,10 @@ Increasing the default value for the following configuration variable will help 
 | Fleet-managed | `Anonymous Event rate limit (event limit)` |
 
 ## Tune {{es}} [apm-tune-elasticsearch]
+```{applies_to}
+stack: all
+observability: unavailable
+```
 
 The {{es}} Reference provides insight on tuning {{es}}.
 

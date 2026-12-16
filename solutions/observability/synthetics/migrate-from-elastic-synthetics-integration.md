@@ -3,6 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/synthetics-migrate-from-integration.html
 applies_to:
   stack: ga
+  observability: unavailable
 products:
   - id: observability
 ---

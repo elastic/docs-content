@@ -3,6 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/synthetics-role-read.html
 applies_to:
   stack: ga
+  observability: ga
 products:
   - id: observability
 ---

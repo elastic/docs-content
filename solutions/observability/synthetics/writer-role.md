@@ -3,6 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/synthetics-role-write.html
 applies_to:
   stack: ga
+  observability: ga
 products:
   - id: observability
 ---
@@ -19,6 +20,10 @@ For users who need to create, modify, and delete monitors, provide write access.
 * **Limited write access**: If you want to limit write access to the {{synthetics-app}} only, you can use [Limited write access](#synthetics-write-privileges-limited), which requires additional configuration.
 
 ## General write access [synthetics-write-privileges-general]
+```{applies_to}
+stack: ga
+observability: unavailable
+```
 
 Create a **writer role**, called something like `synthetics_writer`:
 

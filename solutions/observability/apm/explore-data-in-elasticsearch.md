@@ -3,6 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-exploring-es-data.html
 applies_to:
   stack: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -32,7 +33,7 @@ To query a specific event type, for example, application traces:
 GET traces-apm*/_search
 ```
 
-If you are interested in the *settings* and *mappings* of the Elastic APM indices, first, run a query to find template names:
+{applies_to}`stack: ga` {applies_to}`observability: unavailable` If you are interested in the *settings* and *mappings* of the Elastic APM indices, first, run a query to find template names:
 
 ```console
 GET _cat/templates/*apm*

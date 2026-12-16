@@ -4,6 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-kubernetes.html
 applies_to:
   stack: ga
+  observability: ga
 products:
   - id: observability
 cta:
@@ -552,6 +553,10 @@ Think of a latency spike — APM can help you narrow the scope of your investiga
 
 
 ### Step 1: Set up APM [_step_1_set_up_apm]
+```{applies_to}
+stack: ga
+observability: unavailable
+```
 
 Application monitoring data is streamed from your applications running in Kubernetes to APM, where it is validated, processed, and transformed into {{es}} documents.
 
@@ -570,6 +575,10 @@ If you want to manage APM yourself, there are a few alternative options:
 
 
 ### Step 2: Save your secret token [_step_2_save_your_secret_token]
+```{applies_to}
+stack: ga
+observability: unavailable
+```
 
 A [secret token](/solutions/observability/apm/secret-token.md) is used to secure communication between APM agents and APM Server. To create or update your secret token in {{kib}}:
 
