@@ -110,7 +110,7 @@ Use [Discover](/explore-analyze/discover.md) when you need to compare several ra
 2. In Discover, filter the documents to the knowledge document or set of knowledge documents you want to inspect.
 3. Review their content, timestamps, lifecycle status, references, and provenance.
 
-Use Discover for inspection. To retrieve knowledge documents programmatically, use the list, describe, and query APIs described in [Query with APIs](retrieve-context-from-ai-index.md#query-with-apis). Manage knowledge documents through their owning automation or the supported workflow steps instead of editing the backing index directly.
+Use Discover for inspection. To retrieve knowledge documents programmatically, use the list, describe, and query APIs described in [Query with APIs](retrieve-context-from-ai-index.md#query-with-apis). To change knowledge documents, [edit, delete, or restore them in {{kib}}](#change-knowledge-document-in-kibana) or use the supported workflow steps instead of editing the backing index directly.
 
 ## Choose how to change a knowledge document
 
@@ -124,7 +124,7 @@ How you change a knowledge document depends on how it was created and whether th
 | A workflow maintains a long-lived knowledge document across runs | Use `context-engine.updateKi` with a stable knowledge document ID. |
 | A workflow must write a new knowledge document | Use `context-engine.createKi`. |
 | A knowledge document must no longer be retrieved | Use `context-engine.deleteKi`, then update its automation if another run would recreate it. |
-| The knowledge document belongs to a managed AI index | Do not change it directly. The Elastic feature that provides the AI index manages its knowledge documents. |
+| The knowledge document belongs to a managed AI index | Do not change it. Elastic writes the knowledge documents in a managed AI index. |
 
 Changing the automation is the preferred way to correct generated content because later runs reproduce the improvement. A direct update is appropriate when updating the knowledge document is part of the workflow's intended design.
 
