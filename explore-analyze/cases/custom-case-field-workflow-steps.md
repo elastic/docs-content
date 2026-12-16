@@ -2,7 +2,7 @@
 navigation_title: Workflow steps to use
 applies_to:
   serverless: ga
-  stack: ga 9.5
+  stack: ga 9.5+
 products:
   - id: kibana
   - id: security
@@ -59,6 +59,8 @@ The step creates the case as follows:
 To change values on an existing case, use the [`cases.setExtendedFields`](/explore-analyze/workflows/steps/cases.md#cases-setextendedfields) step and pass the storage keys in `fields`. You can also pass the keys in `updates.extended_fields` of the [`cases.updateCase`](/explore-analyze/workflows/steps/cases.md#cases-updatecase) or [`cases.updateCases`](/explore-analyze/workflows/steps/cases.md#cases-updatecases) step.
 
 Pass only the keys that you want to change. Other fields keep their current values. Because the step writes these keys on every run, the next run replaces any edit that a user makes to these fields on the case.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To run a workflow when a field value changes, such as after a user edits it, use the [`cases.extendedFieldsUpdated`](/explore-analyze/workflows/triggers/event-driven-triggers.md#cases-extendedfieldsupdated-trigger) trigger.
 
 To clear a value, pass an empty string (`""`). For Checkboxes and User selection fields, an empty JSON array (`"[]"`) also clears the value. You can't clear a required field, including a field that's required only when another field has a certain value.
 

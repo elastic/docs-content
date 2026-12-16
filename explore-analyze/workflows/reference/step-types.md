@@ -55,6 +55,7 @@ Every step type available for Elastic Workflows, ordered alphabetically. Use thi
 | [`cases.setCategory`](/explore-analyze/workflows/steps/cases.md#cases-setcategory) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Set a case's category. |
 | [`cases.setCustomField`](/explore-analyze/workflows/steps/cases.md#cases-setcustomfield) {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` {applies_to}`serverless: deprecated` | Cases | Set a custom field value on a case. Use `cases.setExtendedFields` instead. |
 | [`cases.setDescription`](/explore-analyze/workflows/steps/cases.md#cases-setdescription) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Update a case's description. |
+| [`cases.setExtendedFields`](/explore-analyze/workflows/steps/cases.md#cases-setextendedfields) {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Cases | Set or clear custom field values on a case, by storage key. |
 | [`cases.setSeverity`](/explore-analyze/workflows/steps/cases.md#cases-setseverity) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Set a case's severity. |
 | [`cases.setStatus`](/explore-analyze/workflows/steps/cases.md#cases-setstatus) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Set a case's status. |
 | [`cases.setTitle`](/explore-analyze/workflows/steps/cases.md#cases-settitle) {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` | Cases | Update a case's title. |

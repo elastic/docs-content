@@ -2,7 +2,7 @@
 navigation_title: Set field values with workflows
 applies_to:
   serverless: ga
-  stack: ga 9.5
+  stack: ga 9.5+
 products:
   - id: kibana
   - id: security
@@ -14,12 +14,11 @@ description: Use workflow steps to fill in, update, and clear the custom fields 
 
 # Use workflows to set and update custom case field values [set-case-field-values]
 
-Use a [workflow](/explore-analyze/workflows.md) to set a case's custom fields, such as a ticket number from an external system or the affected host from an alert. You can set the fields when the workflow creates a case, and update or clear them on existing cases, so you don't have to enter the values by hand. 
+Use a [workflow](/explore-analyze/workflows.md) to set a case's custom fields, such as a ticket number from an external system or the affected host from an alert. You can set the fields when the workflow creates a case, and update or clear them on existing cases, so you don't have to enter the values by hand.
 
 :::{note}
 To create or update cases, the workflow must run with the `All` privilege for **Cases** in the solution that owns the case, and [Workflow authorization](/explore-analyze/workflows/authorization.md) explains whose privileges it runs with.
 :::
-
 
 :::::{stepper}
 
@@ -64,14 +63,13 @@ In the workflow step, write each value as a string in the format that its field 
 
 How you write a value depends on where it comes from:
 
-* **A fixed value:** Put quotes around numbers, `true`, `false`, and JSON arrays so YAML keeps them as strings, such as `"4287"` or `'["phishing","malware"]'`.
+* **A fixed value:** Put quotes around numbers, `true`, `false`, and JSON arrays so YAML keeps them as strings. For example, write `"4287"` for a Number field and `'["phishing","malware"]'` for a Checkboxes field.
 * **A value from the trigger or an earlier step:** Use a `{{ }}` expression in quotes, such as `"{{ steps.lookup_ticket.output.ticket_id }}"`. The expression passes the source text through unchanged, so the text must already match the field's format. For example, `High` fails for a Dropdown option of `high`.
 * **A list from the trigger or an earlier step, for a Checkboxes or User selection field:** Add the `json` filter, such as `"{{ steps.classify.output.tactics | json }}"`. Without the filter, a list of options runs together, such as `phishingmalware`, and the Checkboxes value fails. A list of users becomes `[object Object]`, which {{kib}} saves in a User selection field without an error.
 
-:::{important} 
+:::{important}
 Don't use the type-preserving `${{ }}` syntax for field values. It can pass a number, `true` or `false`, or an array instead of a string, and the step fails. For both syntaxes, refer to [Templating engine](/explore-analyze/workflows/templating.md#workflows-template-syntax).
 :::
-
 
 ::::
 
@@ -84,4 +82,3 @@ If the run fails at the cases step, or a value is missing from the case, refer t
 ::::
 
 :::::
-

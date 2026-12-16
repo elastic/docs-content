@@ -2,7 +2,7 @@
 navigation_title: Troubleshoot common issues
 applies_to:
   serverless: ga
-  stack: ga 9.5
+  stack: ga 9.5+
 products:
   - id: kibana
   - id: security

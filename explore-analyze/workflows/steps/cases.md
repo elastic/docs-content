@@ -222,7 +222,7 @@ Search for cases matching filter criteria. Supports paging, sorting, and filteri
 | `owner` | `with` | `string \| string[]` | No | Filter by case owner. |
 | `assignees` | `with` | `string \| string[]` | No | Filter by assignee UID. |
 | `reporters` | `with` | `string \| string[]` | No | Filter by reporter. |
-| `customFields` | `with` | object | No | Map of custom-field ID to allowed values. |
+| `customFields` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` | `with` | object | No | Map of custom-field ID to allowed values. Filters on legacy custom fields only. |
 | `from` | `with` | string | No | Start of the time range. |
 | `to` | `with` | string | No | End of the time range. |
 | `page` | `with` | integer | No | The step returns matching cases in pages of `perPage` cases. Set this to the page you want, starting at `1`. Defaults to `1`. |
@@ -324,7 +324,7 @@ Update several cases. Each entry in `cases` has its own `case_id`, optional `ver
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `cases` | `with` | array | Yes | Array of `{ case_id, version?, updates }` objects, where `case_id` is the case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `cases` | `with` | array | Yes | Array of `{ case_id, version?, updates }` objects, where `case_id` is the case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). Each `updates` object takes the same fields as in [`cases.updateCase`](#cases-updatecase).<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields` in `updates`. Refer to [Update or clear values on an existing case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-update). |
 
 ```yaml
 - name: bulk_close
