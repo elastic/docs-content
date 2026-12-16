@@ -4,8 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-gcp.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
 ---
@@ -172,7 +171,7 @@ If script execution is disabled on your system, you need to set the execution po
 ### Set up assets [_set_up_assets_4]
 
 ::::{applies-switch}
-:::{applies-item} { serverless: { observability: ga } }
+:::{applies-item} { observability: ga }
 {{metricbeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
 ```bash
@@ -205,7 +204,7 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
 1. Use the {{metricbeat}} keystore to store [secure settings](beats://reference/metricbeat/keystore.md). Store your connection details in the keystore.
 
     ::::{applies-switch}
-    :::{applies-item} { serverless: { observability: ga } }
+    :::{applies-item} { observability: ga }
 
     ```bash
     ./metricbeat keystore create
@@ -263,7 +262,7 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
 5. To configure {{metricbeat}} to output to {{es}}, edit the `metricbeat.yml` configuration file. Add the following lines to the end of the file.
 
     ::::{applies-switch}
-    :::{applies-item} { serverless: { observability: ga } }
+    :::{applies-item} { observability: ga }
 
     ```yaml
     output.elasticsearch:
@@ -416,7 +415,7 @@ If script execution is disabled on your system, you need to set the execution po
 #### Set up assets [_set_up_assets_5]
 
 ::::{applies-switch}
-:::{applies-item} { serverless: { observability: ga } }
+:::{applies-item} { observability: ga }
 {{filebeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
 ```bash
@@ -448,7 +447,7 @@ Next, you are going to configure {{filebeat}} output to {{es}}.
 1. Use the {{filebeat}} keystore to store [secure settings](beats://reference/filebeat/keystore.md). Store your connection details in the keystore.
 
     ::::{applies-switch}
-    :::{applies-item} { serverless: { observability: ga } }
+    :::{applies-item} { observability: ga }
 
     ```bash
     ./filebeat keystore create
@@ -513,7 +512,7 @@ Next, you are going to configure {{filebeat}} output to {{es}}.
 5. To configure {{filebeat}} to output to {{es}}, edit the `filebeat.yml` configuration file. Add the following lines to the end of the file.
 
     ::::{applies-switch}
-    :::{applies-item} { serverless: { observability: ga } }
+    :::{applies-item} { observability: ga }
 
     ```yaml
     output.elasticsearch:

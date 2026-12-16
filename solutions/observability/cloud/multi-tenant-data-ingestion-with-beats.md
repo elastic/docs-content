@@ -2,8 +2,7 @@
 type: how-to
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
 description: >

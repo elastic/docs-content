@@ -4,8 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-aws-esf.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
 ---
@@ -108,7 +107,7 @@ Note that you can store more than one configuration file.
 Elastic Serverless Forwarder uses the configuration file to know the input source and the Elastic connection for the destination information.
 
 ::::{applies-switch}
-:::{applies-item} { serverless: { observability: ga } }
+:::{applies-item} { observability: ga }
 
 1. From your {{serverless-short}} project, select the help icon, then select **Connection details** and copy your **{{es}} endpoint**.
 2. Create an encoded API key for authentication.
