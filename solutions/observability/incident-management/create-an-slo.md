@@ -4,8 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-create-an-slo.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -34,7 +33,7 @@ From here, complete the following steps:
 2. [Set your objectives](/solutions/observability/incident-management/create-an-slo.md#set-slo).
 3. [Describe your SLO](/solutions/observability/incident-management/create-an-slo.md#slo-describe).
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: { observability: ga }` To start from a predefined configuration instead, refer to [Create an SLO from a template](#slo-from-template).
+{applies_to}`stack: ga 9.4+` {applies_to}`observability: ga` To start from a predefined configuration instead, refer to [Create an SLO from a template](#slo-from-template).
 
 :::{agent-skill}
 :url: https://github.com/elastic/agent-skills@observability-service-reliability
@@ -49,7 +48,7 @@ From here, complete the following steps:
 
 From the **Choose the SLI type** dropdown, select the type of SLI to use.
 
-{applies_to}`serverless: { observability: ga }` When your project has [linked projects](/deploy-manage/cross-project-search-config/cps-config-link-and-manage.md), you can also set the [**Project scope**](#slo-cps-scope) to choose which of them the SLO monitors.
+{applies_to}`observability: ga` When your project has [linked projects](/deploy-manage/cross-project-search-config/cps-config-link-and-manage.md), you can also set the [**Project scope**](#slo-cps-scope) to choose which of them the SLO monitors.
 
 The type of SLI to use depends on the location of your data:
 
@@ -195,8 +194,7 @@ When defining either an APM latency or APM availability SLI, set the following f
 
 ```{applies_to}
 stack: ga 9.5+
-serverless:
-  observability: ga
+observability: ga
 ```
 
 After creating an {{product.apm}} latency or {{product.apm}} availability SLO, you can explore the underlying events directly from the SLO detail page:
@@ -229,8 +227,7 @@ Synthetics availability SLIs are automatically grouped by monitor and location.
 ### Project scope [slo-cps-scope]
 ```{applies_to}
 stack: unavailable
-serverless:
-  observability: ga
+observability: ga
 ```
 
 On {{serverless-full}}, an SLO can monitor source data from projects that are [linked](/deploy-manage/cross-project-search-config/cps-config-link-and-manage.md) through [{{cps}} ({{cps-init}})](/explore-analyze/cross-project-search.md). The SLO does not use the header {{cps-init}} scope selector.
@@ -281,8 +278,7 @@ After setting your objectives, give your SLO a name, a short description, and ad
 ## Create an SLO from a template [slo-from-template]
 ```{applies_to}
 stack: ga 9.4+
-serverless:
-  observability: ga
+observability: ga
 ```
 
 An SLO template is a predefined SLO configuration that comes bundled with some [{{product.integrations}}](integration-docs://reference/index.md) and is available after you install the integration. When you create an SLO from a template, the SLO form opens with the template's values already filled in, so you can review and adjust them instead of setting every field yourself.
@@ -323,4 +319,4 @@ After you’ve created your SLO, you can monitor it from the *SLOs* page in Obse
 
 * [Create an SLO burn rate rule](/solutions/observability/incident-management/create-an-slo-burn-rate-rule.md)
 * [Triage SLO burn rate breaches](/solutions/observability/incident-management/triage-slo-burn-rate-breaches.md)
-* {applies_to}`serverless: { observability: preview }` {applies_to}`stack: preview 9.5+` [Create a composite SLO](/solutions/observability/incident-management/create-a-composite-slo.md)
+* {applies_to}`observability: preview` {applies_to}`stack: preview 9.5+` [Create a composite SLO](/solutions/observability/incident-management/create-a-composite-slo.md)
