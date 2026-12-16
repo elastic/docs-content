@@ -7,8 +7,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-get-started.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: apm

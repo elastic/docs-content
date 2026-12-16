@@ -4,8 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-service-overview.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -23,11 +22,11 @@ Selecting a non-mobile [**service**](/solutions/observability/apm/services.md) b
 * Latency, throughput, and errors over time
 * Service dependencies
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: { observability: ga }` An **Anomaly** badge appears at the top of the page alongside alerts and SLOs when [{{ml}}](/solutions/observability/apm/machine-learning.md) is enabled. It shows the highest anomaly score across all metrics and environments, and indicates which metric triggered the anomaly. Click the badge to navigate to the service view pre-configured with the relevant environment and anomaly threshold.
+{applies_to}`stack: ga 9.5+` {applies_to}`observability: ga` An **Anomaly** badge appears at the top of the page alongside alerts and SLOs when [{{ml}}](/solutions/observability/apm/machine-learning.md) is enabled. It shows the highest anomaly score across all metrics and environments, and indicates which metric triggered the anomaly. Click the badge to navigate to the service view pre-configured with the relevant environment and anomaly threshold.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: { observability: ga }` Active alerts and SLOs for the service are shown at the top of the page so you can assess health without scrolling to the metadata section. Use the **Actions** menu located in the bottom right of the page to act on the service directly. For example, you can create an alert rule or SLO.
+{applies_to}`stack: ga 9.4+` {applies_to}`observability: ga` Active alerts and SLOs for the service are shown at the top of the page so you can assess health without scrolling to the metadata section. Use the **Actions** menu located in the bottom right of the page to act on the service directly. For example, you can create an alert rule or SLO.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: { observability: ga }` Each RED metric chart (**Latency**, **Throughput**, and **Failed transaction rate**) includes an **Open in Discover** button to explore the underlying trace data directly in Discover.
+{applies_to}`stack: ga 9.4+` {applies_to}`observability: ga` Each RED metric chart (**Latency**, **Throughput**, and **Failed transaction rate**) includes an **Open in Discover** button to explore the underlying trace data directly in Discover.
 
 ## Time series and expected bounds comparison [service-time-comparison]
 
@@ -60,8 +59,7 @@ Response times for the service. You can filter the **Latency** chart to display 
 ## Service map [service-overview-map]
 ```{applies_to}
 stack: ga 9.6+
-serverless:
-  observability: ga
+observability: ga
 ```
 
 The **Service map** panel shows the service’s upstream and downstream connections. Click **Explore in Service map** to open the full map with the service selected and the time range, environment, and KQL query preserved.
@@ -99,7 +97,7 @@ The **Errors** table shows each error group's type and message, when it was last
 Use the search field to filter by message, type, or culprit. Click an error message to view its group details. Click **View all errors** (or **View errors** in earlier versions) to open [](/solutions/observability/apm/errors-ui.md).
 
 :::{note}
-:applies_to: { stack: ga 9.5+, serverless: { observability: ga } }
+:applies_to: { stack: ga 9.5+, observability: ga }
 When the service has no APM error groups but has OpenTelemetry exception logs, the **Errors** table displays those logs instead. To learn why these logs aren't counted as APM errors, refer to [Review exceptions from OpenTelemetry logs](/solutions/observability/apm/errors-ui.md#apm-errors-from-logs).
 :::
 
@@ -175,5 +173,5 @@ To view metadata relating to the service agent, and if relevant, the container a
 
 **Alerts and SLOs**
 
-* {applies_to}`stack: ga 9.0+` {applies_to}`serverless: { observability: ga }` Recently fired alerts
-* {applies_to}`stack: ga 9.4+` {applies_to}`serverless: { observability: ga }` Active SLOs associated with the service
+* {applies_to}`stack: ga 9.0+` {applies_to}`observability: ga` Recently fired alerts
+* {applies_to}`stack: ga 9.4+` {applies_to}`observability: ga` Active SLOs associated with the service

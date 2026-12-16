@@ -3,8 +3,7 @@ navigation_title: Create APM agent key for EDOT SDKs
 description: Learn how to create an APM agent key for {{edot}} SDKs using Kibana.
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: apm

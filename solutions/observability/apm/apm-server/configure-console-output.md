@@ -4,8 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-console-output.html
 applies_to:
   stack: ga
-  serverless:
-    observability: unavailable
+  observability: unavailable
 products:
   - id: observability
   - id: apm

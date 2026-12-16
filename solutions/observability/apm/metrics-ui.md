@@ -5,8 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-metrics.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -31,8 +30,7 @@ Dashboard resolution is version-aware: the Metrics tab uses the service’s runt
 ## Instrumentation changes during migration [instrumentation-change]
 ```{applies_to}
 stack: ga 9.3
-serverless:
-  observability: ga
+observability: ga
 ```
 
 When migrating a service to OpenTelemetry instrumentation, you might have date ranges that contain both classic {{product.apm}} and OpenTelemetry data. The **Metrics** tab shows callouts to help you navigate this transition period. For the full migration path, refer to [Switch to OpenTelemetry](/solutions/observability/get-started/opentelemetry/switch-to-otel.md).

@@ -3,8 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-custom-filter.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -36,8 +35,7 @@ For a step-by-step example, refer to [Tutorial: Use an ingest pipeline to redact
 
 ```{applies_to}
 stack: ga
-serverless:
-  observability: ga
+observability: ga
 ```
 
 Some APM agents offer a way to manipulate or drop APM events *before* they are sent to APM Server.

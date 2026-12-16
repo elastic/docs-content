@@ -1,8 +1,7 @@
 ---
 applies_to:
   stack: preview 9.1+
-  serverless:
-    observability: preview
+  observability: preview
 description: Explore trace data in Discover.
 products:
   - id: observability
@@ -89,8 +88,7 @@ Select {icon}`expand` in any row to open the document detail panel. The **Overvi
 ### Investigate a service with flyouts [investigate-with-flyouts]
 ```{applies_to}
 stack: ga 9.6+
-serverless:
-  observability: ga
+observability: ga
 ```
 
 Investigate a service, transaction, trace, and individual span or error in a series of flyouts without leaving **Discover**.
@@ -135,7 +133,7 @@ The **Trace summary** section shows a condensed waterfall of the trace the selec
 
 :::::{applies-switch}
 
-:::{applies-item} {"stack": "preview 9.4+", "serverless": { "observability": "preview" }}
+:::{applies-item} {"stack": "preview 9.4+", "observability": "preview"}
 :::{image} /solutions/images/discover-traces-document-trace-serverless.png
 :alt: The Trace summary section in the document detail panel showing a condensed waterfall with spans and links to expand the trace timeline and open in Discover.
 :screenshot:
@@ -160,15 +158,14 @@ The expanded trace timeline shows all spans and transactions in a trace in a ded
 :::{tip}
 ```{applies_to}
 stack: preview 9.4+
-serverless:
-  observability: preview
+observability: preview
 ```
 Turn on **Show critical path** to highlight the sequence of spans that determined the trace's total duration.
 :::
 
 :::::{applies-switch}
 
-:::{applies-item} {"stack": "preview 9.4+", "serverless": { "observability": "preview" }}
+:::{applies-item} {"stack": "preview 9.4+", "observability": "preview"}
 :::{image} /solutions/images/discover-traces-timeline-serverless.png
 :alt: The expanded trace timeline showing a waterfall visualization with spans from multiple services, a Show critical path toggle, service legend, and failure badges.
 :screenshot:
@@ -191,8 +188,7 @@ The **Logs** section shows log entries correlated with the selected trace. Selec
 ## Inspect GenAI spans [genai-span-details]
 ```{applies_to}
 stack: preview 9.6+
-serverless:
-  observability: preview
+observability: preview
 ```
 
 Use the **GenAI** tab to inspect model calls, token usage, and recorded prompts and responses. These views use the `gen_ai.*` attributes defined by the [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai). They work with {{edot}} and other OpenTelemetry instrumentations that record these attributes. For setup instructions, refer to [](/solutions/observability/get-started/opentelemetry/use-cases/llms/index.md).

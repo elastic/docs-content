@@ -4,8 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-infrastructure.html
 applies_to:
   stack: beta 9.0-9.4, ga 9.5+
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -40,8 +39,7 @@ For services instrumented with Elastic {{product.apm}}, the tab uses the followi
 ## OTel-instrumented services [observability-apm-infrastructure-otel]
 ```{applies_to}
 stack: ga 9.4+
-serverless:
-  observability: ga
+observability: ga
 ```
 
 For services instrumented with OpenTelemetry, the tab exclusively shows OTel-observed infrastructure. Click-through destinations differ by resource type:
@@ -49,7 +47,7 @@ For services instrumented with OpenTelemetry, the tab exclusively shows OTel-obs
 * **Hosts**: Links to the [**Hosts**](/solutions/observability/infra-and-hosts/analyze-compare-hosts.md) UI, which supports OpenTelemetry and its semantic conventions.
 * **Containers** and **Pods**: Link to [**Metrics** in Discover](/solutions/observability/infra-and-hosts/discover-metrics.md).
 
-  {applies_to}`{stack: ga 9.6+, serverless: { observability: ga }}` The Infrastructure Inventory does show {{k8s}} pods collected using OpenTelemetry, but this tab still links to **Metrics** in Discover for both containers and pods. Refer to [Select the data collection schema](/solutions/observability/infra-and-hosts/view-infrastructure-metrics-by-resource-type.md#pod-schema-selector) for how that view chooses which pods to show.
+  {applies_to}`{stack: ga 9.6+, observability: ga}` The Infrastructure Inventory does show {{k8s}} pods collected using OpenTelemetry, but this tab still links to **Metrics** in Discover for both containers and pods. Refer to [Select the data collection schema](/solutions/observability/infra-and-hosts/view-infrastructure-metrics-by-resource-type.md#pod-schema-selector) for how that view chooses which pods to show.
 
 ::::{important}
 The **Infrastructure** tab assumes you're observing the service and its underlying infrastructure (hosts, pods, containers) using the same schema. The schema is inferred from the {{apm-agent}} name:
@@ -69,8 +67,7 @@ To see infrastructure metrics, make sure the service instrumentation and the inf
 
 ```{applies_to}
 stack: ga 9.5+
-serverless:
-  observability: ga
+observability: ga
 ```
 
 To compare infrastructure metric trends across all entities a service depends on, select the **Hosts**, **Pods**, or **Containers** tab, then click **Compare metrics in Discover**. This opens the data in Discover, broken down by entity so you can compare trends side by side.
