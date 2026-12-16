@@ -29,7 +29,7 @@ Unlike the [Elastic plugin for Claude](claude-plugin.md) and the [Elastic plugin
 :::{important}
 This plugin is aimed at {{serverless-full}} users.
 In ChatGPT, installing it starts an {{ecloud}} sign-in for the {{mcp-service}} that you can't skip, so it isn't a practical way to get the skills on their own.
-To use the skills with an {{ech}} deployment or a self-managed cluster, [install them directly](/explore-analyze/ai-features/agent-skills.md#installation) from [elastic/agent-skills](https://github.com/elastic/agent-skills) instead.
+In Codex, you can [install the skills directly](/explore-analyze/ai-features/agent-skills.md#installation) from [elastic/agent-skills](https://github.com/elastic/agent-skills) instead, which works with an {{ech}} deployment or a self-managed cluster. ChatGPT has no equivalent: the skills install into a local agent directory, so the plugin is the only way to add them there.
 
 After you sign in, the connection acts as you: it can reach the {{serverless-short}} projects you have access to, apart from those with traffic filters attached, and take the same actions you can.
 You can't limit it to selected projects or to read-only actions.
@@ -97,7 +97,11 @@ codex plugin add elastic@openai-curated-remote
 In ChatGPT on the web, installing the plugin prompts you to connect the {{mcp-service}}: select **Connect** and then **Connect Elastic**.
 You can't skip this prompt. If you cancel it or close the sign-in tab, the plugin isn't installed.
 
-If you installed with `codex plugin add`, the command installs the bundle without prompting. Sign in the first time you use a tool that needs the service, and approve the request when the agent asks.
+If you installed with `codex plugin add`, the command installs the bundle without prompting. Sign in the first time you use a tool that needs the service, and approve the request when the agent asks. If you aren't prompted, or Codex reports an authentication error, start the sign-in yourself:
+
+```sh
+codex mcp login elastic
+```
 
 Sign in to {{ecloud}}. The consent page names your organization and the access the connection will have, based on your current roles. Review it, and then authorize the connection.
 
