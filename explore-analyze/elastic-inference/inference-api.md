@@ -398,3 +398,7 @@ POST _inference/chat_completion/.anthropic-claude-4.5-haiku-chat_completion
 1. `message.content` contains the full text for this choice. You don't need to assemble chunks.
 2. `chat.completion` identifies a complete, non-streaming response.
 3. When available, `usage` shows how many tokens the request and response used.
+
+:::{note}
+You can also [turn off streaming for {{infer}} endpoint responses](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#turn-off-inference-streaming) in {{kib}}.
+:::

@@ -124,7 +124,7 @@ To turn off streaming for the current space:
 2. Turn off **Stream inference endpoint responses**.
 3. Select **Save changes**.
 
-The setting applies to {{infer}} endpoints, including the AI connector, which sends its requests through one. It doesn't affect the OpenAI, Amazon Bedrock, or Google Gemini connectors. If an {{infer}} endpoint's service doesn't support non-streaming chat completion, {{kib}} keeps streaming from that endpoint even when the setting is off.
+The setting applies to {{infer}} endpoints, including the AI connector, which sends its requests through one. It doesn't affect the OpenAI, Amazon Bedrock, or Google Gemini connectors. If an {{infer}} endpoint's service doesn't support [non-streaming chat completion](/explore-analyze/elastic-inference/inference-api.md#chat-completion-non-streaming), {{kib}} keeps streaming from that endpoint even when the setting is off.
 
 ### Give {{agent-builder}} access to Elastic documentation [give-agent-builder-access-to-elastic-documentation]
 ```{applies_to}
