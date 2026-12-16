@@ -108,3 +108,5 @@ Requires {{agent}} 8.18.0 or later.
 
 `[linux|mac|windows].advanced.alerts.hash.sha1`
 :   Enter `true` to compute and include SHA-1 hashes for processes and libraries in alerts. Default: `false`
+
+{applies_to}`stack: ga 9.6+` With {{agent}} in FIPS mode, {{elastic-defend}} doesn't collect MD5 or SHA-1 hashes, and turning on these settings or adding entries that reference MD5 or SHA-1 fields makes the `configure_hashes` action fail in the policy response. For details, refer to [FIPS mode limitations for {{elastic-defend}}](/deploy-manage/security/fips-ingest.md#ingest-limitations-defend).

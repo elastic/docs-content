@@ -4,6 +4,7 @@ products:
   - id: elastic-agent
   - id: beats
   - id: fleet-server
+  - id: security
 applies_to:
   stack: preview 9.1-9.2, ga 9.3+
 ---
@@ -25,7 +26,7 @@ applies_to:
 
 FIPS 140-3 binaries use the [Go Cryptographic Module](https://go.dev/doc/security/fips140), the native FIPS 140-3 module in the Go standard library, which is validated under the Cryptographic Module Validation Program (CMVP). Specific components and configurations that fall outside the validated module boundary are documented in the [Limitations](#ingest-limitations-all) section.
 
-{applies_to}`stack: ga 9.6+` {{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, {{auditbeat}}, and {{apm-server}} are FIPS 140-3 compliant. The 9.6 binaries use module version v1.0.0 (CMVP Certificate [#5247](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5247)).
+{applies_to}`stack: ga 9.6+` {{agent}}, {{fleet-server}}, {{filebeat}}, {{metricbeat}}, {{auditbeat}}, and {{apm-server}} are FIPS 140-3 compliant. The 9.6 binaries use module version v1.0.0 (CMVP Certificate [#5247](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5247)). {{elastic-defend}} uses a different module, described in [{{elastic-defend}} in FIPS mode](#fips-elastic-defend).
 
 ## FIPS-compatible binaries and configuration [fips-binaries]
 
@@ -52,6 +53,22 @@ To help you avoid using [integrations that aren't FIPS compatible](#ingest-limit
 * {applies_to}`stack: ga 9.6+` When {{kib}} runs in [FIPS mode](/deploy-manage/security/fips-kib.md#_enable_fips_mode), {{fleet}} hides integrations that aren't FIPS compatible from the **Integrations** catalog and blocks installing them or adding them to an agent policy. Through the {{fleet}} API, these requests fail unless you set `force: true`. Uploading an integration package that isn't FIPS compatible is always blocked. When only some of an integration's policy templates aren't FIPS compatible, the integration stays available and {{fleet}} shows only its FIPS compatible policy templates.
 
   Hiding integrations from the catalog requires [{{package-registry}}](/reference/fleet/air-gapped.md#air-gapped-diy-epr) version 1.41.0 or later. If you run your own registry with an earlier version, the integrations stay visible in the catalog, but {{fleet}} still blocks them.
+
+## {{elastic-defend}} in FIPS mode [fips-elastic-defend]
+
+```{applies_to}
+stack: ga 9.6+
+```
+
+Starting with {{stack}} 9.6.1, you can use [{{elastic-defend}}](integration-docs://reference/endpoint.md) with {{agent}} in FIPS mode. In 9.6.0, {{elastic-defend}} isn't FIPS compatible. The FIPS validated cryptographic module that {{elastic-defend}} uses depends on the operating system:
+
+* **Windows**: {{elastic-defend}} ships and loads the OpenSSL FIPS Provider 3.1.2, which is validated under FIPS 140-3 (CMVP Certificate [#4985](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985)). For file hashing, it uses Windows Cryptography API: Next Generation (CNG), the Windows FIPS validated module. For FIPS compliance, turn on the Windows FIPS policy **System cryptography: Use FIPS compliant algorithms for encryption, hashing, and signing**. {{elastic-defend}} doesn't check this setting.
+* **macOS**: {{elastic-defend}} ships and loads the same OpenSSL FIPS Provider 3.1.2 (CMVP Certificate [#4985](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985)).
+* **Linux**: {{elastic-defend}} uses the FIPS provider of the host's OpenSSL 3, so the host vendor's FIPS validation applies, for example for RHEL or Ubuntu Pro FIPS. The host needs OpenSSL 3 with its FIPS provider, otherwise {{elastic-defend}} doesn't start. For FIPS compliance, run the host in FIPS mode. {{elastic-defend}} doesn't check whether the host runs in FIPS mode, and runs without a warning when it doesn't.
+
+For the operating environments in which OpenSSL FIPS Provider 3.1.2 was tested, refer to the certificate's [Security Policy](https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp4985.pdf).
+
+For the limitations that apply to {{elastic-defend}} in FIPS mode, refer to [{{elastic-defend}}](#ingest-limitations-defend).
 
 ## Limitations [ingest-limitations-all]
 
@@ -158,6 +175,20 @@ Running [{{agent}} configured as an OTel Collector](/reference/fleet/otel-agent.
 
 ::::
 
+### {{elastic-defend}} [ingest-limitations-defend]
+
+```{applies_to}
+stack: ga 9.6+
+```
+
+When you use [{{elastic-defend}} with {{agent}} in FIPS mode](#fips-elastic-defend), these limitations apply:
+
+* {{elastic-defend}} doesn't collect MD5 or SHA-1 file hashes:
+  * If an [MD5 or SHA-1 advanced setting](/solutions/security/configure-elastic-defend/configure-data-volume-for-elastic-endpoint.md#md5-sha1-hashes) is turned on, the `configure_hashes` action fails in the policy response and {{elastic-defend}} shows a degraded status. The same happens when a trusted application, {{elastic-endpoint}} exception, event filter, or blocklist entry references an MD5 or SHA-1 field. The status recovers when you turn off the setting or remove the entries.
+  * Conditions on MD5 or SHA-1 fields never match, except a top-level `does not exist` condition, which always matches, so an entry that relies on it can match more events than you intend. Use SHA-256 hashes instead.
+* {{elastic-defend}} ignores output TLS settings that FIPS mode doesn't allow, such as TLS 1.0 or 1.1, cipher suites with RSA key exchange or ChaCha20, or the X25519 curve. It keeps the allowed values in those settings. It reports a warning for the `load_config` action, so the policy response shows a warning for every protection, and {{elastic-defend}} shows a degraded status until you remove those settings.
+* To switch a host between the FIPS and non-FIPS {{agent}}, [uninstall {{agent}}](/solutions/security/configure-elastic-defend/uninstall-elastic-agent.md) and install the other package. If tamper protection is on, the uninstall requires the uninstall token. Upgrading {{agent}} doesn't switch between the FIPS and non-FIPS packages.
+
 ### Elastic integrations that are not FIPS compatible [ingest-limitations-integrations]
 
 The following {{fleet}}-managed Elastic integrations use cryptographic implementations outside Go's validated FIPS module boundary for core functionality. These integrations cannot be used in FIPS environments, even if combined with other ingest tools that offer FIPS mode. For how {{fleet}} warns about or blocks these integrations, refer to [How {{fleet}} handles integrations that aren't FIPS compatible](#fips-fleet-integrations).
@@ -180,4 +211,4 @@ For limitations that apply when {{agent}} is configured as an OTel Collector, re
 - [MySQL Integration](integration-docs://reference/mysql.md)
 - [Microsoft SQL Server Integration](integration-docs://reference/microsoft_sqlserver.md)
 - [Oracle Integration](integration-docs://reference/oracle.md)
-- [Elastic Defend](integration-docs://reference/endpoint.md)
+- {applies_to}`stack: preview 9.1-9.2, ga 9.3-9.5` [Elastic Defend](integration-docs://reference/endpoint.md). For 9.6.1 and later, refer to [{{elastic-defend}} in FIPS mode](#fips-elastic-defend).
