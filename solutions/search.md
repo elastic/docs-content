@@ -83,6 +83,7 @@ These concepts provide the foundation for understanding how {{es}} stores data a
 
 - [](/solutions/search/get-started/quickstarts.md): Index sample data and run your first search.
 - [Set up {{es}}](/solutions/search/set-up.md): Choose where it runs and connect to it.
+- [Estimate search costs on {{ecloud}}](/solutions/search/estimate-search-costs.md) before you deploy your search application.
 
 ## Related pages [related-pages]
 
