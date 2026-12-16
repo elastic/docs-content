@@ -354,7 +354,7 @@ serverless: ga
 
 Use a non-streaming request to receive the full response as a single JSON object. This is useful if your client or proxy doesn't support server-sent events (SSE) or if your application processes the response as a whole.
 
-For a list of supported services, refer to the [non-streaming chat completion API]({{es-apis}}v9/operation/operation-inference-non-streaming-chat-completion).
+Chat completion models available through EIS support non-streaming. For third-party services, refer to the [non-streaming chat completion API]({{es-apis}}v9/operation/operation-inference-non-streaming-chat-completion). Calling an unsupported service without `/_stream` returns a `400` error.
 
 This example sends a non-streaming request to the Claude Haiku 4.5 endpoint on Elastic {{infer-cap}} Service (EIS) without the `/_stream` suffix:
 
