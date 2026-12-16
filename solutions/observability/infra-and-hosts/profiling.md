@@ -26,7 +26,6 @@ Whichever option you use, profiles show up in the same stacktraces, flamegraphs,
 ## Select a profiling schema [profiling-schema-selector]
 ```{applies_to}
 stack: preview 9.6+
-observability: preview
 ```
 
 OpenTelemetry profiling and Universal Profiling can run in the same deployment, and they store their data in different formats, called schemas. The views show one schema at a time. The schema selector below the search bar in the **Stacktraces**, **Flamegraphs**, and **Functions** views, including the differential views, lets you pick which one to look at. The same selector appears in the profiling views embedded in **Applications** and **Infrastructure**.
@@ -99,7 +98,7 @@ The stacktraces view shows graphs of stacktraces grouped by threads, traces, hos
 
 The different views on the stacktraces page show:
 
-* {applies_to}`stack: preview 9.6+` {applies_to}`observability: preview` **Executables:** stacktraces grouped by executable name
+* {applies_to}`stack: preview 9.6+` **Executables:** stacktraces grouped by executable name
 * **Threads:** stacktraces grouped by the process' thread name
 * **Traces:** un-grouped stacktraces
 * **Hosts:** stacktraces grouped by machine’s hostname or IP address
