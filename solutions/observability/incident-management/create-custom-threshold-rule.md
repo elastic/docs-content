@@ -135,13 +135,13 @@ If you select one field—for example, `host.name`—and `Host A` matches the co
 Configure how the rule responds when it has no data to evaluate or when a previously detected group stops reporting.
 
 :::::{applies-switch}
-::::{applies-item} {serverless: ga, stack: ga 9.2+}
+::::{applies-item} {serverless: ga, stack: ga 9.4+}
 
-The **If there is no data** setting is available in Elastic Stack 9.2.8 and later 9.2 patches, and in 9.3.3 and later releases. In earlier 9.2 and 9.3 patches, select **Alert me if there's no data** to get alerts about missing data.
+Under **If there is no data**, choose one of the following options.
 
 - **Recover active alerts**. Recover active alerts when data is missing without creating new alerts.
 
-  If you upgrade from a version that used the **Alert me if there's no data** checkbox, rules with that checkbox unchecked continue to behave this way.
+  If you upgrade from a version that used the **Alert me if there's no data** checkbox, rules with that option unchecked continue to behave this way.
 
 - **Alert me about the missing data**
   - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
@@ -149,7 +149,7 @@ The **If there is no data** setting is available in Elastic Stack 9.2.8 and late
 - **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
 
 ::::
-::::{applies-item} stack: ga 9.0-9.1
+::::{applies-item} stack: ga 9.0+
 
 To get an alert about missing data, select **Alert me if there's no data**.
 

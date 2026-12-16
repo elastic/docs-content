@@ -69,9 +69,9 @@ Configure how the rule responds when it has no data to evaluate or when a previo
 
 :::::{applies-switch}
 
-::::{applies-item} stack: ga 9.2+
+::::{applies-item} stack: ga 9.2.5!+
 
-The **If there is no data** setting is available starting in Elastic Stack 9.2.5. In earlier 9.2 patches, select **Alert me if there's no data** for rules without grouping or **Alert me if a group stops reporting data** for grouped rules.
+Under **If there is no data**, choose one of the following options.
 
 :::{image} /solutions/images/observability-metrics-alertfiltersandgroup-nodata-options.png
 :alt: Metric threshold alert with alert if there is no data
@@ -81,7 +81,7 @@ The **If there is no data** setting is available starting in Elastic Stack 9.2.5
 
 - **Recover active alerts**. Recover active alerts when data is missing without creating new alerts.
 
-  If you upgrade from a version that used the **Alert me if there's no data** checkbox, rules with that checkbox unchecked continue to behave this way.
+  If you upgrade from a version that used the **Alert me if there's no data** checkbox, rules with that option unchecked continue to behave this way.
 
 - **Alert me about the missing data**
   - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
@@ -90,7 +90,7 @@ The **If there is no data** setting is available starting in Elastic Stack 9.2.5
 
 ::::
 
-::::{applies-item} stack: ga 9.0-9.1
+::::{applies-item} stack: ga 9.0-9.2.4!
 
 To get alerts about missing data, select the no-data alerting checkbox in the rule settings.
 
