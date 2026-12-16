@@ -5,8 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-stream-log-files-edot.html
 applies_to:
   stack: all
-  serverless:
-    observability: all
+  observability: all
 products:
   - id: observability
   - id: cloud-serverless
