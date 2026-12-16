@@ -13,7 +13,7 @@ products:
 
 # Upgrade {{agent}} for AutoOps
 
-When you [connect your ECE, ECK, or self-managed cluster to AutoOps](/deploy-manage/monitor/autoops/cc-connect-self-managed-to-autoops.md), you install an {{agent}} that ships metrics from your cluster to {{ecloud}}. This page explains how to move that agent to a newer version to get fixes and improvements.
+When you [connect your ECE, ECK, or self-managed cluster to AutoOps](/deploy-manage/monitor/autoops/cc-connect-self-managed-to-autoops.md), you install an {{agent}} that ships metrics from your cluster to {{ecloud}}. This page explains how to move that agent to a later version to get fixes and improvements.
 
 The agent version doesn't need to match the version of your {{es}} cluster. Upgrading the agent doesn't change your cluster, and your cluster stays connected to AutoOps.
 
@@ -27,7 +27,7 @@ The agent version doesn't need to match the version of your {{es}} cluster. Upgr
     cd autoops-install
     ```
 
-* {{agent}} versions 9.4.9 and later in the 9.4 series, and 9.5.6 and later, authenticate to AutoOps with the Cloud Connect API key in `ELASTIC_CLOUD_CONNECTED_MODE_API_KEY` instead of the AutoOps token. Agents installed with the installation wizard already have this variable. If yours doesn't, repeat the steps to [connect to AutoOps](/deploy-manage/monitor/autoops/cc-connect-self-managed-to-autoops.md#connect-to-autoops) to get a key before you upgrade.
+* {{agent}} versions 9.4.9 and later in the 9.4 series, and 9.5.6 and later, authenticate to AutoOps with the Cloud Connect API key in `ELASTIC_CLOUD_CONNECTED_MODE_API_KEY` instead of the AutoOps token. Agents installed with the installation wizard already have this variable. If yours doesn't, repeat the steps to [connect to AutoOps](/deploy-manage/monitor/autoops/cc-connect-self-managed-to-autoops.md#connect-to-autoops) to get a key before you upgrade. The upgrade script stops without changing anything when the new version needs the key and the agent doesn't have it.
 
 ## Upgrade the agent [upgrade-agent]
 
@@ -39,7 +39,7 @@ Follow the steps for the installation method that was used to install the agent.
 :::::{tab-item} {{k8s}} manifest or Docker
 :sync: upgrade-script
 
-The `upgrade/upgrade_autoops.sh` script upgrades agents that were installed with the {{k8s}} YAML manifest or with the Docker command. It also works with Podman. The script finds the agent, changes its version, and keeps your credentials and settings. It never prints the values of your environment variables.
+The `upgrade/upgrade_autoops.sh` script upgrades agents that were installed with the {{k8s}} YAML manifest or with the Docker command. It also works with Podman. The script finds the agent and changes its version. It keeps your settings and the credentials that the new version uses, and removes the AutoOps token variables that the new version no longer reads. It never prints the values of your environment variables.
 
 1. Run a dry run. It finds the agent and shows what would change, without changing anything:
 
@@ -49,7 +49,7 @@ The `upgrade/upgrade_autoops.sh` script upgrades agents that were installed with
 
     If the agent runs in a {{k8s}} namespace other than the current one, add `--namespace <namespace>`. If more than one agent is found, the script lists them and tells you which option to add to pick one.
 
-2. Check the plan. It shows the current and the new image, the settings that are kept, and the settings that are added.
+2. Check the plan. It shows the current and the new image, the settings that are kept, the settings that are added, and the environment variables that are removed. Variables are listed by name only.
 3. Run the upgrade. The script asks you to confirm before it changes anything. To skip the question, for example in automation, add `--yes`.
 
     ```sh
@@ -58,10 +58,15 @@ The `upgrade/upgrade_autoops.sh` script upgrades agents that were installed with
 
 What happens next depends on the platform:
 
-* **{{k8s}}**: The script changes the image of the agent container and waits for the rollout to finish. The manifest is not applied again, so your Secret, resources, and volumes stay as they are. If the new version doesn't become ready in time, the previous version is restored.
-* **Docker**: The script starts a new container on the new image with the same environment, command, limits, network, and volumes. The old container is kept as `<name>.autoops-backup`. If the new container doesn't stay up, the old one is started again.
+* **{{k8s}}**: The script changes the image and the environment variables of the agent container and waits for the rollout to finish. The manifest is not applied again, so your Secret, resources, and volumes stay as they are. If the new version doesn't become ready in time, the previous version is restored.
+* **Docker**: The script starts a new container on the new image with the same command, limits, network, and volumes, and the same environment except for the variables that the plan lists as removed. The old container is kept as `<name>.autoops-backup`. If the new container doesn't stay up, the old one is started again.
 
 The upgrade also adds a `GOMEMLIMIT` at 80% of the agent's memory limit when the agent has a memory limit and no `GOMEMLIMIT`. This helps the agent free memory before it reaches the limit. To set a memory limit during the upgrade, add `--memory-limit <size>`, for example `--memory-limit 512Mi`. To change the version and nothing else, add `--no-defaults`.
+
+The upgrade also changes how the agent authenticates:
+
+* **AutoOps token**: When the new version authenticates with the Cloud Connect API key, the script removes `AUTOOPS_TOKEN` and `AUTOOPS_TEMP_RESOURCE_ID` from the agent, because that version no longer reads them. On {{k8s}}, the values stay in your Secret. A rollback brings the variables back. To keep them, add `--keep-unused-env`.
+* **Configuration file**: An agent that runs the configuration file inside the image gets the configuration of the new version. If you mounted your own configuration file, the script keeps it and doesn't update it, so check that it works with the new version. To switch to the configuration file inside the new image, add `--reset-config`. Changes you made in your own file are then not carried over.
 
 For all options and exit codes, refer to the [`autoops-install` README](https://github.com/elastic/autoops-install#upgrading-an-installed-agent).
 
@@ -76,7 +81,7 @@ If you installed the agent with Docker Compose, change the version in the `image
 
 On Linux, upgrade the agent by running the installation script again with the new version and the `--reinstall` option. The script removes the installed agent and installs the new version with its own configuration file.
 
-1. Collect the parameters you used for the installation. Nothing is carried over from the old installation, so you have to pass all of them again. If you no longer have them, repeat the steps to [connect to AutoOps](/deploy-manage/monitor/autoops/cc-connect-self-managed-to-autoops.md#connect-to-autoops) to generate the command again.
+1. Collect the parameters you used for the installation. Nothing is carried over from the old installation, so you have to pass them all again. If you no longer have them, repeat the steps to [connect to AutoOps](/deploy-manage/monitor/autoops/cc-connect-self-managed-to-autoops.md#connect-to-autoops) to generate the command again.
 2. Run the script with `--version` and `--reinstall`:
 
     ```sh
@@ -169,7 +174,7 @@ If the agent runs but no data arrives, refer to [](/deploy-manage/monitor/autoop
 
 If you need to go back to the previous version:
 
-* **{{k8s}} manifest or Docker**: Run the script with `--rollback`. On {{k8s}}, the Deployment goes back to its previous revision. On Docker, the backup container is started again under the original name.
+* **{{k8s}} manifest or Docker**: Run the script with `--rollback`. On {{k8s}}, the Deployment goes back to its previous revision. On Docker, the backup container is started again under the original name. Environment variables that the upgrade removed are restored.
 
     ```sh
     ./upgrade/upgrade_autoops.sh --rollback

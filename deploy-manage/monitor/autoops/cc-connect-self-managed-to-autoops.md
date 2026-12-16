@@ -377,7 +377,7 @@ Remember that you must install a separate, dedicated {{agent}} for each cluster.
 
 ### Upgrade {{agent}}
 
-To move the agent that ships metrics from your cluster to a newer version, refer to [](/deploy-manage/monitor/autoops/cc-upgrade-autoops-agent.md).
+To move the agent that ships metrics from your cluster to a later version, refer to [](/deploy-manage/monitor/autoops/cc-upgrade-autoops-agent.md).
 
 ### Disconnect a cluster
 
