@@ -3,7 +3,7 @@ navigation_title: Get started with OpenTelemetry profiling
 description: Set up OpenTelemetry profiling in Elastic Observability. Check host requirements, deploy the eBPF profiler with Elastic Agent or the OTel Collector, and verify that profiles reach Kibana.
 applies_to:
   stack: preview 9.6+
-  observability: preview
+  observability: unavailable
 products:
   - id: observability
 type: how-to
