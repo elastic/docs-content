@@ -5,8 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-monitor-datasets.html
 applies_to:
   stack: beta
-  serverless:
-    observability: beta
+  observability: beta
 products:
   - id: observability
   - id: cloud-serverless
@@ -42,8 +41,7 @@ The Data Set Quality page provides several ways to help you investigate issues. 
 
 ### Find failed documents with failure store
 ```{applies_to}
-serverless:
-  observability: ga
+observability: ga
 ```
 
 To help diagnose issues with ingestion or mapping, documents that are rejected during ingestion are sent to a dedicated data stream called failure store. On the **Data Set Quality** page, data streams with documents in the failure store will show a percentage in the **Failed docs (%)** column. The failed docs percentage gives you a quick look at the magnitude of potential problems in your ingestion process.

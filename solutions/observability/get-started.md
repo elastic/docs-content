@@ -6,8 +6,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/index.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: cloud-serverless
   - id: observability
@@ -54,7 +53,7 @@ Elastic {{observability}} can collect telemetry data from hosts, containers, and
 2. Select one of these options:
     * **OpenTelemetry: Full {{observability}}**: Collect native OpenTelemetry metrics and logs.
     * **{{product.elastic-agent}}: Logs & Metrics**: Bring data from Elastic integrations.
-3. {applies_to}`serverless: { observability: preview }` {applies_to}`stack: preview 9.4+` Select an ingestion mode:
+3. {applies_to}`observability: preview` {applies_to}`stack: preview 9.4+` Select an ingestion mode:
     * **Classic ingestion**: Ingest Data through standard Elastic data streams.
     * **Wired Streams**: Route logs through [wired streams](/solutions/observability/streams/get-data-in.md#get-data-in-wired), a managed log hierarchy with centralized data retention and routing. Logs are sent to root log streams, while metrics and traces continue through standard data streams. If you haven't enabled wired streams, you'll be prompted to do so.
 4. Follow the instructions for your platform.
@@ -71,7 +70,7 @@ Elastic {{observability}} can collect telemetry data from {{k8s}} through {{agen
 2. Select one of these options:
     * **OpenTelemetry: Full {{observability}}**: Collect native OpenTelemetry metrics and logs.
     * **{{product.elastic-agent}}: Logs & Metrics**: Bring data from Elastic {{integrations}}.
-3. {applies_to}`serverless: { observability: preview }` {applies_to}`stack: preview 9.4+` Select an ingestion mode:
+3. {applies_to}`observability: preview` {applies_to}`stack: preview 9.4+` Select an ingestion mode:
     * **Classic ingestion**: Ingest data through standard Elastic data streams.
     * **Wired Streams**: Route logs through [wired streams](/solutions/observability/streams/get-data-in.md#get-data-in-wired), a managed log hierarchy with centralized data retention and routing. Logs are sent to root log streams, while metrics and traces continue through standard data streams. If you haven't enabled wired streams, you'll be prompted to do so.
 4. Follow the instructions for your platform.
