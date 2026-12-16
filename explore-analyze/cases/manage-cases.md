@@ -16,12 +16,12 @@ products:
   - id: security
   - id: observability
   - id: cloud-serverless
-description: Edit case details, perform bulk actions, and export or import cases between spaces or across stack upgrades.
+description: Edit case details, run workflows on cases and observables, perform bulk actions, and export or import cases between spaces or across stack upgrades.
 ---
 
 # Manage cases [manage-cases]
 
-Browse the case list, edit case details, and perform bulk actions like deleting or updating multiple cases. You can also export and import cases between spaces or when upgrading to a new stack version.
+Browse the case list, edit case details, run workflows on cases, and perform bulk actions like deleting or updating multiple cases. You can also export and import cases between spaces or when upgrading to a new stack version.
 
 ## View and organize the case list [view-case-list]
 
@@ -109,13 +109,13 @@ You can apply a different [case template](manage-case-templates.md) to an existi
 ## Run a workflow on cases [run-workflow-from-case]
 
 ```{applies_to}
-serverless: ga
 stack: ga 9.6+
+serverless: ga
 ```
 
 Run an [Elastic workflow](/explore-analyze/workflows.md) on cases, observables, or attached alerts and events without leaving the case. For example, enrich an IP address observable or start a response on a host. The case's activity feed records who ran which workflow, and on what.
 
-Before you start, make sure that:
+Before you begin, make sure that:
 
 - You meet the [workflows prerequisites](/explore-analyze/workflows/get-started/build-your-first-workflow.md#workflows-prerequisites).
 - Your role has **Cases: All** for every case you select. If you lack it for any selected case, the workflow doesn't run on any of them.
@@ -129,10 +129,10 @@ To run a workflow:
 
     * **A case**: Open the case, then select **Run workflow** from the case actions menu.
     * **Up to 10 cases**: On the **Cases** page, select the cases, then select **Bulk actions** → **Run workflow**. For one case, you can also select **Run workflow** from the case's row actions.
-    * **Observables**: In the case's **Observables** section, select **Run workflow** from an observable's action menu {icon}`boxes_horizontal`. For several observables, select their checkboxes, then select **Bulk actions** → **Run workflow**. Observables require the appropriate [subscription](/explore-analyze/cases/attach-objects-to-cases.md#add-case-observables).
-    * **Attached alerts or events**: In an {{elastic-sec}} case, select **Run workflow** from an attached alert's or event's actions menu. For several, select them, then select **Run workflow** from the bulk actions.
+    * **Observables**: In the case's **Observables** section, select **Run workflow** from an observable's actions menu {icon}`boxes_vertical`. For several observables, select their checkboxes, then select **Bulk actions** → **Run workflow**. Observables require the appropriate [subscription](/explore-analyze/cases/attach-objects-to-cases.md#add-case-observables).
+    * **Attached alerts or events**: In an {{elastic-sec}} case, select **Run workflow** from an attached alert's or event's actions menu. For several, select them, then select **Run workflow** from the bulk actions menu.
 
-2. In **Select workflow**, choose an enabled workflow. If your administrator set [available workflow tags](/explore-analyze/cases/configure-case-settings.md#cases-workflow-tags), the list shows only workflows with those tags.
+2. In the **Select workflow** dialog, select an enabled workflow. If your administrator set [available workflow tags](/explore-analyze/cases/configure-case-settings.md#cases-workflow-tags), the list shows only workflows with those tags.
 3. Select **Run workflow**. If the workflow has required inputs, {{kib}} asks for them first.
 
 The workflow runs once for everything you selected, not once per case. To follow its progress, select **View workflow execution** in the confirmation message. The workflow gets the IDs of the selected items in `event`. For the fields it can use, refer to [Data from Run workflow actions](/explore-analyze/workflows/triggers/manual-triggers.md#manual-triggers-run-workflow-data).
@@ -145,7 +145,7 @@ A case can hold up to 10,000 activity entries. When a case reaches that limit, t
 
 ## Bulk-manage cases [bulk-manage-cases]
 
-From the **Cases** page, select one or more cases to perform bulk actions such as deleting cases or changing their status, severity, assignees, or tags.
+From the **Cases** page, select one or more cases to perform bulk actions such as deleting cases or changing their status, severity, assignees, or tags. {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` To run a workflow on up to 10 selected cases, refer to [Run a workflow on cases](#run-workflow-from-case).
 
 ## Export and import cases [export-import-cases]
 

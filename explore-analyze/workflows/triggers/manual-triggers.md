@@ -2,7 +2,7 @@
 applies_to:
   stack: preview 9.3, ga 9.4+
   serverless: ga
-description: Understand manual triggers and how to create and configure them.
+description: Start Elastic workflows on demand with manual triggers from the Workflows UI, the API, or Run workflow actions on alerts, events, and cases. Define input parameters and read the data each run gets.
 products:
   - id: kibana
   - id: cloud-serverless
@@ -27,6 +27,7 @@ This allows you to run a workflow manually by:
 
 * Clicking **Run** in the Workflows UI
 * Calling the workflow execution API, either directly or from an external system
+* Selecting **Run workflow** on {{elastic-sec}} alerts or events, or on cases. For the data these runs get, refer to [Data from Run workflow actions](#manual-triggers-run-workflow-data).
 
 ## Authorization
 
@@ -88,7 +89,7 @@ stack: ga 9.4+
 serverless: ga
 ```
 
-When someone uses **Run workflow** on {{elastic-sec}} alerts or events, or on cases, the workflow receives the selected items in `event`. Your steps can act on them directly, without asking for inputs.
+When you use **Run workflow** on {{elastic-sec}} alerts or events, or on cases, the workflow receives the items you selected in `event`. Your steps can act on them directly, without asking for inputs.
 
 | Run on | `event` contains |
 |---|---|
@@ -98,12 +99,13 @@ When someone uses **Run workflow** on {{elastic-sec}} alerts or events, or on ca
 | Observables in a case {applies_to}`stack: ga 9.6+` | `caseIds`: The case's ID.<br>`observableIds`: The selected observables' IDs.<br>`observableTypeKeys`: Each observable's type key, in the same order as `observableIds`. |
 | Alerts or events in a case {applies_to}`stack: ga 9.6+` | The fields for {{elastic-sec}} alerts or events, plus `caseIds` with the case's ID. |
 
-`event` doesn't include observable values. To read them, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step and look up each ID from `observableIds`.
+{applies_to}`stack: ga 9.6+` `event` doesn't include observable values. To read them, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step and look up each ID from `observableIds`.
 
-To read a dotted event field, use bracket notation, such as `{{ event.documents[0]['host.name'][0] }}`. Events include runtime fields defined in the index mappings, but not runtime fields defined only in a data view.
+{applies_to}`stack: ga 9.6+` To read a dotted event field, use bracket notation, such as `{{ event.documents[0]['host.name'][0] }}`. Events include runtime fields defined in the index mappings, but not runtime fields defined only in a data view.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` {{kib}} reads the selected alerts and events with the privileges of the user who runs the workflow. It leaves out items that were deleted or that the user can't read, and the run fails only if it can't read any of them. A run can include up to 500 alerts or events.
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` {{kib}} reads the selected alerts and events with the privileges of the user who runs the workflow. It leaves out deleted items and items that the user can't read, and the run fails only if it can't read any of them. A run can include up to 500 alerts or events.
 
 :::{note}
-In {{stack}} 9.5 and earlier, the data for events depended on where you started the run. From the legacy alert details flyout, the workflow got each event's raw `_source`, with nested objects such as `host: { name: "web-01" }`. If a workflow reads event fields through nested objects, update it to read dotted field names, such as `['host.name']`.
+:applies_to: stack: ga 9.4-9.5
+The data for events depends on where you start the run. From the alert details flyout, the workflow gets each event's raw `_source`, with nested objects such as `host: { name: "web-01" }`. After an upgrade, every entry point sends dotted field names with array values, so update workflows that read event fields through nested objects to read dotted names, such as `['host.name']`.
 :::
