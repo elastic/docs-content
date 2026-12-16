@@ -14,7 +14,6 @@ products:
 sub:
   plugin-host: "Claude"
   skill-invocation-prefix: "/"
-  skill-invocation-alternate: ""
   skill-command-example: "/elastic:elasticsearch-esql"
 ---
 
