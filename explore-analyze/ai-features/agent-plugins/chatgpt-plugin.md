@@ -27,8 +27,8 @@ You install the plugin in ChatGPT, not in {{es}}, {{kib}}, or your {{serverless-
 Unlike the [Elastic plugin for Claude](claude-plugin.md) and the [Elastic plugin for Cursor](cursor-plugin.md), this plugin connects the agent to your data, not only to documentation and skills.
 
 :::{important}
-This plugin is for {{serverless-full}} users.
-Installing it starts an {{ecloud}} sign-in for the {{mcp-service}}, and you can't skip that step, so the plugin isn't a practical way to get the skills on their own.
+This plugin is aimed at {{serverless-full}} users.
+In ChatGPT, installing it starts an {{ecloud}} sign-in for the {{mcp-service}} that you can't skip, so it isn't a practical way to get the skills on their own.
 To use the skills with an {{ech}} deployment or a self-managed cluster, [install them directly](/explore-analyze/ai-features/agent-skills.md#installation) from [elastic/agent-skills](https://github.com/elastic/agent-skills) instead.
 
 After you sign in, the connection acts as you: it can reach the {{serverless-short}} projects you have access to, apart from those with traffic filters attached, and take the same actions you can.
@@ -61,7 +61,7 @@ For the full picture of what the service can and can't do, including its [availa
 ## Requirements
 
 - A ChatGPT account that can install plugins. Your workspace admin can restrict which plugins members install.
-- An {{ecloud}} account with at least one {{serverless-short}} project. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md). Installing the plugin signs you in to the {{mcp-service}}, so an account is required, not optional.
+- An {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md). An existing {{serverless-short}} project is optional: you can create one from the agent after you connect.
 - To install the plugin in Codex CLI, version 0.153.0 or later, which added support for the remote marketplace the plugin is published in. Version 0.147.0 is enough only if you install the plugin from a local package.
 - To create a {{serverless-short}} project from ChatGPT or Codex, the **Organization owner** role, or the **Admin** [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) scoped to all projects of the type you're creating. A custom role isn't enough on its own: custom roles grant the same {{ecloud}} privileges as **Viewer**.
 
@@ -94,9 +94,10 @@ codex plugin add elastic@openai-curated-remote
 :::::
 
 :::::{step} Sign in to {{ecloud}}
-Installing the plugin prompts you to connect the {{mcp-service}}. In ChatGPT on the web, select **Connect** and then **Connect Elastic**.
+In ChatGPT on the web, installing the plugin prompts you to connect the {{mcp-service}}: select **Connect** and then **Connect Elastic**.
+You can't skip this prompt. If you cancel it or close the sign-in tab, the plugin isn't installed.
 
-You can't skip this step. If you cancel the prompt or close the sign-in tab, the plugin isn't installed.
+If you installed with `codex plugin add`, the command installs the bundle without prompting. Sign in the first time you use a tool that needs the service, and approve the request when the agent asks.
 
 Sign in to {{ecloud}}. The consent page names your organization and the access the connection will have, based on your current roles. Review it, and then authorize the connection.
 
@@ -147,12 +148,14 @@ Uninstalling the plugin removes its bundle, but doesn't disconnect the {{mcp-ser
 
 When you install the plugin from the plugin directory, your authorization belongs to the Elastic plugin itself. Disconnect it in **Settings** → **Plugins** → **Elastic**. Refer to [Connecting and managing app accounts in ChatGPT](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt) in the ChatGPT documentation.
 
-If you instead registered the {{mcp-service}} yourself as a standalone server, Codex keeps separate credentials for it. Run `codex mcp get elastic` to check: if it reports a direct connection to `https://mcp.elastic.co/mcp`, clear those credentials with `codex mcp logout elastic`.
+If you signed in from Codex, it also stores credentials locally. Clear them with `codex mcp logout elastic`.
 
 :::{important}
-If you do have a standalone server, run `codex mcp logout elastic` *before* you uninstall it.
+Run `codex mcp logout elastic` *before* you uninstall the plugin or remove a server you registered yourself.
 The command looks the server up in your configuration, so it fails once the configuration that defines it is gone, leaving the stored tokens behind.
 :::
+
+If you registered the {{mcp-service}} yourself as a standalone server, rather than getting it from the plugin, check your Codex configuration for that entry and remove it as well. `codex mcp get elastic` reports the same endpoint either way, so it doesn't tell the two apart.
 
 :::{note}
 The {{mcp-service}} doesn't use a {{kib}} OAuth client, so its authorization doesn't appear on the [Application connections](/deploy-manage/app-connections/manage-app-connections.md) page in the {{ecloud}} Console. That page manages the per-project OAuth clients used by the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md).
