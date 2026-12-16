@@ -1,6 +1,6 @@
 ---
 navigation_title: Federated identity authentication
-description: Use federated identity authentication, formerly cloud connectors, to connect Elastic Managed integrations to AWS, Azure, and Google Cloud without long-lived credentials.
+description: Use federated identity authentication to connect Elastic Managed integrations to AWS, Azure, and Google Cloud without long-lived credentials.
 applies_to:
   stack: ga 9.5+, preview 9.2-9.4
   serverless: ga
