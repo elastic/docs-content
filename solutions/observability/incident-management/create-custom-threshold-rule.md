@@ -130,12 +130,14 @@ If the `Host A, Architecture A` group matches the rule conditions, but the `Host
 
 If you select one field—for example, `host.name`—and `Host A` matches the conditions but `Host B` doesn't, one alert triggers for `Host A`. If both groups match the conditions, alerts trigger for both groups.
 
-## Trigger "no data" alerts (optional) [observability-create-custom-threshold-alert-rule-trigger-no-data-alerts-optional]
+## Handle missing data [observability-create-custom-threshold-alert-rule-trigger-no-data-alerts-optional]
+
+Configure how the rule responds when it has no data to evaluate or when a previously detected group stops reporting.
 
 ::::{applies-switch}
-:::{applies-item} {serverless: ga, stack: ga 9.4+}
+:::{applies-item} {serverless: ga, stack: ga 9.2+}
 
-If there is no data, you have the following options to control the alert behavior:
+The **If there is no data** setting is available in Elastic Stack 9.2.8 and later 9.2 patches, and in 9.3.3 and later releases. In earlier 9.2 and 9.3 patches, select **Alert me if there's no data** to get alerts about missing data.
 
 - **Recover active alerts**: Recover active alerts when data is missing; no new alerts are created.
 - **Alert me about the missing data**
@@ -143,14 +145,12 @@ If there is no data, you have the following options to control the alert behavio
   - If **Group alerts by** is not used: Trigger a “no data” alert when no data is returned during rule execution, or when the rule fails to query {{es}}.
 - **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
 
+When you edit a rule that still uses the previous checkbox settings, Kibana selects **Recover active alerts** if the applicable checkbox was cleared or **Alert me about the missing data** if it was selected. Upgrading Kibana preserves your saved setting. Kibana saves the displayed option when you save the rule.
+
 :::
-:::{applies-item} stack: ga 9.0+
-Optionally configure the rule to trigger an alert when:
+:::{applies-item} stack: ga 9.0-9.1
 
-* there is no data, or
-* a group that was previously detected stops reporting data.
-
-To do this, select **Alert me if there's no data**.
+To get an alert about missing data, select **Alert me if there's no data**.
 
 The behavior of the alert depends on any active **group alerts by** fields:
 

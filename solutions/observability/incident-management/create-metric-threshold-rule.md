@@ -42,14 +42,7 @@ In this example, the conditions state that you receive a critical alert for host
 
 {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Crossing the warning threshold triggers the **Warning** action group. Crossing the critical threshold triggers the **Alert** action group. The alert's severity matches whichever threshold triggered it (`warning` or `critical`), and you can use those values in [per-alert snooze](/explore-analyze/alerting/alerts/view-alerts.md) conditions to automatically unsnooze an alert when its severity changes.
 
-{applies_to}`stack: ga =9.0, removed 9.1+` {applies_to}`serverless: unavailable` When you select **Alert me if there’s no data**, the rule triggers if the metrics don’t report any data over the expected time period, or if the rule fails to query {{es}}. 
-
-
-:::{image} /solutions/images/observability-metrics-alert-nodata.png
-:alt: Metric threshold alert with alert if there is no data
-:screenshot:
-:width: 90%
-:::
+In the **Advanced options**, you can change the number of consecutive runs that must meet the rule conditions before an alert occurs. The default value is `1`.
 
 ## Filtering and grouping [filtering-and-grouping]
 
@@ -70,11 +63,15 @@ If you include the same field in both your **Filter** and your **Group by**, you
 
 ::::
 
+## Handle missing data
+
+Configure how the rule responds when it has no data to evaluate or when a previously detected group stops reporting.
+
 :::::{applies-switch}
 
-::::{applies-item} stack: ga 9.1+
+::::{applies-item} stack: ga 9.2+
 
-If there is no data, you have the following options to control the alert behavior:
+The **If there is no data** setting is available starting in Elastic Stack 9.2.5. In earlier 9.2 patches, select **Alert me if there's no data** for rules without grouping or **Alert me if a group stops reporting data** for grouped rules.
 
 :::{image} /solutions/images/observability-metrics-alertfiltersandgroup-nodata-options.png
 :alt: Metric threshold alert with alert if there is no data
@@ -87,11 +84,21 @@ If there is no data, you have the following options to control the alert behavio
   - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
   - If **Group alerts by** is not used: Trigger a “no data” alert when no data is returned during rule execution, or when the rule fails to query {{es}}.
 - **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
+
+When you edit a rule that still uses the previous checkbox settings, Kibana selects **Recover active alerts** if the applicable checkbox was cleared or **Alert me about the missing data** if it was selected. Upgrading Kibana preserves your saved setting. Kibana saves the displayed option when you save the rule.
 ::::
 
-::::{applies-item} stack: ga =9.0
+::::{applies-item} stack: ga 9.0-9.1
 
-When you select **Alert me if a group stops reporting data**, the rule is triggered if a group that previously reported metrics does not report them again over the expected time period.
+For a rule without grouping, expand **Advanced options** and select **Alert me if there's no data**. This setting alerts you when the metrics stop reporting over the expected time period or when the rule fails to query {{es}}.
+
+:::{image} /solutions/images/observability-metrics-alert-nodata.png
+:alt: Metric threshold rule with the missing-data checkbox under Advanced options
+:screenshot:
+:width: 90%
+:::
+
+For a grouped rule, select **Alert me if a group stops reporting data**. This setting alerts you when a previously detected group stops reporting metrics over the expected time period.
 
 :::{image} /solutions/images/observability-metrics-alertfiltersandgroup-nodata-alert.png
 :alt: Metric threshold alert with alert if there is no data
@@ -102,9 +109,6 @@ When you select **Alert me if a group stops reporting data**, the rule is trigge
 ::::
 
 :::::
-
-In the **Advanced options**, you can change the number of consecutive runs that must meet the rule conditions before an alert occurs. The default value is `1`.
-
 
 ## Action types [action-types-metrics]
 
