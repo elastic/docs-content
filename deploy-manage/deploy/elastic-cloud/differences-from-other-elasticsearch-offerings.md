@@ -130,6 +130,9 @@ These capabilities cover alerting, notifications, reporting, and AI-assisted exp
 | **Feature** | {{ech}} | Serverless Elasticsearch projects | Serverless notes |
 |---------|----------------------|-----------------------------------|------------------|
 | [**Search applications**](/solutions/elasticsearch-solution-project/search-applications.md) |  ✅ UI <br><br>✅ APIs<br><br>✅ Maintenance mode (beta) | ❌ UI<br><br>✅ API<br><br>✅ Maintenance mode (beta) | UI not available in Serverless |
+| **[Managed {{es}} _bulk endpoint](/reference/managed-inputs/elasticsearch-bulk.md)** | ✅ | ✅ | |
+| **[Managed OTLP Endpoint](/reference/managed-inputs/managed-otlp-endpoint.md)** | ✅ | ✅ | |
+| **[Managed Prometheus Remote Write endpoint](/reference/managed-inputs/prometheus-remote-write.md)** | ✅ | ✅ | |
 
 ### {{es}} {{vectordb}} [elasticsearch-vector-database]
 
@@ -193,7 +196,7 @@ This table compares the Security solution on {{ech}} deployments with {{serverle
 | **[Kibana Alerts](/deploy-manage/monitor/monitoring-data/configure-stack-monitoring-alerts.md)** | ✅ | ✅ | |
 | **Kibana navigation** | Standard layout | Different layout | UI differences in Security projects |
 | **[LogsDB](/manage-data/data-store/data-streams/logs-data-stream.md)** | Optional | ✅ | - Enabled by default <br>- Cannot be disabled |
-| **[Managed {{es}} _bulk endpoint](/reference/managed-inputs/elasticsearch-bulk.md)** | ✅ | ✅ | |
+| **[Managed {{es}} _bulk endpoint](/reference/managed-inputs/elasticsearch-bulk.md)** | ✅ | ❌ | |
 | **[Managed OTLP Endpoint](/reference/managed-inputs/managed-otlp-endpoint.md)** | ✅ | ✅ | |
 | **[Managed Prometheus Remote Write endpoint](/reference/managed-inputs/prometheus-remote-write.md)** | ✅ | ✅ | |
 | **SIEM capabilities** | ✅ | ✅ | Core functionality supported |
@@ -240,6 +243,10 @@ Index management
 * `indices/open` operations
 * Recovery and stats operations
 * Force merge operations
+
+Machine learning
+:   * {{anomaly-detect-cap}} results operations: Get buckets, get categories, get influencers, and get records. Get overall buckets is available.
+* All {{anomaly-detect}} model snapshot operations
 
 When attempting to use an unavailable API, you'll receive this error:
 

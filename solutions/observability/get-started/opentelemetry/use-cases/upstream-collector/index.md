@@ -1,6 +1,6 @@
 ---
 navigation_title: Upstream OpenTelemetry Collector
-description: Send data from an upstream OpenTelemetry Collector to a self-managed Elastic Stack by routing it through an {{agent}} gateway.
+description: Send data from an upstream OpenTelemetry Collector to a self-managed Elastic Stack by routing it through an Elastic Agent gateway.
 applies_to:
   deployment:
     self: ga 9.2+

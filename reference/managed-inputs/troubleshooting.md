@@ -3,13 +3,17 @@ navigation_title: Troubleshooting
 description: Resolve common issues when sending data to the Elastic Cloud Managed OTLP Endpoint.
 applies_to:
   serverless:
+    elasticsearch: ga
     observability: ga
     security: ga
   deployment:
     ech: ga
 products:
   - id: cloud-serverless
+  - id: cloud-hosted
+  - id: elasticsearch
   - id: observability
+  - id: security
   - id: edot-collector
 ---
 
@@ -26,7 +30,9 @@ The following sections provide troubleshooting information for the Elastic Cloud
 
 ### Resolution
 
-Set up an {{agent}} using one of the quickstart guides:
+Set up an OpenTelemetry Collector or SDK and point it at the {{motlp}}. For any OTLP-compatible collector or SDK, follow [](/solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md).
+
+{applies_to}`serverless: { observability: ga }` In Observability projects, you can also set up an {{agent}} using one of the quickstart guides:
 
 - [Kubernetes Quickstart](https://www.elastic.co/docs/solutions/observability/get-started/opentelemetry/quickstart/serverless/k8s)
 - [Hosts & VMs Quickstart](https://www.elastic.co/docs/solutions/observability/get-started/opentelemetry/quickstart/serverless/hosts_vms)
