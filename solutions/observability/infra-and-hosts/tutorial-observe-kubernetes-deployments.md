@@ -560,10 +560,11 @@ There are many ways to deploy APM when working with Kubernetes, but this guide a
 If you want to manage APM yourself, there are a few alternative options:
 
 ::::{dropdown} Expand alternatives
-* [{{ecloud}} on Kubernetes (ECK)](/deploy-manage/deploy/cloud-on-k8s.md) — The Elastic recommended approach for managing APM Server deployed with Kubernetes. Built on the Kubernetes Operator pattern, ECK extends basic Kubernetes orchestration capabilities to support the setup and management of APM Server on Kubernetes.
-* Deploy APM Server as a DaemonSet — Ensure a running instance of APM Server on each node in your cluster. Useful when all pods in a node should share a single APM Server instance.
-* Deploy APM Server as a sidecar — For environments that should not share an APM Server, like when directing traces from multiple applications to separate {{es}} clusters.
-* [Download and install APM Server](/solutions/observability/apm/get-started.md) — The classic, non-Kubernetes option.
+* [Set up APM Server on your own hosts](/solutions/observability/apm/apm-server/setup.md)
+* Deploy APM Server on Kubernetes
+    * [With ECK](/deploy-manage/deploy/cloud-on-k8s/apm-server.md) — Elastic recommends using the ECK operator to deploy and manage APM Server on Kubernetes.
+    * As a DaemonSet — Run an instance of APM Server on each node in your cluster. This is useful when all pods on a node share a single APM Server instance.
+    * As a sidecar — Run APM Server alongside your application in the same pod. This is useful when applications need separate APM Server instances, such as when they send traces to different {{es}} clusters.
 
 ::::
 
