@@ -4,8 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-synthetics-lightweight.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -479,7 +478,7 @@ $$$monitor-http-password$$$
 
 $$$monitor-http-kerberos$$$
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: { observability: ga }` **`kerberos`**
+{applies_to}`stack: ga 9.6+` {applies_to}`observability: ga` **`kerberos`**
 :   Type: object
 
     Authenticate with an endpoint protected by Kerberos, such as an intranet site behind Microsoft Active Directory. The monitor negotiates the ticket using SPNEGO (Simple and Protected GSSAPI Negotiation Mechanism).
@@ -552,7 +551,7 @@ $$$monitor-http-kerberos$$$
 
 $$$monitor-http-ntlm$$$
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: { observability: ga }` **`ntlm`**
+{applies_to}`stack: ga 9.6+` {applies_to}`observability: ga` **`ntlm`**
 :   Type: object
 
     Authenticate with an endpoint that uses NT LAN Manager (NTLM), most often a Windows-integrated service.

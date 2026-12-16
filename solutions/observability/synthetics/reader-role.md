@@ -33,8 +33,7 @@ Instead, you can create a reader role, called something like `synthetics_reader_
 ### Allow running tests and managing alert rules [synthetics-read-sub-feature-privileges]
 ```{applies_to}
 stack: ga 9.4+
-serverless:
-  observability: ga
+observability: ga
 ```
 
 In {{stack}}, these sub-feature privileges are available starting with versions 9.4.8 and 9.5.5. On its own, the `Synthetics and Uptime`: `read` privilege doesn't allow users to run tests or change alert rules. To grant either capability without allowing users to create, edit, or delete monitors:

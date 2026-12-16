@@ -4,8 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-synthetics-manage-monitors.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -23,7 +22,7 @@ This page lists only monitors defined in the current cluster or {{serverless-sho
 For more information, refer to the following topics:
 
 * {applies_to}`stack: ga 9.5+` [Remote monitors](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-remote-monitors).
-* {applies_to}`serverless: { observability: ga }` [Monitors from linked projects](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-linked-monitors).
+* {applies_to}`observability: ga` [Monitors from linked projects](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-linked-monitors).
 ::::
 
 ## Update a monitor [manage-monitors-config]
@@ -96,7 +95,7 @@ Alternatively, you can temporarily disable a monitor by updating the monitor’s
 
 ## Recover unhealthy monitors [manage-monitors-health]
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: { observability: ga }`
+{applies_to}`stack: ga 9.4+` {applies_to}`observability: ga`
 
 Synthetics automatically detects when a monitor has a broken {{fleet}] integration — for example, if an agent policy or {{fleet}} package policy is deleted after the monitor was configured — and surfaces health status directly in the UI.
 
