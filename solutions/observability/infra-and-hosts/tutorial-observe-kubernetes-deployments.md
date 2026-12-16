@@ -555,7 +555,9 @@ Think of a latency spike — APM can help you narrow the scope of your investiga
 
 Application monitoring data is streamed from your applications running in Kubernetes to APM, where it is validated, processed, and transformed into {{es}} documents.
 
-APM Server can run outside your Kubernetes cluster as long as your application pods can reach it. This tutorial uses the APM endpoint provided by [{{integrations-server}} in an {{ech}} deployment](/deploy-manage/deploy/elastic-cloud/manage-integrations-server.md). If needed, edit your deployment in the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body) and enable {{integrations-server}}.
+To correlate traces with the logs and metrics you collected earlier, use an APM Server that sends data to the same {{es}} cluster. APM Server can run outside your Kubernetes cluster as long as your application pods can reach it.
+
+This part of the tutorial assumes an {{ech}} deployment for your {{es}} cluster and uses the APM endpoint provided by that deployment's [{{integrations-server}}](/deploy-manage/deploy/elastic-cloud/manage-integrations-server.md). If needed, edit your deployment in the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body) and enable {{integrations-server}}.
 
 If you want to manage APM yourself, there are a few alternative options:
 
