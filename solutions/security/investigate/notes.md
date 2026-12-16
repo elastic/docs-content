@@ -15,7 +15,7 @@ products:
 
 Incorporate notes into your investigative workflows to coordinate responses, conduct threat hunting, and share investigative findings. You can attach notes to alerts, events, and Timelines and manage them from the **Notes** page.
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` To create, read, update, or delete notes from an Elastic workflow, use the [notes action steps](/explore-analyze/workflows/steps/notes.md).
+{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` To create, read, update, or delete notes from an Elastic workflow, use the [notes action steps](/explore-analyze/workflows/steps/notes.md).
 
 ::::{note}
 * {applies_to}`stack: ga 9.1+` {applies_to}`serverless: ga` You can attach up to 100 notes to alerts and events. The number of notes you can attach to Timelines is unlimited.

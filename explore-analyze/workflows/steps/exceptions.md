@@ -1,8 +1,8 @@
 ---
 navigation_title: Exceptions
 applies_to:
-  serverless: ga
   stack: ga 9.6+
+  serverless: ga
 description: Add exception items to detection rules and shared exception lists from a workflow with the security.createRuleException and security.createExceptionListItem action steps in Elastic Security.
 products:
   - id: kibana

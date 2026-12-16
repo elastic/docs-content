@@ -53,8 +53,8 @@ Refer to [Detection rules action steps](/explore-analyze/workflows/steps/detecti
 ## Exceptions
 
 ```{applies_to}
-serverless: ga
 stack: ga 9.6+
+serverless: ga
 ```
 
 Exceptions steps stop detection rules from generating alerts for events that match conditions you set.
@@ -69,8 +69,8 @@ Refer to [Exceptions action steps](/explore-analyze/workflows/steps/exceptions.m
 ## Notes
 
 ```{applies_to}
-serverless: preview
 stack: preview 9.6+
+serverless: preview
 ```
 
 Notes steps manage notes on alerts, attacks, and other documents.
@@ -83,3 +83,14 @@ Use them to:
 * Delete one or more notes (`security.deleteNote`)
 
 Refer to [Notes action steps](/explore-analyze/workflows/steps/notes.md) for shared conventions, parameters, output fields, and YAML examples.
+
+## Related
+
+- [Alert triage action steps](/explore-analyze/workflows/steps/alert-triage.md): Status, assignee, and tag management for individual alerts.
+- [Attack triage action steps](/explore-analyze/workflows/steps/attack-triage.md): Status, assignee, and tag management for attacks.
+- [Detection rules action steps](/explore-analyze/workflows/steps/detection-rules.md): Enable or disable detection rules by ID list or query.
+- [Exceptions action steps](/explore-analyze/workflows/steps/exceptions.md): Add exceptions to detection rules and exception lists.
+- [Notes action steps](/explore-analyze/workflows/steps/notes.md): Create, get, update, and delete notes on alerts, attacks, and documents.
+- [Kibana action steps](/explore-analyze/workflows/steps/kibana.md): Generic `kibana.request` and older PascalCase alert steps.
+- [Cases action steps](/explore-analyze/workflows/steps/cases.md): Hand off a triaged alert or attack to a case.
+- [Step type index](/explore-analyze/workflows/reference/step-types.md): Alphabetical lookup of every step type.

@@ -1,8 +1,8 @@
 ---
 navigation_title: Notes
 applies_to:
-  serverless: preview
   stack: preview 9.6+
+  serverless: preview
 description: Manage notes on alerts, attacks, and documents from a workflow with the security.createNote, security.getNotes, security.updateNote, and security.deleteNote action steps in Elastic Security.
 products:
   - id: kibana
@@ -22,6 +22,8 @@ Use notes steps to:
 - Write an AI classification verdict to the alert it analyzed.
 - Add the same triage note to every alert a workflow closes.
 - Check whether an alert already has a note before you add one.
+
+To run a workflow when someone adds or edits a note, use the [`security.noteCreated`](/explore-analyze/workflows/triggers/event-driven-triggers.md#security-notecreated-trigger) and [`security.noteUpdated`](/explore-analyze/workflows/triggers/event-driven-triggers.md#security-noteupdated-trigger) triggers.
 
 ## Shared conventions [workflows-notes-conventions]
 
@@ -162,5 +164,9 @@ Each step returns the fields that list it in the Returned by column. The `notes[
 
 - [Security action steps](/explore-analyze/workflows/steps/security.md): Overview of the `security.*` step namespace.
 - [Alert triage action steps](/explore-analyze/workflows/steps/alert-triage.md): Close or tag the alerts you annotate.
+- [Attack triage action steps](/explore-analyze/workflows/steps/attack-triage.md): Set the status, tags, and assignees of the attacks you annotate.
+- [Cases action steps](/explore-analyze/workflows/steps/cases.md): Add an alert or attack to a case.
+- [Alert triggers](/explore-analyze/workflows/triggers/alert-triggers.md): Run a workflow when a detection rule generates alerts.
+- [{{elastic-sec}} triggers](/explore-analyze/workflows/triggers/event-driven-triggers.md#security-triggers-event-driven): Run a workflow when someone adds or edits a note, with `security.noteCreated` and `security.noteUpdated`.
 - [Investigate notes](/solutions/security/investigate/notes.md): Notes in the {{elastic-sec}} UI.
 - [Alert analysis workflow](/explore-analyze/workflows/use-cases/security/automate-security-operations/alert-analysis-workflow.md): An Elastic-managed workflow that writes its verdicts to notes.
