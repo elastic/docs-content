@@ -10,7 +10,9 @@ products:
 
 # Plan for production
 
-{{ecloud}} Hosted supports a wide range of configurations. With such flexibility comes great freedom, but also the first rule of deployment planning: Your deployment needs to be matched to the workloads that you plan to run on your {{es}} clusters and {{kib}} instances. Specifically, this means three things:
+{{ech}} supports a wide range of configurations to accommodate different workloads and operational requirements. When planning a production deployment, consider the workloads that you intend to run on your {{es}} clusters and {{kib}} instances, as well as your availability, scalability, and security requirements.
+
+To help you plan your deployment, consider the following questions:
 * [Does your data need to be highly available?](elastic-cloud-hosted-planning.md#ec-ha)
 * [Do you know when to scale?](elastic-cloud-hosted-planning.md#ec-workloads)
 * [Can you investigate what happened after a security event?](elastic-cloud-hosted-planning.md#ec-audit-logging)
