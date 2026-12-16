@@ -135,7 +135,7 @@ In {{kib}}:
 
 :::::{applies-switch}
 
-::::{applies-item} { stack: ga 9.4+, serverless: { observability: ga } }
+::::{applies-item} { stack: ga 9.4+, observability: ga }
 1. Find **Discover** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Select {icon}`code` **{{esql}}** to switch to {{esql}} mode, then run a `TS` query to select your metrics data:
 

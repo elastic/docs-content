@@ -2,8 +2,7 @@
 description: Learn how to monitor your application performance using the {{edot}} SDKs and Elastic APM.
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless

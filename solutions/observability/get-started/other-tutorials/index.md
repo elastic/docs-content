@@ -3,8 +3,7 @@ navigation_title: Other Observability tutorials
 description: Tutorials covering Elastic Observability use cases and scenarios, including Java application monitoring.
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: cloud-serverless
   - id: observability

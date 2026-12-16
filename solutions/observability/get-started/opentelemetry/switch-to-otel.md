@@ -159,7 +159,7 @@ What this means in practice:
 
 For a practical reference on the {{agent}} OTel architecture, the Beat receiver rollout across versions, and the collector type comparison, refer to [{{agent}} as an OpenTelemetry Collector](/reference/fleet/elastic-agent-as-otel-collector.md).
 
-{applies_to}`stack: preview 9.2+` {applies_to}`serverless: { observability: preview }` For OTel-native collection through {{agent}} integrations, refer to [Collect OpenTelemetry data with {{agent}} integrations](/reference/fleet/otel-integrations.md).
+{applies_to}`stack: preview 9.2+` {applies_to}`observability: preview` For OTel-native collection through {{agent}} integrations, refer to [Collect OpenTelemetry data with {{agent}} integrations](/reference/fleet/otel-integrations.md).
 
 ### If you use {{beats}} directly [switch-to-otel-beats]
 
@@ -180,7 +180,7 @@ After migration, confirm that data is flowing correctly and that key views in {{
 If a migrated service keeps the same service name (`OTEL_SERVICE_NAME` matching the previous `service.name`), it appears as the same service in the Applications UI, and its history spans both instrumentation periods.
 
 :::{note}
-:applies_to: {"stack": "ga 9.3+", "serverless": { "observability": "ga" }}
+:applies_to: {"stack": "ga 9.3+", "observability": "ga"}
 The service's **Metrics** tab shows callouts when it detects an instrumentation change or overlapping classic and OpenTelemetry data in the selected time range. Refer to [Instrumentation changes during migration](../../apm/metrics-ui.md#instrumentation-change).
 :::
 

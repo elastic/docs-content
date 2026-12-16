@@ -5,8 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-k8s-logs-metrics-with-elastic-agent.html
 applies_to:
   stack: ga
-  serverless:
-    observability: ga
+  observability: ga
 products:
   - id: cloud-serverless
   - id: observability
