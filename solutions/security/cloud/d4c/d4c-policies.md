@@ -60,7 +60,7 @@ These conditions are available only for `file` selectors.
 | operation | The list of system operations to match on. Options include `createExecutable`, `modifyExecutable`, `createFile`, `modifyFile`, `deleteFile`. |
 | ignoreVolumeMounts | If set, ignores file operations on *all* volume mounts. |
 | ignoreVolumeFiles | If set, ignores operations on file mounts only. For example: mounted files, `configMaps`, and secrets. |
-| targetFilePath | A list of file paths to include. Paths are absolute and wildcards are supported. The `*` wildcard matches any sequence of characters within a single directory, while the `**` wildcard matches any sequence of characters across multiple directories and subdirectories. |
+| targetFilePath | A list of absolute file paths to match. Use an exact path such as `/etc/hosts`, or end the path with `/*` or `/**`. For example, `/app/tmp/*` matches entries directly inside `/app/tmp`, and `/app/tmp/**` also matches entries in its subdirectories. The policy rejects wildcards within a filename, such as `/tmp/wgunicorn-*` or `/tmp/snappy-*-libsnappyjava.so`. | 
 
 ::::{note}
 In order to ensure precise targeting of file integrity monitoring operations, a `TargetFilePath` is required whenever the `deleteFile`, `modifyFile`, or `createFile` operations are used within a selector.
@@ -75,7 +75,7 @@ These conditions are available only for `process` selectors.
 | Name | Description |
 | --- | --- |
 | operation | The list of system operations to match on. Options include `fork` and `exec`. |
-| processExecutable | A list of executables (full path included) to match on. For example: `/usr/bin/cat`. Wildcard support is same as targetFilePath above. |
+| processExecutable | A list of absolute paths to executables, such as `/usr/bin/cat`. The same wildcard rules apply as for `targetFilePath`. |
 | processName | A list of process names (executable basename) to match on. For example: `bash`, `vi`, `cat`. |
 | sessionLeaderInteractive | If set to `true`, will only match on interactive sessions (defined as sessions with a controlling TTY). |
 
