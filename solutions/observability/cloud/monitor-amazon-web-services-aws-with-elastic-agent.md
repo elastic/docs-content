@@ -38,7 +38,7 @@ First you’ll focus on monitoring logs, then you’ll add metrics after you’v
 
 ## Before you begin [aws-elastic-agent-before-you-begin]
 
-If you don't already have an Elastic deployment, you can [start a free trial](https://cloud.elastic.co/serverless-registration?onboarding_token=monitor-aws).
+If you don't already have an Elastic deployment, you can [start a free trial](https://cloud.elastic.co/serverless-registration?onboarding_token=monitor-aws). To collect metrics in an {{obs-serverless}} project, the project needs the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
 
 In this tutorial, we assume that:
 

@@ -24,6 +24,8 @@ If you're getting started with **Discover** and want to learn its main principle
 
 ## Requirements [traces-discover-requirements]
 
+{applies_to}`observability: ga` The traces experience in **Discover** needs an {{obs-serverless}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
+
 ### Data recognition [traces-data-recognition]
 
 Data stored in `traces-*` indices is automatically recognized as trace data and triggers the **Discover** experience described on this page.

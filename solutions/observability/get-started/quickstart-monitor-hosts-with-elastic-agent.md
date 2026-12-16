@@ -31,7 +31,7 @@ We recommend the [{{edot}} quickstarts](/solutions/observability/get-started/ope
 ::::{applies-switch}
 :::{applies-item} serverless:
 
-* An {{obs-serverless}} project. To learn more, refer to [Create an {{observability}} project](/solutions/observability/get-started.md).
+* An {{obs-serverless}} project. To collect metrics, the project needs the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). To learn more, refer to [Create an {{observability}} project](/solutions/observability/get-started.md).
 * An Elastic deployment. If you don't have one yet, go to [cloud.elastic.co](https://cloud.elastic.co/). Within **Hosted deployments**, select **Create hosted deployment**.
 * A user with the **Admin** role or higher—required to onboard system logs and metrics. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
 * Root privileges on the host—required to run the auto-detection script used in this quickstart.

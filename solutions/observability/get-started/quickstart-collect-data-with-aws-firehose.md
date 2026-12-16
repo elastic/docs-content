@@ -69,7 +69,7 @@ Data collection with AWS Firehose is supported on {{ech}} deployments in AWS, Az
 :::::{applies-switch}
 ::::{applies-item} serverless:
 
-* An {{obs-serverless}} project. To learn more, refer to [Create an Observability project](/solutions/observability/get-started.md).
+* An {{obs-serverless}} project. To collect metrics, the project needs the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). To learn more, refer to [Create an Observability project](/solutions/observability/get-started.md).
 * A user with the **Admin** role or higher—required to onboard system logs and metrics. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
 * An active AWS account and the necessary permissions to create delivery streams.
 

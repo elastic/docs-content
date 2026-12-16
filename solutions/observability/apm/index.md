@@ -26,6 +26,8 @@ Elastic APM also automatically collects unhandled errors and exceptions. Errors 
 
 Metrics are another vital source of information when debugging production systems. Elastic APM agents automatically pick up basic host-level metrics and agent-specific metrics, like JVM metrics in the Java Agent, and Go runtime metrics in the Go Agent.
 
+{applies_to}`observability: ga` Elastic APM is available in {{obs-serverless}} projects with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). Logs Essentials projects don't include it.
+
 ## Give Elastic APM a try [give_elastic_apm_a_try]
 
 Want to quickly spin up an APM deployment? Refer to [Get started for APM](/solutions/observability/apm/get-started.md). We recommend using [{{edot}}](/solutions/observability/apm/opentelemetry/index.md) to collect application telemetry data. To host everything yourself instead, refer to [Set up APM Server](/solutions/observability/apm/apm-server/setup.md).

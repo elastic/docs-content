@@ -23,7 +23,7 @@ To get started quickly without {{fleet}}, follow the steps described in the [qui
 ::::{applies-switch}
 :::{applies-item} serverless:
 
-The **Admin** role or higher is required to onboard system metrics data. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+Collecting system metrics needs an {{obs-serverless}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). The **Admin** role or higher is required to onboard system metrics data. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
 
 :::
 :::{applies-item} stack:

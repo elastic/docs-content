@@ -18,6 +18,8 @@ Create an anomaly detection rule to check for anomalies in one or more anomaly d
 
 ## Requirements
 
+{applies_to}`observability: ga` Anomaly detection rules need an {{obs-serverless}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
+
 The **Editor** role or higher is required to create anomaly detection rules. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/manage-users.md#general-assign-user-roles).
 
 :::{include} /solutions/_snippets/api-key-rules.md

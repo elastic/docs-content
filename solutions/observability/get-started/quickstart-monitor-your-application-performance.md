@@ -18,7 +18,7 @@ In this quickstart guide, you'll learn how to instrument your application using 
 
 :::{applies-item} serverless:
 
-* An {{observability}} project. To learn more, refer to [Create an Observability project](/solutions/observability/get-started.md).
+* An {{observability}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). To learn more, refer to [Create an Observability project](/solutions/observability/get-started.md).
 * A user with the **Admin** role or higher—required to onboard system logs and metrics. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
 * An {{edot}} {{agent}} or the contrib OpenTelemetry Collector running on the host.
 * An {{apm-agent}} key for authenticating your EDOT SDKs. To create one, refer to [Create {{apm-agent}} key for EDOT SDKs](/solutions/observability/apm/opentelemetry/create-apm-agent-key-for-edot-sdks.md).

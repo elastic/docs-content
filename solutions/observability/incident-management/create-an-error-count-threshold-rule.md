@@ -25,6 +25,7 @@ Create an error count threshold rule to alert you when the number of errors in a
 To create error count threshold rules, you need the following:
 
 - {applies_to}`stack: ga` The permission for the [APM application](/solutions/observability/apm/secure-access-to-applications-ui.md).
+- {applies_to}`observability: ga` An {{obs-serverless}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
 - {applies_to}`observability: ga` The **Editor** role or higher is required to create error count threshold rules. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
 
 :::{include} /solutions/_snippets/api-key-rules.md

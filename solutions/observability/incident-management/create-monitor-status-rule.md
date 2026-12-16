@@ -26,6 +26,8 @@ To create synthetic monitor status rules, you need the following:
 
 {applies_to}`stack: ga` The permission for the [Synthetics application](/solutions/observability/synthetics/grant-access-to-secured-resources.md).
 
+{applies_to}`observability: ga` An {{obs-serverless}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
+
 :::{include} /solutions/_snippets/api-key-rules.md
 :::
 

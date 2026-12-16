@@ -15,6 +15,8 @@ products:
 
 Use the Synthetics UI to view results from monitors you create and manage directly in the [Synthetics UI](/solutions/observability/synthetics/create-monitors-ui.md) or externally through a [Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md). You can run lightweight or browser-based monitors from Elastic's global managed testing infrastructure or from your own [{{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md).
 
+{applies_to}`observability: ga` Synthetics is available in {{obs-serverless}} projects with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). Logs Essentials projects don't include it.
+
 ::::{important}
 The {{synthetics-app}} runs active checks against URLs and user journeys. It does not discover infrastructure or {{k8s}} targets on its own.
 

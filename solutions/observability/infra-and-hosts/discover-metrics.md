@@ -21,6 +21,8 @@ If you're just getting started with **Discover** and want to learn its main prin
 
 ## Requirements
 
+{applies_to}`observability: ga` The metrics experience in **Discover** needs an {{obs-serverless}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
+
 The dedicated metrics view is only available in {{esql}} mode. If **Discover** doesn't open in {{esql}} mode, select {icon}`code` **Query in ES|QL** (**Try ES|QL** in earlier {{stack}} versions) in the application menu.
 
 Use the `TS` command to select the data source. For example, the following query returns all of your metrics data:

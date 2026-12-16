@@ -32,7 +32,7 @@ By the end of this tutorial, you can:
 
 You need:
 
-- An {{ech}} deployment or {{obs-serverless}} project, version 9.4 or later. If you don't have one, refer to [Create an Observability project](/solutions/observability/get-started.md).
+- An {{ech}} deployment or {{obs-serverless}} project, version 9.4 or later. {{obs-serverless}} projects need the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). If you don't have one, refer to [Create an Observability project](/solutions/observability/get-started.md).
 - A Linux host (a VM works well) with outbound internet access. You'll run both {{agent}} and the sample application on it.
 - Java 17 (or later) installed on that host. The sample application bundles its own Gradle wrapper, so you don't need Gradle or Maven installed separately.
 - The sample application source, `java-monitor-demo`.
