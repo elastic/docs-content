@@ -152,7 +152,7 @@ Uninstalling the plugin removes its bundle, but doesn't disconnect the {{mcp-ser
 
 When you install the plugin from the plugin directory, your authorization belongs to the Elastic plugin itself. Disconnect it in **Settings** → **Plugins** → **Elastic**. Refer to [Connecting and managing app accounts in ChatGPT](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt) in the ChatGPT documentation.
 
-If you signed in from Codex, it also stores credentials locally. Clear them with `codex mcp logout elastic`.
+If you signed in from Codex, it also stores credentials locally. Clear them with `codex mcp logout elastic`. This only removes the tokens on your machine. It doesn't revoke the authorization itself, so disconnect the plugin in **Settings** as well.
 
 :::{important}
 Run `codex mcp logout elastic` *before* you uninstall the plugin or remove a server you registered yourself.
