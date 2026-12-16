@@ -15,7 +15,7 @@ products:
 To help you plan your deployment, consider the following questions:
 * [Does your data need to be highly available?](elastic-cloud-hosted-planning.md#ec-ha)
 * [Do you know when to scale?](elastic-cloud-hosted-planning.md#ec-workloads)
-* [Can you investigate what happened after a security event?](elastic-cloud-hosted-planning.md#ec-audit-logging)
+* [Do you need to audit security events?](elastic-cloud-hosted-planning.md#ec-audit-logging)
 
 ## Does your data need to be highly available? [ec-ha]
 
@@ -70,7 +70,7 @@ Scaling with {{ecloud}} is easy:
 
 The recommendation is to scale up the resources within a single zone until the cluster can take the full load (add some buffer to be prepared for a peak of requests), then scale out by adding additional zones depending on your requirements: two zones for High Availability, three zones for Fault Tolerance. 
 
-## Can you investigate what happened after a security event? [ec-audit-logging]
+## Do you need to audit security events? [ec-audit-logging]
 
 Audit logs record security-related events such as authentication attempts, authorization decisions, and changes to users, roles, and indices. Audit logging is not enabled by default and only records events from the moment you enable it. Turning it on ahead of time means the detailed record is already there when you need to investigate a security event.
 
