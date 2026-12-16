@@ -375,6 +375,10 @@ If you don't need to change any of your [configuration settings](#configure-agen
 
 Remember that you must install a separate, dedicated {{agent}} for each cluster. You only need to install the agent once per cluster. 
 
+### Upgrade {{agent}}
+
+To move the agent that ships metrics from your cluster to a newer version, refer to [](/deploy-manage/monitor/autoops/cc-upgrade-autoops-agent.md).
+
 ### Disconnect a cluster
 
 Complete the following steps to disconnect your cluster from your Cloud organization. You need the **Organization owner** [role](/deploy-manage/monitor/autoops/cc-manage-users.md#assign-roles) to perform this action.
