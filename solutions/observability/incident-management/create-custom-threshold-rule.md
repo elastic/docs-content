@@ -154,10 +154,10 @@ The **If there is no data** setting is available in Elastic Stack 9.2.8 and late
 To get an alert about missing data, select **Alert me if there's no data**.
 
 :::{warning}
-Leaving the checkbox unchecked disables alerts about missing data. If an alert is already active when data stops arriving, Kibana can mark it as recovered.
+When missing-data alerts are turned off, Kibana can mark an active alert as recovered if data stops arriving.
 :::
 
-With the checkbox selected, **Group alerts by** determines when Kibana triggers a "no data" alert.
+The behavior of the "no data" alert depends on any active **Group alerts by** fields.
 
 * **No "group alerts by" fields**: (Default) A "no data" alert triggers if the condition fails to report data over the expected time period, or the rule fails to query {{es}}. This alert means that something is wrong and there is not enough data to evaluate the related threshold.
 * **Has "group alerts by" fields**: If a previously detected group stops reporting data, a "no data" alert triggers for the missing group.

@@ -95,7 +95,7 @@ The **If there is no data** setting is available starting in Elastic Stack 9.2.5
 To get alerts about missing data, select the no-data alerting checkbox in the rule settings.
 
 :::{warning}
-Leaving the applicable checkbox unchecked disables alerts about missing data. If an alert is already active when data stops arriving, Kibana can mark it as recovered.
+When missing-data alerts are turned off, Kibana can mark an active alert as recovered if data stops arriving.
 :::
 
 The checkbox label and when Kibana triggers an alert depend on whether you use **Group alerts by**.
