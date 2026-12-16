@@ -80,6 +80,11 @@ Enterprise Search is not available in versions 9.0+.
 | docker.elastic.co/cloud-release/kibana-cloud:9.6.0 | ECE 4.0.0 |
 | docker.elastic.co/cloud-release/elastic-agent-cloud:9.6.0 | ECE 4.0.0 |
 |  |  |
+| [{{es}}, {{kib}}, and APM stack pack: 9.5.8](https://download.elastic.co/cloud-enterprise/versions/9.5.8.zip) | ECE 4.0.0 |
+| docker.elastic.co/cloud-release/elasticsearch-cloud-ess:9.5.8 | ECE 4.0.0 |
+| docker.elastic.co/cloud-release/kibana-cloud:9.5.8 | ECE 4.0.0 |
+| docker.elastic.co/cloud-release/elastic-agent-cloud:9.5.8 | ECE 4.0.0 |
+|  |  |
 | [{{es}}, {{kib}}, and APM stack pack: 9.5.7](https://download.elastic.co/cloud-enterprise/versions/9.5.7.zip) | ECE 4.0.0 |
 | docker.elastic.co/cloud-release/elasticsearch-cloud-ess:9.5.7 | ECE 4.0.0 |
 | docker.elastic.co/cloud-release/kibana-cloud:9.5.7 | ECE 4.0.0 |

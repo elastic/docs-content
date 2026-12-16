@@ -53,6 +53,7 @@ Following is the full list of available packs containing {{stack}} versions. Not
 | Stack pack download link | Minimum required ECE version | Note
 | --- | --- |
 | [{{es}}, {{kib}}, and APM stack pack: 9.6.0](https://download.elastic.co/cloud-enterprise/versions/9.6.0.zip) | ECE 4.0.0 | Kibana requires 2GB instance
+| [{{es}}, {{kib}}, and APM stack pack: 9.5.8](https://download.elastic.co/cloud-enterprise/versions/9.5.8.zip) | ECE 4.0.0 | Kibana requires 2GB instance
 | [{{es}}, {{kib}}, and APM stack pack: 9.5.7](https://download.elastic.co/cloud-enterprise/versions/9.5.7.zip) | ECE 4.0.0 | Kibana requires 2GB instance
 | [{{es}}, {{kib}}, and APM stack pack: 9.5.6](https://download.elastic.co/cloud-enterprise/versions/9.5.6.zip) | ECE 4.0.0 | Kibana requires 2GB instance
 | [{{es}}, {{kib}}, and APM stack pack: 9.5.5](https://download.elastic.co/cloud-enterprise/versions/9.5.5.zip) | ECE 4.0.0 | Kibana requires 2GB instance
