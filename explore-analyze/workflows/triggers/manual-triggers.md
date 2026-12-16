@@ -81,3 +81,29 @@ steps:
         - Dry Run: {{ inputs.dryRun }}
 ```
 
+## Data from Run workflow actions [manual-triggers-run-workflow-data]
+
+```{applies_to}
+stack: ga 9.4+
+serverless: ga
+```
+
+When someone uses **Run workflow** on {{elastic-sec}} alerts or events, or on cases, the workflow receives the selected items in `event`. Your steps can act on them directly, without asking for inputs.
+
+| Run on | `event` contains |
+|---|---|
+| {{elastic-sec}} alerts | `alerts`: The selected alerts, each with `_id`, `_index`, and the alert's fields as nested objects.<br>`rule`: The `id`, `name`, `tags`, `consumer`, `producer`, and `ruleTypeId` of the rule that created the alerts. If the alerts come from more than one rule, `rule` describes only one of them.<br>`spaceId`: The space the alerts are in. |
+| {{elastic-sec}} events {applies_to}`stack: ga 9.6+` | `triggerType`: Always `document`.<br>`documents`: The selected events, each with `_id`, `_index`, and every mapped field as a dotted name with an array value, such as `"host.name": ["web-01"]`. |
+| Cases {applies_to}`stack: ga 9.6+` | `caseIds`: The selected cases' IDs. |
+| Observables in a case {applies_to}`stack: ga 9.6+` | `caseIds`: The case's ID.<br>`observableIds`: The selected observables' IDs.<br>`observableTypeKeys`: Each observable's type key, in the same order as `observableIds`. |
+| Alerts or events in a case {applies_to}`stack: ga 9.6+` | The fields for {{elastic-sec}} alerts or events, plus `caseIds` with the case's ID. |
+
+`event` doesn't include observable values. To read them, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step and look up each ID from `observableIds`.
+
+To read a dotted event field, use bracket notation, such as `{{ event.documents[0]['host.name'][0] }}`. Events include runtime fields defined in the index mappings, but not runtime fields defined only in a data view.
+
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` {{kib}} reads the selected alerts and events with the privileges of the user who runs the workflow. It leaves out items that were deleted or that the user can't read, and the run fails only if it can't read any of them. A run can include up to 500 alerts or events.
+
+:::{note}
+In {{stack}} 9.5 and earlier, the data for events depended on where you started the run. From the legacy alert details flyout, the workflow got each event's raw `_source`, with nested objects such as `host: { name: "web-01" }`. If a workflow reads event fields through nested objects, update it to read dotted field names, such as `['host.name']`.
+:::

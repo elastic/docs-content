@@ -106,6 +106,43 @@ serverless: ga
 
 You can apply a different [case template](manage-case-templates.md) to an existing case. Open the case, select **Apply template** from the case actions menu, then choose an enabled template. Applying a template updates the case's fields. It doesn't change the case's existing connector.
 
+## Run a workflow on cases [run-workflow-from-case]
+
+```{applies_to}
+serverless: ga
+stack: ga 9.6+
+```
+
+Run an [Elastic workflow](/explore-analyze/workflows.md) on cases, observables, or attached alerts and events without leaving the case. For example, enrich an IP address observable or start a response on a host. The case's activity feed records who ran which workflow, and on what.
+
+Before you start, make sure that:
+
+- You meet the [workflows prerequisites](/explore-analyze/workflows/get-started/build-your-first-workflow.md#workflows-prerequisites).
+- Your role has **Cases: All** for every case you select. If you lack it for any selected case, the workflow doesn't run on any of them.
+- Your role has the **Execute** [Workflows sub-feature privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-workflows-subfeatures). **Cases: All** doesn't include it.
+
+If you're missing any of these, **Run workflow** doesn't appear.
+
+To run a workflow:
+
+1. Select what you want the workflow to act on:
+
+    * **A case**: Open the case, then select **Run workflow** from the case actions menu.
+    * **Up to 10 cases**: On the **Cases** page, select the cases, then select **Bulk actions** → **Run workflow**. For one case, you can also select **Run workflow** from the case's row actions.
+    * **Observables**: In the case's **Observables** section, select **Run workflow** from an observable's action menu {icon}`boxes_horizontal`. For several observables, select their checkboxes, then select **Bulk actions** → **Run workflow**. Observables require the appropriate [subscription](/explore-analyze/cases/attach-objects-to-cases.md#add-case-observables).
+    * **Attached alerts or events**: In an {{elastic-sec}} case, select **Run workflow** from an attached alert's or event's actions menu. For several, select them, then select **Run workflow** from the bulk actions.
+
+2. In **Select workflow**, choose an enabled workflow. If your administrator set [available workflow tags](/explore-analyze/cases/configure-case-settings.md#cases-workflow-tags), the list shows only workflows with those tags.
+3. Select **Run workflow**. If the workflow has required inputs, {{kib}} asks for them first.
+
+The workflow runs once for everything you selected, not once per case. To follow its progress, select **View workflow execution** in the confirmation message. The workflow gets the IDs of the selected items in `event`. For the fields it can use, refer to [Data from Run workflow actions](/explore-analyze/workflows/triggers/manual-triggers.md#manual-triggers-run-workflow-data).
+
+Each selected case gets an activity entry that names the workflow and what it ran on, such as *username* ran *workflow name* on 2 observables. If your role has the **Read** and **Read Workflow Execution** Workflows privileges, the workflow name links to the execution.
+
+Running a workflow from the {{elastic-sec}} **Alerts** page doesn't add a case activity entry, even if the alert is attached to a case. To record the run on the case, run the workflow from inside the case.
+
+A case can hold up to 10,000 activity entries. When a case reaches that limit, the workflow doesn't run. If the workflow starts but {{kib}} can't add the activity entry, a warning tells you so. The workflow still runs.
+
 ## Bulk-manage cases [bulk-manage-cases]
 
 From the **Cases** page, select one or more cases to perform bulk actions such as deleting cases or changing their status, severity, assignees, or tags.

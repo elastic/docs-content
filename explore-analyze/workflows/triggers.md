@@ -129,7 +129,7 @@ Use the trigger that matches the activity you want to automate:
 
 Each trigger type provides different data to the workflow context through the `event` field:
 
-* **Manual**: User information and any parameters passed.
+* **Manual**: User information and any parameters passed. Runs started with **Run workflow** on {{elastic-sec}} alerts or events, or on cases, also carry the selected items. Refer to [Data from Run workflow actions](/explore-analyze/workflows/triggers/manual-triggers.md#manual-triggers-run-workflow-data).
 * **Scheduled**: Execution time and schedule information.
 * **Alert**: Complete alert data including fields, severity, and rule information.
 * **Event-driven**:
