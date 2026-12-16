@@ -149,7 +149,7 @@ Under **If there is no data**, choose one of the following options.
 - **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
 
 ::::
-::::{applies-item} stack: ga 9.0+
+::::{applies-item} stack: ga 9.0-9.3
 
 To get an alert about missing data, select **Alert me if there's no data**.
 
