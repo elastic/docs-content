@@ -134,25 +134,30 @@ If you select one field—for example, `host.name`—and `Host A` matches the co
 
 Configure how the rule responds when it has no data to evaluate or when a previously detected group stops reporting.
 
-::::{applies-switch}
-:::{applies-item} {serverless: ga, stack: ga 9.2+}
+:::::{applies-switch}
+::::{applies-item} {serverless: ga, stack: ga 9.2+}
 
 The **If there is no data** setting is available in Elastic Stack 9.2.8 and later 9.2 patches, and in 9.3.3 and later releases. In earlier 9.2 and 9.3 patches, select **Alert me if there's no data** to get alerts about missing data.
 
-- **Recover active alerts**: Recover active alerts when data is missing; no new alerts are created.
+- **Recover active alerts**. Recover active alerts when data is missing without creating new alerts.
+
+  If you upgrade from a version that used the **Alert me if there's no data** checkbox, rules with that checkbox unchecked continue to behave this way.
+
 - **Alert me about the missing data**
   - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
   - If **Group alerts by** is not used: Trigger a “no data” alert when no data is returned during rule execution, or when the rule fails to query {{es}}.
 - **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
 
-When you edit a rule that still uses the previous checkbox settings, Kibana selects **Recover active alerts** if the applicable checkbox was cleared or **Alert me about the missing data** if it was selected. Upgrading Kibana preserves your saved setting. Kibana saves the displayed option when you save the rule.
-
-:::
-:::{applies-item} stack: ga 9.0-9.1
+::::
+::::{applies-item} stack: ga 9.0-9.1
 
 To get an alert about missing data, select **Alert me if there's no data**.
 
-The behavior of the alert depends on any active **group alerts by** fields:
+:::{warning}
+Leaving the checkbox unchecked disables alerts about missing data. If an alert is already active when data stops arriving, Kibana can mark it as recovered.
+:::
+
+With the checkbox selected, **Group alerts by** determines when Kibana triggers a "no data" alert.
 
 * **No "group alerts by" fields**: (Default) A "no data" alert triggers if the condition fails to report data over the expected time period, or the rule fails to query {{es}}. This alert means that something is wrong and there is not enough data to evaluate the related threshold.
 * **Has "group alerts by" fields**: If a previously detected group stops reporting data, a "no data" alert triggers for the missing group.
@@ -161,8 +166,8 @@ The behavior of the alert depends on any active **group alerts by** fields:
 
   * If `host-1` reports data for CPU usage and it is above the threshold of 80%, no new alert triggers. Instead the existing alert changes from "no data" to a triggered alert that breaches the threshold. Keep in mind that no notifications are sent in this case because the issue persists.
   * If `host-1` reports CPU usage below the threshold of 80%, the alert status changes to `recovered`.
-:::
 ::::
+:::::
 
 ::::{note}
 **How to untrack decommissioned hosts**

@@ -79,16 +79,26 @@ The **If there is no data** setting is available starting in Elastic Stack 9.2.5
 :width: 90%
 :::
 
-- **Recover active alerts**: Recover active alerts when data is missing; no new alerts are created.
+- **Recover active alerts**. Recover active alerts when data is missing without creating new alerts.
+
+  If you upgrade from a version that used the **Alert me if there's no data** checkbox, rules with that checkbox unchecked continue to behave this way.
+
 - **Alert me about the missing data**
   - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
   - If **Group alerts by** is not used: Trigger a “no data” alert when no data is returned during rule execution, or when the rule fails to query {{es}}.
 - **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
 
-When you edit a rule that still uses the previous checkbox settings, Kibana selects **Recover active alerts** if the applicable checkbox was cleared or **Alert me about the missing data** if it was selected. Upgrading Kibana preserves your saved setting. Kibana saves the displayed option when you save the rule.
 ::::
 
 ::::{applies-item} stack: ga 9.0-9.1
+
+To get alerts about missing data, select the no-data alerting checkbox in the rule settings.
+
+:::{warning}
+Leaving the applicable checkbox unchecked disables alerts about missing data. If an alert is already active when data stops arriving, Kibana can mark it as recovered.
+:::
+
+The checkbox label and when Kibana triggers an alert depend on whether you use **Group alerts by**.
 
 For a rule without grouping, expand **Advanced options** and select **Alert me if there's no data**. This setting alerts you when the metrics stop reporting over the expected time period or when the rule fails to query {{es}}.
 
@@ -101,7 +111,7 @@ For a rule without grouping, expand **Advanced options** and select **Alert me i
 For a grouped rule, select **Alert me if a group stops reporting data**. This setting alerts you when a previously detected group stops reporting metrics over the expected time period.
 
 :::{image} /solutions/images/observability-metrics-alertfiltersandgroup-nodata-alert.png
-:alt: Metric threshold alert with alert if there is no data
+:alt: Metric threshold rule with the missing-data checkbox for grouped rules
 :screenshot:
 :width: 90%
 :::
