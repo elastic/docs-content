@@ -61,10 +61,6 @@ If you’re using self-managed infrastructure - either on-prem or public cloud -
 * [Upgrade your deployment on {{ece}} (ECE)](/deploy-manage/upgrade/deployment-or-cluster/upgrade-on-ece.md)
 * [Upgrade your deployment on {{eck}} (ECK)](/deploy-manage/upgrade/deployment-or-cluster/upgrade-on-eck.md)
 
-:::{important}
-After you upgrade an {{es}} node, you can't downgrade it. To recover on the previous version, [restore a snapshot taken before the upgrade](/deploy-manage/tools/snapshot-and-restore/restore-snapshot.md) with {{es}} running that version.
-:::
-
 ## Next steps
 
 Once you've successfully upgraded your deployment, you can [upgrade your ingest components](./ingest-components.md), such as {{ls}}, {{agent}}, or {{beats}}.
