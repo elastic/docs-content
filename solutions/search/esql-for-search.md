@@ -201,6 +201,8 @@ These functions are useful for custom scoring logic, comparing query vectors aga
 
 The [`DECAY` function](elasticsearch://reference/query-languages/esql/functions-operators/search-functions/decay.md) calculates a relevance score that decays based on the distance of a numeric, spatial, or date field value from a target origin, using configurable decay functions.
 
+{applies_to}`stack: ga 9.7+` {applies_to}`serverless: ga` To boost recent documents or places near a location, refer to [Score by distance with {{esql}} `DECAY`](elasticsearch://reference/query-languages/esql/esql-decay-scoring.md).
+
 ### `SCORE` function
 
 The [`SCORE` function](elasticsearch://reference/query-languages/esql/functions-operators/search-functions/score.md) scores an expression. Only full-text functions will be scored. Returns scores for all resulting documents.
@@ -251,6 +253,7 @@ The [`MMR` command](elasticsearch://reference/query-languages/esql/commands/mmr.
 ### Tutorials and how-to guides [esql-for-search-tutorials]
 
 - [Search and filter with {{esql}}](elasticsearch://reference/query-languages/esql/esql-search-tutorial.md): Hands-on tutorial for getting started with search tools in {{esql}}, with concrete examples of the functionalities described in this page
+- [Score by distance with {{esql}} `DECAY`](elasticsearch://reference/query-languages/esql/esql-decay-scoring.md): Boost results by how close a date, number, or location is to a target, and combine that with relevance
 - [Optimize {{esql}} query performance](elasticsearch://reference/query-languages/esql/esql-query-performance.md): Techniques for writing fast queries, including using full-text search functions instead of `LIKE` or `RLIKE`
 
 ### Technical reference [esql-for-search-reference]
