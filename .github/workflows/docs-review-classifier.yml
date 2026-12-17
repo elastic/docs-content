@@ -11,9 +11,9 @@ on:
         description: 'Preview only: write the result to the job summary, post no comment or labels'
         type: boolean
         default: true
-  # Automatic mode. Uncomment when the dry-run results look right.
-  # pull_request:
-  #   types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  # Automatic mode: classify every pull request, including forks.
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
 
 permissions: {}
 
