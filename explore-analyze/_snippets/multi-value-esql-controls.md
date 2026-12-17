@@ -8,9 +8,7 @@ You can create controls that let users select multiple values. To do that:
         FROM logs-* | WHERE MV_CONTAINS(?values, field)
         ```
 
-        If a field holds several values in one row, the row matches only when every one of them is selected. Rows where the field is null or missing also match, because `MV_CONTAINS` treats null as an empty set.
-
-    * To skip rows where the field is null or missing, add `field IS NOT NULL`:
+        If a field holds several values in one row, the row matches only when every one of them is selected. Rows where the field is null or missing also match, because `MV_CONTAINS` treats null as an empty set. To skip them, add `field IS NOT NULL`:
 
         ```esql
         FROM logs-* | WHERE field IS NOT NULL AND MV_CONTAINS(?values, field)
