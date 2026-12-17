@@ -4,8 +4,6 @@ toc:
   - file: data-store.md
     children:
       - file: data-store/index-basics.md
-        children:
-          - file: data-store/perform-index-operations.md
       - file: data-store/near-real-time-search.md
       - file: data-store/data-streams.md
         children:
@@ -25,8 +23,11 @@ toc:
               - file: data-store/data-streams/advanced-topics-tsds.md
                 children:
                 - file: data-store/data-streams/time-bound-tsds.md
+                - file: data-store/data-streams/load-historical-tsds.md
+                - file: data-store/data-streams/metric-temporality.md
                 - file: data-store/data-streams/reindex-tsds.md
                 - file: data-store/data-streams/tsds-ingest-otlp.md
+                - file: data-store/data-streams/tsds-ingest-prometheus-remote-write.md
           - file: data-store/data-streams/logs-data-stream.md
             children:
               - file: data-store/data-streams/logs-data-stream-configure.md
@@ -34,6 +35,7 @@ toc:
           - file: data-store/data-streams/failure-store.md
             children:
               - file: data-store/data-streams/failure-store-recipes.md
+      - file: data-store/columnar.md
       - file: data-store/mapping.md
         children:
           - file: data-store/mapping/dynamic-mapping.md
@@ -71,6 +73,9 @@ toc:
           - file: data-store/templates/ignore-missing-component-templates.md
           - hidden: data-store/templates/index-template-management.md
       - file: data-store/aliases.md
+      - file: data-store/perform-index-operations.md
+        children:
+          - file: data-store/index-operations-reference.md
       - file: data-store/manage-data-from-the-command-line.md
   - file: ingest.md
     children:
@@ -106,10 +111,7 @@ toc:
             children:
               - file: ingest/ingest-reference-architectures/agent-es-airgapped.md
               - file: ingest/ingest-reference-architectures/agent-ls-airgapped.md
-      - file: ingest/agentless/agentless-integrations.md
-        children:
-          - file: ingest/agentless/cloud-connector-deployment.md
-          - file: ingest/agentless/agentless-integrations-faq.md
+      - file: ingest/otlp-endpoint.md
       - file: ingest/sample-data.md
       - file: ingest/upload-data-files.md
       - file: ingest/transform-enrich.md
@@ -121,6 +123,7 @@ toc:
               - file: ingest/transform-enrich/readable-maintainable-ingest-pipelines.md
               - file: ingest/transform-enrich/error-handling.md
           - file: ingest/transform-enrich/logstash-pipelines.md
+          - file: ingest/transform-enrich/split-events-into-multiple-documents.md
           - file: ingest/transform-enrich/data-enrichment.md
             children:
               - file: ingest/transform-enrich/set-up-an-enrich-processor.md
@@ -128,10 +131,45 @@ toc:
               - file: ingest/transform-enrich/example-enrich-data-based-on-exact-values.md
               - file: ingest/transform-enrich/example-enrich-data-by-matching-value-to-range.md
           - file: ingest/transform-enrich/index-mapping-text-analysis.md
+      # Streams: ingest, process, and route data before it reaches Elasticsearch (private technical preview).
+      # Hidden until the public technical preview.
+      - hidden: ingest/streams/index.md
+        children:
+          - hidden: ingest/streams/get-started/index.md
+            children:
+              - hidden: ingest/streams/get-started/how-streams-work.md
+              - hidden: ingest/streams/get-started/build-your-first-stream.md
+          - hidden: ingest/streams/streams-map.md
+          - hidden: ingest/streams/sources.md
+            children:
+              - hidden: ingest/streams/sources/otlp.md
+              - hidden: ingest/streams/sources/prometheus-remote-write.md
+              - hidden: ingest/streams/sources/elasticsearch-bulk.md
+          - hidden: ingest/streams/destinations.md
+            children:
+              - hidden: ingest/streams/destinations/elasticsearch.md
+              - hidden: ingest/streams/destinations/remote-elasticsearch.md
+              - hidden: ingest/streams/destinations/s3.md
+          - hidden: ingest/streams/process-data.md
+            children:
+              - hidden: ingest/streams/processors/add-fields.md
+              - hidden: ingest/streams/processors/filter.md
+              - hidden: ingest/streams/processors/rename-fields.md
+              - hidden: ingest/streams/processors/set.md
+              - hidden: ingest/streams/processors/transform.md
+          - hidden: ingest/streams/route-data.md
+          - hidden: ingest/streams/monitor-streams.md
+          - hidden: ingest/streams/security.md
+          - hidden: ingest/streams/troubleshooting.md
+          - hidden: ingest/streams/limitations.md
+          - hidden: ingest/streams/glossary.md
       - file: ingest/tools.md
   - file: lifecycle.md
     children:
       - file: lifecycle/data-tiers.md
+        children:
+          - file: lifecycle/data-tiers/manage-data-tiers-ech-ece.md
+          - file: lifecycle/data-tiers/manage-data-tiers-self-managed-eck.md
       - file: lifecycle/index-lifecycle-management.md
         children:
           - file: lifecycle/index-lifecycle-management/index-lifecycle.md
@@ -162,6 +200,8 @@ toc:
           - file: lifecycle/data-stream/tutorial-create-data-stream-with-lifecycle.md
           - file: lifecycle/data-stream/tutorial-update-existing-data-stream.md
           - file: lifecycle/data-stream/tutorial-data-stream-retention.md
+          - file: lifecycle/data-stream/dlm-minimum-lifecycle.md
+          - file: lifecycle/data-stream/dlm-searchable-snapshots.md
           - file: lifecycle/data-stream/tutorial-migrate-ilm-managed-data-stream-to-data-stream-lifecycle.md
       - file: lifecycle/curator.md
       - file: lifecycle/rollup.md
@@ -174,8 +214,10 @@ toc:
           - file: lifecycle/rollup/migrating-from-rollup-to-downsampling.md
   - file: migrate.md
     children:
-      - file: migrate/migrate-from-a-self-managed-cluster-with-a-self-signed-certificate-using-remote-reindex.md
-      - file: migrate/migrate-internal-indices.md
       - file: migrate/migrate-data-between-elasticsearch-clusters-with-minimal-downtime.md
+      - file: migrate/migrate-data-using-reindex-api.md
+        children:
+          - file: migrate/migrate-from-a-self-managed-cluster-with-a-self-signed-certificate-using-remote-reindex.md
       - file: migrate/migrate-with-logstash.md  
+      - file: migrate/migrate-internal-indices.md
   - file: use-case-use-elasticsearch-to-manage-time-series-data.md

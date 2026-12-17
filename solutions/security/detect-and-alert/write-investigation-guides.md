@@ -16,7 +16,9 @@ description: Create Markdown investigation guides with Timeline and Osquery butt
 
 Investigation guides are Markdown documents attached to detection rules that help analysts triage, analyze, and respond to alerts. A well-written guide reduces mean time to respond by giving analysts the context and queries they need without leaving the alert details flyout.
 
-You author an investigation guide in the **Investigation guide** Markdown editor, which is available in the rule's [advanced settings](/solutions/security/detect-and-alert/common-rule-settings.md#rule-ui-advanced-params) (under the **About** step when creating a rule, or the **About** tab when editing one). The guide renders in the **Investigation** tab of the alert details flyout whenever an analyst opens an alert produced by that rule.
+You author an investigation guide in the **Investigation guide** Markdown editor, which is available in the rule's [advanced settings](/solutions/security/detect-and-alert/common-rule-settings.md#rule-ui-advanced-params) (under the **About** step when creating a rule, or the **About** tab when editing one). 
+
+Whenever an analyst opens an alert produced by that rule, the guide is available from the [Investigation section](/solutions/security/detect-and-alert/view-detection-alert-details.md#investigation-section) on the **Overview** tab of the alert details flyout.
 
 :::{image} /solutions/images/security-ig-alert-flyout.png
 :alt: Alert details flyout with investigation guide
@@ -102,7 +104,7 @@ Click a query button to load the query in Timeline automatically.
     :screenshot:
     :::
 
-2. Place the cursor where you want the button to appear, then select the investigate icon {icon}`timelineWithArrow` in the toolbar. The **Add investigation query** builder form appears.
+2. Place the cursor where you want the button to appear, then select the investigate icon {icon}`timeline_with_arrow` in the toolbar. The **Add investigation query** builder form appears.
 
     :::{image} /solutions/images/security-ig-investigation-query-builder.png
     :alt: Add investigation guide UI
@@ -145,7 +147,7 @@ The following syntax defines a query button in an investigation guide.
 | `relativeFrom`, `relativeTo` | (Optional) The start and end of a relative time range for the query. Times are relative to the alert's creation time, represented as `now` in [date math](elasticsearch://reference/elasticsearch/rest-apis/common-options.md#date-math) format. For example, `"relativeFrom": "now-15m", "relativeTo": "now"`. |
 
 ::::{note}
-Some characters must be escaped with a backslash, such as `\"` for a quotation mark and `\\` for a literal backslash. Divide Windows paths with double backslashes (for example, `C:\\Windows\\explorer.exe`), and paths that already include double backslashes might require four backslashes for each divider. A clickable error icon {icon}`errorFilled` displays below the Markdown editor if there are any syntax errors.
+Some characters must be escaped with a backslash, such as `\"` for a quotation mark and `\\` for a literal backslash. Divide Windows paths with double backslashes (for example, `C:\\Windows\\explorer.exe`), and paths that already include double backslashes might require four backslashes for each divider. A clickable error icon {icon}`error_fill` displays below the Markdown editor if there are any syntax errors.
 ::::
 
 ### Example [ig-timeline-example]
@@ -217,7 +219,7 @@ You can embed Osquery buttons that let analysts run live queries against {{agent
     3. Expand the **Advanced** section to set a timeout period for the query and view or set [mapped ECS fields](/solutions/security/investigate/osquery.md#osquery-map-fields) included in the results (optional).
 
         ::::{note}
-        Overwriting the query's default timeout period allows you to support queries that take longer to run. The default and minimum supported value for the **Timeout** field is `60`. The maximum supported value is `86400` (24 hours).
+        Overwriting the query's default timeout period allows you to support queries that take longer to run. The default and minimum supported value for the **Timeout** field is `60`. The maximum supported value is `900`.
         ::::
 
         :::{image} /solutions/images/security-setup-osquery-investigation-guide.png
@@ -229,7 +231,8 @@ You can embed Osquery buttons that let analysts run live queries against {{agent
 
 ### Run an Osquery from an investigation guide [run-osquery-from-ig]
 
-1. Open an alert's details flyout and go to the **Investigation** tab.
+1. Open an alert's details flyout, then click **Show investigation guide** in the [Investigation section](/solutions/security/detect-and-alert/view-detection-alert-details.md#investigation-section) on the **Overview** tab.
+
 2. Click the Osquery button. The **Run Osquery** pane opens with the **Query** field autofilled.
 
     1. Select one or more {{agent}}s or groups to query. Start typing in the search field to get suggestions for {{agent}}s by name, ID, platform, and policy.

@@ -14,13 +14,6 @@ products:
 # Create a custom threshold rule [observability-create-custom-threshold-alert-rule]
 
 
-::::{note}
-
-**For Observability serverless projects**, the **Editor** role or higher is required to create a custom threshold rule. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
-
-::::
-
-
 Create a custom threshold rule to trigger an alert when an {{obs-serverless}} data type reaches or exceeds a given value.
 
 1. To access this page, select **Alerts** from the main navigation.
@@ -32,12 +25,14 @@ Create a custom threshold rule to trigger an alert when an {{obs-serverless}} da
 :screenshot:
 :::
 
+:::{include} /solutions/_snippets/api-key-rules.md
+:::
 
 ## Define rule data [custom-threshold-scope]
 
 Specify the following settings to define the data the rule applies to:
 
-* **Select a data view:** Click the data view field to search for and select a data view that points to the indices or data streams that you’re creating a rule for. You can also create a *new* data view by clicking **Create a data view**. Refer to [Create a data view](/explore-analyze/find-and-organize/data-views.md) for more on creating data views.
+* **Select a data view:** Click the data view field to search for and select a data view that points to the indices or data streams that you’re creating a rule for. You can also create a *new* data view by clicking **Create a data view**. Refer to [Create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) for more on creating data views.
 * **Define query filter (optional):** Use a query filter to narrow down the data that the rule applies to. For example, set a query filter to a specific host name using the query filter `host.name:host-1` to only apply the rule to that host.
 
 
@@ -50,15 +45,46 @@ Set the conditions for the rule to detect using aggregations, an equation, and a
 
 Aggregations summarize your data to make it easier to analyze. Set any of the following aggregation types to gather data to create your rule: `Average`, `Max`, `Min`, `Cardinality`, `Count`, `Sum,` `Percentile`, or `Rate`. For more information about these options, refer to [Aggregation options](/solutions/observability/incident-management/aggregation-options.md).
 
-For example, to gather the total number of log documents with a log level of `warn`:
+{applies_to}`stack: ga 9.4` Each aggregation type supports a **KQL Filter** field to limit which documents are included in the aggregation. For example, use `http.response.status_code: 500` to aggregate only over error responses. The available inputs depend on the aggregation type:
+
+* **Count**: Enter a KQL query in the **KQL Filter** field to count only documents that match. **Field name** doesn't need to be specified since `Count` doesn't aggregate a specific field value.
+* **Average, Max, Min, Cardinality, Sum, Percentile, Rate**: Set the **Field name** to specify which field to aggregate. (Optional) To restrict which documents are included, also enter a KQL filter.
+
+#### Example: Count filtered documents
+
+To gather the total number of log documents with a log level of `warn`:
 
 1. Set the **Aggregation** to **Count**, and set the **KQL Filter** to `log.level: "warn"`.
 2. Set the threshold to `IS ABOVE 100` to trigger an alert when the number of log documents with a log level of `warn` reaches 100.
 
+#### Example: Ratio-based alert
+
+ Trigger an alert when the percentage of error responses exceeds a threshold by filtering separate aggregations with KQL:
+
+1. Set the following aggregations:
+
+    * **Aggregation A:** Count with **KQL Filter** `http.response.status_code: 500`
+    * **Aggregation B:** Count (no filter, to count all requests)
+
+2. Set the equation to `A / B * 100`.
+3. Set the threshold to `IS ABOVE 5` to alert when more than 5% of requests return a `500` status code.
 
 ### Set the equation and threshold [custom-threshold-equation]
 
 Set an equation using your aggregations. Based on the results of your equation, set a threshold to define when to trigger an alert. The equations use basic math or boolean logic. Refer to the following examples for possible use cases.
+
+### Add a warning threshold [custom-threshold-warning-threshold]
+
+```{applies_to}
+stack: ga 9.5+
+serverless: ga
+```
+
+Optionally turn on **Add warning threshold** to set a less severe threshold alongside your critical threshold. Crossing the warning threshold triggers the **Warning** action group. Crossing the critical threshold triggers the **Alert** action group. When you set up actions for the rule, choose which action group each one runs for, so you can send different notifications (or none at all) for warnings versus critical alerts.
+
+For example, you could trigger a warning when average CPU usage goes above 80%, and a critical alert when it goes above 95%.
+
+The alert's severity matches whichever threshold triggered it: `warning` or `critical`. You can use these severity values in [per-alert snooze](/explore-analyze/alerting/alerts/view-alerts.md) conditions to automatically unsnooze an alert when its severity changes.
 
 
 ### Basic math equation [custom-threshold-math-equation]
@@ -107,13 +133,17 @@ When you select multiple groupings, the group name is separated by commas.
 
 For example, if you group alerts by the `host.name` and `host.architecture` fields, and there are two hosts (`Host A` and `Host B`) and two architectures (`Architecture A` and `Architecture B`), the composite aggregation forms multiple groups.
 
-If the `Host A, Architecture A` group matches the rule conditions, but the `Host B, Architecture B` group doesn’t, one alert is triggered for `Host A, Architecture A`.
+If the `Host A, Architecture A` group matches the rule conditions, but the `Host B, Architecture B` group doesn’t, one alert triggers for `Host A, Architecture A`.
 
-If you select one field—for example, `host.name`—and `Host A` matches the conditions but `Host B` doesn’t, one alert is triggered for `Host A`. If both groups match the conditions, alerts are triggered for both groups.
+If you select one field—for example, `host.name`—and `Host A` matches the conditions but `Host B` doesn’t, one alert triggers for `Host A`. If both groups match the conditions, alerts trigger for both groups.
 
 
 ## Trigger "no data" alerts (optional) [observability-create-custom-threshold-alert-rule-trigger-no-data-alerts-optional]
 
+
+::::{applies-switch}
+
+:::{applies-item} stack: ga 9.0+
 Optionally configure the rule to trigger an alert when:
 
 * there is no data, or
@@ -121,15 +151,33 @@ Optionally configure the rule to trigger an alert when:
 
 To do this, select **Alert me if there’s no data**.
 
-The behavior of the alert depends on whether any **group alerts by** fields are specified:
+The behavior of the alert depends on any active **group alerts by** fields:
 
-* **No "group alerts by" fields**: (Default) A "no data" alert is triggered if the condition fails to report data over the expected time period, or the rule fails to query {{es}}. This alert means that something is wrong and there is not enough data to evaluate the related threshold.
-* **Has "group alerts by" fields**: If a previously detected group stops reporting data, a "no data" alert is triggered for the missing group.
+* **No "group alerts by" fields**: (Default) A "no data" alert triggers if the condition fails to report data over the expected time period, or the rule fails to query {{es}}. This alert means that something is wrong and there is not enough data to evaluate the related threshold.
+* **Has "group alerts by" fields**: If a previously detected group stops reporting data, a "no data" alert triggers for the missing group.
 
-    For example, consider a scenario where `host.name` is the **group alerts by** field for CPU usage above 80%. The first time the rule runs, two hosts report data: `host-1` and `host-2`. The second time the rule runs, `host-1` does not report any data, so a "no data" alert is triggered for `host-1`. When the rule runs again, if `host-1` starts reporting data again, there are a couple possible scenarios:
+    For example, consider a scenario where `host.name` is the **group alerts by** field for CPU usage above 80%. The first time the rule runs, two hosts report data: `host-1` and `host-2`. The second time the rule runs, `host-1` does not report any data, so a "no data" alert triggers for `host-1`. When the rule runs again, if `host-1` starts reporting data again, there are a couple possible scenarios:
 
-    * If `host-1` reports data for CPU usage and it is above the threshold of 80%, no new alert is triggered. Instead the existing alert changes from "no data" to a triggered alert that breaches the threshold. Keep in mind that no notifications are sent in this case because there is still an ongoing issue.
-    * If `host-1` reports CPU usage below the threshold of 80%, the alert status is changed to recovered.
+    * If `host-1` reports data for CPU usage and it is above the threshold of 80%, no new alert triggers. Instead the existing alert changes from "no data" to a triggered alert that breaches the threshold. Keep in mind that no notifications are sent in this case because the issue persists.
+    * If `host-1` reports CPU usage below the threshold of 80%, the alert status changes to `recovered`.
+:::
+
+:::{applies-item} {serverless: ga, stack: ga 9.4+}
+
+If there is no data, you have the following options to control the alert behavior:
+
+
+- **Recover active alerts**: Recover active alerts when data is missing; no new alerts are created.
+- **Alert me about the missing data**
+  - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
+  - If **Group alerts by** is not used: Trigger a “no data” alert when no data is returned during rule execution, or when the rule fails to query {{es}}.
+- **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
+
+:::
+
+::::
+
+
 
 
 ::::{note}
@@ -145,14 +193,14 @@ If a host (for example, `host-1`) is decommissioned, you probably no longer want
 Specify the rule's scope, which determines the [{{kib}} feature privileges](../../../deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-feature-privileges) that a role must have to access the rule and its alerts. Depending on your role's access, you can select one of the following:
 
 - {applies_to}`stack: ga 9.3+` **All**: (Default) Roles must have the appropriate privileges for one of the following features:
-   - Infrastructure metrics (**Observability > Infrastructure**)
-   - Logs (**Observability > Logs**)
-   - APM (**Observability > APM and User Experience**)
-   - Synthetics (**Observability > Synthetics and Uptime**)
-   - Stack rules (**Management > {{stack-rules-feature}}**) 
-- **Logs**: When selected, roles must have the appropriate **Observability > Logs** feature privileges.
-- **Metrics**: Roles must have the appropriate **Observability > Infrastructure** feature privileges.
-- **Stack Management**: Roles must have the appropriate **Management > {{stack-rules-feature}}** feature privileges.
+   - Infrastructure metrics (**Observability** → **Infrastructure**)
+   - Logs (**Observability** → **Logs**)
+   - APM (**Observability** → **APM and User Experience**)
+   - Synthetics (**Observability** → **Synthetics and Uptime**)
+   - Stack rules (**Management** → **{{stack-rules-feature}}**) 
+- **Logs**: When selected, roles must have the appropriate **Observability** → **Logs** feature privileges.
+- **Metrics**: Roles must have the appropriate **Observability** → **Infrastructure** feature privileges.
+- **Stack Management**: Roles must have the appropriate **Management** → **{{stack-rules-feature}}** feature privileges.
 
 For example, if you select **All**, a role with feature access to logs can view or edit the rule and its alerts from the Observability or the {{stack-rules-feature}} **Rules** page.
 
@@ -197,7 +245,7 @@ For more information on creating connectors, refer to [Connectors](/deploy-manag
 
 
 :::::{dropdown} Action frequency
-After you select a connector, you must set the action frequency. You can choose to create a summary of alerts on each check interval or on a custom interval. Alternatively, you can set the action frequency such that you choose how often the action runs (for example, at each check interval, only when the alert status changes, or at a custom action interval). In this case, you must also select the specific threshold condition that affects when actions run: `Alert`, `No Data`, or `Recovered`.
+After you select a connector, you must set the action frequency. You can choose to create a summary of alerts on each check interval or on a custom interval. Alternatively, you can set the action frequency such that you choose how often the action runs (for example, at each check interval, only when the alert status changes, or at a custom action interval). In this case, you must also select the specific threshold condition that affects when actions run: `Alert`, {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` `Warning`, `No Data`, or `Recovered`.
 
 :::{image} /solutions/images/serverless-custom-threshold-run-when.png
 :alt: Configure when a rule is triggered

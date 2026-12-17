@@ -19,15 +19,10 @@ Use the information in this section to inspect Elasticsearch requests and find s
 
 ## Inspect Elasticsearch requests [_inspect_elasticsearch_requests]
 
-Maps uses the [{{es}} vector tile search API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search-mvt) and the [{{es}} search API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search) to get documents and aggregation results from {{es}}. Use **Vector tiles** inspector to view {{es}} vector tile search API requests. Use **Requests** inspector to view {{es}} search API requests.
+Maps uses the [{{es}} vector tile search API]({{es-apis}}operation/operation-search-mvt) and the [{{es}} search API]({{es-apis}}operation/operation-search) to get documents and aggregation results from {{es}}. Use **Vector tiles** inspector to view {{es}} vector tile search API requests. Use **Requests** inspector to view {{es}} search API requests.
 
 :::{image} /explore-analyze/images/kibana-vector_tile_inspector.png
 :alt: vector tile inspector
-:screenshot:
-:::
-
-:::{image} /explore-analyze/images/kibana-requests_inspector.png
-:alt: requests inspector
 :screenshot:
 :::
 
@@ -42,7 +37,7 @@ Maps uses the [{{es}} vector tile search API](https://www.elastic.co/docs/api/do
     * Run `GET myIndexName/_field_caps?fields=myGeoFieldName` in [Console](../../query-filter/tools/console.md), replacing `myIndexName` and `myGeoFieldName` with your index and geospatial field name.
     * Ensure response specifies `type` as `geo_point` or `geo_shape`.
 
-* Verify your geospatial data is correctly mapped in your [data view](../../find-and-organize/data-views.md#managing-fields).
+* Verify your geospatial data is correctly mapped in your [data view](../../find-and-organize/data-views.md).
 
     * Open your data view in [Stack Management](../../../deploy-manage/index.md).
     * Ensure your geospatial field type is `geo_point` or `geo_shape`.

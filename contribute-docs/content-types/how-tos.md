@@ -1,4 +1,5 @@
 ---
+navigation_title: "How-to guides"
 description: "Guidelines for writing effective how-to guides in the Elastic documentation."
 ---
 
@@ -48,13 +49,13 @@ Every how-to guide must include the following elements:
 3. A clear **title:** A precise description of the task using an action verb
    - For example, "Run {{es}} in Docker"
 
-4. An **introduction:** Briefly explain what the guide helps the user accomplish and the outcome they can expect.
+4. An **introduction:** Briefly explain what the guide helps the user accomplish and the outcome they can expect. Include a benefit statement: what's in it for the user, and why they would want to do this task.
 
 5. A **Before you begin** section: List any special permissions or data/configuration needed. Assume basic feature access. You can also link to background knowledge or highlight known pitfalls.
 
 6. A set of **steps:** Numbered instructions that begin with imperative verb phrases. Keep each step focused on a single action.
    :::{tip}
-   Use an [ordered list](https://elastic.github.io/docs-builder/syntax/lists/#ordered-list) for simple, linear steps. For longer how-tos or those with complex steps, use the [stepper component](https://elastic.github.io/docs-builder/syntax/stepper/).
+   Use an [ordered list](https://elastic.github.io/docs-builder/syntax/lists/#ordered-list) for basic, linear steps. For longer how-tos or those with complex steps, use the [stepper component](https://elastic.github.io/docs-builder/syntax/stepper/).
    :::
 
 7. **Success checkpoints:** Include confirmation steps that show users whether critical actions succeeded before moving on.
@@ -95,6 +96,6 @@ To get started writing a new how-to guide, use the [template](https://github.com
 
 Here are some examples of well-structured how-to guides in the Elastic documentation:
 
-- [](/solutions/search/get-started/keyword-search-python.md)
+- [](/solutions/search/set-up/connect-with-an-sdk.md)
 - [](/manage-data/data-store/data-streams/set-up-tsds.md)
 

@@ -13,7 +13,7 @@ products:
 # Kafka output [kafka-output]
 
 
-The Kafka output sends events to Apache Kafka.
+The Kafka output sends events to Apache Kafka. Starting in 9.4.0, the Kafka client uses franz-go instead of Sarama, and some options are no longer configurable.
 
 **Compatibility:** This output can connect to Kafka version 0.8.2.0 and later. Older versions might work as well, but are not supported.
 
@@ -133,10 +133,198 @@ The `kafka` output supports the following settings, grouped by category. Many of
 :   The SASL mechanism to use when connecting to Kafka. It can be one of:
     * `PLAIN` for SASL/PLAIN.
     * `SCRAM-SHA-256` for SCRAM-SHA-256.
-    * `SCRAM-SHA-512` for SCRAM-SHA-512. If `sasl.mechanism` is not set, `PLAIN` is used if `username` and `password` are provided. Otherwise, SASL authentication is disabled.
+    * `SCRAM-SHA-512` for SCRAM-SHA-512.
+    * {applies_to}`stack: ga 9.6+` `OAUTHBEARER` for SASL/OAUTHBEARER, which authenticates with an OAuth 2.0 access token. Requires the [OAuth 2.0 settings](#output-kafka-oauth2-settings), and can't be combined with `username` and `password`.
+
+    If `sasl.mechanism` is not set, `PLAIN` is used if `username` and `password` are provided. Otherwise, SASL authentication isn't used.
+
+    To authenticate with Kerberos, leave `sasl.mechanism` unset and use the [Kerberos settings](#output-kafka-kerberos-settings).
 
 `ssl` $$$kafka-ssl-setting$$$
 :   When sending data to a secured cluster through the `kafka` output, {{agent}} can use SSL/TLS. For a list of available settings, refer to [SSL/TLS](/reference/fleet/elastic-agent-ssl-configuration.md), specifically the settings under [Table 7, Common configuration options](/reference/fleet/elastic-agent-ssl-configuration.md#common-ssl-options) and [Table 8, Client configuration options](/reference/fleet/elastic-agent-ssl-configuration.md#client-ssl-options).
+
+
+### OAuth 2.0 settings [output-kafka-oauth2-settings]
+```{applies_to}
+stack: ga 9.6+
+```
+
+To authenticate to Kafka with OAuth 2.0, set `sasl.mechanism` to `OAUTHBEARER` and configure an OAuth 2.0 client under `auth.oauth2client`. {{agent}} requests an access token from your authorization server, uses it to authenticate to Kafka, and requests a new token before the current one expires.
+
+OAuth 2.0 authentication works only when the inputs that send data to the output run as [Beat receivers](/reference/fleet/elastic-agent-as-otel-collector.md#beat-receivers) in the OpenTelemetry (OTel) runtime of {{agent}}.
+
+{{agent}} supports two OAuth 2.0 grant types:
+
+* **Client credentials** (default): {{agent}} authenticates to the authorization server with a client ID and a client secret.
+* **JWT bearer** ([RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523)): {{agent}} authenticates to the authorization server with a JSON Web Token (JWT) that it signs with your private key.
+
+This example configures a Kafka output that uses the client credentials grant:
+
+```yaml
+outputs:
+  kafka-output:
+    type: kafka
+    hosts:
+      - 'kafka1:9093'
+    topic: 'elastic-agent'
+    sasl:
+      mechanism: OAUTHBEARER
+    auth:
+      oauth2client:
+        token_url: https://auth.example.com/oauth2/token
+        client_id: <my-client-id>
+        client_secret: <my-client-secret>
+        scopes:
+          - kafka
+```
+
+`auth.oauth2client.token_url`
+:   (string) **Required**. The URL of the token endpoint of your OAuth 2.0 authorization server.
+
+`auth.oauth2client.client_id`
+:   (string) **Required** unless you set `client_id_file`. The client ID that your authorization server issued for {{agent}}.
+
+`auth.oauth2client.client_id_file`
+:   (string) The path to a file that contains the client ID. {{agent}} reads the file each time it requests a token, so you can rotate the client ID by updating the file. Takes precedence over `client_id`.
+
+`auth.oauth2client.client_secret`
+:   (string) **Required** for the client credentials grant, unless you set `client_secret_file`. The client secret that your authorization server issued for {{agent}}.
+
+`auth.oauth2client.client_secret_file`
+:   (string) The path to a file that contains the client secret. {{agent}} reads the file each time it requests a token, so you can rotate the secret by updating the file. Takes precedence over `client_secret`.
+
+`auth.oauth2client.grant_type`
+:   (string) The OAuth 2.0 grant type. Set to `client_credentials` for the client credentials grant or `urn:ietf:params:oauth:grant-type:jwt-bearer` for the JWT bearer grant.
+
+    **Default:** `client_credentials`
+
+`auth.oauth2client.scopes`
+:   (list of strings) The scopes to request with the access token.
+
+`auth.oauth2client.endpoint_params`
+:   Additional parameters to send to the token endpoint, as a map of parameter names to lists of values. For example:
+
+    ```yaml
+    endpoint_params:
+      audience:
+        - kafka-cluster
+    ```
+
+`auth.oauth2client.timeout`
+:   (string) How long to wait for a response from the token endpoint, for example `10s`.
+
+`auth.oauth2client.expiry_buffer`
+:   (string) How long before the access token expires that {{agent}} requests a new one.
+
+    **Default:** `5m`
+
+`auth.oauth2client.tls`
+:   TLS settings for the connection to the authorization server. These settings are separate from the `ssl` settings of the output, and use the OpenTelemetry names, such as `ca_file`, `cert_file`, `key_file`, and `insecure_skip_verify`. For the full list, refer to the [OpenTelemetry TLS configuration settings](https://github.com/open-telemetry/opentelemetry-collector/blob/main/config/configtls/README.md).
+
+#### JWT bearer grant settings [output-kafka-oauth2-jwt-bearer-settings]
+
+The following settings apply only to the JWT bearer grant:
+
+`auth.oauth2client.client_certificate_key`
+:   (string) **Required** for the JWT bearer grant, unless you set `client_certificate_key_file`. The PEM-encoded RSA private key that {{agent}} uses to sign the JWT.
+
+`auth.oauth2client.client_certificate_key_file`
+:   (string) The path to a PEM file that contains the private key. {{agent}} reads the file each time it requests a token, so you can rotate the key by updating the file. Takes precedence over `client_certificate_key`.
+
+`auth.oauth2client.client_certificate_key_id`
+:   (string) The key ID (`kid`) to include in the JWT.
+
+`auth.oauth2client.signature_algorithm`
+:   (string) The algorithm used to sign the JWT. Can be `RS256`, `RS384`, or `RS512`.
+
+    **Default:** `RS256`
+
+`auth.oauth2client.iss`
+:   (string) The issuer (`iss`) claim of the JWT.
+
+    **Default:** the client ID
+
+`auth.oauth2client.audience`
+:   (string) The audience (`aud`) claim of the JWT.
+
+    **Default:** the value of `token_url`
+
+`auth.oauth2client.claims`
+:   (map) Additional claims to include in the JWT.
+
+
+### Kerberos settings [output-kafka-kerberos-settings]
+```{applies_to}
+stack: beta
+```
+
+If your Kafka cluster uses Kerberos, {{agent}} can authenticate to it as a Kerberos principal, with either a password or a keytab file. To set this up, add a `kerberos` section to the output. This section holds all the credentials that {{agent}} needs, and {{agent}} selects the matching SASL mechanism (GSSAPI) for you. Leave `sasl.mechanism` and the output's `username` and `password` settings unset.
+
+Before you configure Kerberos authentication, make sure that:
+
+* Your `krb5.conf` file, and your keytab file if you use one, exist on each {{agent}} host that sends data to the output.
+* {{agent}} doesn't run in FIPS mode. Kerberos authentication isn't supported in FIPS mode. For details, refer to [FIPS limitations](/deploy-manage/security/fips-ingest.md#ingest-inputoutput-limitations).
+
+This example configures a Kafka output that authenticates with a principal name and password:
+
+```yaml
+outputs:
+  kafka-output:
+    type: kafka
+    hosts:
+      - 'kafka1.example.com:9092'
+    topic: 'elastic-agent'
+    kerberos:
+      auth_type: password
+      username: <my-principal>
+      password: <my-password>
+      config_path: /etc/krb5.conf
+      realm: EXAMPLE.COM
+      service_name: kafka
+```
+
+To authenticate with a keytab file instead, use this `kerberos` section:
+
+```yaml
+    kerberos:
+      auth_type: keytab
+      username: <my-principal>
+      keytab: /etc/security/elastic-agent.keytab
+      config_path: /etc/krb5.conf
+      realm: EXAMPLE.COM
+      service_name: kafka
+```
+
+`kerberos.enabled`
+:   (boolean) Turns Kerberos authentication on or off. Kerberos authentication is on when the `kerberos` section is present, unless you set `enabled` to `false`.
+
+    **Default:** `true`
+
+`kerberos.auth_type`
+:   (string) **Required**. How {{agent}} authenticates with the Kerberos Key Distribution Center (KDC). Set to `password` to authenticate with a principal name and password, or to `keytab` to authenticate with a keytab file.
+
+`kerberos.username`
+:   (string) **Required**. The name of the principal that {{agent}} authenticates as. With the `keytab` authentication type, this is the principal whose keys the keytab contains.
+
+`kerberos.password`
+:   (string) **Required** for the `password` authentication type. The password of the principal.
+
+`kerberos.keytab`
+:   (string) **Required** for the `keytab` authentication type. The path to the keytab file on the {{agent}} host.
+
+`kerberos.config_path`
+:   (string) **Required**. The path to the `krb5.conf` file on the {{agent}} host. {{agent}} uses this file to find the KDC.
+
+`kerberos.realm`
+:   (string) **Required**. The Kerberos realm, for example `EXAMPLE.COM`.
+
+`kerberos.service_name`
+:   (string) The Kerberos service name of the Kafka brokers, usually `kafka`. {{agent}} combines it with the host name of each broker to request a service ticket, for example `kafka/kafka1.example.com`.
+
+`kerberos.enable_krb5_fast`
+:   (boolean) Turns on Kerberos Flexible Authentication Secure Tunneling (FAST). FAST might conflict with some Active Directory installations.
+
+    **Default:** `false`
 
 
 ## Memory queue settings [output-kafka-memory-queue-settings]
@@ -179,7 +367,7 @@ This sample configuration forwards events to the output when there are enough ev
     **Default:** `10s`
 
 
-## Topics settings [output-kafka-topics-settings]
+## Topic settings [output-kafka-topics-settings]
 
 Use these options to set the Kafka topic for each {{agent}} event.
 
@@ -279,20 +467,32 @@ You can specify these various other options in the `kafka-output` section of the
 
     **Default:** `10` (seconds)
 
-`bulk_flush_frequency` $$$kafka-bulk_flush_frequency-setting$$$
+`bulk_flush_frequency` $$$kafka-bulk_flush_frequency-setting$$$ {applies_to}`stack: removed 9.4.0+`
 :   (int) Duration to wait before sending bulk Kafka request. `0` is no delay.
 
     **Default:** `0`
+    
+    :::{note}
+    :applies_to: stack: ga 9.4.0+
+    Starting in 9.4.0, the Kafka client uses franz-go, so `bulk_flush_frequency` no longer applies.
+    :::
 
 `bulk_max_size` $$$kafka-bulk_max_size-setting$$$
 :   (int) The maximum number of events to bulk in a single Kafka request.
 
     **Default:** `2048`
 
-`channel_buffer_size` $$$kafka-channel_buffer_size-setting$$$
+`channel_buffer_size` $$$kafka-channel_buffer_size-setting$$$ {applies_to}`stack: removed 9.4.0+`
 :   (int) Per Kafka broker number of messages buffered in output pipeline.
 
     **Default:** `256`
+
+    :::{note}
+    :applies_to: stack: ga 9.4.0+
+    Starting in 9.4.0, the Kafka client uses franz-go, so `channel_buffer_size` no longer applies.
+    :::
+
+    
 
 `codec` $$$kafka-codec-setting$$$
 :   Output codec configuration. You can specify either the `json` or `format` codec. By default the `json` codec is used.
@@ -337,16 +537,22 @@ You can specify these various other options in the `kafka-output` section of the
 
 `metadata` $$$kafka-metadata-setting$$$
 :   Kafka metadata update settings. The metadata contains information about brokers, topics, partition, and active leaders to use for publishing.
+
     `refresh_frequency`
     :   Metadata refresh interval. Defaults to 10 minutes.
 
-    `full`
+    :::{note}
+    :applies_to: stack: ga 9.4.0+
+    Starting in 9.4.0, the Kafka client uses franz-go, so the `full`, `retry.max`, and `retry.backoff` metadata options no longer apply.
+    :::
+
+    `full` {applies_to}`stack: removed 9.4+`
     :   Strategy to use when fetching metadata. When this option is `true`, the client will maintain a full set of metadata for all the available topics. When set to `false` it will only refresh the metadata for the configured topics. The default is false.
 
-    `retry.max`
+    `retry.max` {applies_to}`stack: removed 9.4+`
     :   Total number of metadata update retries. The default is 3.
 
-    `retry.backoff`
+    `retry.backoff` {applies_to}`stack: removed 9.4+`
     :   Waiting time between retries. The default is 250ms.
 
 `required_acks` $$$kafka-required_acks-setting$$$

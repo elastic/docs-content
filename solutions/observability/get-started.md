@@ -10,6 +10,7 @@ applies_to:
 products:
   - id: cloud-serverless
   - id: observability
+description: Set up your first Elastic Observability deployment, collect data from your infrastructure and applications, and explore it.
 ---
 
 # Get started with Elastic {{observability}} [observability-get-started]
@@ -46,7 +47,7 @@ Bring logs and metrics from your hosts and services into Elastic {{observability
 ::::{tab-set}
 :::{tab-item} Hosts
 
-Elastic {{observability}} can collect telemetry data from hosts, containers, and {{k8s}} through the EDOT Collector or the Elastic Agent.
+Elastic {{observability}} can collect telemetry data from hosts, containers, and {{k8s}} through {{agent}}.
 
 1. Select **Add data** from the main menu and then select **Host**.
 2. Select one of these options:
@@ -54,16 +55,16 @@ Elastic {{observability}} can collect telemetry data from hosts, containers, and
     * **{{product.elastic-agent}}: Logs & Metrics**: Bring data from Elastic integrations.
 3. {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` Select an ingestion mode:
     * **Classic ingestion**: Ingest Data through standard Elastic data streams.
-    * **Wired Streams**: Route logs through [wired streams](/solutions/observability/streams/wired-streams.md), a managed log hierarchy with centralized data retention and routing. Logs are sent to root log streams, while metrics and traces continue through standard data streams. If you haven't enabled wired streams, you'll be prompted to do so.
+    * **Wired Streams**: Route logs through [wired streams](/solutions/observability/streams/get-data-in.md#get-data-in-wired), a managed log hierarchy with centralized data retention and routing. Logs are sent to root log streams, while metrics and traces continue through standard data streams. If you haven't enabled wired streams, you'll be prompted to do so.
 4. Follow the instructions for your platform.
 
-For an overview of the {{product.edot-collector}}, refer to [{{edot}} (EDOT)](opentelemetry://reference/index.md).
+For an overview of the {{product.edot-collector}}, refer to [{{edot}}](opentelemetry://reference/index.md).
 
 :::
 
 :::{tab-item} {{k8s}}
 
-Elastic {{observability}} can collect telemetry data from {{k8s}} through the Elastic Distribution of OpenTelemetry Collector or the Elastic Agent.
+Elastic {{observability}} can collect telemetry data from {{k8s}} through {{agent}}.
 
 1. Select **Add data** from the main menu and then select **{{k8s}}**.
 2. Select one of these options:
@@ -71,10 +72,10 @@ Elastic {{observability}} can collect telemetry data from {{k8s}} through the El
     * **{{product.elastic-agent}}: Logs & Metrics**: Bring data from Elastic {{integrations}}.
 3. {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` Select an ingestion mode:
     * **Classic ingestion**: Ingest data through standard Elastic data streams.
-    * **Wired Streams**: Route logs through [wired streams](/solutions/observability/streams/wired-streams.md), a managed log hierarchy with centralized data retention and routing. Logs are sent to root log streams, while metrics and traces continue through standard data streams. If you haven't enabled wired streams, you'll be prompted to do so.
+    * **Wired Streams**: Route logs through [wired streams](/solutions/observability/streams/get-data-in.md#get-data-in-wired), a managed log hierarchy with centralized data retention and routing. Logs are sent to root log streams, while metrics and traces continue through standard data streams. If you haven't enabled wired streams, you'll be prompted to do so.
 4. Follow the instructions for your platform.
 
-For an overview of EDOT, refer to [{{edot}} (EDOT)](opentelemetry://reference/index.md).
+For an overview of {{edot}}, refer to [{{edot}}](opentelemetry://reference/index.md).
 
 :::
 
@@ -141,9 +142,10 @@ Refer to [LLM observability](/solutions/observability/applications/llm-observabi
 After you've onboarded your data, you can explore it in the following Elastic {{observability}} UIs, or query it using [query languages](elasticsearch://reference/query-languages/index.md).
 
 - [Explore your logs](/solutions/observability/logs/explore-logs.md) in the Logs UI.
+- [Explore metrics](/solutions/observability/metrics/explore.md) from any source with {{esql}}, PromQL, and {{kib}} visualizations.
 - [Analyze infrastructure and host metrics](/solutions/observability/infra-and-hosts/analyze-infrastructure-host-metrics.md) in the Infrastructure UI.
 - [View and analyze APM data](/solutions/observability/apm/view-analyze-data.md) in the Applications UI.
-- Use the [Elastic Query Language ({{esql}})](/explore-analyze/discover/try-esql.md) to search and filter your data.
+- Use the [Elasticsearch Query Language ({{esql}})](/explore-analyze/discover/try-esql.md) to search and filter your data.
 
 ::::::
 
@@ -180,6 +182,8 @@ Quickstarts are compact hands-on guides that help you experiment with {{observab
 ### {{observability}} integrations
 
 Many [{{observability}} integrations](https://www.elastic.co/integrations/data-integrations?solution=observability) are available to collect and process your data. Refer to [Elastic integrations](https://www.elastic.co/docs/reference/integrations) for more information.
+
+If your data source doesn’t have a prebuilt integration, you can use [Automatic Import](/explore-analyze/ai-features/automatic-import.md) to create a custom integration from a sample of your data.
 
 ### Other resources
 

@@ -81,7 +81,7 @@ Threshold rules only support exceptions that use small value lists. If a value l
     * The maximum accepted file size is 9 million bytes.
     ::::
 
-2. Find **Detection rules (SIEM)** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Find **{{siem-rules-ui}}** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 3. Click **Manage value lists**.
 4. From the window, select the list type (**Keywords**, **IP addresses**, **IP ranges**, or **Text**) from the **Type of value list** drop-down.
 5. Drag or select the `csv` or `txt` file that contains the values.
@@ -94,7 +94,7 @@ If you import a file with a name that already exists, a new list is not created.
 
 ## Edit a value list [edit-value-lists]
 
-1. Find **Detection rules (SIEM)** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+1. Find **{{siem-rules-ui}}** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Click **Manage value lists**. The **Manage value lists** window opens.
 3. In the **Value lists** table, click the value list you want to edit.
 
@@ -115,23 +115,16 @@ You can also edit value lists while creating and managing exceptions that use va
 
 ## Export or remove a value list [export-remove-value-lists]
 
-1. Find **Detection rules (SIEM)** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+1. Find **{{siem-rules-ui}}** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Click **Manage value lists**. The **Manage value lists** window opens.
 3. From the **Value lists** table, you can:
 
-    - Click the **Export value list** icon {icon}`export` to export the value list.
+    - Click the **Export value list** icon {icon}`external` to export the value list.
     - Click the **Remove value list** icon {icon}`trash` to delete the value list.
 
 ## Configure upload limits [adv-list-settings]
+```yaml {applies_to}
+serverless: unavailable
+```
 
-You can configure limits for uploading value lists to {{elastic-sec}} by editing your [`kibana.yml`](/deploy-manage/stack-settings.md) [configuration file](kibana://reference/configuration-reference/general-settings.md) or your {{kib}} cloud instance.
-
-`xpack.lists.maxImportPayloadBytes`
-:   Maximum bytes allowed for uploading value lists. Default: `9000000`. Maximum: `100000000`.
-
-    For every 10 megabytes, reserve an additional 1 gigabyte of RAM for {{kib}}. For example, a {{kib}} instance with 2 GB of RAM can support up to 20 MB (`20000000`).
-
-`xpack.lists.importBufferSize`
-:   Buffer size for uploading value lists. Default: `1000`.
-
-    Increase this value to improve throughput (uses more memory), or decrease it to reduce memory usage (slower uploads).
+You can change the limits for uploading value lists to {{elastic-sec}} with the `xpack.lists.maxImportPayloadBytes` and `xpack.lists.importBufferSize` settings in your [`kibana.yml`](/deploy-manage/stack-settings.md) file. For details and default values, refer to [Security Solution settings in {{kib}}](kibana://reference/configuration-reference/security-solution-settings.md#value-lists-settings).

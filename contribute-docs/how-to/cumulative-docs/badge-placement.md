@@ -1,3 +1,7 @@
+---
+description: "Patterns and use cases for placing applies_to badges in cumulative documentation."
+---
+
 # Badge usage and placement
 
 :::{note}
@@ -17,6 +21,7 @@ version and deployment type differences in your docs:
 
 * **Pages**: Provide signals that a page applies to the reader.
 * **Headings**: Provide signals about a section’s scope so a user can choose to read or skip it as needed.
+* **Paragraphs**: Call out a single sentence or short passage that's version- or deployment-specific when the rest of the surrounding content isn't.
 * **Lists**: Identify features in a list of features that are exclusive to a specific context, or that were introduced in a specific version or comparing differing requirements, limits, and other simple, mirrored facts.
 * **Definition lists**: Identify settings or options that are exclusive to a specific context, or that were introduced in a specific version.
 * **Tabs**: Provide two sets of procedures when one or more steps in a process differs between contexts. For differences per version or deployment type, you should use [`applies-switch`](https://elastic.github.io/docs-builder/syntax/applies-switch/) instead of a generic [`tab-set`](https://elastic.github.io/docs-builder/syntax/tabs/).
@@ -47,7 +52,7 @@ Do **not** use [section-level](https://elastic.github.io/docs-builder/syntax/app
 
 ### Headings [headings]
 
-Use [section annotations](https://elastic.github.io/docs-builder/syntax/applies#section-level) on the next line after a heading when the entire content between that heading and the next [heading](https://elastic.github.io/docs-builder/syntax/headings) of the same or higher level is version or product-specific.
+Use [section annotations](https://elastic.github.io/docs-builder/syntax/applies#section-level) on the next line after a heading when the entire content between that heading and the next [heading](https://elastic.github.io/docs-builder/syntax/headings) of the same or later level is version or product-specific.
 
 For example, on the [Observability AI Assistant](https://www.elastic.co/docs/solutions/observability/ai/observability-ai-assistant#choose-the-knowledge-base-language-model) page, all the content in this section is only applicable to Elastic Stack versions 9.1.0 and later.
 
@@ -66,6 +71,26 @@ Do **not** use [inline annotations](https://elastic.github.io/docs-builder/synta
 :alt: Rendering error when using inline applies_to with headings
 ::::
 :::
+
+### Paragraphs [paragraphs]
+
+Use an inline annotation to lead a standalone paragraph when only part of a passage is version- or deployment-specific. Separate the tagged paragraph from the rest of the content with a blank line, so it's unambiguous that the badge scopes only that paragraph.
+
+```markdown
+General statement that applies to every version.
+
+{applies_to}`stack: ga 9.5+` This paragraph only applies starting in Stack 9.5.
+```
+
+:::{warning}
+Do **not** place the annotation between two sentences of the same paragraph. Without a blank line splitting the sentences into separate paragraphs, it's ambiguous which sentence the badge scopes.
+
+```markdown
+General statement. {applies_to}`stack: ga 9.5+` This sentence only applies starting in Stack 9.5.
+```
+:::
+
+If the version-specific content can't stand on its own as a separate paragraph, for example because it's tightly coupled to the surrounding sentence, follow the guidelines for [lists](#ordered-and-unordered-lists) or use an [admonition](#admonitions) instead.
 
 ### Ordered and unordered lists [ordered-and-unordered-lists]
 
@@ -104,7 +129,7 @@ Do **not** put the `applies_to` badge at the beginning or end of the definition 
 
 #### If the badge is only relevant to a portion of the definition, follow the appropriate placement guidelines for the elements used in the definition [definition-list-item-part]
 
-This might include labeling just one of multiple paragraphs, or one item in an ordered or unordered list. For example, on the [Google Gemini Connector page](https://www.elastic.co/docs/reference/kibana/connectors-kibana/gemini-action-type#gemini-connector-configuration), the default model is different depending on the deployment type and version of the Elastic Stack. These differences should be called out with their own `applies_to` badges.
+This might include labeling only one of multiple paragraphs, or one item in an ordered or unordered list. For example, on the [Google Gemini Connector page](https://www.elastic.co/docs/reference/kibana/connectors-kibana/gemini-action-type#gemini-connector-configuration), the default model is different depending on the deployment type and version of the Elastic Stack. These differences should be called out with their own `applies_to` badges.
 
 In this example, the `applies_to` badges should be at the beginning of each list item as described in [the guidelines for lists](#ordered-and-unordered-lists).
 
@@ -128,7 +153,7 @@ For example, the [Streaming Input](https://www.elastic.co/docs/reference/beats/f
 :alt:
 ::::
 
-In some cases it might be appropriate to add column dedicated to applicability,
+Sometimes it might be appropriate to add column dedicated to applicability,
 but you should avoid adding specific Markdown real estate to the page layout and
 causing existing tables with content from long before the base version,
 for example Elastic Stack 9.0.0, look incomplete.

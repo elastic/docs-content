@@ -36,7 +36,7 @@ To remove elevated privileges from one or more {{agents}} using the {{fleet}} UI
 
 2. Select one or more agents for which you want to remove the elevated privileges.
 
-3. Select **Actions** > **Security and removal** > **Remove root access for N agents** where N is the number of agents you've selected. A flyout opens.
+3. Select **Actions** → **Security and removal** → **Remove root access for N agents** where N is the number of agents you've selected. A flyout opens.
 
 4. Review the information in the flyout:
 
@@ -65,7 +65,7 @@ You can also initiate the privilege removal for a single agent from either of th
 - The action menu at the end of the agent's row on the **Agents** tab
 - The **Actions** menu on the agent's **Agent details** page
 
-From either location, select **Security and removal** > **Remove root privilege**, then review the information in the flyout and confirm to remove privileges.
+From either location, select **Security and removal** → **Remove root privilege**, then review the information in the flyout and confirm to remove privileges.
 :::
 
 ## What happens when you remove elevated privileges [remove-elevated-privileges-behavior]
@@ -102,8 +102,8 @@ Replace the path parameter `{agent_id}` with the ID of the agent.
 
 For detailed API documentation, including request and response examples, refer to:
 
-- [Change agent privilege level (Kibana Serverless API)](https://www.elastic.co/docs/api/doc/serverless/operation/operation-post-fleet-agents-agentid-privilege-level-change)
-- [Change agent privilege level (Kibana API)](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-fleet-agents-agentid-privilege-level-change)
+- [Change agent privilege level (Kibana Serverless API)]({{kib-serverless-apis}}operation/operation-post-fleet-agents-agentid-privilege-level-change)
+- [Change agent privilege level (Kibana API)]({{kib-apis}}operation/operation-post-fleet-agents-agentid-privilege-level-change)
 
 ### Multiple agents [remove-elevated-privileges-api-bulk]
 
@@ -123,8 +123,8 @@ Include the agent IDs in the request body. For example:
 
 For detailed API documentation, including request and response examples, refer to:
 
-- [Bulk change agent privilege level (Kibana Serverless API)](https://www.elastic.co/docs/api/doc/serverless/operation/operation-post-fleet-agents-bulk-privilege-level-change)
-- [Bulk change agent privilege level (Kibana API)](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-fleet-agents-bulk-privilege-level-change)
+- [Bulk change agent privilege level (Kibana Serverless API)]({{kib-serverless-apis}}operation/operation-post-fleet-agents-bulk-privilege-level-change)
+- [Bulk change agent privilege level (Kibana API)]({{kib-apis}}operation/operation-post-fleet-agents-bulk-privilege-level-change)
 
 ## Verify the privilege level change [remove-elevated-privileges-verify]
 

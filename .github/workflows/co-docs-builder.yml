@@ -1,4 +1,4 @@
-name: Elastic docs
+name: "Preview: Versioned publish"
 
 on:
   pull_request_target:
@@ -17,6 +17,9 @@ on:
       - '**.png'
       - '**.gif'
     types: [closed, opened, synchronize, labeled]
+
+permissions:
+  contents: read
 
 jobs:
   publish:

@@ -24,7 +24,13 @@ There are types of filters are available for filtering by IP address or CIDR blo
 * **Ingress or inbound IP filters**: These restrict access to your deployments from a set of IP addresses or CIDR blocks. These filters are available through the UI.
 * **Egress or outbound IP filters**: These restrict the set of IP addresses or CIDR blocks accessible from your deployment. These might be used to restrict access to a certain region or service. This feature is currently only available through the [Traffic Filtering API](/deploy-manage/security/network-security-api.md). {applies_to}`ess: beta` {applies_to}`serverless: unavailable` 
 
-Follow the step described here to set up ingress or inbound IP filters through the {{ecloud}} Console.
+Follow the steps described here to set up ingress or inbound IP filters through the {{ecloud}} Console.
+
+:::{tip}
+applies_to: ech: ga
+
+If you created your deployment through the [Azure Native Service](/deploy-manage/deploy/elastic-cloud/azure-native-isv-service.md), you can also create and link IP filters from the Azure portal Traffic Filter page. Refer to [](/deploy-manage/deploy/elastic-cloud/azure-native-isv-service-network-security.md).
+:::
 
 To learn how IP filters work together, and alongside [private connection policies](private-connectivity.md), refer to [](/deploy-manage/security/network-security-policies.md).
 
@@ -37,12 +43,23 @@ To learn how to create IP filters for self-managed clusters or {{eck}} deploymen
 :::
 
 ## Requirements
+```{applies_to}
+serverless:
+```
+The following requirements apply to the project where you want to apply an IP filter policy:
 
-Serverless projects require the [Serverless Plus add-on](/deploy-manage/deploy/elastic-cloud/project-settings.md#serverless-plus) to apply IP filter policies. During the promotional period, applying an IP filter policy to a project opts that project in to Serverless Plus. 
-
-:::{tip}
-You can opt out by disconnecting all policies from the project.
+:::{include} _snippets/network-sec-tier-reqs.md
 :::
+
+There are no specific requirements for other {{serverless-short}} project types or {{ech}} deployments.
+
+## Limitations
+```{applies_to}
+deployment:
+  ech: ga
+```
+
+In {{ech}} deployments, IP filters do not apply to [managed inputs](/reference/managed-inputs/index.md). In {{serverless-full}} projects, IP filters still apply to managed inputs.
 
 ## Apply an IP filter to a deployment or project
 
@@ -56,36 +73,19 @@ To create an IP filter:
 
 :::{include} _snippets/network-security-page.md
 ::: 
-1. Select **Create policy** > **IP filter**.
-2. Select the resource type that the IP filter will be applied to: either hosted deployments or serverless projects.
-3. Select the cloud provider and region for the IP filter. 
-   
-    :::{tip}
-    IP filters are bound to a single region, and can be assigned only to deployments or projects in the same region. If you want to associate an IP filter with resources in multiple regions, then you have to create the same filter in all the regions you want to apply it to.
-    :::
-4. Add a meaningful name and description for the IP filter.
-5. Under **Access control**, select whether the IP filter should be applied to ingress or egress traffic. Currently, only ingress traffic filters are supported.
-6. Add one or more allowed sources using IPv4, or a range of addresses with CIDR.
-
-    ::::{note}
-    DNS names are not supported in IP filters.
-    ::::
-7.  Optional: Under **Apply to resources**, associate the new filter with one or more deployments or projects. After you associate the  IP filter with a deployment or project, it starts filtering traffic.
-
-    :::{tip}
-    You can apply multiple policies to a single deployment or project. For {{ech}} deployments and {{serverless-short}} projects, you can apply both IP filter policies and private connection policies. In case of multiple policies, traffic can match any associated policy to be forwarded to the resource. If none of the policies match, the request is rejected with `403 Forbidden`.
-
-    [Learn more about how network security policies affect your deployment or project](network-security-policies.md).
-    :::
-
-8.  To automatically attach this IP filter to new deployments or projects, select **Apply to future resources by default**.
-9.   Click **Create**.
+3. Select **Create policy** → **IP filter**.
+4. Select the resource type that the IP filter will be applied to: either hosted deployments or serverless projects.
+5. Select the cloud provider and region for the IP filter. 
+6. Add a meaningful name and description for the IP filter.
+7. Under **Access control**, select whether the IP filter should be applied to ingress or egress traffic. Currently, only ingress traffic filters are supported.
+8. Add one or more allowed sources using IPv4, or a range of addresses with CIDR. For each source, select **Add description** to add an optional description that helps you identify the source later.
+9.  Optional: Under **Apply to resources**, associate the new filter with one or more deployments or projects. After you associate the  IP filter with a deployment or project, it starts filtering traffic.
+10.  To automatically attach this IP filter to new deployments or projects, select **Apply to future resources by default**.
+11.  Click **Create**.
 
 ### Step 2: Associate an IP filter with a deployment or project
 
 You can associate an IP filter with your deployment or project from the IP filter's settings, or from your deployment or project's settings. After you associate the IP filter with a deployment or project, it starts filtering traffic.
-
-Serverless projects require the [Serverless Plus add-on](/deploy-manage/deploy/elastic-cloud/project-settings.md#serverless-plus) to apply IP filters. During the promotional period, applying an IP filter to a project opts that project in to Serverless Plus.
 
 :::{tip}
 You can apply multiple policies to a single deployment or project. For {{ech}} deployments and {{serverless-short}} projects, you can apply both IP filter policies and private connection policies. In case of multiple policies, traffic can match any associated policy to be forwarded to the resource. If none of the policies match, the request is rejected with `403 Forbidden`.
@@ -101,15 +101,15 @@ You can apply multiple policies to a single deployment or project. For {{ech}} d
 
     On the **Serverless projects** page you can narrow down your deployments by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.
 3. From the navigation menu, select **Network security**.
-4. Select **Apply policies** > **IP filter**.
+4. Select **Apply policies** → **IP filter**.
 6. Choose the IP filter you want to apply and select **Apply**.
 :::
 :::{applies-item} ess:
 1. Find your deployment on the home page or on the **Hosted deployments** page, then select **Manage** to access its settings menus.
 
     On the **Hosted deployments** page you can narrow down your deployments by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.
-2. From the navigation menu, select **Access and Security** > **Security**.
-3. Under **Network security**, select **Apply policies** > **IP filter**.
+2. From the navigation menu, select **Access and Security** → **Security**.
+3. Under **Network security**, select **Apply policies** → **IP filter**.
 4. Choose the IP filter you want to apply and select **Apply**.
 :::
 ::::
@@ -118,9 +118,9 @@ You can apply multiple policies to a single deployment or project. For {{ech}} d
 
 :::{include} _snippets/network-security-page.md
 :::
-5. Find the IP filter you want to edit and click the **Edit** {icon}`pencil` icon.
-6. Under **Apply to resources**, associate the IP filter with one or more deployments or projects.
-7. Save your changes.
+3. Find the IP filter you want to edit and click the **Edit** {icon}`pencil` icon.
+4. Under **Apply to resources**, associate the IP filter with one or more deployments or projects.
+5. Save your changes.
 
 ## Remove an IP filter from your deployment or project [remove-filter-deployment]
 
@@ -143,7 +143,7 @@ If you want to a specific IP filter from a deployment or project, or delete the 
 1. Find your deployment on the home page or on the **Hosted deployments** page, then select **Manage** to access its settings menus.
 
     On the **Hosted deployments** page you can narrow down your deployments by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.
-2. From the navigation menu, select **Access and Security** > **Security**.
+2. From the navigation menu, select **Access and Security** → **Security**.
 3. Under **Network security**, find the IP filter that you want to disconnect. 
 4. Under **Actions**, click the **Delete** icon.
 :::
@@ -153,9 +153,9 @@ If you want to a specific IP filter from a deployment or project, or delete the 
 
 :::{include} _snippets/network-security-page.md
 :::
-5. Find the IP filter you want to edit, then click the **Edit** {icon}`pencil` icon.
-6. Under **Apply to resources**, click the `x` beside the resource that you want to disconnect.
-7. Click **Update** to save your changes.
+3. Find the IP filter you want to edit, then click the **Edit** {icon}`pencil` icon.
+4. Under **Apply to resources**, click the `x` beside the resource that you want to disconnect.
+5. Click **Update** to save your changes.
 
 ## Edit an IP filter
 
@@ -163,8 +163,8 @@ You can edit an IP filter's name or description, change the allowed traffic sour
 
 :::{include} _snippets/network-security-page.md
 :::
-1. Find the IP filter you want to edit, then click the **Edit** {icon}`pencil` icon.
-2. Click **Update** to save your changes.
+3. Find the IP filter you want to edit, then click the **Edit** {icon}`pencil` icon.
+4. Click **Update** to save your changes.
 
 :::{tip}
 You can also edit IP filters from your deployment's **Security** page or your project's **Network security** page.
@@ -178,4 +178,4 @@ To delete an IP filter:
 
 :::{include} _snippets/network-security-page.md
 :::
-1. Find the IP filter you want to delete, then click the **Delete** {icon}`trash` icon. The icon is inactive if there are deployments or projects associated with the IP filter.
+3. Find the IP filter you want to delete, then click the **Delete** {icon}`trash` icon. The icon is inactive if there are deployments or projects associated with the IP filter.

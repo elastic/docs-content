@@ -1,4 +1,5 @@
 ---
+description: Upgrade Fleet-managed Elastic Agents with Fleet. Trigger upgrades immediately, during a maintenance window, or at a scheduled time, and restart stalled upgrades for one or many agents.
 navigation_title: Upgrade {{agent}}s
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/upgrade-elastic-agent.html
@@ -26,10 +27,9 @@ This approach simplifies the process of keeping your agents up to date. It also 
 
 By default, {{agent}}s require internet access to perform binary upgrades from {{fleet}}. However, you can host your own artifacts repository and configure {{agent}}s to download binaries from it. For more information, refer to [Air-gapped environments](/reference/fleet/air-gapped.md).
 
-::::{note}
-The upgrade feature is not supported for upgrading DEB/RPM packages or Docker images. Refer to [Upgrade RPM and DEB system packages](#upgrade-system-packages) to upgrade a DEB or RPM package manually.
-::::
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` An agent policy can list up to three download sources, for example your own artifacts repository followed by a fallback location. If the download from the first source fails, {{agents}} try the next sources in order. For details, refer to [Change the {{agent}} binary download location](/reference/fleet/agent-policy.md#agent-binary-download-settings).
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` Before {{agents}} download the new version from these sources, they reserve disk space for the new agent package. If there isn't enough space, the upgrade fails before the download starts. To turn off this behavior, refer to [Reserve disk space before upgrades](/reference/fleet/fleet-settings.md#agent-binary-reserve-diskspace).
 
 For a detailed view of the {{agent}} upgrade process and the interactions between {{fleet}}, {{agent}}, and {{es}}, refer to the [Communications amongst components](https://github.com/elastic/elastic-agent/blob/main/docs/upgrades.md) diagram in the `elastic-agent` GitHub repository.
 
@@ -38,9 +38,20 @@ For a detailed view of the {{agent}} upgrade process and the interactions betwee
 
 Note the following restrictions with upgrading an {{agent}}:
 
-* {{agent}} cannot be upgraded to a minor version higher than the currently installed minor version of {{fleet-server}}. For example, you can enroll 9.1.5 {{agents}} with a 9.1.0 {{fleet-server}}, but not 9.2.0 {{agents}}. So while you can install newer maintenance releases, you cannot install newer minor versions. Before you upgrade {{agents}} to a newer minor version, you should first upgrade any agents that are acting as a [{{fleet-server}}](/reference/fleet/fleet-server.md) (any agents associated with a {{fleet-server}} policy).
-* To be upgradeable, {{agent}} must not be running inside a container.
-* To be upgradeable in a Linux environment, {{agent}} must be running as a service. The Linux Tar install instructions for {{agent}} provided in {{fleet}} include the commands to run it as a service. {{agent}} RPM and DEB system packages cannot be upgraded through {{fleet}}.
+* You can upgrade {{agent}} to a newer patch release within its current minor version, but not to a minor version newer than the {{fleet-server}} it's enrolled with. For example, a 9.1.0 {{fleet-server}} supports upgrading {{agents}} to any 9.1.x release, but not to 9.2.0. Before you upgrade {{agents}} to a new minor version, first upgrade any agents that are acting as [{{fleet-server}}](/reference/fleet/fleet-server.md) (any agents that have a {{fleet-server}} policy associated with them).
+
+Whether {{agent}} can be upgraded through {{fleet}} also depends on the installation method:
+
+| Installation method | {{fleet}}-managed upgrade supported? | How to upgrade |
+| --- | --- | --- |
+| Linux `.tar.gz` (running as a service) | Yes | [Upgrade through {{fleet}}](/reference/fleet/upgrade-elastic-agent.md#upgrade-an-agent) |
+| Linux `.deb` (DEB) | No | [Upgrade DEB packages manually](/reference/fleet/upgrade-elastic-agent.md#upgrade-system-packages) |
+| Linux `.rpm` (RPM) | No | [Upgrade RPM packages manually](/reference/fleet/upgrade-elastic-agent.md#upgrade-system-packages) |
+| Windows `.msi` (MSI) | Yes | [Upgrade through {{fleet}}](/reference/fleet/upgrade-elastic-agent.md#upgrade-an-agent) |
+| Windows `.zip` | Yes | [Upgrade through {{fleet}}](/reference/fleet/upgrade-elastic-agent.md#upgrade-an-agent) |
+| macOS `.tar.gz` | Yes | [Upgrade through {{fleet}}](/reference/fleet/upgrade-elastic-agent.md#upgrade-an-agent) |
+| Docker container | No | [Upgrade the container image](/reference/fleet/elastic-agent-container.md) |
+| Kubernetes (Helm chart or manifests) | No | [Upgrade the container image](/reference/fleet/running-on-kubernetes-managed-by-fleet.md) |
 
 These restrictions apply whether you are upgrading {{agents}} individually or in bulk. In the event that an upgrade isn’t eligible, {{fleet}} generates a warning message when you attempt the upgrade.
 
@@ -57,6 +68,7 @@ To upgrade your {{agents}}, go to **Management** → **{{fleet}}** → **Agents*
 | [View upgrade status](#view-upgrade-status) | View the detailed status of an agent upgrade, including upgrade metrics and agent logs. |
 | [Restart an upgrade for a single agent](#restart-upgrade-single) | Restart an upgrade process that has stalled for a single agent. |
 | [Restart an upgrade for multiple agents](#restart-upgrade-multiple) | Do a bulk restart of the upgrade process for a set of agents. |
+| [Roll back an {{agent}} upgrade](#rollback-upgrade-fleet-managed) {applies_to}`stack: ga 9.3+` | Roll back one or more {{agent}}s to the previously installed version. |
 
 With an [Elastic subscription level](https://www.elastic.co/subscriptions) that supports **automatic agent binary upgrades**, you can also configure an automatic upgrade of a percentage of the {{agents}} enrolled in an {{agent}} policy. For more information, refer to [Auto-upgrade agents enrolled in a policy](#auto-upgrade-agents). {applies_to}`stack: ga 9.1.0`
 
@@ -229,6 +241,7 @@ When the upgrade process for multiple agents has been detected to have stalled, 
 
 ```{applies_to}
 stack: ga 9.1.0
+serverless: ga
 ```
 
 ::::{note}
@@ -271,6 +284,7 @@ On self-managed and cloud deployments of {{stack}}, you can configure the defaul
 xpack.fleet.autoUpgrades.taskInterval: 15m <1>
 xpack.fleet.autoUpgrades.retryDelays: ['5m', '10m', '20m'] <2>
 ```
+
 1. The time interval at which the auto-upgrade task should run. Defaults to `30m`.
 2. Array indicating how much time should pass before a failed auto-upgrade is retried. The array's length indicates the maximum number of retries. Defaults to `['30m', '1h', '2h', '4h', '8h', '16h', '24h']`.
 
@@ -288,6 +302,14 @@ You can view the status of the automatic upgrade in the following ways:
 
 - On the **{{fleet}}** → **Agents** page, click **Agent activity** to open a flyout showing logs of the {{agent}} activity and the progress of the automatic agent upgrade.
 
+## Automatic reassignment to version-specific policies after an upgrade [upgrade-version-specific-policy-assignment]
+
+```{applies_to}
+stack: ga 9.4+
+serverless: ga
+```
+
+When you upgrade an {{agent}} that is enrolled in a policy containing an integration with a minimum agent version requirement, {{fleet}} reassigns the agent to the matching [version-specific agent policy](/reference/fleet/version-specific-agent-policies.md). This usually completes within a minute after the upgraded agent checks in with {{fleet}}.
 
 ## Upgrade RPM and DEB system packages [upgrade-system-packages]
 
@@ -296,7 +318,7 @@ If you have installed and enrolled {{agent}} using either a DEB (for a Debian-ba
 For installation steps refer to [Install {{fleet}}-managed {{agent}}s](/reference/fleet/install-fleet-managed-elastic-agent.md).
 
 
-### Upgrade a DEB {{agent}} installation: [_upgrade_a_deb_agent_installation]
+### Upgrade a DEB {{agent}} installation [_upgrade_a_deb_agent_installation]
 
 1. Download the {{agent}} Debian install package for the release that you want to upgrade to:
 
@@ -310,10 +332,10 @@ For installation steps refer to [Install {{fleet}}-managed {{agent}}s](/referenc
     sudo dpkg -i elastic-agent-{{version.stack}}-amd64.deb
     ```
 
-3. Confirm in {{fleet}} that the agent has been upgraded to the target version. Note that the **Upgrade agent** option in the **Actions** menu next to the agent will be disabled since [fleet]-managed upgrades are not supported for this package type.
+3. Confirm in {{fleet}} that the agent has been upgraded to the target version. Note that the **Upgrade agent** option in the **Actions** menu next to the agent is unavailable because {{fleet}}-managed upgrades are not supported for this package type.
 
 
-### Upgrade an RPM {{agent}} installation: [_upgrade_an_rpm_agent_installation]
+### Upgrade an RPM {{agent}} installation [_upgrade_an_rpm_agent_installation]
 
 1. Download the {{agent}} RPM install package for the release that you want to upgrade to:
 
@@ -327,10 +349,11 @@ For installation steps refer to [Install {{fleet}}-managed {{agent}}s](/referenc
     sudo rpm -U elastic-agent-{{version.stack}}-x86_64.rpm
     ```
 
-3. Confirm in {{fleet}} that the agent has been upgraded to the target version. Note that the **Upgrade agent** option in the **Actions** menu next to the agent will be disabled since {{fleet}}-managed upgrades are not supported for this package type.
+3. Confirm in {{fleet}} that the agent has been upgraded to the target version. Note that the **Upgrade agent** option in the **Actions** menu next to the agent is unavailable because {{fleet}}-managed upgrades are not supported for this package type.
 
-## Roll back an Elastic Agent upgrade for Fleet-managed agents [rollback-upgrade-fleet-managed]
-```yaml {applies_to}
+## Roll back an {{agent}} upgrade for {{fleet}}-managed agents [rollback-upgrade-fleet-managed]
+
+```{applies_to}
 stack: ga 9.3.0+
 serverless: ga
 ```
@@ -339,19 +362,20 @@ serverless: ga
 The manual rollback feature for {{agent}} is available only for some [Elastic subscription levels]({{subscriptions}}).
 :::
 
-The manual rollback feature for {{agent}} gives you the ability to roll back to the previously installed version if the install artifacts are still available on disk, typically seven days after the upgrade. 
+The manual rollback feature for {{agent}} gives you the ability to roll back to the previously installed version if the install artifacts are still available on disk, typically seven days after the upgrade.
 
 To roll back one or more {{agent}} upgrades:
+
 1. Go to the **Actions** menu.
-2. Choose **Upgrade management**, and then select **Roll back** for a single agent, or **Roll back upgrade for N agents** for multiple agents.
+2. Select **Upgrade management**, and then select **Roll back** for a single agent, or **Roll back upgrade for N agents** for multiple agents.
 
 For a single agent, the roll back menu item appears only if a valid, non-expired rollback is available.
-For multiple agents, the roll back menu item is always enabled, and reports errors for agents that did not have a valid rollback available. 
 
+For multiple agents, the roll back menu item is always enabled, and reports errors for agents that did not have a valid rollback available.
 
-### Limitations for manual rollback [rollback-upgrade-fleet-managed]
+### Limitations for manual rollback [rollback-upgrade-fleet-managed-limitations]
 
-These limitations apply for the manual rollback feature: 
+These limitations apply for the manual rollback feature:
 
 * Rollback is limited to the version running _before_ the upgrade. Both the previously and currently running versions must be 9.3.0 or later for this functionality to be available.
 * Data required for the rollback is stored on disk for seven days, which can impact available disk space.
@@ -359,11 +383,9 @@ These limitations apply for the manual rollback feature:
 * Manual rollback is not available for system-managed packages such as DEB and RPM.
 * Some data might be re-ingested after rollback.
 
-#### Possible errors [rollback-upgrade-fleet-managed]
+### Possible errors [rollback-upgrade-fleet-managed-errors]
 
-If no version is available on disk to rollback to, you get an error.
-This situation can happen if:
+If no version is available on disk to rollback to, you get an error. This can happen if:
 
-- the version you upgraded from is earlier than 9.3.0, as the feature is not supported for earlier versions. 
-
-- the rollback window has ended (typically more than seven days). When the rollback window ends, the files from the previous version are removed to free up disk space. 
+* The version you upgraded from is earlier than 9.3.0, as the feature is not supported for earlier versions.
+* The rollback window has ended (typically more than seven days). When the rollback window ends, the files from the previous version are removed to free up disk space.

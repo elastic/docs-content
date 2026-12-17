@@ -3,16 +3,20 @@ mapped_pages:
   - https://www.elastic.co/guide/en/security/current/security-assistant.html
   - https://www.elastic.co/guide/en/serverless/current/security-ai-assistant.html
 applies_to:
-  stack: all
+  stack: deprecated 9.6+, ga 9.0-9.5
   serverless:
-    security: all
+    security: deprecated
 products:
   - id: security
   - id: cloud-serverless
 navigation_title: AI Assistant for Security
+description: Use AI Assistant for Security to investigate alerts, respond to incidents, and generate queries. Agent Builder is the recommended replacement.
 ---
 
 # Elastic AI Assistant for Security
+
+::::{include} /solutions/_snippets/security-ai-assistant-deprecated.md
+::::
 
 Elastic AI Assistant for Security helps you interact with your {{elastic-sec}} data and assists with tasks such as alert investigation, incident response, and query generation. It provides a chat interface where you can ask questions about the {{stack}} and your data, and provides contextual insights throughout {{kib}} that explain errors and messages and suggest remediation steps.
 
@@ -23,13 +27,13 @@ Elastic AI Assistant for Security helps you interact with your {{elastic-sec}} d
 :::
 
 ::::{warning}
-The Elastic AI Assistant is designed to enhance your analysis with smart dialogues. Its capabilities are still developing. You should exercise caution as the quality of its responses might vary. Your insights and feedback will help us improve this feature. Always cross-verify AI-generated advice for accuracy.
+The Elastic AI Assistant is designed to enhance your analysis with smart dialogues. You should exercise caution as the quality of its responses might vary. Always cross-verify AI-generated advice for accuracy.
 ::::
 
 ::::{admonition} Requirements
 * {applies_to}`stack: ga` An [Enterprise subscription](https://www.elastic.co/pricing).
 * {applies_to}`serverless: ga` An {{sec-serverless}} project with the [EASE or Security Analytics Complete feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md).
-* To use AI Assistant, the **Elastic AI Assistant: All** Security [privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md) and the **Actions and Connectors: Read** management [privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md).
+* To use AI Assistant, the **Elastic AI Assistant: All** Security [privilege](/solutions/security/manage/security-kibana-privileges.md), the **Actions and Connectors: Read** management [privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md) and the **Monitor** Elasticsearch [Cluster privilege](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster).
 * To set up AI Assistant, the **Actions and Connectors : All** [privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md).
 * An [LLM connector](/explore-analyze/ai-features/llm-guides/llm-connectors.md), which AI Assistant uses to generate responses.
 * A [machine learning node](/explore-analyze/machine-learning/setting-up-machine-learning.md).
@@ -42,13 +46,11 @@ stack: ga 9.2
 serverless: ga
 ```
 
-The [**GenAI settings**](/explore-analyze/ai-features/manage-access-to-ai-assistant.md) page allows you to:
+The [GenAI and Feature Settings](/explore-analyze/ai-features/manage-access-to-ai-assistant.md) pages allow you to:
 
-- Manage which AI connectors are available in your environment.
+- Manage which AI connectors or models are available in your environment.
 - Enable or disable AI Assistant and other AI-powered features in your environment.
 - {applies_to}`stack: ga 9.2+` {applies_to}`serverless: unavailable` Specify in which Elastic solutions the `AI Assistant for Observability and Search` and the `AI Assistant for Security` appear.
-
-
 
 ## Your data and AI Assistant [data-information]
 
@@ -87,9 +89,14 @@ This opens the **Welcome** chat interface, where you can ask general questions a
 
 You can also chat with AI Assistant from several particular pages in {{elastic-sec}} where you can easily send context-specific data and prompts to AI Assistant.
 
-* [Alert details](/solutions/security/detect-and-alert/view-detection-alert-details.md) or Event details flyout: Click **Chat** while viewing the details of an alert or event.
-* [Rules page](/solutions/security/detect-and-alert/manage-detection-rules.md): Use AI Assistant to help create or correct rule queries.
+* [Alert details](/solutions/security/detect-and-alert/view-detection-alert-details.md) or Event details flyout: Click **Ask AI Assistant** in the footer while viewing the details of an alert or event.
+* [Detection rules (SIEM)](/solutions/security/detect-and-alert/manage-detection-rules.md): Use AI Assistant to help create or correct rule queries.
 * [Data Quality dashboard](/solutions/security/dashboards/data-quality-dashboard.md): Select the **Incompatible fields** tab, then click **Chat**. (This is only available for fields marked red, indicating they’re incompatible).
+
+::::{note}
+:applies_to: stack: ga 9.0-9.4
+In these versions, the **Ask AI Assistant** button is called **Chat**.
+::::
 
 ::::{note}
 Each user’s chat history (up to the 99 most recent conversations) and custom Quick Prompts are automatically saved, so you can leave {{elastic-sec}} and return to a conversation later. Chat history appears to the left of the AI Assistant chat window, and on the **Conversations** tab of the **AI Assistant settings** menu. To access the settings menu, use the global search field to search for "AI Assistant for Security" or open the menu in the upper-right of the AI Assistant chat window.
@@ -405,7 +412,8 @@ This can help with:
 - **Policy**: Meet your organization's data handling requirements.
 
 ::::{note}
-You can access anonymization settings directly from the **Attack Discovery** page by clicking the settings (![Settings icon](/solutions/images/security-icon-settings.png "title =20x20")) button next to the model selection dropdown menu.
+:applies_to: {"serverless": {"security": "removed"}, "stack": "removed 9.6+, deprecated =9.5, ga 9.0-9.4"}
+You can access anonymization settings directly from the **Attack Discovery** page by selecting the settings (![Settings icon](/solutions/images/security-icon-settings.png "title =20x20")) button next to the model selection dropdown menu. In {{serverless-short}}, only [Elastic AI SOC Engine (EASE)](/solutions/security/ai/ease/ease-intro.md) projects include the **Attack Discovery** page.
 ::::
 
 :::{image} /solutions/images/security-assistant-anonymization-menu.png

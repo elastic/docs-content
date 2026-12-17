@@ -99,7 +99,7 @@ Failed to connect to {host} port {port} after 0 ms: Connection refused
 
 #### Solution [logs-troubleshooting-kib-not-accessible-solution]
 
-The host needs access to {{kib}} or your project. Port `443` must be open and the deployment’s {{es}} endpoint must be reachable. Locate your project’s endpoint from **Help menu (![help icon](/troubleshoot/images/observability-help-icon.png "")) → Connection details**.
+The host needs access to {{kib}} or your project. Port `443` must be open and the deployment’s {{es}} endpoint must be reachable. Locate your project’s endpoint from **Help menu (![help icon](/troubleshoot/images/observability-help-icon.png ""))** → **Connection details**.
 
 Run the following command, replacing the URL with your endpoint, and you should get an authentication error with more details on resolving your issue:
 
@@ -200,7 +200,7 @@ Aggregations on this field would no longer be supported, but the contents would 
 To convert the `keyword` field to a `text` field:
 
 1. Create a new index with the `text` field data type.
-2. Reindex from the `_source` field of the source index using the [`_reindex` API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex).
+2. Reindex from the `_source` field of the source index using the [`_reindex` API]({{es-apis}}operation/operation-reindex).
 
 
 ### Date format mismatch [logs-mapping-troubleshooting-date-mismatch]

@@ -29,6 +29,7 @@ The following debugging tools are available:
 
 * {{kib}} versions 7.10 and above have a [Test connector](testing-connectors.md) UI.
 * {{kib}} versions 7.11 and above include improved Webhook error messages, better overall debug logging for actions and connectors, and Task Manager [diagnostics endpoints](../../../troubleshoot/kibana/task-manager.md#task-manager-diagnosing-root-cause).
+* {applies_to}`stack: ga 9.5` The [rule query inspector](troubleshoot-rule-behavior.md) lets you view the {{es}} request a rule sent during evaluation, confirm the rule is targeting the right data, and investigate rule behavior.
 
 ## Using rules and connectors list for the current state and finding issues [alerting-managment-detail]
 
@@ -54,8 +55,11 @@ The end date is related to the check interval for the rule. You can use this vie
 
 There is a rich set of HTTP endpoints to introspect and manage rules and connectors. One of the HTTP endpoints available for actions is the run connector API. You can use this to “test” an action. For instance, if you have a server log action created, you can run it via curling the endpoint:
 
+::::{include} /deploy-manage/_snippets/curl-k-generic.md
+::::
+
 ```txt
-curl -X POST -k \
+curl -X POST \
  -H 'kbn-xsrf: foo' \
  -H 'content-type: application/json' \
  api/actions/connector/a692dc89-15b9-4a3c-9e47-9fb6872e49ce/_execute \
@@ -76,6 +80,9 @@ kbn-action execute a692dc89-15b9-4a3c-9e47-9fb6872e49ce ‘{"params":{"subject":
 
 The result of this HTTP request (and printed to stdout by [kbn-action](https://github.com/pmuellr/kbn-action)) will be data returned by the action, along with error messages if errors were encountered.
 
+:::{include} /explore-analyze/alerting/alerts/_snippets/email-connector-test-message.md
+:::
+
 ## Look for error banners [alerting-error-banners]
 
 The **{{stack-manage-app}}** > **{{rules-ui}}** page contains an error banner that helps to identify the errors for the rules:
@@ -95,7 +102,7 @@ Task Manager provides a visible status which can be used to diagnose issues and 
 
 When a rule is created, a task is created, scheduled to run at the interval specified. For example, when a rule is created and configured to check every 5 minutes, then the underlying task will be expected to run every 5 minutes. In practice, after each time the rule runs, the task is scheduled to run again in 5 minutes, rather than being scheduled to run every 5 minutes indefinitely.
 
-If you use the [alerting APIs](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-alerting), such as the get rule API or find rules API, you’ll get an object that contains rule details:
+If you use the [alerting APIs]({{kib-apis}}group/endpoint-alerting), such as the get rule API or find rules API, you’ll get an object that contains rule details:
 
 ```txt
 {
@@ -159,7 +166,7 @@ For example:
 }
 ```
 
-For the rule to work, this task must be in a healthy state. Its health information is available in the [Task Manager health API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-task-manager-health) or in verbose logs if debug logging is enabled. When diagnosing the health state of the task, you will most likely be interested in the following fields:
+For the rule to work, this task must be in a healthy state. Its health information is available in the [Task Manager health API]({{kib-apis}}operation/operation-task-manager-health) or in verbose logs if debug logging is enabled. When diagnosing the health state of the task, you will most likely be interested in the following fields:
 
 `status`
 :   This is the current status of the task.  Is Task Manager currently running? Is Task Manager idle,  and you’re waiting for it to run?  Or has Task Manager has tried to run and failed?
@@ -198,4 +205,4 @@ The following limitations and known problems apply to the {{version.stack}} rele
 
 ### Alert visibility [_alert_visibility]
 
-If you create a rule in the {{observability}} or {{security-app}}, its alerts are not visible in **{{stack-manage-app}} > {{rules-ui}}**. You can view them only in the {{kib}} app where you created the rule. If you use the create rule API, the visibility of the alerts is related to the `consumer` property.
+If you create a rule in the {{observability}} or {{security-app}}, its alerts are not visible in **{{stack-manage-app}}** → **{{rules-ui}}**. You can view them only in the {{kib}} app where you created the rule. If you use the create rule API, the visibility of the alerts is related to the `consumer` property.

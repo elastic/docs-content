@@ -24,7 +24,7 @@ AutoOps diagnoses issues in {{es}} by analyzing hundreds of metrics, providing r
 
 * Real-time root-cause analysis for hundreds of issues.
 * Accurate resolution paths and customized recommendations.
-* Insight into what occurred and detailed views into nodes, index, shards, and templates.
+* Information about what occurred and detailed views into nodes, index, shards, and templates.
 * Wide range of insights, including:
 
     * Cluster status, node failures, and shard sizes.
@@ -38,16 +38,18 @@ AutoOps diagnoses issues in {{es}} by analyzing hundreds of metrics, providing r
 * Possibility to customize event triggers and connect to different notification services such as PagerDuty, Slack, MS Teams, and webhooks.
 * Coming soon: Long-term reports for sustained evaluation.
 
+For a full list of what AutoOps can detect and help you resolve, refer to [AutoOps insights](autoops-insights://elasticsearch/index.md).
+
 ## Regions where AutoOps is available
 
-Depending on your deployment type, AutoOps has been rolled out across various [regions](/deploy-manage/monitor/autoops/ec-autoops-regions.md). More regions and CSPs are coming soon.
+Depending on your deployment type, AutoOps has been rolled out across various [regions](/deploy-manage/monitor/autoops/ec-autoops-regions.md). More regions are coming soon.
 
 ## Deployment types where AutoOps is available
 
 :::{include} /deploy-manage/monitor/_snippets/autoops-availability.md
 :::
 
-AutoOps is currently not available for air-gapped environments because it's a cloud service and you need an internet connection to send metrics to {{ecloud}}. However, we plan to offer a locally deployable version in the future.
+Currently, you can make [specific configuration choices](/deploy-manage/monitor/autoops/ec-autoops-faq.md#autoops-air-gapped) to securely use AutoOps in air-gapped environments, but a locally deployable version is planned for a future release.
 
 ## How AutoOps is licensed
 

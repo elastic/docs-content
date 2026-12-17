@@ -1,21 +1,24 @@
 ---
 navigation_title: Hosts and VMs
-description: Learn how to set up the EDOT Collector and EDOT SDKs in a Docker environment with {{serverless-full}} to collect host metrics, logs, and application traces. Send the data through OTLP to your Elastic Serverless Project.
+description: Step-by-step guide for setting up Elastic Agent and EDOT SDKs on Elastic Cloud Serverless to collect host metrics, logs, and application traces using OTLP.
 applies_to:
-  stack:
   serverless:
-    observability:
-  product:
-    edot_collector: ga
+    observability: ga
 products:
   - id: cloud-serverless
   - id: observability
   - id: edot-collector
 ---
 
-#  Quickstart for hosts / VMs on Elastic Cloud Serverless
+# Quickstart for hosts and VMs on Elastic Cloud Serverless
 
-Learn how to set up the EDOT Collector and EDOT SDKs in a Docker environment with {{serverless-full}} to collect host metrics, logs, and application traces. Send the data through OTLP to your Elastic Serverless Project.
+Learn how to set up the {{agent}} and EDOT SDKs on hosts and VMs with {{serverless-full}} to collect host metrics, logs, and application traces. Send the data through OTLP to your Elastic Serverless project.
+
+## Prerequisites
+
+- An active {{obs-serverless}} project.
+- The host or VM running a supported operating system (Linux, macOS, or Windows).
+- A user with the **Admin** role or higher. Both the guided setup and the manual installation steps create an {{es}} API key, which requires the `manage_own_api_key` cluster privilege.
 
 ## Guided setup
 
@@ -24,17 +27,17 @@ Learn how to set up the EDOT Collector and EDOT SDKs in a Docker environment wit
 
 ## Manual installation
 
-Follow these steps to deploy the EDOT Collector and EDOT OTel SDKs with {{serverless-full}}.
+Follow these steps to deploy the {{agent}} and EDOT SDKs with {{serverless-full}}.
 
 ::::::{stepper}
 
-:::::{step} Download the EDOT Collector
+:::::{step} Download the {{agent}}
 
-[Download the EDOT Collector](elastic-agent://reference/edot-collector/download.md) for your operating system.
+[Download the {{agent}}](elastic-agent://reference/edot-collector/download.md) for your operating system.
 
 :::::
 
-:::::{step} Configure the EDOT Collector
+:::::{step} Configure the {{agent}}
 
 :::{include} ../../_snippets/serverless-endpoint-api.md
 :::
@@ -83,9 +86,9 @@ $content | Set-Content .\otel.yml
 ::::
 :::::
 
-:::::{step} Run the EDOT Collector
+:::::{step} Run the {{agent}}
     
-Run the following command to run the EDOT Collector.
+Run the following command to run the {{agent}}.
 
 ::::{tab-set}
 
@@ -104,13 +107,13 @@ sudo ./otelcol --config otel.yml
 ::::
 
 ::::{note}
-The Collector opens ports `4317` and `4318` to receive application data from locally running OTel SDKs without authentication. This allows the SDKs to send data without any further configuration needed as they use this endpoint by default.
+By default, the Collector opens ports `4317` and `4318` to receive application data from locally running EDOT SDKs. The ports require no authentication, so the SDKs send data without further configuration because they use this endpoint by default.
 ::::
 :::::
 
 :::::{step} (Optional) Instrument your applications
 
-To collect telemetry from applications and use the EDOT Collector as a gateway,
+To collect telemetry from applications and use the {{agent}} as a gateway,
 instrument your target applications following the setup instructions:
 
 - [Android](apm-agent-android://reference/edot-android/index.md)
@@ -121,12 +124,19 @@ instrument your target applications following the setup instructions:
 - [PHP](elastic-otel-php://reference/edot-php/setup/index.md)
 - [Python](elastic-otel-python://reference/edot-python/setup/index.md)
 
-Configure your SDKs to send the data to the local EDOT Collector using OTLP/gRPC (`http://localhost:4317`) or OTLP/HTTP (`http://localhost:4318`).
+Configure your SDKs to send the data to the local {{agent}} using OTLP/gRPC (`http://localhost:4317`) or OTLP/HTTP (`http://localhost:4318`).
+:::::
+
+:::::{step} Install the content pack
+
+In {{kib}}, find **{{integrations}}** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). Search for **[System OpenTelemetry Assets](integration-docs://reference/system_otel.md)**, open the integration, and select **Install System OpenTelemetry Assets**.
+
 :::::
 
 :::::{step} Explore your data
 
-Go to {{kib}} and select **Dashboards** to explore your newly collected data.
+:::{include} ../../_snippets/explore-your-data.md
+:::
 
 :::::
 ::::::
@@ -135,7 +145,7 @@ Go to {{kib}} and select **Dashboards** to explore your newly collected data.
 
 The following issues might occur.
 
-### API Key prefix not found
+### API key prefix not found
 
 The following error is due to an improperly formatted API key:
 
@@ -147,6 +157,6 @@ Exporting failed. Dropping data.
 
 Format your API key as `"Authorization": "ApiKey <api-key-value-here>"` or `"Authorization=ApiKey <api-key>"` depending on whether you're using a Collector or SDK.
 
-### Error: too many requests
+### Error: Too many requests
 
 The managed endpoint has per-project rate limits in place. If you reach this limit, contact our [support team](https://support.elastic.co).

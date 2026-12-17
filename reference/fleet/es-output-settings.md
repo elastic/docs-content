@@ -64,7 +64,7 @@ Specify these settings to send data over a secure connection to {{es}}. In the {
       ```yaml
       bulk_max_size: 1600
       worker: 1
-      queue.mem.events: 3200
+      queue.mem.events: 6400
       queue.mem.flush.min_events: 1600
       queue.mem.flush.timeout: 10s
       compression_level: 1
@@ -75,11 +75,11 @@ Specify these settings to send data over a secure connection to {{es}}. In the {
     When you create an {{agent}} policy using this output, the output will use the balanced preset options except with the higher compression level, as specified.
 
 **Write to logs streams** {applies_to}`serverless: preview` {applies_to}`stack: preview 9.2`
-:   When this setting is on, `logs` and `logs.*` are added to the output streams configuration in the agent policy using this output. Enabling this setting is only part of the process for allowing {{agent}} to send data to [wired streams](/solutions/observability/streams/streams.md#streams-wired-streams). For additional required steps, refer to [Ship data to streams > {{fleet}}](/solutions/observability/streams/wired-streams.md#streams-wired-streams-ship).
+:   When this setting is on, `logs` and `logs.*` are added to the output streams configuration in the agent policy using this output. Enabling this setting is only part of the process for allowing {{agent}} to send data to [wired streams](/solutions/observability/streams/get-data-in.md#get-data-in-wired). For additional required steps, refer to [Ship data to streams > {{fleet}}](/solutions/observability/streams/get-data-in.md#get-data-in-wired).
 
 ## Advanced YAML configuration [es-output-settings-yaml-config]
 
-`allow_older_versions` $$$output-elasticsearch-fleet-settings-allow_older_versions-setting$$$
+`allow_older_versions` $$$output-elasticsearch-fleet-settings-allow_older_versions-setting$$$ {applies_to}`stack: deprecated 9.5+`
 :   Allow {{agent}} to connect and send output to an {{es}} instance that is running an earlier version than the agent version.
     This setting does not affect {{agent}}'s ability to connect to {{fleet-server}}. {{fleet-server}} will not accept a connection from an agent at a later major or minor version. It will accept a connection from an agent at a later patch version. For example, an {{agent}} at version 8.14.3 can connect to a {{fleet-server}} on version 8.14.0, but an agent at version 8.15.0 or later is not able to connect.
 
@@ -106,6 +106,10 @@ Specify these settings to send data over a secure connection to {{es}}. In the {
 `compression_level` $$$output-elasticsearch-fleet-settings-compression_level-setting$$$
 :   (int) The gzip compression level. Set this value to `0` to disable compression. The compression level must be in the range of `1` (best speed) to `9` (best compression).
     Increasing the compression level reduces network usage but increases CPU usage.
+
+`default_processors` {applies_to}`stack: ga 9.6+`
+:   :::{include} /reference/fleet/_snippets/output-default-processors-setting.md
+    :::
 
 `max_retries` $$$output-elasticsearch-fleet-settings-max_retries-setting$$$
 :   (int) The number of times to retry publishing an event after a publishing failure. After the specified number of retries, the events are typically dropped.
@@ -145,6 +149,21 @@ Specify these settings to send data over a secure connection to {{es}}. In the {
 
 ## Performance tuning settings [es-output-settings-performance-tuning-settings]
 
+::::{applies-switch}
+
+:::{applies-item} { stack: ga 9.5.2+, serverless: ga }
+| Configuration | Balanced | Optimized for Throughput | Optimized for Scale | Optimized for Latency |
+| --- | --- | --- | --- | --- |
+| `bulk_max_size` | 1600 | 1600 | 1600 | 50 |
+| `worker` | 1 | 4 | 1 | 1 |
+| `queue.mem.events` | 6400 | 25600 | 6400 | 4100 |
+| `queue.mem.flush.min_events` | 1600 | 1600 | 1600 | 2050 |
+| `queue.mem.flush.timeout` | 10 | 5 | 20 | 1 |
+| `compression_level` | 1 | 1 | 1 | 1 |
+| `idle_connection_timeout` | 3 | 15 | 1 | 60 |
+:::
+
+:::{applies-item} { stack: ga 8.12-9.5.1 }
 | Configuration | Balanced | Optimized for Throughput | Optimized for Scale | Optimized for Latency |
 | --- | --- | --- | --- | --- |
 | `bulk_max_size` | 1600 | 1600 | 1600 | 50 |
@@ -154,10 +173,13 @@ Specify these settings to send data over a secure connection to {{es}}. In the {
 | `queue.mem.flush.timeout` | 10 | 5 | 20 | 1 |
 | `compression_level` | 1 | 1 | 1 | 1 |
 | `idle_connection_timeout` | 3 | 15 | 1 | 60 |
+:::
+
+::::
 
 For descriptions of each setting, refer to [Advanced YAML configuration](#es-output-settings-yaml-config). For the  `queue.mem.events`, `queue.mem.flush.min_events` and `queue.mem.flush.timeout` settings, refer to the [internal queue configuration settings](beats://reference/filebeat/configuring-internal-queue.md) in the {{filebeat}} documentation.
 
-`Balanced` represents the new default setting (out of the box behavior). Relative to `Balanced`, `Optimized for throughput` setting will improve EPS by 4 times, `Optimized for Scale` will perform on par and `Optimized for Latency` will show a 20% degredation in EPS (Events Per Second). These relative performance numbers were calculated from a performance testbed which operates in a controlled setting ingesting a large log file.
+`Balanced` represents the new default setting (out of the box behavior). Relative to `Balanced`, `Optimized for throughput` setting will improve EPS by 4 times, `Optimized for Scale` will perform on par and `Optimized for Latency` will show a 20% degradation in EPS (Events Per Second). These relative performance numbers were calculated from a performance testbed which operates in a controlled setting ingesting a large log file.
 
 As mentioned, the `custom` preset allows you to input your own set of parameters for a finer tuning of performance. The following table is a summary of a few data points and how the resulting EPS compares to the `Balanced` setting mentioned above.
 

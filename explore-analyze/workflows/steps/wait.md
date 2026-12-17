@@ -1,7 +1,7 @@
 ---
 applies_to:
-  stack: preview 9.3
-  serverless: preview
+  stack: preview 9.3, ga 9.4+
+  serverless: ga
 description: Learn about the wait step for adding delays in workflows.
 products:
   - id: kibana
@@ -22,6 +22,7 @@ Use the following parameters to configure a `wait` step:
 |-----------|----------|-------------|
 | `name` | Yes | Unique step identifier |
 | `type` | Yes | Step type - must be `wait` |
+| `if` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` | No | Boolean or KQL expression that determines whether the step runs. When it's false, the workflow skips the pause and continues. For examples and limitations, refer to [Skip a single step](/explore-analyze/workflows/steps/if.md#workflows-step-level-if). |
 | `with.duration` | Yes | Duration to wait before continuing (for example, `"5s"`) |
 
 ```yaml

@@ -29,6 +29,10 @@ products:
    :screenshot:
    :::
 
+   ::::{tip}
+   On {{serverless-full}}, when your project has [linked projects](/explore-analyze/cross-project-search.md), use the **Project scope** control next to the data view picker to choose which linked projects the transform searches. Refer to [Cross-project search scope](transform-overview.md#transform-cps-scope).
+   ::::
+
    Group the data by customer ID and add one or more aggregations to learn more about each customer’s orders. For example, let’s calculate the sum of products they purchased, the total price of their purchases, the maximum number of products that they purchased in a single order, and their total number of orders. We’ll accomplish this by using the [`sum` aggregation](elasticsearch://reference/aggregations/search-aggregations-metrics-sum-aggregation.md) on the `total_quantity` and `taxless_total_price` fields, the [`max` aggregation](elasticsearch://reference/aggregations/search-aggregations-metrics-max-aggregation.md) on the `total_quantity` field, and the [`cardinality` aggregation](elasticsearch://reference/aggregations/search-aggregations-metrics-cardinality-aggregation.md) on the `order_id` field:
 
    :::{image} /explore-analyze/images/elasticsearch-reference-ecommerce-pivot2.png
@@ -37,10 +41,10 @@ products:
    :::
 
    ::::{tip}
-   If you’re interested in a subset of the data, you can optionally include a [query](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search) element. In this example, we’ve filtered the data so that we’re only looking at orders with a `currency` of `EUR`. Alternatively, we could group the data by that field too. If you want to use more complex queries, you can create your {{dataframe}} from a [saved search](../discover/save-open-search.md).
+   If you’re interested in a subset of the data, you can optionally include a [query]({{es-apis}}operation/operation-search) element. In this example, we’ve filtered the data so that we’re only looking at orders with a `currency` of `EUR`. Alternatively, we could group the data by that field too. If you want to use more complex queries, you can create your {{dataframe}} from a [saved search](../discover/save-open-search.md).
    ::::
 
-   If you prefer, you can use the [preview transforms API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-transform-preview-transform).
+   If you prefer, you can use the [preview transforms API]({{es-apis}}operation/operation-transform-preview-transform).
 
    ::::{dropdown} API example
    ```console
@@ -97,7 +101,7 @@ products:
    2. Decide whether you want the transform to run once or continuously. Since this sample data index is unchanging, let's use the default behavior and run the transform once. If you want to try it out, however, go ahead and click on **Continuous mode**. You must choose a field that the transform can use to check which entities have changed. In general, it's a good idea to use the ingest timestamp field. In this example, however, you can use the `order_date` field.
    3. Optionally, you can configure a retention policy that applies to your transform. Select a date field that is used to identify old documents in the destination index and provide a maximum age. Documents that are older than the configured value are removed from the destination index.
    :::{image} /explore-analyze/images/elasticsearch-reference-ecommerce-pivot3.png
-   :alt: Adding transfrom ID and retention policy to a transform in {{kib}}
+   :alt: Adding transform ID and retention policy to a transform in {{kib}}
    :screenshot:
    :::
 
@@ -107,7 +111,7 @@ products:
    :screenshot:
    :::
 
-   If you prefer, you can use the [create transforms API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-transform-put-transform).
+   If you prefer, you can use the [create transforms API]({{es-apis}}operation/operation-transform-put-transform).
 
    ::::{dropdown} API example
    ```console
@@ -175,7 +179,7 @@ products:
 5. Optional: Create the destination index.
    If the destination index does not exist, it is created the first time you start your transform. A pivot transform deduces the mappings for the destination index from the source indices and the transform aggregations. If there are fields in the destination index that are derived from scripts (for example, if you use [`scripted_metrics`](elasticsearch://reference/aggregations/search-aggregations-metrics-scripted-metric-aggregation.md) or [`bucket_scripts`](elasticsearch://reference/aggregations/search-aggregations-pipeline-bucket-script-aggregation.md) aggregations), they’re created with [dynamic mappings](../../manage-data/data-store/mapping/dynamic-mapping.md). You can use the preview transform API to preview the mappings it will use for the destination index. In {{kib}}, if you copied the API request to your clipboard, paste it into the console, then refer to the `generated_dest_index` object in the API response.
    ::::{note}
-   Transforms might have more configuration options provided by the APIs than the options available in {{kib}}. For example, you can set an ingest pipeline for `dest` by calling the [Create transform](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-transform-put-transform). For all the transform configuration options, refer to the [documentation](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-transform).
+   Transforms might have more configuration options provided by the APIs than the options available in {{kib}}. For example, you can set an ingest pipeline for `dest` by calling the [Create transform]({{es-apis}}operation/operation-transform-put-transform). For all the transform configuration options, refer to the [documentation]({{es-apis}}group/endpoint-transform).
    ::::
 
    ::::{dropdown} API example
@@ -249,7 +253,7 @@ products:
 
    ::::
 
-   In some instances the deduced mappings might be incompatible with the actual data. For example, numeric overflows might occur or dynamically mapped fields might contain both numbers and strings. To avoid this problem, create your destination index before you start the transform. For more information, see the [create index API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-create).
+   In some instances the deduced mappings might be incompatible with the actual data. For example, numeric overflows might occur or dynamically mapped fields might contain both numbers and strings. To avoid this problem, create your destination index before you start the transform. For more information, see the [create index API]({{es-apis}}operation/operation-indices-create).
 
    ::::{dropdown} API example
    You can use the information from the transform preview to create the destination index. For example:
@@ -301,7 +305,11 @@ products:
    :screenshot:
    :::
 
-   Alternatively, you can use the [start transforms](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-transform-start-transform), [stop transforms](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-transform-stop-transform) and [reset transforms](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-transform-reset-transform) APIs.
+   ::::{tip}
+   On {{serverless-full}}, when your project has [linked projects](/explore-analyze/cross-project-search.md), the **Project scope** column on this page shows which projects each transform searches. Refer to [Cross-project search scope](transform-overview.md#transform-cps-scope).
+   ::::
+
+   Alternatively, you can use the [start transforms]({{es-apis}}operation/operation-transform-start-transform), [stop transforms]({{es-apis}}operation/operation-transform-stop-transform) and [reset transforms]({{es-apis}}operation/operation-transform-reset-transform) APIs.
 
    If you reset a transform, all checkpoints, states, and the destination index (if it was created by the transform) are deleted. The transform is ready to start again as if it were newly created.
 
@@ -357,6 +365,6 @@ products:
    If the destination index does not exist, it is created the first time you start your transform. Unlike pivot transforms, however, latest transforms do not deduce mapping definitions when they create the index. Instead, they use dynamic mappings. To use explicit mappings, create the destination index before you start the transform.
    ::::
 
-9. If you do not want to keep a transform, you can delete it in {{kib}} or use the [delete transform API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-transform-delete-transform). By default, when you delete a transform, its destination index and {{kib}} index patterns remain.
+9. If you do not want to keep a transform, you can delete it in {{kib}} or use the [delete transform API]({{es-apis}}operation/operation-transform-delete-transform). By default, when you delete a transform, its destination index and {{kib}} index patterns remain.
 
 Now that you’ve created simple transforms for {{kib}} sample data, consider possible use cases for your own data. For more ideas, see [When to use transforms](transform-usage.md) and [Examples](transform-examples.md).

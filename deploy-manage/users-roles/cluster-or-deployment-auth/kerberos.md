@@ -166,7 +166,7 @@ For detailed information of available realm settings, see [Kerberos realm settin
 
 ::::{applies-item} { ess:, ece: }
 
-1. Create a [custom bundle](elasticsearch://reference/elasticsearch-plugins/plugin-management.md) that contains your `krb5.conf` and `keytab` files, and add it to your cluster.
+1. Add a custom bundle that contains your `krb5.conf` and `keytab` files to your cluster. For {{ech}}, follow [](/deploy-manage/plugins-and-custom-configuration-files/elastic-cloud/upload-custom-plugins-bundles.md). For {{ece}}, follow [](/deploy-manage/plugins-and-custom-configuration-files/cloud-enterprise/add-custom-bundles-plugins.md).
 
     :::{tip}
     You should use these exact filenames for {{ecloud}} to recognize the file in the bundle.
@@ -188,7 +188,7 @@ For detailed information of available realm settings, see [Kerberos realm settin
 
 ::::{applies-item} eck:
 
-1. Install your `krb5.conf` and `keytab` files as a [custom configuration files](/deploy-manage/deploy/cloud-on-k8s/custom-configuration-files-plugins.md#use-a-volume-and-volume-mount-together-with-a-configmap-or-secret). Mount them in a sub-directory of the main config directory, for example `/usr/share/elasticsearch/config/kerberos`, and use a `Secret` instead of a `ConfigMap` to store the information.
+1. Install your `krb5.conf` and `keytab` files as a [custom configuration files](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/custom-configuration-files-plugins.md#use-a-volume-and-volume-mount-together-with-a-configmap-or-secret). Mount them in a sub-directory of the main config directory, for example `/usr/share/elasticsearch/config/kerberos`, and use a `Secret` instead of a `ConfigMap` to store the information.
 
 2. Configure the JVM to find the Kerberos configuration file.
 
@@ -258,7 +258,7 @@ The `kerberos` realm enables you to map Kerberos users to roles.
 You can map these users to roles in multiple ways:
 
 * Using the role mappings page in {{kib}}.
-* Using the [role mapping API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-put-role-mapping).
+* Using the [role mapping API]({{es-apis}}operation/operation-security-put-role-mapping).
 
 You identify users by their `username` field.
 

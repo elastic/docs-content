@@ -28,12 +28,18 @@ These are the available admonition types:
 * Important
 * Plain 
 
-Follow these general guidelines for using admonitions: 
+Use admonitions sparingly. They interrupt the reader to highlight something they shouldn't miss, and the more you use them, the less any one of them stands out. Follow these general guidelines for using admonitions: 
 
-* Don't use too many admonitions on a single page, otherwise it can become distracting.
-* Where possible, avoid stacking admonitions of different types (for example, a `Note` immediately followed by a `Warning`). If you find it necessary to do so, consider rewriting the content. 
-* Don't use an admonition to inform the user about prerequisites. 
-* Keep admonitions concise. 
+* **Limit how many you use.** Too many admonitions on a single page become distracting. Aim for no more than one admonition per section. If you reach for a second one, rewrite the content instead. For example, consider a section earlier in the page that provides more context upfront.
+* **Avoid stacking admonitions.** Avoid placing two or more admonitions in a row, whether they are the same type or different types (for example, a `Note` immediately followed by a `Warning`), or using several in the same page section. Stacked admonitions dilute each other and make the page feel cluttered. If you find it necessary to use more than one, restructure or rewrite the content. 
+   This is not a recommendation to merge admonitions into a single bigger ones that touches on multiple topics. This should be avoided too.
+* **Ask whether the content belongs in the body.** Most text that ends up in an admonition is part of the explanation. If the reader needs it to understand or complete the task, put it in the main text, in the step or paragraph where it applies. For example, don't use an admonition to inform the user about prerequisites. 
+* **Reserve admonitions for exceptions.** Use a warning or important admonition for risk of data loss, security issues, irreversible actions, or impact on performance or stability. Use a note only for information that is genuinely supplementary and safe to skip.
+* **Test it by removing it.** Remove the admonition and read the page again:
+  * If the reader can no longer understand the topic or complete the task, the content belongs in the body.
+  * If the reader can still complete the task but might miss a risk or an exception, such as data loss or an irreversible action, keep the important or warning admonition.
+  * If useful but non-critical information is lost, such as a pointer to a related or equivalent concept, you can keep it as a tip or note.
+* **Keep admonitions concise.** If it's too long and not temporary, it likely deserves a section on the page.
 
 ### Note 
 Use a note to include a useful, relevant piece of information that's not critical if ignored.
@@ -116,7 +122,7 @@ Use bold text formatting to emphasize the names of UI elements so that users can
 | Columns | In the **Value** column, go to the value you want to edit and click **Edit**. |
 | Interactive UI functions | To use a dark color theme, click **Options** and select **Use dark theme**. |
 | Key combinations | Press **Alt+C**. |
-| Menu items | In Kibana, open the main menu, then click **Discover**. |
+| Menu items | In {{kib}}, open the navigation menu, then select **Discover**. |
 | Page names | The **Hosts** page provides a comprehensive overview of all hosts and host-related security events. |
 | Sections | The **Document Summary** section provides general alert details, including any available threat intelligence data. |
 | Tables | In the **Value lists** table, click the value list you want to edit. |
@@ -246,8 +252,8 @@ When security is enabled, you grant users access to reporting features with Kiba
 
 1. Enable application privileges in **Reporting**.
 1. Create the reporting role.
-    1. Open the main menu, then click **Stack Management**.
-    1. Click **Roles → Create role**.
+    1. Open the navigation menu, then select **Stack Management**.
+    1. Click **Roles** → **Create role**.
 1. Specify the role settings.
     1. Enter the **Role name**. For example, `custom_reporting_user`.
     1. Specify the **Indices** and **Privileges**.
@@ -590,26 +596,24 @@ The goal of our release notes is to provide clear, scannable, and actionable inf
 
 Follow these general guidelines: 
 
-* To maintain an immediate and professional tone, every entry must start with a present-tense active verb (for example, _Adds_, _Fixes_, _Updates_, _Enhances_, _Removes_).
+* To maintain an immediate and professional tone, every entry must start with a present-tense active verb (for example, _Add_, _Fix_, _Update_, _Enhance_, _Remove_).
 * Focus on the "what" and the "why." Avoid filler phrases like, "The system now allows you to..."
-* Bold all specific page titles, buttons, icon names, modal/dialog titles, API names, and column names. For a comprehensive list, refer to our [guidance on using bold text](#bold-strong). 
+<!-- TBD: This is currently inconsistent and we've therefore omitted it from AI skills
+* Bold all specific page titles, buttons, icon names, modal/dialog titles, API names, and column names. For a comprehensive list, refer to our [guidance on using bold text](#bold-strong).
+-->
 * Use monospace formatting for file paths, parameters, field or CLI commands. For a comprehensive list, refer to our [guidance on using monospace text](#monospace-code). 
   
 :::{dropdown} Release note examples
-  ✔️ **Do**: Adds a search bar to the **Dashboard** page.
+  ✔️ **Do**: Add a search bar to the Dashboard page
 
-  ✔️ **Do**: Adds a **View in Discover** link to APM rule-based alert details to view related documents in Discover.  
+  ✔️ **Do**: Add a "View in Discover" link to APM rule-based alert details to view related documents in Discover
 
-  ✔️ **Do**: Adds the `xpack.productDocBase.artifactRepositoryProxyUrl` setting to `kibana.yml`.
+  ✔️ **Do**: Add the `xpack.productDocBase.artifactRepositoryProxyUrl` setting to `kibana.yml`
 
-  ✔️ Adds support for `doc_values` to text fields. 
+  ✔️ **Do**: Add support for `doc_values` to text fields
 
-  ❌ **Don't**: From the action menu (...), click the **Delete** button to delete the job. 
-
-  ❌ **Don't**: Now there's an auto-push option for case connectors, enabling automatic case 
-  synchronization.
+  ❌ **Don't**: Now there's an auto-push option for case connectors, enabling automatic case synchronization
 :::
-
 
 ## Redaction of sensitive information
 

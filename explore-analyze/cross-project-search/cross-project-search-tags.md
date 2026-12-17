@@ -1,14 +1,14 @@
 ---
 applies_to:
   stack: unavailable
-  serverless: preview
+  serverless: ga
 products:
   - id: elasticsearch
 description: Learn about project tags in cross-project search (CPS), including predefined and custom tags, and how to use them in search queries.
 navigation_title: "Tags"
 ---
 
-# Using tags to control search [cps-tags]
+# Using tags to control {{cps}} [cps-tags]
 
 You can assign [tags](/deploy-manage/deploy/elastic-cloud/project-settings.md#project-tags) to projects and use them to control {{cps}} behavior.
 
@@ -34,7 +34,7 @@ The following tags are predefined:
 * `_id`: the project identifier
 * `_organization`: the organization identifier
 * `_region`: the Cloud region where the project is located
-* `_type`: the project type (Observability, Search, Security)
+* `_type`: the project type (`elasticsearch`, `vectordb`, `observability`, or `security`)
 
 Predefined tags always start with an underscore `_`.
 
@@ -102,6 +102,5 @@ For example, the following ES|QL query counts documents per project alias:
 ```console
 FROM logs* METADATA _project._alias | STATS COUNT(*) by _project._alias
 ```
-<!--
-Include a link to the ES|QL CPS tutorial.
--->
+
+You can also refer to [Query across Serverless projects with ES|QL](elasticsearch://reference/query-languages/esql/esql-cross-serverless-projects.md) for more ES|QL examples.

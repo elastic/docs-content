@@ -12,7 +12,7 @@ products:
 
 This guide explains how to create alerts that notify you automatically when an anomaly is detected in a [{{anomaly-job}}](/explore-analyze/machine-learning/anomaly-detection/ml-ad-run-jobs.md), or when issues occur that affect job performance.
 
-{{kib}}'s {{alert-features}} support two types of {{ml}} rules, which run scheduled checks on your {{anomaly-jobs}}:
+{{alerting-v1-system}} supports two types of {{ml}} rules, which run scheduled checks on your {{anomaly-jobs}}:
 
 [{{anomaly-detect-cap}} alert](#creating-anomaly-alert-rules)
 :   Checks job results for anomalies that match your defined conditions and raises an alert when found.
@@ -26,7 +26,7 @@ If you have created rules for specific {{anomaly-jobs}} and you want to monitor 
 
 If the conditions of a rule are met, an alert is created, and any associated actions (such as sending an email or Slack message) are triggered. For example, you can configure a rule that checks a job every 15 minutes for anomalies with a high score and sends a notification when one is found.
 
-In **{{stack-manage-app}} > {{rules-ui}}**, you can create both types of {{ml}} rules. In the **{{ml-app}}** app, you can create only {{anomaly-detect}} alert rules; create them from the {{anomaly-job}} wizard after you start the job or from the {{anomaly-job}} list.
+In **{{stack-manage-app}}** → **{{rules-ui}}**, you can create both types of {{ml}} rules. In the **{{ml-app}}** app, you can create only {{anomaly-detect}} alert rules. Create them from the {{anomaly-job}} wizard after you start the job or from the {{anomaly-job}} list.
 
 ## Prerequisites [prerequisites]
 
@@ -42,7 +42,7 @@ Before you begin, make sure that:
 
 To set up an {{anomaly-detect}} alert rule:
 
-1. Open **{{rules-ui}}**: find **{{stack-manage-app}} > {{rules-ui}}** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+1. Open **{{rules-ui}}**: find **{{stack-manage-app}}** → **{{rules-ui}}** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Select the **{{anomaly-detect-cap}}** rule type.
 
 3. Select the [{{anomaly-job}}](/explore-analyze/machine-learning/anomaly-detection/ml-ad-run-jobs.md) that the rule applies to.
@@ -67,8 +67,14 @@ anomaly with an `anomaly_score` of 75 or higher triggers the associated action.
 7. (Optional) Turn on **Include interim results** to include results that are created by the anomaly detection job *before* a bucket is finalized. These results might disappear after the bucket is fully processed. Include interim results to get notified earlier about potential anomalies, even if they might be false positives. Don't include interim results if you want to get notified only about anomalies of fully processed buckets.
 
 8. (Optional) Configure **Advanced settings**:
+
+   :::{note}
+   :applies_to: {"stack": "ga 9.6", "serverless": "ga"}
+   When anomaly results include `event.ingested` (the time the result was written to the results index), the rule matches results indexed since the previous run. Each result is evaluated once, which avoids duplicate alerts when the check interval is shorter than the job's bucket span. The time an alert fires is not tied to the anomaly's bucket `timestamp`. The bucket `timestamp` (for example, in `context.timestamp`) indicates when the anomaly occurred; `event.ingested` indicates when the rule first sees the result. For older results that do not include `event.ingested`, the rule continues to use the _Lookback interval_.
+   ::::
+
    - Configure the _Lookback interval_ to define how far back to query previous anomalies during each condition check. Its value is derived from the bucket span of the job and the query delay of the {{dfeed}} by default. It is not recommended to set the lookback interval lower than the default value, as it might result in missed anomalies.
-   - Configure the _Number of latest buckets_ to specify how many buckets to check to obtain the highest anomaly score found during the _Lookback interval_. The alert is created based on the highest scoring anomaly from the most anomalous bucket.
+   - Configure the _Number of latest buckets_ to specify how many buckets to check to obtain the highest anomaly score among the matched results. The alert is created based on the highest scoring anomaly from the most anomalous bucket.
 
 ::::{tip}
 You can preview how the rule would perform on existing data:
@@ -88,14 +94,14 @@ You can preview how the rule would perform on existing data:
 10. Specify the rule's scope, which determines the [{{kib}} feature privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-feature-privileges) that a role must have to access the rule and its alerts. Depending on your role's access, you can select one of the following:
 
    - {applies_to}`stack: ga 9.3+` **All**: (Default) Roles must have the appropriate privileges for one of the following features:
-      - Infrastructure metrics (**Observability > Infrastructure**)
-      - Logs (**Observability > Logs**)
-      - APM (**Observability > APM and User Experience**)
-      - Synthetics (**Observability > Synthetics and Uptime**)
-      - Stack rules (**Management > {{stack-rules-feature}}**) 
-   - **Logs**: Roles must have the appropriate **Observability > Logs** feature privileges.
-   - **Metrics**: Roles must have the appropriate **Observability > Infrastructure** feature privileges.
-   - **Stack Management**: Roles must have the appropriate **Management > {{stack-rules-feature}}** feature privileges.
+      - Infrastructure metrics (**Observability** → **Infrastructure**)
+      - Logs (**Observability** → **Logs**)
+      - APM (**Observability** → **APM and User Experience**)
+      - Synthetics (**Observability** → **Synthetics and Uptime**)
+      - Stack rules (**Management** → **{{stack-rules-feature}}**) 
+   - **Logs**: Roles must have the appropriate **Observability** → **Logs** feature privileges.
+   - **Metrics**: Roles must have the appropriate **Observability** → **Infrastructure** feature privileges.
+   - **Stack Management**: Roles must have the appropriate **Management** → **{{stack-rules-feature}}** feature privileges.
 
    For example, if you select **All**, a role with feature access to logs can view or edit the rule and its alerts from the Observability or the {{stack-rules-feature}} **Rules** page.
 
@@ -116,7 +122,7 @@ Next, define the [actions](#ml-configuring-alert-actions) that occur when the ru
 
 To set up an {{anomaly-jobs}} alert rule:
 
-1. Open **{{rules-ui}}**: find **{{stack-manage-app}} > {{rules-ui}}** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+1. Open **{{rules-ui}}**: find **{{stack-manage-app}}** → **{{rules-ui}}** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Select the **{{anomaly-jobs-cap}}** rule type.
 
 :::{image} /explore-analyze/images/ml-anomaly-create-anomaly-job-health.png
@@ -243,7 +249,7 @@ overview of its configuration information.
 
 When an alert occurs for an {{anomaly-detect}} alert rule, it is always the same
 name as the job ID of the associated {{anomaly-job}} that triggered it. You can
-review how the alerts that are occured correlate with the {{anomaly-detect}}
+review how the alerts that are occurred correlate with the {{anomaly-detect}}
 results in the **Anomaly explorer** by using the **Anomaly timeline** swimlane
 and the **Alerts** panel.
 

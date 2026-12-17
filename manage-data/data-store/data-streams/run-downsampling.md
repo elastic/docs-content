@@ -1,7 +1,11 @@
 ---
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
+    vectordb: unavailable
 navigation_title: "Configuration"
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/downsampling-manual.html
@@ -12,7 +16,7 @@ products:
 
 # Configuring a time series data stream for downsampling [running-downsampling]
 
-To downsample a time series data stream (TSDS), you can use index lifecycle management (ILM) or a data stream lifecycle. (You can also use the [downsample API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-downsample) with an individual time series index, but most users don't need to use the API.)
+To downsample a time series data stream (TSDS), you can use index lifecycle management (ILM) or a data stream lifecycle. (You can also use the [downsample API]({{es-apis}}operation/operation-indices-downsample) with an individual time series index, but most users don't need to use the API.)
 
 Before you begin, review [](downsampling-concepts.md).
 
@@ -27,13 +31,13 @@ In most cases, you can choose the data stream lifecycle option. If you're using 
 
 :::{tab-item} Data stream lifecycle
 
-## Downsample with a data stream lifecycle
+## Downsample with a data stream lifecycle [downsample-with-a-data-stream-lifecycle]
 ```{applies_to}
 stack: ga
 serverless: ga
 ```
 
-To downsample a time series using a [data stream lifecycle](/manage-data/lifecycle/data-stream.md), add a [downsampling](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-put-data-lifecycle) section to the data stream lifecycle (for existing data streams) or the index template (for new data streams).
+To downsample a time series using a [data stream lifecycle](/manage-data/lifecycle/data-stream.md), add a [downsampling]({{es-apis}}operation/operation-indices-put-data-lifecycle) section to the data stream lifecycle (for existing data streams) or the index template (for new data streams).
 
 * Set `fixed_interval` to your preferred level of granularity. The original time series data will be aggregated at this interval.
 * Set `after` to the minimum time to wait after an index rollover, before running downsampling.
@@ -57,7 +61,11 @@ PUT _data_stream/my-data-stream/_lifecycle
 }
 ```
 
-The downsampling action runs after the [index time series end time](elasticsearch://reference/elasticsearch/index-settings/time-series.md#index-time-series-end-time) has passed. 
+The downsampling action runs after the [index time series end time](elasticsearch://reference/elasticsearch/index-settings/time-series.md#index-time-series-end-time) has passed.
+
+{applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` Data stream lifecycle limits how many backing indices per data stream it submits for downsampling at once. When the number of indices actively being downsampled reaches the threshold configured by [`data_streams.lifecycle.downsampling.max_indices_in_progress`](elasticsearch://reference/elasticsearch/configuration-reference/data-stream-lifecycle-settings.md#data-streams-lifecycle-downsampling-max-indices-in-progress), data stream lifecycle pauses queuing further downsampling operations for that data stream until the count drops. Deferred indices are recorded in the error store with a warning and retried in a subsequent lifecycle run. Other data streams are not affected.
+
+This limit helps prevent cluster overload when many indices become eligible for downsampling at the same time, such as after [loading historical metrics](/manage-data/data-store/data-streams/load-historical-tsds.md) and enabling lifecycle on the data stream.
 :::
 
 :::{tab-item} Index lifecycle

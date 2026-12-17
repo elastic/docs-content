@@ -230,7 +230,7 @@ Observing CI/CD pipelines is achieved by instrumenting the different CI/CD and D
 
 #### Install the OpenTelemetry plugin [ci-cd-install-jenkins]
 
-1. On the Jenkins UI, go to **Manage Jenkins** > **Manage Plugins**.
+1. On the Jenkins UI, go to **Manage Jenkins** → **Manage Plugins**.
 
     :::{image} /solutions/images/observability-jenkins-plugin-manager.png
     :alt: Jenkins Plugin Manager
@@ -248,7 +248,7 @@ Observing CI/CD pipelines is achieved by instrumenting the different CI/CD and D
 
 The OpenTelemetry plugin needs to be configured to report data to an OpenTelemetry service. In addition, you will need the endpoint of the OpenTelemetry service, the type of authentication, and the access credentials.
 
-1. On the Jenkins UI, go to **Manage Jenkins** > **Configure System**.
+1. On the Jenkins UI, go to **Manage Jenkins** → **Configure System**.
 2. Go to the OpenTelemetry Plugin section.
 3. Configure your OpenTelemetry endpoint and authentication using the Elastic APM Server URL and the APM Server authentication:
 
@@ -291,7 +291,7 @@ To learn more about the integration of Jenkins with Elastic {{observability}}, s
 
 There are out of the box {{kib}} dashboards that help visualize some metrics for the CI/CD platform.
 
-Using the [Import saved objects API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-saved-objects-import) or the {{kib}} UI, you can [install dashboards](https://github.com/jenkinsci/opentelemetry-plugin/blob/master/docs/DASHBOARDS.md#elastic) that are compatible with version 7.12 or higher.
+Using the [Import saved objects API]({{kib-apis}}operation/operation-post-saved-objects-import) or the {{kib}} UI, you can [install dashboards](https://github.com/jenkinsci/opentelemetry-plugin/blob/master/docs/DASHBOARDS.md#elastic) that are compatible with version 7.12 or higher.
 
 For instance, you can follow the below steps:
 
@@ -413,7 +413,7 @@ To inject the environment variables and service details, use custom credential t
 
 :::{image} /solutions/images/observability-ansible-automation-apm-service-details.png
 :alt: Custom fields in Ansible Tower
-:title: Custom fileds in Ansible AWX/Tower
+:title: Custom fields in Ansible AWX/Tower
 :screenshot:
 :::
 

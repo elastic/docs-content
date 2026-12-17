@@ -12,7 +12,7 @@ products:
 
 # Send any log file using {{agent}} [logs-stream]
 
-This guide shows you how to manually configure a standalone {{agent}} to send your log data to {{es}} using the `elastic-agent.yml` file. For an {{edot}} (EDOT) Collector equivalent, refer to [Send any log file using OTel Collector](/solutions/observability/logs/stream-any-log-file-using-edot-collector.md).
+This guide shows you how to manually configure a standalone {{agent}} to send your log data to {{es}} using the `elastic-agent.yml` file. For an {{edot}} Collector equivalent, refer to [Send any log file using OTel Collector](/solutions/observability/logs/stream-any-log-file-using-edot-collector.md).
 
 To get started quickly without manually configuring the {{agent}}, you can use the **Monitor hosts with {{agent}}** quickstart. Refer to the [quickstart documentation](/solutions/observability/get-started/quickstart-monitor-hosts-with-elastic-agent.md) for more information.
 
@@ -28,7 +28,7 @@ To follow the steps in this guide, you need an {{stack}} deployment that include
 
 * {{es}} for storing and searching data
 * {{kib}} for visualizing and managing data
-* Kibana user with `All` privileges on {{fleet}} and Integrations. Since many Integrations assets are shared across spaces, users need the Kibana privileges in all spaces.
+* A user with the `manage_own_api_key` cluster privilege, to create an API key for the agent. The user also needs the privileges the key grants: the `monitor` cluster privilege and the `auto_configure` and `create_doc` index privileges on `logs-*-*` and `metrics-*-*`. {{agent}} sends its own monitoring logs and metrics by default, so the key needs `metrics-*-*` even if you only collect logs. For details, refer to [Create API keys for standalone agents](/reference/fleet/grant-access-to-elasticsearch.md#create-api-key-standalone-agent).
 * Integrations Server (included by default in every {{ech}} deployment)
 
 To get started quickly, create an {{ech}} deployment and host it on AWS, GCP, or Azure. [Try it out for free](https://cloud.elastic.co/registration?page=docs&placement=docs-body).
@@ -259,7 +259,7 @@ inputs:
 
 Next, set the values for these fields:
 
-* `hosts`: Copy the {{es}} endpoint from **Help menu (![help icon](/solutions/images/observability-help-icon.svg "")) → Connection details**. For example, `https://my-deployment.es.us-central1.gcp.cloud.es.io:443`.
+* `hosts`: Copy the {{es}} endpoint from **Help menu (![help icon](/solutions/images/observability-help-icon.svg ""))** → **Connection details**. For example, `https://my-deployment.es.us-central1.gcp.cloud.es.io:443`.
 * `api-key`: Use an API key to grant the agent access to {{es}}. To create an API key for your agent, refer to the [Create API keys for standalone agents](/reference/fleet/grant-access-to-elasticsearch.md#create-api-key-standalone-agent) documentation.
 
     :::{note}

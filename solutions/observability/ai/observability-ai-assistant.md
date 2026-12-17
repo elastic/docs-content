@@ -1,15 +1,22 @@
 ---
 navigation_title: AI Assistant
+description: Understand, analyze, and interact with your Observability data using the Elastic AI Assistant. Decode errors, find performance bottlenecks, build queries, and visualize data.
 mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/obs-ai-assistant.html
 applies_to:
-  stack: ga
-  serverless: ga
+  stack: ga 9.0-9.3, deprecated 9.4+
+  serverless:
+    observability: deprecated
 products:
   - id: observability
 ---
 
 # {{obs-ai-assistant}} [obs-ai-assistant]
+
+:::{warning}
+:applies_to: {"stack": "deprecated 9.4+", "serverless": "deprecated"}
+The {{obs-ai-assistant}} is deprecated. Use [{{agent-builder}}](/solutions/observability/ai/agent-builder-observability.md) instead. To switch, refer to [](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md).
+:::
 
 The AI Assistant is an integration with a large language model (LLM) that helps you understand, analyze, and interact with your Elastic data.
 
@@ -18,7 +25,7 @@ You can [interact with the AI Assistant](#obs-ai-interact) in two ways:
 * **Contextual insights**: Embedded assistance throughout Elastic UIs that explains errors and messages with suggested remediation steps.
 * **Chat interface**: A conversational experience where you can ask questions and receive answers about your data. The assistant uses function calling to request, analyze, and visualize information based on your needs.
 
-The AI Assistant integrates with your large language model (LLM) provider through our [supported {{stack}} connectors](kibana://reference/connectors-kibana/gen-ai-connectors.md). Refer to the [{{obs-ai-assistant}} LLM performance matrix](./llm-performance-matrix.md) for supported third-party LLM providers and their performance ratings.
+The AI Assistant integrates with large language model (LLM) providers using [connectors](kibana://reference/connectors-kibana/gen-ai-connectors.md). Refer to the [LLM performance matrix for the {{observability}} AI Assistant](./llm-performance-matrix.md) to find performance information for various models and use cases.
 
 ## Use cases
 
@@ -36,16 +43,16 @@ To set up or use AI assistant, you need the following:
 
 * An appropriate [Elastic subscription](https://www.elastic.co/subscriptions)
 
-* The `Observability AI Assistant: All` {{kib}} privilege
+* The **Observability AI Assistant: All** [{{kib}} privilege](/solutions/observability/get-started/observability-kibana-privileges.md)
 
 * An [LLM connector](/explore-analyze/ai-features/llm-guides/llm-connectors.md)
 
-* (Optional) To use [knowledge base](#obs-ai-add-data):
+* (Optional) To use the [knowledge base](#obs-ai-add-data):
   - A 4 GB {{ml}} node
     :::{note}
     In {{ecloud}} or {{ece}}, if you have {{ml}} autoscaling enabled, {{ml}} nodes automatically start when using the knowledge base and AI Assistant. Therefore using these features incurs additional costs.
     :::
-  - If you want to use [content connectors](elasticsearch://reference/search-connectors/index.md) to add external data to knowledge base: A self-deployed connector service
+  - If you want to add external data to the knowledge base: a [content crawler](elasticsearch://reference/search-connectors/index.md). Refer to [Use content crawlers](#obs-ai-search-connectors).
 
 ## Manage access to AI Assistant
 
@@ -99,7 +106,7 @@ The AI Assistant connects to one of these supported LLM providers:
    - Your authentication key or secret.
 
 ::::{admonition} Recommended models
-While the {{obs-ai-assistant}} is compatible with many different models, refer to the [Large language model performance matrix](/solutions/observability/ai/llm-performance-matrix.md) to select models that perform well with your desired use cases.
+While the {{obs-ai-assistant}} is compatible with many different models, refer to the [LLM performance matrix for the {{observability}} AI Assistant](/solutions/observability/ai/llm-performance-matrix.md) to select models that perform well with your desired use cases.
 
 ::::
 
@@ -128,7 +135,7 @@ Adding data such as Runbooks, GitHub issues, internal documentation, and Slack m
 Add data to the knowledge base with one or more of the following methods:
 
 * [Use the knowledge base UI](#obs-ai-kb-ui) available at [AI Assistant Settings](#obs-ai-settings) page.
-* [Use content connectors](#obs-ai-search-connectors)
+* [Use content crawlers](#obs-ai-search-connectors)
 
 You can also add information to the knowledge base by asking the AI Assistant to remember something while chatting (for example, "remember this for next time"). The assistant will create a summary of the information and add it to the knowledge base.
 
@@ -152,20 +159,21 @@ To add external data to the knowledge base in {{kib}}:
         }
         ```
 
-### Use content connectors [obs-ai-search-connectors]
+### Use content crawlers [obs-ai-search-connectors]
 
-[Content connectors](elasticsearch://reference/search-connectors/index.md) index content from external sources like GitHub, Confluence, Google Drive, Jira, S3, Teams, and Slack to improve the AI Assistant's responses.
+:::{include} /solutions/_snippets/content-crawlers-rename-note.md
+:::
 
-#### Requirements and limitations
+[Content crawlers](elasticsearch://reference/search-connectors/index.md) index content from external sources like GitHub, Confluence, Google Drive, Jira, S3, Teams, and Slack to improve the AI Assistant's responses.
 
-- For {{stack}} 9.0.0+ or {{serverless-short}}, connectors must be [self-managed](elasticsearch://reference/search-connectors/self-managed-connectors.md).
-- Manage connectors through the Search Solution in {{kib}} (pre-9.0.0) or with the [Connector APIs](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-connector).
+- You can manage content crawlers from the **Content Crawlers** page in {{kib}}, or with the [Connector APIs]({{es-apis}}group/endpoint-connector).
+- The availability and installation options of content crawlers can vary depending on your {{stack}} environment. Refer to [Content crawlers](elasticsearch://reference/search-connectors/index.md).
 
 #### Knowledge base data sources
-By default, the AI Assistant queries all search connector indices. To customize which indices are used in the knowledge base, set the **Search connector index pattern** setting on the [AI Assistant Settings](#obs-ai-settings) page.
+By default, the AI Assistant queries all content crawler indices. To customize which indices are used in the knowledge base, set the **Search connector index pattern** setting on the [AI Assistant Settings](#obs-ai-settings) page.
 
 :::{note}
-You're not limited to search connector indices in the **Search connector index pattern setting**. You can specify any index pattern.
+You're not limited to content crawler indices in the **Search connector index pattern** setting. You can specify any index pattern.
 :::
 
 ##### Space awareness
@@ -176,16 +184,15 @@ Field names in custom indices have no specific requirements. Any `semantic_text`
 
 #### Setup process:
 
-1. **Create a connector**
+1. **Create a content crawler**.
 
    **Use the UI**:
 
-   - Navigate to `Content / Connectors` in the global search field
-   - Create a connector for your data source (example: [GitHub connector](elasticsearch://reference/search-connectors/es-connectors-github.md))
-   - If your Space lacks the Search solution, either create the connector from a different space or change your space **Solution view** to `Classic`
+   1. Use the global search field to find the **Content Crawlers** (or **Content Connectors** in earlier versions) page.
+   2. Create a content crawler for your data source (example: [GitHub content crawler](elasticsearch://reference/search-connectors/es-connectors-github.md)).
 
    **Use the API**:
-    - Create a connector using the [Connector APIs](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-connector)
+    - Create a content crawler using the [Connector APIs]({{es-apis}}group/endpoint-connector)
 
 2. **Create embeddings** (choose one method):
    - [`semantic_text` field](#obs-ai-search-connectors-semantic-text): Recommended workflow which handles model setup automatically. Allows the use of any available ML model (Elser, e5, or custom models).
@@ -195,7 +202,7 @@ Field names in custom indices have no specific requirements. Any `semantic_text`
 
 To create the embeddings needed by the AI Assistant using a [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field type:
 
-1. Open the previously created connector, and select the **Mappings** tab.
+1. Open the previously created content crawler, and select the **Mappings** tab.
 2. Select **Add field**.
 3. Under **Field type**, select **Semantic text**.
 4. Under **Reference field**, select the field you want to use for model inference.
@@ -203,7 +210,7 @@ To create the embeddings needed by the AI Assistant using a [`semantic_text`](el
 6. Add the field to your mapping by selecting **Add field**.
 7. Sync the data by selecting **Full Content** from the **Sync** menu.
 
-The AI Assistant will now query the connector you’ve set up using the model you’ve selected. Check that the AI Assistant is using the index by asking it something related to the indexed data.
+The AI Assistant will now query the content crawler you’ve set up using the model you’ve selected. Check that the AI Assistant is using the index by asking it something related to the indexed data.
 
 #### Option 2: Use machine learning pipelines to create embeddings [obs-ai-search-connectors-ml-embeddings]
 
@@ -211,7 +218,7 @@ This is a more complex method that requires you to set up the ELSER model and in
 
 To create the embeddings needed by the AI Assistant (weights and tokens into a sparse vector field) using an **ML Inference Pipeline**:
 
-1. Open the previously created content connector in **Content / Connectors**, and select the **Pipelines** tab.
+1. Open the previously created content crawler on the **Content crawlers** page, and select the **Pipelines** tab.
 2. Select **Copy and customize** under `Unlock your custom pipelines`.
 3. Select **Add Inference Pipeline** under `Machine Learning Inference Pipelines`.
 4. Select the **ELSER (Elastic Learned Sparse EncodeR)** ML model to add the necessary embeddings to the data.
@@ -222,7 +229,7 @@ After creating the pipeline, complete the following steps:
 
 1. Sync the data.
 
-    Once the pipeline is set up, perform a **Full Content Sync** of the connector. The inference pipeline will process the data as follows:
+    Once the pipeline is set up, perform a **Full Content Sync** of the content crawler. The inference pipeline will process the data as follows:
 
     * As data comes in, ELSER is applied to the data, and embeddings (weights and tokens into a [sparse vector field](elasticsearch://reference/query-languages/query-dsl/query-dsl-sparse-vector-query.md)) are added to capture semantic meaning and context of the data.
     * When you look at the ingested documents, you can see the embeddings are added to the `predicted_value` field in the documents.
@@ -392,6 +399,36 @@ To duplicate a conversation:
 
 The owner of a conversation can archive it by selecting **Archive** from the **Conversation actions** ({icon}`boxes_vertical`) menu. Once archived, a conversation can't be continued or edited unless it is unarchived. Unarchive a conversation by selecting **Unarchive** from the **Conversation actions** ({icon}`boxes_vertical`) menu.
 
+#### Export conversations for support cases [obs-ai-export-conversations]
+
+When you open a support case or report an issue, include conversation data from {{obs-ai-assistant}} so Elastic can review the full context.
+
+To export conversation data:
+
+1. Open an AI Assistant chat.
+2. Open the **Conversation actions** ({icon}`boxes_vertical`) menu. Conversation actions become available only after the first successful interaction with the AI Assistant.
+3. If **Export as JSON** is available, select it and save the downloaded file.
+4. If **Export as JSON** is not available, use your browser's developer tools:
+   1. Open the **Network** tab.
+   2. Refresh the chat or navigate to the conversation.
+   3. Find the request to the Observability AI Assistant conversations API (for example, a request path that includes `api/observability_ai_assistant/conversations/`).
+   4. Copy the JSON response body and save it as a `.json` file.
+
+:::{note}
+If something fails or the expected API call is missing, record the full HAR file by following the steps in [Generating a browser HAR file for Kibana troubleshooting](https://www.elastic.co/blog/generating-browser-har-file-kibana-troubleshooting).
+:::
+
+The exported JSON file can include:
+
+* Conversation messages
+* Timestamps and user metadata
+* Function calls and function responses
+* Conversation-level metadata
+
+::::{tip}
+Include the exported JSON file when you open support cases or report issues to help the support team understand what happened in your conversation.
+::::
+
 ### Use contextual prompts [obs-ai-prompts]
 
 AI Assistant contextual prompts throughout {{observability}} provide the following information:
@@ -471,12 +508,6 @@ To access the AI Assistant Settings page, you can:
 * Find `AI Assistants` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 * Use the **More actions** menu inside the AI Assistant window.
 
-The AI Assistant Settings page contains the following tabs:
-
-* **Settings**: Configures the main AI Assistant settings, which are explained directly within the interface.
-* **Knowledge base**: Manages [knowledge base entries](#obs-ai-kb-ui).
-* **Content connectors**: Provides a link to {{kib}} **Search** → **Content** → **Connectors** UI for connectors configuration.
-
 ### Add Elastic documentation [obs-ai-product-documentation]
 
 You can make the official Elastic documentation available to the AI Assistant, which significantly improves its ability to accurately answer questions about the Elastic Stack and Elastic products.
@@ -484,7 +515,7 @@ You can make the official Elastic documentation available to the AI Assistant, w
 Enable this feature from the **Settings** tab in AI Assistant Settings by using the "Install Elastic Documentation" action.
 
 ::::{important}
-For air-gapped environments, installing product documentation requires special configuration. See the [{{kib}} AI Assistants settings documentation](kibana://reference/configuration-reference/ai-assistant-settings.md) for detailed instructions.
+For air-gapped environments or environments where outbound traffic must go through an HTTP proxy, installing product documentation requires special configuration. Refer to the [Knowledge base artifact settings for AI Assistants](kibana://reference/configuration-reference/ai-assistant-settings.md) for `kibana.yml` settings and proxy options. To mirror the artifact repository to your own infrastructure (S3-compatible bucket, CDN, or local path), refer to [Host an artifact repo for Elastic product documentation](../../../explore-analyze/ai-features/ai-chat-experiences/ai-assistant-host-doc-artifacts.md).
 ::::
 
 ## Anonymization [obs-ai-anonymization]
@@ -569,13 +600,15 @@ Results for other languages or models may vary.
 Anonymization has the following limitations:
 
 * **Non-string fields**:  {applies_to}`stack: ga 9.1.3` Anonymization only applies to string values. Booleans, numbers, image types, and other non-string values are ignored.
-* **Performance (NER)**: Running an NER model can add latency depending on the request. To improve performance of the model, consider scaling up your ML nodes by adjusting deployment parameters: increase `number_of_allocations` for better throughput and `threads_per_allocation` for faster individual requests. For details, refer to [start trained model deployment API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ml-start-trained-model-deployment).
+* **Performance (NER)**: Running an NER model can add latency depending on the request. To improve performance of the model, consider scaling up your ML nodes by adjusting deployment parameters: increase `number_of_allocations` for better throughput and `threads_per_allocation` for faster individual requests. For details, refer to [start trained model deployment API]({{es-apis}}operation/operation-ml-start-trained-model-deployment).
 * **Structured JSON**: The NER model we validated (`elastic/distilbert-base-uncased-finetuned-conll03-english`) is trained on natural English text and often misses entities inside JSON or other structured data. If thorough masking is required, prefer regex rules and craft them to account for JSON syntax.
 * **False negatives / positives**: No model or pattern is perfect. Model accuracy may vary depending on model and input.
 * **JSON malformation risk** {applies_to}`{stack: "removed 9.1.3", serverless: "removed"}`: Both NER inference and regex rules can potentially create malformed JSON when anonymizing JSON data such as function responses. This can occur by replacing text across character boundaries, which may break JSON structure causing the whole request to fail. If this occurs, you may need to adjust your regex pattern or disable the NER rule.
 
 
 ## Known issues [obs-ai-known-issues]
+
+For troubleshooting steps to capture AI Assistant conversation data for support, refer to [Export conversations for support cases](#obs-ai-export-conversations).
 
 ### Token limits [obs-ai-token-limits]
 

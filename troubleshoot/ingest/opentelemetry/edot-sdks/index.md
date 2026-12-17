@@ -11,11 +11,13 @@ products:
   - id: edot-sdk
 ---
 
-# Troubleshooting the EDOT SDKs
+# Troubleshooting the EDOT SDKs [troubleshooting-the-edot-sdks]
 
 Find solutions to common issues with EDOT SDKs for various programming languages and platforms.
 
 * [Android SDK](/troubleshoot/ingest/opentelemetry/edot-sdks/android/index.md): Troubleshoot common problems affecting the {{product.edot-android}} SDK.
+
+* [Browser SDK](elastic-otel-rum-js://reference/edot-browser/troubleshooting.md): Troubleshoot common problems affecting the EDOT Browser SDK.
 
 * [.NET SDK](/troubleshoot/ingest/opentelemetry/edot-sdks/dotnet/index.md): Troubleshoot common problems affecting the EDOT .NET SDK.
 
@@ -28,6 +30,8 @@ Find solutions to common issues with EDOT SDKs for various programming languages
 * [PHP SDK](/troubleshoot/ingest/opentelemetry/edot-sdks/php/index.md): Troubleshoot issues using EDOT PHP agent.
 
 * [Python SDK](/troubleshoot/ingest/opentelemetry/edot-sdks/python/index.md): Troubleshoot issues using EDOT Python agent.
+
+* [React Native SDK](/troubleshoot/ingest/opentelemetry/edot-sdks/react-native/index.md): Troubleshoot common problems affecting the {{product.edot-react-native}} SDK.
 
 ## Shared troubleshooting topics
 
@@ -45,13 +49,13 @@ These guides apply to all EDOT SDKs:
 
 ## Supported architectures
 
-EDOT SDKs are tested and supported only with [EDOT Collector Gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway) or [Managed OTel intake](opentelemetry://reference/motlp.md). Using EDOT SDKs directly with {{apm-server}}'s OTel intake is not supported.
+EDOT SDKs are tested and supported only with [{{agent}} Gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway) or [Managed OTel intake](/reference/managed-inputs/managed-otlp-endpoint.md). Using EDOT SDKs directly with {{apm-server}}'s OTel intake is not supported.
 
 ## See also
 
-* [EDOT Collector troubleshooting](/troubleshoot/ingest/opentelemetry/edot-collector/index.md): For end-to-end issues that may involve both the Collector and SDKs.
+* [{{agent}} troubleshooting](/troubleshoot/ingest/opentelemetry/edot-collector/index.md): For end-to-end issues that may involve both the Collector and SDKs.
 
-* [Troubleshoot EDOT](/troubleshoot/ingest/opentelemetry/index.md): Overview of all EDOT troubleshooting resources.
+* [Troubleshoot {{edot}}](/troubleshoot/ingest/opentelemetry/index.md): Overview of all {{edot}} troubleshooting resources.
 
 :::{warning}
 Avoid using EDOT SDKs alongside any other {{apm-agent}}, including Elastic {{product.apm}} agents. Running multiple agents in the same application process may lead to unexpected behavior, conflicting instrumentation, or duplicated telemetry.

@@ -29,10 +29,6 @@ You can also manage and authenticate users natively at the following levels:
 * For an [{{ecloud}} organization](/deploy-manage/users-roles/cloud-organization/manage-users.md).
 :::
 
-:::{agent-skill}
-:url: https://github.com/elastic/agent-skills/tree/main/skills/elasticsearch/elasticsearch-authz
-:::
-
 ## Configure a native realm [native-realm-configuration]
 
 The native realm is available and enabled by default. You can disable it explicitly with the following setting.
@@ -97,7 +93,7 @@ POST /_security/user/user1/_password
 }
 ```
 
-For more information and examples, see [Users](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-security).
+For more information and examples, see [Users]({{es-apis}}group/endpoint-security).
 
 ## Reset passwords for native users using the command line [reset-pw-cmd-line]
 

@@ -147,7 +147,7 @@ Closing a suppressed alert can affect suppression behavior. Refer to [Impact of 
 
 ### Alert details flyout
 
-Open the **Insights** > **Correlations** section to see suppression details.
+Open the **Insights** → **Correlations** section to see suppression details.
 
 :::{image} /solutions/images/security-suppressed-alerts-details.png
 :alt: Suppressed alerts in the Correlations section within the alert details flyout
@@ -161,7 +161,7 @@ Open the **Insights** > **Correlations** section to see suppression details.
 Even though suppressed events don't generate their own alerts, you can still access the original events for analysis. Open Timeline with all the events associated with a suppressed alert using one of these methods:
 
 * Alerts table— select **Investigate in timeline** in the **Actions** column.
-* Alert details flyout— select **Take action > Investigate in timeline**.
+* Alert details flyout— select **Take action** → **Investigate in timeline**.
 
 The events visible in Timeline depend on the rule type:
 
@@ -175,7 +175,7 @@ By default, closing a suppressed alert while the suppression window is still act
 
 For example, say you set suppression to 5 minutes, grouped by `host.name`. When an event matches, an alert is created. For the next 5 minutes, matching events are suppressed and grouped with that alert. If you close the alert before the 5-minute window ends, suppression stops. The next matching event creates a new alert and starts a new 5-minute window.
 
-{applies_to}`stack: ga 9.2` You can change this default behavior to continue suppressing alerts until the suppression window ends, even after you close the alert. To do this, change the `securitySolution:suppressionBehaviorOnAlertClosure` [advanced setting](/solutions/security/get-started/configure-advanced-settings.md#suppression-window-behavior) to **Continue until suppression window ends**.
+{applies_to}`stack: ga 9.2` You can change this default behavior to continue suppressing alerts until the suppression window ends, even after you close the alert. To do this, change the `securitySolution:suppressionBehaviorOnAlertClosure` [advanced setting](kibana://reference/advanced-settings.md#kibana-siem-settings) to **Continue until suppression window ends**.
 
 
 ## Alert suppression limits [security-alert-suppression-alert-suppression-limit-by-rule-type]
@@ -187,7 +187,7 @@ Some rule types limit the number of alerts that can be suppressed. Custom query 
 | Threshold, event correlation, {{esql}}, and {{ml}} | Equal to the rule's **Max alerts per run** [advanced setting](/solutions/security/detect-and-alert/common-rule-settings.md#rule-ui-advanced-params) (default: `100`) |
 | Indicator match and new terms | Five times the rule's **Max alerts per run** setting (default: `500`) |
 
-Suppressed alerts count toward this maximum, even if they are not individually created as alert documents. Additionally, the [`xpack.alerting.rules.run.alerts.max`](kibana://reference/configuration-reference/alerting-settings.md#alert-settings) {{kib}} setting acts as a system-level ceiling and can further limit the total number of alerts per rule execution.
+Suppressed alerts count toward this maximum, even if they are not individually created as alert documents. Additionally, the [`xpack.alerting.rules.run.alerts.max`](kibana://reference/configuration-reference/alerting-settings.md) {{kib}} setting acts as a system-level ceiling and can further limit the total number of alerts per rule execution.
 
 ## Bulk apply or remove alert suppression [security-alert-suppression-bulk-apply]
 

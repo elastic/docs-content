@@ -38,9 +38,8 @@ Make sure the deployment is on AWS, because the Amazon Data Firehose delivery st
 
 ## Step 1: Install AWS integration in {{kib}} [firehose-cloudtrail-step-one]
 
-1. Find **Integrations** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
-2. Browse the catalog to find the Amazon Data Firehose integration.
-3. Navigate to the **Settings** tab and click **Install Amazon Data Firehose assets**.
+:::{include} _snippets/install-aws-integration-assets.md
+:::
 
 
 ## Step 2: Export Cloudtrail events to CloudWatch [firehose-cloudtrail-step-two]
@@ -73,7 +72,7 @@ To export CloudTrail logs to CloudWatch, you must set up a **trail** through the
 6. Review the attributes and log events you have specified in the previous steps and click **Create trail**.
 7. Verify everything is working as expected.
 
-    Open the log group you just created on CloudWatch and make sure there are events from the CloudTrail you have just created.
+    Open the log group you created on CloudWatch and make sure there are events from the CloudTrail you created.
 
     :::{image} /solutions/images/observability-firehose-verify-events-cloudwatch.png
     :alt: Verify events in CloudWatch
@@ -95,14 +94,14 @@ You now have a CloudWatch log group with events coming from CloudTrail. For more
 
         1. Go to the [Elastic Cloud](https://cloud.elastic.co/) console
         2. Find your deployment in the **Hosted deployments** card and select **Manage**.
-        3. Under **Applications** click **Copy endpoint** next to **Elasticsearch**.
+        3. Under **Application endpoints, cluster and component IDs**, select **Elasticsearch** and copy the **Direct endpoint** value from the flyout.
         4. Make sure the endpoint is in the following format: `https://<deployment_name>.es.<region>.<csp>.elastic-cloud.com`.
 
     * **To create the API key**:
 
         1. Go to the [Elastic Cloud](https://cloud.elastic.co/) console
         2. Select **Open Kibana**.
-        3. Open the **API keys** management page in the navigation menu or using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then click **Create API key**. If you are using an API key with **Restrict privileges**, make sure to review the Indices privileges to provide at least `auto_configure` and `write` permissions for the indices you will be using with this delivery stream.
+        3. Open the **API keys** management page in the navigation menu or using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then click **Create API key**. If you are using an API key with **Control security privileges** enabled, make sure to review the Indices privileges to provide at least `auto_configure` and `write` permissions for the indices you will be using with this delivery stream.
 
 2. Set up the delivery stream by specifying the following data:
 

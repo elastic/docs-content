@@ -3,7 +3,7 @@ navigation_title: Tables
 applies_to:
   stack: ga
   serverless: ga
-description: Instructions and best practices for building tables with {{kib}} Lens in Elastic.
+description: Create tables to display detailed data in rows and columns, compare multiple metrics, and build pivot-style views.
 products:
   - id: kibana
   - id: cloud-serverless
@@ -19,12 +19,19 @@ Tables are versatile visualizations that display your data in rows and columns, 
 
 Tables work with any type of data: numeric values, strings, dates, and more. You can organize data using rows, add metrics to analyze, and optionally split metrics into separate columns to create pivot-style views. Tables offer extensive customization options including sorting, filtering, formatting, and coloring.
 
-You can create tables in {{kib}} using [**Lens**](../lens.md).
+You can build a table in {{kib}} in either of these ways:
+
+- [With the point-and-click editor](#build-a-table)
+- [With an {{esql}} query](#build-a-table-with-esql)
+
+To automate table or dashboard creation, use the [Dashboards and Visualizations APIs](../../dashboards/create-dashboards-programmatically.md). To create dashboards from natural-language instructions, use [{{agent-builder}} or the {{product.kibana}} dashboards agent skill](../../dashboards/create-dashboards-using-ai.md).
 
 
 ![A table visualization in {{kib}}](/explore-analyze/images/table-charts.png)
 
-## Build a table
+## Create a table [create-a-table]
+
+### Create a table with the point-and-click editor [build-a-table]
 
 :::{include} ../../_snippets/lens-prerequisites.md
 :::
@@ -32,11 +39,11 @@ You can create tables in {{kib}} using [**Lens**](../lens.md).
 To build a table:
 
 :::::{stepper}
+:toc: false
 
 ::::{step} Access Lens
-**Lens** is {{kib}}'s main visualization editor. You can access it:
-- From a dashboard: On the **Dashboards** page, open or create the dashboard where you want to add a table, then add a new visualization.
-- From the **Visualize library** page by creating a new visualization.
+:::{include} ../../_snippets/access-lens.md
+:::
 ::::
 
 ::::{step} Set the visualization to Table
@@ -55,11 +62,45 @@ Using the dropdown indicating **Bar**, select **Table**.
 
 The table preview updates to show your metrics as columns. If you added row dimensions, each unique value creates a separate row. If you added a **Split metrics by** dimension, metrics are broken into multiple columns by category.
 
-Refer to [](#settings) to find all configuration options for your table.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` A cell with no value shows a dash (`-`). Refer to [What a dash or `(null)` in panel data means](/explore-analyze/dashboards/using.md#missing-values-in-panel-data).
+
+See [](#settings) for all configuration options for your table.
 ::::
 
-::::{step} Customize the table to follow best practices
-Tweak the appearance of the table to your needs. Consider the following best practices:
+::::{step} Save the table
+:::{include} ../../_snippets/save-visualization.md
+:::
+::::
+
+:::::
+
+### Create a table with an {{esql}} query [build-a-table-with-esql]
+
+:::{include} ../../_snippets/esql-visualization-prerequisites.md
+:::
+
+A table can display grouping columns, metric columns, or both. In this query, `BY` returns one row for each host, `COUNT` and `AVG` add two numeric metric columns to each row, and `SORT` and `LIMIT` retain the ten hosts with the most requests:
+
+```esql
+FROM kibana_sample_data_logs
+| STATS requests = COUNT(*), average_bytes = AVG(bytes) BY host.keyword
+| SORT requests DESC
+| LIMIT 10
+```
+
+To build the table:
+
+1. [Create an {{esql}} visualization](../esorql.md#_create_from_dashboard) and run the query.
+2. Set the visualization type to **Table**.
+3. Assign `host.keyword` to **Rows**, and assign `requests` and `average_bytes` to **Metrics**.
+4. Customize the table appearance using the [table settings](#settings).
+5. Select **Apply and close**.
+
+The table preview shows one row per host, ordered by request count.
+
+## Apply table best practices [table-best-practices]
+
+After building the table with the point-and-click editor or an {{esql}} query, customize its appearance for your data and audience:
 
 **Make it scannable**
 :   Use consistent formatting and alignment. For example, you can right-align numbers for easier comparison, and left-align text for readability.
@@ -76,15 +117,7 @@ Tweak the appearance of the table to your needs. Consider the following best pra
 **Control density**
 :   Adjust table density based on your use case. Use **Compact** for fitting more rows, **Expanded** for better readability.
 
-Refer to [](#settings) for a complete list of options.
-::::
-
-::::{step} Save the table
-- If you accessed Lens from a dashboard, select **Save and return** to save the visualization and add it to that dashboard, or select **Save to library** to add the visualization to the Visualize library and be able to add it to other dashboards later.
-- If you accessed Lens from the Visualize library, select **Save**. A menu opens and lets you add the visualization to a dashboard and to the Visualize library.
-::::
-
-:::::
+Refer to [Table settings](#settings) for all table configuration options. For panel sizing and layout guidance, refer to [Organize dashboard panels](../../dashboards/arrange-panels.md#dashboard-grid-layout).
 
 ## Advanced table scenarios
 
@@ -99,7 +132,7 @@ To create a pivot table:
 3. Add one or more metrics.
 4. Drag a categorical field to **Split metrics by** to create separate columns for each unique value.
 
-For example, you could show visits per date in rows, split by the top 3 hours of the day with most traffic, and add various metrics such as the number of visits or the percentage of successful requests. This creates a pivot table showing the various metrics for each hour of the day with the most traffic.
+For example, you could show visits per date in rows, split by the top 3 HTTP response codes, and add various metrics such as the number of unique visitors, total bytes, or the percentage of successful requests. This creates a pivot table showing the various metrics for each response code.
 
 ![Example of a table in Lens using the Split metrics by functionality](../../images/lens-table-breakdown-by-example.png)
 
@@ -161,31 +194,23 @@ Customize your table to display exactly the information you need, formatted the 
 :   Define which fields create the rows of your table. Drag a field to the **Rows** dimension, and {{kib}} suggests an appropriate function based on the field type. 
 
     - **Functions**:
-      - **Top values**: Show the most common values of a categorical field. Configure the number of values to display, ranking criteria, and sort direction.
-        - **Field**: Select the field to group by. You can add up to 4 fields. When multiple fields are selected, each row represents a unique combination of values across those fields. You can reorder the fields by dragging them to change their priority.
-        - **Number of values**: How many top values to display
+      :::{include} ../../_snippets/lens-bucket-top-values.md
+      :::
         :::{include} ../../_snippets/lens-rank-by-options.md
         :::
         :::{include} ../../_snippets/lens-breakdown-advanced-settings.md
         :::
-      - **Date histogram**: Group data by time intervals. Configure the time interval and how to handle date formatting.
-        - **Field**: Select the date field to use for the time-based grouping.
+      :::{include} ../../_snippets/lens-bucket-date-histogram.md
+      :::
         :::{include} ../../_snippets/lens-histogram-settings.md
         :::
-      - **Intervals**: Create numeric ranges for continuous data. Useful for grouping numeric fields into buckets. You can define the interval granularity or specify custom ranges.
-        - **Field**: Select the numeric field to create intervals from.
-        :::{dropdown} How does interval granularity work?
-        Interval granularity divides the field into evenly spaced intervals based on the minimum and maximum values for the field.
-        
-        The size of the interval is a "nice" value. When the granularity of the slider changes, the interval stays the same when the “nice” interval is the same. The minimum granularity is 1, and the maximum value is histogram:maxBars. To change the maximum granularity, go to Advanced settings.
-        
-        Intervals are incremented by 10, 5 or 2. For example, an interval can be `100` or `0.2`.
-        :::
-      - **Filters**: Define custom KQL filters to create specific row groups. Each filter creates one row in the table.
+      :::{include} ../../_snippets/lens-bucket-intervals.md
+      :::
+      :::{include} ../../_snippets/lens-bucket-filters.md
+      :::
 
-    - **Collapse by**: Aggregate rows that share the same value for this field into a single row, combining their metrics (for example, sum or average for each group). This is useful when you want to display a consolidated result for grouped values instead of individual rows.
-
-    
+    :::{include} ../../_snippets/lens-collapse-by.md
+    :::
 
 **Appearance**
 :   - **Name**: Customize the column header label for the row dimension.
@@ -199,27 +224,20 @@ Customize your table to display exactly the information you need, formatted the 
 :   Optionally split your metrics into separate columns based on a categorical field. This creates a pivot table view where each unique value of the split field becomes its own column. This is useful for comparing the same metric across different categories side by side.
 
     - **Functions**:
-      - **Top values**: Show the most common values of a categorical field. Configure the number of values to display, ranking criteria, and sort direction.
-        - **Field**: Select the field to group by. You can add up to 4 fields. When multiple fields are selected, each column group represents a unique combination of values across those fields. You can reorder the fields by dragging them to change their priority.
-        - **Number of values**: How many top values to display
+      :::{include} ../../_snippets/lens-bucket-top-values.md
+      :::
         :::{include} ../../_snippets/lens-rank-by-options.md
         :::
         :::{include} ../../_snippets/lens-breakdown-advanced-settings.md
         :::
-      - **Date histogram**: Group data by time intervals. Configure the time interval and how to handle date formatting.
-        - **Field**: Select the date field to use for the time-based grouping.
+      :::{include} ../../_snippets/lens-bucket-date-histogram.md
+      :::
         :::{include} ../../_snippets/lens-histogram-settings.md
         :::
-      - **Intervals**: Create numeric ranges for continuous data. Useful for grouping numeric fields into buckets. You can define the interval granularity or specify custom ranges.
-        - **Field**: Select the numeric field to create intervals from.
-        :::{dropdown} How does interval granularity work?
-        Interval granularity divides the field into evenly spaced intervals based on the minimum and maximum values for the field.
-        
-        The size of the interval is a "nice" value. When the granularity of the slider changes, the interval stays the same when the “nice” interval is the same. The minimum granularity is 1, and the maximum value is histogram:maxBars. To change the maximum granularity, go to Advanced settings.
-        
-        Intervals are incremented by 10, 5 or 2. For example, an interval can be `100` or `0.2`.
-        :::
-      - **Filters**: Define custom KQL filters to create specific column groups. Each filter creates one column in the table. 
+      :::{include} ../../_snippets/lens-bucket-intervals.md
+      :::
+      :::{include} ../../_snippets/lens-bucket-filters.md
+      :::
 
 **Appearance**
 :   - **Name**: Customize the split dimension. This name is not used on the table.
@@ -249,7 +267,15 @@ When creating or editing a table visualization, you can customize several appear
     
     When disabled, all rows appear in a scrollable view (up to the maximum returned by the query).
 
+**Show row numbers** {applies_to}`stack: ga 9.4` {applies_to}`serverless: ga`
+:   Toggle a leading column that numbers each row in the table. Turned on by default for new tables, and turned off by default for tables that were saved before this option was introduced. When pagination is turned on, numbering restarts at `1` on each page.
+
 ## Table examples
+
+<!-- MAINTENANCE: the API payload examples in this section were verified
+against the Visualizations API spec. To re-verify after a schema change, run:
+  KIBANA_URL=… API_KEY=… python3 .github/scripts/verify-lens-api-examples.py --file tables.md
+See .github/scripts/verify-lens-api-examples.py for full usage. -->
 
 The following examples show various configuration options you can use for building effective tables.
 
@@ -258,11 +284,111 @@ The following examples show various configuration options you can use for buildi
 
     * **Rows**: `request.keyword` field using **Top values** function
       * **Number of values**: `5`
+      * **Advanced**: Group remaining values as "Other"
     * **Metrics**: `clientip` field using **Unique count** function
       * **Value format**: `Number`
       * **Text alignment**: `Right`
 
-    ![Table showing top pages by unique visitors](../../images/kibana-table-with-request-keyword-and-client-ip-8.16.0.png "=70%")
+![Table showing top pages by unique visitors](../../images/kibana-table-with-request-keyword-and-client-ip-8.16.0.png "=70%")
+
+:::::::{dropdown} Create this chart using the API
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
+
+Send the following request to create a table that displays the top 5 request pages ranked by unique visitor count.
+
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
+
+:::::{tab-set}
+
+::::{tab-item} Console
+:sync: api-console
+```console
+POST kbn://api/visualizations
+{
+  "type": "data_table",
+  "title": "Top pages by unique visitors",
+  "filters": [],
+  "query": { "expression": "" },
+  "rows": [
+    {
+      "operation": "terms", <1>
+      "fields": ["request.keyword"],
+      "limit": 5,
+      "other_bucket": { "include_documents_without_field": false }
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "unique_count", <2>
+      "field": "clientip",
+      "label": "Unique visitors",
+      "format": { "type": "number" },
+      "filter": { "expression": "" }
+    }
+  ],
+  "data_source": {
+    "type": "data_view_spec",
+    "index_pattern": "kibana_sample_data_logs",
+    "time_field": "timestamp"
+  },
+  "styling": { "density": { "mode": "default" } }
+}
+```
+
+1. Uses `terms` on `request.keyword` to create one row per top page, limited to 5.
+2. Counts unique values of `clientip` to measure distinct visitors per page.
+
+::::
+
+::::{tab-item} curl
+:sync: api-curl
+```bash
+curl -X POST "${KIBANA_URL}/api/visualizations" \
+  -H "Authorization: ApiKey ${API_KEY}" \
+  -H "kbn-xsrf: true" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "type": "data_table",
+  "title": "Top pages by unique visitors",
+  "filters": [],
+  "query": { "expression": "" },
+  "rows": [
+    {
+      "operation": "terms", <1>
+      "fields": ["request.keyword"],
+      "limit": 5,
+      "other_bucket": { "include_documents_without_field": false }
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "unique_count", <2>
+      "field": "clientip",
+      "label": "Unique visitors",
+      "format": { "type": "number" },
+      "filter": { "expression": "" }
+    }
+  ],
+  "data_source": {
+    "type": "data_view_spec",
+    "index_pattern": "kibana_sample_data_logs",
+    "time_field": "timestamp"
+  },
+  "styling": { "density": { "mode": "default" } }
+}'
+```
+
+1. Uses `terms` on `request.keyword` to create one row per top page, limited to 5.
+2. Counts unique values of `clientip` to measure distinct visitors per page.
+
+::::
+
+:::::
+
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+:::::::
 
 **Sales by date and continent (pivot table)**
 :   Create a pivot table showing customer counts across different continents over time:
@@ -272,8 +398,126 @@ The following examples show various configuration options you can use for buildi
       * **Name**: `Sales per day`
     * **Metrics**: `customer_id` field using **Unique count** function
     * **Split metrics by**: `geoip.continent_name` field using **Top values** set to `3`
+      * **Advanced**: Group remaining values as "Other"
 
-    ![Table showing customers over time by continent](../../images/kibana-lens_table_over_time.png "=70%")
+![Table showing customers over time by continent](../../images/kibana-lens_table_over_time.png "=70%")
+
+:::::::{dropdown} Create this chart using the API
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
+
+Send the following request to create a pivot table that shows unique customer counts per day, split into columns by the top 3 continents.
+
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
+
+:::::{tab-set}
+
+::::{tab-item} Console
+:sync: api-console
+```console
+POST kbn://api/visualizations
+{
+  "type": "data_table",
+  "title": "Sales by date and continent",
+  "filters": [],
+  "query": { "expression": "" },
+  "rows": [
+    {
+      "operation": "date_histogram", <1>
+      "field": "order_date",
+      "suggested_interval": "1d",
+      "label": "Sales per day"
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "unique_count", <2>
+      "field": "customer_id",
+      "label": "Unique customers",
+      "format": { "type": "number", "decimals": 0 },
+      "filter": { "expression": "" }
+    }
+  ],
+  "split_metrics_by": [ <3>
+    {
+      "operation": "terms",
+      "fields": ["geoip.continent_name"],
+      "limit": 3,
+      "other_bucket": { "include_documents_without_field": false }
+    }
+  ],
+  "data_source": {
+    "type": "data_view_spec",
+    "index_pattern": "kibana_sample_data_ecommerce",
+    "time_field": "order_date"
+  },
+  "styling": { "density": { "mode": "default" } }
+}
+```
+
+1. Groups rows by `order_date` using a date histogram.
+2. Counts unique `customer_id` values as the table metric.
+3. Splits the metric into separate columns for the top 3 continents.
+
+::::
+
+::::{tab-item} curl
+:sync: api-curl
+```bash
+curl -X POST "${KIBANA_URL}/api/visualizations" \
+  -H "Authorization: ApiKey ${API_KEY}" \
+  -H "kbn-xsrf: true" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "type": "data_table",
+  "title": "Sales by date and continent",
+  "filters": [],
+  "query": { "expression": "" },
+  "rows": [
+    {
+      "operation": "date_histogram", <1>
+      "field": "order_date",
+      "suggested_interval": "1d",
+      "label": "Sales per day"
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "unique_count", <2>
+      "field": "customer_id",
+      "label": "Unique customers",
+      "format": { "type": "number", "decimals": 0 },
+      "filter": { "expression": "" }
+    }
+  ],
+  "split_metrics_by": [ <3>
+    {
+      "operation": "terms",
+      "fields": ["geoip.continent_name"],
+      "limit": 3,
+      "other_bucket": { "include_documents_without_field": false }
+    }
+  ],
+  "data_source": {
+    "type": "data_view_spec",
+    "index_pattern": "kibana_sample_data_ecommerce",
+    "time_field": "order_date"
+  },
+  "styling": { "density": { "mode": "default" } }
+}'
+```
+
+1. Groups rows by `order_date` using a date histogram.
+2. Counts unique `customer_id` values as the table metric.
+3. Splits the metric into separate columns for the top 3 continents.
+
+::::
+
+:::::
+
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+:::::::
 
 **Document comparison with custom ranges**
 :   Compare metrics across custom-defined ranges:
@@ -287,8 +531,121 @@ The following examples show various configuration options you can use for buildi
       * **Name**: `Total bytes transferred`
       * **Value format**: `Bytes`
       * **Text alignment**: `Right`
-    * **Additional styling**: 
-      * **Color by value**: Dynamic coloring to highlight ranges with higher byte transfers
+    * **Additional styling**:
+      * **Cell decoration**: Dynamic coloring to highlight ranges with higher byte transfers
+
+:::::::{dropdown} Create this chart using the API
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
+
+Send the following request to create a table that compares total bytes transferred across custom-defined file size ranges.
+
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
+
+:::::{tab-set}
+
+::::{tab-item} Console
+:sync: api-console
+```console
+POST kbn://api/visualizations
+{
+  "type": "data_table",
+  "title": "Document comparison with custom ranges",
+  "filters": [],
+  "query": { "expression": "" },
+  "rows": [
+    {
+      "operation": "range", <1>
+      "field": "bytes",
+      "ranges": [
+        { "lte": 10240, "label": "Below 10KB" },
+        { "gt": 10240, "label": "Above 10KB" }
+      ], <2>
+      "label": "File size"
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "sum", <3>
+      "field": "bytes",
+      "label": "Total bytes transferred",
+      "format": { "type": "bytes" },
+      "alignment": "right",
+      "color": { "type": "auto" },
+      "apply_color_to": "value",
+      "filter": { "expression": "" }
+    }
+  ],
+  "data_source": {
+    "type": "data_view_spec",
+    "index_pattern": "kibana_sample_data_logs",
+    "time_field": "timestamp"
+  },
+  "styling": { "density": { "mode": "default" } }
+}
+```
+
+1. Uses a `range` operation to create custom row buckets from the `bytes` field.
+2. Defines two ranges, each with a label: documents up to 10 KB (`Below 10KB`) and documents above 10 KB (`Above 10KB`).
+3. The `sum` metric sums the `bytes` field within each range, right-aligns the column, and applies dynamic `auto` coloring to highlight ranges with higher byte transfers.
+
+::::
+
+::::{tab-item} curl
+:sync: api-curl
+```bash
+curl -X POST "${KIBANA_URL}/api/visualizations" \
+  -H "Authorization: ApiKey ${API_KEY}" \
+  -H "kbn-xsrf: true" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "type": "data_table",
+  "title": "Document comparison with custom ranges",
+  "filters": [],
+  "query": { "expression": "" },
+  "rows": [
+    {
+      "operation": "range", <1>
+      "field": "bytes",
+      "ranges": [
+        { "lte": 10240, "label": "Below 10KB" },
+        { "gt": 10240, "label": "Above 10KB" }
+      ], <2>
+      "label": "File size"
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "sum", <3>
+      "field": "bytes",
+      "label": "Total bytes transferred",
+      "format": { "type": "bytes" },
+      "alignment": "right",
+      "color": { "type": "auto" },
+      "apply_color_to": "value",
+      "filter": { "expression": "" }
+    }
+  ],
+  "data_source": {
+    "type": "data_view_spec",
+    "index_pattern": "kibana_sample_data_logs",
+    "time_field": "timestamp"
+  },
+  "styling": { "density": { "mode": "default" } }
+}'
+```
+
+1. Uses a `range` operation to create custom row buckets from the `bytes` field.
+2. Defines two ranges, each with a label: documents up to 10 KB (`Below 10KB`) and documents above 10 KB (`Above 10KB`).
+3. The `sum` metric sums the `bytes` field within each range, right-aligns the column, and applies dynamic `auto` coloring to highlight ranges with higher byte transfers.
+
+::::
+
+:::::
+
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+:::::::
 
 **Weekly sales with percentage change**
 :   Show week-over-week sales trends with calculated percentage changes:
@@ -299,8 +656,121 @@ The following examples show various configuration options you can use for buildi
     * **Metrics** (two columns):
       1. `Records` using **Count** function
          * **Name**: `Orders this week`
+         * **Value format**: `Number`, 0 decimals
       2. **Formula**: `count() / count(shift='1w') - 1`
          * **Name**: `Change from last week`
          * **Value format**: `Percent`, 2 decimals
-         * **Color by value**: Dynamic (green for positive growth, red for negative)
          * **Text alignment**: `Right`
+
+:::::::{dropdown} Create this chart using the API
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
+
+Send the following request to create a table that shows weekly order counts alongside a formula-based percentage change column.
+
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
+
+:::::{tab-set}
+
+::::{tab-item} Console
+:sync: api-console
+```console
+POST kbn://api/visualizations
+{
+  "type": "data_table",
+  "title": "Weekly sales with percentage change",
+  "filters": [],
+  "query": { "expression": "" },
+  "rows": [
+    {
+      "operation": "date_histogram", <1>
+      "field": "order_date",
+      "suggested_interval": "1w",
+      "label": "Week"
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "count",
+      "label": "Orders this week",
+      "format": { "type": "number", "decimals": 0 },
+      "filter": { "expression": "" }
+    },
+    {
+      "operation": "formula", <2>
+      "formula": "count() / count(shift='1w') - 1", <3>
+      "label": "Change from last week",
+      "format": { "type": "percent", "decimals": 2 },
+      "alignment": "right"
+    }
+  ],
+  "data_source": {
+    "type": "data_view_spec",
+    "index_pattern": "kibana_sample_data_ecommerce",
+    "time_field": "order_date"
+  },
+  "styling": { "density": { "mode": "default" } }
+}
+```
+
+1. Groups rows by `order_date` with a weekly date histogram.
+2. Uses a `formula` metric to compute a calculated column. Formula metrics must not include a `filter` field — omitting it is required for time shift to work correctly.
+3. Divides the current week's count by the previous week's count and subtracts 1 to get the percentage change.
+
+::::
+
+::::{tab-item} curl
+:sync: api-curl
+```bash
+curl -X POST "${KIBANA_URL}/api/visualizations" \
+  -H "Authorization: ApiKey ${API_KEY}" \
+  -H "kbn-xsrf: true" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "type": "data_table",
+  "title": "Weekly sales with percentage change",
+  "filters": [],
+  "query": { "expression": "" },
+  "rows": [
+    {
+      "operation": "date_histogram", <1>
+      "field": "order_date",
+      "suggested_interval": "1w",
+      "label": "Week"
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "count",
+      "label": "Orders this week",
+      "format": { "type": "number", "decimals": 0 },
+      "filter": { "expression": "" }
+    },
+    {
+      "operation": "formula", <2>
+      "formula": "count() / count(shift='1w') - 1", <3>
+      "label": "Change from last week",
+      "format": { "type": "percent", "decimals": 2 },
+      "alignment": "right"
+    }
+  ],
+  "data_source": {
+    "type": "data_view_spec",
+    "index_pattern": "kibana_sample_data_ecommerce",
+    "time_field": "order_date"
+  },
+  "styling": { "density": { "mode": "default" } }
+}'
+```
+
+1. Groups rows by `order_date` with a weekly date histogram.
+2. Uses a `formula` metric to compute a calculated column. Formula metrics must not include a `filter` field — omitting it is required for time shift to work correctly.
+3. Divides the current week's count by the previous week's count and subtracts 1 to get the percentage change.
+
+::::
+
+:::::
+
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+:::::::

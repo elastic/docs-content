@@ -12,6 +12,10 @@ products:
 
 The following sections describe how to customize a {{kib}} deployment to suit your requirements.
 
+:::{note}
+For production deployments, consider configuring {{kib}} encryption keys according to your operational requirements. ECK automatically generates the required keys, and you can override these generated values by providing your own keys through [Secure settings](/deploy-manage/security/k8s-secure-settings.md#k8s-kibana-secure-settings). For details, check [{{kib}} encryption keys](k8s-kibana-advanced-configuration.md#k8s-kibana-encryption-keys).
+:::
+
 * [Connect to an {{es}} cluster](k8s-kibana-es.md)
 
     * [Connect to an {{es}} cluster managed by ECK](k8s-kibana-es.md#k8s-kibana-eck-managed-es)
@@ -29,7 +33,7 @@ The following sections describe how to customize a {{kib}} deployment to suit yo
     * [Load balancer settings and TLS SANs](/deploy-manage/security/k8s-https-settings.md#k8s-kibana-http-publish)
     * [Provide your own certificate](/deploy-manage/security/k8s-https-settings.md#k8s-kibana-http-custom-tls)
     * [Disable TLS](/deploy-manage/security/k8s-https-settings.md#k8s-disable-tls)
-    * [Install {{kib}} plugins](k8s-kibana-plugins.md)
+    * [Install {{kib}} plugins](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/k8s-kibana-plugins.md)
 
 * [Autoscaling stateless applications](../../autoscaling/autoscaling-in-eck.md#k8s-stateless-autoscaling): Use [Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) for {{kib}} or other stateless applications.
 

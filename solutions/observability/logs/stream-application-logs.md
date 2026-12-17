@@ -81,7 +81,7 @@ This feature is supported for the following {{apm-agent}}s:
 
 ### {{apm-agent}} log sending [observability-correlate-application-logs-apm-agent-log-sending]
 
-Automatically capture and send logs directly to the managed intake service using the {{apm-agent}} without using {{filebeat}} or {{agent}}.
+Automatically capture and send logs directly to managed inputs using the {{apm-agent}} without using {{filebeat}} or {{agent}}.
 
 Log sending is supported in the Java {{apm-agent}}.
 
@@ -100,9 +100,9 @@ Learn more about log correlation in the agent-specific ingestion guides:
 
 ::::{tab-set}
 
-:::{tab-item} OpenTelemetry (EDOT)
+:::{tab-item} OpenTelemetry ({{edot}})
 
-The {{edot}} (EDOT) provides SDKs for multiple programming languages with built-in support for log correlation:
+The {{edot}} provides SDKs for multiple programming languages with built-in support for log correlation:
 
 * [Java](elastic-otel-java://reference/edot-java/index.md)
 * [.NET](elastic-otel-dotnet://reference/edot-dotnet/index.md)
@@ -110,7 +110,7 @@ The {{edot}} (EDOT) provides SDKs for multiple programming languages with built-
 * [PHP](elastic-otel-php://reference/edot-php/index.md)
 * [Python](elastic-otel-python://reference/edot-python/index.md)
 
-For more information about EDOT, refer to [Elastic Distribution of OpenTelemetry (EDOT)](opentelemetry://reference/index.md).
+For more information about {{edot}}, refer to [{{edot}}](opentelemetry://reference/index.md).
 
 :::
 

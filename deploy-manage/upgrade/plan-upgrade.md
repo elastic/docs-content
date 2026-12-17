@@ -85,7 +85,7 @@ While not comprehensive, here’s a list of the components you should check:
 * External services (Kafka, etc.)
 
 :::{tip}
-When you do your inventory, you can [enable audit logging](/deploy-manage/security/logging-configuration/enabling-audit-logs.md) to evaluate resources accessing your deployment.
+When you do your inventory, you can [enable audit logging](/deploy-manage/monitor/stack-audit-logging/enabling-audit-logs.md) to evaluate resources accessing your deployment.
 :::
 
 ## Test in a non-production environment
@@ -116,7 +116,7 @@ During your upgrade tests, pay particular attention to the following aspects:
 :    Does the new version of {{es}} perform the same (or better) than the current one on your specific workload and data?
 
 **Snapshots**
-:    Do all of your snapshot repositories work correctly and pass [repository analysis](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-snapshot-repository-analyze)?
+:    Do all of your snapshot repositories work correctly and pass [repository analysis]({{es-apis}}operation/operation-snapshot-repository-analyze)?
 
 ## Upgrade order
 

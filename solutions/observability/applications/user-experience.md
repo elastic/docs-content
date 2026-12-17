@@ -1,5 +1,7 @@
 ---
 navigation_title: Real user monitoring
+meta_title: Real user experience monitoring for web applications
+description: Monitor real user experience with Elastic RUM. Analyze Core Web Vitals, page load performance, browser and location trends, and JavaScript errors.
 mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/user-experience.html
 applies_to:
@@ -21,7 +23,7 @@ Powered by the APM Real user monitoring (RUM) agent, all it takes is a few lines
 
 ## Why is {{user-experience}} important? [why-user-experience]
 
-Search engines are placing increasing importance on user experience when organically ranking websites. Elastic makes it easy to view your website data in the context of Google Core Web Vitals — metrics that score three key areas of user experience: loading performance, visual stability, and interactivity. These Core Web Vitals are set to become the main performance measurement in Google ranking factors. If you’re a content-based site that wants to appear in the “Top Stories” section of Google search results, you must have good Core Web Vitals.
+Search engines place importance on user experience when organically ranking websites. Elastic makes it easy to view your website data in the context of Google Core Web Vitals, with metrics that score three key areas of user experience: loading performance, visual stability, and interactivity. Core Web Vitals are among Google’s top search ranking factors, so good scores can help your pages rank and qualify for features like the “Top Stories” section of Google search results.
 
 ## How does {{user-experience}} work? [how-user-experience-works]
 
@@ -100,7 +102,7 @@ Cumulative layout shift (CLS)
 :   Visual stability. Is content moving around because of `async` resource loading or dynamic content additions? CLS measures these frustrating unexpected layout shifts. To provide a good user experience, Google recommends a CLS score of less than `.1`.[^6^](#footnote-6)
 
 ::::{tip}
-[Beginning in May 2021](https://webmasters.googleblog.com/2020/11/timing-for-page-experience.md), Google will start using Core Web Vitals as part of their ranking algorithm and will open up the opportunity for websites to rank in the "top stories" position without needing to leverage [AMP](https://amp.dev/).[^7^](#footnote-7)
+[Beginning in May 2021](https://webmasters.googleblog.com/2020/11/timing-for-page-experience.html), Google will start using Core Web Vitals as part of their ranking algorithm and will open up the opportunity for websites to rank in the "top stories" position without needing to leverage [AMP](https://amp.dev/).[^7^](#footnote-7)
 ::::
 
 ### Load/view distribution [user-experience-distribution]
@@ -137,4 +139,4 @@ Have a question? Want to leave feedback? Visit the [{{user-experience}} discussi
 ^4^ $$$footnote-4$$$ Source: [web.dev](https://web.dev/lcp/)<br>
 ^5^ $$$footnote-5$$$ Source: [web.dev](https://web.dev/articles/inp)<br>
 ^6^ $$$footnote-6$$$ Source: [web.dev](https://web.dev/cls/)<br>
-^7^ $$$footnote-7$$$ Source: [webmasters.googleblog.com](https://webmasters.googleblog.com/2020/05/evaluating-page-experience.md)<br>
+^7^ $$$footnote-7$$$ Source: [webmasters.googleblog.com](https://webmasters.googleblog.com/2020/05/evaluating-page-experience.html)<br>

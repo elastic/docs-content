@@ -18,7 +18,7 @@ A pipeline consists of a series of configurable tasks called [processors](elasti
 :alt: Ingest pipeline diagram
 :::
 
-You can create and manage ingest pipelines using {{kib}}'s **Ingest Pipelines** feature or the [ingest APIs](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-ingest). {{es}} stores pipelines in the [cluster state](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cluster-state).
+You can create and manage ingest pipelines using {{kib}}'s **Ingest Pipelines** feature or the [ingest APIs]({{es-apis}}group/endpoint-ingest). {{es}} stores pipelines in the [cluster state]({{es-apis}}operation/operation-cluster-state).
 
 ## Prerequisites [ingest-prerequisites]
 
@@ -42,14 +42,14 @@ From the list view, you can:
 :screenshot:
 :::
 
-To create a pipeline, click **Create pipeline > New pipeline**. For an example tutorial, see [Example: Parse logs](example-parse-logs.md).
+To create a pipeline, click **Create pipeline** → **New pipeline**. For an example tutorial, see [Example: Parse logs](example-parse-logs.md).
 
 ::::{tip}
 The **New pipeline from CSV** option lets you use a CSV to create an ingest pipeline that maps custom data to the [Elastic Common Schema (ECS)](ecs://reference/index.md). Mapping your custom data to ECS makes the data easier to search and lets you reuse visualizations from other datasets. To get started, check [Map custom data to ECS](ecs://reference/ecs-converting.md).
 ::::
 
 
-You can also use the [ingest APIs](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-ingest) to create and manage pipelines. The following [create pipeline API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ingest-put-pipeline) request creates a pipeline containing two [`set`](elasticsearch://reference/enrich-processor/set-processor.md) processors followed by a [`lowercase`](elasticsearch://reference/enrich-processor/lowercase-processor.md) processor. The processors run sequentially in the order specified.
+You can also use the [ingest APIs]({{es-apis}}group/endpoint-ingest) to create and manage pipelines. The following [create pipeline API]({{es-apis}}operation/operation-ingest-put-pipeline) request creates a pipeline containing two [`set`](elasticsearch://reference/enrich-processor/set-processor.md) processors followed by a [`lowercase`](elasticsearch://reference/enrich-processor/lowercase-processor.md) processor. The processors run sequentially in the order specified.
 
 ```console
 PUT _ingest/pipeline/my-pipeline
@@ -82,7 +82,7 @@ PUT _ingest/pipeline/my-pipeline
 
 ## Manage pipeline versions [manage-pipeline-versions]
 
-When you create or update a pipeline, you can specify an optional `version` integer. You can use this version number with the [`if_version`](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ingest-put-pipeline#put-pipeline-api-query-params) parameter to conditionally update the pipeline. When the `if_version` parameter is specified, a successful update increments the pipeline’s version.
+When you create or update a pipeline, you can specify an optional `version` integer. You can use this version number with the [`if_version`]({{es-apis}}operation/operation-ingest-put-pipeline#put-pipeline-api-query-params) parameter to conditionally update the pipeline. When the `if_version` parameter is specified, a successful update increments the pipeline’s version.
 
 ```console
 PUT _ingest/pipeline/my-pipeline-id
@@ -104,7 +104,7 @@ Before using a pipeline in production, we recommend you test it using sample doc
 :screenshot:
 :::
 
-You can also test pipelines using the [simulate pipeline API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ingest-simulate). You can specify a configured pipeline in the request path. For example, the following request tests `my-pipeline`.
+You can also test pipelines using the [simulate pipeline API]({{es-apis}}operation/operation-ingest-simulate). You can specify a configured pipeline in the request path. For example, the following request tests `my-pipeline`.
 
 ```console
 POST _ingest/pipeline/my-pipeline/_simulate
@@ -191,7 +191,7 @@ The API returns transformed documents:
 
 ## Add a pipeline to an indexing request [add-pipeline-to-indexing-request]
 
-Use the `pipeline` query parameter to apply a pipeline to documents in [individual](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-create) or [bulk](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk) indexing requests.
+Use the `pipeline` query parameter to apply a pipeline to documents in [individual]({{es-apis}}operation/operation-create) or [bulk]({{es-apis}}operation/operation-bulk) indexing requests.
 
 ```console
 POST my-data-stream/_doc?pipeline=my-pipeline
@@ -207,7 +207,7 @@ PUT my-data-stream/_bulk?pipeline=my-pipeline
 { "@timestamp": "2099-03-07T11:04:07.000Z", "my-keyword-field": "bar" }
 ```
 
-You can also use the `pipeline` parameter with the [update by query](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-update-by-query) or [reindex](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex) APIs.
+You can also use the `pipeline` parameter with the [update by query]({{es-apis}}operation/operation-update-by-query) or [reindex]({{es-apis}}operation/operation-reindex) APIs.
 
 ```console
 POST my-data-stream/_update_by_query?pipeline=my-pipeline
@@ -251,7 +251,7 @@ output.elasticsearch:
 
 {{agent}} integrations ship with default ingest pipelines that preprocess and enrich data before indexing. [{{fleet}}](/reference/fleet/index.md) applies these pipelines using [index templates](../../data-store/templates.md) that include [pipeline index settings](ingest-pipelines.md#set-default-pipeline). {{es}} matches these templates to your {{fleet}} data streams based on the [stream’s naming scheme](/reference/fleet/data-streams.md#data-streams-naming-scheme).
 
-Each default integration pipeline calls a nonexistent, unversioned `*@custom` ingest pipeline. If unaltered, this pipeline call has no effect on your data. However, you can modify this call to create custom pipelines for integrations that persist across upgrades. Refer to [Tutorial: Transform data with custom ingest pipelines](/reference/fleet/data-streams-pipeline-tutorial.md) to learn more.
+Each default integration pipeline calls a nonexistent, unversioned `*@custom` ingest pipeline. If unaltered, this pipeline call has no effect on your data. However, you can modify this call to create custom pipelines for integrations that persist across upgrades. Refer to [](/reference/fleet/data-streams-pipeline-tutorial.md) to learn more.
 
 {{fleet}} doesn’t provide a default ingest pipeline for the **Custom logs** integration, but you can specify a pipeline for this integration using an [index template](ingest-pipelines.md#pipeline-custom-logs-index-template) or a [custom configuration](ingest-pipelines.md#pipeline-custom-logs-configuration).
 
@@ -272,7 +272,7 @@ $$$pipeline-custom-logs-index-template$$$
 
 2. Create an [index template](../../data-store/templates.md) that includes your pipeline in the [`index.default_pipeline`](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#index-default-pipeline) or [`index.final_pipeline`](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#index-final-pipeline) index setting. Ensure the template is [data stream enabled](../../data-store/data-streams/set-up-data-stream.md#create-index-template). The template’s index pattern should match `logs-<dataset-name>-*`.
 
-    You can create this template using {{kib}}'s [**Index Management**](/manage-data/data-store/index-basics.md#index-management-manage-index-templates) feature or the [create index template API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-put-index-template).
+    You can create this template using {{kib}}'s [**Index Management**](/manage-data/data-store/templates.md) feature or the [create index template API]({{es-apis}}operation/operation-indices-put-index-template).
 
     For example, the following request creates a template matching `logs-my_app-*`. The template uses a component template that contains the `index.default_pipeline` index setting.
 
@@ -298,7 +298,7 @@ $$$pipeline-custom-logs-index-template$$$
     }
     ```
 
-3. When adding or editing your **Custom logs** integration in {{fleet}}, click **Configure integration > Custom log file > Advanced options**.
+3. When adding or editing your **Custom logs** integration in {{fleet}}, click **Configure integration** → **Custom log file** → **Advanced options**.
 4. In **Dataset name**, specify your dataset’s name. {{fleet}} will add new data for the integration to the resulting `logs-<dataset-name>-default` data stream.
 
     For example, if your dataset’s name was `my_app`, {{fleet}} adds new data to the `logs-my_app-default` data stream.
@@ -308,7 +308,7 @@ $$$pipeline-custom-logs-index-template$$$
     :screenshot:
     :::
 
-5. Use the [rollover API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-rollover) to roll over your data stream. This ensures {{es}} applies the index template and its pipeline settings to any new data for the integration.
+5. Use the [rollover API]({{es-apis}}operation/operation-indices-rollover) to roll over your data stream. This ensures {{es}} applies the index template and its pipeline settings to any new data for the integration.
 
     ```console
     POST logs-my_app-default/_rollover/
@@ -330,7 +330,7 @@ $$$pipeline-custom-logs-configuration$$$
     }
     ```
 
-2. When adding or editing your **Custom logs** integration in {{fleet}}, click **Configure integration > Custom log file > Advanced options**.
+2. When adding or editing your **Custom logs** integration in {{fleet}}, click **Configure integration** → **Custom log file** → **Advanced options**.
 3. In **Dataset name**, specify your dataset’s name. {{fleet}} will add new data for the integration to the resulting `logs-<dataset-name>-default` data stream.
 
     For example, if your dataset’s name was `my_app`, {{fleet}} adds new data to the `logs-my_app-default` data stream.
@@ -350,7 +350,7 @@ If you run {{agent}} standalone, you can apply pipelines using an [index templat
 
 ## Pipelines for search indices [pipelines-in-enterprise-search]
 
-When you create Elasticsearch indices for search use cases, for example, using the [web crawler^](https://www.elastic.co/guide/en/enterprise-search/current/crawler.html) or [connectors](elasticsearch://reference/search-connectors/index.md), these indices are automatically set up with specific ingest pipelines. These processors help optimize your content for search. See [*Ingest pipelines in Search*](../../../solutions/search/ingest-for-search.md) for more information.
+When you create Elasticsearch indices for search use cases, for example, using the [web crawler^](https://www.elastic.co/guide/en/enterprise-search/current/crawler.html) or [content crawlers](elasticsearch://reference/search-connectors/index.md), these indices are automatically set up with specific ingest pipelines. These processors help optimize your content for search. See [*Ingest pipelines in Search*](../../../solutions/search/ingest-for-search.md) for more information.
 
 
 ## Access source fields in a processor [access-source-fields]
@@ -604,7 +604,7 @@ POST /_ingest/pipeline/_simulate
       "_index": "index",
       "_id": "id",
       "_source": {
-        "foo.bar": "baz", <6>
+        "foo.bar": "baz" <6>
       }
     }
   ]
@@ -706,7 +706,7 @@ PUT _ingest/pipeline/my-pipeline
 The set processor above tells ES to use the dynamic template named `geo_point` for the field `address` if this field is not defined in the mapping of the index yet. This processor overrides the dynamic template for the field `address` if already defined in the bulk request, but has no effect on other dynamic templates defined in the bulk request.
 
 ::::{warning}
-If you [automatically generate](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-create#create-document-ids-automatically) document IDs, you cannot use `{{{_id}}}` in a processor. {{es}} assigns auto-generated `_id` values after ingest.
+If you [automatically generate]({{es-apis}}operation/operation-create#create-document-ids-automatically) document IDs, you cannot use `{{{_id}}}` in a processor. {{es}} assigns auto-generated `_id` values after ingest.
 ::::
 
 
@@ -1028,8 +1028,17 @@ PUT _ingest/pipeline/one-pipeline-to-rule-them-all
 
 ## Get pipeline usage statistics [get-pipeline-usage-stats]
 
-Use the [node stats](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-nodes-stats) API to get global and per-pipeline ingest statistics. Use these stats to determine which pipelines run most frequently or spend the most time processing.
+Use the [node stats]({{es-apis}}operation/operation-nodes-stats) API to get global and per-pipeline ingest statistics. Use these stats to determine which pipelines run most frequently or spend the most time processing.
 
 ```console
 GET _nodes/stats/ingest?filter_path=nodes.*.ingest
 ```
+
+
+## Limitations [ingest-pipeline-limitations]
+
+Ingest pipelines operate on one document at a time, as the document is indexed. This model has a few consequences:
+
+* A pipeline can transform or drop a document, but it can't split one incoming document into multiple documents. The [`split` processor](elasticsearch://reference/enrich-processor/split-processor.md) splits a field value into an array within the same document. To index each element of an incoming event as its own document, refer to [Split an event into multiple documents](split-events-into-multiple-documents.md).
+* A pipeline can't read from or aggregate across other indexed documents. The exception is the [enrich processor](data-enrichment.md), which looks up data from an enrich index.
+* A pipeline runs only when a document is indexed, and doesn't change documents that are already indexed. To run a pipeline on existing documents, [reindex]({{es-apis}}operation/operation-reindex) them into a new index with the pipeline, or run an [update by query]({{es-apis}}operation/operation-update-by-query) with the pipeline.

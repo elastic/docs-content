@@ -14,11 +14,11 @@ products:
 This page describes how to set up Defend for Containers (D4C) for Kubernetes.
 
 ::::{admonition} Requirements
-* Kubernetes node operating systems must have Linux kernels 5.10.16 or higher.
-* {{stack}} version 9.3 or higher.
-
+* {{stack}} version 9.3 or later.
+* Kubernetes node operating systems must have Linux kernels 5.10.16 or later.
+* The following kernel options must be enabled: BPF-LSM (`CONFIG_BPF_LSM=y`), Security path hooks (`CONFIG_SECURITY_PATH=y`), BTF support (`CONFIG_DEBUG_INFO_BTF=y`).
+* LSM boot parameter `bpf` must be included in the LSM list.
 ::::
-
 
 
 ## Initial setup [_initial_setup]
@@ -41,11 +41,10 @@ First, you’ll need to deploy Elastic’s Defend for Containers integration to 
     #    - BPF # (Since Linux 5.8) allows loading of BPF programs, create most map types, load BTF, iterate programs and maps.
     #    - PERFMON # (Since Linux 5.8) allows attaching of BPF programs used for performance metrics and observability operations.
     #    - SYS_RESOURCE # Allow use of special resources or raising of resource limits. Used by 'Defend for Containers' to modify 'rlimit_memlock'
-    #    - SYS_ADMIN # Required if using Defend for Containers on Azure Kubernetes Service (AKS)
     ```
 
 10. From the directory where you saved the manifest, run the command `kubectl apply -f elastic-agent-managed-kubernetes.yml`.
-11. Wait for the **Confirm agent enrollment** dialogue to show that data has started flowing from your newly-installed agent, then click **Close**.
+11. Wait for the **Confirm agent enrollment** dialogue to show that data has started flowing from your newly installed agent, then click **Close**.
 
 
 ## Get started with threat detection [d4c-get-started-threat]
@@ -56,11 +55,11 @@ To detect threats using this data, you’ll need active [detection rules](/solut
 
 To set up threat detection, install and enable Elastic's prebuilt rules that use data ingested by D4C:
 
-1. Find **Detection rules (SIEM)** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). Click **Add Elastic rules**.
+1. Find **{{siem-rules-ui}}** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). Click **Add Elastic rules**.
 2. Click the **Tags** filter next to the search bar, and search for the `Data Source: Elastic Defend for Containers` tag.
 3. Select all the displayed rules, then click **Install *x* selected rule(s)**.
-4. Return to the **Rules** page. Click the **Tags** filter next to the search bar, and search for the `Data Source: Elastic Defend for Containers` tag.
-5. Select all the rules with the tag, and then click **Bulk actions > Enable**.
+4. Return to the **{{siem-rules-ui}}** page. Click the **Tags** filter next to the search bar, and search for the `Data Source: Elastic Defend for Containers` tag.
+5. Select all the rules with the tag, and then click **Bulk actions** → **Enable**.
 
 
 ## Get started with drift detection and prevention [d4c-get-started-drift]
@@ -75,9 +74,9 @@ The [default D4C policy](d4c-policies.md#d4c-default-policies) provides drift de
 To enable drift prevention, create a new policy:
 
 1. Find **Container Workload Security** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select your integration.
-2. Under **Selectors**, click **Add selector > File Selector**. By default, it selects the operations `createExecutable` and `modifyExecutable`.
+2. Under **Selectors**, click **Add selector** → **File Selector**. By default, it selects the operations `createExecutable` and `modifyExecutable`.
 3. Name the selector, for example: `blockDrift`.
-4. Scroll down to the **Responses** section and click **Add response > File Response**.
+4. Scroll down to the **Responses** section and click **Add response** → **File Response**.
 5. Under **Match selectors**, add the name of your new selector, for example: `blockDrift`.
 6. Select the **Alert** and **Block** actions.
 7. Click **Save integration**.

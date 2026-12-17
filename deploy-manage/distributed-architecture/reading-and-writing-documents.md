@@ -20,7 +20,7 @@ The purpose of this section is to give a high level overview of the {{es}} repli
 
 ## Basic write model [basic-write-model]
 
-Every indexing operation in {{es}} is first resolved to a replication group using [routing](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-create), typically based on the document ID. Once the replication group has been determined, the operation is forwarded internally to the current *primary shard* of the group. This stage of indexing is referred to as the *coordinating stage*.
+Every indexing operation in {{es}} is first resolved to a replication group using [routing]({{es-apis}}operation/operation-create), typically based on the document ID. Once the replication group has been determined, the operation is forwarded internally to the current *primary shard* of the group. This stage of indexing is referred to as the *coordinating stage*.
 
 :::{image} /deploy-manage/images/elasticsearch-reference-data_processing_flow.png
 :alt: An example of a basic write model.
@@ -51,7 +51,7 @@ $$$demoted-primary$$$
 While forwarding an operation to the replicas, the primary will use the replicas to validate that it is still the active primary. If the primary has been isolated due to a network partition (or a long GC) it may continue to process incoming indexing operations before realizing that it has been demoted. Operations that come from a stale primary will be rejected by the replicas. When the primary receives a response from the replica rejecting its request because it is no longer the primary then it will reach out to the master and will learn that it has been replaced. The operation is then routed to the new primary.
 
 ::::{admonition} What happens if there are no replicas?
-This is a valid scenario that can happen due to index configuration or simply because all the replicas have failed. In that case the primary is processing operations without any external validation, which may seem problematic. On the other hand, the primary cannot fail other shards on its own but request the master to do so on its behalf. This means that the master knows that the primary is the only single good copy. We are therefore guaranteed that the master will not promote any other (out-of-date) shard copy to be a new primary and that any operation indexed into the primary will not be lost. Of course, since at that point we are running with only single copy of the data, physical hardware issues can cause data loss. See [Active shards](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-create) for some mitigation options.
+This is a valid scenario that can happen due to index configuration or simply because all the replicas have failed. In that case the primary is processing operations without any external validation, which may seem problematic. On the other hand, the primary cannot fail other shards on its own but request the master to do so on its behalf. This means that the master knows that the primary is the only single good copy. We are therefore guaranteed that the master will not promote any other (out-of-date) shard copy to be a new primary and that any operation indexed into the primary will not be lost. Of course, since at that point we are running with only single copy of the data, physical hardware issues can cause data loss. See [Active shards]({{es-apis}}operation/operation-create) for some mitigation options.
 
 ::::
 
@@ -59,7 +59,13 @@ This is a valid scenario that can happen due to index configuration or simply be
 
 Reads in {{es}} can be very lightweight lookups by ID or a heavy search request with complex aggregations that take non-trivial CPU power. One of the beauties of the primary-backup model is that it keeps all shard copies identical (with the exception of in-flight operations). As such, a single in-sync copy is sufficient to serve read requests.
 
-When a read request is received by a node, that node is responsible for forwarding it to the nodes that hold the relevant shards, collating the responses, and responding to the client. We call that node the *coordinating node* for that request. The basic flow is as follows:
+When a read request is received by a node, that node is responsible for forwarding it to the nodes that hold the relevant shards, collating the responses, and responding to the client. We call that node the [coordinating node](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#coordinating-node) for that request.
+
+:::{image} /deploy-manage/images/elasticsearch-reference-data_processing_flow-read.png
+:alt: An example of a basic read model.
+:::
+
+The basic flow is as follows:
 
 1. Resolve the read requests to the relevant shards. Note that since most searches will be sent to one or more indices, they typically need to read from multiple shards, each representing a different subset of the data.
 2. Select an active copy of each relevant shard, from the shard replication group. This can be either the primary or a replica. By default, {{es}} uses [adaptive replica selection](elasticsearch://reference/elasticsearch/rest-apis/search-shard-routing.md#search-adaptive-replica) to select the shard copies.
@@ -72,9 +78,9 @@ When a shard fails to respond to a read request, the coordinating node sends the
 
 To ensure fast responses, the following APIs will respond with partial results if one or more shards fail:
 
-* [Search](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search)
-* [Multi Search](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-msearch)
-* [Multi Get](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-mget)
+* [Search]({{es-apis}}operation/operation-search)
+* [Multi Search]({{es-apis}}operation/operation-msearch)
+* [Multi Get]({{es-apis}}operation/operation-mget)
 
 Responses containing partial results still provide a `200 OK` HTTP status code. Shard failures are indicated by the `timed_out` and `_shards` fields of the response header.
 

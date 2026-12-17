@@ -38,7 +38,7 @@ Readers of troubleshooting content are typically blocked or frustrated and want 
 
 ## Structure of a troubleshooting page
 
-To help users quickly identify and resolve problems, troubleshooting pages use a consistent structure. A predictable format helps users confirm they're in the right place and move directly to the solution they need.
+To help users quickly identify and resolve problems, troubleshooting pages use a consistent structure. A predictable format helps users confirm they've found the correct page and move directly to the solution they need.
 
 ### Required elements
 
@@ -51,15 +51,19 @@ The following elements are required in troubleshooting pages:
    - `description`: A brief summary of the page fit for search results and tooltips.
    - `product`: The relevant Elastic product(s) the page relates to.
 3. A clear **title:** A brief description of the problem, written from the user's perspective.
-   - For example: "EDOT Collector doesn't propagate client metadata", "No application-level telemetry visible in {{kib}}", or "Logs are missing after upgrading {{agent}}".
-4. A **Symptoms** section: Describe what users can observe when the problem occurs.
+   - For example: "{{agent}} doesn't propagate client metadata", "No application-level telemetry visible in {{kib}}", or "Logs are missing after upgrading {{agent}}".
+4. An **introduction:** Briefly summarize the problem the page helps resolve, so users can quickly confirm they're in the right place.
+   - Focus on the problem, not the solution.
+   - Where it helps, include a benefit statement: what's in it for the user, such as getting back to a working state.
+   - Keep it concise. Don't repeat the details that belong in the **Symptoms** section.
+5. A **Symptoms** section: Describe what users can observe when the problem occurs.
    - Focus only on user-visible behavior.
    - Do not explain causes.
    - Use bullet points.
    - Include error messages, log output, or UI behavior when helpful:
      - If the problem manifests as a specific error message, include the exact error text (or common variations) in the symptoms. Error messages are often how users identify and search for troubleshooting content.
      - If the problem manifests as undesirable behavior without a specific error, clearly describe the observable symptoms (for example, "No data appears in {{kib}}" or "Service status shows as unhealthy").
-5. A **Resolution** section: Provide clear, actionable steps to resolve the issue. Each step should move the reader closer to a working system or help rule out possible causes or assumptions.
+6. A **Resolution** section: Provide clear, actionable steps to resolve the issue. Each step should move the reader closer to a working system or help rule out possible causes or assumptions.
    - Use numbered steps.
    - Be prescriptive and opinionated.
    - Include minimal configuration examples when relevant.
@@ -111,5 +115,5 @@ All new troubleshooting pages must be created using [the template](https://githu
 Here are some examples of well-structured troubleshooting pages in the Elastic documentation:
 
 - [No logs, metrics, or traces visible in {{kib}}](/troubleshoot/ingest/opentelemetry/no-data-in-kibana.md): Addresses a specific data visibility issue with clear symptoms and resolution steps.
-- [EDOT Collector doesn't propagate client metadata](/troubleshoot/ingest/opentelemetry/edot-collector/metadata.md): Focuses on a specific configuration problem with symptoms and actionable resolution steps.
+- [{{agent}} doesn't propagate client metadata](/troubleshoot/ingest/opentelemetry/edot-collector/metadata.md): Focuses on a specific configuration problem with symptoms and actionable resolution steps.
 - [Troubleshoot common errors in {{es}}](/troubleshoot/elasticsearch/errors.md): An example of an error reference wayfinding page that organizes multiple error-based troubleshooting topics.

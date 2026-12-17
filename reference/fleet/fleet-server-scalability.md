@@ -66,6 +66,14 @@ stack: ga
 
 The following advanced settings are available to fine tune your {{fleet-server}} deployment.
 
+::::{note}
+You can't configure agent offline detection through these settings. An agent is marked offline after it stops checking in with {{fleet-server}} for 5 minutes. This threshold is fixed and can't be changed.
+::::
+
+::::{tip}
+To fine tune the SSL/TLS settings of the {{fleet-server}} HTTPS endpoint, such as the allowed TLS versions (`server.ssl.supported_protocols`) and cipher suites (`server.ssl.cipher_suites`), refer to [Configure advanced SSL/TLS settings for {{fleet-server}}](/reference/fleet/secure-connections.md#fleet-server-advanced-ssl-settings).
+::::
+
 `cache`
 :   `num_counters`
 :   Size of the hash table. Best practice is to have this set to 10 times the max connections.
@@ -75,10 +83,10 @@ The following advanced settings are available to fine tune your {{fleet-server}}
 
 `server.timeouts`
 :   `checkin_timestamp`
-:   How often {{fleet-server}} updates the "last activity" field for each agent. Defaults to `30s`. In a large-scale deployment, increasing this setting may improve performance. If this setting is higher than `2m`, most agents will be shown as "offline" in the Fleet UI. For a typical setup, it’s recommended that you set this value to less than `2m`.
+:   How often {{fleet-server}} updates the **Last activity** field for each agent. Defaults to `30s`. In a large-scale deployment, increasing this setting might improve performance. To avoid agents appearing offline in {{fleet}}, keep this value well below 5 minutes.
 
 `checkin_long_poll`
-:   How long {{fleet-server}} allows a long poll request from an agent before timing out. Defaults to `5m`. In a large-scale deployment, increasing this setting may improve performance.
+:   How long {{fleet-server}} allows a long poll request from an agent before timing out. Defaults to `5m`. In a large-scale deployment, increasing this setting might improve performance. This setting controls the connection lifecycle between {{fleet-server}} and agents. It doesn't affect how quickly an agent is marked offline in {{fleet}}.
 
 `server.limits`
 :   `policy_throttle`
@@ -89,7 +97,7 @@ The following advanced settings are available to fine tune your {{fleet-server}}
 :   How quickly {{fleet-server}} dispatches pending actions to the agents.
 
 `action_limit.burst`
-:   Burst of actions that may be dispatched before falling back to the rate limit defined by `interval`.
+:   Burst of actions that might be dispatched before falling back to the rate limit defined by `interval`.
 
 `checkin_limit.max`
 :   Maximum number of agents that can call the checkin API concurrently.
@@ -101,7 +109,15 @@ The following advanced settings are available to fine tune your {{fleet-server}}
 :   Burst of check-ins allowed before falling back to the rate defined by `interval`.
 
 `checkin_limit.max_body_byte_size`
-:   Maximum size in bytes of the checkin API request body.
+:   Maximum size in bytes of the checkin API request body. Defaults to `1048576` bytes (1 MiB). Deployments running many Synthetics monitors might need to increase this value to avoid check-in failures that cause agents to appear offline or unhealthy in {{fleet}} despite monitors executing successfully. For example:
+
+    ```yaml
+    server:
+      limits:
+        max_body_byte_size: 104857600
+        checkin_limit:
+          max_body_byte_size: 104857600
+    ```
 
 `artifact_limit.max`
 :   Maximum number of agents that can call the artifact API concurrently. It allows the user to avoid overloading the {{fleet-server}} from artifact API calls.
@@ -195,21 +211,21 @@ deployment:
   ess: ga
 ```
 
-The following tables provide the minimum resource requirements and scaling guidelines based on the number of agents required by your deployment. It should be noted that these compute resource can be spread across multiple availability zones (for example, a 32GB RAM requirement can be satisfied with 16GB of RAM in 2 different zones).
+The following tables provide the minimum resource requirements and scaling guidelines based on the number of agents required by your deployment. The memory values in the table are totals that you can spread across availability zones (for example, you can meet a 32 GiB memory requirement with 16 GiB in each of two zones).
 
 
 ### Resource requirements by number of agents [resource-requirements-by-number-agents]
 
-| Number of agents | {{fleet-server}} memory | {{fleet-server}} vCPU | {{es}} hot tier |
-| --- | --- | --- | --- |
-| 2,000 | 2GB | up to 8 vCPU | 32GB  RAM  &#124; 8 vCPU |
-| 5,000 | 4GB | up to 8 vCPU | 32GB  RAM  &#124; 8 vCPU |
-| 10,000 | 8GB | up to 8 vCPU | 128GB RAM  &#124; 32 vCPU |
-| 15,000 | 8GB | up to 8 vCPU | 256GB RAM  &#124; 64 vCPU |
-| 25,000 | 8GB | up to 8 vCPU | 256GB RAM  &#124; 64 vCPU |
-| 50,000 | 8GB | up to 8 vCPU | 384GB RAM  &#124; 96 vCPU |
-| 75,000 | 8GB | up to 8 vCPU | 384GB RAM  &#124; 96 vCPU |
-| 100,000 | 16GB | 16 vCPU | 512GB RAM  &#124; 128 vCPU |
+| Number of agents | {{fleet-server}} memory | {{fleet-server}} vCPU | {{es}} hot tier | {{kib}} memory |
+| --- | --- | --- | --- | --- |
+| 2,000 | 2 GiB | 8 vCPU | 16 GiB RAM &#124; 8 vCPU | 4 GiB |
+| 5,000 | 2 GiB | 8 vCPU | 16 GiB RAM &#124; 8 vCPU | 4 GiB |
+| 10,000 | 4 GiB | 8 vCPU | 32 GiB RAM &#124; 16 vCPU | 4 GiB |
+| 15,000 | 8 GiB | 8 vCPU | 32 GiB RAM &#124; 16 vCPU | 4 GiB |
+| 25,000 | 8 GiB | 8 vCPU | 32 GiB RAM &#124; 16 vCPU | 4 GiB |
+| 50,000 | 16 GiB | 16 vCPU | 256 GiB RAM &#124; 96 vCPU | 16 GiB |
+| 75,000 | 16 GiB | 16 vCPU | 256 GiB RAM &#124; 96 vCPU | 16 GiB |
+| 100,000 | 32 GiB | 24 vCPU | 512 GiB RAM &#124; 128 vCPU | 32 GiB |
 
 A series of scale performance tests are regularly executed in order to verify the above requirements and the ability for {{fleet}} to manage the advertised scale of {{agent}}s. These tests go through a set of acceptance criteria. The criteria mimics a typical platform operator workflow. The test cases are performing agent installations, version upgrades, policy modifications, and adding/removing integrations, tags, and policies. Acceptance criteria is passed when the {{agent}}s reach a `Healthy` state after any of these operations.
 

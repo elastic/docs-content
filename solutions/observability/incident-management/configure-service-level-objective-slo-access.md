@@ -1,5 +1,8 @@
 ---
 navigation_title: Configure SLO access
+applies_to:
+  stack: ga
+  serverless: ga
 mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/slo-privileges.html
 products:
@@ -33,8 +36,14 @@ You can enable access to SLOs in two different ways:
 
 To create a role:
 
-1. Open the **Roles** management page by finding it in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
-2. On the **Roles** page, click **Create role**.
+1. Open the **Roles** (**Custom Roles** on Serverless) management page by finding it in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. On that page, click **Create role**.
+
+::::{warning}
+{{kib}} [spaces](/deploy-manage/manage-spaces.md) control which SLOs users can see. The **SLO** app only shows SLOs that belong to the active space. Spaces do not, however, restrict access to underlying {{es}} indices.
+
+The following roles grant index privileges to `.slo-observability.*`. This allows users with these roles to read SLO data across all spaces using Discover or the {{es}} API. Only grant these index privileges to users who are authorized to read SLO data across all spaces.
+::::
 
 
 ## Create an SLO Editor role [slo-all-access]
@@ -50,16 +59,17 @@ Set the following privileges for the SLO Editor role:
     :screenshot:
     :::
 
-4. In the **Kibana** section, click **Add Kibana privilege**.
-5. From the **Spaces** dropdown, either select any specific spaces you want the role to apply to, or select **All Spaces**.
-6. Set **Observability → SLOs** to `All`.
+4. In the **Kibana** section, click **Assign to space**.
+5. In the **Select spaces** field, either select any specific spaces you want the role to apply to, or select **All Spaces**.
+6. Set **Observability** → **SLOs** to `All`.
 
     :::{image} /solutions/images/observability-slo-kibana-priv-all.png
     :alt: SLO Kibana all privileges
     :screenshot:
     :::
 
-7. Click **Create Role** at the bottom of the page and assign the role to the relevant users.
+7. Click **Assign role**.
+8. Click **Create Role** at the bottom of the page and assign the role to the relevant users.
 
 
 ## Create an SLO Viewer role [slo-read-access]
@@ -73,13 +83,14 @@ Set the following privileges for the SLO Read role:
     :screenshot:
     :::
 
-2. In the **Kibana** section, click **Add Kibana privilege**.
-3. From the **Spaces** dropdown, either select any specific spaces you want the role to apply to, or select **All Spaces**.
-4. Set **Observability → SLOs** to `Read`.
+2. In the **Kibana** section, click **Assign to space**.
+3. In the **Select spaces** field, either select any specific spaces you want the role to apply to, or select **All Spaces**.
+4. Set **Observability** → **SLOs** to `Read`.
 
     :::{image} /solutions/images/observability-slo-kibana-priv-read.png
     :alt: SLO Kibana read privileges
     :screenshot:
     :::
 
-5. Click **Create Role** at the bottom of the page and assign the role to the relevant users.
+5. Click **Assign role**.
+6. Click **Create Role** at the bottom of the page and assign the role to the relevant users.

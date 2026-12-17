@@ -33,7 +33,7 @@ To secure the communication between APM Agents and either {{apm-server-or-mis}} 
 4. [Set the API key in your APM agents](#apm-agent-api-key)
 
 ::::{note}
-If you're using [{{edot}} (EDOT) SDKs](opentelemetry://reference/edot-sdks/index.md), refer to [Create {{apm-agent}} key for EDOT SDKs](/solutions/observability/apm/opentelemetry/create-apm-agent-key-for-edot-sdks.md) for EDOT-specific guidance on creating and using API keys.
+If you're using [{{edot}} SDKs](opentelemetry://reference/edot-sdks/index.md), refer to [Create {{apm-agent}} key for EDOT SDKs](/solutions/observability/apm/opentelemetry/create-apm-agent-key-for-edot-sdks.md) for {{edot}}-specific guidance on creating and using API keys.
 ::::
 
 ## Enable API keys [apm-enable-api-key]
@@ -76,7 +76,7 @@ Instead of using a superuser account to create API keys, you can create a role w
 
 The user creating an {{apm-agent}} API key must have at least the `manage_own_api_key` cluster privilege and the APM application-level privileges that it wishes to grant. In addition, when creating an API key from the Applications UI, you’ll need the appropriate {{kib}} Space and Feature privileges.
 
-The example below uses the {{kib}} [role management API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-roles) to create a role named `apm_agent_key_role`.
+The example below uses the {{kib}} [role management API]({{kib-apis}}group/endpoint-roles) to create a role named `apm_agent_key_role`.
 
 ```js
 POST /_security/role/apm_agent_key_role
@@ -143,7 +143,7 @@ stack: ga
 serverless: unavailable
 ```
 
-It is also possible to create API keys using the {{es}} [create API key API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-create-api-key).
+It is also possible to create API keys using the {{es}} [create API key API]({{es-apis}}operation/operation-security-create-api-key).
 
 This example creates an API key named `java-002`:
 
@@ -187,7 +187,7 @@ The `credential` string, which is what agents use to communicate with APM Server
 echo -n GnrUT3QB7yZbSNxKET6d:RhHKisTmQ1aPCHC_TPwOvw | base64
 ```
 
-You can verify your API key has been base64-encoded correctly with the [Authenticate API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-authenticate):
+You can verify your API key has been base64-encoded correctly with the [Authenticate API]({{es-apis}}operation/operation-security-authenticate):
 
 ```sh
 curl -H "Authorization: ApiKey R0gzRWIzUUI3eVpiU054S3pYSy06bXQyQWl4TlZUeEcyUjd4cUZDS0NlUQ==" localhost:9200/_security/_authenticate
@@ -227,18 +227,4 @@ If the API key has been encoded correctly, you’ll see a response similar to th
       "type":"_es_api_key"
    }
 }
-```
-
-You can then use the APM Server CLI to verify that the API key has the requested privileges:
-
-```sh
-apm-server apikey verify --credentials R25yVVQzUUI3eVpiU054S0VUNmQ6UmhIS2lzVG1RMWFQQ0hDX1RQd092dw==
-```
-
-If the API key has the requested privileges, the response will look similar to this:
-
-```console-result
-Authorized for privilege "config_agent:read"...:  Yes
-Authorized for privilege "event:write"...:        Yes
-Authorized for privilege "sourcemap:write"...:    Yes
 ```

@@ -4,9 +4,108 @@ max_toc_depth: 2
 features:
   primary-nav: true
 
+# API Explorer (staging only). This block is consumed by docs-builder when the
+# assembler-api-explorer feature flag is enabled (staging today). Production and
+# other environments ignore these declarations until the rollout completes.
+api:
+  # CloudFront remote specs - mirror https://d29hkgsdo66d1n.cloudfront.net/index.json.
+  # No local spec files: each key fetches remotely on serve/build. Paths: /api/<key>/
+  # The Kibana docset declares kibana and kibana-serverless, and the Cloud docset (elastic/cloud) declares cloud,
+  # cloud-enterprise and cloud-billing. Declaring a key in two docsets fails the assembled build.
+  elasticsearch:
+    - spec: elasticsearch.json
+      product: elasticsearch
+      repository: elastic/elasticsearch-specification
+  elasticsearch-serverless:
+    - spec: elasticsearch-serverless.json
+      product: serverless-elasticsearch
+      repository: elastic/elasticsearch-specification
+  cloud-connect:
+    - spec: cloud-connect.yml
+      product: ess
+      repository: elastic/cloud-connected-api
+  cloud-serverless:
+    - spec: elastic-cloud-serverless.yml
+      product: cloud-serverless
+      repository: elastic/serverless-api-specification
+  cloud-monitoring:
+    - spec: autoops.yaml
+      product: ess
+      repository: elastic/autoops-services
+  logstash:
+    - spec: logstash.yaml
+      product: logstash
+      repository: elastic/logstash
+
+cta:
+  monitor-kubernetes:
+    button:
+      label: Get started free
+      url: https://cloud.elastic.co/serverless-registration?onboarding_token=monitor-kubernetes
+    benefits:
+      - "14-day free trial"
+      - "All features included"
+      - "No setup required"
+  monitor-aws:
+    button:
+      label: Get started free
+      url: https://cloud.elastic.co/serverless-registration?onboarding_token=monitor-aws
+    benefits:
+      - "14-day free trial"
+      - "All features included"
+      - "No setup required"
+  azure-mp:
+    button:
+      label: Get started on Azure
+      url: https://portal.azure.com?sourceCampaignName=elasticweb-docs&sourceCampaignId=elasticweb-docs#view/Azure_Marketplace_Elastic/CreateBlade/offerId/elastic.ec-azure-pp
+    benefits:
+      - "Simplified billing and MACC burndown"
+      - "Manage resources from the Azure portal"
+      - "Built-in logs and metrics forwarding"
+  observability:
+    button:
+      label: Get started free
+      url: https://cloud.elastic.co/serverless-registration?onboarding_token=observability
+    benefits:
+      - "14-day free trial"
+      - "All features included"
+      - "No setup required"
+  security:
+    button:
+      label: Get started free
+      url: https://cloud.elastic.co/serverless-registration?onboarding_token=security
+    benefits:
+      - "14-day free trial"
+      - "All features included"
+      - "No setup required"
+  search:
+    button:
+      label: Get started free
+      url: https://cloud.elastic.co/serverless-registration?onboarding_token=search
+    benefits:
+      - "14-day free trial"
+      - "All features included"
+      - "No setup required"
+  vector:
+    button:
+      label: Get started free
+      url: https://cloud.elastic.co/serverless-registration?onboarding_token=vector
+    benefits:
+      - "14-day free trial"
+      - "All features included"
+      - "No setup required"
+
 exclude:
   - 'README.md'
-  - 'raw-migrated-files/**'
+  - 'AGENTS.md'
+  - 'AI.md'
+  - '.agents/**'
+  - 'CLAUDE.md'
+  - 'GEMINI.md'
+  - 'changelog/**'
+  - 'releases/**'
+  # The Kibana API children: pages moved to the Kibana docset (elastic/kibana#308379); keep the old paths out of the build.
+  - 'api/kibana/**'
 
 cross_links:
   - apm-agent-android
@@ -22,7 +121,9 @@ cross_links:
   - apm-aws-lambda
   - apm-k8s-attacher
   - apm-server
+  - autoops-insights
   - beats
+  - cli
   - cloud
   - cloud-on-k8s
   - curator
@@ -48,6 +149,8 @@ cross_links:
   - elastic-otel-node
   - elastic-otel-php
   - elastic-otel-python
+  - elastic-otel-react-native
+  - elastic-otel-rum-js
   - elasticsearch
   - elasticsearch-hadoop
   - elasticsearch-java
@@ -70,10 +173,11 @@ cross_links:
 toc:
   - file: index.md
   - toc: get-started
+  - toc: products
+  - toc: deploy-manage
   - toc: solutions
   - toc: manage-data
   - toc: explore-analyze
-  - toc: deploy-manage
   - toc: cloud-account
   - toc: troubleshoot
   - toc: release-notes
@@ -83,7 +187,6 @@ toc:
   - file: archive.md
   - file: versions.md
   - hidden: 404.md
-  - hidden: _search.md
 
 subs:
   subscriptions:   "https://www.elastic.co/subscriptions"
@@ -91,13 +194,15 @@ subs:
   ech:   "Elastic Cloud Hosted"
   ece:   "Elastic Cloud Enterprise"
   eck:   "Elastic Cloud on Kubernetes"
-  edot:  "Elastic Distribution of OpenTelemetry"
+  edot:  "Elastic OpenTelemetry"
+  edot-cf: "Elastic Cloud Forwarder"
   motlp: "Elastic Cloud Managed OTLP Endpoint"
   serverless-full:   "Elastic Cloud Serverless"
   serverless-short:   "Serverless"
   es-serverless:   "Elasticsearch Serverless"
   obs-serverless:   "Elastic Observability Serverless"
   sec-serverless:   "Elastic Security Serverless"
+  vectordb:   "Vector Database"
   apm-app:   "APM app"
   uptime-app:   "Uptime app"
   synthetics-app:   "Synthetics app"
@@ -109,6 +214,7 @@ subs:
   stack-manage-app:   "Stack Management"
   stack-monitor-app:   "Stack Monitoring"
   rules-ui:   "Rules"
+  siem-rules-ui: "Detection rules (SIEM)"
   connectors-ui:   "Connectors"
   connectors-feature:   "Actions and Connectors"
   stack-rules-feature:   "Stack Rules"
@@ -120,6 +226,10 @@ subs:
   ls-pipelines-app:   "Logstash Pipelines"
   maint-windows-app:   "Maintenance Windows"
   maint-windows-cap:   "Maintenance windows"
+  alerting-v2-system:   "Kibana Universal Alerting"
+  alerting-v2-system-short:   "Universal Alerting"
+  alerting-v1-system:   "Kibana Classic Alerting"
+  alerting-v1-system-short:   "Classic Alerting"
   custom-roles-app:   "Custom Roles"
   data-source:   "data view"
   data-sources:   "data views"
@@ -138,9 +248,12 @@ subs:
   fleet-server:   "Fleet Server"
   integrations-server:   "Integrations Server"
   integrations:   "Integrations"
+  managed-integration:   "Elastic Managed integration"
+  managed-integrations:   "Elastic Managed integrations"
   package-registry:   "Elastic Package Registry"
   artifact-registry:   "Elastic Artifact Registry"
   aws:   "AWS"
+  gcp:   "GCP"
   stack:   "Elastic Stack"
   es:   "Elasticsearch"
   kib:   "Kibana"
@@ -216,6 +329,7 @@ subs:
   anomaly-detect:   "anomaly detection"
   anomaly-detect-cap:   "Anomaly detection"
   anomaly-job:   "anomaly detection job"
+  anomaly-job-cap:   "Anomaly detection job"
   anomaly-jobs:   "anomaly detection jobs"
   anomaly-jobs-cap:   "Anomaly detection jobs"
   dataframe:   "data frame"
@@ -225,9 +339,9 @@ subs:
   watcher-transforms-cap:   "Payload transforms"
   dfanalytics-cap:   "Data frame analytics"
   dfanalytics:   "data frame analytics"
-  dfanalytics-job:   "data frame analytics analytics job"
-  dfanalytics-jobs:   "data frame analytics analytics jobs"
-  dfanalytics-jobs-cap:   "Data frame analytics analytics jobs"
+  dfanalytics-job:   "data frame analytics job"
+  dfanalytics-jobs:   "data frame analytics jobs"
+  dfanalytics-jobs-cap:   "Data frame analytics jobs"
   ctransform:   "continuous transform"
   ctransform-cap:   "Continuous transform"
   ctransforms:   "continuous transforms"
@@ -273,7 +387,7 @@ subs:
   heroku: "Elasticsearch Add-on for Heroku"
   obs-ai-assistant: "Elastic AI Assistant for Observability and Search"
   apm-server: "APM Server"
-  apm-server-or-mis: "APM Server or the managed intake service"
+  apm-server-or-mis: "APM Server or managed inputs"
   apis: https://www.elastic.co/docs/api/
   es-apis: https://www.elastic.co/docs/api/doc/elasticsearch/
   es-serverless-apis: https://www.elastic.co/docs/api/doc/elasticsearch-serverless/
@@ -287,10 +401,70 @@ subs:
   intake-apis: https://www.elastic.co/docs/api/doc/observability-serverless/
   models-app: "Trained Models"
   agent-builder: "Elastic Agent Builder"
-  kube-stack-version: 0.12.4
-  helm-version: 3.19.5
-  ece-docker-images-8: 8.19.11
-  ece-docker-images-9: 9.3.0
+  context-engine: "Context Engine"
+  # Elastic nightshift. Lowercase "nightshift" is required. Use this substitution instead of typing the name.
+  nightshift: "Elastic nightshift"
+  # AlertZero
+  alertzero: "AlertZero"
+  az-watch: "Watch"
+  az-watches: "Watches"
+  az-worker: "Worker"
+  az-workers: "Workers"
+  # Common nouns, lowercase mid-sentence to match the UI. If they become proper nouns, change
+  # proposed action, investigation, and escalation together, and update the UI to match.
+  az-proposed-action: "proposed action"
+  az-proposed-actions: "proposed actions"
+  az-proposed-action-cap: "Proposed action"
+  az-proposed-actions-cap: "Proposed actions"
+  az-investigation: "investigation"
+  az-investigations: "investigations"
+  az-investigation-cap: "Investigation"
+  az-investigations-cap: "Investigations"
+  az-escalation: "escalation"
+  az-escalations: "escalations"
+  az-escalation-cap: "Escalation"
+  az-escalations-cap: "Escalations"
+  az-autonomy: "autonomy"
+  az-autonomy-cap: "Autonomy"
+  az-manual: "Manual"
+  az-assisted: "Assisted"
+  az-supervised: "Supervised"
+  az-triage-watch: "Triage Watch"
+  az-detection-watch: "Detection Watch"
+  az-hunt-watch: "Hunt Watch"
+  az-forensics-watch: "Forensics Watch"
+  az-alert-triage: "Alert Triage"
+  az-attack-discovery: "Attack Discovery"
+  az-continuous-threat-hunt: "Continuous Threat Hunt"
+  az-rule-tuning: "Rule Tuning"
+  az-rule-coverage: "Rule Coverage"
+  az-endpoint-analysis: "Endpoint Analysis"
+  az-hunt-finding: "hunt finding"
+  az-hunt-findings: "hunt findings"
+  az-hunt-finding-cap: "Hunt finding"
+  az-hunt-findings-cap: "Hunt findings"
+  az-threat-report: "threat report"
+  az-threat-reports: "threat reports"
+  az-threat-report-cap: "Threat report"
+  az-threat-reports-cap: "Threat reports"
+  az-threat-intel-supply: "threat intel supply"
+  az-threat-intel-supply-cap: "Threat intel supply"
+  az-efficient-models: "Efficient models"
+  az-balanced-models: "Balanced models"
+  az-frontier-models: "Frontier models"
+  az-cyber-domain-models: "Cyber domain models"
+  openai-daybreak: "OpenAI Daybreak"
+  daybreak: "Daybreak"
+  kube-stack-version: 0.16.0
+  helm-version: 4.3.0
+  ece-docker-images-8: 8.19.24
+  ece-docker-images-9: 9.5.6
   search-platform: "Search AI Platform"
-
-
+  fedramp-mod: "FedRAMP Moderate"
+  fedramp-high: "FedRAMP High"
+  tsds: "time series data stream"
+  tsdses: "time series data streams"
+  tsds-cap: "Time series data stream"
+  tsds-init: "TSDS"
+release_notes:
+  - product: cloud-serverless

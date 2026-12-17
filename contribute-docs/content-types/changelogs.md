@@ -1,4 +1,5 @@
 ---
+navigation_title: "Changelogs"
 description: "Guidelines for writing effective release notes content in changelog YAML files for Elastic products."
 ---
 
@@ -15,7 +16,7 @@ Use this page to:
 - Write clear, user-focused content.
 - Evaluate existing changelogs against the standards outlined here.
 
-Whether you're create a changelog to summarize your pull request or reviewing someone else's work, these guidelines help ensure consistency, completeness, and quality across the Elastic documentation.
+Whether you're creating a changelog to summarize your pull request or reviewing someone else's work, these guidelines help ensure consistency, completeness, and quality across the Elastic documentation.
 
 ## What are changelogs
 
@@ -36,7 +37,7 @@ Each changelog file describes a single change and includes metadata such as the 
 
 :::{important}
 The creation of release notes from changelogs and all the layout and formatting of that content is handled automatically by Elastic Docs.
-For technical details, refer to [Create and bundle changelogs](https://elastic.github.io/docs-builder/contribute/changelog/).
+For technical details, including the commands that create these files, refer to [Create changelogs](https://elastic.github.io/docs-builder/data/release-notes/create/).
 
 Focus on creating clear, accurate content in the changelogs rather than worrying about how it will appear in the final documentation.
 :::
@@ -50,9 +51,14 @@ Focus on creating clear, accurate content in the changelogs rather than worrying
 
 Every changelog must include the following elements:
 
-1. **Products**: The Elastic products affected by the change. Where possible, include a target release version or date and the lifecycle (for example, preview, beta, or GA).
+1. **Products**: The Elastic products affected by the change. Where possible, include the lifecycle (for example, preview, beta, GA, or experimental).
 1. **Type**: The type of change. For guidance, go to [Choose the changelog type](#changelog-types).
 1. **Title**: A short, user-facing summary. In general, limit it to 80 characters. For examples, go to [Write effective titles](#changelog-titles).
+
+How the changelog associates with a release determines one more required field:
+
+- If the changelog relates to a pull request that ships in a product release, include it in `prs` and omit `products[].versions`. The origin branch and the release PR list determine which releases the changelog pertains to. These changelogs are typically created with the `changelog add` command.
+- If the changelog does not relate to a pull request that ships in a product release (e.g. it's a known issue, security advisory, or a late feature announcement), include `products[].versions` as the list of concrete version numbers or release dates (for example, `[9.3.0, 9.4.0]`) that it applies to. These changelogs are typically created with the `changelog note` command.
 
 ### Optional elements
 
@@ -60,7 +66,7 @@ Consider including the following elements when they add value:
 
 - **Description**: Additional information about the change (maximum 600 characters). For guidance, go to [Write effective descriptions](#changelog-descriptions).
 - **Areas**: The components, features, or product areas affected by the change (for example, "{{esql}}" or "{{ml-app}}").
-- **Issues** and **prs**: The numbers or URLs for the related issues and pull requests.
+- **Issues**: The numbers or URLs for related issues.
 - **Feature-id**: If you want to be able to track changelogs associated with a specific feature flag or filter them out of the documentation, add a unique identifier.
 
 The following elements apply to specific types of changes:
@@ -120,8 +126,9 @@ Feature
 
 Known issue
 :   Use `known-issue` for problems that are not fixed in the release but are actively being worked on.
-:   Include information about all affected versions and contexts.
+:   Include information about all affected contexts.
 :   Optionally include `impact` and `action` fields (with workaround steps).
+:   This type of changelog typically does not relate to a pull request that ships in a product release, so `products[].versions` lists affected versions and `prs` is typically empty.
 :   Examples include defects or limitations that might impact implementation.
 
 Other
@@ -132,13 +139,30 @@ Regression
 :   Use `regression` for unintended changes where functionality no longer works or behaves incorrectly.
 :   Unlike breaking changes, they are typically accidental and addressed in a future bug fix.
 :   Unlike known issues, they affect existing behavior and are therefore a higher severity.
-:   Include information about all affected versions and contexts.
+:   Include information about all affected contexts.
+:   This type of changelog typically does not relate to a pull request that ships in a product release, so `products[].versions` lists affected versions and `prs` is typically empty.
 :   Examples include queries that worked in a previous release now failing, UI features disappearing due to refactoring, or a significant performance degradation after an update.
 
 Security
 :   Use `security` for security advisories about vulnerabilities.
 :   Follow security team guidelines for disclosure of sensitive information.
+:   This type of changelog typically does not relate to a pull request that ships in a product release, so `products[].versions` lists affected versions and `prs` is typically empty.
 :   Examples include security patches and vulnerability disclosures.
+
+### Technical terms and inline code [changelog-technical-terms]
+
+In general, follow the [Emphasis guidelines](/contribute-docs/style-guide/formatting.md#emphasis) for all documentation.
+
+Use inline code (backticks) for anything code-like so titles and descriptions stay scannable and consistent:
+
+- Field names, settings keys, and parameters (for example, `` `index.refresh_interval` ``).
+- API paths or methods when they are the clearest label (for example, `` `POST /_search` ``).
+- Class, type, or notable code identifiers when they are the main subject (for example, `` `SearchHit` ``).
+- {{esql}} commands, functions, and operators in running text or titles when needed (for example, `` `STATS` ``, `` `MV_EXPAND` ``, `` `LIMIT` ``).
+
+:::{important}
+Titles that contain backticks, colons, `#`, or brackets must be valid YAML scalars: quote the whole `title` value in the changelog file (double-quoted string; escape internal `"` as `\"`). See [Create changelogs](https://elastic.github.io/docs-builder/data/release-notes/create/) if you use automation.
+:::
 
 ### Write effective titles [changelog-titles]
 
@@ -146,26 +170,37 @@ The changelog title should be a clear, concise, and user-focused summary.
 
 Follow these best practices:
 
-- **Use present tense**: "Adds support for..." not "Added support for...".
-- **Focus on user impact**: What can users do now, or what problem is solved?
+- **Start with a strong verb and use present tense and imperative mood**: Use "Fix", "Add", "Improve", "Remove", "Enable", "Update", and similar—not passive openings.
+- **Focus on user impact**: What users can do now, or what problem is solved.
 - **Be specific**: Avoid vague titles like "Bug fixes and performance improvements".
-- **Keep it short**: Use a maximum of 80 characters.
-- **Avoid jargon and acronyms**: Use plain language that all users can understand.
-- **Start with action verbs**: "Fixes...", "Adds...", "Improves...", "Removes...".
+- **Keep it short**: Use a maximum of 80 characters. If the full story does not fit, keep the title under the limit and use the `description` field for more details.
+- **Use American English** in titles (for example, *serialize* not *serialise*).
+- **Avoid jargon and acronyms** where plain language works; use the same product names as the rest of Elastic documentation. For formatting code-like terms in titles, see [Technical terms and inline code](#changelog-technical-terms).
 
 #### Good title examples
 
-- "Adds support for custom authentication providers"
-- "Fixes memory leak in long-running queries"
-- "Improves query performance for date range filters"
-- "Removes deprecated `_all` field from search API"
+- Add support for custom authentication providers
+- Fix memory leak in long-running queries
+- Improve query performance for date range filters
+- Remove deprecated `_all` field from search API
 
 #### Poor title examples
 
-- "Bug fixes" (too vague)
-- "Refactored internal query processing" (focuses on implementation, not user impact)
-- "Fixed bug #12345" (uses internal reference, doesn't explain impact)
-- "Performance improvements" (too vague)
+- Bug fixes (too vague)
+- Refactored internal query processing (focuses on implementation, not user impact)
+- Fixed bug #12345 (uses internal reference, doesn't explain impact)
+- Performance improvements (too vague)
+- feat: Add sorting (development-style prefix; omit in changelogs)
+- Fix: [Team] Widget broken (bracketed tracker labels; write a user-facing title instead)
+
+#### Title cleanup checklist [title-cleanup-checklist]
+
+Before you merge or publish, check titles for:
+
+- **Stripped development labels**: Remove prefixes such as `feat:`, `fix:`, `Fix:`, `auto-implement:`, and trailing tracker fragments like `Bugfix -`.
+- **No bracket-only team tags**: Replace `[Security Solution]`, `[Query Rules]`, and similar with plain, user-facing wording.
+- **Strong verbs**: Prefer *Improve validation for...* over *Better validation for...* when both fit in 80 characters.
+- **No buried lede**: If the title is vague, fold in concrete detail from the description (or rewrite both) so release notes stand alone.
 
 ### Write effective descriptions [changelog-descriptions]
 
@@ -182,21 +217,23 @@ Include a description when:
 Follow these best practices:
 
 - **Keep it concise**: Use a maximum of 600 characters.
-- **Focus on user value**: Explain what users can do or what problems are solved.
+- **Use third-person present**: Titles stay base-form imperative (*Fix*, *Add*); descriptions do not (*Fixes*, *Adds*, *Enables*, *Improves*, *Updates*, or *Removes* depending on type).
+- **Focus on user value**: Explain what users can do or what problems are solved. Avoid filler such as "This enhancement allows you to..."
 - **Provide context**: Help users understand when or why they would use this.
 - **Include relevant details**: Describe configuration changes, API changes, or behavioral differences.
 - **Use code blocks**: Consider the layout of your configuration examples and code snippets.
 
 #### Good description examples
 
-- This enhancement allows you to configure custom authentication providers through the security settings. Previously, only built-in providers were supported.
-- Fixes an issue where queries with date range filters could cause excessive memory usage in clusters with many shards. The fix optimizes memory allocation for date range queries.
+- Adds support for custom authentication providers through the security settings. Previously, only built-in providers were supported.
+- Fixes excessive memory usage for queries with date range filters in clusters with many shards by optimizing memory allocation.
 
 #### Poor description examples
 
 - "Internal refactoring": Doesn't explain user impact.
 - "See PR #12345 for details": Doesn't provide information, only a reference.
 - Repeating the title verbatim, which adds no value.
+- "Fixed Fleet package policy bulk creation": Past tense; use *Fixes*.
 
 ### Write about user impact and actions
 
@@ -227,7 +264,7 @@ Follow these best practices:
 
 - For a breaking change: "Update all queries that use `_all` to use specific field names instead. For example, replace `_all:search_term` with `message:search_term OR title:search_term`".
 - For a deprecation: "Migrate to the new `new_api` endpoint before version 10.0. Update your code to use `POST /api/v2/endpoint` instead of `POST /api/v1/old_endpoint`. View the migration guide for detailed examples."
-- For a known issue: "As a workaround, restart the service after applying the configuration change. This issue will be fixed in the next release".
+- For a known issue: "As a workaround, restart the service after applying the configuration change. This issue will be fixed in the next release."
 
 ## Common anti-patterns
 
@@ -237,10 +274,11 @@ Avoid these common mistakes:
 - **Using internal references**: Avoid "Fixed bug #12345" or "See PR #67890"--summarize the change so that users can decide whether to follow the links.
 - **Being too vague**: "Bug fixes and performance improvements" doesn't help users understand what changed.
 - **Including unnecessary technical details**: Skip internal architecture changes unless they affect users.
+- **Shipping PR-style titles unchanged**: Omit `feat:`/`fix:` prefixes, auto-implement labels, and bracketed team tags—rewrite for users (see [Title cleanup checklist](#title-cleanup-checklist)).
+- **Mixing title and description verb forms**: Don't open a description with *Fix* or *Fixed*. Titles use *Fix*; descriptions use *Fixes*.
 
 ## Examples
 
 Here are some examples of release notes that are generated from changelog files:
 
-- [{{es}} release notes](elasticsearch://release-notes/index.md), generated from [changelog files in the Elasticsearch repo](https://github.com/elastic/elasticsearch/tree/main/docs/changelog)
-- [{{agent}} release notes](elastic-agent://release-notes/index.md), generated from [changelog files in the Elastic Agent repo](https://github.com/elastic/elastic-agent/tree/main/changelog)
+- [Elastic Distribution of OpenTelemetry Java release notes](elastic-otel-java://release-notes/index.md), generated from [changelog bundles in the elastic-otel-java repo](https://github.com/elastic/elastic-otel-java/tree/main/docs/releases)

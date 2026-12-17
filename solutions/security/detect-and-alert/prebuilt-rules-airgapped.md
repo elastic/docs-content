@@ -18,7 +18,7 @@ description: Learn how to install and update Elastic prebuilt detection rules in
 * [Manually transfer prebuilt rules](#import-export-airgapped): Export rules from an internet-connected {{elastic-sec}} instance and import them into your air-gapped environment. This is a simpler approach for one-time transfers or when container infrastructure isn't available.
 
 ::::{note}
-A set of prebundled detection rules that you can install without a {{package-registry}} are included when [`xpack.fleet.isAirGapped`](kibana://reference/configuration-reference/fleet-settings.md#general-fleet-settings-kb) is set to `true`. However, to receive rule updates beyond whats bundled with your {{kib}} version, use one of the methods described on this page.
+A set of prebundled detection rules that you can install without a {{package-registry}} are included when [`xpack.fleet.isAirGapped`](kibana://reference/configuration-reference/fleet-settings.md#general-fleet-settings-kb) is set to `true`. However, to receive rule updates beyond what's bundled with your {{kib}} version, use one of the methods described on this page.
 ::::
 
 :::{admonition} Air-gapped deployment setup
@@ -43,12 +43,14 @@ The examples in this section use Docker commands. You can adapt them for other c
 
 The {{package-registry}} is available as a Docker image with different tags. Choose the appropriate image based on your update strategy.
 
-::::{important}
+:::{important}
 When choosing an {{package-registry}} image for production air-gapped environments, we recommend using one of the following options:
 
 * **Versioned images**: Use images that match your {{stack}} version (for example, `docker.elastic.co/package-registry/distribution:9.3.0`), as described in the [{{fleet}} documentation](/reference/fleet/air-gapped.md#air-gapped-diy-epr). This is the safest option for environments where you cannot immediately upgrade your {{stack}} when new versions are released.
 * **Production images**: Use an image like `docker.elastic.co/package-registry/distribution:production` _only_ if you keep your air-gapped {{stack}} up-to-date. If you want to rely on the `production` image for the most recent {{fleet}} packages and prebuilt detection rules, upgrade your {{stack}} as soon as new versions are released. This minimizes the risk of encountering breaking changes between the {{package-registry}} and your {{stack}} version.
-::::
+:::
+
+{applies_to}`stack: ga 9.6+` If your environment requires FIPS 140-3 validated cryptography, append `-fips` to either image tag, for example `docker.elastic.co/package-registry/distribution:{{version.stack}}-fips`. For details, refer to [FIPS 140-3 images](/reference/fleet/air-gapped.md#air-gapped-diy-epr-fips).
 ::::
 
 ::::{step} Pull and transfer the image
@@ -114,7 +116,7 @@ xpack.fleet.isAirGapped: true
 
 After your self-hosted {{package-registry}} is running and {{kib}} is configured to use it, you can install prebuilt rules:
 
-1. In your air-gapped {{elastic-sec}} instance, find **Detection rules (SIEM)** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then go to the Rules table.
+1. In your air-gapped {{elastic-sec}} instance, find **{{siem-rules-ui}}** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then go to the Rules table.
 
 2. Click **Add Elastic rules**. The available prebuilt rules from your self-hosted registry are displayed.
 
@@ -157,7 +159,7 @@ Elastic releases prebuilt rule updates biweekly. To receive the latest updates i
 
 After updating your registry, install the rule updates in your air-gapped {{elastic-sec}} instance:
 
-1. Find **Detection rules (SIEM)** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then go to the Rules table.
+1. Find **{{siem-rules-ui}}** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then go to the Rules table.
 
 2. If updates are available, the **Rule Updates** tab appears. Click it to view available updates.
 
@@ -196,7 +198,7 @@ For more details on exporting and importing rules, refer to [Export and import r
 
 2. Export the prebuilt rules:
 
-    1. Find **Detection rules (SIEM)** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then go to the Rules table.
+    1. Find **{{siem-rules-ui}}** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then go to the Rules table.
     2. Select the rules you want to export, or click **Select all** to select all rules.
     3. Click **Bulk actions** > **Export**.
 
@@ -206,7 +208,7 @@ For more details on exporting and importing rules, refer to [Export and import r
 ::::{step} Import rules into your air-gapped instance
 :anchor: import-rules-airgapped
 
-1. In your air-gapped {{elastic-sec}} instance, find **Detection rules (SIEM)** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then go to the Rules table.
+1. In your air-gapped {{elastic-sec}} instance, find **{{siem-rules-ui}}** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then go to the Rules table.
 
 2. Click **Import rules** above the Rules table.
 

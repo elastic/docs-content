@@ -28,6 +28,10 @@ After you configure an authentication method in {{es}}, you can configure an aut
 * [HTTP authentication](#http-authentication)
 * [Embedded content authentication](#embedded-content-authentication)
 
+:::{tip}
+On {{ech}} and {{serverless-full}}, single sign-on (SSO) between your {{ecloud}} account and {{kib}} is enabled by default. You can also configure SSO at the [organization level](/deploy-manage/users-roles/cloud-organization/configure-saml-authentication.md) or the deployment level, as described on this page. For details, refer to [](/deploy-manage/users-roles/cloud-organization.md).
+:::
+
 ## Multiple authentication providers [multiple-authentication-providers]
 
 Enable multiple authentication mechanisms at the same time by specifying a prioritized list of the authentication *providers* (typically of various types) in the configuration. Providers are consulted in ascending order. Make sure each configured provider has a unique name (e.g. `basic1` or `saml1` in the configuration example) and `order` setting. In the event that two or more providers have the same name or `order`, {{kib}} will fail to start.
@@ -74,7 +78,7 @@ xpack.security.authc.providers:
 :screenshot:
 :::
 
-For more information, refer to [authentication security settings](kibana://reference/configuration-reference/security-settings.md#authentication-security-settings).
+You can also configure some settings per provider, such as [session timeout](/deploy-manage/security/kibana-session-management.md). For more information, refer to [authentication security settings](kibana://reference/configuration-reference/security-settings.md#authentication-security-settings).
 
 ::::{tip}
 If you have multiple authentication providers configured, you can use the `auth_provider_hint` URL query parameter to create a deep link to any provider and bypass the Login Selector UI. Using the [`kibana.yml`](/deploy-manage/stack-settings.md) above as an example, you can add `?auth_provider_hint=basic1` to the login page URL, which will take you directly to the basic login page.
@@ -94,7 +98,7 @@ You can configure only one Basic provider per {{kib}} instance.
 
 Token authentication is a [subscription feature](https://www.elastic.co/subscriptions). This allows users to log in using the same {{kib}} provided login form as basic authentication, and is based on the [Native](native.md) or [LDAP](ldap.md) security realm that is provided by {{es}}. The token authentication provider is built on {{es}} token APIs.
 
-Prior to configuring {{kib}}, ensure that token support is enabled in {{es}}. See the [{{es}} token API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-get-token) documentation for more information.
+Prior to configuring {{kib}}, ensure that token support is enabled in {{es}}. See the [{{es}} token API]({{es-apis}}operation/operation-security-get-token) documentation for more information.
 
 ::::{note}
 You can configure only one token provider per {{kib}} instance.
@@ -108,7 +112,7 @@ xpack.security.authc.providers:
     order: 0
 ```
 
-Switching to the token authentication provider from the basic one will make {{kib}} to reject requests from applications like `curl` that usually use `Authorization` request header with the `Basic` scheme for authentication. If you still want to support such applications, you’ll have to either switch to using `Bearer` scheme with the tokens [created by {{es}} token API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-get-token), or add the `Basic` scheme to the list of supported schemes for the [HTTP authentication](#http-authentication).
+Switching to the token authentication provider from the basic one will make {{kib}} to reject requests from applications like `curl` that usually use `Authorization` request header with the `Basic` scheme for authentication. If you still want to support such applications, you’ll have to either switch to using `Bearer` scheme with the tokens [created by {{es}} token API]({{es-apis}}operation/operation-security-get-token), or add the `Basic` scheme to the list of supported schemes for the [HTTP authentication](#http-authentication).
 
 
 ## Public key infrastructure (PKI) authentication [pki-authentication]
@@ -126,7 +130,7 @@ If you need to use PKI authentication with the Login Selector, consider configur
 ::::
 
 
-PKI authentication is a [subscription feature](https://www.elastic.co/subscriptions). This allows users to log into {{kib}} using X.509 client certificates that must be presented while connecting to {{kib}}. The certificates must first be accepted for authentication on the {{kib}} TLS layer, and then they are further validated by an {{es}} PKI realm. The PKI authentication provider relies on the {{es}} [Delegate PKI authentication API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-delegate-pki) to exchange X.509 client certificates to access tokens. All subsequent requests to {{es}} APIs on behalf of users will be authenticated using these access tokens.
+PKI authentication is a [subscription feature](https://www.elastic.co/subscriptions). This allows users to log into {{kib}} using X.509 client certificates that must be presented while connecting to {{kib}}. The certificates must first be accepted for authentication on the {{kib}} TLS layer, and then they are further validated by an {{es}} PKI realm. The PKI authentication provider relies on the {{es}} [Delegate PKI authentication API]({{es-apis}}operation/operation-security-delegate-pki) to exchange X.509 client certificates to access tokens. All subsequent requests to {{es}} APIs on behalf of users will be authenticated using these access tokens.
 
 Prior to configuring {{kib}}, ensure that the PKI realm is enabled in {{es}} and configured to permit delegation. See [Configuring a PKI realm](/deploy-manage/users-roles/cluster-or-deployment-auth/pki.md) for more information.
 
@@ -145,7 +149,11 @@ xpack.security.authc.providers:
     order: 0
 ```
 
-If you're using {{ece}} or {{ech}}, then you must [upload this file as a custom bundle](/deploy-manage/deploy/elastic-cloud/upload-custom-plugins-bundles.md) before it can be referenced. If you're using {{eck}}, then install the file as a [custom configuration file](/deploy-manage/deploy/cloud-on-k8s/custom-configuration-files-plugins.md#use-a-volume-and-volume-mount-together-with-a-configmap-or-secret). If you're using a self-managed cluster, then the file must be present on each node.
+If you're using {{ech}} or {{ece}}, upload the file before referencing it in the configuration. For {{ech}}, upload it [as a custom bundle](/deploy-manage/plugins-and-custom-configuration-files/elastic-cloud/upload-custom-plugins-bundles.md). For {{ece}}, follow the equivalent [ECE procedure](/deploy-manage/plugins-and-custom-configuration-files/cloud-enterprise/add-custom-bundles-plugins.md). 
+
+If you're using {{eck}}, then install the file as a [custom configuration file](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/custom-configuration-files-plugins.md#use-a-volume-and-volume-mount-together-with-a-configmap-or-secret).
+
+If you're using a self-managed cluster, then the file must be present on each node.
 
 ::::{note}
 Trusted CAs can also be specified in a PKCS #12 keystore bundled with your {{kib}} server certificate/key using `server.ssl.keystore.path` or in a separate trust store using `server.ssl.truststore.path`.
@@ -408,6 +416,7 @@ xpack.security.authc.http.schemes: [apikey, bearer, basic, something-custom]
 
 With this configuration, you can send requests to {{kib}} with the `Authorization` header using `ApiKey`, `Bearer`, `Basic` or `Something-Custom` HTTP schemes (case insensitive). Under the hood, {{kib}} relays this header to {{es}}, then {{es}} authenticates the request using the credentials in the header.
 
+{applies_to}`{stack: ga 9.6+, serverless: unavailable}` User-managed service accounts provide another option for programmatic access to {{kib}} APIs. Their service tokens use the `Bearer` scheme, but they can't be used to log in to the {{kib}} UI. To create a token and authenticate a request, refer to [Authenticate to the {{kib}} API with a service account](authenticate-kibana-api-with-service-account.md).
 
 ### Embedded content authentication [embedded-content-authentication]
 

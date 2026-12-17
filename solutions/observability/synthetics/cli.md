@@ -62,7 +62,7 @@ You will not need to use most command line flags. However, there are some you ma
     Throttling can also be disabled in the configuration file using [`monitor.throttling`](/solutions/observability/synthetics/configure-projects.md#synthetics-configuration-monitor). The value defined via the CLI will take precedence.
 
 ::::{note}
-Network throttling for browser based monitors is disabled. See this [documention](https://github.com/elastic/synthetics/blob/main/docs/throttling.md) for more details.
+Network throttling for browser based monitors is disabled. See this [documentation](https://github.com/elastic/synthetics/blob/main/docs/throttling.md) for more details.
 
 ::::
 
@@ -129,7 +129,7 @@ If the journey contains external NPM packages other than the `@elastic/synthetic
 `--auth <string>`
 :   API key used for [authentication](/deploy-manage/api-keys/elasticsearch-api-keys.md). You can also set the API key via the `SYNTHETICS_API_KEY` environment variable.
 
-    If you are pushing to a [{{private-location}}](/solutions/observability/synthetics/create-monitors-ui.md), you must use an API key generated in 8.4 or higher.
+    If you are pushing to a [{{private-location}}](/solutions/observability/synthetics/create-monitors-ui.md), you must use an API key generated in 8.4 or later.
 
     On {{stack}}, you must be logged into {{kib}} as a user with the privileges described in [Writer role](/solutions/observability/synthetics/writer-role.md) to create an API key.
 
@@ -332,7 +332,7 @@ npx @elastic/synthetics totp <secret> --issuer <issuer> --label <label>
 :   The encoded secret key used to generate the TOTP.
 
 `--issuer <string>`
-:   Name of the provider or service that is assocaited with the account.
+:   Name of the provider or service that is associated with the account.
 
 `--label <string>`
 :   Identifier for the account. Defaults to `SyntheticsTOTP`

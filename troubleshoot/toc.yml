@@ -33,6 +33,7 @@ toc:
           - file: elasticsearch/increase-cluster-shard-limit.md
           - file: elasticsearch/corruption-troubleshooting.md
           - file: elasticsearch/troubleshoot-ingest-pipelines.md
+          - file: elasticsearch/fix-date-timestamps.md
 
       - file: elasticsearch/capacity.md
         children:  
@@ -52,9 +53,17 @@ toc:
               - file: elasticsearch/diagnosing-invalid-repositories.md
           - file: elasticsearch/repeated-snapshot-failures.md
       - file: elasticsearch/troubleshooting-searches.md
-      - file: elasticsearch/start-ilm.md
-      - file: elasticsearch/index-lifecycle-management-errors.md
+        children:
+          - file: elasticsearch/troubleshooting-search-relevance.md
+      - file: elasticsearch/data-lifecycle.md
+        children:
+          - file: elasticsearch/start-ilm.md
+          - file: elasticsearch/index-lifecycle-management-errors.md
+          - file: elasticsearch/data-stream-frozen-transition.md
+          - file: elasticsearch/metrics-policy-not-managed-by-ilm.md
       - file: elasticsearch/file-based-recovery.md
+      - file: elasticsearch/troubleshooting-upgrades.md
+      - file: elasticsearch/troubleshooting-upgrade-assistant.md
       - file: elasticsearch/security.md
         children:
           - file: elasticsearch/security/security-trb-settings.md
@@ -84,6 +93,13 @@ toc:
           - file: elasticsearch/discovery-troubleshooting.md
           - file: elasticsearch/monitoring-troubleshooting.md
           - file: elasticsearch/transform-troubleshooting.md
+          - file: elasticsearch/machine-learning-cps.md
+            children:
+              - file: elasticsearch/machine-learning/cps-datafeed-project-scope.md
+              - file: elasticsearch/machine-learning/cps-datafeed-linked-project-unavailable.md
+              - file: elasticsearch/machine-learning/cps-datafeed-scope-change.md
+              - file: elasticsearch/machine-learning/cps-datafeed-credentials.md
+              - file: elasticsearch/machine-learning/cps-datafeed-field-mappings.md
           - file: elasticsearch/watcher-troubleshooting.md
           - file: elasticsearch/elasticsearch-hadoop/elasticsearch-for-apache-hadoop.md
   - file: kibana.md
@@ -98,6 +114,8 @@ toc:
       - file: kibana/task-manager.md
       - file: kibana/maps.md
       - file: kibana/graph.md
+      - file: kibana/discover-dashboards-no-data-screen.md
+      - file: kibana/discover-empty-fields.md
       - file: kibana/migration-failures.md
       - file: kibana/capturing-diagnostics.md
   - file: observability.md
@@ -127,19 +145,21 @@ toc:
           - file: observability/apm-agent-ruby/apm-ruby-agent.md
           - file: observability/apm-agent-rum-js/apm-real-user-monitoring-javascript-agent.md
       - file: observability/amazon-data-firehose.md
+      - file: observability/troubleshoot-opentelemetry-profiling.md
       - file: observability/troubleshoot-your-universal-profiling-agent-deployment.md
         children:
           - file: observability/troubleshoot-your-universal-profiling-agent-deployment/troubleshoot-universal-profiling-backend.md
       - file: observability/troubleshooting-infrastructure-monitoring.md
         children:
           - file: observability/troubleshooting-infrastructure-monitoring/understanding-no-results-found-message.md
+          - file: observability/troubleshooting-infrastructure-monitoring/kubernetes-pods-docker-containers-empty-otel.md
       - file: observability/troubleshoot-service-level-objectives-slos.md
+      - file: observability/search-capacity.md
   - file: security.md
     children:
       - file: security/detection-rules.md
       - file: security/elastic-defend.md
       - file: security/indicators-of-compromise.md
-      - file: security/agentless-integrations.md
   - file: ingest.md
     children:
       # - file: ingest/enterprise-search/crawls.md
@@ -153,6 +173,7 @@ toc:
               - file: ingest/opentelemetry/edot-collector/enable-debug-logging.md
               - file: ingest/opentelemetry/edot-collector/collector-not-starting.md
               - file: ingest/opentelemetry/edot-collector/misconfigured-sampling-collector.md
+              - file: ingest/opentelemetry/edot-collector/misconfigured-elasticapm-connector.md
               - file: ingest/opentelemetry/edot-collector/trace-export-errors.md
               - file: ingest/opentelemetry/edot-collector/c2c-resourceexhausted.md
           - file: ingest/opentelemetry/edot-sdks/index.md
@@ -166,6 +187,7 @@ toc:
               - file: ingest/opentelemetry/edot-sdks/nodejs/index.md
               - file: ingest/opentelemetry/edot-sdks/php/index.md
               - file: ingest/opentelemetry/edot-sdks/python/index.md
+              - file: ingest/opentelemetry/edot-sdks/react-native/index.md
               - file: ingest/opentelemetry/edot-sdks/enable-debug-logging.md
               - file: ingest/opentelemetry/edot-sdks/missing-app-telemetry.md
               - file: ingest/opentelemetry/edot-sdks/proxy.md
@@ -190,11 +212,12 @@ toc:
           - file: ingest/fleet/common-problems.md
           - file: ingest/fleet/frequently-asked-questions.md
       - file: ingest/beats-loggingplugin/elastic-logging-plugin-for-docker.md
-      - file: ingest/elastic-serverless-forwarder.md      
+      - file: ingest/elastic-serverless-forwarder.md
   - file: deployments/elastic-cloud.md
     children:
       - file: deployments/serverless.md
       - file: deployments/elastic-cloud/sso.md
+      - file: deployments/elastic-cloud/cloud-console-access-denied.md
       - file: monitoring/unavailable-nodes.md
       - file: monitoring/unavailable-shards.md
       - file: monitoring/performance.md
@@ -203,11 +226,13 @@ toc:
           - file: monitoring/high-availability.md
           - file: monitoring/cluster-response-time.md
       - file: monitoring/node-moves-outages.md
+      - file: monitoring/not-enough-capacity.md
       - file: monitoring/deployment-health-warnings.md
       - file: monitoring/node-bootlooping.md
   - file: deployments/cloud-enterprise/cloud-enterprise.md
     children:
       - file: deployments/cloud-enterprise/common-issues.md
+      - file: deployments/cloud-enterprise/troubleshoot-ipv6-aws-integration.md
       - file: deployments/cloud-enterprise/use-emergency-roles-token.md
       - file: deployments/cloud-enterprise/remove-cloud-enterprise.md
       - file: deployments/cloud-enterprise/troubleshooting-container-engines.md

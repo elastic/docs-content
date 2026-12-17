@@ -2,12 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-faq-billing.html
 applies_to:
-  deployment:
-    self:
-    ece:
-    eck:
-    ess: all
-  serverless: all
+  stack: ga
+  serverless: ga
 products:
   - id: cloud-hosted
 ---
@@ -23,6 +19,7 @@ This frequently-asked-questions list answers some of your more common questions 
 * [How do I view previous invoices, statements, and billing history?](#faq-history)
 * [How can I change who receives invoices, statements, and billing notifications?](#faq-notify)
 * [What are the available payment methods on {{ecloud}}?](#faq-payment)
+* [Why can't I use my card for monthly recurring payments?](#faq-recurring-payment-rejected)
 * [Who can I contact for more information?](#faq-contact)
 * [Why is my credit card charged?](#faq-charge)
 * [When is my credit card charged?](#faq-when)
@@ -74,6 +71,13 @@ $$$faq-notify$$$How can I change who receives invoices, statements, and billing 
 $$$faq-payment$$$What are the available payment methods on {{ecloud}}?
 :   For month-to-month payments only credit cards are accepted. We also allow payments by bank transfer for annual subscriptions.
 
+$$$faq-recurring-payment-rejected$$$Why can't I use my card for monthly recurring payments?
+:   Some cards cannot be used for recurring monthly payments. If you see an error when saving your card, you can:
+
+    * Subscribe through [AWS Marketplace](/deploy-manage/deploy/elastic-cloud/aws-marketplace.md), [Google Cloud Marketplace](/deploy-manage/deploy/elastic-cloud/google-cloud-platform-marketplace.md), or [Azure Marketplace](/deploy-manage/deploy/elastic-cloud/azure-native-isv-service.md).
+    * [Contact Elastic](https://www.elastic.co/cloud/contact) about an annual prepaid contract.
+    * Use another card that supports recurring monthly payments.
+
 $$$faq-contact$$$Who can I contact for more information?
 :   If you have any further questions about your credit card statement, billing, or invoices, send an email to `ar@elastic.co` or open a [Support case](../../../troubleshoot/index.md) using the *Billing issue* category.
 
@@ -102,14 +106,17 @@ $$$billing-cc-additional-payment$$$Does Cloud Connect require additional payment
 :   :::{include} /deploy-manage/_snippets/cc-license-and-payment.md
 
 $$$faq-included$$$What is included in my paid {{ech}} deployment?
-:   All subscription tiers for {{ech}} include the following free allowance:
+:   All subscription tiers for {{ech}} include the following:
 
-    * Free 1GB RAM {{kib}} instance
-    * Free 1GB RAM Machine Learning node
-    * Free 1GB RAM APM / Integrations Server instance
+    * Free 1 GB RAM {{kib}} instance. 
+      :::{note}
+      Deployments created in May 2026 or later include 2 GB RAM {{kib}} instances to support growing built-in functionality. You are charged in full for 2 GB of RAM. Instances in existing deployments are not automatically resized.
+      :::
+    * Free 1 GB RAM Machine Learning node
+    * Free 1 GB RAM APM / Integrations Server instance
     * A free allowance for [data transfer and snapshot storage costs](#faq-dts)
 
-    Note that if you go above the free tier of Kibana/ML/APM (for example, a 2GB {{kib}} instance), you will be charged in full for the size of that instance.
+    Note that if you go above the free allowance of Kibana/ML/APM (for example, a 2 GB {{kib}} instance), you will be charged in full for the size of that instance.
 
 
 $$$faq-dts$$$What are the data transfer and storage charges and how can I control them?
@@ -127,7 +134,7 @@ $$$faq-taxes$$$What taxes will be applied on my invoice?
 The following section applies to annual contracts that are billed on the prepaid consumption billing model.
 
 $$$faq-channels$$$What purchasing channels can be used for prepaid consumption credits?
-:   The prepaid consumption billing model is currently only available for Elastic Direct customers - customers who are purchasing directly from Elastic. This offering may expand to marketplace customers in the future.
+:   You can purchase prepaid consumption credits directly from Elastic or through a cloud marketplace. You can also purchase through a reseller on a marketplace. For more information, refer to [](/deploy-manage/deploy/elastic-cloud/subscribe-from-marketplace.md).
 
 $$$faq-migration$$$Can I migrate my monthly account to the prepaid consumption model?
 :   Yes, if you have a monthly {{ecloud}} account, you can [contact us](https://www.elastic.co/cloud/contact) to migrate to prepaid consumption.
@@ -152,7 +159,7 @@ $$$faq-usage$$$Where can I follow the remaining balance and usage?
 :   The current usage and remaining balance can be found in the [Usage](monitor-analyze-usage.md) page. You will also receive monthly usage statements that are published in the [Billing history](view-billing-history.md) page.
 
 $$$faq-notification$$$How will I know that I am running out of credits?
-:   Your account billing contacts and the members of your organization will receive email notifications when your credit balance falls below 33%, 25%, and 16% of credits remaining.
+:   Your account billing contacts and the members of your organization will receive email notifications when your credit balance reaches one of these remaining-credit thresholds: 33%, 25%, 16%, or 0%.
 
 $$$faq-on-demand$$$How can I pay for on-demand usage?
 :   We only support PO (invoicing) for on-demand usage, for prepaid consumption customers. The issued invoices include tax.

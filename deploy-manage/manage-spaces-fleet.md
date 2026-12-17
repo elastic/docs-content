@@ -9,7 +9,11 @@ applies_to:
 
 # Using Spaces with {{fleet}} [spaces-fleet]
 
-Fleet supports a **space-aware** data model. You can use [Kibana spaces](/deploy-manage/manage-spaces.md) to manage Agent policies and integrations per space. Combined with granular [user roles](/reference/fleet/fleet-roles-privileges.md), this feature enables true role-based access control for {{agent}} management.
+Fleet supports a **space-aware** data model. You can use [Kibana spaces](/deploy-manage/manage-spaces.md) to manage Agent policies and integrations per space. Combined with granular [user roles](/reference/fleet/fleet-roles-privileges.md), this feature enables true role-based access control for {{agent}} management. 
+
+:::{note}
+This feature requires an [Enterprise subscription](https://www.elastic.co/subscriptions).
+:::
 
 For **new deployments** on {{stack}} 9.1.0 or later, space awareness is enabled by default.
 For **upgraded deployments** from earlier versions, you must explicitly [enable space awareness](#spaces-fleet-enable).
@@ -22,7 +26,9 @@ To use space awareness with {{fleet}}:
 
 ## Enable space awareness in Fleet [spaces-fleet-enable]
 
-You must enable space awareness for deployments upgraded to 9.1.0 or later. Space awareness requires a one-time migration that copies your existing {{fleet}} data into a new, space-aware model. Previous data is preserved in snapshots in case you need to roll back.
+You must enable space awareness for deployments upgraded to 9.1.0 or later. Space awareness requires a one-time, irreversible migration. {{fleet}} reads the legacy agent and package policy saved objects, then creates new space-aware versions with the same IDs and attributes.
+
+If your deployment uses [reusable integration policies](/reference/fleet/agent-policy.md#add-integration), agent policies that use them cannot be moved to a different space after migration.
 
 To enable space awareness in upgraded deployments:
 

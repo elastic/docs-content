@@ -11,6 +11,10 @@ products:
 
 # Run Elastic Agent Standalone on Kubernetes [running-on-kubernetes-standalone]
 
+:::{note}
+Helm is the preferred method for installing {{agent}} on Kubernetes. Refer to [Install {{agent}} on Kubernetes using Helm](/reference/fleet/install-on-kubernetes-using-helm.md) for installation examples for standalone and {{fleet}}-managed agents.
+:::
+
 ## What you need [_what_you_need_3]
 
 * [kubectl installed](https://kubernetes.io/docs/tasks/tools/).
@@ -92,21 +96,21 @@ The size and the number of nodes in a Kubernetes cluster can be large at times, 
 
 ### Step 2: Connect to the {{stack}} [_step_2_connect_to_the_stack]
 
-Set the {{es}} settings before deploying the manifest:
+Set the {{es}} connection settings in the manifest before deploying. The manifest uses `api_key` authentication by default. Create an API key with the required privileges described in [Create API keys for standalone agents](/reference/fleet/grant-access-to-elasticsearch.md#create-api-key-standalone-agent), then set these environment variables:
 
 ```yaml
-- name: ES_USERNAME
-  value: "elastic" <1>
-- name: ES_PASSWORD
-  value: "passpassMyStr0ngP@ss" <2>
+- name: API_KEY
+  value: "<your-api-key-id>:<your-api-key-secret>" <1>
 - name: ES_HOST
-  value: "https://somesuperhostiduuid.europe-west1.gcp.cloud.es.io:9243" <3>
+  value: "https://somesuperhostiduuid.europe-west1.gcp.cloud.es.io:9243" <2>
 ```
 
-1. The basic authentication username used to connect to {{es}}.
-2. The basic authentication password used to connect to {{kib}}.
-3. The {{es}} host to communicate with.
+1. Replace `<your-api-key-id>:<your-api-key-secret>` with the API key you created in {{kib}}. Use the {{beats}} format (`<id>:<key>`), not the Base64-encoded value shown by default when the key is created.
+2. The {{es}} host to communicate with.
 
+::::{note}
+To authenticate with a username and password instead, comment out the `api_key` setting in the manifest's `outputs` section, uncomment the `username` and `password` settings, and set the `ES_USERNAME` and `ES_PASSWORD` environment variables. For the required privileges, refer to [Create a standalone agent role](/reference/fleet/grant-access-to-elasticsearch.md#create-role-standalone-agent).
+::::
 
 Refer to [Environment variables](/reference/fleet/agent-environment-variables.md) for all available options.
 
@@ -176,13 +180,18 @@ If you’d like to run {{agent}} on Kubernetes on a read-only file system, you c
 
     ::::
 
-2. You can see data flowing in by going to **Analytics → Discover** and selecting the index `metrics-*`, or even more specific, `metrics-kubernetes.*`. If you can’t see these indexes, [create a data view](/explore-analyze/find-and-organize/data-views.md) for them.
+2. You can see data flowing in by going to **Analytics** → **Discover**. To check the Kubernetes metrics:
+
+   - In {{esql}} mode, enter `FROM metrics-kubernetes.*`. To include all metrics data, enter `FROM metrics-*` instead.
+   - In classic mode, select a data view that matches `metrics-kubernetes.*`, or `metrics-*` for all metrics data. If you can’t see one, [create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) for it.
 3. You can see predefined dashboards by selecting **Analytics→Dashboard**, or by [installing assets through an integration](/reference/fleet/view-integration-assets.md).
 
 
 ## Red Hat OpenShift configuration [_red_hat_openshift_configuration]
 
 If you are using Red Hat OpenShift, you need to specify additional settings in the manifest file and enable the container to run as privileged.
+
+{applies_to}`stack: ga 9.5.6+` To run {{agent}} on OpenShift without granting the `privileged` SCC, install it with the Helm chart in unprivileged mode. Refer to [Install on OpenShift](/reference/fleet/example-kubernetes-standalone-agent-helm.md#agent-standalone-helm-install-openshift).
 
 1. In the manifest file, modify the `agent-node-datastreams` ConfigMap and adjust inputs:
 

@@ -1,5 +1,6 @@
 ---
 navigation_title: "Syntax quick reference"
+description: "Quick reference for commonly used Markdown syntax elements in Elastic documentation, including directives, metadata, and tagging."
 ---
 
 # Syntax quick reference
@@ -18,6 +19,7 @@ Contributing to [elastic.co/guide](https://www.elastic.co/guide/index.html)? Ref
 ## Admonitions
 
 Use admonitions to caution users, or to provide helpful tips or extra information.
+Admonitions work best when they flag something the reader shouldn't miss, so use them sparingly. Before adding one, consider whether the text could be part of the body. If readers need it to understand or complete the task, it usually belongs in the main flow. Reserve warnings and cautions for real risk, such as data loss, security issues, or irreversible actions, and try to avoid more than one in the same section.
 
 ::::{dropdown} Types
 :open:
@@ -213,7 +215,7 @@ Content for Serverless
 
 **DOs**<br>
 ✅ **Do:** Use when content varies significantly by deployment type or version<br>
-✅ **Do:** Combine multiple `applies_to` definitions using YAML object notation: `{ ece: ga 4.0+, ess: ga }`
+✅ **Do:** Combine multiple `applies_to` definitions using YAML object notation: `{ ece: ga 4.0+, ech: ga }`
 
 For more details, refer to [Applies switch](https://elastic.github.io/docs-builder/syntax/applies-switch).
 <br>
@@ -528,7 +530,7 @@ Include icons inline using the `` {icon}`icon-name` `` syntax.
 :open:
 ```markdown
 Click the {icon}`gear` **Settings** icon.
-Status: {icon}`checkCircle` Success | {icon}`warning` Warning | {icon}`error` Error
+Status: {icon}`check_circle` Success | {icon}`warning` Warning | {icon}`error` Error
 ```
 :::
 
@@ -536,7 +538,7 @@ Status: {icon}`checkCircle` Success | {icon}`warning` Warning | {icon}`error` Er
 :open:
 Click the {icon}`gear` **Settings** icon.
 
-Status: {icon}`checkCircle` Success | {icon}`warning` Warning | {icon}`error` Error
+Status: {icon}`check_circle` Success | {icon}`warning` Warning | {icon}`error` Error
 :::
 
 **DOs**<br>

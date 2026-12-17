@@ -19,8 +19,6 @@ Go to the **Watcher** page using the navigation menu or the [global search field
 * [Deactivate and delete a watch](#watcher-deactivate)
 * [Create an advanced watch using API syntax](#watcher-create-advanced-watch)
 
-![Watcher list](/explore-analyze/images/kibana-watches.png "")
-
 [Alerting on cluster and index events](../watcher.md) is a good source for detailed information on how watches work. If you are using the UI to create a threshold watch, take a look at the different watcher actions. If you are creating an advanced watch, you should be familiar with the parts of a watch—input, schedule, condition, and actions.
 
 ::::{note}
@@ -34,10 +32,10 @@ To use Watcher in {{kib}}, you must have the built-in `kibana_admin` role and ei
 * `watcher_admin`. You can perform all Watcher actions, including create and edit watches.
 * `watcher_user`. You can view watches, but not create or edit them.
 
-To manage roles, go to the **Roles** management page, or use the [role APIs](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-roles). Watches are shared between all users with the same role.
+To manage roles, go to the **Roles** management page, or use the [role APIs]({{kib-apis}}group/endpoint-roles). Watches are shared between all users with the same role.
 
 ::::{note}
-If you are creating a threshold watch, you must also have the `view_index_metadata` index privilege. See [Index management](/manage-data/data-store/index-basics.md#index-management) for detailed information.
+If you are creating a threshold watch, you must also have the `view_index_metadata` index privilege. See [Index management](/manage-data/data-store/perform-index-operations.md#required-permissions) for detailed information.
 ::::
 
 ## Create a threshold alert [watcher-create-threshold-alert]
@@ -127,6 +125,8 @@ Actions for deactivating and deleting a watch are on each watch detail page:
 * **Deactivate a watch** if you know a situation is planned that will cause a false alarm. You can reactivate the watch when the situation is resolved.
 * **Delete a watch** to permanently remove it from the system. You can delete the watch you are currently viewing, or go to the Watcher overview, and delete watches in bulk.
 
+If you don't see these actions, look for the {icon}`ellipsis` **More** menu.
+
 ## Create an advanced watch [watcher-create-advanced-watch]
 
 Advanced watches are for users who are more familiar with {{es}} query syntax and the Watcher framework. The UI is aligned with using the REST APIs. For more information, see [Query DSL](../../../explore-analyze/query-filter/languages/querydsl.md).
@@ -144,11 +144,11 @@ The **Simulate** tab allows you to override parts of the watch, and then run a s
 * Trigger overrides use [date math](elasticsearch://reference/elasticsearch/rest-apis/common-options.md#date-math).
 * Input overrides accepts a JSON blob.
 * Condition overrides indicates if you want to force the condition to always be `true`.
-* Action overrides support [multiple options](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-watcher-execute-watch).
+* Action overrides support [multiple options]({{es-apis}}operation/operation-watcher-execute-watch).
 
 Some watches, such as those using basic auth credentials, contain passwords. For security reasons, these passwords will be stripped from any watches that are loaded by the Watcher UI. You will need to manually re-enter these passwords to simulate the watch.
 
-After starting the simulation, you’ll see a results screen. For more information on the fields in the response, see the [Execute watch API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-watcher-execute-watch).
+After starting the simulation, you’ll see a results screen. For more information on the fields in the response, see the [Execute watch API]({{es-apis}}operation/operation-watcher-execute-watch).
 
 ![Create advanced watch](/explore-analyze/images/kibana-advanced-watch-simulate.png "")
 

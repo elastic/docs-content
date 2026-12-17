@@ -10,9 +10,17 @@ products:
   - id: kibana
   - id: cloud-serverless
   - id: cloud-hosted
+description: "Kibana Classic Alerting uses rules to check your data on a schedule, creates alerts when conditions are met, and runs actions through connectors."
 ---
 
-# Alerts
+# {{alerting-v1-system}} [alerts]
+
+{{alerting-v1-system}} lets you define rules that check your data on a schedule, create alerts when conditions are met, and trigger actions through connectors (email, Slack, webhooks, and more). It is available on all deployments.
+
+:::{note}
+:applies_to: {"serverless": "ga", "stack": "ga 9.6+"}
+Looking for {{alerting-v2-system}}? Refer to the [{{alerting-v2-system}} overview](esql/system-overview.md) instead. The two systems are separate, so APIs and instructions for one don't apply to the other.
+:::
 
 ## {{rules-ui}} [rules]
 
@@ -120,6 +128,6 @@ A rule consists of conditions, actions, and a schedule. When conditions are met,
 :::
 
 1. Any time a rule’s conditions are met, an alert is created. This example checks for servers with average CPU > 0.9. Three servers meet the condition, so three alerts are created.
-2. Alerts create actions according to the action frequency, as long as they are not muted or throttled. When actions are created, its properties are filled with actual values. In this example, three actions are created when the threshold is met, and the template string `{{server}}` is replaced with the appropriate server name for each alert.
+2. Alerts create actions according to the action frequency, unless they are snoozed, muted, or throttled. When actions are created, its properties are filled with actual values. In this example, three actions are created when the threshold is met, and the template string `{{server}}` is replaced with the appropriate server name for each alert.
 3. {{kib}} runs the actions, sending notifications by using a third party integration like an email service.
 4. If the third party integration has connection parameters or credentials, {{kib}} fetches these from the appropriate connector.

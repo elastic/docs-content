@@ -1,4 +1,5 @@
 ---
+description: Define service level objectives (SLOs) in Elastic Observability. Set targets for availability, latency, and error rate, and track error budgets and burn rates.
 mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/slo.html
   - https://www.elastic.co/guide/en/serverless/current/observability-slos.html
@@ -32,6 +33,7 @@ The following table lists some important concepts related to SLOs:
 | **SLO** | The target you set for your SLI. It specifies the level of performance you expect from your service over a period of time. |
 | **Error budget** | The amount of time that your SLI can fail to meet the SLO target before it violates your SLO. |
 | **Burn rate** | The rate at which your service consumes your error budget. |
+| **Composite SLO** | {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` An aggregation of multiple SLOs into a single health indicator using a weighted average. Use composite SLOs to track reliability at the system or platform level. |
 
 In addition to these key concepts related to SLO functionality, see [Understanding SLO internals](/troubleshoot/observability/troubleshoot-service-level-objectives-slos.md#slo-understanding-slos) for more information on how SLOs work and their relationship with other system components, such as [{{es}} Transforms](/explore-analyze/transforms.md).
 
@@ -44,6 +46,8 @@ From the SLO overview, you can see all of your SLOs and a quick summary of what�
 :alt: Dashboard showing list of SLOs
 :screenshot:
 :::
+
+The **Overview** card at the top of the page counts your SLOs by status. Select a count to filter the list by that status. The **Burn rate** card shows active and recovered burn rate alerts from the last 24 hours, plus the number of burn rate rules.
 
 Select an SLO from the overview to see additional details including:
 
@@ -78,22 +82,26 @@ There are also options to sort and group the SLOs displayed in the overview:
 :screenshot:
 :::
 
-* **Sort by**: SLI value, SLO status, Error budget consumed, or Error budget remaining.
-* **Group by**: None, Tags, Status, or SLI type.
+* **Sort by**: SLI value, SLO status, Error budget consumed, Error budget remaining, 5m burn rate, 1h burn rate, or 1d burn rate.
+* **Group by**: None, Tags, Status, SLI type, or SLO instance ID.
+* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` To collect all instances of an SLO in one group, group by **SLO definition ID**.
+* {applies_to}`serverless: unavailable` If the [SLOs settings](/solutions/observability/incident-management/configure-slo-settings.md) fetch SLOs from remote clusters, you can also group by **Remote cluster**.
 * Click icons to switch between a card view (![Card view icon](/solutions/images/serverless-apps.svg "")), list view (![List view icon](/solutions/images/serverless-list.svg "")), or compact view (![Compact view icon](/solutions/images/serverless-tableDensityCompact.svg "")).
 
 
 ## SLO dashboard panels [observability-slos-slo-dashboard-panels]
 
-SLO data is also available as Dashboard *panels*. Panels allow you to curate custom data views and visualizations to bring clarity to your data.
+SLO data is also available as Dashboard *panels*. Panels allow you to curate custom {{data-sources}} and visualizations to bring clarity to your data.
 
-Available SLO panels include:
+You can add the following SLO panels from the **Observability** group when you add a panel to a dashboard:
 
-* **SLO Overview**: Visualize a selected SLO’s health, including name, current SLI value, target, and status.
+* **SLO Overview**: Visualize a selected SLO’s health, including name, current SLI value, target, and status. To summarize a set of SLOs instead, set **View type** to **Grouped SLOs**, then group them by status, tags, or SLI type.
+* **SLO Burn Rate**: Visualize how fast a selected SLO uses its error budget over a duration you choose, such as `1h` or `1d`.
+* **SLO Error Budget**: Visualize how much error budget a selected SLO has left and how it burns down over the SLO time window.
 * **SLO Alerts**: Visualize one or more SLO alerts, including status, rule name, duration, and reason. In addition, configure and update alerts, or create cases directly from the panel.
 
 :::{image} /solutions/images/serverless-slo-dashboard-panel.png
-:alt: Detailed view of an SLO dashboard panel
+:alt: A dashboard in edit mode with SLO Overview and SLO Error Budget burn down panels for two SLOs, one healthy and one violated
 :screenshot:
 :::
 
@@ -112,6 +120,7 @@ Get started using SLOs to measure your service performance:
 
 * [Configure SLO access](/solutions/observability/incident-management/configure-service-level-objective-slo-access.md)
 * [Create an SLO](/solutions/observability/incident-management/create-an-slo.md)
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` [Create a composite SLO](/solutions/observability/incident-management/create-a-composite-slo.md)
 * [SLO burn rate](/solutions/observability/incident-management/create-an-slo-burn-rate-rule.md)
 * [View alerts](/solutions/observability/incident-management/view-alerts.md)
 * [SLO burn rate breaches](/solutions/observability/incident-management/triage-slo-burn-rate-breaches.md)

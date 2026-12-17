@@ -27,7 +27,7 @@ To run Osquery from an alert:
 
 1. Do one of the following from the Alerts table:
 
-    * Click the **View details** button to open the Alert details flyout, then click **Take action → Run Osquery**.
+    * Click the **View details** button to open the Alert details flyout, then click **Take action** → **Run Osquery**.
     * Select the **More actions** menu (**…**), then select **Run Osquery**.
 
 2. Choose to run a single query or a query pack.
@@ -42,7 +42,7 @@ To run Osquery from an alert:
     * **Query**: Select a saved query or enter a new one in the text box. After you enter the query, you can expand the **Advanced** section to set a timeout period for the query, and view or set [mapped ECS fields](/solutions/security/investigate/osquery.md#osquery-map-fields) included in the results from the live query (optional).
 
         ::::{note}
-        Overwriting the query’s default timeout period allows you to support queries that take longer to run. The default and minimum supported value for the **Timeout** field is `60`. The maximum supported value is `86400` (24 hours).
+        Overwriting the query’s default timeout period allows you to support queries that take longer to run. The default and minimum supported value for the **Timeout** field is `60`. The maximum supported value is `900`.
         ::::
 
 

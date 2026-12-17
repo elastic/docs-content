@@ -11,50 +11,160 @@ products:
 
 # {{ecloud}} API keys [ec-api-authentication]
 
-{{ecloud}} API keys allow you to use the [{{ecloud}}](https://www.elastic.co/docs/api/doc/cloud/) and [{{ecloud}} serverless](https://www.elastic.co/docs/api/doc/elastic-cloud-serverless/) APIs.
 
-With a valid {{ecloud}} API key, you can access the API from its base URL at `api.elastic-cloud.com`.
+{{ecloud}} API keys allow you to programmatically access the following resources:
 
-Only **Organization owners** can create and manage API keys. An API key is not tied to the user who created it. When creating a key, you assign it specific roles to control its access to organizational resources, including hosted deployments and serverless projects. If a user leaves the organization, the API keys they have created will still function until they expire.
+* [{{ecloud}}]({{cloud-apis}}) APIs
+* [{{ecloud}} {{serverless-short}}]({{cloud-serverless-apis}}) APIs
+* [{{ecloud}} Billing]({{cloud-billing-apis}}) APIs
+* {applies_to}`serverless: ga` Optionally, [{{es}} {{serverless-full}}]({{es-serverless-apis}}) and [{{kib}} {{serverless-full}}]({{kib-serverless-apis}})  APIs
 
-You can have multiple API keys for different purposes, and you can revoke them when you no longer need them.
+:::{admonition} {{es}} and {{kib}} API access
 
-:::{agent-skill}
-:url: https://github.com/elastic/agent-skills/tree/main/skills/cloud/access-management
+By default, {{ecloud}} API keys provide access to the APIs for managing your organization, deployments, and projects.
+
+{applies_to}`ech:` In {{ech}} deployments, {{ecloud}} API keys do not provide access to {{es}} or {{kib}} APIs. [Learn how to create an {{es}} API key for ECH deployments](elasticsearch-api-keys.md).
+
+{applies_to}`serverless: ga` For {{serverless-full}} projects, you can optionally grant access to {{es}} and {{kib}} APIs when you [assign roles to the API key](#project-access).
 :::
 
-::::{note}
-These keys provides access to the API that enables you to manage your deployments. It does not provide access to {{es}}. To access {{es}} with an API key, create a key [in {{kib}}](elasticsearch-api-keys.md) or [using the {{es}} API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-create-api-key).
-::::
+An {{ecloud}} API key belongs to the organization and is not tied to the user who created it. When a key is created, it is assigned specific roles that control its access to organizational resources. If the creator leaves the organization, the API keys they created will still function until they expire or are revoked.
+
+You can have multiple API keys for different purposes, and you can revoke them when you no longer need them. Each organization can have up to 500 active API keys.
+
+:::{agent-skill}
+:url: https://github.com/elastic/agent-skills@cloud-onboarding
+:::
+
+## Required permissions
+
+To create and manage {{ecloud}} API keys, you must be one of the following:
+
+* An **Organization owner**: Can create API keys for the organization, and can view and revoke all API keys in the organization.
+* A user who can [**manage workload credentials**](/deploy-manage/users-roles/cloud-organization/user-roles.md#manage-workload-credentials): Can create API keys, and can list and revoke only the API keys they created.
+
+For more information, refer to [User roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#ec_organization_level_roles).
 
 ## Create an API key [ec-api-keys]
 
-1. Log in to [{{ecloud}}](https://cloud.elastic.co?page=docs&placement=docs-body).
-2. From the navigation menu, select **Organization > API keys**.
+::::{tab-set}
+:::{tab-item} Using the {{ecloud}} Console
+1. Log in to the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body).
+2. From the navigation menu, select **Organization** → **API keys**.
 3. Click **Create API key**.
-4. In the **Create API key** flyout, you can configure your new key by adding a name, set expiration, or assign [roles](../users-roles/cloud-organization/user-roles.md).
-
-    By default, API keys expire after three months. You can set the expiration to a different preset value or to a specific date, up to one year. If you need the key to work indefinitely, you can also set its expiration to Never. In this case, the key won’t expire.
-    Each organization can have up to 500 active API keys.
-
-    ::::{note}
-    When an API key is nearing expiration, Elastic sends an email to the creator of the API key and each of the operational contacts. When you use an API key to authenticate, the API response header `X-Elastic-Api-Key-Expiration` indicates the key’s expiration date. You can log this value to detect API keys that are nearing expiration.
-
-    Once an API key expires, it will automatically be removed from the API Keys tab.
-    ::::
-
-6. Click **Create API key**, copy the generated API key, and store it in a safe place. You can also download the key as a CSV file.
+4. On the **Create API key** flyout, you can configure your new key:
+   1. Add a unique name for the key.
+   2. Set the [expiration](#expiration) for the key.
+   3. Assign [roles](#roles). You can also allow the key to [manage workload credentials](/deploy-manage/users-roles/cloud-organization/user-roles.md#manage-workload-credentials).
+5. Click **Create API key**, copy the generated API key, and store it in a safe place. You can also download the key as a CSV file.
 
 The API key needs to be supplied in the `Authorization` header of a request, in the following format:
 
 ```sh
 Authorization: ApiKey $EC_API_KEY
 ```
+:::
+:::{tab-item} Using the {{ecloud}} API
 
+You can create an API key using the [Create API key]({{cloud-apis}}/operation/operation-create-api-key) API.
+
+```sh
+curl -XPOST \
+-H 'Content-Type: application/json' \
+-H "Authorization: ApiKey $EC_API_KEY" \
+"https://api.elastic-cloud.com/api/v1/users/auth/keys" \
+-d '{
+  "description": "api-created-key",
+  "expiration": "90d",
+  "role_assignments": {
+    "project": {
+      "elasticsearch": [
+        {
+          "role_id": "elasticsearch-admin",
+          "organization_id": "ORG_ID_PLACEHOLDER",
+          "all": false,
+          "project_ids": [
+            "PROJECT_ID_PLACEHOLDER"
+          ],
+          "application_roles": [ 
+            "admin"
+          ] <1>
+        }
+      ]
+    }
+  }
+}'
+```
+
+1. Roles granted for [project-level access](#project-access) through the {{es}} and {{kib}} APIs.
+:::
+::::
 
 ## Revoke an API key [ec_revoke_an_api_key]
 
 1. Log in to [{{ecloud}}](https://cloud.elastic.co?page=docs&placement=docs-body).
-2. From the navigation menu, select **Organization > API keys**.
+2. From the navigation menu, select **Organization** → **API keys**.
 3. Find the key you want to revoke, and click the trash icon under **Actions**.
-4. Click **Revoke API key**.
+   
+## API key expiration [expiration]
+
+By default, API keys expire after three months. You can set the expiration to a different preset value or to a specific date, up to one year. If you need the key to work indefinitely, you can set its expiration to **Never**. 
+
+When an API key is nearing expiration, Elastic sends an email to the creator of the API key and each of the operational contacts. When you use an API key to authenticate, the API response header `X-Elastic-Api-Key-Expiration` indicates the key’s expiration date. You can log this value to detect API keys that are nearing expiration.
+
+When an API key expires, it is automatically removed from the **API keys** page.
+
+## Applying roles to API keys [roles]
+
+Roles grant an API key specific privileges for your {{ecloud}} organization and resources.
+
+You can grant a cloud API key [the same types of roles that you assign to users](/deploy-manage/users-roles/cloud-organization/user-roles.md#types-of-roles): organization-level roles, cloud resource access roles, and connected cluster access roles.
+
+The roles you can assign depend on your privileges:
+
+* **Organization owners** can assign any roles.
+* Users who can **manage workload credentials** can assign only roles they already hold, on deployments or projects they already have access to.
+
+### Granting {{es}} and {{kib}} API access [project-access]
+```{applies_to}
+serverless: ga
+```
+
+When you grant **Organization owner** access, or **Cloud resource** access for one or more {{serverless-short}} projects, you can select your level of API access:
+
+| Access | Grant |
+| --- | --- |
+| **Cloud API** (default) | Grants access to only [{{ecloud}}]({{cloud-apis}}) and [{{ecloud}} {{serverless-short}}]({{cloud-serverless-apis}}) APIs. No direct access to project {{es}} or {{kib}} API endpoints. |
+| **Cloud, {{es}}, and {{kib}} API** | Grants the following access:<br><br>• [{{ecloud}}]({{cloud-apis}}) and [{{ecloud}} {{serverless-short}}]({{cloud-serverless-apis}}) APIs<br><br>• [{{es}} {{serverless-short}}]({{es-serverless-apis}}), and [{{kib}} {{serverless-short}}]({{kib-serverless-apis}}) API endpoints for the relevant projects |
+| **{{es}} and {{kib}} API** | Grants access to [{{es}} {{serverless-short}}]({{es-serverless-apis}}) and [{{kib}} {{serverless-short}}]({{kib-serverless-apis}}) API endpoints for the relevant projects, with limited access to [{{ecloud}}]({{cloud-apis}}) APIs |
+
+% do we need an explicit list of the access to ecloud APIs?
+
+Using {{ecloud}} keys for project-level API access, rather than [granting keys from within each {{serverless-short}} project](serverless-project-api-keys.md), allows you to create keys that can interact with multiple projects, and manage API access centrally from the {{ecloud}} console.
+
+To use a key with a project's {{es}} API, pair it with the project's endpoint. Refer to [](/deploy-manage/deploy/elastic-cloud/find-connection-details-serverless.md).
+
+:::{important}
+The [cross-project search feature](/deploy-manage/cross-project-search-config/cps-config-access-and-scope.md#manage-user-and-api-key-access) requires {{ecloud}} API keys for programmatic access.
+:::
+
+When granting Cloud resource access, you can apply a [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) or [custom role](/deploy-manage/users-roles/serverless-custom-roles.md) to granularly control access to the specified resources. The selected role controls access to resources in all relevant APIs. 
+
+#### Restrict access to {{ecloud}} APIs
+
+To limit an API key to project-level operations without granting access to organization-level {{ecloud}} APIs, set the API access level to **{{es}} and {{kib}} API** on every role assignment for the key. This is useful when you need programmatic access to project data without exposing organization management capabilities.
+
+API access is additive. If any role assignment on the key uses **Cloud API** or **Cloud, {{es}}, and {{kib}} API** access, the key has access to the {{ecloud}} API, as defined by the role, regardless of what is set on other assignments.
+
+#### Considerations
+
+The **API access** selection impacts the behavior of the selected role. Most roles require an access level that includes {{es}} and {{kib}} API access, either **Cloud, {{es}}, and {{kib}} API** or **{{es}} and {{kib}} API**, to take full effect.
+
+When {{es}} and {{kib}} API access is not granted, roles that are designed to work inside of the project have limited access. For example:
+
+* Roles such as the Security **Tier 1 analyst** role have only **Viewer** access to the relevant projects through {{ecloud}} APIs.
+* [Custom roles](/deploy-manage/users-roles/serverless-custom-roles.md) are also limited to **Viewer** access in the project.
+
+When access is set to **{{es}} and {{kib}} API**, the API key can use the role's permissions in the project, but cannot access organization-level {{ecloud}} APIs such as members, billing, or network security.
+
+For details on the permissions granted for each role, refer to the [predefined roles table](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table).

@@ -14,7 +14,7 @@ products:
 You can use either API keys (recommended) or user credentials to grant standalone {{agents}} access to {{es}} resources.
 
 ::::{important}
-API key authentication is required for {{serverless-full}}. API key authentication is recommended for {{stack}} deployments in order to avoid exposing usernames and passwords in configuration files.
+API key authentication is required for {{serverless-full}}. API key authentication is recommended for {{stack}} deployments to avoid exposing usernames and passwords in configuration files.
 ::::
 
 The following minimal permissions are required to send logs, metrics, traces, and synthetics to {{es}}:
@@ -38,7 +38,7 @@ If you are using [{{serverless-full}}](/deploy-manage/deploy/elastic-cloud/serve
 
 To create an API key for {{agent}}:
 
-1. In an {{ecloud}} or on premises environment, in {{kib}} navigate to **{{stack-manage-app}} > API keys** and click **Create API key**.
+1. In an {{ecloud}} or on premises environment, in {{kib}} navigate to **{{stack-manage-app}}** → **API keys** and click **Create API key**.
 
     In a {{serverless-short}} environment, in {{kib}} navigate to **Project settings** > **Management** > **API keys** and click **Create API key**.
 
@@ -72,16 +72,15 @@ To create an API key for {{agent}}:
 
     You’ll see a message indicating that the key was created, along with the encoded key. By default, the API key is Base64 encoded, but that won’t work for {{agent}}.
 
-
-1. Click the down arrow next to Base64 and select **Beats**.
+6. Click the down arrow next to Base64 and select **Beats**.
 
     :::{image} images/copy-api-key.png
     :alt: Message with field for copying API key
     :screenshot:
     :::
 
-2. Copy the API key. You will need this for the next step, and you will not be able to view it again.
-3. To use the API key, specify the `api_key` setting in the `elastic-agent.yml` file. For example:
+7. Copy the API key. You need this for the next step and won't be able to view it again.
+8. To use the API key, specify the `api_key` setting in the `elastic-agent.yml` file. For example:
 
     ```yaml
     [...]
@@ -96,15 +95,20 @@ To create an API key for {{agent}}:
 
     1. The format of this key is `<id>:<key>`. Base64 encoded API keys are not currently supported in this configuration.
 
+    On Kubernetes, set the `API_KEY` environment variable in the {{agent}} manifest instead of editing `elastic-agent.yml` directly. For an example, refer to [Run {{agent}} Standalone on Kubernetes](/reference/fleet/running-on-kubernetes-standalone.md#_step_2_connect_to_the_stack).
 
 For more information about creating API keys in {{kib}}, see [API Keys](/deploy-manage/api-keys/elasticsearch-api-keys.md).
 
 
 ## Create a standalone agent role [create-role-standalone-agent]
 
-Although it’s recommended that you use an API key instead of a username and password to access {{es}} (and an API key is required in a {{serverless-short}} environment), you can create a role with the required privileges, assign it to a user, and specify the user’s credentials in the `elastic-agent.yml` file.
+::::{note}
+Use [API keys](#create-api-key-standalone-agent) instead of username and password authentication whenever possible. API key authentication is required in a {{serverless-short}} environment.
+::::
 
-1. In {{kib}}, go to **{{stack-manage-app}} > Roles**.
+If you cannot use an API key, you can create a role with the required privileges, assign it to a user, and specify the user’s credentials in the `elastic-agent.yml` file.
+
+1. In {{kib}}, go to **{{stack-manage-app}}** → **Roles**.
 2. Click **Create role** and enter a name for the role.
 3. In **Cluster privileges**, enter `monitor`.
 4. In **Index privileges**, enter:

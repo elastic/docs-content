@@ -19,7 +19,7 @@ This page describes how to troubleshoot the Task Manager health and resolve comm
 
 ## Check Task Manager health [task-manager-health-check]
 
-The following steps demonstrate a typical investigation flow. It assumes the [Task Manager Health](https://www.elastic.co/docs/api/doc/kibana/operation/operation-task-manager-health) is saved locally as `task_manager_health.json`, and uses third-party tool [JQ](https://jqlang.github.io/jq/) as a JSON processor. It does not require that the `taskManager` plugin is flagged as unhealthy under the [{{kib}} server status](/troubleshoot/kibana/access.md).
+The following steps demonstrate a typical investigation flow. It assumes the [Task Manager Health]({{kib-apis}}operation/operation-task-manager-health) is saved locally as `task_manager_health.json`, and uses third-party tool [JQ](https://jqlang.github.io/jq/) as a JSON processor. It does not require that the `taskManager` plugin is flagged as unhealthy under the [{{kib}} server status](/troubleshoot/kibana/access.md).
 
 1. Check the overall status.
 
@@ -278,6 +278,27 @@ The API returns the following:
   }
 }
 ```
+
+### Retrieve health data when {{kib}} uses separate task nodes [task-manager-health-multi-node]
+
+When {{kib}} runs [dedicated background task nodes](/deploy-manage/distributed-architecture/kibana-tasks-management.md#task-manager-dedicated-task-nodes), the `GET api/task_manager/_health` response depends on which node serves the request. Background task nodes return the full health information, while nodes that don't run tasks, such as UI nodes, return a response in which several execution-related fields are absent or `null`:
+
+* `stats.capacity_estimation.status` and `stats.capacity_estimation.value.observed.*`
+* `stats.runtime.value.polling.result_frequency_percent_as_number`
+* `stats.runtime.value.execution.duration` (per task type)
+* `stats.runtime.value.drift_by_type`
+
+The same limitation affects data derived from the API, such as [{{kib}} diagnostic bundles](/troubleshoot/kibana/capturing-diagnostics.md).
+
+On {{ech}} and {{ece}} deployments, API requests are always served by a UI node, so the health monitoring API can't be used to diagnose task manager issues. On self-managed and {{eck}} deployments, you can send the request directly to a background task node to get complete data.
+
+On any deployment type, you can also read the background task node's health log instead of the API:
+
+1. Open your deployment's [{{kib}} logs](/deploy-manage/monitor/logging-configuration/kibana-logging.md).
+2. Filter by the `task-manager-background-node-health` tag.
+3. Open the most recent hourly entry to get the full health payload.
+
+If a field appears in both sources, treat the background task node's value as authoritative. Only background task nodes execute tasks, so each node reports only its own view of the workload.
 
 ### Evaluate the Configuration [task-manager-health-evaluate-the-configuration]
 
@@ -1028,7 +1049,9 @@ This log message tells us that when Task Manager was running one of our rules, i
 
 For example, in this case, we’d expect to see a corresponding log line from the Alerting framework itself, saying that the rule failed. You should look in the Kibana log for a line similar to the log line below (probably shortly before the Task Manager log line):
 
+```txt
 Executing Rule "27559295-44e4-4983-aa1b-94fe043ab4f9" has resulted in Error: Unable to load resource ‘/api/something’
+```
 
 This would confirm that the error did in fact happen in the rule itself (rather than the Task Manager) and it would help us pin-point the specific ID of the rule which failed: 27559295-44e4-4983-aa1b-94fe043ab4f9
 

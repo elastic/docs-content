@@ -11,6 +11,8 @@ description: Create rules using KQL or Lucene queries to detect known field valu
 
 # Custom query rules [custom-query-rule-type]
 
+## Overview
+
 Custom query rules search your {{es}} indices using a KQL or Lucene query and generate an alert whenever one or more documents match. 
 
 ### When to use a custom query rule
@@ -21,12 +23,12 @@ Custom query rules are the right fit when:
 * The detection logic can be expressed as a single query without requiring event ordering, aggregation, or comparison against external threat feeds.
 * You want to reuse an existing {{kib}} saved query or Timeline query as the basis for a detection.
 
-Custom query rules are **not** the best fit when you need to:
+Custom query rules aren't the best fit when:
 
-* Detect **sequences** of events in a specific order. Use an [event correlation (EQL) rule](/solutions/security/detect-and-alert/eql.md) instead.
-* Fire only when a field value **exceeds a count**. Use a [threshold rule](/solutions/security/detect-and-alert/threshold.md) instead.
-* Match events against an **external indicator feed**. Use an [indicator match rule](/solutions/security/detect-and-alert/indicator-match.md) instead.
-* Detect a **field value that has never appeared before**. Use a [new terms rule](/solutions/security/detect-and-alert/new-terms.md) instead.
+* You need to detect sequences of events in a specific order. Use an [event correlation (EQL) rule](/solutions/security/detect-and-alert/eql.md) instead.
+* You need the rule to fire only when a field value exceeds a count. Use a [threshold rule](/solutions/security/detect-and-alert/threshold.md) instead.
+* You need to match events against an external indicator feed. Use an [indicator match rule](/solutions/security/detect-and-alert/indicator-match.md) instead.
+* You need to detect a field value that has never appeared before. Use a [new terms rule](/solutions/security/detect-and-alert/new-terms.md) instead.
 
 ### Data requirements
 
@@ -174,7 +176,7 @@ This rule detects failed login attempts and uses [alert suppression](/solutions/
 The following settings appear in the **Define rule** section when creating a custom query rule. For settings shared across all rule types, refer to [Rule settings reference](/solutions/security/detect-and-alert/common-rule-settings.md).
 
 **Index patterns or data view**
-:   The {{es}} indices or data view the rule queries when searching for events. Index patterns are prepopulated with the indices configured in the [default {{elastic-sec}} indices](/solutions/security/get-started/configure-advanced-settings.md#update-sec-indices) advanced setting. Alternatively, select a data view from the drop-down to use its associated index patterns and [runtime fields](/solutions/security/get-started/create-runtime-fields-in-elastic-security.md).
+:   The {{es}} indices or data view the rule queries when searching for events. Index patterns are prepopulated with the indices configured in the [`securitySolution:defaultIndex`](kibana://reference/advanced-settings.md#kibana-siem-settings) advanced setting. Alternatively, select a data view from the drop-down to use its associated index patterns and [runtime fields](/solutions/security/get-started/create-runtime-fields-in-elastic-security.md).
 
 **Custom query**
 :   The KQL or Lucene query that defines the main detection logic. Other fields such as filters or exceptions can be used to narrow the scope of the query.

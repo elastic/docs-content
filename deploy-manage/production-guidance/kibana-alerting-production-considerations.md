@@ -1,5 +1,5 @@
 ---
-navigation_title: Optimize alerting performance
+navigation_title: Optimize {{alerting-v1-system-short}} performance
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/alerting-production-considerations.html
 applies_to:
@@ -12,11 +12,15 @@ products:
   - id: kibana
 ---
 
-# {{kib}} alerting: performance and scaling [alerting-production-considerations]
+# {{alerting-v1-system}}: Performance and scaling [alerting-production-considerations]
 
-Alerting runs both rule checks and actions as persistent background tasks managed by the Task Manager.
+{{alerting-v1-system-short}} runs both rule checks and actions as persistent background tasks managed by the Task Manager.
 
 When relying on rules and actions as mission critical services, make sure you follow the [production considerations](kibana-task-manager-scaling-considerations.md) for Task Manager.
+
+<!-- TODO: @nastasha to validate this paragraph with the RnA team and or ResponseOps before uncommenting it.
+{applies_to}`stack: ga 9.6+` {{alerting-v2-system}} rules also run as Task Manager tasks, one recurring task for each rule, so they use the same Task Manager capacity as {{alerting-v1-system-short}} rules. The `xpack.alerting.*` settings on this page apply only to {{alerting-v1-system-short}}. To limit how much data each {{alerting-v2-system-short}} rule run searches, set a [lookback window](/explore-analyze/alerting/esql/rules/configure-rule-schedule.md#schedule-lookback-window) that covers only the data the rule needs.
+-->
 
 ## Running background rule checks and actions [alerting-background-tasks]
 
@@ -62,7 +66,7 @@ For more information on data stream lifecycle management, see: [Data stream life
 
 ## Performance guardrails [alerting-circuit-breakers]
 
-There are several scenarios where running alerting rules and actions can start to negatively impact the overall health of a {{kib}} instance either by clogging up Task Manager throughput or by consuming so much CPU/memory that other operations cannot complete in a reasonable amount of time. There are several [configurable settings](kibana://reference/configuration-reference/alerting-settings.md#alert-settings) that act as performance guardrails (sometimes referred to as _alerting circuit breakers_), placing limits on how frequently rules run, how long they can execute, and how many actions they can generate, helping minimize these effects.
+There are several scenarios where running alerting rules and actions can start to negatively impact the overall health of a {{kib}} instance either by clogging up Task Manager throughput or by consuming so much CPU/memory that other operations cannot complete in a reasonable amount of time. There are several [configurable settings](kibana://reference/configuration-reference/alerting-settings.md) that act as performance guardrails (sometimes referred to as _alerting circuit breakers_), placing limits on how frequently rules run, how long they can execute, and how many actions they can generate, helping minimize these effects.
 
 ### Rules with very short intervals [_rules_with_very_short_intervals]
 
