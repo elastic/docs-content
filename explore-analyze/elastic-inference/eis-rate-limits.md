@@ -52,7 +52,5 @@ Decision models are used at search time only. A single limit applies, whether th
 | Model                                             | Requests/minute | Tokens/minute |
 |---------------------------------------------------|-----------------|---------------|
 | Jina Decision v1 {applies_to}`stack: ga 9.6+`     | 600             | 6,000,000     |
-| Typesafe Jev 1.13 {applies_to}`stack: ga 9.6+`    | 600             | 6,000,000     |
-| Typesafe Jev 1.14 {applies_to}`stack: ga 9.6+`    | 600             | 6,000,000     |
 
-For Jina Decision v1, the token count includes input tokens only. For the Typesafe Jev models, it includes both input and output tokens.
+For Jina Decision v1, the token count includes input tokens only.
