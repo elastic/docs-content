@@ -24,7 +24,7 @@ The [Elastic plugin for ChatGPT](https://github.com/elastic/agent-plugin) is an 
 It gives ChatGPT and Codex specialized knowledge of the {{stack}}, and, after you sign in, lets them work with the {{serverless-full}} projects you can access.
 You install the plugin in ChatGPT, not in {{es}}, {{kib}}, or your {{serverless-short}} project.
 
-Unlike the [Elastic plugin for Claude](claude-plugin.md) and the [Elastic plugin for Cursor](cursor-plugin.md), this plugin connects the agent to your data, not only to documentation and skills.
+Unlike the [Elastic plugin for Claude](claude-plugin.md), this plugin connects the agent to your data, not only to documentation and skills. The [Elastic plugin for Cursor](cursor-plugin.md) also bundles the {{mcp-service}}.
 
 :::{important}
 This plugin is aimed at {{serverless-full}} users.
