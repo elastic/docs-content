@@ -56,7 +56,11 @@ claude mcp add --transport http --scope user elastic {{mcp-service-mcp-url}}
 
 :::{tab-item} Cursor
 
-Add the following to `.cursor/mcp.json` in your project or home directory:
+If you use the [Elastic plugin for Cursor](/explore-analyze/ai-features/agent-plugins/cursor-plugin.md), it registers this server for you.
+Skip this step, and sign in from **Customize** in the next step.
+Adding the server here as well creates a duplicate entry.
+
+Otherwise, add the following to `.cursor/mcp.json` in your project or home directory:
 
 ```json subs=true
 {
@@ -70,6 +74,9 @@ Add the following to `.cursor/mcp.json` in your project or home directory:
   }
 }
 ```
+
+The `auth.CLIENT_ID` value is Cursor's public OAuth client metadata URL.
+Include it: without it, sign-in fails in `cursor-agent` and in Cursor builds that don't send client metadata, because the host then tries to register a new OAuth client, which this service doesn't support.
 
 :::
 
