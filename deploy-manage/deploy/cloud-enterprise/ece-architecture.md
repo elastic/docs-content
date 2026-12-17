@@ -44,7 +44,6 @@ The *control plane* of ECE include the following management services:
 
 * Works like a scheduler that monitors requests from the Admin console.
 * Determines what needs to be changed, and writes the changes to ZooKeeper nodes monitored by the allocators.
-* If [snapshots are configured](/deploy-manage/tools/snapshot-and-restore/cloud-enterprise.md) for a deployment, attempts to take a snapshot before a plan that performs a major deployment upgrade or removes data nodes.
 * Assigns cluster nodes to allocators.
 * Maximizes the utilization of underlying allocators to reduce the need to spin up extra hardware for new deployments.
 * Places cluster nodes and instances within different availability zones to ensure that the deployment can survive any downtime of a whole zone. You can designate these availability zones when you install ECE.
@@ -60,7 +59,7 @@ The *control plane* of ECE include the following management services:
 
 * Handle user requests, mapping deployment IDs that are passed in request URLs for the container to the actual {{es}} cluster nodes and other instances. The association of deployment IDs to a container is stored in ZooKeeper, cached by the proxies. In the event of ZooKeeper downtime, the platform can still service the requests to existing deployments by using the cache.
 * Keep track of the state and availability of zones, if you have a highly available {{es}} cluster. If one of the zones goes down, the proxy will not route any requests there.
-* Help with no-downtime scaling and upgrades. When a plan migrates data to new nodes, a proxy switches traffic to those nodes after the migration completes and disconnects the old nodes.
+* Help with no-downtime scaling and upgrades. During a plan, proxies route traffic to new instances when they are ready and stop routing traffic to instances as they are taken out of service.
 * Multiple proxies are usually configured behind a load balancer to ensure that the system remains available.
 * Run on hosts with the [`proxy` role](assign-roles-to-hosts.md).
 
