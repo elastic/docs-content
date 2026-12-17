@@ -22,7 +22,7 @@ You can create controls that let users select multiple values. To do that:
         FROM logs-* | WHERE MV_INTERSECTS(?values, field)
         ```
 
-    * To keep only rows whose field holds every selected value, use `MV_CONTAINS` with the field first. With two or more selected values, only a multi-valued field can match. The {{esql}} editor doesn't suggest the variable in that position, so add it to your query manually:
+    * To keep only rows whose field holds every selected value, use `MV_CONTAINS` with the field first. This form suits fields that hold several values in one row. For a single-valued field, no row matches once two or more values are selected in the control. The {{esql}} editor doesn't suggest the variable in that position, so add it to your query manually:
 
         ```esql
         FROM logs-* | WHERE MV_CONTAINS(field, ?values)
