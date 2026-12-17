@@ -227,15 +227,15 @@ Click an entity's name in the finding to open the entity details flyout. Review 
 
 - {applies_to}`stack: ga 9.1-9.3` Query the risk score index for the entities mentioned in the discovery. Replace the entity names with the actual hostnames or usernames from the finding:
 
-```esql
-FROM risk-score.risk-score-latest-default
-| WHERE host.name IN ("dc-prod-01", "ws-dev-12")
-    OR user.name IN ("admin-jsmith", "svc-backup")
-| KEEP host.name, user.name, host.risk.calculated_level, user.risk.calculated_level,
-       host.risk.calculated_score_norm, user.risk.calculated_score_norm
-```
+  ```esql
+  FROM risk-score.risk-score-latest-default
+  | WHERE host.name IN ("dc-prod-01", "ws-dev-12")
+      OR user.name IN ("admin-jsmith", "svc-backup")
+  | KEEP host.name, user.name, host.risk.calculated_level, user.risk.calculated_level,
+         host.risk.calculated_score_norm, user.risk.calculated_score_norm
+  ```
 
-Each risk score document represents a single entity type, so host columns are null for user rows and vice versa.
+  Each risk score document represents a single entity type, so host columns are null for user rows, and the other way around.
 
 ::::
 :::::
