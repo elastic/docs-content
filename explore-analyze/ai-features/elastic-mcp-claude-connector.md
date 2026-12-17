@@ -41,6 +41,21 @@ For example:
 - Find the {{es}}, {{kib}}, or {{ecloud}} API that does what you're asking for, and run it.
 - Investigate data across several projects in one conversation, without configuring each one.
 
+## Choose between the two MCP servers [elastic-mcp-claude-connector-compare]
+
+Claude can reach your Elastic data through two different MCP servers. **Use the {{mcp-service}}, described on this page, unless you need something only the {{agent-builder}} MCP server provides.**
+
+| | {{mcp-service}} (recommended) | [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md) |
+| --- | --- | --- |
+| Endpoint | One URL, {{mcp-service-mcp-url}} | One endpoint for each project or deployment |
+| Scope | Every {{serverless-short}} project you can access, plus {{ecloud}} itself | One project and one {{kib}} space |
+| Setup | Add the connector and sign in | {{serverless-short}}: [create an OAuth client](/deploy-manage/app-connections/create-oauth-client.md) for each project and space. {{ech}} and self-managed: use an [API key](/explore-analyze/ai-features/agent-builder/mcp-server-api-keys.md) |
+| Tools | Built-in tools that reach the {{es}}, {{kib}}, and {{ecloud}} APIs | [{{agent-builder}} tools](/explore-analyze/ai-features/agent-builder/tools.md), including custom tools you create |
+| Deployments | {{serverless-short}} projects only | {{serverless-short}}, {{ech}}, and self-managed |
+
+To connect Claude to the {{agent-builder}} MCP server of an {{serverless-full}} project, use the [{{serverless-full}} connector for Claude](/explore-analyze/ai-features/claude-connector.md).
+For an {{ech}} deployment or a self-managed cluster, connect with an [API key](/explore-analyze/ai-features/agent-builder/mcp-server-api-keys.md).
+
 ## Requirements [elastic-mcp-claude-connector-requirements]
 
 - An {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md).
@@ -124,21 +139,6 @@ Claude groups these as read-only tools (`describe_tool`, `describe_type`, `disco
 
 Review what Claude is about to run before you approve a write or delete.
 A tool call acts with your permissions, so it can change or remove data in any project you can write to.
-
-## Choose between the two MCP servers [elastic-mcp-claude-connector-compare]
-
-Claude can reach your Elastic data through two different MCP servers. **Use the {{mcp-service}}, described on this page, unless you need something only the {{agent-builder}} MCP server provides.**
-
-| | {{mcp-service}} (recommended) | [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md) |
-| --- | --- | --- |
-| Endpoint | One URL, {{mcp-service-mcp-url}} | One endpoint for each project or deployment |
-| Scope | Every {{serverless-short}} project you can access, plus {{ecloud}} itself | One project and one {{kib}} space |
-| Setup | Add the connector and sign in | {{serverless-short}}: [create an OAuth client](/deploy-manage/app-connections/create-oauth-client.md) for each project and space. {{ech}} and self-managed: use an [API key](/explore-analyze/ai-features/agent-builder/mcp-server-api-keys.md) |
-| Tools | Built-in tools that reach the {{es}}, {{kib}}, and {{ecloud}} APIs | [{{agent-builder}} tools](/explore-analyze/ai-features/agent-builder/tools.md), including custom tools you create |
-| Deployments | {{serverless-short}} projects only | {{serverless-short}}, {{ech}}, and self-managed |
-
-To connect Claude to the {{agent-builder}} MCP server of an {{serverless-full}} project, use the [{{serverless-full}} connector for Claude](/explore-analyze/ai-features/claude-connector.md).
-For an {{ech}} deployment or a self-managed cluster, connect with an [API key](/explore-analyze/ai-features/agent-builder/mcp-server-api-keys.md).
 
 ## Manage or revoke the connection [elastic-mcp-claude-connector-revoke]
 
