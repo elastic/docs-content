@@ -1,6 +1,6 @@
 You can create controls that let users select multiple values. To do that:
 
-1. Add a function that compares your field with the control's [variable](#add-variable-control). Multi-selection works only with `?values` variables, not with `??fields` or `??functions` variables. Use the form that matches the rows you want to keep:
+1. Add a function that compares your field with the control's [variable](#add-variable-control). Multi-selection works only with variables that start with `?`, not with `??fields` or `??functions` variables. In the examples, replace `?values` with the name of your variable and `field` with the name of your field. Use the form that matches the rows you want to keep:
 
     * To keep rows where the field's value is one of the values selected in the control, use [`MV_CONTAINS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_contains.md) with the variable first:
 
