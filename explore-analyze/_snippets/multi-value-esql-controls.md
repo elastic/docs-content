@@ -1,26 +1,32 @@
 You can create controls that let users select multiple values. To do that:
 
-1. Add the [`MV_CONTAINS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_contains.md) function to your query, with a [variable](#add-variable-control) as the first parameter and the field as the second. The query keeps the rows where the field's value is one of the values selected in the control. For example:
+1. Add a function that compares your field with the control's [variable](#add-variable-control). Multi-selection works only with `?values` variables, not with `??fields` or `??functions` variables. Use the form that matches the rows you want to keep:
 
-    ```esql
-    FROM logs-* | WHERE MV_CONTAINS(?values, field)
-    ```
+    * To keep rows where the field's value is one of the values selected in the control, use [`MV_CONTAINS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_contains.md) with the variable first:
 
-    Rows where the field is null or missing also match, because `MV_CONTAINS` treats null as an empty set. To skip them, check that the field isn't null:
+        ```esql
+        FROM logs-* | WHERE MV_CONTAINS(?values, field)
+        ```
 
-    ```esql
-    FROM logs-* | WHERE field IS NOT NULL AND MV_CONTAINS(?values, field)
-    ```
+        If a field holds several values in one row, the row matches only when every one of them is selected. Rows where the field is null or missing also match, because `MV_CONTAINS` treats null as an empty set.
 
-    If a field holds several values in one row, `MV_CONTAINS` keeps the row only when every one of those values is selected in the control.
+    * To skip rows where the field is null or missing, add `field IS NOT NULL`:
 
-    {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` To keep the row when at least one of its values is selected in the control, use [`MV_INTERSECTS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_intersects.md) instead.
+        ```esql
+        FROM logs-* | WHERE field IS NOT NULL AND MV_CONTAINS(?values, field)
+        ```
 
-    :::{note}
-    Multi-selection is only available for `?values` variables, not for `??fields` or `??functions` variables.
+    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` To keep a row when at least one of its values is selected, use [`MV_INTERSECTS`](elasticsearch://reference/query-languages/esql/functions-operators/mv-functions/mv_intersects.md):
 
-    To keep only the rows whose field holds every selected value, put the field first: `MV_CONTAINS(field, ?values)`. With two or more selected values, only a multi-valued field can match. The {{esql}} editor doesn't suggest the variable in that position. Enter it manually.
-    :::
+        ```esql
+        FROM logs-* | WHERE MV_INTERSECTS(?values, field)
+        ```
+
+    * To keep only rows whose field holds every selected value, use `MV_CONTAINS` with the field first. With two or more selected values, only a multi-valued field can match. The {{esql}} editor doesn't suggest the variable in that position, so add it to your query manually:
+
+        ```esql
+        FROM logs-* | WHERE MV_CONTAINS(field, ?values)
+        ```
 
 2. When defining the control, select the **Allow multiple selections** option.
 
