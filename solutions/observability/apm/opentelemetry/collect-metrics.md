@@ -44,7 +44,7 @@ Use **Discover** to validate that metrics are successfully reported to {{kib}}.
 3. Show only the documents that contain metrics:
 
    - In [{{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode), enter `FROM metrics-apm*,metrics-*.otel-*`.
-   - In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), select **All logs** → **Data Views** → **APM**, then filter the data with `processor.name :"metric"`.
+   - In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), open the data view menu and select **APM**. If **APM** isn't listed, [create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) with `metrics-apm*,metrics-*.otel-*` in the **Index pattern** field. This index pattern makes the data view read the APM and OpenTelemetry metrics data streams. With the data view selected, enter `data_stream.type : "metrics"` in the search bar to show only metrics.
 4. Narrow your search with a known OpenTelemetry field. For example, if you have an `order_value` field, you can return only the OpenTelemetry metrics documents that contain it:
 
    - In {{esql}} mode, enter `FROM metrics-apm*,metrics-*.otel-* | WHERE order_value IS NOT NULL`.
