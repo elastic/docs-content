@@ -98,7 +98,7 @@ PUT _index_template/my-weather-sensor-index-template
 
    :::{warning}
    :applies_to: stack: ga
-   If you use {{ilm-init}}, avoid configuring `forcemerge` in the `hot` phase. Force merging too early can slow ingestion of delayed metrics, even after rollover. Refer to [Force merging time series data streams](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-forcemerge.md#ilm-forcemerge-tsds).
+   If you use {{ilm-init}}, avoid configuring `forcemerge` in the `hot` phase. Force merging too early can slow ingestion of [late-arriving metrics](time-bound-tsds.md#tsds-late-arriving-metrics), even after rollover. Refer to [Force merging time series data streams](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-forcemerge.md#ilm-forcemerge-tsds).
    :::
 
 5. Define mappings for at least one dimension field and typically one or more metric fields.
