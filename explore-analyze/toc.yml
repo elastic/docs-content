@@ -693,6 +693,9 @@ toc:
               - file: workflows/triggers/scheduled-triggers.md
               - file: workflows/triggers/alert-triggers.md
               - file: workflows/triggers/event-driven-triggers.md
+              - file: workflows/triggers/form-triggers.md
+                children:
+                  - file: workflows/triggers/form-trigger-security.md
           - file: workflows/steps.md
             children:
               - file: workflows/steps/action-steps.md
