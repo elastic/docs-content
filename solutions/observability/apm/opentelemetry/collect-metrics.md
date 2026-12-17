@@ -48,7 +48,7 @@ Use **Discover** to validate that metrics are successfully reported to {{kib}}.
 4. Narrow your search with a known OpenTelemetry field. For example, if you have an `order_value` field, you can return only the OpenTelemetry metrics documents that contain it:
 
    - In {{esql}} mode, enter `FROM metrics-apm*,metrics-*.otel-* | WHERE order_value IS NOT NULL`.
-   - In classic mode, add `order_value: *` to your search.
+   - In classic mode, replace your search with `data_stream.type: "metrics" AND order_value: *`.
 
    If documents appear, your metric reached {{kib}}. If you get no documents, or an `Unknown column` error in {{esql}} mode, check the metric name and the time range.
 
