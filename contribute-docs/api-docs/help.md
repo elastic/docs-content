@@ -14,7 +14,7 @@ The API docs workflow is complex, with many interdependent components. Don't hes
 
 ### API docs issues
 
-When you find a bug or gap in the API docs open a PR in the [relevant repo](./workflows.md) if you're comfortable making the change.
+When you find a bug or gap in the API docs open a PR in the repository that holds the OpenAPI source if you're comfortable making the change. Refer to [API docs process by product](./workflows.md) for the public repositories.
 Alternatively, open an issue in [elastic/docs-content](https://www.github.com/elastic/docs-content/issues).
 
 ### API Explorer rendering issues
