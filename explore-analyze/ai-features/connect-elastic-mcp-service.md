@@ -1,6 +1,6 @@
 ---
 navigation_title: Connect an MCP host
-description: Add the the Elastic Global MCP Service to your MCP host, complete OAuth sign-in, and confirm the connection by listing Serverless projects or creating one.
+description: Add the Elastic Global MCP Service to your MCP host, complete OAuth sign-in, and confirm the connection by listing Serverless projects or creating one.
 type: how-to
 # Lifecycle is unconfirmed. preview is a placeholder until product names preview, beta, or ga.
 applies_to:
