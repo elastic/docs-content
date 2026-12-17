@@ -16,7 +16,7 @@ products:
 
 Federated identity authentication lets {{managed-integrations}} connect to your {{aws}}, Azure, or {{gcp}} account without long-lived credentials such as access keys, client secrets, or service account keys. You create an identity in your cloud account (an IAM role on {{aws}}, a managed identity on Azure, or a service account on {{gcp}}) that trusts Elastic, and Elastic uses it to get short-lived credentials when it collects data.
 
-On Azure and {{gcp}}, federated identity is available for CSPM and Cloud Asset Discovery. On {{aws}}, it's also available for several other integrations. For details, refer to [Integrations that support federated identity authentication](#federated-identity-supported-integrations).
+The integrations that support federated identity depend on your cloud provider, deployment type, and version. For details, refer to [Integrations that support federated identity authentication](#federated-identity-supported-integrations).
 
 {{managed-integrations}}, and therefore federated identities, are available on {{ech}} deployments and {{serverless-full}} projects.
 
@@ -30,16 +30,18 @@ In {{stack}} versions 9.2 and 9.3, federated identities are called cloud connect
 
 You can use federated identity authentication with these {{managed-integrations}}:
 
-- **Cloud Security Posture Management (CSPM)** and **Cloud Asset Discovery** on {{aws}}, Azure, and {{gcp}}. For deployment instructions, refer to:
+- {applies_to}`serverless: { security: preview }` {applies_to}`stack: preview 9.2+` **Cloud Security Posture Management (CSPM)** and **Cloud Asset Discovery** on {{aws}} and Azure. For deployment instructions, refer to:
   - Cloud Asset Discovery: [Asset Discovery on Azure](/solutions/security/cloud/asset-disc-azure.md); [Asset Discovery on AWS](/solutions/security/cloud/asset-disc-aws.md)
   - CSPM: [CSPM on Azure](/solutions/security/cloud/get-started-with-cspm-for-azure.md); [CSPM on AWS](/solutions/security/cloud/get-started-with-cspm-for-aws.md)
+
+  {applies_to}`serverless: { security: preview }` {applies_to}`stack: preview 9.4+` CSPM and Cloud Asset Discovery also support federated identity on {{gcp}}.
 - {applies_to}`{serverless: preview}` **{{aws}} integrations** that offer the **Identity Federation** setup option: [AWS](integration-docs://reference/aws.md), [Amazon Bedrock](integration-docs://reference/aws_bedrock.md), [Amazon Bedrock AgentCore](integration-docs://reference/aws_bedrock_agentcore.md), [Amazon MQ](integration-docs://reference/aws_mq.md), [AWS Security Hub](integration-docs://reference/aws_securityhub.md), and [Custom AWS Logs](integration-docs://reference/aws_logs.md). To set one up, refer to [Set up federated identity for an AWS integration](#federated-identity-aws-setup).
 
   In the [AWS](integration-docs://reference/aws.md) integration, federated identity works with most, but not all, data streams. For example, it isn’t available for AWS CloudTrail, Amazon VPC Flow Logs, or AWS WAF. Check the integration’s documentation for the data streams you need.
 
 ::::{important}
 :applies_to: stack: preview =9.2
-In this version, to use cloud connector authentication for an AWS integration, your {{kib}} instance must be hosted on AWS. In other words, you must choose AWS hosting during {{kib}} setup. This is no longer required in later versions.
+In this version, to use cloud connector authentication for CSPM or Cloud Asset Discovery on AWS, your {{kib}} instance must be hosted on AWS. In other words, you must choose AWS hosting during {{kib}} setup. This is no longer required in later versions.
 ::::
 
 ## Set up federated identity for an AWS integration [federated-identity-aws-setup]
@@ -88,16 +90,16 @@ To set up federated identity authentication for an {{aws}} integration, you need
 
 4. Configure the rest of the integration, then save it.
 
-### Update a federated identity's stack [federated-identity-aws-update]
+### Update a federated identity's CloudFormation stack [federated-identity-aws-update]
 
-An identity's IAM role only has the permissions for the integrations it was set up for. A **CloudFormation stack update required** callout appears when:
+An identity's IAM role only has the permissions for the integrations it was set up for. A callout that says the stack needs an update appears when:
 
 - You select an identity on the **Existing Identity** tab that doesn't have the permissions the integrations need.
 - You edit an integration that uses a federated identity and turn on inputs that need more permissions.
 
 You can't save the integration until you launch the stack update. If you edit an integration without changing its identity or inputs, a **CloudFormation stack update available** callout appears instead. You can save, but data collection for the affected inputs can fail until you update the stack.
 
-When Elastic updates the IAM role template, a **CloudFormation stack upgrade available** callout appears in the identity's details.
+When Elastic updates the IAM role template, a **CloudFormation stack upgrade available** callout appears in the identity's details. To open them, on the **Existing Identity** tab, click the **Edit** icon {icon}`pencil` next to the identity.
 
 To update the stack:
 
@@ -122,7 +124,7 @@ When you create a new federated identity you must name it:
 - {applies_to}`{ "serverless": "ga", "stack": "ga 9.5+, preview =9.4" }` Enter the name in the **Federated Identity Name** field. When you're deploying an integration, select the **Existing Identity** tab to reuse an existing identity by name.
 - {applies_to}`stack: preview =9.3` Enter the name in the **Cloud Connector Name** field. When you're deploying an integration, if you select **Existing Connection**, a dropdown menu with the names of existing cloud connectors appears.
 
-To rename a federated identity, go to the tab that lists existing identities and click the **Edit** button next to the identity's name, then enter a new name.
+To rename a federated identity, go to the tab that lists existing identities and click the **Edit** icon {icon}`pencil` next to the identity's name, then enter a new name.
 
 Because names were introduced with {{stack}} version 9.3, federated identities created in earlier versions are named automatically:
 
