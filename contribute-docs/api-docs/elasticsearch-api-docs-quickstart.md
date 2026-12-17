@@ -151,7 +151,7 @@ cp output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json docs/a
 docs-builder serve --path docs
 ```
 
-A local spec replaces only the unreleased version of an API. Open `http://localhost:3000/api/elasticsearch/next/` to see your changes to the {{es}} APIs, and `http://localhost:3000/api/elasticsearch-serverless/` for the Serverless APIs.
+A local spec replaces only the unreleased version of an API. Open `http://localhost:3000/api/elasticsearch/next/` to see your changes to the {{es}} APIs, and `http://localhost:3000/api/elasticsearch-serverless/` for the {{es-serverless}} APIs.
 
 After you preview your changes, make sure files under `output/` and `docs/examples/languageExamples.json` are not included in your pull request. CI regenerates these files.
 ::::
