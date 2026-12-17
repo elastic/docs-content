@@ -50,7 +50,7 @@ Use **Discover** to validate that metrics are successfully reported to {{kib}}.
    - In {{esql}} mode, enter `FROM metrics-apm*,metrics-*.otel-* | WHERE order_value IS NOT NULL`.
    - In classic mode, add `order_value: *` to your search.
 
-   If documents appear, your metric reached {{kib}}.
+   If documents appear, your metric reached {{kib}}. If you get no documents, or an `Unknown column` error in {{esql}} mode, check the metric name and the time range.
 
 ## Visualize your metrics[apm-open-telemetry-visualize]
 
