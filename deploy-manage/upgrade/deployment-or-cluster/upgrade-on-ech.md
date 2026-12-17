@@ -23,7 +23,7 @@ When you upgrade your deployment from the {{ecloud}} console, {{ech}} upgrades t
 
 Before you upgrade your {{ech}} deployment, make sure to [plan your upgrade](/deploy-manage/upgrade/plan-upgrade.md) and follow the [preparation steps](/deploy-manage/upgrade/prepare-to-upgrade.md), with special attention to the following items:
 
-- Review [breaking changes](/release-notes/index.md) and any relevant deprecation logs. Make any necessary changes and, when possible, [test the upgrade in a non-production environment](/deploy-manage/upgrade/plan-upgrade.md#test-in-a-non-production-environment) before upgrading production.
+- Review [breaking changes](/release-notes/index.md) and any relevant deprecation logs. Make any necessary changes and, when possible, [test the upgrade in a non-production environment](/deploy-manage/upgrade/plan-upgrade.md#test-in-a-non-production-environment) first.
 - [Verify that your clients are compatible](/deploy-manage/upgrade/plan-upgrade.md#compatibility-checks) with the target version.
 - Make sure your cluster has a recent, successful snapshot. If it doesn't, [take a snapshot on demand](/deploy-manage/upgrade/prepare-to-upgrade.md#create-a-snapshot-for-backup) before you start the upgrade.
 
