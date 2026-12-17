@@ -208,10 +208,19 @@ Replace `https://artifacts.security.elastic.co` in the command above with your l
 
 After updating the {{elastic-endpoint}} configuration to read from the mirror server, use {{kib}}'s [Discover view](../../../explore-analyze/discover.md) to look up the installed version of the global artifacts. The `endpoint.policy` response documents store it in the `Endpoint.policy.applied.artifacts.global.version` field:
 
-- In [{{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode), enter `FROM metrics-endpoint.policy-* | SORT @timestamp DESC | KEEP @timestamp, host.name, agent.version, Endpoint.policy.applied.artifacts.global.version, Endpoint.policy.applied.status`.
+- In [{{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode), replace `<host-name>` with the name of the host you're checking. Run the query to get its latest policy response in the selected time range.
+
+  ```esql
+  FROM metrics-endpoint.policy-*
+  | WHERE host.name == "<host-name>"
+  | SORT @timestamp DESC
+  | LIMIT 1
+  | KEEP @timestamp, host.name, agent.version, Endpoint.policy.applied.artifacts.global.version, Endpoint.policy.applied.status
+  ```
+
 - In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), open the data view menu and select a data view that includes `metrics-endpoint.policy-*`. If none exists, [create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) with `metrics-endpoint.policy-*` in the **Index pattern** field. Then enter `event.dataset : "endpoint.policy"` in the KQL search bar and add the `Endpoint.policy.applied.artifacts.global.version` field as a column.
 
-Find the most recent policy response for the host you're checking. In that response, confirm that `agent.version` matches the {{elastic-endpoint}} version in the manifest URL. Then compare `Endpoint.policy.applied.artifacts.global.version` with the version the `curl` command returned.
+In the latest response for your host, confirm that `agent.version` matches the {{elastic-endpoint}} version in the manifest URL. Then compare `Endpoint.policy.applied.artifacts.global.version` with the version the `curl` command returned.
 
 :::{image} /solutions/images/security-offline-endpoint-version-discover.png
 :alt: Searching for `endpoint.policy` in Discover
