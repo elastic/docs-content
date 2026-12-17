@@ -38,7 +38,7 @@ Requirements depend on what you want to do:
     - Permission to edit and run workflows.
     - {{es}} write access to the backing index. If an operation creates the backing index, you also need permission to create it.
 
-You can inspect knowledge documents in a [managed AI index](concepts.md#managed-ai-indices), such as the one {{agent-builder}} provides, but you should not change them. Elastic writes the knowledge documents in a managed AI index.
+You can also edit, delete, and restore knowledge documents in a [managed AI index](concepts.md#managed-ai-indices), such as the one {{agent-builder}} provides.
 
 ## Inspect a knowledge document in {{kib}}
 
@@ -124,7 +124,6 @@ How you change a knowledge document depends on how it was created and whether th
 | A workflow maintains a long-lived knowledge document across runs | Use `context-engine.updateKi` with a stable knowledge document ID. |
 | A workflow must write a new knowledge document | Use `context-engine.createKi`. |
 | A knowledge document must no longer be retrieved | Use `context-engine.deleteKi`, then update its automation if another run would recreate it. |
-| The knowledge document belongs to a managed AI index | Do not change it. Elastic writes the knowledge documents in a managed AI index. |
 
 Changing the automation is the preferred way to correct generated content because later runs reproduce the improvement. A direct update is appropriate when updating the knowledge document is part of the workflow's intended design.
 
