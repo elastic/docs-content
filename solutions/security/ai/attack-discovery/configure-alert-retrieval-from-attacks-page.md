@@ -126,6 +126,6 @@ serverless:
 
 When [Attack Discovery Workflows](kibana://reference/advanced-settings.md#kibana-siem-settings) is turned off, or not available in your version, set which alerts each schedule analyzes when you create or edit it. You choose a connector, a query, a time range, and how many alerts to send. If you don't already have a connector, refer to [Configure access to LLMs](/explore-analyze/ai-features/llm-guides/llm-connectors.md). Sending more alerts than your chosen LLM can handle might result in an error.
 
-A new schedule starts with the same alert defaults as a manual run, up to 100 open or acknowledged alerts from the last 24 hours, and runs every 24 hours.
+By default, a new schedule analyzes up to 100 open or acknowledged alerts from the last 24 hours and runs every 24 hours.
 
 Refer to [Schedule runs from the Attacks view](/solutions/security/ai/attack-discovery/schedule-runs-from-attacks-page.md) to finish creating or editing the schedule.
