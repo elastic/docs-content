@@ -90,11 +90,11 @@ When you [configure inputs](/reference/fleet/elastic-agent-input-configuration.m
 | `cel` | Reads messages from a file path or HTTP API with a variety of payloads using the [Common Expression Language (CEL)](https://opensource.google.com/projects/cel) and the [mito](https://pkg.go.dev/github.com/elastic/mito/lib) CEL extension libraries. | [Common Expression Language input](beats://reference/filebeat/filebeat-input-cel.md) ({{filebeat}} docs) |
 | `cloudfoundry` | Gets HTTP access logs, container logs and error logs from Cloud Foundry. | [Cloud Foundry input](beats://reference/filebeat/filebeat-input-cloudfoundry.md) ({{filebeat}} docs) |
 | `cometd` | Streams the real-time events from a Salesforce generic subscription Push Topic. | [CometD input](beats://reference/filebeat/filebeat-input-cometd.md) ({{filebeat}} docs) |
-| `container` | Reads containers log files. | [Container input](beats://reference/filebeat/filebeat-input-container.md) ({{filebeat}} docs) |
-| `docker` | Alias for `container`. | - |
-| `log/docker` | Alias for `container`. | n/a |
+| `container` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated` | Reads container log files. Use the `filestream` input with its [`container` parser](beats://reference/filebeat/filebeat-input-filestream.md#filebeat-input-filestream-parsers-container) instead. | [Container input](beats://reference/filebeat/filebeat-input-container.md) ({{filebeat}} docs) |
+| `docker` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated` | Alias for `container`. | - |
+| `log/docker` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated` | Alias for `container`. | n/a |
 | `entity-analytics` {applies_to}`serverless: preview` {applies_to}`stack: preview` | Collects identity assets, such as users, from external identity providers. | [Entity Analytics input](beats://reference/filebeat/filebeat-input-entity-analytics.md) ({{filebeat}} docs) |
-| `event/file` | Alias for `log`. | n/a |
+| `event/file` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated` | Alias for `log`. | n/a |
 | `event/tcp` | Alias for `tcp`. | n/a |
 | `filestream` | Reads lines from active log files. Replaces and improves on the `log` input. | [filestream input](beats://reference/filebeat/filebeat-input-filestream.md) ({{filebeat}} docs) |
 | `gcp-pubsub` | Reads messages from a Google Cloud Pub/Sub topic subscription. | [GCP Pub/Sub input](beats://reference/filebeat/filebeat-input-gcp-pubsub.md) ({{filebeat}} docs) |
@@ -103,10 +103,10 @@ When you [configure inputs](/reference/fleet/elastic-agent-input-configuration.m
 | `httpjson` | Read messages from an HTTP API with JSON payloads. | [HTTP JSON input](beats://reference/filebeat/filebeat-input-httpjson.md) ({{filebeat}} docs) |
 | `journald` | A system service that collects and stores logging data. | [Journald input](beats://reference/filebeat/filebeat-input-journald.md) ({{filebeat}} docs) |
 | `kafka` | Reads from topics in a Kafka cluster. | [Kafka input](beats://reference/filebeat/filebeat-input-kafka.md) ({{filebeat}} docs) |
-| `log` | DEPRECATED: Use the `filestream` input instead. | n/a |
-| `logfile` | Alias for `log`. | n/a |
+| `log` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated` | Reads lines from log files. Use the `filestream` input instead. | n/a |
+| `logfile` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated` | Alias for `log`. | n/a |
 | `log/redis_slowlog` | Alias for `redis`. | n/a |
-| `log/syslog` | Alias for `syslog`. | n/a |
+| `log/syslog` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated` | Alias for `syslog`. | n/a |
 | `mqtt` | Reads data transmitted using lightweight messaging protocol for small and mobile devices, optimized for high-latency or unreliable networks. | [MQTT input](beats://reference/filebeat/filebeat-input-mqtt.md) ({{filebeat}} docs) |
 | `netflow` | Reads NetFlow and IPFIX exported flows and options records over UDP. | [NetFlow input](beats://reference/filebeat/filebeat-input-netflow.md) ({{filebeat}} docs) |
 | `o365audit` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated` | Retrieves audit messages from Office 365 and Azure AD activity logs. Use the [Microsoft 365 integration](integration-docs://reference/o365.md) instead. | [Office 365 Management Activity API input](beats://reference/filebeat/filebeat-input-o365audit.md) ({{filebeat}} docs) |
@@ -116,7 +116,7 @@ When you [configure inputs](/reference/fleet/elastic-agent-input-configuration.m
 | `tcp` | Reads events over TCP. | [TCP input](beats://reference/filebeat/filebeat-input-tcp.md) ({{filebeat}} docs) |
 | `udp` | Reads events over UDP. | [UDP input](beats://reference/filebeat/filebeat-input-udp.md) ({{filebeat}} docs) |
 | `unix` {applies_to}`serverless: beta` {applies_to}`stack: beta` | Reads events over a stream-oriented Unix domain socket. | [Unix input](beats://reference/filebeat/filebeat-input-unix.md) ({{filebeat}} docs) |
-| `winlog` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+, beta 9.0-9.4` | Reads from one or more event logs using Windows APIs, filters the events based on user-configured criteria, then sends the event data to the configured outputs ({{es}} or {{ls}}). | [Winlogbeat Overview](beats://reference/winlogbeat/index.md) ({{winlogbeat}} docs) |
+| `winlog` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+, beta 9.0-9.4` | Reads from one or more event logs using Windows APIs, filters the events based on user-configured criteria, then sends the event data to the configured outputs ({{es}} or {{ls}}). | [winlog input](beats://reference/filebeat/filebeat-input-winlog.md) ({{filebeat}} docs) |
 
 ::::
 
