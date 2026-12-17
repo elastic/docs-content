@@ -70,7 +70,7 @@ Select the endpoint that matches your deployment:
 - {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.4+` Use **`logs.otel`** for OTel-native data or for a consistent, normalized format. Streams translates ECS field names to OTel equivalents automatically. Use **`logs.ecs`** when your data already uses ECS field names and you want to preserve them without transformation.
 - {applies_to}`stack: preview 9.2-9.3` Use **`logs`**. This is the only wired-stream endpoint available in these versions. Replace `logs.otel` with `logs` in the following examples.
 
-Configure your shipper to use the endpoint:
+Configure your shipper to use the endpoint you selected. The examples use `logs.otel`.
 
 :::::{tab-set}
 
@@ -82,7 +82,7 @@ processors:
     log_statements:
       - context: resource
         statements:
-          - set(attributes["elasticsearch.index"], "logs.otel") # Set to `logs.otel` or `logs.ecs` (Serverless and Stack 9.4+), or `logs` (Stack 9.2–9.3)
+          - set(attributes["elasticsearch.index"], "logs.otel")
 service:
   pipelines:
     logs:
@@ -98,7 +98,7 @@ service:
 filebeat.inputs:
   - type: filestream
     id: my-filestream-id
-    index: logs.otel # Set to `logs.otel` or `logs.ecs` (Serverless and Stack 9.4+), or `logs` (Stack 9.2–9.3)
+    index: logs.otel
     enabled: true
     paths:
       - /var/log/*.log
@@ -120,7 +120,7 @@ output {
   elasticsearch {
     hosts => ["<elasticsearch-host>"]
     api_key => "<your-api-key>"
-    index => "logs.otel" # Set to `logs.otel` or `logs.ecs` (Serverless and Stack 9.4+), or `logs` (Stack 9.2–9.3)
+    index => "logs.otel"
     action => "create"
   }
 }
@@ -156,18 +156,21 @@ POST /logs.otel/_bulk
 
 ### Verify data is flowing
 
-After configuring your data source, confirm data is appearing in Discover.
+1. Open Discover and set the time range to include the timestamps in your logs. If you sent the sample Bulk API request, include the sample date (`2025-05-05`).
+2. Check for documents in your wired stream and its child streams.
 
-In Discover's {{esql}} mode, query the endpoint that you sent data to, together with its child streams, to list the documents that arrived. You don't need to create a {{data-source}} or change a {{kib}} setting first. Enter the following query. Replace `logs.otel` with the endpoint that you selected earlier, such as `logs.ecs` or, in {{stack}} 9.2 and 9.3, `logs`:
+   - In **{{esql}} mode**, query the endpoint and its child streams directly. For example, if you sent logs to `logs.otel`, run the following query. If you used another [endpoint](#get-data-in-wired), replace `logs.otel` in both index patterns.
 
-```esql
-FROM logs.otel,logs.otel.*
-```
+     ```esql
+     FROM logs.otel,logs.otel.*
+     ```
 
-In Discover's classic mode, you first need to make the wired streams index pattern available:
+   - In **classic mode**, use a {{data-source}} to find your wired streams.
 
-1. Manually [create a {{data-source}}](../../../explore-analyze/find-and-organize/data-views/create-data-view.md) for the wired streams index pattern (`logs,logs.*`).
-1. Add the wired streams index pattern (`logs,logs.*`) to the `observability:logSources` {{kib}} advanced setting, which you can open from the navigation menu or by using the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
+     1. [Create a {{data-source}}](../../../explore-analyze/find-and-organize/data-views/create-data-view.md) for the wired streams index pattern (`logs,logs.*`).
+     2. In Discover, select the {{data-source}} you created.
+
+     To include wired streams in your configured log sources, add `logs,logs.*` to the `observability:logSources` advanced setting. You can open **Advanced Settings** from the navigation menu or use the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
 
 Once data appears in Discover, you're ready to start organizing, parsing, and configuring retention for your streams.
 
