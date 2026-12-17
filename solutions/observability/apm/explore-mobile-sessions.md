@@ -18,15 +18,17 @@ The first step is to find the relevant `session.id`. In this example, we’ll wa
 
 The steps to follow are:
 
-* copy the `session.id` from the relevant document.
-* Open the Discover page.
-* In {{esql}} mode, query the data streams that hold spans and events. The query returns the spans and events of the copied `session.id`, oldest first:
+* Copy the `session.id` from the relevant document.
+* Open Discover and set the time range to include the session.
+* In {{esql}} mode, use the copied `session.id` to find the spans and events for that session, oldest first.
 
   ```esql
-  FROM traces-apm*,logs-apm*
-  | WHERE session.id == "<copied session id guid>"
+  FROM traces-apm*,logs-apm*,apm-*,traces-*.otel-*,logs-*.otel-*
+  | WHERE session.id == "<copied session ID>"
   | SORT @timestamp
   ```
+
+  If you use custom APM indices, replace the patterns in `FROM` with the ones that contain your spans and events.
 
 * To use classic mode, [switch to it](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode) if Discover opens in {{esql}} mode. Then select the appropriate data view (use `APM` to search all data streams), and set the filter to the copied `session.id`.
 
