@@ -50,12 +50,14 @@ jobs:
             const message = busy.formatMessage(result);
             const mode = process.env.BUSY_STATUS_MODE;
 
-            core.info(JSON.stringify(result, null, 2));
+            core.info(busy.formatCounts(result));
+            for (const line of busy.formatExcluded(result)) core.info(line);
+            core.info(`Busy: ${result.busy.map((b) => b.login).join(', ') || 'nobody'}`);
             fs.writeFileSync('busy-status.json', JSON.stringify({ mode, message, ...result }, null, 2));
             await core.summary
               .addHeading(`Busy status (${mode})`, 2)
               .addRaw(message, true)
-              .addRaw(`\n\nMembers read: ${result.memberCount}. With a status set: ${result.withStatusCount}.`, true)
+              .addRaw(`\n\n${busy.formatCounts(result)}`, true)
               .write();
             if (result.withStatusCount === 0) {
               core.warning('No member has a status set. If people are known to have one, this token cannot read User.status.');

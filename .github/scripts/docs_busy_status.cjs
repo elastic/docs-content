@@ -9,7 +9,7 @@ const TEAM_MEMBERS_QUERY = `
           nodes {
             login
             name
-            status { indicatesLimitedAvailability expiresAt message }
+            status { indicatesLimitedAvailability expiresAt }
           }
         }
       }
@@ -40,30 +40,38 @@ async function fetchTeamMembers({ github, slug }) {
 }
 
 // Busy means indicatesLimitedAvailability is true and the status has not expired.
-// A person in several teams is listed once.
+// A person in several teams is listed once. The status message is never read or kept.
+// Excluded people have a status but are not Busy, with a reason code only.
 async function fetchBusy({ github, teams, now = new Date() }) {
   const seen = new Map();
+  const teamCounts = {};
   for (const slug of teams) {
-    for (const member of await fetchTeamMembers({ github, slug })) {
+    const teamMembers = await fetchTeamMembers({ github, slug });
+    teamCounts[slug] = teamMembers.length;
+    for (const member of teamMembers) {
       if (!seen.has(member.login)) seen.set(member.login, member);
     }
   }
-  const members = [...seen.values()];
-  const busy = members
-    .filter((m) => m.status && m.status.indicatesLimitedAvailability)
-    .filter((m) => !m.status.expiresAt || new Date(m.status.expiresAt) > now)
-    .map((m) => ({
-      login: m.login,
-      name: m.name || null,
-      expiresAt: m.status.expiresAt || null,
-      message: m.status.message || null,
-    }))
-    .sort((a, b) => a.login.localeCompare(b.login));
+  const members = [...seen.values()].sort((a, b) => a.login.localeCompare(b.login));
+  const busy = [];
+  const excluded = [];
+  for (const m of members) {
+    if (!m.status) continue;
+    if (!m.status.indicatesLimitedAvailability) {
+      excluded.push({ login: m.login, reason: 'not-limited-availability' });
+    } else if (m.status.expiresAt && new Date(m.status.expiresAt) <= now) {
+      excluded.push({ login: m.login, reason: 'expired' });
+    } else {
+      busy.push({ login: m.login, name: m.name || null, expiresAt: m.status.expiresAt || null });
+    }
+  }
   return {
     teams,
+    teamCounts,
     memberCount: members.length,
-    withStatusCount: members.filter((m) => m.status).length,
+    withStatusCount: busy.length + excluded.length,
     busy,
+    excluded,
   };
 }
 
@@ -80,4 +88,14 @@ function formatMessage(result) {
   return [`Busy on ${teams}:`, ...lines, '', 'Set your status to Busy before time off, and clear it when you are back.'].join('\n');
 }
 
-module.exports = { fetchBusy, formatMessage, parseTeams };
+function formatCounts(result) {
+  const perTeam = result.teams.map((slug) => `${slug}: ${result.teamCounts[slug]}`).join(', ');
+  return `Members read per team: ${perTeam}. Combined, each person once: ${result.memberCount}. With a status set: ${result.withStatusCount}.`;
+}
+
+// Log lines for people who have a status but are not listed as Busy. Login and reason code only.
+function formatExcluded(result) {
+  return result.excluded.map((e) => `Not Busy: ${e.login} (${e.reason})`);
+}
+
+module.exports = { fetchBusy, formatCounts, formatExcluded, formatMessage, parseTeams };
