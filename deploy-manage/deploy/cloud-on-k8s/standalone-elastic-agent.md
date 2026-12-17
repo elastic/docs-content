@@ -14,5 +14,5 @@ This section describes how to configure and deploy {{agent}} in [standalone mode
 
 * [Quickstart](quickstart-standalone.md) — Deploy a standalone {{agent}} that collects system metrics and connects to an ECK-managed {{es}} cluster.
 * [Configuration](configuration-standalone.md) — Explore configuration scenarios for {{agent}} on ECK, such as sending data to multiple {{es}} clusters and running the Agent as a non-root user.
-* [Configuration examples](configuration-examples-standalone.md) — Sample manifests for the System and Kubernetes integrations and for configuring multiple outputs, plus guidance on managing local state.
+* [Configuration examples](configuration-examples-standalone.md) — Sample manifests you can adapt to deploy and configure standalone {{agent}} on ECK.
 
