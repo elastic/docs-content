@@ -38,4 +38,4 @@ jobs:
       pr-number: ${{ inputs.pr-number }}
       # Unset means dry-run.
       mode: ${{ vars.DOCS_APPROVAL_MODE }}
-      token-policy: token-policy-c0f92c54a0a8
+      token-policy: token-policy-d9a4652a76c6
