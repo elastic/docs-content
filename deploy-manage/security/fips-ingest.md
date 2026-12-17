@@ -62,13 +62,13 @@ stack: ga 9.6+
 
 Starting with {{stack}} 9.6.1, you can use [{{elastic-defend}}](integration-docs://reference/endpoint.md) with {{agent}} in FIPS mode. In 9.6.0, {{elastic-defend}} isn't FIPS compatible. The FIPS validated cryptographic module that {{elastic-defend}} uses depends on the operating system:
 
-* **Windows**: {{elastic-defend}} ships and loads the OpenSSL FIPS Provider 3.1.2, which is validated under FIPS 140-3 (CMVP Certificate [#4985](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985)). For file hashing, it uses Windows Cryptography API: Next Generation (CNG), the Windows FIPS validated module. For FIPS compliance, turn on the Windows FIPS policy **System cryptography: Use FIPS compliant algorithms for encryption, hashing, and signing**. {{elastic-defend}} doesn't check this setting.
+* **Windows**: {{elastic-defend}} ships and loads the OpenSSL FIPS Provider 3.1.2, which is validated under FIPS 140-3 (CMVP Certificate [#4985](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985)). For FIPS compliance, turn on the Windows FIPS policy **System cryptography: Use FIPS compliant algorithms for encryption, hashing, and signing**. {{elastic-defend}} doesn't check this setting. For file hashing, {{elastic-defend}} uses Windows Cryptography API: Next Generation (CNG), the Windows FIPS validated module.
 * **macOS**: {{elastic-defend}} ships and loads the same OpenSSL FIPS Provider 3.1.2 (CMVP Certificate [#4985](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985)).
-* **Linux**: {{elastic-defend}} uses the FIPS provider of the host's OpenSSL 3, so the host vendor's FIPS validation applies, for example for RHEL or Ubuntu Pro FIPS. The host needs OpenSSL 3 with its FIPS provider, otherwise {{elastic-defend}} doesn't start. For FIPS compliance, run the host in FIPS mode. {{elastic-defend}} doesn't check whether the host runs in FIPS mode, and runs without a warning when it doesn't.
+* **Linux**: {{elastic-defend}} uses the FIPS provider of the host's OpenSSL 3, so the host vendor's FIPS validation applies, for example for Red Hat Enterprise Linux (RHEL) or Ubuntu Pro FIPS. The host needs OpenSSL 3 with its FIPS provider. Without it, {{elastic-defend}} doesn't start. For FIPS compliance, run the host in FIPS mode. {{elastic-defend}} doesn't check whether the host runs in FIPS mode. On a host that doesn't, {{elastic-defend}} runs without a warning.
 
 For the operating environments in which OpenSSL FIPS Provider 3.1.2 was tested, refer to the certificate's [Security Policy](https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp4985.pdf).
 
-For the limitations that apply to {{elastic-defend}} in FIPS mode, refer to [{{elastic-defend}}](#ingest-limitations-defend).
+For the limitations that apply to {{elastic-defend}} in FIPS mode, refer to [FIPS limitations for {{elastic-defend}}](#ingest-limitations-defend).
 
 ## Limitations [ingest-limitations-all]
 
@@ -181,12 +181,15 @@ Running [{{agent}} configured as an OTel Collector](/reference/fleet/otel-agent.
 stack: ga 9.6+
 ```
 
-When you use [{{elastic-defend}} with {{agent}} in FIPS mode](#fips-elastic-defend), these limitations apply:
+Starting with {{stack}} 9.6.1, when you use [{{elastic-defend}} with {{agent}} in FIPS mode](#fips-elastic-defend), these limitations apply:
 
 * {{elastic-defend}} doesn't collect MD5 or SHA-1 file hashes:
   * If an [MD5 or SHA-1 advanced setting](/solutions/security/configure-elastic-defend/configure-data-volume-for-elastic-endpoint.md#md5-sha1-hashes) is turned on, the `configure_hashes` action fails in the policy response and {{elastic-defend}} shows a degraded status. The same happens when a trusted application, {{elastic-endpoint}} exception, event filter, or blocklist entry references an MD5 or SHA-1 field. The status recovers when you turn off the setting or remove the entries.
-  * Conditions on MD5 or SHA-1 fields never match, except a top-level `does not exist` condition, which always matches, so an entry that relies on it can match more events than you intend. Use SHA-256 hashes instead.
-* {{elastic-defend}} ignores output TLS settings that FIPS mode doesn't allow, such as TLS 1.0 or 1.1, cipher suites with RSA key exchange or ChaCha20, or the X25519 curve. It keeps the allowed values in those settings. It reports a warning for the `load_config` action, so the policy response shows a warning for every protection, and {{elastic-defend}} shows a degraded status until you remove those settings.
+  * Conditions on MD5 or SHA-1 fields never match, except a top-level `does not exist` condition, which always matches. An entry that relies on that condition can match more events than you intend. Use SHA-256 hashes instead.
+* {{elastic-defend}} ignores output TLS settings that FIPS mode doesn't allow, such as TLS 1.0 or 1.1, cipher suites with RSA key exchange or ChaCha20, or the X25519 curve:
+  * It keeps the allowed values in those settings.
+  * It reports a warning for the `load_config` action, so the policy response shows a warning for every protection and {{elastic-defend}} shows a degraded status.
+  * The status recovers when you remove the unsupported settings.
 * To switch a host between the FIPS and non-FIPS {{agent}}, [uninstall {{agent}}](/solutions/security/configure-elastic-defend/uninstall-elastic-agent.md) and install the other package. If tamper protection is on, the uninstall requires the uninstall token. Upgrading {{agent}} doesn't switch between the FIPS and non-FIPS packages.
 
 ### Elastic integrations that are not FIPS compatible [ingest-limitations-integrations]
