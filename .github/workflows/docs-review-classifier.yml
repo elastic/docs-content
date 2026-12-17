@@ -12,6 +12,8 @@ on:
         type: boolean
         default: true
   # Automatic mode: classify every pull request, including forks.
+  # The repo variable REVIEW_CLASSIFIER_MODE decides what a pull_request run does:
+  # unset or `dry-run` writes the result to the job summary only; `enforce` posts the comment and labels.
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
 
@@ -30,4 +32,6 @@ jobs:
     uses: elastic/docs-actions/.github/workflows/review-classifier.yml@v1
     with:
       pr-number: ${{ inputs.pr-number }}
-      dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+      # pull_request runs are dry runs unless REVIEW_CLASSIFIER_MODE is exactly `enforce`.
+      # workflow_dispatch runs keep their own dry-run input.
+      dry-run: ${{ github.event_name == 'pull_request' && vars.REVIEW_CLASSIFIER_MODE != 'enforce' || github.event_name == 'workflow_dispatch' && inputs.dry-run }}
