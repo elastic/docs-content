@@ -1,6 +1,6 @@
 ---
 navigation_title: Connect an MCP host
-description: Add the the Elastic Global MCP Service to your MCP host, complete OAuth sign-in, and confirm the connection by listing Serverless projects or creating one.
+description: Add the Elastic Global MCP Service to your MCP host, complete OAuth sign-in, and confirm the connection by listing Serverless projects or creating one.
 type: how-to
 # Lifecycle is unconfirmed. preview is a placeholder until product names preview, beta, or ga.
 applies_to:
@@ -25,7 +25,7 @@ After you authorize it, the host acts with your permissions.
 You need the following before you connect:
 
 - An {{ecloud}} account. If you don't have one yet, [sign up](/deploy-manage/deploy/elastic-cloud/create-an-organization.md).
-- An MCP host that supports OAuth 2.1, such as Claude Code, Cursor, Visual Studio Code, Codex, or Gemini CLI.
+- An MCP host that supports OAuth 2.1, such as Claude Code, Cursor, Visual Studio Code, Codex, or Antigravity.
 
 An existing {{serverless-short}} project is optional.
 You can create one from the host after you connect if you have the `admin` [predefined role](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles-table) or an equivalent custom role.
@@ -39,8 +39,6 @@ This service can't reach a project that uses [private connectivity](/deploy-mana
 ::::::{stepper}
 
 :::::{step} Add the server
-
-Add {{mcp-service-mcp-url}} to your host.
 
 Choose the instructions for your host.
 
@@ -64,7 +62,10 @@ Add the following to `.cursor/mcp.json` in your project or home directory:
 {
   "mcpServers": {
     "elastic": {
-      "url": "{{mcp-service-mcp-url}}"
+      "url": "{{mcp-service-mcp-url}}",
+      "auth": {
+        "CLIENT_ID": "https://cursor.com/oauth/mcp-client.json"
+      }
     }
   }
 }
@@ -99,22 +100,27 @@ codex mcp add elastic --url {{mcp-service-mcp-url}}
 
 :::
 
-:::{tab-item} Gemini CLI
+:::{tab-item} Antigravity
 
-Add the following to `~/.gemini/settings.json`:
+Run the following command:
+
+```bash subs=true
+agy mcp add elastic {{mcp-service-mcp-url}}
+```
+
+Alternatively, add the following to `~/.gemini/config/mcp_config.json`, or to `.agents/mcp_config.json` in your workspace:
 
 ```json subs=true
 {
   "mcpServers": {
     "elastic": {
-      "httpUrl": "{{mcp-service-mcp-url}}",
-      "oauth": {
-        "enabled": true
-      }
+      "serverUrl": "{{mcp-service-mcp-url}}"
     }
   }
 }
 ```
+
+To start sign-in from the Antigravity CLI, enter `/mcp`, select the `elastic` server, then select **Authenticate**.
 
 :::
 
@@ -164,7 +170,7 @@ You can create and update projects through this service. You can't delete a proj
 
 ChatGPT, Gemini Enterprise, and Amazon Bedrock AgentCore need you to register an OAuth application in that host, not only add a URL.
 
-Unlike when you [connect a host to {{agent-builder}}](/deploy-manage/app-connections/connect-mcp-host.md), this service does not use a {{kib}} OAuth client. Use {{mcp-service-mcp-url}} as the server URL and follow the host's documentation for a remote MCP server that requires sign-in.
+Unlike when you [connect a host to {{agent-builder}}](/deploy-manage/app-connections/connect-mcp-host.md), this service does not use a {{kib}} OAuth client. Use {subs}`{{mcp-service-mcp-url}}` as the server URL and follow the host's documentation for a remote MCP server that requires sign-in.
 
 ## Next steps [connect-elastic-mcp-service-next-steps]
 

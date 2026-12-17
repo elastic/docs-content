@@ -484,6 +484,8 @@ If you cannot connect to Elastic Maps Service from the {{kib}} server or browser
 
 {{hosted-ems}} is a self-managed version of Elastic Maps Service offered as a Docker image that provides both the EMS basemaps and EMS boundaries. The image is bundled with basemaps up to zoom level 8. After connecting it to your {{es}} cluster for license validation, you have the option to download and configure a more detailed basemaps database.
 
+If you use {{eck}} (ECK), you can [deploy {{hosted-ems}} on Kubernetes](/deploy-manage/deploy/cloud-on-k8s/elastic-maps-server.md). To run {{hosted-ems}} directly with Docker, follow these steps.
+
 1. Pull the {{hosted-ems}} Docker image.
 
     ```bash subs=true

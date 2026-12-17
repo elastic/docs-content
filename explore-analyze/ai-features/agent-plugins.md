@@ -16,15 +16,19 @@ products:
 # Elastic plugins for AI agents [elastic-agent-plugins]
 
 Elastic publishes official, open-source plugins for AI agent tools.
-A plugin packages Elastic components, such as [agent skills](agent-skills.md) and a connection to the [Elastic Docs MCP server](/get-started/machine-readable-docs.md#docs-mcp-server), so you can add them to your agent in one step from the tool's own plugin marketplace.
+A plugin packages Elastic components, such as [agent skills](agent-skills.md) and a connection to an Elastic MCP server, so you can add them to your agent in one step from the tool's own plugin marketplace.
+Which components a plugin includes depends on the tool, as described in [What a plugin can include](#what-a-plugin-can-include).
 You install a plugin in the AI tool, not in {{es}}, {{kib}}, or your {{serverless-short}} project.
 
 ## Available plugins
 
-| Plugin | Install from | Source |
-| --- | --- | --- |
-| [Elastic plugin for Claude](agent-plugins/claude-plugin.md) | Claude **Settings** → **Plugins** → **Discover** | [elastic/claude-plugin](https://github.com/elastic/claude-plugin) |
-| [Elastic plugin for Cursor](agent-plugins/cursor-plugin.md) | Cursor **Customize**, or the [Cursor Marketplace](https://cursor.com/marketplace/elastic) | [elastic/cursor-plugins](https://github.com/elastic/cursor-plugins) |
+The plugins work independently, and you can use more than one at a time.
+
+| Plugin | What it connects the agent to | Install from | Source |
+| --- | --- | --- | --- |
+| [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md) {applies_to}`serverless: preview` | Agent skills and the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md), so the agent can work with the {{serverless-short}} projects you can access | The ChatGPT **Plugins** tab, `/plugins` in Codex CLI, or the [plugin page in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b19b5adbb048191b4f3b550d0733507) | [elastic/agent-plugin](https://github.com/elastic/agent-plugin) |
+| [Elastic plugin for Claude](agent-plugins/claude-plugin.md) | Agent skills and the Elastic Docs MCP server. Doesn't connect the agent to your data | Claude **Settings** → **Plugins** → **Discover** | [elastic/claude-plugin](https://github.com/elastic/claude-plugin) |
+| [Elastic plugin for Cursor](agent-plugins/cursor-plugin.md) | Agent skills and the Elastic Docs MCP server. Doesn't connect the agent to your data | Cursor **Customize**, or the [Cursor Marketplace](https://cursor.com/marketplace/elastic) | [elastic/cursor-plugins](https://github.com/elastic/cursor-plugins) |
 
 ## What a plugin can include
 
@@ -39,7 +43,11 @@ Agent skills
 Elastic Docs MCP server
 :   A connection to the public [Elastic Docs MCP server](/get-started/machine-readable-docs.md#docs-mcp-server), which lets the agent search and retrieve Elastic documentation during a conversation.
 
-Elastic plugins currently don't include credentials or a connection to your deployment or project.
+{{mcp-service}} {applies_to}`serverless: preview`
+:   A connection to the [{{mcp-service}}](/explore-analyze/ai-features/elastic-mcp-service.md), which lets the agent work with the {{serverless-full}} projects you can access after you sign in.
+    Of the Elastic plugins, only the [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md) includes this.
+
+Elastic plugins don't include credentials. Apart from the [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md), which connects to {{serverless-short}} projects after you sign in, they don't include a connection to your deployment or project either.
 To let the agent work with your data, install and configure the [Elastic CLI](cli://index.md). Most skills that act on a cluster or on {{ecloud}} run their operations through it.
 
 ## Plugins compared to installing skills directly

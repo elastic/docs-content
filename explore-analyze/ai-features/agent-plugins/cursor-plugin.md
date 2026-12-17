@@ -13,6 +13,7 @@ products:
   - id: cloud-serverless
 sub:
   plugin-host: "Cursor"
+  skill-invocation-prefix: "/"
   skill-command-example: "/elasticsearch-esql"
 ---
 

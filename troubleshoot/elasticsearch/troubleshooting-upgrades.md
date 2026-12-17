@@ -73,11 +73,20 @@ If a node doesn't rejoin the cluster, inspect its restart logs.
 
 While a node is restarting, you can tail its logs for information about the upgrade-and-restart process. Try filtering for logs related to [discovery and cluster formation](/deploy-manage/distributed-architecture/discovery-cluster-formation.md) events. For example:
 
-* In [Discover](/explore-analyze/discover.md) on an attached [monitoring cluster](/deploy-manage/monitor/stack-monitoring.md), apply a [Lucene filter](/explore-analyze/query-filter/languages/lucene-query-syntax.md) on `.monitoring*`:
+* In [Discover](/explore-analyze/discover.md) on an attached [monitoring cluster](/deploy-manage/monitor/stack-monitoring.md), search the {{es}} logs that you ship there. The index depends on how you ship the logs: `logs-elasticsearch.server-*` for {{agent}}, `filebeat-*` for {{filebeat}}, and `elastic-cloud-logs-*` on {{ech}} and {{ece}}.
 
-	```text
-	"node-join" OR "node-left" OR "master node changed" OR "elected-as-master" exitcode OR initializing OR fatal OR "publish_address"
-	```
+	* In {{esql}} mode, filter the logs with the [`QSTR` function](elasticsearch://reference/query-languages/esql/functions-operators/search-functions/qstr.md). Because the query names all three indices, it works with any of them:
+
+		```esql
+		FROM logs-elasticsearch.server-*,filebeat-*,elastic-cloud-logs-*
+		| WHERE QSTR("""("node-join" OR "node-left" OR "master node changed" OR "elected-as-master" exitcode OR initializing OR fatal OR "publish_address")""")
+		```
+
+	* In classic mode, select a data view for your log index, switch the search language to [Lucene](/explore-analyze/query-filter/languages/lucene-query-syntax.md), and enter:
+
+		```text
+		"node-join" OR "node-left" OR "master node changed" OR "elected-as-master" exitcode OR initializing OR fatal OR "publish_address"
+		```
 
 * On the host, `tail` the [{{es}} logs](/deploy-manage/monitor/logging-configuration.md) through a `grep` filter:
 
