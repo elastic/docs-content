@@ -135,11 +135,11 @@ If you select one field—for example, `host.name`—and `Host A` matches the co
 Configure how the rule responds when it has no data to evaluate or when a previously detected group stops reporting.
 
 :::::{applies-switch}
-::::{applies-item} {serverless: ga, stack: ga 9.4+}
+::::{applies-item} {serverless: ga, stack: ga 9.2+}
 
 Under **If there is no data**, choose one of the following options.
 
-- **Recover active alerts**. Recover active alerts when data is missing without creating new alerts.
+- **Recover active alerts**: Recover active alerts when data is missing without creating new alerts.
 
   If you upgrade from a version that used the **Alert me if there's no data** checkbox, rules with that option unchecked continue to behave this way.
 
@@ -149,7 +149,7 @@ Under **If there is no data**, choose one of the following options.
 - **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
 
 ::::
-::::{applies-item} stack: ga 9.0-9.3
+::::{applies-item} stack: ga 9.0-9.1
 
 To get an alert about missing data, select **Alert me if there's no data**.
 

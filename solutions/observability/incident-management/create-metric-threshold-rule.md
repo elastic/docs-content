@@ -69,7 +69,7 @@ Configure how the rule responds when it has no data to evaluate or when a previo
 
 :::::{applies-switch}
 
-::::{applies-item} stack: ga 9.2.5!+
+::::{applies-item} stack: ga 9.2+
 
 Under **If there is no data**, choose one of the following options.
 
@@ -79,9 +79,9 @@ Under **If there is no data**, choose one of the following options.
 :width: 90%
 :::
 
-- **Recover active alerts**. Recover active alerts when data is missing without creating new alerts.
+- **Recover active alerts**: Recover active alerts when data is missing without creating new alerts.
 
-  If you upgrade from a version that used the **Alert me if there's no data** checkbox, rules with that option unchecked continue to behave this way.
+  If you upgrade from a version that used the no-data checkboxes, rules without grouping that had **Alert me if there's no data** unchecked continue to behave this way. Grouped rules show this option if **Alert me if a group stops reporting data** was unchecked, even when **Alert me if there's no data** was selected.
 
 - **Alert me about the missing data**
   - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
@@ -90,17 +90,17 @@ Under **If there is no data**, choose one of the following options.
 
 ::::
 
-::::{applies-item} stack: ga 9.0-9.2.4!
+::::{applies-item} stack: ga 9.0-9.1
 
-To get alerts about missing data, select the no-data alerting checkbox in the rule settings.
+To get alerts about missing data, use the no-data alerting checkboxes in the rule settings.
 
 :::{warning}
-When missing-data alerts are turned off, Kibana can mark an active alert as recovered if data stops arriving.
+When missing-data alerts are turned off, Kibana can mark an active alert as recovered if data stops arriving. In a grouped rule, this also happens when a group stops reporting, unless **Alert me if a group stops reporting data** is selected.
 :::
 
-The checkbox label and when Kibana triggers an alert depend on whether you use **Group alerts by**.
+Which checkboxes are available depends on whether you use **Group alerts by**.
 
-For a rule without grouping, expand **Advanced options** and select **Alert me if there's no data**. This setting alerts you when the metrics stop reporting over the expected time period or when the rule fails to query {{es}}.
+For any rule, grouped or not, expand **Advanced options** and select **Alert me if there's no data**. This setting alerts you when the metrics stop reporting over the expected time period or when the rule fails to query {{es}}.
 
 :::{image} /solutions/images/observability-metrics-alert-nodata.png
 :alt: Metric threshold rule with the missing-data checkbox under Advanced options
@@ -108,7 +108,7 @@ For a rule without grouping, expand **Advanced options** and select **Alert me i
 :width: 90%
 :::
 
-For a grouped rule, select **Alert me if a group stops reporting data**. This setting alerts you when a previously detected group stops reporting metrics over the expected time period.
+For a grouped rule, you can also select **Alert me if a group stops reporting data**. This setting alerts you when a previously detected group stops reporting metrics over the expected time period.
 
 :::{image} /solutions/images/observability-metrics-alertfiltersandgroup-nodata-alert.png
 :alt: Metric threshold rule with the missing-data checkbox for grouped rules
