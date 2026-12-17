@@ -370,7 +370,9 @@ When you open a pull request to submit API documentation changes, this linter ru
 
 When you open a pull request, the `docs-build` CI check builds a preview of the API Explorer from the files in `oas_docs/output` on your branch. Open the preview link from the pull request. Your changes appear under `/api/kibana/next/` for {{kib}} and `/api/kibana-serverless/` for {{kib}} Serverless.
 
-The preview shows your changes after the generated OpenAPI files are up to date, so run `make api-docs` first if you changed the OpenAPI files locally.
+The preview links appear in a `github-actions` comment once a commit changes `oas_docs/output`.
+The `kibana-ci` check regenerates those files and commits any differences to your branch, but it doesn't run on draft pull requests.
+On a draft, comment `/ci`, add the `ci:build-draft` label, or run `make api-docs` and commit the result.
 ::::
 
 :::::{step} Open a pull request
