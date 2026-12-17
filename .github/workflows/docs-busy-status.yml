@@ -42,32 +42,20 @@ jobs:
         with:
           github-token: ${{ steps.token.outputs.token }}
           script: |
-            const fs = require('fs');
             const busy = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/docs_busy_status.cjs`);
             const teams = busy.parseTeams(process.env.BUSY_STATUS_TEAMS);
             const result = await busy.fetchBusy({ github, teams });
-
-            const message = busy.formatMessage(result);
             const mode = process.env.BUSY_STATUS_MODE;
 
-            core.info(busy.formatCounts(result));
-            for (const line of busy.formatExcluded(result)) core.info(line);
-            core.info(`Busy: ${result.busy.map((b) => b.login).join(', ') || 'nobody'}`);
-            fs.writeFileSync('busy-status.json', JSON.stringify({ mode, message, ...result }, null, 2));
+            // Counts only. This repo is public, so no logins or names are printed.
+            const run = busy.renderRun(result, mode);
+            core.info(run.counts);
+            core.notice(run.notice);
             await core.summary
-              .addHeading(`Busy status (${mode})`, 2)
-              .addRaw(message, true)
-              .addRaw(`\n\n${busy.formatCounts(result)}`, true)
+              .addHeading(run.heading, 2)
+              .addRaw(run.counts, true)
               .write();
-            if (result.withStatusCount === 0) {
-              core.warning('No member has a status set. If people are known to have one, this token cannot read User.status.');
-            }
+            if (run.warning) core.warning(run.warning);
             if (mode === 'enforce') {
               core.notice('BUSY_STATUS_MODE is enforce, but posting to Slack is not implemented yet. Nothing was posted.');
             }
-
-      - name: Upload Busy status JSON
-        uses: actions/upload-artifact@v7
-        with:
-          name: busy-status
-          path: busy-status.json

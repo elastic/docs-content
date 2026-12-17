@@ -88,14 +88,37 @@ function formatMessage(result) {
   return [`Busy on ${teams}:`, ...lines, '', 'Set your status to Busy before time off, and clear it when you are back.'].join('\n');
 }
 
+const EXCLUDE_REASONS = ['expired', 'not-limited-availability'];
+
+// Counts only. No logins, names or expiry. This is the only text a run may print.
 function formatCounts(result) {
   const perTeam = result.teams.map((slug) => `${slug}: ${result.teamCounts[slug]}`).join(', ');
-  return `Members read per team: ${perTeam}. Combined, each person once: ${result.memberCount}. With a status set: ${result.withStatusCount}.`;
+  const byReason = EXCLUDE_REASONS
+    .map((reason) => `${reason}: ${result.excluded.filter((e) => e.reason === reason).length}`)
+    .join(', ');
+  return [
+    `Members read per team: ${perTeam}.`,
+    `Combined, each person once: ${result.memberCount}.`,
+    `With a status set: ${result.withStatusCount}.`,
+    `Busy: ${result.busy.length}.`,
+    `Not Busy, by reason: ${byReason}.`,
+  ].join(' ');
 }
 
-// Log lines for people who have a status but are not listed as Busy. Login and reason code only.
-function formatExcluded(result) {
-  return result.excluded.map((e) => `Not Busy: ${e.login} (${e.reason})`);
+// Everything a run writes to the log and the job summary, counts only.
+// formatMessage (names and expiry) is for the Slack post in #1336 and is never part of this.
+function renderRun(result, mode) {
+  const counts = formatCounts(result);
+  return {
+    heading: `Busy status (${mode})`,
+    counts,
+    notice: result.busy.length === 0
+      ? 'Busy count is 0 on the configured teams.'
+      : `Busy count is ${result.busy.length} on the configured teams.`,
+    warning: result.withStatusCount === 0
+      ? 'No member has a status set. If people are known to have one, this token cannot read User.status.'
+      : null,
+  };
 }
 
-module.exports = { fetchBusy, formatCounts, formatExcluded, formatMessage, parseTeams };
+module.exports = { fetchBusy, formatMessage, parseTeams, renderRun };
