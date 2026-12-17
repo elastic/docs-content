@@ -123,7 +123,7 @@ Follow the guidelines below for your specific deployment type:
 ::::{applies-item} ess:
 
 The {{ecloud}} platform facilitates major upgrades by doing the following:
-* Automatically creating a snapshot before the upgrade.
+* Automatically attempting to take a snapshot before and after the upgrade.
 * Detecting deprecated settings and index compatibility issues.
 * Blocking the upgrade until all issues are resolved through the Upgrade Assistant, ensuring a reliable outcome.
 
@@ -149,7 +149,7 @@ You should make sure to:
 ::::{applies-item} ece:
 
 {{ece}} platform facilitates major upgrades by doing the following:
-* When [snapshots are configured](/deploy-manage/tools/snapshot-and-restore/cloud-enterprise.md), automatically creating a snapshot before the upgrade.
+* When [snapshots are configured](/deploy-manage/tools/snapshot-and-restore/cloud-enterprise.md), automatically attempting to take a snapshot before and after the upgrade.
 * Detecting deprecated settings and index compatibility issues.
 * Blocking the upgrade until all issues are resolved through the Upgrade Assistant, ensuring a reliable outcome.
 
@@ -330,7 +330,7 @@ Follow the guidelines below for your specific deployment type:
 ::::{applies-item} ess:
 
 The {{ecloud}} platform facilitates major upgrades by doing the following:
-* Automatically creating a snapshot before the upgrade.
+* Automatically attempting to take a snapshot before and after the upgrade.
 * Detecting deprecated settings and index compatibility issues.
 * Blocking the upgrade until all issues are resolved through the Upgrade Assistant, ensuring a reliable outcome.
 
@@ -367,7 +367,7 @@ If you're running an {{ece}} version earlier than 4.x, ensure that you [upgrade 
 :::
 
 {{ece}} platform facilitates major upgrades by:
-* When [snapshots are configured](/deploy-manage/tools/snapshot-and-restore/cloud-enterprise.md), automatically creating a snapshot before the upgrade.
+* When [snapshots are configured](/deploy-manage/tools/snapshot-and-restore/cloud-enterprise.md), automatically attempting to take a snapshot before and after the upgrade.
 * Detecting deprecated settings and index compatibility issues.
 * Blocking the upgrade until all issues are resolved through the Upgrade Assistant, ensuring a reliable outcome.
 
