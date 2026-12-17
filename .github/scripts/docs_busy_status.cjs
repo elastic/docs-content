@@ -67,4 +67,17 @@ async function fetchBusy({ github, teams, now = new Date() }) {
   };
 }
 
-module.exports = { fetchBusy, parseTeams };
+function formatExpiry(expiresAt) {
+  return expiresAt ? `until ${expiresAt.slice(0, 10)} (UTC)` : 'no end date set';
+}
+
+function formatMessage(result) {
+  const teams = result.teams.join(', ');
+  if (result.busy.length === 0) {
+    return `Nobody on ${teams} is Busy. Set your status to Busy before time off, and clear it when you are back.`;
+  }
+  const lines = result.busy.map((b) => `- @${b.login}${b.name ? ` (${b.name})` : ''}: ${formatExpiry(b.expiresAt)}`);
+  return [`Busy on ${teams}:`, ...lines, '', 'Set your status to Busy before time off, and clear it when you are back.'].join('\n');
+}
+
+module.exports = { fetchBusy, formatMessage, parseTeams };
