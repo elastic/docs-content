@@ -129,7 +129,7 @@ The following AI coding agents are compatible with the Agent Skills format:
 | Roo | `.roo/skills` |
 | Cline | `.agents/skills` |
 | GitHub Copilot | `.agents/skills` |
-| Gemini CLI | `.agents/skills` |
+| Antigravity | `.agents/skills` |
 
 ## Updating skills
 
