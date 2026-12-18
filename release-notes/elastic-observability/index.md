@@ -186,7 +186,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 #### Alerting and SLOs [elastic-observability-9.5.9-fixes-alerting-and-slos]
 
-* Fixes SLO burn rates on the SLO details page and in composite SLO summaries being calculated over windows that end twice the SLO delay before the current time. They now apply the delay once, matching the SLO burn rate rule [#311183]({{kib-pull}}311183).
+* Fixes burn rates on the SLO details page and in composite SLO summaries leaving out recent data and not matching the SLO burn rate rule, because the SLO delay was applied twice [#311183]({{kib-pull}}311183).
 
 #### {{product.apm}} [elastic-observability-9.5.9-fixes-apm]
 
