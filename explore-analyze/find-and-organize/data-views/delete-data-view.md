@@ -12,10 +12,13 @@ products:
 When you delete a {{data-source}}, you can't recover its field formatters, runtime fields, source filters, or field popularity data. Deleting a {{data-source}} doesn't remove any indices or data documents from {{es}}.
 
 ::::{warning}
-Deleting a {{data-source}} can break visualizations, saved Discover sessions, and other saved objects that reference it.
+Deleting a {{data-source}} can break visualizations and other saved objects that reference it.
 ::::
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` You can [recover a saved Discover session](../../discover/save-open-search.md#recover-discover-session) by selecting a replacement {{data-source}} for each affected tab.
+Saved Discover sessions stay in the library. If a session uses the deleted {{data-source}} in classic mode:
+
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` The session opens, and you can [replace the missing {{data-source}}](../../discover/save-open-search.md#recover-discover-session) in each affected tab.
+- {applies_to}`stack: ga 9.0-9.6` When **Discover** tries to load the missing {{data-source}}, it redirects you to **{{stack-manage-app}}**. This can block access to the entire session.
 
 ## Before you begin [delete-data-view-prereqs]
 

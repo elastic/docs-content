@@ -187,6 +187,8 @@ stack: ga 9.4
 
 A Discover session panel displays one tab at a time. When the underlying session has multiple tabs, you can change which tab the panel shows. This applies to panels that you added from the library. A panel that you created on the dashboard has a single tab.
 
+If the selected tab's {{data-source}} is missing, you can switch to another tab without changing the saved session.
+
 1. On the dashboard, hover over the panel and select {icon}`pencil` **Edit Discover session configuration**.
 2. From the tab selector, select the tab you want to display.
 
@@ -199,6 +201,11 @@ A Discover session panel displays one tab at a time. When the underlying session
 3. Select **Apply**. To keep the tab that the panel showed before, select **Discard** instead.
 
 **Result:** The panel shows the tab you selected.
+
+:::{tip}
+:applies_to: { serverless: ga, stack: ga 9.7+ }
+If you want to keep the same tab, [replace its missing {{data-source}} in **Discover**](save-open-search.md#recover-discover-session). Saving the session updates other linked panels that display the tab.
+:::
 
 ## Next steps
 
