@@ -51,6 +51,15 @@ stack: preview 9.3
 :::{include} ../_snippets/multi-value-esql-controls.md
 :::
 
+### Make selection optional in a Discover control [esql-any-controls]
+```{applies_to}
+serverless: preview
+stack: preview 9.7
+```
+
+:::{include} ../_snippets/any-esql-controls.md
+:::
+
 ### Edit a variable control in Discover [edit-a-variable-control]
 
 To change a control, hover over it and select the {icon}`pencil` edit button. You can change every option except the name, so the `?` or `??` prefix stays the same. For the options, refer to [](#add-variable-control). When you save your edits, Discover updates the control for your query.
