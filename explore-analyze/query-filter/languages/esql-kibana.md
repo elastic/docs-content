@@ -196,7 +196,10 @@ Not sure how to write an {{esql}} query? Describe what you want from your data i
    - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Review the highlighted changes. To accept them and run the query, select **Replace** or **Keep**, whichever appears. Running the current query also accepts the changes. To keep your original query instead, select **Undo**.
    - {applies_to}`stack: preview =9.5` The editor replaces or updates the current query and runs it immediately.
 
-   {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` If you switch tabs in **Discover** or run a different query before accepting the changes, the editor discards the suggestion.
+   If you want to switch tabs in **Discover** or run a different query while a suggestion is pending:
+
+   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` Switching tabs or running a different query discards the suggestion.
+   - {applies_to}`stack: preview =9.6` Accept the suggestion or select **Undo** first. Otherwise, switching tabs can append the suggestion to your original query.
 
 5. After the query runs, review the results and refine the query as needed. You can return to it from your [query history](#esql-kibana-query-history).
 
