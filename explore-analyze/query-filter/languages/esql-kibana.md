@@ -327,6 +327,10 @@ FROM my_index
 | WHERE custom_timestamp >= ?_tstart AND custom_timestamp < ?_tend
 ```
 
+This `WHERE` condition limits the results in **Discover** and {{esql}} visualizations to the selected time range. It includes the start time (`>= ?_tstart`) but excludes the end time (`< ?_tend`). To include the end time, use `<= ?_tend` as in the [sample orders example](../../discover/esql-results.md#_esql_and_time_series_data).
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` In **Discover** and {{esql}} visualizations, a [warning about a missing time field](#_warnings) means {{kib}} didn't apply the time filter automatically.
+
 You can also use the `?_tstart` and `?_tend` parameters with the [`BUCKET`](elasticsearch://reference/query-languages/esql/functions-operators/grouping-functions/bucket.md) function to create auto-incrementing time buckets in {{esql}} visualizations. For example:
 
 ```esql
