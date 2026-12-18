@@ -32,8 +32,8 @@ The first time a case is created or used in a space, {{kib}} creates a managed *
 
 3. Search, filter, or visualize the fields you need. For example, you can explore the effort recorded on a case.
 
-   - In {{esql}} mode, [extract the value with `FIELD_EXTRACT`](analyze-case-fields.md#analyze-case-fields-field-extract).
-   - In the **Case Analytics** {{data-source}}, filter the field list by `_as_` to find typed fields such as `case.effort_as_integer`.
+   - If you're using Discover's {{esql}} mode, [extract the value with `FIELD_EXTRACT`](analyze-case-fields.md#analyze-case-fields-field-extract).
+   - If you're using the **Case Analytics** {{data-source}}, filter the field list by `_as_` to find typed fields such as `case.effort_as_integer`.
 
 You can save visualizations to dashboards and use the same indices as the basis for [alerting rules](../alerting.md), like any other {{es}} data.
 ::::
