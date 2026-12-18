@@ -770,6 +770,8 @@ POST _inference/chat_completion/eis-jina-ocr-v1/_stream
 }
 ```
 
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` You can also send a non-streaming chat completion request by omitting the `/_stream` suffix. For details, refer to [Non-streaming](/explore-analyze/elastic-inference/inference-api.md#chat-completion-non-streaming).
+
 #### Reranker models [jina-eis-rerank]
 
 The following examples use the `rerank` task type. Create an {{infer}} endpoint and reference the `inference_id` in `rerank` {{infer}} tasks:
