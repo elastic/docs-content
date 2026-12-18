@@ -6,6 +6,7 @@ applies_to:
     security: deprecated
 products:
   - id: security
+  - id: cloud-serverless
 ---
 
 
@@ -24,19 +25,19 @@ Before following this guide, review the [Knowledge Base](/solutions/security/ai/
 
 ## Add relevant data from various sources to Knowledge Base
 
-AI Assistant is more useful for incident response when it can access information about your organization's specific infrastructure, threat hunting playbooks, personnel, and processes. You can add this data to Knowledge Base, for example using a [content crawler](elasticsearch://reference/search-connectors/index.md) or by uploading a file. This section provides several examples of useful data and how to add it. 
+AI Assistant is more useful for incident response when it can access information about your organization's specific infrastructure, threat hunting playbooks, personnel, and processes. You can add this data to Knowledge Base, for example using a [content crawler](elasticsearch://reference/search-connectors/index.md) or by uploading a file. This section provides several examples of useful data and how to add it.
 
 :::{include} /solutions/_snippets/content-crawlers-rename-note.md
 :::
 
 ### Add your Slack messages to Knowledge Base
 
-You can add messages from Slack channels to Knowledge Base using the Slack content crawler. For instance, if you have a Slack channel that contains information about ongoing incidents, you could include that information in Knowledge Base to give AI Assistant more context about what your security team is dealing with. 
+You can add messages from Slack channels to Knowledge Base using the Slack content crawler. For instance, if you have a Slack channel that contains information about ongoing incidents, you could include that information in Knowledge Base to give AI Assistant more context about what your security team is dealing with.
 
 1. Find the **Content crawlers** (or **Content connectors** in earlier versions) page in the navigation or using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Click **New Content Crawler** (or **New Connector** in earlier versions).
 3. Follow the steps to [create a content crawler](/solutions/security/get-started/content-crawlers.md). During setup, select `Slack`, then follow the steps to [configure a Slack content crawler](elasticsearch://reference/search-connectors/es-connectors-slack.md). This ingests your selected data into {{es}}.
-4. Follow the instructions to [add an index to Knowledge Base](/solutions/security/ai/ai-assistant-knowledge-base.md#). Select the index you created while setting up your new content crawler.
+4. Follow the instructions to [add an index to Knowledge Base](/solutions/security/ai/ai-assistant-knowledge-base.md#knowledge-base-add-knowledge-index). Select the index you created while setting up your new content crawler.
 
 ### Add your on-call rotation to Knowledge Base
 
@@ -54,12 +55,12 @@ Whichever method you use to add the information to Knowledge Base, consider maki
 
 ### Add your threat hunting playbooks to Knowledge Base
  
-If you have threat hunting playbooks stored in a GitHub repository, you can add them to Knowledge Base using the GitHub content crawler. This enables AI Assistant to tell your team about your organization's standard practices for responding to a wide range of potential threats. 
+If you have threat hunting playbooks stored in a GitHub repository, you can add them to Knowledge Base using the GitHub content crawler. This enables AI Assistant to tell your team about your organization's standard practices for responding to a wide range of potential threats.
 
 1. Find the **Content crawlers** (or **Content connectors** in earlier versions) page in the navigation or using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Click **New Content Crawler** (or **New Connector** in earlier versions).
 3. Follow the steps to [create a content crawler](/solutions/security/get-started/content-crawlers.md). During setup, select `GitHub`, then follow the steps to [configure a GitHub content crawler](elasticsearch://reference/search-connectors/es-connectors-github.md). This ingests your selected data into {{es}}.
-4. Follow the instructions to [add an index to Knowledge Base](/solutions/security/ai/ai-assistant-knowledge-base.md#). Select the index you created while setting up your new content crawler.
+4. Follow the instructions to [add an index to Knowledge Base](/solutions/security/ai/ai-assistant-knowledge-base.md#knowledge-base-add-knowledge-index). Select the index you created while setting up your new content crawler.
 
 ::::{note}
 The GitHub content crawler can only ingest issues, PRs and the following file types: `.markdown`, `.md`, `.rst`.
@@ -81,7 +82,7 @@ The following video demo starts with a potential threat identified using Attack 
 
 [![Add knowledge index video](https://play.vidyard.com/SGrcygEFBCEJRURGjR8sMh.jpg)](https://videos.elastic.co/watch/SGrcygEFBCEJRURGjR8sMh?)
 
-## Additional Resources
+## Additional resources
 
 - Learn more about [Knowledge Base](/solutions/security/ai/ai-assistant-knowledge-base.md)
-- Learn to [Ingest data with content crawlers](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-connectors.html)
+- Learn to [Ingest data with content crawlers](elasticsearch://reference/search-connectors/index.md)
