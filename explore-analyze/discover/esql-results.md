@@ -213,15 +213,17 @@ When the data has an `@timestamp` field, the time filter applies to the table an
 
 If the time field has another name, reference it in the query with the `?_tstart` and `?_tend` parameters. These parameters hold the start and end of the time filter. For the editor behavior, refer to [Custom time parameters](../query-filter/languages/esql-kibana.md#_custom_time_parameters).
 
-For example, the eCommerce sample data set has no `@timestamp` field. It has an `order_date` field. With this query, the time filter doesn't apply, and Discover shows no chart:
+To try this example, [install **Sample eCommerce orders**](/manage-data/ingest/sample-data.md). The orders have an `order_date` field instead of `@timestamp`. Run this query in **Discover**:
 
 ```esql
 FROM kibana_sample_data_ecommerce
 ```
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` When you run this query, the editor warns that the time filter doesn't apply. Select the warning count in the editor footer to see an example `WHERE` condition.
+The time filter doesn't apply to this query, and **Discover** shows no chart.
 
-Add the parameters on `order_date`. The time filter then applies, and Discover shows the chart.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` The editor warns that it couldn't detect a time field. Select the warning count in the editor footer to see an example `WHERE` condition. For the sample orders, use `order_date` in place of `<date_field>`.
+
+To filter the orders by date, run the following query. Use `<=` to include orders at the exact end of the time range or `<` to exclude them.
 
 ```esql
 FROM kibana_sample_data_ecommerce
@@ -234,7 +236,7 @@ FROM kibana_sample_data_ecommerce
 :screenshot:
 :::
 
-**Result:** The time filter sets the time range for that table and chart.
+**Result:** The table and chart show orders in the selected time range. If the table is empty, expand the time range to include an `order_date` from the first query's results.
 
 ## Keep the chart or the table [_edit_the_esql_visualization]
 
