@@ -188,29 +188,22 @@ The AI agent can also use these sources when it writes a full query in **Natural
 
 Not sure how to write an {{esql}} query? Describe what you want from your data in natural language and a specialized AI agent writes the query for you.
 
-1. If the search bar isn't visible, open it ({icon}`magnify_sparkles`).
-2. If the search bar is in KQL mode, select the sparkles button (**Query using natural language**). If you see a mode selector instead, select **Natural language**.
-3. In the input, describe the query you want. For example, `Show the average response time per host for the last 24 hours`.
-4. Press **Enter** to submit your request.
+1. If the search bar isn't visible, select {icon}`magnify_sparkles` **Search your data using KQL or natural language**.
+2. If the search bar is in KQL mode, select {icon}`sparkles` **Query using natural language** or select **Natural language** from the mode selector, depending on your version.
+3. Enter a request such as `Show the average response time per host for the last 24 hours` and press {kbd}`enter`.
 
-   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Review the highlighted changes. To run the suggested query, select **Replace** or **Keep**, whichever appears. Running the query directly from the editor also accepts the suggestion. To return to your original query without running the suggestion, select **Undo**.
-   - {applies_to}`stack: preview =9.5` The editor replaces or updates the current query and runs it immediately.
+   What happens next depends on your version:
 
-5. After the query runs, review the results. You can return to the query from your [query history](#esql-kibana-query-history).
+   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Review the highlighted changes. Select **Replace** or **Keep** to accept the suggestion and run the query. Running the query directly from the editor also accepts the suggestion. To discard the suggestion, select **Undo**.
+   - {applies_to}`stack: preview =9.5` The editor replaces the current query with the generated query and runs it immediately.
 
-   To refine the query, ask a follow-up question or give another instruction, such as `Group the results by region`. The editor sends your current query to the LLM as context.
+To refine the query, enter a follow-up request such as `Group the results by region`. The editor sends your current query to the LLM as context. You can return to earlier queries from your [query history](#esql-kibana-query-history).
 
 :::{note}
-If you switch tabs in **Discover** or run a different query while reviewing a suggestion, the behavior depends on your version:
+If you edit your query or switch tabs in **Discover** while a suggestion is pending:
 
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` The editor discards the suggestion.
-- {applies_to}`stack: preview =9.6` Accept the suggestion or select **Undo** first. Otherwise, switching tabs can add the suggestion to the end of your original query.
-:::
-
-:::{image} /explore-analyze/images/kibana-esql-search-bar-nl.png
-:alt: Natural language mode in the ES|QL editor search bar
-:screenshot:
-:width: 60%
+- {applies_to}`stack: preview =9.6` Select **Replace** or **Undo** first to prevent the suggestion from changing your query unexpectedly.
 :::
 
 #### Generate {{esql}} from a comment [esql-kibana-ai-comment]
