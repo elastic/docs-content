@@ -385,21 +385,33 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 ## 9.5.9 [elastic-security-9.5.9-release-notes]
 
+### Features and enhancements [elastic-security-9.5.9-features-enhancements]
+
+* Adds scanning of NTFS alternate data streams to {{elastic-defend}} scan response actions on Windows.
+* Updates the {{elastic-defend}} `status` command to show the version of the global protection artifacts in its full and JSON outputs.
+
 ### Fixes [elastic-security-9.5.9-fixes]
 
-* Fixes Attack Discovery so settings saved in one space, such as the time frame, query, filters, and connector, no longer appear in other spaces [#310937]({{kib-pull}}310937), [#311333]({{kib-pull}}311333).
+* Fixes Attack Discovery so settings saved in one space, such as the time range, query, filters, and connector, no longer appear in other spaces [#310937]({{kib-pull}}310937), [#311333]({{kib-pull}}311333).
 * Fixes the **Today** and **This week** options in the Attack Discovery schedule execution logs, which previously showed no runs [#310936]({{kib-pull}}310936).
 * Fixes the Analyzer failing to load for users who don't have access to the alerts index. The Analyzer now shows the process tree and related events without alert data [#310935]({{kib-pull}}310935).
 * Fixes the **Inspect** button being disabled in the **Entities** section of the alert details flyout for a user that has no entity store record [#310927]({{kib-pull}}310927).
 * Fixes the Session View **Toggle TTY player** icon being almost invisible when the session has no TTY output [#310917]({{kib-pull}}310917).
 % !!DEFERRED!! The 9.5 backport (#312049) merged on 2026-12-18, after the 9.5.9 build candidate (9.5.9-7ae680ff) was built. Add this entry only if a later build candidate includes it.
-% * Fixes Session View using excessive {{es}} memory when you open a session, which could trip the circuit breaker and cause unrelated requests, such as detection rule runs, to be rejected [#310631]({{kib-pull}}310631).
+% * Fixes Session View using excessive {{es}} memory when you open a session, which might trip the circuit breaker and cause {{es}} to reject unrelated requests, such as detection rule runs [#310631]({{kib-pull}}310631).
 * Fixes the **Filter For** and **Filter Out** cell actions on Timeline columns that aren't in the ECS field list, such as `url.full`. Previously, they created a "field does not exist" filter instead of filtering by the cell value [#309627]({{kib-pull}}309627).
 * Fixes the **Value** field in the **Add trusted device** form never suggesting values when an {{elastic-defend}} namespace has no device events. Value suggestions for endpoint exceptions had the same problem and are also fixed [#309575]({{kib-pull}}309575).
 * Fixes {{elastic-defend}} policies updating about every minute and repeatedly re-applying when two or more endpoint artifact entries have the same creation timestamp [#309556]({{kib-pull}}309556).
-* Fixes the Alerts table showing an error when you sort by a column that isn't mapped in the alerts index. These columns can no longer be sorted [#309414]({{kib-pull}}309414).
+* Fixes the Alerts table showing an error when you sort by a column that isn't mapped in the alerts index. You can no longer sort by these columns [#309414]({{kib-pull}}309414).
 * Fixes the **Assign attack** panel in the attack details flyout so you can select users when the browser window is short. Previously, the panel could extend past the bottom of the window, and selecting a user did nothing [#309321]({{kib-pull}}309321).
 * Fixes the **Copy link to attack** share link so it opens the attack details flyout instead of showing the error `Unable to fetch attack document.` This affected users whose roles grant access to the Attack Discovery alerts aliases but not the underlying indices [#309317]({{kib-pull}}309317).
+* Fixes a rare hang in {{elastic-defend}} on Linux that stopped policy updates. The hang might occur after {{elastic-defend}} turned off real-time file scans because file access stalled, or when those scans failed to start.
+* Fixes {{elastic-defend}} not reporting credential access events after you turn credential access event collection off and back on in the policy, until {{elastic-defend}} restarts. In rare cases, turning it off also stopped {{elastic-defend}} from applying policy changes.
+* Fixes {{elastic-defend}} on Linux trusting cached file data after a file is rewritten with its modification time restored. After you upgrade, Linux hosts scan each file once more while the local scan cache rebuilds.
+% !!DEFERRED!! {{elastic-defend}} on Windows. The 9.5 backport merged on 2026-12-18, after the {{elastic-defend}} commit in the 9.5.9 build candidate (9.5.9-7ae680ff, built 2026-12-15). Add this entry only if a later build candidate includes it.
+% * Fixes {{elastic-defend}} process events for 32-bit processes on 64-bit Windows missing `process.working_directory`.
+% !!DEFERRED!! {{elastic-defend}} on macOS. The fix is labeled v9.5.9, but no 9.5 backport exists in the build candidate or on the 9.5 branch. Confirm the scope with the Defend team before adding it.
+% * Improves {{elastic-defend}} self-protection on macOS.
 
 ## 9.5.8 [elastic-security-9.5.8-release-notes]
 
