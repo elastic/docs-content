@@ -82,14 +82,17 @@ processors:
     log_statements:
       - context: resource
         statements:
-          - set(attributes["elasticsearch.index"], "logs.otel")
+          - set(attributes["elasticsearch.index"], "logs.otel") <1>
 service:
   pipelines:
     logs:
-      receivers: [myreceiver] # Works with any logs receiver
+      receivers: [myreceiver] <2>
       processors: [transform/logs-streams]
-      exporters: [elasticsearch, otlp] # Works with either
+      exporters: [elasticsearch, otlp] <3>
 ```
+1. Use the [wired stream endpoint for your deployment](#get-data-in-wired). If you send logs to `logs.ecs` or `logs`, replace `logs.otel` with that name.
+2. Replace `myreceiver` with the name of your logs receiver.
+3. You can use either the Elasticsearch exporter or the OTLP exporter.
 ::::
 
 ::::{tab-item} Filebeat
@@ -98,20 +101,21 @@ service:
 filebeat.inputs:
   - type: filestream
     id: my-filestream-id
-    index: logs.otel
+    index: logs.otel <1>
     enabled: true
     paths:
       - /var/log/*.log
 
-# No need to install templates for wired streams
 setup:
   template:
-    enabled: false
+    enabled: false <2>
 
 output.elasticsearch:
   hosts: ["<elasticsearch-host>"]
   api_key: "<your-api-key>"
 ```
+1. Use the [wired stream endpoint for your deployment](#get-data-in-wired). If you send logs to `logs.ecs` or `logs`, replace `logs.otel` with that name.
+2. Wired streams already have index templates, so Filebeat can skip template setup.
 ::::
 
 ::::{tab-item} Logstash
@@ -120,11 +124,12 @@ output {
   elasticsearch {
     hosts => ["<elasticsearch-host>"]
     api_key => "<your-api-key>"
-    index => "logs.otel"
+    index => "logs.otel" <1>
     action => "create"
   }
 }
 ```
+1. Use the [wired stream endpoint for your deployment](#get-data-in-wired). If you send logs to `logs.ecs` or `logs`, replace `logs.otel` with that name.
 ::::
 
 ::::{tab-item} Fleet
