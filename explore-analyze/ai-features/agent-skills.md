@@ -41,6 +41,8 @@ Some AI tools have an official Elastic plugin, which installs Elastic skills for
 
 | AI tool | Recommended installation |
 | --- | --- |
+| ChatGPT | [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md). Installing it connects the {{mcp-service}}, which supports {{serverless-full}} projects only. |
+| Codex, in the app and CLI | [Elastic plugin for ChatGPT](agent-plugins/chatgpt-plugin.md), or the `skills` CLI or a local clone, as described in this section |
 | Claude | [Elastic plugin for Claude](agent-plugins/claude-plugin.md) |
 | Cursor | [Elastic plugin for Cursor](agent-plugins/cursor-plugin.md) |
 | Other agents | The `skills` CLI or a local clone, as described in this section |
