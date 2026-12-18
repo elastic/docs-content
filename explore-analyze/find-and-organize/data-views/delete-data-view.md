@@ -1,5 +1,5 @@
 ---
-description: Delete a Kibana data view you no longer need. Deleting a data view does not delete Elasticsearch data, but it breaks saved objects that reference it.
+description: Delete a Kibana data view without removing Elasticsearch data. Learn how deletion can affect saved objects and how to recover a Discover session.
 applies_to:
   stack: ga
   serverless: ga
@@ -12,8 +12,10 @@ products:
 When you delete a {{data-source}}, you can't recover its field formatters, runtime fields, source filters, or field popularity data. Deleting a {{data-source}} doesn't remove any indices or data documents from {{es}}.
 
 ::::{warning}
-Deleting a {{data-source}} breaks all visualizations, saved Discover sessions, and other saved objects that reference it.
+Deleting a {{data-source}} can break visualizations, saved Discover sessions, and other saved objects that reference it.
 ::::
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To recover a saved Discover session, [open the session](../../discover/save-open-search.md#open-discover-session) and select a replacement {{data-source}} for each affected tab.
 
 ## Before you begin [delete-data-view-prereqs]
 
