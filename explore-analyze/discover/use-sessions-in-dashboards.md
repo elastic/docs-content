@@ -156,6 +156,11 @@ The dashboard must be in **Edit** mode.
 
 To open the session behind a panel in **Discover** without editing the panel, refer to [Open the data behind a panel in Discover](../dashboards/using.md#explore-panel-data-in-discover).
 
+If a panel linked to a saved Discover session reports a missing {{data-source}}:
+
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To keep showing the same tab, [replace the missing {{data-source}} in **Discover**](save-open-search.md#recover-discover-session). Saving the session also updates other linked panels that show this tab.
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` If the session has multiple tabs, you can [show a different tab in this panel](#discover-session-choose-tab) without changing the saved session.
+
 ### Save panel edits as a new Discover session [discover-session-save-as-from-dashboard]
 ```{applies_to}
 serverless: ga
@@ -187,8 +192,6 @@ stack: ga 9.4
 
 A Discover session panel displays one tab at a time. When the underlying session has multiple tabs, you can change which tab the panel shows. This applies to panels that you added from the library. A panel that you created on the dashboard has a single tab.
 
-If the selected tab's {{data-source}} is missing, you can switch to another tab without changing the saved session.
-
 1. On the dashboard, hover over the panel and select {icon}`pencil` **Edit Discover session configuration**.
 2. From the tab selector, select the tab you want to display.
 
@@ -201,11 +204,6 @@ If the selected tab's {{data-source}} is missing, you can switch to another tab 
 3. Select **Apply**. To keep the tab that the panel showed before, select **Discard** instead.
 
 **Result:** The panel shows the tab you selected.
-
-:::{tip}
-:applies_to: { serverless: ga, stack: ga 9.7+ }
-If you want to keep the same tab, [replace its missing {{data-source}} in **Discover**](save-open-search.md#recover-discover-session). Saving the session updates other linked panels that display the tab.
-:::
 
 ## Next steps
 
