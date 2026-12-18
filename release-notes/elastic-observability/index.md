@@ -187,6 +187,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 #### Alerting and SLOs [elastic-observability-9.5.9-fixes-alerting-and-slos]
 
 * Fixes burn rates on the SLO details page and in composite SLO summaries leaving out recent data and not matching the SLO burn rate rule, because the SLO delay was applied twice [#311183]({{kib-pull}}311183).
+* Fixes grouped Custom threshold rules that use **Last value** so one group with no value in the current time window no longer recovers every group's alerts. Other groups keep their alerts, and a group with no recent data follows the rule's no-data setting. A search that fails for another reason, such as **Last value** on a keyword field, now fails the rule run instead of being reported as no data [#308622]({{kib-pull}}308622).
 
 #### {{product.apm}} [elastic-observability-9.5.9-fixes-apm]
 
@@ -213,7 +214,6 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 #### {{product.apm}} [elastic-observability-9.5.8-fixes-apm]
 
-* Fixes transaction names being hidden in the **Transactions** table of the {{product.apm}} service map flyout on smaller screens [#310227]({{kib-pull}}310227).
 * Fixes the horizontal scrollbar of a trace waterfall row being hidden behind the next row when the transaction result wraps onto two lines [#309528]({{kib-pull}}309528).
 * Fixes broken documentation links on the {{product.apm}} tutorial page and in the RUM (JS) agent instructions of the {{fleet}} {{product.apm}} integration [#308905]({{kib-pull}}308905).
 
