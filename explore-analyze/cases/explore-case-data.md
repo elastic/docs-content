@@ -21,8 +21,8 @@ Case analytics data behaves like any other {{es}} data in [Discover](../discover
 
 :::::{applies-switch}
 
-::::{applies-item} { "stack": "ga 9.5", "serverless": "ga" }
-By default, [**Cases: Read**](control-case-access.md#give-analytics-access) lets you explore case data for the spaces and solutions your role covers.
+::::{applies-item} { serverless: ga, stack: ga 9.5+ }
+By default, the **Read** or **All** privilege for **Cases** gives you [access to case analytics](control-case-access.md#give-analytics-access) for the spaces and solutions your role covers.
 
 The first time anyone creates or uses a case in a space, {{kib}} creates a managed **Case Analytics** {{data-source}} for all three analytics indices.
 
@@ -41,7 +41,7 @@ You can save visualizations to dashboards and use the same indices as the basis 
 ::::
 
 ::::{applies-item} stack: preview 9.2-9.4
-1. Make sure your administrator has [turned on case analytics](case-analytics.md) and [granted you access to the analytics indices](control-case-access.md#give-analytics-access).
+1. Make sure your administrator has [turned on case analytics](case-analytics.md) and [granted you `read` and `view_index_metadata`](control-case-access.md#give-analytics-access) on the analytics indices.
 2. Find the [index name for your solution and space](case-analytics-indices.md#case-analytics-indices-list). For example, `.internal.cases.observability-default` holds Observability cases in the default space.
 3. Open [Discover](../discover.md) or [Lens](../visualize/lens.md).
 

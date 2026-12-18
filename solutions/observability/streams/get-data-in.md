@@ -184,7 +184,7 @@ POST /logs.otel/_bulk
 
 3. Check for a log entry you sent. The sample request creates two documents with the same timestamp. If you see `Hello world!` in only one row of your `logs.ecs` query, [load unmapped fields](#streams-wired-streams-discover-unmapped) to see the text in `body.text`.
 
-{applies_to}`serverless: { observability: preview }` {applies_to}`stack: preview 9.2+` To include wired streams in your [configured log sources](../logs/log-data-sources.md), add `logs,logs.*` to the existing patterns in `observability:logSources`. You can open **Advanced Settings** from the navigation menu or use the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
+{applies_to}`observability: preview` {applies_to}`stack: preview 9.2+` To include wired streams in your [configured log sources](../logs/log-data-sources.md), add `logs,logs.*` to the existing patterns in `observability:logSources`. You can open **Advanced Settings** from the navigation menu or use the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
 
 Once data appears in Discover, you're ready to start organizing, parsing, and configuring retention for your streams.
 
