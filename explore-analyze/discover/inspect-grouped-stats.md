@@ -17,12 +17,15 @@ If you group results with [`STATS BY`](elasticsearch://reference/query-languages
 
 - Make sure **Discover** is in {{esql}} mode. Classic mode doesn't support this functionality. To switch, refer to [Switch to Discover's {{esql}} mode](switch-esql-mode.md#switch-discover-query-mode).
 - If you're new to {{esql}} in Discover, start with [Get started with {{esql}} in Discover](try-esql.md).
-- To get expandable groups, your query needs to group by a single field, or by a single [`CATEGORIZE`](elasticsearch://reference/query-languages/esql/functions-operators/grouping-functions/categorize.md) call on a field. If your query has more than one `STATS` command, **Discover** uses the last one. The `CATEGORIZE` function requires a [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
+- To get expandable groups, the last `STATS` command in your query must group by a single field or by a single [`CATEGORIZE`](elasticsearch://reference/query-languages/esql/functions-operators/grouping-functions/categorize.md) call on a field. The `CATEGORIZE` function requires a [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
 - These queries keep the standard flat results table:
   - Queries that group by more than one field, for example `BY clientip, extension.keyword`.
   - Queries that use other grouping functions, such as `BUCKET` or `TBUCKET`, or that nest a function inside `CATEGORIZE`.
   - Queries where a later `KEEP` command drops the grouping field.
   - Queries whose data source is a subquery.
+  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Queries that use `FORK`.
+  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Queries where a `DROP` command removes the grouping field after `STATS`.
+  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Time series queries that start with `TS` and use more than one `STATS` command.
   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` Queries that use [`TS_INFO`](elasticsearch://reference/query-languages/esql/commands/ts-info.md) or [`METRICS_INFO`](elasticsearch://reference/query-languages/esql/commands/metrics-info.md). Their rows describe metrics and have no documents to expand.
 
 ## View grouped results from a STATS query [esql-cascade-layout]
@@ -45,6 +48,8 @@ If you group results with [`STATS BY`](elasticsearch://reference/query-languages
    :::
 
 3. Expand a row to inspect the underlying documents.
+
+   {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` For `TS` queries, **Discover** filters the documents in each group by the values that `VALUES()` returns for that row. If a column contains more than 20 distinct values, for example, **Discover** skips that filter. The expanded row can then include documents with other values in that column. Hover over the warning icon next to the result count to see which columns **Discover** skipped.
 
 :::{note}
 :applies_to: { serverless: preview, stack: preview 9.5+ }
