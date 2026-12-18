@@ -3,7 +3,7 @@ navigation_title: "Manage AI indices"
 description: Create, inspect, update, and delete a custom AI index and its associated resources.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch

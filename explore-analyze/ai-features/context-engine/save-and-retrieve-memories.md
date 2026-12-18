@@ -3,7 +3,7 @@ navigation_title: "Save and retrieve memories"
 description: Configure memory so agents can save task context in an AI index, retrieve it later, and forget it when it is no longer valid.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
