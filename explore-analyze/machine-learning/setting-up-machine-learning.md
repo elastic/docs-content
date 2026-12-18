@@ -63,8 +63,12 @@ The `machine_learning_admin` and `machine_learning_user` built-in roles give acc
 ### {{kib}} security [kib-security]
 
 ::::{important}
-Granting `All` or `Read` {{kib}} feature privilege for {{ml-app}} will also grant the role the equivalent feature privileges to certain types of {{kib}} saved objects, namely data views, dashboards, discover sessions, and visualizations as well as {{ml}} job, trained model and module saved objects.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Granting `All` or `Read` {{kib}} feature privilege for {{ml-app}} also grants the role the equivalent feature privileges to {{ml}} job, trained model, and module saved objects, and read access to data views, dashboards, Discover sessions, and visualizations. By default, `All` also grants write access to those objects through the **Kibana saved objects** sub-feature. To remove that write access, clear the sub-feature when you edit the role. For details, refer to [{{ml-app}} sub-feature privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-ml-subfeatures).
+
+{applies_to}`stack: ga 9.0-9.6` Granting `All` or `Read` {{kib}} feature privilege for {{ml-app}} will also grant the role the equivalent feature privileges to certain types of {{kib}} saved objects, namely data views, dashboards, discover sessions, and visualizations as well as {{ml}} job, trained model and module saved objects.
 ::::
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` If a user can't create data views, dashboards, Discover sessions, or visualizations through any of their privileges, they can still create {{ml}} jobs. When they set up {{anomaly-jobs}} from a [supplied configuration](/explore-analyze/machine-learning/anomaly-detection/ootb-ml-jobs.md), {{kib}} warns that it creates the jobs but not the dashboards, visualizations, or Discover sessions they lack permission for. In the {{dfanalytics}} wizard, **Create data view** is turned off and can't be turned on, and {{kib}} creates the job without a data view for its destination index.
 
 #### Feature visibility in Spaces [kib-visibility-spaces]
 
