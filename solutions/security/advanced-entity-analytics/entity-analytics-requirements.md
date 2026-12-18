@@ -153,8 +153,18 @@ In {{serverless-short}}, the Admin role already includes the necessary privilege
 
 **All** for the **Security** and **Saved Objects Management** features
 
+$$$entity-store-update-api-key$$$
 :::{important}
-The entity store's background tasks run with the privileges of the user who turned on the entity store, as they were at that time. If you change that user's role later, a user with the updated role must stop and restart the entity store so the tasks pick up the updated privileges.
+The entity store's background tasks run with an API key that holds the privileges of the user who turned on the entity store, as they were at that time. Changing that user's role, or removing that user, does not change the key.
+
+To make the tasks run with a user's current privileges, call the update API key endpoint as that user. The user needs the [privileges](#_privileges_3) required to turn on the entity store. Do this after you change the role of the user who turned on the entity store, or to move the tasks to another user:
+
+```console
+POST kbn://api/security/entity_store/update_api_key
+{}
+```
+
+The call keeps the tasks' schedules and state, and it doesn't change entity data. The previous API keys are removed automatically after a short delay, or you can invalidate them yourself once the call returns.
 :::
 :::
 

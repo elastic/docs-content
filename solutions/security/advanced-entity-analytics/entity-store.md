@@ -48,7 +48,7 @@ The index names listed here apply only to new deployments. If the entity store w
 
 :::{note}
 :applies_to: {serverless: ga}
-The index names listed here apply only to new projects. Existing projects where the entity store is already turned on keep the previous index names that include the `security_` prefix.
+If your project's entity store indices include the `security_` prefix, for example `.entities.v2.latest.security_<space-id>-<mapping_version>`, they're migrated to the index names listed here automatically. If you use custom roles, make sure they grant the [entity store privileges](/solutions/security/advanced-entity-analytics/entity-analytics-requirements.md#_privileges_3) for these index names, then [update the entity store's API key](/solutions/security/advanced-entity-analytics/entity-analytics-requirements.md#entity-store-update-api-key) so its background tasks use the updated privileges.
 :::
 ::::
 
