@@ -168,7 +168,7 @@ POST /logs.otel/_bulk
 
 ### Verify data is flowing
 
-1. Open **Discover** and set the time range to include the timestamps in your logs. If you sent the sample Bulk API request, include the sample date (`2025-05-05`).
+1. Open **Discover** and set the time range to include the timestamps in your logs. If you sent the sample Bulk API request, include `2025-05-05T12:12:12Z` (UTC).
 2. Check for documents in your wired stream and its child streams.
 
    - In **{{esql}} mode**, run the following query to check `logs.otel` and its child streams. If you used another [endpoint](#get-data-in-wired), replace `logs.otel` in both index patterns before you run the query.
@@ -182,7 +182,7 @@ POST /logs.otel/_bulk
      1. [Create a {{data-source}}](../../../explore-analyze/find-and-organize/data-views/create-data-view.md) with the index pattern `logs,logs.*` and select `@timestamp` as the time field.
      2. In Discover, select the {{data-source}} you created.
 
-3. Look for a log entry you sent. If you ran the sample request, look for two documents with the text `Hello world!`.
+3. Check for a log entry you sent. The sample request creates two documents with the same timestamp. If you see `Hello world!` in only one row of your `logs.ecs` query, [load unmapped fields](#streams-wired-streams-discover-unmapped) to see the text in `body.text`.
 
 {applies_to}`serverless: { observability: preview }` {applies_to}`stack: preview 9.2+` To include wired streams in your [configured log sources](../logs/log-data-sources.md), add `logs,logs.*` to the existing patterns in `observability:logSources`. You can open **Advanced Settings** from the navigation menu or use the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
 
