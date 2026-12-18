@@ -91,6 +91,8 @@ To inspect a session's definition, or to use it as the starting point for managi
 
 **Result:** You have the JSON of the session, as a copy, as a request in **Console**, or as a file.
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To recreate the session in another space or deployment from the file, import it from the **Open Discover session** flyout. Refer to [Import a Discover session from a JSON file](save-open-search.md#import-discover-session).
+
 To deploy the session to another space or environment from code, send the JSON to the [Discover sessions API]({{kib-apis}}group/endpoint-discover-sessions).
 
 ## Next steps

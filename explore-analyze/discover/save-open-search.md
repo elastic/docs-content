@@ -8,7 +8,7 @@ applies_to:
 type: how-to
 products:
   - id: kibana
-description: Save a Discover session to reuse its queries, filters, and view, then reopen, find, and duplicate it.
+description: Save a Discover session to reuse its queries, filters, and view. Find, open, import, duplicate, and delete sessions, or restore an earlier version of one.
 ---
 
 # Save and manage Discover sessions [save-open-search]
@@ -25,6 +25,7 @@ The privileges you need depend on what you do on this page:
 - **Add the session to a dashboard when you save it:** The privileges to access and create dashboards, in addition to the **All** privilege for **Discover**. Without them, the **Add to dashboard** option isn't available.
 - **Open a saved session:** Access to **Discover**.
 - **Rename or delete saved sessions:** Edit or delete access to saved objects, which the {{saved-objects-app}} feature grants. You reach this from the **Open Discover session** flyout, where you open sessions.
+- **Import a session, delete the open session, or restore an earlier version:** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` The **All** privilege for the **Discover** feature. Without it, **Import session** and **Delete session** aren't available, and **History** lets you view and compare versions but not restore one.
 
 For more information, refer to [Granting access to {{kib}}](elasticsearch://reference/elasticsearch/roles.md).
 
@@ -72,6 +73,33 @@ To go back to a session you saved, or to find one that a teammate saved, open it
 
 To rename, delete, or otherwise manage your saved sessions, select **Manage Discover sessions** in the flyout. The button opens the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page, filtered to Discover sessions. It appears if your role lets you edit or delete saved objects.
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To delete the session that's open, refer to [Delete a Discover session](#delete-discover-session).
+
+## Import a Discover session from a JSON file [import-discover-session]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+To bring a session into your space from a JSON file, for example one that you exported from another space or deployment, import it from the **Open Discover session** flyout. {{kib}} checks the file before it imports it, so you can see what it leaves out.
+
+1. In the application menu, select **Open session**.
+2. In the **Open Discover session** flyout, select {icon}`upload` **Import session**.
+3. Under **Select a JSON file**, select a file that you exported with [**Export JSON**](export-discover-session.md#export-discover-session-json). The file can be up to 1 MB. {{kib}} checks it right away.
+4. Review the messages in the flyout. If {{kib}} shows an error, select a different file. If it shows a warning, review it before you continue.
+5. Select **Import**.
+
+**Result:** {{kib}} creates a new session from the file, shows a confirmation message, and opens the session. Importing doesn't update an existing session.
+
+An error keeps **Import** unavailable. This can happen when the file is too large, isn't valid JSON, or isn't a full session definition. For a file that {{kib}} can't import, select **Show details** to see why.
+
+A warning leaves **Import** available:
+
+- **Unsupported properties were removed:** The file has properties that a Discover session doesn't support, and {{kib}} leaves them out. Select **Show details** to see them.
+- **Review import warnings:** The session refers to items such as data views or tags, which must exist in your space. Select **Show details** to see the type and ID of each item. This warning also lists any removed properties.
+
+If you have an NDJSON file from a saved objects export, import it from the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page instead.
+
 ## Rename a Discover session [rename-discover-session]
 ```{applies_to}
 serverless: ga
@@ -115,6 +143,51 @@ To start a new session from an existing one, save a copy under a new title. The 
 
 **Result:** A new Discover session is saved with the title you entered.
 
+## Restore an earlier version of a Discover session [restore-discover-session]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+If a change that you saved turns out to be a mistake, you can go back to an earlier version of the session. Each time you save a session and its content changes, {{kib}} records a new version with a number (v1, v2, and so on), the name of the user who saved it, and the time. This includes saves through the [Discover sessions API]({{kib-apis}}group/endpoint-discover-sessions). Saving without changing anything doesn't create a version, and changes saved before version history was available aren't recorded.
+
+Before you restore, save any changes that you want to keep. Restoring replaces every tab of the open session, including changes that you haven't saved, and **History** doesn't warn you about them. Saving first records those changes as a version that you can restore later.
+
+To restore an earlier version:
+
+1. In **Discover**, open the session. In the application menu, select {icon}`ellipsis` **More** → **History**.
+2. In the **Version history** list, select a version to preview it. The preview shows the session definition as JSON, including every tab. The current version is marked with a **Current version** badge. To see exactly what changed, [compare it with another version](#compare-discover-session-versions).
+3. Select **Restore**, or from the **Version actions** menu {icon}`boxes_vertical` on the version, select **Restore this version**.
+4. Confirm the restore. {{kib}} saves the restored version as a new version, which appears at the top of the list with a note such as **Restored from v3**. Restoring never rewinds the history. The earlier versions stay in the list.
+
+**Result:** The open session shows the restored version in every tab. To close **History** and return to the session, select **Back to Discover**.
+
+**History** isn't available for a session that you haven't saved yet, or when you edit a session from a dashboard. The current version has no restore option. **Restore** also isn't available if you don't have the **All** privilege for **Discover**, or if the session is managed by Elastic.
+
+### Compare two versions of a Discover session [compare-discover-session-versions]
+
+To see exactly what changed between two saved versions, for example before you restore one, open **History** and compare from the **Version history** list:
+
+- Select the changes link on a version, such as **3 changes**, to compare it with the version before it.
+- To compare the selected version with a different one, from the **Version actions** menu {icon}`boxes_vertical` on that other version, select **Compare to this version**.
+
+**Result:** {{kib}} shows the differences as JSON, with a **Comparing with** label for the version it's compared against. Use **Previous change** and **Next change** to step through the changes one at a time. To switch between **Unified** and **Split** views, select **Settings** {icon}`controls` and then a **Comparison mode**.
+
+## Delete a Discover session [delete-discover-session]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+To remove a session that you no longer need, delete it while it's open in **Discover**. Deleting is permanent. You can't recover a deleted session.
+
+1. In **Discover**, open the session that you want to delete.
+2. In the application menu, select {icon}`ellipsis` **More** → {icon}`trash` **Delete session**.
+3. In the confirmation dialog, select **Delete**.
+
+**Result:** {{kib}} deletes the session, shows a confirmation message, and starts a new session in **Discover**.
+
+**Delete session** isn't available for a session that you haven't saved yet, for a session that is managed by Elastic, or when you edit a session from a dashboard. To delete several sessions at once, or sessions that aren't open, use **Manage Discover sessions** in the [**Open Discover session** flyout](#open-discover-session).
 
 ## Next steps
 
