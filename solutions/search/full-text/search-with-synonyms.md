@@ -250,7 +250,9 @@ GET /my-index/_analyze
 The response contains tokens for both `laptop` and `notebook`, because `my-synonym-set` defines them as equivalent terms.
 
 ::::{tip}
-The response lists the tokens that analyzer emits. When a synonym rule matches, the added tokens have `"type": "SYNONYM"`. The original token keeps its own type. This example uses equivalent rules and the default `expand: true`, so both `laptop` and `notebook` appear. Pass the search analyzer by name, as this example does. `field` runs the index analyzer and does not apply a `synonyms_set` filter. For other analyzers and the response fields, refer to [Test an analyzer](/manage-data/data-store/text-analysis/test-an-analyzer.md).
+The response identifies `notebook` as a synonym with `"type": "SYNONYM"`. The original `laptop` token keeps its type.
+
+To test search-time synonyms, specify the search analyzer by name (`"analyzer": "synonyms_analyzer"`). Using `field` runs the index analyzer.
 ::::
 
 ## Step 5: Search with synonyms [synonyms-search-example]
