@@ -55,26 +55,32 @@ For more information, refer to [Cluster privileges](elasticsearch://reference/el
 ::::
 
 ## Ingest new data with wired streams [get-data-in-wired]
-
 ```{applies_to}
-stack: preview 9.2+
 serverless:
   observability: preview
   security: preview
+stack: preview 9.2+
 ```
 
-Wired streams send documents to a managed endpoint, from which you can route data into child streams based on [partitioning](./organize-your-data.md) rules. Child streams inherit mappings, lifecycle settings, and processors from the parent.
+With wired streams, you can send logs to a managed endpoint and route them to child streams with [partitioning rules](./organize-your-data.md). Child streams inherit mappings, lifecycle settings, and processors from the parent.
 
-Select the endpoint that matches your deployment:
+Before you send logs, make sure wired streams are enabled. Otherwise, {{es}} can create a regular index with the endpoint name, which prevents {{kib}} from creating the wired stream.
 
-- {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.4+` Use **`logs.otel`** for OTel-native data or for a consistent, normalized format. Streams translates ECS field names to OTel equivalents automatically. Use **`logs.ecs`** when your data already uses ECS field names and you want to preserve them without transformation.
-- {applies_to}`stack: preview 9.2-9.3` Use **`logs`**. This is the only wired-stream endpoint available in these versions. Replace `logs.otel` with `logs` in the following examples.
+1. Open **Streams** and select **More** → **Settings**. If **Settings** appears directly on the **Streams** page, select it there.
+2. If **Enable wired streams** is off, turn it on. If you can't change the setting, ask your administrator to enable wired streams.
 
-Configure your shipper to use the endpoint you selected. The examples use `logs.otel`.
+Select the endpoint for your deployment and log format.
+
+- {applies_to}`serverless: { observability: preview, security: preview }` {applies_to}`stack: preview 9.4+` Use **`logs.otel`** for OpenTelemetry (OTel) data or to normalize logs from different sources. Streams translates Elastic Common Schema (ECS) field names to their OTel equivalents. To preserve ECS field names, use **`logs.ecs`**.
+- {applies_to}`stack: preview 9.2-9.3` Use **`logs`**. Replace `logs.otel` with `logs` in the following examples.
+
+Configure your shipper or send a test request with the API. The examples use `logs.otel` unless the shipper specifies a different endpoint.
 
 :::::{tab-set}
 
 ::::{tab-item} OpenTelemetry
+
+In your OpenTelemetry Collector configuration, add the transform processor to your logs pipeline. This example assumes you already configured a logs receiver and an {{es}} exporter.
 
 ```yaml
 processors:
@@ -88,11 +94,11 @@ service:
     logs:
       receivers: [myreceiver] <2>
       processors: [transform/logs-streams]
-      exporters: [elasticsearch, otlp] <3>
+      exporters: [elasticsearch] <3>
 ```
-1. Use the [wired stream endpoint for your deployment](#get-data-in-wired). If you send logs to `logs.ecs` or `logs`, replace `logs.otel` with that name.
+1. Use the [wired stream endpoint for your deployment](#get-data-in-wired). For OTel data, use `logs.otel` or the earlier `logs` endpoint. If your exporter sends ECS-formatted data, you can use `logs.ecs` where available.
 2. Replace `myreceiver` with the name of your logs receiver.
-3. You can use either the Elasticsearch exporter or the OTLP exporter.
+3. Use the ID of your {{es}} exporter. Leave `logs_index` unset in the exporter so it uses `elasticsearch.index`.
 ::::
 
 ::::{tab-item} Filebeat
@@ -133,20 +139,21 @@ output {
 ::::
 
 ::::{tab-item} Fleet
-Use the **Custom Logs (Filestream)** integration to send data to wired streams:
+To collect logs from files on a host with a {{fleet}}-managed {{agent}}, configure the output and the **Custom Logs (Filestream)** integration.
 
-1. Find **{{fleet}}** in the navigation menu or use the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
-1. Select the **Settings** tab.
-1. Under **Outputs**, find the output you want to use and select the {icon}`pencil` icon.
-1. Turn on **Write to logs streams**.
-1. Add the **Custom Logs (Filestream)** integration to an agent policy.
-1. Enable the **Use the "logs" data stream** setting under **Change defaults**.
-1. Under **Where to add this integration**, select an agent policy that uses the output configured in step 4.
+1. Open **{{fleet}}** from the navigation menu or use the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Select **Settings**. In **Outputs**, select {icon}`pencil` **Edit** for the {{es}} output your agent policy uses for integrations.
+3. Turn on **Allow agents to write to Streams** or **Write to logs streams** (depending on your {{stack}} version).
+4. Select **Save and apply settings**, then **Save and deploy**.
+5. In **Integrations**, [add **Custom Logs (Filestream)**](/reference/fleet/add-integration-to-policy.md). Select **Change defaults** and enter your log file paths in **Paths**.
+6. Turn on **Use the "logs.ecs" data stream** or **Use the "logs" data stream** (depending on your integration version). Use the stream name in this setting when you verify your logs.
+7. On the **Existing hosts** tab, select the agent policy that uses the output you edited.
+8. Select **Save and continue**. If prompted, select **Save and deploy changes**.
 ::::
 
 ::::{tab-item} API
 
-Send data to the endpoint using the [Bulk API]({{es-apis}}operation/operation-bulk):
+To send two test documents, open **Dev Tools** → **Console**. Replace `logs.otel` with your endpoint if needed, then run this [Bulk API]({{es-apis}}operation/operation-bulk) request.
 
 ```console
 POST /logs.otel/_bulk
@@ -161,21 +168,23 @@ POST /logs.otel/_bulk
 
 ### Verify data is flowing
 
-1. Open Discover and set the time range to include the timestamps in your logs. If you sent the sample Bulk API request, include the sample date (`2025-05-05`).
+1. Open **Discover** and set the time range to include the timestamps in your logs. If you sent the sample Bulk API request, include the sample date (`2025-05-05`).
 2. Check for documents in your wired stream and its child streams.
 
-   - In **{{esql}} mode**, query the endpoint and its child streams directly. For example, if you sent logs to `logs.otel`, run the following query. If you used another [endpoint](#get-data-in-wired), replace `logs.otel` in both index patterns.
+   - In **{{esql}} mode**, run the following query to check `logs.otel` and its child streams. If you used another [endpoint](#get-data-in-wired), replace `logs.otel` in both index patterns before you run the query.
 
      ```esql
      FROM logs.otel,logs.otel.*
      ```
 
-   - In **classic mode**, use a {{data-source}} to find your wired streams.
+   - In **[classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode)**, use a {{data-source}} to find your wired streams.
 
-     1. [Create a {{data-source}}](../../../explore-analyze/find-and-organize/data-views/create-data-view.md) for the wired streams index pattern (`logs,logs.*`).
+     1. [Create a {{data-source}}](../../../explore-analyze/find-and-organize/data-views/create-data-view.md) with the index pattern `logs,logs.*` and select `@timestamp` as the time field.
      2. In Discover, select the {{data-source}} you created.
 
-     To include wired streams in your configured log sources, add `logs,logs.*` to the `observability:logSources` advanced setting. You can open **Advanced Settings** from the navigation menu or use the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
+3. Look for a log entry you sent. If you ran the sample request, look for two documents with the text `Hello world!`.
+
+{applies_to}`serverless: { observability: preview }` {applies_to}`stack: preview 9.2+` To include wired streams in your [configured log sources](../logs/log-data-sources.md), add `logs,logs.*` to the existing patterns in `observability:logSources`. You can open **Advanced Settings** from the navigation menu or use the [global search field](../../../explore-analyze/find-and-organize/find-apps-and-objects.md).
 
 Once data appears in Discover, you're ready to start organizing, parsing, and configuring retention for your streams.
 
