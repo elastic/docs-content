@@ -239,6 +239,10 @@ You can select only enabled workflows.
 
 To run a workflow on multiple alerts, select the alerts, then click **Selected *x* alerts** at the upper-left above the table. Click **Run workflow**, select a workflow, then click **Run workflow**.
 
+The workflow receives the selected alerts in `event.alerts` and their rule in `event.rule`. For the fields it can use, refer to [Data from Run workflow actions](/explore-analyze/workflows/triggers/manual-triggers.md#manual-triggers-run-workflow-data).
+
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` You can run a workflow on up to 500 alerts at a time. To record the run in a case's activity, run the workflow from the case instead. Refer to [Run a workflow on cases](/explore-analyze/cases/manage-cases.md#run-workflow-from-case).
+
 ### Apply alert tags [apply-alert-tags]
 
 Tags help organize alerts into filterable categories.

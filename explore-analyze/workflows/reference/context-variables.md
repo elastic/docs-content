@@ -96,7 +96,7 @@ The trigger payload. Shape depends on the trigger type:
 
 | Trigger | `event.*` structure |
 |---|---|
-| `manual` | `{}` (empty — use `inputs.*` instead) |
+| `manual` | Empty (`{}`) unless the run started with **Run workflow** on {{elastic-sec}} alerts or events, or on cases. Those runs carry the selected items. Otherwise, use `inputs.*`. Refer to [Data from Run workflow actions](/explore-analyze/workflows/triggers/manual-triggers.md#manual-triggers-run-workflow-data). |
 | `scheduled` | `{}` (empty) |
 | `alert` | `event.alerts` (array of alert documents), `event.rule` (rule metadata), `event.spaceId`, `event.params.*` (params from the rule's action configuration) |
 | `workflows.failed` | `event.spaceId`, `event.timestamp`, `event.workflow.{id, name, spaceId, isErrorHandler}`, `event.execution.{id, startedAt, failedAt}`, `event.error.{message, stepId, stepName, stepExecutionId}` |
