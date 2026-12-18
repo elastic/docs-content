@@ -15,7 +15,7 @@ When you delete a {{data-source}}, you can't recover its field formatters, runti
 Deleting a {{data-source}} can break visualizations, saved Discover sessions, and other saved objects that reference it.
 ::::
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To recover a saved Discover session, [open the session](../../discover/save-open-search.md#open-discover-session) and select a replacement {{data-source}} for each affected tab.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` You can [recover a saved Discover session](../../discover/save-open-search.md#recover-discover-session) by selecting a replacement {{data-source}} for each affected tab.
 
 ## Before you begin [delete-data-view-prereqs]
 

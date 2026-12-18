@@ -70,15 +70,6 @@ To go back to a session you saved, or to find one that a teammate saved, open it
 
 **Result:** The session opens in **Discover**. If it uses a different {{data-source}} than the one currently selected, **Discover** switches to it. The query mode that the session used is also selected automatically.
 
-:::{note}
-:applies_to: { serverless: ga, stack: ga 9.7+ }
-If a tab in classic mode uses a [deleted {{data-source}}](../find-and-organize/data-views/delete-data-view.md), the session still opens. The tab shows **Data view not found** and the missing {{data-source}} ID. {{esql}} tabs open as usual.
-
-Open **Select a data view** and select a {{data-source}} that covers the indices and fields the tab uses. If none matches and you have the required privileges, select [**Create a data view**](../find-and-organize/data-views/create-data-view.md).
-
-The tab keeps its query and columns, but **Discover** disables scripted filters from the deleted {{data-source}}. Check the filters and sort order in each affected tab, then save the session to keep your changes.
-:::
-
 To rename, delete, or otherwise manage your saved sessions, select **Manage Discover sessions** in the flyout. The button opens the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page, filtered to Discover sessions. It appears if your role lets you edit or delete saved objects.
 
 ## Rename a Discover session [rename-discover-session]
@@ -124,6 +115,18 @@ To start a new session from an existing one, save a copy under a new title. The 
 
 **Result:** A new Discover session is saved with the title you entered.
 
+## Recover a Discover session when a data view is missing [recover-discover-session]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+If a tab in classic mode uses a [deleted {{data-source}}](../find-and-organize/data-views/delete-data-view.md), you can still [open the session](#open-discover-session) and replace the {{data-source}} without losing the tab's query or columns. {{esql}} tabs open as usual.
+
+1. In each tab that shows **Data view not found**, open **Select a data view**.
+2. Select a {{data-source}} that covers the indices and fields the tab uses. If none matches and you have the required privileges, select [**Create a data view**](../find-and-organize/data-views/create-data-view.md).
+3. Check the filters and sort order in each affected tab. **Discover** disables scripted filters from the deleted {{data-source}}.
+4. [Save the session](#_save_a_discover_session) to keep your changes.
 
 ## Next steps
 
