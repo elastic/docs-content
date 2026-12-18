@@ -82,7 +82,7 @@ Most AI Assistant features have an {{agent-builder}} equivalent. Availability va
 | Security Labs articles<br>({{elastic-sec}}) | Install **Security labs** from [**GenAI Settings**](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#give-agent-builder-access-to-elastic-documentation). |
 | Indices and content crawler indices | Create an [index search tool](/explore-analyze/ai-features/agent-builder/tools/index-search-tools.md) for the index and assign it to your agent. |
 | Markdown entries created in the settings UI | Index the content yourself, then create an [index search tool](/explore-analyze/ai-features/agent-builder/tools/index-search-tools.md). |
-| "Remember this" in chat | {applies_to}`stack: experimental 9.6` {applies_to}`serverless: experimental` Not a direct replacement. [{{context-engine}} memories](/explore-analyze/ai-features/context-engine/save-and-retrieve-memories.md) need {{context-engine}} turned on and a memory-enabled AI index assigned to your agent. |
+| "Remember this" in chat | {applies_to}`stack: experimental 9.7` {applies_to}`serverless: experimental` Not a direct replacement. [{{context-engine}} memories](/explore-analyze/ai-features/context-engine/save-and-retrieve-memories.md) need {{context-engine}} and **Context Engine memory** turned on, and an AI index assigned to your agent. |
 | Required knowledge and retrieval on every prompt | Add the knowledge to your [custom agent's instructions](/explore-analyze/ai-features/agent-builder/custom-agents.md). The agent decides when to call a tool, so include guidance if it should search specific knowledge regularly. |
 
 ## API differences between Agent Builder and AI Assistant

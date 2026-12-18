@@ -3,7 +3,7 @@ navigation_title: "Agent Builder"
 description: Make an AI index available to an Agent Builder agent, configure source access, and test how the agent uses knowledge documents.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
@@ -19,7 +19,7 @@ products:
 
 Use {{context-engine}} with {{agent-builder}} to give an agent access to context distilled from your organization's data. By retrieving relevant [knowledge documents](concepts.md#knowledge-documents) from an [AI index](concepts.md#ai-indices) instead of repeatedly discovering and interpreting source data, the agent can complete tasks faster and use fewer model tokens.
 
-Assigning an AI index to an {{agent-builder}} agent automatically makes the {{context-engine}} retrieval skill available, which provides the retrieval tools and instructions. A retrieved knowledge document can answer a question directly or guide the agent to current details in the source data. If the AI index has [memory](concepts.md#memory) enabled, the agent can also save useful task context and retrieve it in later conversations.
+Assigning an AI index to an {{agent-builder}} agent automatically makes the {{context-engine}} retrieval skill available, which provides the retrieval tools and instructions. A retrieved knowledge document can answer a question directly or guide the agent to current details in the source data. When [memory](concepts.md#memory) is enabled, the agent can also save useful task context and retrieve it in later conversations.
 
 For guidance that applies to every agent integration, refer to [Configure agents to use an AI index](use-context-engine-with-agents.md). For the list, describe, and query flow, refer to [Retrieve context from an AI index](retrieve-context-from-ai-index.md).
 
@@ -52,11 +52,26 @@ When {{context-engine}} is enabled and an agent has at least one assigned AI ind
 - `platform.context_engine.describe_ai_index` returns the selected AI index's purpose, fields, knowledge document types, tags, and example queries.
 - `platform.context_engine.query_ai_indices` runs an {{esql}} query against AI indices with the current space applied automatically.
 
-If an assigned AI index has [memory](concepts.md#memory) enabled, {{agent-builder}} also gives the agent `platform.context_engine.remember` and `platform.context_engine.forget`. These tools let it save useful task context and exclude obsolete memories from later retrieval. To configure and test memory, refer to [Save and retrieve memories with {{context-engine}}](save-and-retrieve-memories.md).
-
 {{agent-builder}} lists the available AI indices in the agent's system instructions and directs the agent to load the skill for retrieval guidance. You do not need to add the skill or tools manually or repeat their sequence in custom instructions.
 
 The assignment provides access to knowledge documents, not to the original source data. If a knowledge document contains an {{esql}} pattern for retrieving current details, the agent also needs a source-query tool such as `platform.core.execute_esql` and permission to read the source indices. For a custom agent, you can enable built-in Elastic capabilities or assign only the source tools required for its task.
+
+## Memory tools
+
+{{agent-builder}} gives an agent memory tools when these conditions are met:
+
+- The **Context Engine memory** global advanced setting (`contextEngine:memoryEnabled`) is enabled.
+- The `agentBuilder:experimentalFeatures` [advanced setting](/explore-analyze/ai-features/agent-builder/get-started.md#enable-experimental-features-optional) is enabled in the space.
+- The agent has at least one AI index that you can read.
+- The conversation isn't shared.
+
+The agent then receives the following tools:
+
+- `recall` searches your session memory and the agent's AI indices.
+- `remember` saves a session memory for you and tags it with the agent's AI indices that you can write memories to, so [dreaming](save-and-retrieve-memories.md#configure-dreaming) can promote it.
+- `forget` forgets your session memories by ID.
+
+The agent receives `remember` and `forget` only in a saved conversation and when you can write memories to at least one of its AI indices. You can write memories to an AI index that isn't managed and has dreaming enabled, when you have the `write` privilege on its backing index. {{agent-builder}} also saves each completed conversation round as [session events](save-and-retrieve-memories.md#save-session-events) tagged with those AI indices, or untagged when there are none. To configure dreaming and use the memory APIs, refer to [Save and retrieve memories with {{context-engine}}](save-and-retrieve-memories.md).
 
 ## Add optional custom instructions
 
