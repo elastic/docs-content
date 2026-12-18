@@ -92,3 +92,28 @@ You can further examine a selected change point in a detailed view. A chart visu
 :::
 
 You can attach change point charts to a dashboard or a case from the context menu. If the split field is selected, you can either select specific charts (partitions) or set the maximum number of top change points to plot. You can preserve the applied time range or use the time bound from the page date picker. You can also add or edit change point charts directly from the **Dashboard** app.
+
+### Add change point charts and tables to a dashboard [change-point-dashboard]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+If you want change point results next to the rest of your dashboard, you can add them as charts or as a table. The panel runs an {{esql}} query with a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command, which you build with a form or write yourself. {{esql}} is on by default. If the **Enable ES|QL** advanced setting is off, **Change point detection** opens the older change point form instead. For license requirements, refer to [Detect change points in Discover](/explore-analyze/discover/detect-change-points.md#before-you-begin).
+
+1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**.
+2. To define the query, select **Build with form** or **Write a query**:
+
+   - With **Build with form**, select a time-based data view, a function, and a metric field. Optionally, select a split field.
+   - With **Write a query**, enter an {{esql}} query that includes a `CHANGE_POINT` command.
+
+3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
+
+   With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, the panel uses your query as written.
+
+4. Check the preview. **Confirm configurations** stays disabled until the preview loads without an error, such as a query or license error.
+5. Select **Confirm configurations**.
+
+**Result:** The panel appears on the dashboard.
+
+To change a chart later, open the panel menu in edit mode and select **Edit change point detection**. The flyout opens with the panel's current settings. You can't change the view type of an existing panel. If the form can't recreate the saved query, for example because you wrote the query yourself, the flyout opens in **Write a query**. A table is a Discover session panel, so you edit it like any other one. Refer to [Manage Discover session panels on a dashboard](/explore-analyze/discover/use-sessions-in-dashboards.md#manage-discover-session-panels).
