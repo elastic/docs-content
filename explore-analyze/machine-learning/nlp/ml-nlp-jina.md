@@ -827,8 +827,8 @@ POST _inference/rerank/jina-reranker-v2-base-multilingual
 
 #### Decision models [jina-eis-decision]
 ```{applies_to}
-stack: preview 9.6+
 serverless: preview
+stack: preview 9.6+
 ```
 
 The `decision` task type answers structured yes/no (`predicate`), multiple-choice (`choice`), and ordered-scale (`score`) questions about text with probabilities. Refer to [](/explore-analyze/elastic-inference/eis.md#decision-on-eis).

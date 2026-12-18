@@ -28,9 +28,9 @@ Instead, you can use {{ml}} models for ingest, search, chat, document extraction
 
 * You can use the [`jina-embeddings-v3`](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md#jina-text-embeddings) multilingual dense vector embedding model to perform semantic search through the Elastic {{infer-cap}} Service. {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview`
 
-* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` You can use [`jina-reader`](#document-extraction-on-eis) to extract Markdown from PDFs, images, and web pages for indexing and retrieval-augmented generation (RAG).
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` You can use [`jina-reader`](#document-extraction-on-eis) to extract Markdown from PDFs, images, and web pages for indexing and retrieval-augmented generation (RAG).
 
-* {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` You can use [`jina-decision-v1`](#decision-on-eis) to answer structured yes/no, choice, and score questions about text with probabilities.
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` You can use [`jina-decision-v1`](#decision-on-eis) to answer structured yes/no, choice, and score questions about text with probabilities.
 
 ## Manage your models [manage-models]
 
