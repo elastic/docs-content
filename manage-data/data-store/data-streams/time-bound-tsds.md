@@ -48,6 +48,14 @@ GET _data_stream/my-tsds
 By default, if no existing backing index can accept a document's `@timestamp`, {{es}} rejects the document.
 {{es}} does not create missing past backing indices unless you [turn on past index creation](#tsds-past-index-creation).
 
+### Late-arriving metrics after rollover [tsds-late-arriving-metrics]
+
+Metrics can queue upstream when ingestion falls behind, for example during an outage. If the stream rolls over before the backlog drains, {{es}} can still route queued metrics to older backing indices based on their timestamps.
+
+A [force merge](/reference/glossary/index.md#glossary-force-merge) to a single segment per shard can slow [duplicate checks](time-series-data-stream-tsds.md#time-series-dimension) for those writes.
+
+{applies_to}`stack: ga` For guidance on tail merging and delaying a force merge, refer to [Force merging time series data streams](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-forcemerge.md#ilm-forcemerge-tsds).
+
 ## Past index creation [tsds-past-index-creation]
 ```{applies_to}
 stack: ga 9.5+
@@ -80,12 +88,11 @@ The following {{ilm}} [actions](elasticsearch://reference/elasticsearch/index-li
 
 - [Delete](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-delete.md)
 - [Downsample](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-downsample.md)
-- [Force merge](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-forcemerge.md)
 - [Read only](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-readonly.md)
 - [Searchable snapshot](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-searchable-snapshot.md)
 - [Shrink](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-shrink.md), which might revert the read-only status at the end of the action
 
-{{ilm-cap}} doesn't run these actions until [`index.time_series.end_time`](elasticsearch://reference/elasticsearch/index-settings/time-series.md#index-time-series-end-time) has passed.
+{{ilm-cap}} waits until [`index.time_series.end_time`](elasticsearch://reference/elasticsearch/index-settings/time-series.md#index-time-series-end-time) has passed before running these actions or a [force merge](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-forcemerge.md).
 
 ## Dimension-based routing [dimension-based-routing]
 

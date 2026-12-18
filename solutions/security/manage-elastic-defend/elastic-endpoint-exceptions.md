@@ -56,7 +56,7 @@ To opt in to per-policy {{elastic-endpoint}} exceptions on an upgraded deploymen
 You can add {{elastic-endpoint}} exceptions from the following places:
 
 * **Artifacts page**: Find **Artifacts** in the navigation menu, select the **Endpoint exceptions** tab, then click **Add endpoint exception**.
-* **Alerts table**: Find **Alerts** in the navigation menu, go to an {{elastic-endpoint}} alert, click the **More actions** menu ({icon}`boxes_vertical`), and select **Add Endpoint exception**.
+* **Alerts table**: Find **Alerts** in the navigation menu, go to an {{elastic-endpoint}} alert, click the **More actions** menu ({icon}`boxes_vertical`), and select **Add Endpoint exception**. The flyout starts with conditions taken from the alert, which you can edit or remove. For a malicious behavior alert, the first condition is `rule.id`, the ID of the {{elastic-endpoint}} behavior rule that detected the activity.
 * **Policy details page**: Find **Policies** in the navigation menu, select an integration policy, then go to the **Endpoint exceptions** tab. If no exceptions are assigned yet, click **Add endpoint exception** to create a new one.
 
 ::::{important}

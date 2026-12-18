@@ -130,29 +130,34 @@ If the `Host A, Architecture A` group matches the rule conditions, but the `Host
 
 If you select one field—for example, `host.name`—and `Host A` matches the conditions but `Host B` doesn't, one alert triggers for `Host A`. If both groups match the conditions, alerts trigger for both groups.
 
-## Trigger "no data" alerts (optional) [observability-create-custom-threshold-alert-rule-trigger-no-data-alerts-optional]
+## Handle missing data [observability-create-custom-threshold-alert-rule-trigger-no-data-alerts-optional]
 
-::::{applies-switch}
-:::{applies-item} {serverless: ga, stack: ga 9.4+}
+Configure how the rule responds when it has no data to evaluate or when a previously detected group stops reporting.
 
-If there is no data, you have the following options to control the alert behavior:
+:::::{applies-switch}
+::::{applies-item} {serverless: ga, stack: ga 9.2+}
 
-- **Recover active alerts**: Recover active alerts when data is missing; no new alerts are created.
+Under **If there is no data**, choose one of the following options.
+
+- **Recover active alerts**: Recover active alerts when data is missing without creating new alerts.
+
+  If you upgrade from a version that used the **Alert me if there's no data** checkbox, rules with that option unchecked continue to behave this way.
+
 - **Alert me about the missing data**
   - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
   - If **Group alerts by** is not used: Trigger a “no data” alert when no data is returned during rule execution, or when the rule fails to query {{es}}.
 - **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
 
+::::
+::::{applies-item} stack: ga 9.0-9.1
+
+To get an alert about missing data, select **Alert me if there's no data**.
+
+:::{warning}
+When missing-data alerts are turned off, Kibana can mark an active alert as recovered if data stops arriving.
 :::
-:::{applies-item} stack: ga 9.0+
-Optionally configure the rule to trigger an alert when:
 
-* there is no data, or
-* a group that was previously detected stops reporting data.
-
-To do this, select **Alert me if there's no data**.
-
-The behavior of the alert depends on any active **group alerts by** fields:
+The behavior of the "no data" alert depends on any active **Group alerts by** fields.
 
 * **No "group alerts by" fields**: (Default) A "no data" alert triggers if the condition fails to report data over the expected time period, or the rule fails to query {{es}}. This alert means that something is wrong and there is not enough data to evaluate the related threshold.
 * **Has "group alerts by" fields**: If a previously detected group stops reporting data, a "no data" alert triggers for the missing group.
@@ -161,8 +166,8 @@ The behavior of the alert depends on any active **group alerts by** fields:
 
   * If `host-1` reports data for CPU usage and it is above the threshold of 80%, no new alert triggers. Instead the existing alert changes from "no data" to a triggered alert that breaches the threshold. Keep in mind that no notifications are sent in this case because the issue persists.
   * If `host-1` reports CPU usage below the threshold of 80%, the alert status changes to `recovered`.
-:::
 ::::
+:::::
 
 ::::{note}
 **How to untrack decommissioned hosts**

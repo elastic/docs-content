@@ -1,6 +1,6 @@
 ---
 navigation_title: Jina
-description: Use Elastic Jina embedding, reranker, reader, and OCR models on Elastic Hosted and Serverless, the Jina platform, cloud marketplaces, or on-prem.
+description: Use Elastic Jina embedding, reranker, reader, OCR, and decision models on Elastic Hosted and Serverless, the Jina platform, cloud marketplaces, or on-prem.
 applies_to:
   stack: ga
   serverless: ga
@@ -10,7 +10,7 @@ products:
 
 # Jina models [ml-nlp-jina]
 
-Jina models are designed and trained for search and retrieval workflows. You can use them to create embeddings for text and multimodal semantic similarity search, rerank candidate results to improve the precision of hybrid search and retrieval-augmented generation (RAG) systems, and extract structured content from HTML and complex documents before indexing.
+Jina models are designed and trained for search, retrieval, and classification workflows. You can use them to create embeddings for text and multimodal semantic similarity search, rerank candidate results to improve the precision of hybrid search and retrieval-augmented generation (RAG) systems, extract structured content from HTML and complex documents before indexing, and return structured decisions with probabilities for text inputs.
 
 ## Model overview [jina-model-overview]
 
@@ -161,6 +161,14 @@ Reranker models reorder candidate documents by predicted relevance to improve to
 :::
 
 ::::
+
+### Decision models [jina-decision-models]
+
+Decision models answer structured yes/no, multiple-choice, and ordered-scale questions about text and return probabilities instead of free-form text.
+
+| Model | Description | Deployment | Access |
+| --- | --- | --- | --- |
+| [`jina-decision-v1`](https://jina.ai/models/jina-decision-v1/) | Multilingual decision model for classification, routing, and scoring. Accepts text input and returns structured answers with probabilities. Supports input lengths up to 32K tokens. | [Elastic Hosted](#jina-elastic-hosted), [Elastic Serverless](#jina-elastic-hosted), [Jina](#jina-hosted) | [EIS](#jina-eis-decision), [Jina API](#jina-external) |
 
 ## Deploy models [jina-deploy]
 
@@ -819,6 +827,14 @@ POST _inference/rerank/jina-reranker-v2-base-multilingual
 
 ::::
 
+#### Decision models [jina-eis-decision]
+```{applies_to}
+serverless: preview
+stack: preview 9.6+
+```
+
+The `decision` task type answers structured yes/no (`predicate`), multiple-choice (`choice`), and ordered-scale (`score`) questions about text with probabilities. Refer to [](/explore-analyze/elastic-inference/eis.md#decision-on-eis).
+
 ### Jina API [jina-external]
 
 You can use the Jina API in the following ways:
@@ -872,6 +888,52 @@ PUT _inference/rerank/jina-colbert-v2-external
 You can reference the `inference_id` of this endpoint in search queries.
 
 For more information about creating Jina AI {{infer}} endpoints, including `text_embedding`, `embedding` and `rerank` task types, refer to the [create a JinaAI {{infer}} endpoint]({{es-apis}}operation/operation-inference-put-jinaai) API documentation.
+
+##### Late chunking [jina-late-chunking]
+
+```{applies_to}
+stack: ga 9.3+
+serverless: ga
+```
+
+External Jina AI `text_embedding` endpoints (and `embedding` endpoints in {{stack}} 9.4 and later) support [late chunking](https://jina.ai/news/late-chunking-in-long-context-embedding-models/) through the `task_settings.late_chunking` parameter (defaults to `false`).
+
+During automatic chunking (such as ingesting into `semantic_text` or `semantic` fields), standard chunking batches chunks across multiple documents and embeds each chunk independently. When `late_chunking` is set to `true` on the endpoint, {{es}} stops batching chunks across documents and sends all chunks of a single document together in one request to the Jina API. The model processes the full document context before pooling individual chunk embeddings, which helps preserve cross-chunk references such as pronouns or concepts introduced earlier in the document. On direct `POST _inference` requests, {{es}} forwards the request's inputs together rather than isolating per document, and you can override `task_settings.late_chunking` per request.
+
+The following example creates a `text_embedding` endpoint with `late_chunking` enabled:
+
+```console
+PUT _inference/text_embedding/jina-embeddings-v3-late-chunking
+{
+  "service": "jinaai",
+  "service_settings": {
+    "api_key": "<api_key>", <1>
+    "model_id": "jina-embeddings-v3" <2>
+  },
+  "task_settings": {
+    "late_chunking": true <3>
+  },
+  "chunking_settings": {
+    "strategy": "sentence",
+    "max_chunk_size": 250,
+    "sentence_overlap": 0 <4>
+  }
+}
+```
+
+1. Your Jina AI API key.
+2. A Jina embedding model that supports late chunking on the Jina API, such as `jina-embeddings-v3`.
+3. Enables late chunking for this endpoint. You can also override `task_settings.late_chunking` on direct `POST _inference` requests.
+4. Sets `sentence_overlap` to `0` so sentences are not duplicated when the Jina API concatenates a document's chunks.
+
+Keep the following behavior and limitations in mind when using `late_chunking`:
+
+* **When to use it**: Consider `late_chunking` when chunks within a document depend on surrounding context and lose meaning on their own, such as in technical manuals, legal contracts, research papers, or narratives. For self-contained content where chunks already make sense in isolation, standard chunking is usually a better fit.
+* **Indexing trade-offs**: Because {{es}} stops batching chunks across documents and the model processes longer spans of text per request, `late_chunking` can reduce indexing throughput and increase indexing latency. Query-time search behavior does not change because queries still match against standard chunk embeddings.
+* **Automatic fallback**: {{es}} automatically sends `late_chunking: false` for an outgoing request if the combined text in that request exceeds 5,500 words (including any overlapping text between chunks) or if the request includes non-text entries (such as images, audio, video, or PDFs in multimodal `embedding` tasks).
+* **Service and model support**: `task_settings.late_chunking` is only supported for external Jina AI {{infer}} endpoints (`"service": "jinaai"`) with models whose Jina API schema supports it. It is not available on [Elastic {{infer-cap}} Service (EIS)](#jina-eis-getting-started), where `text_embedding` and `embedding` endpoints do not accept `task_settings`.
+
+For more information about chunking options in {{es}}, refer to [Configuring chunking](/explore-analyze/elastic-inference/inference-api.md#infer-chunking-config) and the [create a JinaAI {{infer}} endpoint]({{es-apis}}operation/operation-inference-put-jinaai) API documentation.
 
 #### On-prem [jina-on-prem]
 
@@ -968,4 +1030,5 @@ For more background and related resources:
 * [jina-embeddings-v5-text](https://www.elastic.co/search-labs/blog/jina-embeddings-v5-text): Introduces the compact multilingual text embedding models (`small` and `nano`) and how to use them on EIS.
 * [jina-embeddings-v5-omni](https://www.elastic.co/search-labs/blog/jina-embeddings-v5-omni-all-media-one-index): Explains how to embed text, images, video, and audio into a single Elasticsearch index.
 * [Jina rerankers on EIS](https://www.elastic.co/search-labs/blog/jina-rerankers-elastic-inference-service): Covers `jina-reranker-v2-base-multilingual` and `jina-reranker-v3` for multilingual reranking in retrieval and RAG workflows.
+* [Late chunking in long-context embedding models](https://jina.ai/news/late-chunking-in-long-context-embedding-models/): Explains how late chunking preserves document-level context across chunk embeddings.
 * [Jina model catalog](https://jina.ai/models#catalog): Browse the full set of Jina Search Foundation models and their capabilities.
