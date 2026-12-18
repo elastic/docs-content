@@ -383,6 +383,24 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes detection rules created or enabled by a workflow so they use their own {{es}} API key instead of the workflow's, which previously caused the rule to stop running once the workflow's API key was revoked [#292911]({{kib-pull}}292911).
 * Fixes the Alert Analysis workflow so the {{agent-builder}} conversation it creates is linked from each alert's verdict note and can be opened by the analyst who started the run [#302452]({{kib-pull}}302452).
 
+## 9.5.9 [elastic-security-9.5.9-release-notes]
+
+### Fixes [elastic-security-9.5.9-fixes]
+
+* Fixes Attack Discovery so settings saved in one space, such as the time frame, query, filters, and connector, no longer appear in other spaces [#310937]({{kib-pull}}310937), [#311333]({{kib-pull}}311333).
+* Fixes the **Today** and **This week** options in the Attack Discovery schedule execution logs, which previously showed no runs [#310936]({{kib-pull}}310936).
+* Fixes the Analyzer failing to load for users who don't have access to the alerts index. The Analyzer now shows the process tree and related events without alert data [#310935]({{kib-pull}}310935).
+* Fixes the **Inspect** button being disabled in the **Entities** section of the alert details flyout for a user that has no entity store record [#310927]({{kib-pull}}310927).
+* Fixes the Session View **Toggle TTY player** icon being almost invisible when the session has no TTY output [#310917]({{kib-pull}}310917).
+% !!DEFERRED!! The 9.5 backport (#312049) merged on 2026-12-18, after the 9.5.9 build candidate (9.5.9-7ae680ff) was built. Add this entry only if a later build candidate includes it.
+% * Fixes Session View using excessive {{es}} memory when you open a session, which could trip the circuit breaker and cause unrelated requests, such as detection rule runs, to be rejected [#310631]({{kib-pull}}310631).
+* Fixes the **Filter For** and **Filter Out** cell actions on Timeline columns that aren't in the ECS field list, such as `url.full`. Previously, they created a "field does not exist" filter instead of filtering by the cell value [#309627]({{kib-pull}}309627).
+* Fixes the **Value** field in the **Add trusted device** form never suggesting values when an {{elastic-defend}} namespace has no device events. Value suggestions for endpoint exceptions had the same problem and are also fixed [#309575]({{kib-pull}}309575).
+* Fixes {{elastic-defend}} policies updating about every minute and repeatedly re-applying when two or more endpoint artifact entries have the same creation timestamp [#309556]({{kib-pull}}309556).
+* Fixes the Alerts table showing an error when you sort by a column that isn't mapped in the alerts index. These columns can no longer be sorted [#309414]({{kib-pull}}309414).
+* Fixes the **Assign attack** panel in the attack details flyout so you can select users when the browser window is short. Previously, the panel could extend past the bottom of the window, and selecting a user did nothing [#309321]({{kib-pull}}309321).
+* Fixes the **Copy link to attack** share link so it opens the attack details flyout instead of showing the error `Unable to fetch attack document.` This affected users whose roles grant access to the Attack Discovery alerts aliases but not the underlying indices [#309317]({{kib-pull}}309317).
+
 ## 9.5.8 [elastic-security-9.5.8-release-notes]
 
 ### Features and enhancements [elastic-security-9.5.8-features-enhancements]
