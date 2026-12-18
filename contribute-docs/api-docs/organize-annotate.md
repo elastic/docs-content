@@ -28,7 +28,6 @@ The published OpenAPI documents must have the following metadata in the [`info` 
 | `license`        | [License information](https://spec.openapis.org/oas/latest#license-object "https://spec.openapis.org/oas/latest#license-object") for the API (which is distinct from the documentation license). |
 | `title`          | The title of the API |
 | `version`        | The version of the document (which is distinct from the OpenAPI specification version and the API implementation version) |
-| `x-feedbackLink` | This specialization extension enables us to collect feedback about the document. The URL should take readers to a GitHub issue template so they can create an issue. Refer to [Get feedback from users](https://docs.bump.sh/help/publish-documentation/feedback/) |
 
 
 ## Add OpenAPI specification version
@@ -163,12 +162,15 @@ The following extensions are currently used in Elastic OpenAPI documents:
 | **Field**       | **Description** |
 |-----------------|-----------------|
 | `x-beta` | Indicates that something is in beta. **Note:** Use `x-state` instead. |
-| `x-codeSamples` | Defines code examples and their programming language. [Docs](https://docs.bump.sh/help/specification-support/doc-code-samples/) |
-| `x-displayName` | Overrides tag names at the document level to align with documentation standards. |
-| `x-feedbackLink` | Adds a link for users to send feedback. [Docs](https://docs.bump.sh/help/publish-documentation/feedback/) |
-| `x-model` | Used to abbreviate deeply nested/recursive API sections (for example, Elasticsearch query DSL). Should include an `externalDocs` link. Currently only applied through overlays. |
+| `x-codeSamples` | Defines code examples and their programming language. [Docs](https://elastic.github.io/docs-builder/data/openapi/api-explorer/#x-codesamples) |
+| `x-displayName` | Overrides tag names at the document level to align with documentation standards. [Docs](https://elastic.github.io/docs-builder/data/openapi/api-explorer/#x-displayname) |
+| `x-req-auth` | Lists the privileges that an operation requires, one string for each kind of privilege, such as ``Cluster privileges: `monitor` ``. [Docs](https://elastic.github.io/docs-builder/data/openapi/api-explorer/#x-req-auth) |
 | `x-state` | Indicates lifecycle state (for example, “Technical preview; added in 9.1.0”). Appears next to the operation or property. |
-| `x-topics` | Adds extra pages after the introduction. [Docs](https://docs.bump.sh/help/enhance-documentation-content/topics/) |
+| `x-tagGroups` | Groups tags under headings in the navigation. [Docs](https://elastic.github.io/docs-builder/data/openapi/api-explorer/#x-taggroups) |
+
+:::{note}
+Older OpenAPI documents can still contain `x-feedbackLink`, `x-model`, and `x-topics`. The API Explorer ignores them. To add pages after the introduction, write `children:` pages. Refer to [Writing supplemental content](https://elastic.github.io/docs-builder/data/openapi/supplemental/).
+:::
 
 ## Specify API lifecycle status
 

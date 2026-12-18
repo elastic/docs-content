@@ -92,7 +92,7 @@ Refer to [](/explore-analyze/workflows/steps/streams.md) for more information.
 
 ## External systems and apps
 
-External actions let workflows communicate with third-party systems using [connectors](kibana:/reference/connectors-kibana.md). Use external actions to:
+External actions let workflows communicate with third-party systems using [connectors](kibana://reference/connectors-kibana.md). Use external actions to:
 
 * Send notifications to Slack or email
 * Create incidents in ServiceNow
