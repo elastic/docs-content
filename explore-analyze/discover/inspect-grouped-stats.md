@@ -49,14 +49,24 @@ To try the following query, [install **Sample web logs**](/manage-data/ingest/sa
    :screenshot:
    :::
 
-3. Expand a row to inspect the underlying documents.
-
-   {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` When a `TS` query groups by one field, **Discover** also uses `VALUES()` results to filter the documents you see. For example, if `STATS VALUES(log.level) BY host.name` returns only `error` for a host, expanding that host shows its error logs. If a `VALUES()` column has more than 20 distinct values in one row, **Discover** skips that filter for the row. You can then see other values in that column, but the other filters still apply. Hover over the warning icon next to the result count to see which filters **Discover** skipped and why.
+3. Expand a row to inspect the underlying documents. In this example, you see the web logs for that destination.
 
 :::{note}
 :applies_to: { serverless: preview, stack: preview 9.5+ }
 On large data sets, you can get faster, estimated results by turning on {icon}`bolt` **Fast mode**. Refer to [](/explore-analyze/query-filter/languages/esql-kibana.md#approximation-fast-mode).
 :::
+
+### How Discover filters documents in time series groups [time-series-group-filters]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+In a [`TS`](elasticsearch://reference/query-languages/esql/commands/ts.md) query that groups by one field, [`VALUES()`](elasticsearch://reference/query-languages/esql/functions-operators/aggregation-functions/values.md) lists the distinct values of a field for each group. When you expand a row, **Discover** filters the group's documents to show those that match at least one value in the list.
+
+For example, `STATS VALUES(log.level) BY host.name` groups logs by host. If the only log level in a host's row is `error`, expanding the row shows that host's error logs.
+
+If you see a warning icon next to the result count, hover over it to see which filters **Discover** skipped and why. For example, if a `VALUES()` column lists more than 20 distinct values in one row, **Discover** skips the filter for that column. The expanded row can then include documents with other values in that column, but the other filters still apply.
 
 ## Show CATEGORIZE patterns in the group titles [pattern-rendering]
 
