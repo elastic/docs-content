@@ -133,6 +133,8 @@ There are different distributions available:
 
 {applies_to}`stack: ga 9.6+` Each of these distributions is also available as a FIPS 140-3 compliant image with a `-fips` suffix. For details, refer to [FIPS 140-3 images](#air-gapped-diy-epr-fips).
 
+{applies_to}`stack: ga 9.0-9.1` The images released with the {{stack}} don't list integrations in technical preview or beta by default. To show them, go to the **Integrations** page in {{kib}}, scroll down, and turn on **Display beta integrations**.
+
 To update the distribution image, re-pull the image and then restart the docker container.
 
 Every distribution contains packages that can be used by different versions of the {{stack}}. The {{package-registry}} API exposes a {{kib}} version constraint that allows for filtering packages that are compatible with a particular version.

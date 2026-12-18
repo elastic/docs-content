@@ -1,5 +1,5 @@
 ---
-navigation_title: Default endpoints, adaptive allocations, and chunking
+navigation_title: Inference API
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/inference-endpoints.html
 applies_to:
@@ -8,7 +8,7 @@ applies_to:
 products:
   - id: kibana
 ---
-# Default {{infer}} endpoints, adaptive allocations, and chunking
+# Configure and use {{infer}} endpoints
 
 {{es}} provides a machine learning [{{infer}} API]({{es-apis}}group/endpoint-inference) to create and manage {{infer}} endpoints that integrate with services such as {{es}} (for built-in NLP models like [ELSER](/explore-analyze/machine-learning/nlp/ml-nlp-elser.md) and [E5](/explore-analyze/machine-learning/nlp/ml-nlp-e5.md)), as well as  popular third-party services like Amazon Bedrock, Anthropic, Azure AI Studio, Cohere, Google AI, Mistral, OpenAI, Hugging Face, and more.
 
@@ -281,3 +281,143 @@ Consider `late_chunking` when chunks depend on surrounding context and lose mean
 `task_settings.late_chunking` is only supported on external Jina AI {{infer}} endpoints (`"service": "jinaai"`) with models whose Jina API schema supports it. It is not available on [Elastic {{infer-cap}} Service (EIS)](/explore-analyze/elastic-inference/eis.md), where `text_embedding` and `embedding` endpoints do not accept `task_settings`.
 
 For a complete configuration example, refer to [Late chunking](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md#jina-late-chunking) in the Jina models documentation or the [create a JinaAI {{infer}} endpoint]({{es-apis}}operation/operation-inference-put-jinaai) API reference.
+
+## Chat completion: Streaming and non-streaming [chat-completion]
+
+For {{infer}} endpoints that use the `chat_completion` task type, you can receive the response in chunks ([streaming](#chat-completion-streaming)) or as a single JSON object ([non-streaming](#chat-completion-non-streaming)), depending on the service.
+
+### Streaming [chat-completion-streaming]
+
+Use the [streaming chat completion API]({{es-apis}}v9/operation/operation-inference-chat-completion-unified) to display text as the model generates it, for example in a chat interface. {{es}} returns the response in chunks as server-sent events (SSE).
+
+Chat completion models available through EIS support streaming. For third-party services, refer to the [list of integrations and supported task types]({{es-apis}}v9/operation/operation-inference-put) and look for `chat_completion`.
+
+This example sends a streaming request to the Claude Haiku 4.5 endpoint on EIS using the `/_stream` suffix:
+
+```console
+POST _inference/chat_completion/.anthropic-claude-4.5-haiku-chat_completion/_stream
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is Elastic? Answer in one sentence."
+    }
+  ]
+}
+```
+
+The following example shows the beginning and end of the stream. The ellipsis (`...`) marks omitted chunks.
+
+```console-result
+event: message
+data: {
+  "id": "msg_vrtx_011Ci1SpooqH1NsC5qP1FJvS",
+  "choices": [
+    {
+      "delta": { "content": "Elastic is a company that", "role": "assistant" }, <1>
+      "index": 0
+    }
+  ],
+  "model": "anthropic-claude-4.5-haiku",
+  "object": "chat.completion.chunk" <2>
+}
+
+event: message
+data: {
+  "id": "msg_vrtx_011Ci1SpooqH1NsC5qP1FJvS",
+  "choices": [
+    { "delta": { "content": " develops" }, "index": 0 }
+  ],
+  "model": "anthropic-claude-4.5-haiku",
+  "object": "chat.completion.chunk"
+}
+
+...
+
+event: message
+data: {
+  "id": "msg_vrtx_011Ci1SpooqH1NsC5qP1FJvS",
+  "choices": [
+    { "delta": {}, "finish_reason": "stop", "index": 0 } <3>
+  ],
+  "model": "anthropic-claude-4.5-haiku",
+  "object": "chat.completion.chunk"
+}
+
+event: message
+data: {
+  "id": "msg_vrtx_011Ci1SpooqH1NsC5qP1FJvS",
+  "choices": [],
+  "model": "anthropic-claude-4.5-haiku",
+  "object": "chat.completion.chunk",
+  "usage": {
+    "completion_tokens": 41,
+    "prompt_tokens": 17,
+    "total_tokens": 58
+  }
+}
+
+event: message
+data: [DONE]
+```
+
+1. `delta.content` contains only the new text in each chunk. A chat application can display `Elastic is a company that` immediately, then append ` develops` when the next chunk arrives.
+2. `chat.completion.chunk` identifies a single chunk of the streaming response.
+3. `stop` indicates that the model has finished generating text.
+
+### Non-streaming [chat-completion-non-streaming]
+```{applies_to}
+stack: ga 9.6+
+serverless: ga
+```
+
+Use a non-streaming request to receive the full response as a single JSON object. This is useful if your client or proxy doesn't support server-sent events (SSE) or if your application processes the response as a whole.
+
+Chat completion models available through EIS support non-streaming. For third-party services, refer to the [non-streaming chat completion API]({{es-apis}}v9/operation/operation-inference-non-streaming-chat-completion). Calling an unsupported service without `/_stream` returns a `400` error.
+
+This example sends a non-streaming request to the Claude Haiku 4.5 endpoint on Elastic {{infer-cap}} Service (EIS) without the `/_stream` suffix:
+
+```console
+POST _inference/chat_completion/.anthropic-claude-4.5-haiku-chat_completion
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is Elastic? Answer in one sentence."
+    }
+  ]
+}
+```
+
+{{es}} returns a response similar to the following:
+
+```console-result
+{
+  "id": "msg_vrtx_011Ci1RaiXKjyxmtPryuLCzL",
+  "choices": [
+    {
+      "message": { <1>
+        "content": "Elastic is a company that develops open-source search and analytics engine software, most notably Elasticsearch, which is used to search, analyze, and visualize data at scale.",
+        "role": "assistant"
+      },
+      "finish_reason": "stop",
+      "index": 0
+    }
+  ],
+  "model": "anthropic-claude-4.5-haiku",
+  "object": "chat.completion", <2>
+  "usage": { <3>
+    "completion_tokens": 39,
+    "prompt_tokens": 17,
+    "total_tokens": 56
+  }
+}
+```
+
+1. `message.content` contains the full text for this choice. You don't need to assemble chunks.
+2. `chat.completion` identifies a complete, non-streaming response.
+3. When available, `usage` shows how many tokens the request and response used.
+
+:::{note}
+You can also [turn off streaming for {{infer}} endpoint responses](/explore-analyze/ai-features/manage-access-to-ai-assistant.md#turn-off-inference-streaming) in {{kib}}.
+:::
