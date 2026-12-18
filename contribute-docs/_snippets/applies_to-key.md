@@ -1,5 +1,6 @@
 `applies_to` accepts the following keys in this structure.
 
+* `cloud`: Applies to features of the managed [Elastic Cloud](https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud) service that aren't tied to a single deployment or project, such as organization settings, billing, and cloud connected services.
 * `serverless`: Applies to [Elastic Cloud Serverless](https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud/serverless).
   * `security`: Applies to Serverless [security projects](https://www.elastic.co/docs/solutions/security/get-started#create-sec-serverless-project).
   * `elasticsearch`: Applies to Serverless [search projects](https://www.elastic.co/docs/solutions/search/serverless-elasticsearch-get-started).

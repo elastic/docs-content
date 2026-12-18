@@ -59,6 +59,18 @@ This means the feature is:
 * Generally Available for {{es-serverless}} projects
 * Beta for {{sec-serverless}} projects
 
+#### Elastic Cloud example
+
+```{applies_to}
+cloud: ga
+```
+
+This means the feature is:
+* Available in [{{ecloud}}](/deploy-manage/deploy/elastic-cloud.md)
+* Generally Available (GA)
+
+The Elastic Cloud badge marks features of {{ecloud}} itself, such as organization and billing settings. {{ecloud}} is unversioned, so the badge shows a lifecycle but no version.
+
 #### Elastic Cloud Enterprise example
 
 ```{applies_to}
