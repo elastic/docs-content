@@ -12,7 +12,7 @@ products:
 
 # Compare {{ech}} and Serverless [elasticsearch-differences]
 
-This guide compares {{ech}} deployments with {{serverless-full}} projects, highlighting key features and capabilities across different project types. Use this information to understand what's available in each deployment option or to plan migrations between platforms.
+This guide compares {{ech}} deployments with {{serverless-full}} projects, highlighting key features and capabilities across different project types. Use this information to understand what's available in each deployment option and to check compatibility as you [plan a migration to {{serverless-short}}](migrate-to-serverless.md).
 
 :::{note}
 The following information reflects our strategic goals, plans and objectives and includes estimated release dates, anticipated features and functions, and proposed descriptions for commercial features. All details are for information only and are subject to change in our discretion. Information might be updated, added, or removed from this document as features or products become available, canceled, or postponed.
