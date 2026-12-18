@@ -78,6 +78,8 @@ When you push updates, mapped fields are either overwritten or appended, dependi
 
 Custom fields are managed in the [field library](create-case-field-library.md) instead of case settings. Existing custom fields become **global fields** in the field library automatically, when you upgrade to {{stack}} 9.5 or when the feature becomes available on {{serverless-short}}. You don't need to take any action.
 
+To set these fields from a workflow, refer to [Use workflows to set and update custom case field values](set-custom-case-field-values.md).
+
 :::
 
 :::{applies-item} stack: ga 9.0-9.4

@@ -137,7 +137,7 @@ Create a case with a title, description, severity, tags, and optional assignees.
 | `category` | `with` | string | No | Case category. |
 | `customFields` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` | `with` | array | No | Custom field values for the case. Use `extended_fields` instead. |
 | `extended_fields` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | `with` | object | No | Custom field values, keyed by storage key. Refer to [Use workflows to set and update custom case field values](/explore-analyze/cases/set-custom-case-field-values.md). |
-| `template` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | `with` | object | No | Template to create the case from, as `{ id, version? }`. To find the ID, use the [Get all case templates]({{kib-apis}}operation/operation-getcasetemplatesdefaultspace) API. |
+| `template` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | `with` | object | No | Template to create the case from, as `{ id, version? }`. Use the template's `templateId` from the [Get all case templates]({{kib-apis}}operation/operation-getcasetemplatesdefaultspace) API. |
 | `settings` | `with` | object | No | Case settings, for example `syncAlerts`. |
 
 ```yaml
@@ -151,7 +151,7 @@ Create a case with a title, description, severity, tags, and optional assignees.
     owner: "securitySolution"
 ```
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To create the case from a [case template](/explore-analyze/cases/manage-case-templates.md), set `template`. To also use the template's title and description, use [`cases.createCaseFromTemplate`](#cases-createcasefromtemplate) instead. For how the template and `extended_fields` fill in the case, refer to [Set values on a new case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create).
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To create the case from a [case template](/explore-analyze/cases/manage-case-templates.md), set `template`. To also use the template's title and description, use [`cases.createCaseFromTemplate`](#cases-createcasefromtemplate) instead. For how the template and `extended_fields` fill in the case, refer to [Set custom field values on a new case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create).
 
 ### `cases.createCaseFromTemplate` [cases-createcasefromtemplate]
 
@@ -159,9 +159,9 @@ Create a case from a case template. Use this step when your team relies on templ
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `owner` | `with` | string | Yes | Case owner: `securitySolution`, `observability`, or `cases`. Must match the owner of the template. |
-| `case_template_id` | `with` | string | Yes | ID of the template to apply.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To find the ID of a [case template](/explore-analyze/cases/manage-case-templates.md), use the [Get all case templates]({{kib-apis}}operation/operation-getcasetemplatesdefaultspace) API. For how the step finds the template, refer to [Create a case with the template's title and description](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create-from-template). |
-| `overwrites` | `with` | object | No | Fields to override on the templated case, for example `title`, `tags`. If the template has no default title, include `title`. If it has no default description, include `description`.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields`. Refer to [Create a case with the template's title and description](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create-from-template). |
+| `owner` | `with` | string | Yes | Solution that owns the case, as `securitySolution`, `observability`, or `cases`. Must match the template's owner. |
+| `case_template_id` | `with` | string | Yes | ID of the template to apply.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` For a [case template](/explore-analyze/cases/manage-case-templates.md), use its `templateId` from the [Get all case templates]({{kib-apis}}operation/operation-getcasetemplatesdefaultspace) API. For how the step finds the template, refer to [Create a case that uses a template's title and description](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create-from-template). |
+| `overwrites` | `with` | object | No | Fields to override on the templated case, for example `title`, `tags`. If the template has no default title, include `title`. If it has no default description, include `description`.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields`. Refer to [Create a case that uses a template's title and description](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-create-from-template). |
 
 ```yaml
 - name: create_from_template
@@ -222,7 +222,7 @@ Search for cases matching filter criteria. Supports paging, sorting, and filteri
 | `owner` | `with` | `string \| string[]` | No | Filter by case owner. |
 | `assignees` | `with` | `string \| string[]` | No | Filter by assignee UID. |
 | `reporters` | `with` | `string \| string[]` | No | Filter by reporter. |
-| `customFields` {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` | `with` | object | No | Map of custom-field ID to allowed values. Filters on legacy custom fields only. |
+| `customFields` | `with` | object | No | Map of custom-field ID to allowed values. Matches only [custom fields from case settings](/explore-analyze/cases/configure-case-settings.md#case-custom-fields). |
 | `from` | `with` | string | No | Start of the time range. |
 | `to` | `with` | string | No | End of the time range. |
 | `page` | `with` | integer | No | The step returns matching cases in pages of `perPage` cases. Set this to the page you want, starting at `1`. Defaults to `1`. |
@@ -299,7 +299,7 @@ Update one case's fields. Changes go inside a required `updates` object. To avoi
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
 | `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
-| `updates` | `with` | object | Yes | Fields to update. At least one field required. Includes `title`, `description`, `status`, `severity`, `category`, `tags`, `assignees`, `settings`, and more.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields`. Refer to [Update or clear values on an existing case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-update).<br>{applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` `customFields`: Custom field values for the case. Use `extended_fields` instead. |
+| `updates` | `with` | object | Yes | Fields to update. At least one field required. Includes `title`, `description`, `status`, `severity`, `category`, `tags`, `assignees`, `settings`, and more.<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields`. Refer to [Update or clear custom field values on an existing case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-update).<br>{applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.6+, ga 9.4-9.5` `customFields`: Custom field values for the case. Use `extended_fields` instead. |
 
 ```yaml
 - name: escalate
@@ -312,7 +312,7 @@ Update one case's fields. Changes go inside a required `updates` object. To avoi
       tags: ["escalated"]
 ```
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To switch or remove the case's [case template](/explore-analyze/cases/manage-case-templates.md), set `updates.template`. Refer to [Switch or remove a case's template](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-switch-template).
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To switch or remove the case's [template](/explore-analyze/cases/manage-case-templates.md), set `updates.template`. Refer to [Switch or remove a case's template](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-switch-template).
 
 :::{important}
 Update fields must sit inside the `updates` object, not at the top level of `with`. `updates: { status: open }` is valid; `with: { status: open, case_id: ... }` is not.
@@ -324,7 +324,7 @@ Update several cases. Each entry in `cases` has its own `case_id`, optional `ver
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
-| `cases` | `with` | array | Yes | Array of `{ case_id, version?, updates }` objects, where `case_id` is the case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). Each `updates` object takes the same fields as in [`cases.updateCase`](#cases-updatecase).<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields` in `updates`. Refer to [Update or clear values on an existing case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-update). |
+| `cases` | `with` | array | Yes | Array of `{ case_id, version?, updates }` objects, where `case_id` is the case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). Each `updates` object takes the same fields as in [`cases.updateCase`](#cases-updatecase).<br>{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` To set custom field values, include `extended_fields` in `updates`. Refer to [Update or clear custom field values on an existing case](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-update). |
 
 ```yaml
 - name: bulk_close
@@ -405,16 +405,16 @@ serverless: deprecated
 stack: deprecated 9.6+, ga 9.4-9.5
 ```
 
-In new workflows, use [`cases.setExtendedFields`](#cases-setextendedfields) instead, and set each field by its [storage key](/explore-analyze/cases/set-custom-case-field-values.md#case-field-values-storage-keys). Workflows that already use this step keep working.
+In new workflows, use [`cases.setExtendedFields`](#cases-setextendedfields) instead. Workflows that already use this step keep working. To switch them, refer to [Replace deprecated custom field steps and parameters](/explore-analyze/cases/custom-case-field-workflow-steps.md#case-field-values-replace-custom-fields).
 
 Set a single custom-field value on a case. The `field_name` parameter is the system-set custom-field identifier (a UUID-style string), not the human-readable label you see in the UI.
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|
 | `case_id` | `with` | string | Yes | The case's [UUID](/explore-analyze/cases/search-share-cases.md#case-identifiers). |
+| `owner` | `with` | string | Yes | Solution that owns the case, as `securitySolution`, `observability`, or `cases`. |
 | `field_name` | `with` | string | Yes | Custom-field identifier. System-set, typically a UUID. |
-| `value` | `with` | `string \| number \| boolean` | Yes | Field value. |
-| `owner` | `with` | string | No | Case owner. Optional, but providing it helps with editor auto-completion. |
+| `value` | `with` | `string \| number \| boolean \| null` | Yes | Field value. Numbers must be whole numbers. To clear an optional field, use `null`. |
 | `version` | `with` | string | No | Case `version` from an earlier step's output. If the case changed after that version, the step fails. If you omit it, the step updates the latest version of the case. |
 
 ```yaml
@@ -422,6 +422,7 @@ Set a single custom-field value on a case. The `field_name` parameter is the sys
   type: cases.setCustomField
   with:
     case_id: "{{ steps.create_case.output.case.id }}"
+    owner: "securitySolution"
     field_name: "4b8c9d2e-1a5f-4f7a-9c3b-2d6e8f1a3b5c"
     value: "soc-team"
 ```
@@ -433,7 +434,7 @@ serverless: ga
 stack: ga 9.5+
 ```
 
-Set or clear one or more custom field values on an existing case. For how to find each field's storage key, format its value, and check the result, refer to [Use workflows to set and update custom case field values](/explore-analyze/cases/set-custom-case-field-values.md).
+Set or clear custom field values on an existing case. To find storage keys and format values, refer to [Use workflows to set and update custom case field values](/explore-analyze/cases/set-custom-case-field-values.md).
 
 | Parameter | Location | Type | Required | Description |
 |---|---|---|---|---|

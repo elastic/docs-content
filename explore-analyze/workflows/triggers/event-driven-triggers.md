@@ -427,7 +427,7 @@ stack: ga 9.6+
 
 Fires after the value of one or more extended fields on a case changes. Extended fields are the fields that [case templates](/explore-analyze/cases/manage-case-templates.md) and the [field library](/explore-analyze/cases/create-case-field-library.md) add to a case. The event names the fields that changed but not their values. To read the values, add a [`cases.getCase`](/explore-analyze/workflows/steps/cases.md#cases-getcase) step.
 
-Changes made by workflows fire this trigger too, but by default they don't re-trigger the workflow that made them. To ignore changes from all workflows, set [`on.workflowEvents`](#event-driven-triggers-workflow-events) to `ignore`.
+Changes made by workflows fire this trigger too, but by default they don't re-trigger the workflow that made them. To ignore changes from all workflows, set [`on.workflowEvents`](#event-driven-triggers-workflow-events) to `ignore`. To set field values from a workflow, refer to [Use workflows to set and update custom case field values](/explore-analyze/cases/set-custom-case-field-values.md).
 
 #### Schema
 
