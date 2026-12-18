@@ -126,7 +126,9 @@ If a tab in classic mode uses a [deleted {{data-source}}](../find-and-organize/d
 1. In each tab that shows **Data view not found**, open **Select a data view**.
 2. Select a {{data-source}} that covers the indices and fields the tab uses. If none matches and you have the required privileges, select [**Create a data view**](../find-and-organize/data-views/create-data-view.md).
 3. Check the filters and sort order in each affected tab. **Discover** disables scripted filters from the deleted {{data-source}}.
-4. [Save the session](#_save_a_discover_session) to keep your changes.
+4. [Save the session](#_save_a_discover_session).
+
+**Result:** When you reopen the session, each affected tab uses the {{data-source}} you selected.
 
 ## Next steps
 
