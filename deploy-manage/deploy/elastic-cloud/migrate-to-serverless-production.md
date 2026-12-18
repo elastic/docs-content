@@ -27,7 +27,7 @@ The proposed cutover approach requires pausing all source writes and configurati
 
 Schedule the migration window. Identify the data and configuration still to transfer, including changes made in the source since preparation, and prepare the client connection changes.
 
-Transfer and verify any remaining stable historical data while the source is active, following [Transfer data](migrate-to-serverless-transfer-data.md). Keep the record of completed copies up to date. Identify provisional copies of changing data that need replacement during the final window.
+To shorten the final pause in source writes, you can [transfer and verify any remaining stable historical data](migrate-to-serverless-transfer-data.md) while the source is still active. Keep the record of completed copies up to date. Identify provisional copies and plan how to account for subsequent changes to the source data.
 
 :::{tip}
 Consider [manually rolling over](/manage-data/data-store/data-streams/use-data-stream.md#manually-roll-over-a-data-stream) high-volume data streams in the source to include their former write indices in the historical transfer. This can reduce the data left to copy during the final pause. For [TSDS](/manage-data/data-store/data-streams/time-bound-tsds.md), wait until incoming data with current timestamps starts reaching the new backing index before copying the previous one. Rollover alone does not make those indices immutable.
@@ -40,10 +40,6 @@ Define the validation criteria and rollback procedure before starting the transi
 ::::{step} Pause source writes and configuration changes
 :anchor: migrate-to-serverless-offline
 
-:::{important}
-If you created a clean project after testing, apply the [search capacity settings](migrate-to-serverless-create-project.md#migrate-to-serverless-initial-capacity) you validated for production before pausing source writes.
-:::
-
 Pause ingestion and other processes that create, update, or delete source data, including automated retention that could remove data selected for transfer. Pause edits to the configuration being transferred. Keep the source available for the reads needed by the final transfer.
 
 If you cannot pause writes while keeping the source available for reads, consider [switching to production before completing the historical transfer](#migrate-to-serverless-switch-before-history).
@@ -53,18 +49,25 @@ If you cannot pause writes while keeping the source available for reads, conside
 ::::{step} Complete the final transfer
 :anchor: migrate-to-serverless-final-transfer
 
-Use the methods tested during preparation to finish the transfer:
+Before switching production clients, the destination must contain a complete, up-to-date copy of the data you plan to migrate. Use the methods you tested during preparation to complete and verify the transfer.
 
 1. Refresh the source inventory and compare it with your record of verified copies. Include new indices, backing indices created by rollovers since preparation, and each data stream's last write index.
-2. Transfer the remaining indices and backing indices. Retain verified copies whose source data has remained unchanged. Replace provisional copies of changing data with complete copies from the paused source, unless you have tested a procedure to reconcile subsequent changes. If you copied backing indices to standalone indices, [add the verified copies to the destination stream](migrate-to-serverless-transfer-data.md#migrate-to-serverless-add-backing-indices).
-3. Apply pending configuration changes and [verify the complete transferred dataset](migrate-to-serverless-transfer-data.md#migrate-to-serverless-verify-data) before switching production connections.
+2. [Transfer the remaining data](migrate-to-serverless-transfer-data.md#migrate-to-serverless-transfer-documents) and account for source changes since you made any provisional copies. You can retain verified copies whose source data has remained unchanged. For provisional copies, you can use an incremental transfer method you tested during preparation or, when applicable, replace them with complete copies from the paused source.
 
-If a provisional copy is already attached to a destination data stream, remove it from that stream with `remove_backing_index` before adding its verified replacement. Do not retain both copies. Refer to [the update data streams API]({{es-serverless-apis}}operation/operation-indices-modify-data-stream).
+   :::{note}
+   If you replace a provisional copy that you attached to a destination data stream as a backing index, use `remove_backing_index` to detach the provisional index before adding its verified replacement. If both remain attached, searches can return both copies. Refer to [the update data streams API]({{es-serverless-apis}}operation/operation-indices-modify-data-stream).
+   :::
+
+3. Confirm that the destination meets the criteria you defined for switching production clients.
 
 ::::
 
 ::::{step} Switch production clients and ingestion
 :anchor: migrate-to-serverless-production-clients
+
+:::{important}
+Before switching clients, make sure the destination project uses the [search capacity and performance settings](migrate-to-serverless-create-project.md#migrate-to-serverless-initial-capacity) you validated for production.
+:::
 
 Update applications and ingestion tools to use the destination endpoints and credentials. For {{fleet}}-managed {{agent}}s, follow the [agent migration instructions](/reference/fleet/migrate-elastic-agent.md#migrate-elastic-agent-migrated-agents) using the destination policies and enrollment settings prepared earlier.
 
