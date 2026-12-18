@@ -19,6 +19,8 @@ To view your action policies, go to **Alerting** → **Action Policies** in the 
 
 The action policy list shows who created and last updated each policy, along with quick actions to clone or delete one. Open a policy to view or edit its scope, grouping mode, frequency, and destinations.
 
+To copy an action policy to another space or deployment, use the API. **Saved Objects** export and import don't include action policies. Get the policy with the [get an action policy API]({{kib-apis}}operation/operation-get-alerting-v2-action-policies-id), then send its `name`, `description`, `destinations`, `matcher`, `grouping`, `throttle`, and `enabled` fields to the [create an action policy API]({{kib-apis}}operation/operation-post-alerting-v2-action-policies). Leave out the other fields of the response, which the create API rejects. Before you send the request, change each destination's workflow ID to a workflow that exists where you create the copy. The copy gets a new API key based on the credentials you send the request with.
+
 Deleting a rule doesn't delete the action policies that applied to its alerts. Delete those policies separately when no remaining rule needs them.
 
 To check which alerts a policy applies to, open the policy and read **Policy scope**. It lists the policy's [routing tags](create-configure-action-policy.md#routing-tags) and query. A policy with neither shows **This policy matches all alerts.** To list the rules that open alerts and have at least one of the policy's routing tags, select **See all affected rules**.

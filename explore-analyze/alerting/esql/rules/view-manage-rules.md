@@ -51,6 +51,8 @@ The rule details page is organized into tabs that let you review a rule's config
 
 Use **Edit** to modify the rule. From the actions menu, you can enable, disable, clone, or delete the rule, or [rotate its API key](#rotate-rule-api-key).
 
+To copy a rule to another space or deployment, edit the rule, switch to the [YAML editor](create-esql-rule.md), and copy the definition. Then create a rule where you want the copy and paste the definition into its YAML editor. **Saved Objects** export and import don't include rules. To copy rules through the API, get each rule with the [get a rule API]({{kib-apis}}operation/operation-get-alerting-v2-rules-id), then send the fields listed in the [YAML rule schema reference](yaml-rule-schema-reference.md) to the [create a rule API]({{kib-apis}}operation/operation-post-alerting-v2-rules). The create API rejects the response's other fields.
+
 ## Disable or snooze a rule [disable-snooze-rule]
 
 Use **Disable** when you want the rule to stop running entirely until you re-enable it. Snoozing is different: the rule keeps evaluating, but you pause notifications or quiet a specific series or action policy.
