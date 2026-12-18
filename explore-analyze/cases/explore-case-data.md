@@ -27,8 +27,8 @@ The first time a case is created or used in a space, {{kib}} creates a managed *
 1. Open [Discover](../discover.md) or [Lens](../visualize/lens.md).
 2. Select the case data you want to explore.
 
-   - In **{{esql}} mode**, run `FROM .cases` for case details. To see actions taken on cases, query `.cases-activity`. For attached items, query `.cases-attachments`.
-   - In **[classic mode](../discover/switch-esql-mode.md#revert-to-classic-mode)** or **Lens**, select the **Case Analytics** {{data-source}}.
+   - In Discover's **{{esql}} mode**, run `FROM .cases` for case details. To see actions taken on cases, query `.cases-activity`. For attached items, query `.cases-attachments`.
+   - In Discover's **[classic mode](../discover/switch-esql-mode.md#revert-to-classic-mode)** or **Lens**, select the **Case Analytics** {{data-source}}.
 
 3. Search, filter, or visualize the fields you need. For example, you can explore the effort recorded on a case.
 
