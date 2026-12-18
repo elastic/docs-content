@@ -15,8 +15,6 @@ OpenTelemetry profiling collects whole-system, always-on CPU profiles from your 
 
 To use OpenTelemetry profiling, install the **OpenTelemetry Profiling** integration on the hosts you want to profile, point it at your deployment or project, and the data shows up in the **Profiling** app.
 
-On {{serverless-full}}, OpenTelemetry profiling is the only supported way to collect profiles.
-
 ## How it works [profiling-otel-how-it-works]
 
 The profiler is a receiver that runs inside {{agent}}, or inside any OpenTelemetry Collector that includes it, on each host you profile. It reads stack samples from the kernel through eBPF (which is why it needs elevated privileges) and sends the profiles straight to {{es}} with the `elasticsearch` exporter. There is no separate backend to install or operate, as OpenTelemetry profiling only needs the profiler on the host and an {{es}} endpoint it can reach. {{es}} stores the profiles in data streams that it creates automatically.
@@ -25,7 +23,7 @@ The profiler is a receiver that runs inside {{agent}}, or inside any OpenTelemet
 
 ### Deployment or project [profiling-otel-requirements-deployment]
 
-* {{stack}} 9.6 or later on {{ech}}, {{ece}}, {{eck}}, or a self-managed deployment, or an {{obs-serverless}} project. For the serverless tiers required, refer to [{{obs-serverless}} feature tiers](/solutions/observability/observability-serverless-feature-tiers.md).
+* {{stack}} 9.6 or later on {{ech}}, {{ece}}, {{eck}}, or a self-managed deployment.
 * On {{ech}}, {{ece}}, {{eck}}, and self-managed deployments, a [subscription]({{subscriptions}}) that includes Profiling.
 * On self-managed and {{eck}} deployments, the Profiling app must be turned on in {{kib}}, as described in [Turn on Profiling](#profiling-otel-enable-self-managed).
 * {{kib}} privileges to add integrations and manage agent policies in {{fleet}} if you deploy the profiler with {{fleet}}. Refer to [Required roles and privileges](/reference/fleet/fleet-roles-privileges.md) for the roles that grant them.
@@ -55,7 +53,7 @@ The profiler captures native code, such as C, C++, Go, and Rust, as well as appl
 
 ## Turn on Profiling [profiling-otel-enable-self-managed]
 
-On {{ech}}, {{ece}}, and {{serverless-short}}, the Profiling app is turned on by default. However, on self-managed and {{eck}} deployments, the {{kib}} plugin is turned off. To turn it on, add the following setting to [`kibana.yml`](/deploy-manage/stack-settings.md) and restart {{kib}}:
+On {{ech}} and {{ece}}, the Profiling app is turned on by default. However, on self-managed and {{eck}} deployments, the {{kib}} plugin is turned off. To turn it on, add the following setting to [`kibana.yml`](/deploy-manage/stack-settings.md) and restart {{kib}}:
 
 ```yaml
 xpack.profiling.enabled: true

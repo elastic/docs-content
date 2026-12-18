@@ -16,11 +16,11 @@ Profiling shows you which code uses the most CPU on your Linux hosts, including 
 
 ## Choose how to collect profiling data [profiling-collection-options]
 
-In {{stack}} 9.6 and later, and on {{serverless-short}}, the {{kib}} app is called **Profiling**. In earlier versions it is labeled **Universal Profiling**. On this page, Universal Profiling refers to the original agent and backend.
+In {{stack}} 9.6 and later, the {{kib}} app is called **Profiling**. In earlier versions it is labeled **Universal Profiling**. On this page, Universal Profiling refers to the original agent and backend.
 
 Whichever option you use, profiles show up in the same stacktraces, flamegraphs, and functions views.
 
-* {applies_to}`stack: preview 9.6+` **OpenTelemetry profiling** is the recommended option for new deployments and the only option on {{obs-serverless}}. It uses the OpenTelemetry eBPF profiler with {{agent}}. Install the **OpenTelemetry Profiling** integration on your hosts and the data starts flowing, with no setup step in {{kib}}. For the host requirements and the deployment steps, refer to [Get started with OpenTelemetry profiling](get-started-with-otel-profiling.md).
+* {applies_to}`stack: preview 9.6+` **OpenTelemetry profiling** is the recommended option for new deployments. It uses the OpenTelemetry eBPF profiler with {{agent}}. Install the **OpenTelemetry Profiling** integration on your hosts and the data starts flowing, with no setup step in {{kib}}. For the host requirements and the deployment steps, refer to [Get started with OpenTelemetry profiling](get-started-with-otel-profiling.md).
 * {applies_to}`serverless: unavailable` **Universal Profiling** uses Elastic's original profiling agent and backend. It requires a one-time setup in {{kib}} and isn't available on {{serverless-short}}. For the setup step and the agent installation, refer to [Get started with Universal Profiling](get-started-with-universal-profiling.md).
 
 ## Select a profiling schema [profiling-schema-selector]
@@ -42,8 +42,6 @@ The selector works as follows:
 * **OpenTelemetry** is selected by default. However, if only **Universal Profiling** data is available, it is selected instead.
 * Your choice is stored in the page URL, so it survives reloads and stays with you as you move between the Profiling views.
 * In the differential views, the selector lists schemas that have data for the baseline time range and query. The schema you select applies to both the baseline and the comparison.
-
-On {{serverless-short}}, the **Add profiling data** page shows only the OpenTelemetry instructions, and the selector shows **OpenTelemetry** when matching data is available, or **No schema available** when it is not.
 
 **Storage explorer** reports Universal Profiling data only. The **Storage explorer** link stays disabled until you set up Universal Profiling. When a deployment has data in both schemas, a dismissible **OpenTelemetry profiling data isn't shown here yet** callout reminds you that the view reports Universal Profiling data only. To manage the retention of OpenTelemetry profiling data, refer to [Where profiles are stored](get-started-with-otel-profiling.md#profiling-otel-data-streams).
 

@@ -50,7 +50,7 @@ Use any combination of the following options to build your processing pipeline:
 - **Add conditions**: Attach Boolean expressions to define when to run processors.
 
 ::::{dropdown} Suggest a pipeline
-:applies_to: { observability: preview, stack: preview 9.3+ }
+:applies_to: { observability: preview, security: preview, stack: preview 9.3+ }
 
 :::{note}
 This feature requires a [Generative AI connector](kibana://reference/connectors-kibana/gen-ai-connectors.md).

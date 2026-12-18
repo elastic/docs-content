@@ -15,6 +15,10 @@ products:
 APM reader users typically need to view the Applications UI and dashboards and visualizations that use APM data. These users might also need to create and edit dashboards, visualizations, and machine learning jobs.
 
 ## APM reader [apm-app-reader-full]
+```{applies_to}
+stack: ga
+observability: unavailable
+```
 
 To create an APM reader user:
 
@@ -98,7 +102,7 @@ In some instances, you may wish to restrict certain Kibana apps that a user has 
     | Kibana | `Read` or `All` on the APM and User Experience feature | Allow the use of the the Applications and User Experience UIs |
     | Kibana | `Read` or `All` on Dashboards and Discover | Allow the user to view, edit, and create dashboards, as well as browse data. |
 
-3. Finally, assign the following role if a user needs to enable and edit machine learning features:
+3. {applies_to}`stack: ga` Finally, assign the following role if a user needs to enable and edit machine learning features:
 
     | Role | Purpose |
     | --- | --- |
