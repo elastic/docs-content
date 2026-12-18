@@ -18,7 +18,7 @@ Deleting a {{data-source}} can break visualizations and other saved objects that
 Saved Discover sessions stay in the library. If a session uses the deleted {{data-source}} in classic mode:
 
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` The session opens, and you can [replace the missing {{data-source}}](../../discover/save-open-search.md#recover-discover-session) in each affected tab.
-- {applies_to}`stack: ga 9.0-9.6` When **Discover** tries to load the missing {{data-source}}, it redirects you to **{{stack-manage-app}}**. This can block access to the entire session.
+- {applies_to}`stack: ga 9.0-9.6` **Discover** can redirect you to **{{stack-manage-app}}** instead of opening the session. To reopen it, [recreate the {{data-source}} with its original ID](../../discover/save-open-search.md#recreate-discover-data-view).
 
 ## Before you begin [delete-data-view-prereqs]
 

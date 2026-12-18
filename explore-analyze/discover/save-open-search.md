@@ -70,9 +70,14 @@ To go back to a session you saved, or to find one that a teammate saved, open it
 
 **Result:** The session opens in **Discover**. If it uses a different {{data-source}} than the one currently selected, **Discover** switches to it. The query mode that the session used is also selected automatically.
 
+$$$recreate-discover-data-view$$$
 :::{note}
 :applies_to: stack: ga 9.0-9.6
-When **Discover** tries to load a deleted {{data-source}} in classic mode, it redirects you to **{{stack-manage-app}}**. The session stays in the library, but the redirect can prevent you from opening it.
+If a session uses a deleted {{data-source}} in classic mode, **Discover** can redirect you to **{{stack-manage-app}}** instead of opening the session. The session stays in the library.
+
+To reopen the session, [recreate the {{data-source}}](../find-and-organize/data-views/create-data-view.md#create-data-view-steps) with the original index pattern. For **Custom data view ID**, enter the ID from the **Saved object is missing** warning. Recreating the {{data-source}} doesn't restore its settings.
+
+If you can't recreate the {{data-source}}, [save a new session](#_save_a_discover_session) with a different {{data-source}}.
 :::
 
 To rename, delete, or otherwise manage your saved sessions, select **Manage Discover sessions** in the flyout. The button opens the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page, filtered to Discover sessions. It appears if your role lets you edit or delete saved objects.
