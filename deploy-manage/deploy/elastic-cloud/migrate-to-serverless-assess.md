@@ -187,7 +187,7 @@ For guidance on updating client connections, refer to [Prepare client applicatio
 
 ## Check compatibility [migrate-to-serverless-compatibility]
 
-Use your inventory to decide whether {{serverless-short}} can meet your environment's requirements.
+Use your inventory to decide whether {{serverless-short}} can meet your environment's requirements. Check how your [source version](migrate-to-serverless.md#migrate-to-serverless-source-version) affects the migration methods you plan to use.
 
 ### Review capabilities and alternatives
 
@@ -212,10 +212,7 @@ For example, the following requirements can block a migration.
 - **External authentication.** A required sign-in flow depends on a deployment-level realm, and [organization-level SAML SSO](migrate-to-serverless-prepare.md#migrate-to-serverless-external-authentication) can't meet that requirement.
 - **Cross-cluster search.** A workload depends on live cross-cluster searches over data that must remain in a self-managed cluster. [Cross-project search](/deploy-manage/cross-project-search-config.md#cps-compatibility) runs only across compatible {{serverless-short}} projects.
 
-% TODO: Consider explaining here which source versions this guide covers and how the source version affects migration.
-% Aim to help readers find a migration path regardless of their source version. Document version-specific API limits and verified alternatives, such as manual recreation.
-% When viable, recommend upgrading the source deployment to the latest 9.x release for the best compatibility with the API-based export and import procedures in this guide.
-% For migrations from Elastic Stack 8.x, call out features that are unavailable in Serverless and link to migration guidance where it exists.
+% TODO: For migrations from Elastic Stack 8.x, call out features that are unavailable in Serverless and link to migration guidance where it exists.
 
 ## Next step
 

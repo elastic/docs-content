@@ -23,6 +23,7 @@ This section explains how to transfer data from your source deployment to the de
 Before transferring data:
 
 - Use your [asset inventory](migrate-to-serverless-assess.md#migrate-to-serverless-inventory) to identify the indices and data streams you need to migrate and how your applications read and modify their data, including indexing, updates, and deletes.
+- If you plan to use {{ls}} or reindex from remote, verify that the [`_source` field](elasticsearch://reference/elasticsearch/mapping-reference/mapping-source-field.md) is available for the documents you plan to copy and includes the fields you need.
 - [Create the destination project and configure access](migrate-to-serverless-create-project.md).
 - Set up the [templates and other resources](migrate-to-serverless-prepare.md#migrate-to-serverless-set-up) required by the data you plan to transfer.
 
