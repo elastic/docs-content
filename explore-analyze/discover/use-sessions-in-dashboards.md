@@ -160,6 +160,7 @@ If a panel linked to a saved Discover session reports a missing {{data-source}}:
 
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To keep showing the same tab, [replace the missing {{data-source}} in **Discover**](save-open-search.md#recover-discover-session). Saving the session also updates other linked panels that show this tab.
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` If the session has multiple tabs, you can [show a different tab in this panel](#discover-session-choose-tab) without changing the saved session.
+- If neither option is available, [remove the panel](../dashboards/create-dashboard.md#remove-panel) and [add a different Discover session](#add-discover-session-from-library) that uses an existing {{data-source}}.
 
 ### Save panel edits as a new Discover session [discover-session-save-as-from-dashboard]
 ```{applies_to}
