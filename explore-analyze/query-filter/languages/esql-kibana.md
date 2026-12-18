@@ -664,7 +664,7 @@ If the **Inspector** has several {{esql}} requests, for example for a chart with
 
 {{es}} runs a query as a set of drivers. Each driver is a chain of operators, such as reading, filtering, or aggregating data, and many drivers run in parallel. Operator time is the time that a driver spends inside its operators, including any time it waits for reads. The view adds operator time up across all drivers, so the total can differ from the duration of the query.
 
-The summary at the top of the view shows the total duration, how it splits between planning and execution, and the operator time by kind of work, such as **Read**, **Compute**, and **Aggregate and sort**. Tabs show the same profile from different angles. **JSON** is always there. **Timeline** appears when the profile has timing for the drivers, and **By command** appears when at least one command has a share of the operator time. If a tab is missing, the other tabs still show what the profile has.
+The view starts with a summary of the total duration, how it splits between planning and execution, and the operator time by kind of work, such as **Read**, **Compute**, and **Aggregate and sort**. Tabs show the same profile from different angles. **JSON** is always there. **Timeline** appears when the profile has timing for the drivers, and **By command** appears when at least one command has a share of the operator time. If a tab is missing, the other tabs still show what the profile has.
 
 - **Timeline**: Shows when each driver ran, with the planning phase first and the moments a driver waited, for example for another driver to send data. Select a driver to see its operators, the share of time each one took, and the rows that went in and out of each. A warning marks a group of drivers when the slowest one took much longer than the typical one.
 - **By command**: Shows the share of the operator time that belongs to each command of your query, with the operators that did the work. A query with subqueries is split into **Outer query** and **Subquery 1**, **Subquery 2**, and so on. A command can show little or no time when {{es}} merged it into another step, such as a filter that moves into the search. The tab also reports any operator time that it couldn't match to a command.
@@ -672,11 +672,11 @@ The summary at the top of the view shows the total duration, how it splits betwe
 
 ### Show each command's share on your query in Discover [esql-kibana-query-profile-editor]
 
-In **Discover**'s {{esql}} mode, you can show the **By command** shares on the query itself, next to the commands they belong to. The marks are visual only. Your query text and results don't change. In dashboard panels, the query profile has the same tabs but no **Show on query** button.
+In **Discover**'s {{esql}} mode, you can show the **By command** shares on the query itself, next to the commands they belong to. In dashboard panels, the query profile has the same tabs but no **Show on query** button.
 
 To mark the query, open the **By command** tab and select **Show on query**. The editor puts a stripe next to each line that has a command that took time, and shows the command's share of the operator time at its end. The color gets warmer as the share grows. Hover over a share to see the command and the operators that took the time. The marks stay on the query when you close the **Inspector**.
 
-The marks describe the run you profiled. They disappear when you edit the query, run it again, or profile a different request. To remove them yourself, select **Hide on query**. In **Discover**, **Show on query** is offered only while the editor holds the query that you profiled.
+The marks don't change your query text or results. They describe the run you profiled, and they disappear when you edit the query, run it again, or profile a different request. To remove them yourself, select **Hide on query**. In **Discover**, **Show on query** is offered only while the editor holds the query that you profiled.
 
 ### Ask AI for a faster version of the query [esql-kibana-query-profile-ai]
 ```{applies_to}
