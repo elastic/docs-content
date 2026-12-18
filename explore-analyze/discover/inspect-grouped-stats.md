@@ -30,6 +30,8 @@ In **Discover**, you can expand a [`STATS BY`](elasticsearch://reference/query-l
 
 ## View grouped results from a STATS query [esql-cascade-layout]
 
+To try the following query, [install **Sample web logs**](/manage-data/ingest/sample-data.md). Set the time filter to include the seven days before you installed the data.
+
 1. In **Discover**, in {{esql}} mode, enter a `STATS BY` query with a single grouping field. For example:
 
    ```esql
@@ -49,7 +51,7 @@ In **Discover**, you can expand a [`STATS BY`](elasticsearch://reference/query-l
 
 3. Expand a row to inspect the underlying documents.
 
-   {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` For `TS` queries, **Discover** filters the documents in each group by the values that `VALUES()` returns for that row. If a column contains more than 20 distinct values, for example, **Discover** skips that filter. The expanded row can then include documents with other values in that column. Hover over the warning icon next to the result count to see which columns **Discover** skipped.
+   {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` When a `TS` query groups by one field, **Discover** also uses `VALUES()` results to filter the documents you see. For example, if `STATS VALUES(log.level) BY host.name` returns only `error` for a host, expanding that host shows its error logs. If a `VALUES()` column has more than 20 distinct values in one row, **Discover** skips that filter for the row. You can then see other values in that column, but the other filters still apply. Hover over the warning icon next to the result count to see which filters **Discover** skipped and why.
 
 :::{note}
 :applies_to: { serverless: preview, stack: preview 9.5+ }
