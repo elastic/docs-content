@@ -56,7 +56,21 @@ EDOT SDKs are tested and supported only with [{{agent}} Gateway](elastic-agent:/
 
 The [OpenTelemetry Collector exporter for Elastic](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.57.2/exporter/elasticexporter) has been deprecated and replaced by the native support of the OpenTelemetry Line Protocol in Elastic Observability (OTLP).
 
-The [OpenTelemetry Collector exporter for Elastic](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/elasticsearchexporter) (which is different from the legacy exporter mentioned above) is not intended to be used with Elastic APM and Elastic Observability. Use [Elastic’s native OTLP support](/solutions/observability/apm/opentelemetry/upstream-opentelemetry-collectors-language-sdks.md) instead.
+The [`elasticsearch` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/elasticsearchexporter) is a different component from that legacy exporter. On self-managed, {{ece}}, and {{eck}} deployments, [{{agent}} configured as an OTel Collector gateway](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-gateway) uses it to write to {{es}}:
+
+* {applies_to}`edot_collector: ga 9.6+` The gateway uses the `elasticsearch` exporter for traces and logs, and the OTLP/HTTP exporter for metrics.
+* {applies_to}`edot_collector: ga 9.0-9.5` The gateway uses the `elasticsearch` exporter for every signal.
+
+Refer to [Choose an exporter for the gateway](/manage-data/ingest/otlp-endpoint.md#gateway-exporter) for how the two compare.
+
+The `elasticsearch` exporter doesn't enrich traces or produce the aggregated metrics that the {{product.apm}} UIs depend on. The [`elasticapm` processor](elastic-agent://reference/edot-collector/components/elasticapmprocessor.md) and [`elasticapm` connector](elastic-agent://reference/edot-collector/components/elasticapmconnector.md) do that, so a Collector that writes application traces to {{es}} needs both. {{agent}} configured as an OTel Collector includes them, and its default configurations use them wherever application traces are written to {{es}}: in the gateway, and in an edge collector that [ingests directly into {{es}}](elastic-agent://reference/edot-collector/config/default-config-standalone.md#direct-ingestion-into-elasticsearch).
+
+The contrib distribution of the Collector doesn't include these components. Don't use the `elasticsearch` exporter in a contrib Collector that receives application data. Send that data over OTLP instead:
+
+* On self-managed, {{ece}}, and {{eck}} deployments, send it to the gateway. For an end-to-end example on a self-managed deployment, refer to [Send data from an upstream OpenTelemetry Collector](/solutions/observability/get-started/opentelemetry/use-cases/upstream-collector/index.md).
+* On {{ech}} and {{serverless-full}}, send it to the [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md).
+
+For the OTLP exporter configuration in a contrib Collector, refer to [Send data from a contrib OpenTelemetry Collector](/solutions/observability/apm/opentelemetry/upstream-opentelemetry-collectors-language-sdks.md#apm-connect-open-telemetry-collector).
 
 % Statefull only for tail-based sampling?
 
