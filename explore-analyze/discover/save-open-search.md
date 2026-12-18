@@ -74,7 +74,9 @@ To go back to a session you saved, or to find one that a teammate saved, open it
 :applies_to: { serverless: ga, stack: ga 9.7+ }
 If a tab in classic mode uses a [deleted {{data-source}}](../find-and-organize/data-views/delete-data-view.md), the session still opens. The tab shows **Data view not found** and the missing {{data-source}} ID. {{esql}} tabs open as usual.
 
-To continue, open **Select a data view** and select a replacement. The tab keeps its query and columns, but **Discover** disables scripted filters from the deleted {{data-source}}. Check the filters and sort order, then save the session to keep the replacement.
+Open **Select a data view** and select a {{data-source}} that covers the indices and fields the tab uses. If none matches and you have the required privileges, select [**Create a data view**](../find-and-organize/data-views/create-data-view.md).
+
+The tab keeps its query and columns, but **Discover** disables scripted filters from the deleted {{data-source}}. Check the filters and sort order in each affected tab, then save the session to keep your changes.
 :::
 
 To rename, delete, or otherwise manage your saved sessions, select **Manage Discover sessions** in the flyout. The button opens the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page, filtered to Discover sessions. It appears if your role lets you edit or delete saved objects.
