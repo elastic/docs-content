@@ -218,12 +218,17 @@ After updating the {{elastic-endpoint}} configuration to read from the mirror se
   | KEEP @timestamp, host.name, agent.version, Endpoint.policy.applied.artifacts.global.version, Endpoint.policy.applied.status
   ```
 
-- In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), open the data view menu and select a data view that includes `metrics-endpoint.policy-*`. If none exists, [create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) with `metrics-endpoint.policy-*` in the **Index pattern** field. Then enter `event.dataset : "endpoint.policy"` in the KQL search bar and add the `Endpoint.policy.applied.artifacts.global.version` field as a column.
+- In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), find the latest policy response for your host.
+
+  1. From the data view menu, select a data view that includes `metrics-endpoint.policy-*`. If none exists, [create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) with `metrics-endpoint.policy-*` in the **Index pattern** field.
+  2. In the KQL search bar, enter `event.dataset: "endpoint.policy" AND host.name: "<host-name>"`. Replace `<host-name>` with the name of the host you're checking.
+  3. Add `agent.version` and `Endpoint.policy.applied.artifacts.global.version` as columns.
+  4. Sort by `@timestamp` in descending order to show the latest response first.
+
+  :::{image} /solutions/images/security-offline-endpoint-version-discover.png
+  :alt: Discover in classic mode showing the agent and global artifact versions for each policy response
+  :screenshot:
+  :::
 
 In the latest response for your host, confirm that `agent.version` matches the {{elastic-endpoint}} version in the manifest URL. Then compare `Endpoint.policy.applied.artifacts.global.version` with the version the `curl` command returned.
-
-:::{image} /solutions/images/security-offline-endpoint-version-discover.png
-:alt: Searching for `endpoint.policy` in Discover
-:screenshot:
-:::
 
