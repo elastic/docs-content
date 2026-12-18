@@ -191,8 +191,14 @@ Not sure how to write an {{esql}} query? Describe what you want from your data i
 1. If the search bar isn't visible, open it ({icon}`magnify_sparkles`).
 2. From the mode selector, select **Natural language**.
 3. In the input, describe the query you want. For example, `Show the average response time per host for the last 24 hours`.
-4. Press **Enter** to submit your request. The editor replaces or updates the current query, runs it, and saves it to your [query history](#esql-kibana-query-history).
-5. Review the generated query and refine it with any other {{esql}} command or function that you need.
+4. Press **Enter** to submit your request.
+
+   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Review the highlighted changes. To accept them and run the query, select **Replace** or **Keep**, whichever appears. Running the current query also accepts the changes. To keep your original query instead, select **Undo**.
+   - {applies_to}`stack: preview =9.5` The editor replaces or updates the current query and runs it immediately.
+
+   {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` If you switch tabs in **Discover** or run a different query before accepting the changes, the editor discards the suggestion.
+
+5. After the query runs, review the results and refine the query as needed. You can return to it from your [query history](#esql-kibana-query-history).
 
 :::{tip}
 The current query in the editor is sent to the LLM as context, so you can ask follow-up requests that build on it. For example, after running a generated query, ask `Group the results by region` to extend it.
