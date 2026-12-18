@@ -42,6 +42,8 @@ For region availability and request routing, refer to [Region and hosting](eis-r
 
 ### Decision models
 
+Decision models answer structured yes/no, choice, and score questions about text and return probabilities. To get started with `jina-decision-v1` on EIS, refer to [](/explore-analyze/elastic-inference/eis.md#decision-on-eis).
+
 :::{csv-include} decision-models.csv
 :caption: Scroll horizontally to view more information.
 :::

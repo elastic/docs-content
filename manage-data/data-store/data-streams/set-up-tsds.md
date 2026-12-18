@@ -95,6 +95,12 @@ PUT _index_template/my-weather-sensor-index-template
    {applies_to}`stack: ga 9.6+` If you omit a data stream lifecycle and an {{ilm-init}} policy, the [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-minimum-lifecycle.md) rolls over and tail merges the stream. Configure an explicit data stream lifecycle for retention, downsampling, or frozen {{search-snaps}}.
 
    {applies_to}`serverless: ga` All data streams have a data stream lifecycle and you can update the configuration.
+
+   :::{warning}
+   :applies_to: stack: ga
+   If you use {{ilm-init}}, avoid configuring `forcemerge` in the `hot` phase. Force merging too early can slow ingestion of [late-arriving metrics](time-bound-tsds.md#tsds-late-arriving-metrics), even after rollover. Refer to [Force merging time series data streams](elasticsearch://reference/elasticsearch/index-lifecycle-actions/ilm-forcemerge.md#ilm-forcemerge-tsds).
+   :::
+
 5. Define mappings for at least one dimension field and typically one or more metric fields.
 6. To define a dimension, set `time_series_dimension` to `true`. For details, refer to [Dimensions](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-dimension). To define dimensions dynamically, you can use a pass-through object. For details, refer to [Defining sub-fields as time series dimensions](elasticsearch://reference/elasticsearch/mapping-reference/passthrough.md#passthrough-dimensions).
 7. To define a metric, use the `time_series_metric` mapping parameter. For details, refer to [Metrics](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md#time-series-metric).

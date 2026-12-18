@@ -38,7 +38,7 @@ Requirements depend on what you want to do:
     - Permission to edit and run workflows.
     - {{es}} write access to the backing index. If an operation creates the backing index, you also need permission to create it.
 
-You can inspect knowledge documents in a [managed AI index](concepts.md#managed-ai-indices), such as the one {{agent-builder}} provides, but you should not change them. Elastic writes the knowledge documents in a managed AI index.
+You can also edit, delete, and restore knowledge documents in a [managed AI index](concepts.md#managed-ai-indices), such as the one {{agent-builder}} provides.
 
 ## Inspect a knowledge document in {{kib}}
 
@@ -104,10 +104,13 @@ Restoring a knowledge document changes its lifecycle status back to active witho
 Use [Discover](/explore-analyze/discover.md) when you need to compare several raw knowledge documents or inspect their stored fields.
 
 1. On the AI index's **Knowledge documents** tab, select **View raw docs in Discover**.
+
+    Discover reads the backing index directly, so it also shows knowledge documents that the query operation hides, such as deleted knowledge documents, knowledge documents that failed verification, and knowledge documents from other spaces. For details, refer to [How retrieval works](use-an-ai-index.md#how-retrieval-works).
+
 2. In Discover, filter the documents to the knowledge document or set of knowledge documents you want to inspect.
 3. Review their content, timestamps, lifecycle status, references, and provenance.
 
-Use Discover for inspection. To retrieve knowledge documents programmatically, use the list, describe, and query APIs described in [Query with APIs](retrieve-context-from-ai-index.md#query-with-apis). Manage knowledge documents through their owning automation or the supported workflow steps instead of editing the backing index directly.
+Use Discover for inspection. To retrieve knowledge documents programmatically, use the list, describe, and query APIs described in [Query with APIs](retrieve-context-from-ai-index.md#query-with-apis). To change knowledge documents, [edit, delete, or restore them in {{kib}}](#change-knowledge-document-in-kibana) or use the supported workflow steps instead of editing the backing index directly.
 
 ## Choose how to change a knowledge document
 
@@ -121,7 +124,6 @@ How you change a knowledge document depends on how it was created and whether th
 | A workflow maintains a long-lived knowledge document across runs | Use `context-engine.updateKi` with a stable knowledge document ID. |
 | A workflow must write a new knowledge document | Use `context-engine.createKi`. |
 | A knowledge document must no longer be retrieved | Use `context-engine.deleteKi`, then update its automation if another run would recreate it. |
-| The knowledge document belongs to a managed AI index | Do not change it directly. The Elastic feature that provides the AI index manages its knowledge documents. |
 
 Changing the automation is the preferred way to correct generated content because later runs reproduce the improvement. A direct update is appropriate when updating the knowledge document is part of the workflow's intended design.
 
@@ -172,9 +174,9 @@ When one workflow writes knowledge documents for multiple accounts or connection
 
 For an index-backed AI index, another create operation with the same `ki_id` replaces the document. For a data-stream-backed AI index, it appends a revision.
 
-When verification passes, the step writes the knowledge document and returns its `id` and the `verification` results. If any verifier fails, the step returns `verification.passed: false` without an `id` and does not write the knowledge document. Inspect `verification.results` for the outcome of each verifier. A completed step does not by itself mean that a knowledge document was written.
+When verification passes, the step writes the knowledge document and returns its `id` and the `verification` results. If any verifier fails, the step returns `verification.passed: false` and writes the knowledge document with the lifecycle status `verification_failed`. The query operation leaves out knowledge documents with this status. Inspect `verification.results` for the outcome of each verifier. A completed step does not by itself mean that a knowledge document passed verification.
 
-For knowledge documents that contain ES|QL, you can also add the built-in `esql-valid-syntax` and `esql-valid-runtime` verifiers. Parsing and running a query does not establish that it answers the intended question.
+For knowledge documents that contain ES|QL, you can also add the built-in `esql-valid-syntax` and `esql-valid-runtime` verifiers, which check the queries in `attributes.esql`. Parsing and running a query does not establish that it answers the intended question.
 
 ### Add a custom verifier [add-custom-ki-verifier]
 
@@ -279,4 +281,4 @@ After the workflow runs, confirm the intended outcome:
 4. Confirm that its ID, content, update time, status, and provenance match the workflow run.
 5. If the knowledge document includes identifying attributes, confirm that they match the intended account, connection, and source object.
 
-If the workflow completed but the expected knowledge document was not written, inspect any configured verifier results. Verification failure prevents `context-engine.createKi` from writing the knowledge document.
+If the workflow completed but queries don't return the expected knowledge document, inspect any configured verifier results. When verification fails, `context-engine.createKi` writes the knowledge document with the lifecycle status `verification_failed`, which the query operation leaves out.
