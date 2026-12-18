@@ -219,6 +219,8 @@ For example, the eCommerce sample data set has no `@timestamp` field. It has an 
 FROM kibana_sample_data_ecommerce
 ```
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` When you run this query, the editor warns that the time filter doesn't apply. Select the warning count in the editor footer to see an example `WHERE` condition.
+
 Add the parameters on `order_date`. The time filter then applies, and Discover shows the chart.
 
 ```esql
