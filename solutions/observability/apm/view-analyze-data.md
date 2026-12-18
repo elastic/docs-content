@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-view-and-analyze-traces.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: apm

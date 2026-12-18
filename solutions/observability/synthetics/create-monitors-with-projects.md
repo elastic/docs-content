@@ -5,7 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-synthetics-get-started-project.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -23,7 +23,7 @@ This is one of [two approaches](/solutions/observability/synthetics/get-started.
 
 ## Prerequisites [synthetics-get-started-project-prerequisites]
 
-For **serverless Observability projects**, you must be signed in as a user with [Editor](/solutions/observability/synthetics/grant-access-to-secured-resources.md) access.
+For **serverless Observability projects**, you need a project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features) and must be signed in as a user with [Editor](/solutions/observability/synthetics/grant-access-to-secured-resources.md) access.
 
 For **Elastic Stack deployments**, you must be signed into {{kib}} as a user with at least [synthetics write permissions](/solutions/observability/synthetics/writer-role.md), and Monitor Management must be enabled by an administrator as described in [Setup role](/solutions/observability/synthetics/setup-role.md).
 

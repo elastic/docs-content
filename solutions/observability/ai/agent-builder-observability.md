@@ -16,7 +16,7 @@ description: Learn how Elastic Agent Builder works with Elastic Observability
 Agent Builder integrates tightly with {{observability}}, shipping with built-in agents and tools designed for observability use cases, and you can create your own custom agents and tools to fit your specific needs. Combine your agents with [Elastic Workflows](/explore-analyze/workflows.md) to automatically isolate hosts, create cases, send notification messages to external platforms, and more.
 
 :::{note}
-- {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` {{agent-builder}} is the default chat experience in {{observability}}.
+- {applies_to}`stack: ga 9.4+` {applies_to}`observability: ga` {{agent-builder}} is the default chat experience in {{observability}}.
 - {applies_to}`stack: preview =9.3` In {{stack}} version 9.3, you need to [opt in](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md) to use Agent Builder in {{observability}}.
 :::
 
@@ -29,7 +29,7 @@ While Agent Builder works with any [configured model](/explore-analyze/ai-featur
 ### Built-in skills
 ```{applies_to}
 stack: preview 9.4+
-serverless: preview
+observability: preview
 ```
 
 The Elastic AI Agent includes built-in [{{observability}} skills](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#observability-skills) designed to assist with infrastructure monitoring, application performance troubleshooting, and root cause analysis.
@@ -40,7 +40,7 @@ By default it includes the [`observability.investigation`](/explore-analyze/ai-f
 
 ```{applies_to}
 stack: ga 9.4+
-serverless: ga
+observability: ga
 ```
 
 When you chat with the agent from an {{observability}} UI, it uses the current page's time picker as the default time range when invoking tools, unless you specify a different range in your prompt. Outside of a UI context, tools fall back to their built-in defaults.
@@ -49,7 +49,7 @@ When you chat with the agent from an {{observability}} UI, it uses the current p
 
 ```{applies_to}
 stack: ga 9.4+
-serverless: ga
+observability: ga
 ```
 
 When you chat with the agent from a Synthetics monitor detail page, it automatically has access to the monitor's configuration via the `observability.monitor` attachment. This context is available on all monitor detail tabs (Overview, History, Errors, and Alerts), and includes:
@@ -61,7 +61,7 @@ When you chat with the agent from a Synthetics monitor detail page, it automatic
 ### Investigate an alert or the service map [observability-agent-investigation-requirements]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+observability: ga
 ```
 
 {{agent-builder}} can start an investigation from the {{observability}} view where you spotted a problem. Use **Add to chat** in the header of an alert detail page, or **Investigate map** on the full **Service map** page. Each action opens a new conversation that already includes the context of what you were viewing, so the agent can begin investigating without you describing the problem first.

@@ -54,7 +54,7 @@ When you complete the setup and configuration of the EDOT SDK and there is a wor
 ## View GenAI spans in {{kib}} [llm-view-genai-spans]
 ```{applies_to}
 stack: preview 9.6+
-serverless: preview
+observability: preview
 ```
 
 After your application sends trace data, use the **GenAI** tab in {{kib}} to review model details and token usage, along with prompts and responses when your instrumentation records them:

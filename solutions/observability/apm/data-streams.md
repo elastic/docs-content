@@ -3,6 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-data-streams.html
 applies_to:
   stack: ga
+  observability: ga
 products:
   - id: observability
   - id: apm

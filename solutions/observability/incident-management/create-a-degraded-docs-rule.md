@@ -5,7 +5,7 @@ products:
   - id: cloud-serverless
 applies_to:
   stack: ga 9.1
-  serverless: ga
+  observability: ga
 ---
 
 # Create a degraded docs rule [degraded-docs-alert]
@@ -29,7 +29,7 @@ You can also access this rule from the **Data Set Quality** page:
 1. Select a data set name from the data set table.
 1. Start the rule from the data set details:
 
-    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.2+` In **Document trends**, select the {icon}`bell` **Create rule** icon. The icon appears when the chart shows degraded documents.
+    * {applies_to}`observability: ga` {applies_to}`stack: ga 9.2+` In **Document trends**, select the {icon}`bell` **Create rule** icon. The icon appears when the chart shows degraded documents.
     * {applies_to}`stack: ga 9.1` Select **Actions** in the upper-right corner of the page, then select **Create rule**.
 
 ## Requirements

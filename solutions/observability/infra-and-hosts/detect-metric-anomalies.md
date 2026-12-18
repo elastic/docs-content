@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-detect-metric-anomalies.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -20,6 +20,7 @@ You can model system memory usage, along with inbound and outbound network traff
 
 To create ML jobs to detect metric anomalies, you need to meet the following requirements:
 
+* {applies_to}`observability: ga` An {{obs-serverless}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
 * **For Observability serverless projects**, the **Editor** role or higher is required to create {{ml}} jobs. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
 * Metric anomaly detection isn't available for OpenTelemetry hosts.
 

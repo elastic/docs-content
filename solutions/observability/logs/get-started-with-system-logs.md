@@ -3,7 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-get-started-with-logs.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: cloud-serverless
 ---

@@ -3,6 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/synthetics-support-matrix.html
 applies_to:
   stack: ga
+  observability: ga
 products:
   - id: observability
 ---
@@ -64,6 +65,10 @@ serverless: unavailable
     * Browser-based monitors are not supported in this configuration
 
 ## Standalone {{agent}} [_standalone_agent]
+```{applies_to}
+stack: ga
+observability: unavailable
+```
 
 * **GA support**: As defined in the standard [Support matrix](https://www.elastic.co/support/matrix)
 * **Notes**:

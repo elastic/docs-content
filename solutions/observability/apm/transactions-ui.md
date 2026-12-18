@@ -5,7 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-transactions.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -62,7 +62,7 @@ The **Transactions** table displays a list of *transaction groups* for the selec
 
 By default, transaction groups are sorted by *Impact*. Impact helps show the most used and slowest endpoints in your service - in other words, it’s the collective amount of pain a specific endpoint is causing your users. If there’s a particular endpoint you’re worried about, you can click on it to view the [transaction details](/solutions/observability/apm/transactions-ui.md#transaction-details).
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Each row in the Transactions table has an **Actions** menu. Use it to act on a specific transaction group. For example, you can create an alert rule, create an SLO, or select **Open traces in Discover** to explore the underlying trace data.
+{applies_to}`stack: ga 9.4+` {applies_to}`observability: ga` Each row in the Transactions table has an **Actions** menu. Use it to act on a specific transaction group. For example, you can create an alert rule, create an SLO, or select **Open traces in Discover** to explore the underlying trace data.
 
 ::::{important}
 If you only see one route in the Transactions table, or if you have transactions named "unknown route", it could be a symptom that the APM agent either wasn’t installed correctly or doesn’t support your framework.
@@ -96,7 +96,7 @@ Selecting a transaction group will bring you to the **transaction** details. Thi
 ### Service map [transaction-details-service-map]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+observability: ga
 ```
 
 The **Service map** panel shows the service’s upstream and downstream connections. Click **Explore in Service map** to open the full map with the service selected. The link preserves the time range, environment, and KQL query, and adds filters for the transaction name and type.
@@ -159,10 +159,10 @@ All of this data is stored in documents in {{es}}. Depending on your version, cl
 
 ::::
 
-{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Click **View full trace** to open a flyout showing the complete trace timeline (all spans and transactions from the same distributed trace) without leaving the {{product.apm}} UI.
+{applies_to}`stack: ga 9.5+` {applies_to}`observability: ga` Click **View full trace** to open a flyout showing the complete trace timeline (all spans and transactions from the same distributed trace) without leaving the {{product.apm}} UI.
 
 :::{tip}
-:applies_to: { stack: ga 9.6+, serverless: ga }
+:applies_to: { stack: ga 9.6+, observability: ga }
 
 You can also open transaction details and the full trace from a service flyout in **Discover** or the **Service map**. Follow the [investigation flyout workflow](/solutions/observability/apm/discover-traces.md#investigate-with-flyouts) to inspect individual spans or errors.
 :::

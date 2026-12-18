@@ -4,6 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-monitor-apm.html
 applies_to:
   stack: all
+  observability: unavailable
 products:
   - id: observability
   - id: apm

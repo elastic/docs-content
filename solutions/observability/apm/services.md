@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-services.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -21,12 +21,12 @@ A service only appears in the **Services** inventory if it has sent transactions
 
 Active alerts for each service are prominently displayed in the service inventory table. Clicking an active alert badge brings you to the [**Alerts**](/solutions/observability/apm/create-apm-rules-alerts.md) tab where you can learn more about the active alert and take action.
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` SLOs for each service are also shown in the service inventory table. Use the **Actions** menu on any service row to act on the service directly, or the **Environment** selector to filter the inventory by environment.
+{applies_to}`stack: ga 9.4+` {applies_to}`observability: ga` SLOs for each service are also shown in the service inventory table. Use the **Actions** menu on any service row to act on the service directly, or the **Environment** selector to filter the inventory by environment.
 
 The inventory also uses [{{ml}}](/solutions/observability/apm/machine-learning.md) to surface potential problems with your services. To see these results, {{anomaly-detect}} must be enabled:
 
-* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Low transaction count anomalies also contribute to the service's highest anomaly score, as long as the environment's job includes the [low-count detector](/solutions/observability/apm/machine-learning.md#apm-ml-low-transaction-count).
-* {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` The **Anomalies** column shows each service's highest anomaly score for the selected time range, replacing the previous health status.
+* {applies_to}`stack: ga 9.6+` {applies_to}`observability: ga` Low transaction count anomalies also contribute to the service's highest anomaly score, as long as the environment's job includes the [low-count detector](/solutions/observability/apm/machine-learning.md#apm-ml-low-transaction-count).
+* {applies_to}`stack: ga 9.5+` {applies_to}`observability: ga` The **Anomalies** column shows each service's highest anomaly score for the selected time range, replacing the previous health status.
 * {applies_to}`stack: ga 9.0-9.3` Services are sorted by their health status: **critical** → **warning** → **healthy** → **unknown**.
 
 ## Service groups [service-groups]

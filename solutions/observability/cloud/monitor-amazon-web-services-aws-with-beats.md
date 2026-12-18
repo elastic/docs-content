@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-aws.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
 ---
@@ -24,7 +24,7 @@ You'll learn how to:
 
 ## Before you begin [aws-before-you-begin]
 
-Create an [{{ech}}](https://cloud.elastic.co/registration?page=docs&placement=docs-body) deployment or [{{obs-serverless}}](../../../deploy-manage/deploy/elastic-cloud/create-serverless-project.md) project. Both include an {{es}} cluster for storing and searching your data and {{kib}} for visualizing and managing your data.
+Create an [{{ech}}](https://cloud.elastic.co/registration?page=docs&placement=docs-body) deployment or [{{obs-serverless}}](../../../deploy-manage/deploy/elastic-cloud/create-serverless-project.md) project. Both include an {{es}} cluster for storing and searching your data and {{kib}} for visualizing and managing your data. To collect metrics in an {{obs-serverless}} project, the project needs the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
 
 With this tutorial, we assume that your logs and your infrastructure data are already shipped to CloudWatch. We are going to show you how you can stream your data from CloudWatch to {{es}}. If you don't know how to put your AWS logs and infrastructure data in CloudWatch, Amazon provides a lot of documentation around this specific topic:
 
@@ -171,7 +171,7 @@ If script execution is disabled on your system, you need to set the execution po
 ### Set up assets [_set_up_assets]
 
 ::::{applies-switch}
-:::{applies-item} serverless: ga
+:::{applies-item} { observability: ga }
 {{filebeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
 ```bash
@@ -203,7 +203,7 @@ Next, you are going to configure {{filebeat}} output to {{es}}.
 1. Use the {{filebeat}} keystore to store [secure settings](beats://reference/filebeat/keystore.md). Store your connection details in the keystore.
 
     ::::{applies-switch}
-    :::{applies-item} serverless: ga
+    :::{applies-item} { observability: ga }
 
     ```bash
     ./filebeat keystore create
@@ -268,7 +268,7 @@ Next, you are going to configure {{filebeat}} output to {{es}}.
 5. To configure {{filebeat}} to output to {{es}}, edit the `filebeat.yml` configuration file. Add the following lines to the end of the file.
 
     ::::{applies-switch}
-    :::{applies-item} serverless: ga
+    :::{applies-item} { observability: ga }
 
     ```yaml
     output.elasticsearch:
@@ -505,7 +505,7 @@ If script execution is disabled on your system, you need to set the execution po
 ### Set up assets [_set_up_assets_2]
 
 ::::{applies-switch}
-:::{applies-item} serverless: ga
+:::{applies-item} { observability: ga }
 {{metricbeat}} comes with predefined assets for parsing, indexing, and visualizing your data. Run the following command to load these assets. It can take a few minutes.
 
 ```bash
@@ -540,7 +540,7 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
 1. Use the {{metricbeat}} keystore to store [secure settings](beats://reference/metricbeat/keystore.md). Store your connection details in the keystore.
 
     ::::{applies-switch}
-    :::{applies-item} serverless: ga
+    :::{applies-item} { observability: ga }
 
     ```bash
     ./metricbeat keystore create
@@ -598,7 +598,7 @@ Next, you are going to configure {{metricbeat}} output to {{es}}.
 5. To configure {{metricbeat}} to output to {{es}}, edit the `metricbeat.yml` configuration file. Add the following lines to the end of the file.
 
     ::::{applies-switch}
-    :::{applies-item} serverless: ga
+    :::{applies-item} { observability: ga }
 
     ```yaml
     output.elasticsearch:

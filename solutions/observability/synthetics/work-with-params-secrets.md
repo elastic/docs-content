@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-synthetics-params-secrets.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -47,7 +47,7 @@ From any page in the Synthetics UI:
 
 ```{applies_to}
 stack: ga 9.1
-serverless: ga
+observability: ga
 ```
 
 By default, custom user roles do not have access to global parameter values. Administrators can grant read access to global parameters by adding the Synthetics **Can read global parameter values** {{kib}} [sub-feature privilege](/solutions/observability/get-started/observability-kibana-privileges.md#synthetics-and-uptime-sub-feature-privileges) to a role. When added, users can view a global parameter value using the [**Get parameters** API]({{kib-apis}}operation/operation-get-parameters) or by selecting the {icon}`eye` icon.
@@ -139,7 +139,7 @@ To use a param in a browser monitor that is created in the Synthetics UI, add `p
 Your synthetics scripts might require the use of passwords or other sensitive secrets that are not known until runtime.
 
 ::::{warning}
-{applies_to}`serverless: ga`{applies_to}`stack: ga 9.1` Params are viewable by administrators and users with the **Can read global parameter values** {{kib}} privilege. Also, synthetics scripts have no limitations on accessing these values, and a malicious script author could write a synthetics journey that exfiltrates `params` and other data at runtime. Do **not** use truly sensitive passwords (for example, an admin password or a real credit card) in **any** synthetics tools. Instead, set up limited demo accounts, or fake credit cards with limited functionality. If you want to limit access to parameters, ensure that users who are not supposed to access those values do not have the **Can read global parameter values** {{kib}} privilege, and that any scripts that use those values do not leak them in network requests or screenshots.
+{applies_to}`observability: ga`{applies_to}`stack: ga 9.1` Params are viewable by administrators and users with the **Can read global parameter values** {{kib}} privilege. Also, synthetics scripts have no limitations on accessing these values, and a malicious script author could write a synthetics journey that exfiltrates `params` and other data at runtime. Do **not** use truly sensitive passwords (for example, an admin password or a real credit card) in **any** synthetics tools. Instead, set up limited demo accounts, or fake credit cards with limited functionality. If you want to limit access to parameters, ensure that users who are not supposed to access those values do not have the **Can read global parameter values** {{kib}} privilege, and that any scripts that use those values do not leak them in network requests or screenshots.
 ::::
 
 ### Reference secrets from HashiCorp Vault [synthetics-secrets-vault]
@@ -294,7 +294,7 @@ docker run \
   docker.elastic.co/elastic-agent/elastic-agent-complete:X.X.X
 ```
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` On a [scalable {{private-location}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable), each monitor runs on one {{agent}} and can move to another agent that shares the location's agent policy. Start every agent with the same `--env` variables. If an agent is missing a variable, the monitor fails when it runs there.
+{applies_to}`stack: ga 9.6+` {applies_to}`observability: ga` On a [scalable {{private-location}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable), each monitor runs on one {{agent}} and can move to another agent that shares the location's agent policy. Start every agent with the same `--env` variables. If an agent is missing a variable, the monitor fails when it runs there.
 
 #### 2. Reference variables in the inline script
 In the Synthetics **Monitors** editor in {{kib}}, you can now access these variables using `process.env`.

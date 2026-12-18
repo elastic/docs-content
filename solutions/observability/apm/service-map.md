@@ -5,7 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-service-map.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -23,7 +23,7 @@ You can view all your instrumented services and the connections between them, or
 Service maps access is dependent on your subscription level. For more information, refer to:
 
 * **Elastic Stack**:  [Subscriptions](https://www.elastic.co/subscriptions).
-* **{{obs-serverless}}**: The [Observability Serverless feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
+* **{{obs-serverless}}**: The [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
 
 ## How do service maps work? [service-maps-how]
 
@@ -42,7 +42,7 @@ If you’re using {{edot}} or contrib OpenTelemetry, set the `deployment.environ
 ### Focus on specific services [service-map-focus]
 
 :::::{applies-switch}
-::::{applies-item} { stack: ga 9.6+, serverless: ga }
+::::{applies-item} { stack: ga 9.6+, observability: ga }
 
 To focus on one or more services, select them in the **Service name** filter. The map highlights the selected services and their connections.
 
@@ -68,7 +68,7 @@ To open a map that’s focused on a single service, select the **Service Map** t
 
 ```{applies_to}
 stack: ga 9.5+
-serverless: ga
+observability: ga
 ```
 
 Use the map controls to adjust the layout, filter what’s displayed, and navigate large maps:
@@ -86,7 +86,7 @@ When you select an instrumented service node (circle shape), a **service flyout*
 :screenshot:
 :::
 
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` A **minimap** in the corner of the map lets you see where you are in a large architecture and quickly navigate to a different area.
+{applies_to}`stack: ga 9.4+` {applies_to}`observability: ga` A **minimap** in the corner of the map lets you see where you are in a large architecture and quickly navigate to a different area.
 
 :::{image} /solutions/images/observability-apm-service-map.png
 :alt: Service map showing the controls panel with filters and presentation toggle, the map canvas with circle and diamond nodes, and the minimap in the bottom-right corner
@@ -96,7 +96,7 @@ When you select an instrumented service node (circle shape), a **service flyout*
 ### Investigate transactions and traces [service-map-investigate-traces]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+observability: ga
 ```
 
 Click a service node to open its flyout. On the service flyout's **Overview** tab, scroll to **Transactions** and click a transaction name to open the transaction details in another flyout.
@@ -108,7 +108,7 @@ The transaction flyout follows the service flyout's environment, transaction typ
 ### Move between dashboards and the service map [service-map-dashboard-context]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+observability: ga
 ```
 
 When you copy the map to a dashboard, the panel preserves the environment, KQL query, selected services, map orientation, and the **Dependencies**, **Alert status**, **SLO status**, and **Anomaly severity** filters. Selecting multiple services in **Service name** also preserves their highlights. The destination dashboard opens with the map’s time range.
@@ -122,7 +122,7 @@ From a dashboard panel, click **View in Service map** to continue investigating 
 ## Investigate the service map with AI [service-map-ai-investigation]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+observability: ga
 ```
 
 Use {{agent-builder}} to identify problem services and understand how they connect. Before you start, refer to [Investigate an alert or the service map](/solutions/observability/ai/agent-builder-observability.md#observability-agent-investigation-requirements) for requirements.
@@ -139,12 +139,12 @@ You can create {{ml}} jobs to detect anomalous {{product.apm}} transaction metri
 
 To learn how to create a {{ml}} job, refer to [Integrate with {{ml}}](/solutions/observability/apm/machine-learning.md).
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Low transaction count anomalies also contribute to service-node anomaly scores. The environment's job must include the [low-count detector](/solutions/observability/apm/machine-learning.md#apm-ml-low-transaction-count).
+{applies_to}`stack: ga 9.6+` {applies_to}`observability: ga` Low transaction count anomalies also contribute to service-node anomaly scores. The environment's job must include the [low-count detector](/solutions/observability/apm/machine-learning.md#apm-ml-low-transaction-count).
 
 ### Investigate anomalies [service-map-anomaly-investigate]
 
 :::::{applies-switch}
-::::{applies-item} { stack: ga 9.5+, serverless: ga }
+::::{applies-item} { stack: ga 9.5+, observability: ga }
 
 To investigate a detected anomaly, select the affected service node to open the service flyout. The flyout header shows a badge with the anomaly severity and score. Select the badge to open the service **Overview**, filtered to the environment where the anomaly was detected.
 
@@ -175,7 +175,7 @@ If an anomaly has been detected, click **View anomalies** to view the {{anomaly-
 
 ```{applies_to}
 stack: ga 9.5+
-serverless: ga
+observability: ga
 ```
 
 An interactive legend is available directly on the map. Click the {icon}`question` **Legend** button to expand it and see an explanation of node shapes, connections, and anomaly score colors.

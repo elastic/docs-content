@@ -5,7 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/observability-llm-performance-matrix.html
 applies_to:
   stack: ga 9.2
-  serverless: ga
+  observability: ga
 products:
   - id: observability
 ---
@@ -15,7 +15,7 @@ products:
 This page summarizes internal test results comparing large language models (LLMs) across {{observability}} [AI chat](/explore-analyze/ai-features/ai-chat-experiences.md) use cases. These ratings only apply if you're using [AI Assistant](/solutions/observability/ai/observability-ai-assistant.md). For Agent Builder, refer to [recommended models](/explore-analyze/ai-features/agent-builder/models.md#recommended-models).
 
 :::{warning}
-:applies_to: {"stack": "ga 9.4", "serverless": "ga"}
+:applies_to: {"stack": "ga 9.4", "observability": "ga"}
 The {{obs-ai-assistant}} is deprecated. The [Elastic AI Agent](/explore-analyze/ai-features/elastic-agent-builder.md) is now the default chat experience in {{observability}}. To switch back to the AI Assistant, go to **GenAI settings**.
 :::
 
@@ -55,7 +55,7 @@ Models from third-party LLM providers.
 
 ```{applies_to}
 stack: preview 9.2
-serverless: preview
+observability: preview
 ```
 
 Models you can [deploy and manage yourself](/explore-analyze/ai-features/llm-guides/connect-to-lmstudio-observability.md).

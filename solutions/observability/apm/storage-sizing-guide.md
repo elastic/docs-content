@@ -3,6 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-storage-guide.html
 applies_to:
   stack: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -47,7 +48,7 @@ Consider the following typical storage reference. These numbers do not account f
 * 1 transaction with 25 spans, each with 25 spans is **250-300 KB**
 * 100 transactions with 10 spans, each with 10 stack frames, sampled at 90% is **600 KB**
 
-APM data compresses quite well, so the storage cost in {{es}} will be considerably less:
+{applies_to}`stack: ga` {applies_to}`observability: unavailable` APM data compresses quite well, so the storage cost in {{es}} will be considerably less:
 
 * Indexing 100 unsampled transactions per second for 1 hour results in 360,000 documents. These documents use around **50 MB** of disk space.
 * Indexing 10 transactions per second for 1 hour, each transaction with 10 spans, each span with 10 stack frames, results in 396,000 documents. These documents use around **200 MB** of disk space.

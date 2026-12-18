@@ -5,7 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-monitor-status-alert.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -25,6 +25,8 @@ Within the Synthetics UI, create a **Monitor Status** rule to receive notificati
 To create synthetic monitor status rules, you need the following:
 
 {applies_to}`stack: ga` The permission for the [Synthetics application](/solutions/observability/synthetics/grant-access-to-secured-resources.md).
+
+{applies_to}`observability: ga` An {{obs-serverless}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
 
 :::{include} /solutions/_snippets/api-key-rules.md
 :::

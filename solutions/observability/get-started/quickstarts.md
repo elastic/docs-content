@@ -3,7 +3,7 @@ navigation_title: Elastic Observability quickstarts
 description: Quickstart guides for ingesting and visualizing Elastic Observability data with fast paths for hosts, Kubernetes, applications, and synthetic monitoring.
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: cloud-serverless
   - id: observability

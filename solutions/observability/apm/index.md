@@ -5,7 +5,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-apm.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
+  security: unavailable
 products:
   - id: observability
   - id: apm
@@ -24,6 +25,8 @@ Elastic APM is an application performance monitoring system built on the {{stack
 Elastic APM also automatically collects unhandled errors and exceptions. Errors are grouped based primarily on the stack trace, so you can identify new errors as they appear and keep an eye on how many times specific errors happen.
 
 Metrics are another vital source of information when debugging production systems. Elastic APM agents automatically pick up basic host-level metrics and agent-specific metrics, like JVM metrics in the Java Agent, and Go runtime metrics in the Go Agent.
+
+{applies_to}`observability: ga` Elastic APM is available in {{obs-serverless}} projects with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). Logs Essentials projects don't include it.
 
 ## Give Elastic APM a try [give_elastic_apm_a_try]
 

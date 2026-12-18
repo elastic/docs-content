@@ -5,7 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-monitor-synthetics.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -15,10 +15,12 @@ products:
 
 Use the Synthetics UI to view results from monitors you create and manage directly in the [Synthetics UI](/solutions/observability/synthetics/create-monitors-ui.md) or externally through a [Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md). You can run lightweight or browser-based monitors from Elastic's global managed testing infrastructure or from your own [{{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md).
 
+{applies_to}`observability: ga` Synthetics is available in {{obs-serverless}} projects with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). Logs Essentials projects don't include it.
+
 ::::{important}
 The {{synthetics-app}} runs active checks against URLs and user journeys. It does not discover infrastructure or {{k8s}} targets on its own.
 
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The Synthetics UI lists monitors that {{heartbeat}} or {{agent}} runs, including autodiscovered ones, as read-only entries. Refer to [Autodiscovered monitors](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-autodiscovered-monitors) for more information.
+{applies_to}`stack: ga 9.6+` {applies_to}`observability: ga` The Synthetics UI lists monitors that {{heartbeat}} or {{agent}} runs, including autodiscovered ones, as read-only entries. Refer to [Autodiscovered monitors](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-autodiscovered-monitors) for more information.
 
 For infrastructure or {{k8s}} uptime monitoring, refer to [monitoring infrastructure and {{k8s}}](/solutions/observability/synthetics/scale-architect-synthetics-deployment.md#synthetics-no-autodiscovery-for-k8s-infra).
 ::::

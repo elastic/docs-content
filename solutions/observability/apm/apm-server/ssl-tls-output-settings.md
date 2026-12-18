@@ -3,6 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-configuration-ssl.html
 applies_to:
   stack: all
+  observability: unavailable
+  security: unavailable
 products:
   - id: observability
   - id: apm

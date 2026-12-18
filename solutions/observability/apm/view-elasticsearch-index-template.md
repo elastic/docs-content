@@ -3,6 +3,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-custom-index-template.html
 applies_to:
   stack: ga
+  observability: ga
 products:
   - id: observability
   - id: apm
@@ -29,6 +30,10 @@ Custom component templates are named following this pattern: `<name_of_data_stre
 Add any custom metadata, index settings, or mappings.
 
 ### Index settings [apm-custom-index-template-index-settings]
+```{applies_to}
+stack: ga
+observability: unavailable
+```
 
 In the **Index settings** step, you can specify custom [index settings](elasticsearch://reference/elasticsearch/index-settings/index.md). For example, you could:
 

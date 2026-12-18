@@ -5,7 +5,7 @@ products:
   - id: cloud-serverless
 applies_to:
   stack: ga 9.1
-  serverless: ga
+  observability: ga
 ---
 
 # Create a failed docs rule [observability-create-failed-docs-rule]

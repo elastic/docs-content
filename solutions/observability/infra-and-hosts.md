@@ -19,6 +19,8 @@ Explore the topics in this section to learn how to observe and monitor hosts and
 
 To work with metrics from any source, including Prometheus and custom application metrics, refer to [Metrics](/solutions/observability/metrics.md).
 
+{applies_to}`observability: ga` Infrastructure and host monitoring is available in {{obs-serverless}} projects with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features). Logs Essentials projects don't include it.
+
 :::{tip}
 We recommend using the [{{edot}} quickstarts](/solutions/observability/get-started/opentelemetry/quickstart/index.md) to collect infrastructure metrics and logs. You can also use the [Elastic Agent](/solutions/observability/infra-and-hosts/get-started-with-system-metrics.md) with integrations for infrastructure monitoring.
 :::

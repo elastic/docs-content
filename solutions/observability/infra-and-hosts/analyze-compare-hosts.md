@@ -4,7 +4,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-analyze-hosts.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -158,7 +158,7 @@ To learn more about creating and managing rules, refer to [Alerting](/solutions/
 ## Select the data collection schema [host-schema-selector]
 ```{applies_to}
 stack: ga 9.2
-serverless: ga
+observability: ga
 ```
 
 The **Schema** menu shows the available data collection schemas for the current query. If host data from both the Elastic System integration and OpenTelemetry is available, the schema defaults to **OpenTelemetry**. Select **Elastic System Integration** to see host data collected by the Elastic System integration.
@@ -169,7 +169,7 @@ Refer to [Host metrics](../../../reference/observability/observability-host-metr
 
 Without leaving the **Hosts** page, you can view enhanced metrics relating to each host running in your infrastructure. In the list of hosts, find the host you want to monitor, then select the **View details** icon {icon}`expand` (**Toggle dialog with details** in earlier {{stack}} versions) to display the host details overlay.
 
-{applies_to}`{stack: "ga 9.2", serverless: "ga"}` The host details overlay adapts according to the [selected schema](#host-schema-selector). When viewing host data collected using OpenTelemetry, you see the following differences:
+{applies_to}`{stack: "ga 9.2", observability: "ga"}` The host details overlay adapts according to the [selected schema](#host-schema-selector). When viewing host data collected using OpenTelemetry, you see the following differences:
 
 * Anomaly detection isn't available for OpenTelemetry hosts, so there is no **Anomalies** tab.
 * The Lens charts use the [OpenTelemetry field calculation formulas](/reference/observability/observability-host-metrics.md#open-telemetry-host-metrics).
@@ -226,7 +226,7 @@ The **Metrics** tab shows host metrics organized by type and is more complete th
 
 :::::{dropdown} Processes
 :::{note}
-{applies_to}`{stack: "ga 9.2", serverless: "ga"}`
+{applies_to}`{stack: "ga 9.2", observability: "ga"}`
 To view processes for OpenTelemetry hosts, you need to configure {{agent}} to send process metrics. Refer to [Process metrics](elastic-agent://reference/edot-collector/config/configure-metrics-collection.md#process-metrics) for more information.
 :::
 
@@ -260,7 +260,7 @@ The processes listed in the **Top processes** table are based on an aggregation 
 :::::
 
 :::::{dropdown} Profiling
-:applies_to: { stack: ga, serverless: preview }
+:applies_to: { stack: ga, observability: preview }
 The **Profiling** tab (**Universal Profiling** in earlier versions) shows CPU usage down to the application code level. From here, you can find the sources of resource usage, and identify code that can be optimized to reduce infrastructure costs. The tab has the following views.
 
 |     |     |
@@ -269,7 +269,7 @@ The **Profiling** tab (**Universal Profiling** in earlier versions) shows CPU us
 | **Top 10 Functions** | A list of the most expensive lines of code on your host. See the most frequently sampled functions, broken down by CPU time, annualized CO2, and annualized cost estimates. |
 | **Threads** | Stacktraces grouped by thread name for the selected host. |
 
-{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` The tab shows OpenTelemetry profiling data. On {{stack}} deployments where the host also has Universal Profiling data, use the schema selector on the tab to choose which data to view.
+{applies_to}`stack: preview 9.6+` {applies_to}`observability: unavailable` The tab shows OpenTelemetry profiling data. On {{stack}} deployments where the host also has Universal Profiling data, use the schema selector on the tab to choose which data to view.
 
 Each view has a link that opens the same view in the Profiling app, for example **Go to Profiling Flamegraph** (**Go to Universal Profiling Flamegraph** in earlier versions). To learn how to read these views, refer to [Profiling](/solutions/observability/infra-and-hosts/profiling.md).
 
@@ -302,7 +302,7 @@ To view the logs in the {{logs-app}} for a detailed analysis, click **Open in Lo
 
 :::::{dropdown} Anomalies
 :::{note}
-{applies_to}`{stack: "ga 9.2", serverless: "ga"}` Anomaly detection isn't available for OpenTelemetry hosts. When the **Schema** is set to OpenTelemetry, this tab isn't available.
+{applies_to}`{stack: "ga 9.2", observability: "ga"}` Anomaly detection isn't available for OpenTelemetry hosts. When the **Schema** is set to OpenTelemetry, this tab isn't available.
 :::
 
 The **Anomalies** tab displays a list of each single metric {{anomaly-detect}} job for the specific host. By default, anomaly jobs are sorted by time, showing the most recent jobs first.
@@ -429,7 +429,7 @@ To get the correct host name, you need to set some additional configuration opti
 ### I don't see all of my host data [observability-analyze-hosts-i-dont-see-all-of-my-host-data]
 ```{applies_to}
 stack: ga 9.2
-serverless: ga
+observability: ga
 ```
 
 If you have host data from both the Elastic System integration and OpenTelemetry (OTel), the selector defaults to OTel. If you want to see Elastic System integration data for your current query, select **Elastic System Integration** from the **Schema** selector.

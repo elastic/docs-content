@@ -5,7 +5,7 @@ mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/observability-create-anomaly-alert-rule.html
 applies_to:
   stack: ga
-  serverless: ga
+  observability: ga
 products:
   - id: observability
   - id: cloud-serverless
@@ -18,7 +18,8 @@ products:
 To create APM anomaly rules, you need the following:
 
 - {applies_to}`stack: ga` An [appropriate license](https://www.elastic.co/subscriptions), permissions to run [machine learning](/solutions/observability/apm/machine-learning.md#observability-apm-integrate-with-machine-learning-enable-anomaly-detection) jobs, and the permission for the [APM application](/solutions/observability/apm/secure-access-to-applications-ui.md).
-- {applies_to}`serverless: ga` The **Editor** role or higher for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+- {applies_to}`observability: ga` An {{obs-serverless}} project with the [Complete feature tier](/solutions/observability/observability-serverless-feature-tiers.md#obs-subscription-features).
+- {applies_to}`observability: ga` The **Editor** role or higher for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
 
 :::{include} /solutions/_snippets/api-key-rules.md
 :::
@@ -32,7 +33,7 @@ This rule queries the ML anomaly indices and the transaction indices defined in 
 You can create an anomaly rule to alert you when either the latency, throughput, or failed transaction rate of a service is unusual. Anomaly rules can be set at different levels: environment, service, and transaction type. Add actions to raise alerts via services or third-party integrations (for example, send an email or create a Jira issue).
 
 ::::{applies-switch}
-:::{applies-item} { stack: ga 9.6+, serverless: ga }
+:::{applies-item} { stack: ga 9.6+, observability: ga }
 
 From an **Applications** page, open **Alerts** in the application menu and select **Create anomaly rule**. If **Alerts** is not visible, open the **More** menu {icon}`boxes_vertical` first.
 
@@ -66,7 +67,7 @@ To create your anomaly rule:
 ## Alert on low transaction counts [apm-anomaly-low-transaction-count]
 ```{applies_to}
 stack: ga 9.6+
-serverless: ga
+observability: ga
 ```
 
 Select **low transaction count** under **Detector types** to alert when a service's transaction count drops abnormally, including when traffic stops reaching it. This detector is selected by default for new rules. Existing rules retain their saved detector selections, so edit them to include it.
