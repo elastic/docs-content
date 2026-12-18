@@ -189,11 +189,11 @@ The AI agent can also use these sources when it writes a full query in **Natural
 Not sure how to write an {{esql}} query? Describe what you want from your data in natural language and a specialized AI agent writes the query for you.
 
 1. If the search bar isn't visible, open it ({icon}`magnify_sparkles`).
-2. From the mode selector, select **Natural language**.
+2. If the search bar is in KQL mode, select the sparkles button (**Query using natural language**). If you see a mode selector instead, select **Natural language**.
 3. In the input, describe the query you want. For example, `Show the average response time per host for the last 24 hours`.
 4. Press **Enter** to submit your request.
 
-   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Review the highlighted changes. To accept them and run the query, select **Replace** or **Keep**, whichever appears. Running the current query also accepts the changes. To keep your original query instead, select **Undo**.
+   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Review the highlighted changes. To run the suggested query, select **Replace** or **Keep**, whichever appears. Running the query directly from the editor also accepts the suggestion. To return to your original query without running the suggestion, select **Undo**.
    - {applies_to}`stack: preview =9.5` The editor replaces or updates the current query and runs it immediately.
 
    If you want to switch tabs in **Discover** or run a different query while a suggestion is pending:
