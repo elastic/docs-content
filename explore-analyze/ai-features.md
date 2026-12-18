@@ -192,6 +192,8 @@ serverless: ga
 
 The recommended way to install these skills depends on your AI tool:
 
+- **ChatGPT**: Use the [Elastic plugin for ChatGPT](/explore-analyze/ai-features/agent-plugins/chatgpt-plugin.md). It's the only way to add Elastic skills to ChatGPT, and installing it connects the {{mcp-service}}, which supports {{serverless-full}} projects only.
+- **Codex**: Use the same [Elastic plugin](/explore-analyze/ai-features/agent-plugins/chatgpt-plugin.md) in the Codex app and CLI. If you don't work with {{serverless-full}} projects, or you use the Codex IDE extension, which doesn't support plugins, [install the skills directly](/explore-analyze/ai-features/agent-skills.md#installation) instead.
 - **Claude**: Use the [Elastic plugin for Claude](/explore-analyze/ai-features/agent-plugins/claude-plugin.md).
 - **Cursor**: Use the [Elastic plugin for Cursor](/explore-analyze/ai-features/agent-plugins/cursor-plugin.md).
 - **Other agents**: [Install the skills directly](/explore-analyze/ai-features/agent-skills.md#installation) from the elastic/agent-skills repository.
