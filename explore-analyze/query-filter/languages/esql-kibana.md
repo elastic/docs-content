@@ -196,15 +196,15 @@ Not sure how to write an {{esql}} query? Describe what you want from your data i
    - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Review the highlighted changes. To run the suggested query, select **Replace** or **Keep**, whichever appears. Running the query directly from the editor also accepts the suggestion. To return to your original query without running the suggestion, select **Undo**.
    - {applies_to}`stack: preview =9.5` The editor replaces or updates the current query and runs it immediately.
 
-   If you want to switch tabs in **Discover** or run a different query while a suggestion is pending:
+5. After the query runs, review the results. You can return to the query from your [query history](#esql-kibana-query-history).
 
-   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` Switching tabs or running a different query discards the suggestion.
-   - {applies_to}`stack: preview =9.6` Accept the suggestion or select **Undo** first. Otherwise, switching tabs can append the suggestion to your original query.
+   To refine the query, ask a follow-up question or give another instruction, such as `Group the results by region`. The editor sends your current query to the LLM as context.
 
-5. After the query runs, review the results and refine the query as needed. You can return to it from your [query history](#esql-kibana-query-history).
+:::{note}
+If you switch tabs in **Discover** or run a different query while reviewing a suggestion, the behavior depends on your version:
 
-:::{tip}
-The current query in the editor is sent to the LLM as context, so you can ask follow-up requests that build on it. For example, after running a generated query, ask `Group the results by region` to extend it.
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` The editor discards the suggestion.
+- {applies_to}`stack: preview =9.6` Accept the suggestion or select **Undo** first. Otherwise, switching tabs can add the suggestion to the end of your original query.
 :::
 
 :::{image} /explore-analyze/images/kibana-esql-search-bar-nl.png
