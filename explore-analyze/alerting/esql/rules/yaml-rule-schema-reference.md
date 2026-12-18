@@ -50,6 +50,14 @@ These optional fields add descriptive information to a rule for identification a
 | `metadata.tags` | array of strings | Array of strings | Labels for filtering and organization. Max 20 tags, each max 128 characters. |
 | `metadata.routing_tags` | array of strings | Array of strings | Tags that link the rule's alerts to action policies. An action policy applies when it has at least one of these tags. Only valid when `kind: alert`. Max 20 tags, each max 128 characters. To learn more, refer to [Add routing tags to a rule](../action-policies/create-configure-action-policy.md#add-routing-tags). |
 
+## Reason fields [reason-fields]
+
+This optional field sets the text that {{kib}} stores as the `reason` on each rule event. It's valid only when `kind: alert`.
+
+| Field | Type | Accepted values | Description |
+|---|---|---|---|
+| `reason.template` | string | 1–1,024 characters, not blank | {applies_to}`stack: ga 9.7+` A template for the reason text on each rule event. Use `{{data.<column>}}` placeholders for the columns in your query output, for example `CPU on {{data.host.name}} was {{data.cpu_pct}}%.` {{kib}} renders the template for each matching row and stores the result in the `reason` field of the `breached` rule event. Whitespace is preserved. To search rule events by their reason, refer to [Field reference](../alerts/field-reference.md#rule-events-field-schema). |
+
 ## Schedule fields
 
 These fields control how far back each evaluation looks and which timestamp field is used for the time range filter. Both are optional, but omitting `schedule.lookback` means the query runs without a time bound.
