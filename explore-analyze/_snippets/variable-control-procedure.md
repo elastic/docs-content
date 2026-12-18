@@ -15,8 +15,8 @@
 
     * The values users can select. You can add multiple values from suggested fields or type in custom values. If you selected **Values from a query**, write an {{esql}} query instead.
     * The label of the control. This is the label displayed in **Discover** or in the dashboard.
-    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Whether the control allows a single selection or multiple selections. Multiple selections require using the [`MV_CONTAINS`](#esql-multi-values-controls) function in your query.
-      * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` To match any selected value instead of all of them, use `MV_INTERSECTS` instead of `MV_CONTAINS`.
+    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Whether the control allows a single selection or multiple selections. Multiple selections need a multi-value function in your query, such as [`MV_CONTAINS`](#esql-multi-values-controls).
+      * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` To keep a row when at least one of the field's values is selected, use `MV_INTERSECTS` instead of `MV_CONTAINS`.
 
 3. Save the control.
 
