@@ -29,20 +29,20 @@ When you create a field, leave **Global field** cleared for a reusable field, or
 
 ## Field types [case-templates-field-types]
 
-When you create a field, set its type to control what input appears on the case form and what kind of value it accepts. For example, set the type to Text for a single line of text, Number for a numeric value, or Dropdown for a list of choices.
+When you create a field, set its type to control what input appears on the case form and what kind of value it accepts. For example, use **Text Input** for a single line of text, **Number Input** for a numeric value, or **Select** for a list of choices.
 
-In YAML, the type is the `control` key (for example, `INPUT_TEXT` for Text or `SELECT_BASIC` for Dropdown). Refer to [Field types and metadata](yaml-template-schema-reference.md#case-templates-field-types-ref) for the full mapping.
+In YAML, the type is the `control` key (for example, `INPUT_TEXT` for **Text Input** or `SELECT_BASIC` for **Select**). Refer to [Field types and metadata](yaml-template-schema-reference.md#case-templates-field-types-ref) for the full mapping. For the format of the value that each type stores, refer to [Field value formats](yaml-template-schema-reference.md#case-templates-field-value-formats).
 
 | Type | Description |
 | --- | --- |
-| Text | A single line of text. |
-| Text area | Multiple lines of text. Supports Markdown formatting. |
-| Number | A numeric value. |
-| Dropdown | A single choice from a list of options. |
-| Radio buttons | A single choice from 2 to 20 options. |
-| Checkboxes | A multi-select from up to 30 options. |
-| Date/time picker | A date, optionally with a time and time zone. |
-| User selection | One or more {{kib}} users. |
+| Text Input | A single line of text. |
+| Textarea | Multiple lines of text, as plain text or in a Markdown editor. |
+| Number Input | A numeric value. |
+| Select | A single choice from a list of options. |
+| Radio Group | A single choice from 2 to 20 options. |
+| Checkbox Group | A multi-select from up to 30 options. |
+| Date Picker | A date, optionally with a time and time zone. |
+| User Picker | One or more {{kib}} users. |
 | Toggle | An on/off toggle. |
 | Markdown (display only) | A display-only Markdown block. |
 
@@ -96,7 +96,9 @@ You can also show or hide a field, or make it required, based on the value of an
 
 ## What to do next with the field library [case-field-library-next-steps]
 
-From here, you can add fields to templates and look up YAML keys.
+From here, you can add fields to templates, look up YAML keys, and set field values from workflows or the API.
 
 - [Create case templates](create-case-templates.md): Add your library fields to a template and set their default values.
 - [YAML schema reference](yaml-template-schema-reference.md): Look up supported keys, field types, and validation options.
+- [Use workflows to set and update custom case field values](set-custom-case-field-values.md): Set and clear field values on cases by their storage keys.
+- [Cases API]({{kib-apis}}group/endpoint-cases): Set field values in `extended_fields` when you create or update a case. To list the storage keys that a case accepts, use the [Get the fields applicable to an existing case]({{kib-apis}}operation/operation-getcaseapplicablefieldsdefaultspace) API.
