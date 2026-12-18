@@ -229,7 +229,7 @@ If synonyms aren't matching, check the following. These checks are independent, 
   }
   ```
 
-  If you only see the original token and no `SYNONYM` entries, the synonym filter is not part of that analyzer's chain.
+  If you only see the original token and no `SYNONYM` entries, this text did not match a synonym rule on the analyzer you called. The term might be missing from the synonym set, the filter might not be part of that analyzer, or the request might have used `field`, which runs the index analyzer instead of the search analyzer. Refer to [Test an analyzer](../../manage-data/data-store/text-analysis/test-an-analyzer.md) to inspect the search analyzer by name.
 
 - **Your recent synonym update took effect.** If you updated the synonym set, confirm whether you need to reload or reindex:
   - Synonym sets managed through the [synonyms API]({{es-apis}}group/endpoint-synonyms) reload automatically when you update the set. You don't need to reload manually or reindex, as long as the synonym filter sets `"updateable": true`.

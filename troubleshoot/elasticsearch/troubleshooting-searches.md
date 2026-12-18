@@ -118,6 +118,9 @@ GET /my-index-000001/_analyze
 
 To change the mapping of an existing field, refer to [Changing the mapping of a field](../../manage-data/data-store/mapping.md#updating-field-mappings).
 
+## Debug tokenization [troubleshooting-searches-tokenization]
+
+A `match` query can miss text stored in a document when the index analyzer and the search analyzer produce different tokens. The query uses the field's search analyzer unless it sets `analyzer`. In the [analyze API]({{es-apis}}operation/operation-indices-analyze), `field` runs the index analyzer. To see the tokens the search analyzer produces, pass the search analyzer's name. Refer to [Test an analyzer](../../manage-data/data-store/text-analysis/test-an-analyzer.md) for the request and response, and to [Fix token mismatches between index and query](troubleshooting-search-relevance.md#troubleshooting-relevance-tokens) to diagnose a relevance mismatch.
 
 ## Check the field’s values [troubleshooting-check-field-values]
 
