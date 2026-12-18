@@ -11,7 +11,7 @@ description: See the documents behind each STATS group in Discover, including CA
 
 # Inspect grouped STATS results in Discover
 
-In **Discover**, you can expand a [`STATS BY`](elasticsearch://reference/query-languages/esql/commands/stats-by.md) group to see the documents behind a count or an average. When you group by one field, each row represents a unique value of the field after `BY`. Some queries return a flat table without expandable rows, even when you group by one field.
+When you group results by one field with [`STATS BY`](elasticsearch://reference/query-languages/esql/commands/stats-by.md), you can expand individual rows in **Discover** to see the documents behind a count or an average. Each row represents a unique value of the grouping field, which is the field after `BY`.
 
 ## Before you begin
 
