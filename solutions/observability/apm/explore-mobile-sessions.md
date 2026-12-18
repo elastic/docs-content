@@ -10,18 +10,22 @@ products:
 
 # Explore mobile sessions with Discover [apm-mobile-session-explorer]
 
-Elastic Mobile APM provides session tracking by attaching a `session.id`, a guid, to every span and event. This allows for the recall of the activities of a specific user during a specific period of time. The best way recall these data points is using [Discover](/explore-analyze/discover/document-explorer.md). This guide will explain how to do that.
+If your mobile app crashes, you can use [**Discover**](/explore-analyze/discover/document-explorer.md) to see what happened before the crash. Elastic Mobile APM assigns a unique ID to each session. Filter by `session.id` to find [spans](spans.md) and events from the same session.
 
 ## Viewing sessions with Discover [viewing-sessions-with-discover]
 
-1. Copy the `session.id` from a document for the session you want to investigate. For example, you can find it in the metadata for a crash.
+1. Copy the `session.id` from a document in the session you want to investigate. For a crash, you can find this ID in APM.
+
+   1. Open your mobile service and set the time range to include the crash.
+   2. Select **Errors & Crashes** → **Crashes** and open the crash group.
+   3. In **Error sample**, find the occurrence you want to investigate. Open **Metadata** and copy the value of `session.id`.
 
    :::{image} /solutions/images/observability-mobile-session-error-details.png
    :alt: Session ID in the metadata for a mobile error
    :screenshot:
    :::
 
-2. Open Discover and set the time range to include the session.
+2. Open **Discover** and set the time range to include the session.
 
    :::{image} /solutions/images/observability-mobile-session-explorer-nav.png
    :alt: Discover in the navigation menu
@@ -30,7 +34,7 @@ Elastic Mobile APM provides session tracking by attaching a `session.id`, a guid
 
 3. Find the spans and events for the copied session ID.
 
-   - In **{{esql}} mode**, replace `<copied session ID>` with your value and run the query to see the events and spans oldest first.
+   - In **{{esql}} mode**, replace `<copied session ID>` with your value and run the query to see the earliest records first.
 
      ```esql
      FROM traces-apm*,logs-apm*,apm-*,traces-*.otel-*,logs-*.otel-*
@@ -49,7 +53,7 @@ Elastic Mobile APM provides session tracking by attaching a `session.id`, a guid
         :screenshot:
         :::
 
-     2. Filter on the copied ID, for example `session.id: "<copied session ID>"`.
+     2. In the search bar, enter `session.id: "<copied session ID>"`. Replace the placeholder with your ID and run the search.
 
         :::{image} /solutions/images/observability-mobile-session-filter-discover.png
         :alt: Mobile session results filtered by session ID in Discover
