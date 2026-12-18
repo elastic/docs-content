@@ -27,12 +27,11 @@ By default, the **Read** or **All** privilege for **Cases** gives you [access to
 The first time anyone creates or uses a case in a space, {{kib}} creates a managed **Case Analytics** {{data-source}} for all three analytics indices.
 
 1. Open [Discover](../discover.md) or [Lens](../visualize/lens.md).
-2. Select the case data you want to explore.
 
    - In Discover's **{{esql}} mode**, run `FROM .cases` for case details. To see actions taken on cases, query `.cases-activity`. For attached items, query `.cases-attachments`.
    - In Discover's **[classic mode](../discover/switch-esql-mode.md#revert-to-classic-mode)** or **Lens**, select the **Case Analytics** {{data-source}}.
 
-3. Search, filter, or visualize the fields you need. For example, if your case template has an integer field named `effort`, you can explore its values.
+2. Search, filter, or visualize case fields. For example, if your case template has an integer field named `effort`, you can explore its values.
 
    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+, preview =9.5` In Discover's {{esql}} mode, [extract the value with `FIELD_EXTRACT`](analyze-case-fields.md#analyze-case-fields-field-extract).
    - If you're using the **Case Analytics** {{data-source}}, filter the field list by `_as_` to find typed fields such as `case.effort_as_integer`.

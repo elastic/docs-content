@@ -80,7 +80,7 @@ Configure your shipper or send a test request with the API. The examples use `lo
 
 ::::{tab-item} OpenTelemetry
 
-In your OpenTelemetry Collector configuration, add the transform processor to your logs pipeline. This example assumes you already configured a logs receiver and an {{es}} exporter.
+To send logs to a wired stream, first configure a logs receiver and an {{es}} exporter in your OpenTelemetry Collector. Then add the transform processor to your logs pipeline.
 
 ```yaml
 processors:
@@ -171,7 +171,7 @@ POST /logs.otel/_bulk
 1. Open **Discover** and set the time range to include the timestamps in your logs. If you sent the sample Bulk API request, include `2025-05-05T12:12:12Z` (UTC).
 2. Check for documents in your wired stream and its child streams.
 
-   - In **{{esql}} mode**, run the following query to check `logs.otel` and its child streams. If you used another [endpoint](#get-data-in-wired), replace `logs.otel` in both index patterns before you run the query.
+   - In **{{esql}} mode**, check the [endpoint](#get-data-in-wired) in the `FROM` command. If you sent logs to `logs.ecs` or `logs`, replace `logs.otel` in both index patterns. Then run the query.
 
      ```esql
      FROM logs.otel,logs.otel.*
