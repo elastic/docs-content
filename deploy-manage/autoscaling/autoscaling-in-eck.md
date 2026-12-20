@@ -431,19 +431,17 @@ The [Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application
 These resources expose the `scale` subresource which can be used by the Horizontal Pod Autoscaler controller to automatically adjust the number of replicas according to the CPU load or any other custom or external metric. This example shows how to create an `HorizontalPodAutoscaler` resource to adjust the replicas of a {{kib}} deployment according to the CPU load:
 
 ```yaml
-apiVersion: elasticsearch.k8s.elastic.co/v1
-kind: Elasticsearch
+apiVersion: kibana.k8s.elastic.co/v1
+kind: Kibana
 metadata:
-  name: elasticsearch-sample
+  name: kibana-sample
 spec:
   version: 8.16.1
-  nodeSets:
-    - name: default
-      count: 1
-      config:
-        node.store.allow_mmap: false
-
-apiVersion: autoscaling/v2beta2
+  count: 1
+  elasticsearchRef:
+    name: elasticsearch-sample
+---
+apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: kb
