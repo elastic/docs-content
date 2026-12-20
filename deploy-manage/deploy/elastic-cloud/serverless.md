@@ -68,7 +68,7 @@ Each {{serverless-short}} project is purpose-built for a specific use case. {{es
 | [{{es-serverless}}](/solutions/elasticsearch-solution-project.md) | You're building search-powered applications and want to define your own mappings, index settings, and queries | Search and analytics across structured data, logs, metrics, documents, and vectors, with UI tools such as Agent Builder and query rules |
 | [{{es}} {{vectordb}}](/solutions/vector-database.md) | You're building semantic search, RAG, or other AI-powered retrieval on embeddings | Built-in models and vector-optimized defaults, plus compressed vector storage and pricing that follows storage and reserved search capacity rather than query volume |
 | [{{obs-serverless}}](/solutions/observability.md) | You're monitoring the health and performance of your own applications and infrastructure | Logs, metrics, traces, and APM data with prebuilt dashboards, SLOs, and alerting |
-| [{{sec-serverless}}](/solutions/security.md) | You're detecting, investigating, and responding to security threats | SIEM with prebuilt and custom detection rules, dashboards, and investigation tools. Endpoint protection and cloud protection are optional add-ons |
+| [{{sec-serverless}}](/solutions/security.md) | You're detecting, investigating, and responding to security threats | SIEM with prebuilt and custom detection rules, dashboards, and investigation tools. Endpoint protection is included; cloud protection can be enabled at no additional cost. |
 
 ::::{tip}
 Not sure which to choose? Start with the {{es}} solution for general-purpose search and analytics if you don't need the additional features of {{product.observability}}, {{product.security}}, or the preconfigured defaults of {{es}} {{vectordb}}.
