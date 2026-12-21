@@ -560,13 +560,13 @@ While the UI for configuring the Knowledge Base is blocked, you can still enable
 
 After enabling the Knowledge Base, you can manage entries using the AI Assistant API:
 
-* List Knowledge Base entries using the [find knowledge base entry API]({{kib-apis}}/operation/operation-findknowledgebaseentries):
+* List Knowledge Base entries using the [find knowledge base entry API]({{kib-apis}}operation/operation-findknowledgebaseentries):
 
   ```console
   GET /api/security_ai_assistant/knowledge_base/entries/_find?page=1&per_page=100
   ```
 
-* Create a Knowledge Base index entry using the [create knowledge base entry API]({{kib-apis}}/operation/operation-createknowledgebaseentry):
+* Create a Knowledge Base index entry using the [create knowledge base entry API]({{kib-apis}}operation/operation-createknowledgebaseentry):
 
   ```console
   POST /api/security_ai_assistant/knowledge_base/entries
@@ -581,7 +581,7 @@ After enabling the Knowledge Base, you can manage entries using the AI Assistant
   }
   ```
 
-* Create a Knowledge Base document entry using the [create knowledge base entry API]({{kib-apis}}/operation/operation-createknowledgebaseentry):
+* Create a Knowledge Base document entry using the [create knowledge base entry API]({{kib-apis}}operation/operation-createknowledgebaseentry):
 
   ```console
   POST /api/security_ai_assistant/knowledge_base/entries

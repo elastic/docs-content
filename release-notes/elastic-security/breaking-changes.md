@@ -171,7 +171,7 @@ Replaced by watchlists equivalents:
 
 **Impact**<br> Any scripts or automations using these endpoints will fail.
 
-**Action**<br> Remove references to removed endpoints. For entity source management, update paths to use the watchlists-scoped equivalents. Refer to the [Entity Analytics API documentation]({{kib-apis}}/group/endpoint-security-entity-analytics-api).
+**Action**<br> Remove references to removed endpoints. For entity source management, update paths to use the watchlists-scoped equivalents. Refer to the [Entity Analytics API documentation]({{kib-apis}}group/endpoint-security-entity-analytics-api).
 ::::
 
 ::::{dropdown} Entity store management and CRUD APIs removed

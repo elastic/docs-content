@@ -199,7 +199,7 @@ You can set a [`timeout` value]({{es-apis}}operation/operation-search) to apply 
 
 If a particular search request should error out instead of returning partial results, consider setting the [`default_allow_partial_results` setting]({{es-apis}}operation/operation-search) to `false`.
 
-You can set a fallback cluster-wide default timeout for all search requests by configuring the `search.default_search_timeout` cluster setting. In this case, the request will be cancelled using the [task cancellation API]({{es-apis}}/operation/operation-tasks-cancel).
+You can set a fallback cluster-wide default timeout for all search requests by configuring the `search.default_search_timeout` cluster setting. In this case, the request will be cancelled using the [task cancellation API]({{es-apis}}operation/operation-tasks-cancel).
 
 :::{note}
 The `search.default_search_timeout` setting's resolution sensitivity is determined by the `thread_pool.estimated_time_interval` setting, which defaults to `200ms`. This means the minimum meaningful impact threshold for `search.default_search_timeout` would also be `200ms`. Elastic recommends against overriding this expert setting as it has far reaching impact.
