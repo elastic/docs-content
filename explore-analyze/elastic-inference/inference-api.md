@@ -55,7 +55,7 @@ The first {{infer}} request that uses the endpoint—such as the first document 
 
 Default ML-node {{infer}} endpoints have adaptive allocations enabled with a minimum of `0` allocations. When there is no {{infer}} activity that uses the endpoint, the number of allocations scales down to `0` automatically:
 
-- {applies_to}`stack: ga 9.1+` {applies_to}`serverless: ga` After 24 hours by default. Refer to [Cooldown periods](/deploy-manage/autoscaling/trained-model-autoscaling.md#cooldown-periods) for configuration details.
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` After 24 hours by default. Refer to [Cooldown periods](/deploy-manage/autoscaling/trained-model-autoscaling.md#cooldown-periods) for configuration details.
 - {applies_to}`stack: ga =9.0` After 15 minutes.
 
 For an end-to-end tutorial on using {{infer}} endpoints with `semantic_text` fields, refer to [Semantic search with `semantic_text`](/solutions/search/semantic-search/semantic-search-semantic-text.md).
