@@ -94,11 +94,11 @@ service:
     logs:
       receivers: [myreceiver] <2>
       processors: [transform/logs-streams]
-      exporters: [elasticsearch, otlp] <3>
+      exporters: [elasticsearch] <3>
 ```
 1. Use the [wired stream endpoint for your deployment](#get-data-in-wired). If you send logs to `logs.ecs` or `logs`, replace `logs.otel` with that name.
 2. Replace `myreceiver` with the name of your logs receiver.
-3. Use the ID of your exporter. With the {{es}} exporter, leave `logs_index` unset so it uses `elasticsearch.index`. The {{es}} OTLP endpoint reads the same attribute.
+3. Use the ID of your {{es}} exporter. Leave `logs_index` unset so the exporter routes logs by the `elasticsearch.index` attribute.
 ::::
 
 ::::{tab-item} Filebeat

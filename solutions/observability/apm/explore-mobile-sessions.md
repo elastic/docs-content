@@ -34,15 +34,13 @@ If your mobile app crashes, you can use [**Discover**](/explore-analyze/discover
 
 3. Find the spans and events for the copied session ID.
 
-   - In **{{esql}} mode**, replace `<copied session ID>` with your value and run the query to see the earliest records first.
+   - In **{{esql}} mode**, replace `<copied session ID>` with your value. If you use custom APM indices, also replace the patterns in `FROM` with the ones that contain your spans and events. Then run the query to see the earliest records first.
 
      ```esql
      FROM traces-apm*,logs-apm*,apm-*,traces-*.otel-*,logs-*.otel-*
      | WHERE session.id == "<copied session ID>"
      | SORT @timestamp
      ```
-
-     If you use custom APM indices, replace the patterns in `FROM` with the ones that contain your spans and events.
 
    - To filter with a data view, [switch to **classic mode**](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode) if needed.
 
