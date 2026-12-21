@@ -17,6 +17,7 @@
     * The label of the control. This is the label displayed in **Discover** or in the dashboard.
     * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Whether the control allows a single selection or multiple selections. Multiple selections require using the [`MV_CONTAINS`](#esql-multi-values-controls) function in your query.
       * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` To match any selected value instead of all of them, use `MV_INTERSECTS` instead of `MV_CONTAINS`.
+    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` Whether to turn on **Make selection optional**, which lets viewers clear the control to show all values. This works only when the query uses the variable in supported `WHERE` conditions, as explained in [Make selection optional](#esql-any-controls).
 
 3. Save the control.
 
