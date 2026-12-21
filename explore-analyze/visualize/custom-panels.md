@@ -282,7 +282,7 @@ serverless: preview
 stack: preview 9.7+
 ```
 
-A panel can narrow the whole dashboard. For example, a ranked list of countries can let viewers select a country to filter the dashboard by it. When a viewer selects a button, {{kib}} adds a filter pill to the dashboard. The panel with the button, and any other panel that the filter applies to, then shows only the matching data. In the following example, the list shrinks to the selected country until the viewer removes the pill. The viewer can change or remove the pill like any other.
+A panel can narrow the whole dashboard. For example, a ranked list of countries can let viewers select a country to filter the dashboard by it. When a viewer selects a button, {{kib}} adds a filter pill to the dashboard. The panel with the button, and any other panel that the filter applies to, then shows only the matching data. The viewer can change or remove the pill like any other. In the following example, the list shrinks to the selected country until the viewer does so.
 
 To make a button filter the dashboard, write it as a `<button>` element with the following attributes:
 
