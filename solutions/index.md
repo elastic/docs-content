@@ -36,5 +36,7 @@ Not sure which to choose? Start with the {{es}} solution for general-purpose sea
 
 ## About solutions and project types
 
+A solution is a package of Elastic capabilities optimized for a use case. Solutions run on the [Elastic platform](/get-started/index.md), which includes {{es}} and {{kib}}. You can also work with these components directly.
+
 - On {{serverless-full}}, select a solution as your project type when creating a project.
 - On {{ech}}, ECE, ECK, and self-managed clusters, select a default solution view when creating a deployment, or configure per [space](/deploy-manage/manage-spaces.md).

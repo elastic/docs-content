@@ -68,18 +68,17 @@ For more details, refer to [Add an integration to an {{agent}} policy](/referenc
 ::::{step} Configure metrics collection with the NGINX OpenTelemetry input package
 
 1. In {{kib}}, find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
-2. Select **Display beta integrations** (the NGINX OpenTelemetry packages are in technical preview).
-3. Search for and select **NGINX OpenTelemetry Input Package**.
-4. If the integration's **Overview** page opens, select **Add NGINX OpenTelemetry Input Package**.
-5. Configure the integration. **NGINX OpenTelemetry Input** is enabled by default.
+2. Search for and select **NGINX OpenTelemetry Input Package**.
+3. If the integration's **Overview** page opens, select **Add NGINX OpenTelemetry Input Package**.
+4. Configure the integration. **NGINX OpenTelemetry Input** is enabled by default.
 
    1. Select **Change defaults**, then expand **Advanced options**.
    2. Set the data stream type to **Metrics**.
    3. Set **endpoint** to your NGINX `stub_status` URL (for example, `http://localhost:80/status`).
 
-6. In the **Where to add this integration?** section, select **Existing hosts**.
-7. Select the agent policy you used for the NGINX log collection (for example, `nginx-telemetry`).
-8. Select **Save and continue**.
+5. In the **Where to add this integration?** section, select **Existing hosts**.
+6. Select the agent policy you used for the NGINX log collection (for example, `nginx-telemetry`).
+7. Select **Save and continue**.
 
 :::{note}
 The NGINX OpenTelemetry Assets content package is installed automatically when data is ingested through the NGINX OpenTelemetry Input Package. You can find it in the **Installed integrations** list and use it to visualize OTel-based metrics.

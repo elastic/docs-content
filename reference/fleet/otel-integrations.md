@@ -18,10 +18,6 @@ To display the available OpenTelemetry integration packages:
 1. In {{kib}}, find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Select the **OpenTelemetry** category.
 
-:::{note}
-Some OpenTelemetry integrations are in technical preview and only appear in the list when you enable the setting to show beta integrations.
-:::
-
 There are two types of OpenTelemetry integration packages:
 
 - Input packages which include an OTel Collector configuration.

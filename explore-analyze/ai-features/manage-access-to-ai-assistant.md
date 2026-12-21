@@ -35,7 +35,7 @@ Go to the **GenAI Settings** page by using the navigation menu or the [global se
 
 The **GenAI Settings** page has the following settings:
 
-- **Chat Experience**: Select whether to use AI Assistant or AI Agent. AI Assistant is deprecated. Use AI Agent. To switch from AI Assistant, refer to [](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#switch-between-chat-experiences).
+- **Chat Experience**: Select whether to use AI Assistant or AI Agent. AI Assistant is deprecated. Use AI Agent. To switch from AI Assistant, refer to [](/explore-analyze/ai-features/ai-chat-experiences/ai-agent-or-ai-assistant.md#switch-between-chat-experiences). {{es}} and {{es}} {{vectordb}} projects don't show this setting. AI Agent is their only chat experience.
 - **Token usage tracking**: Turn on tracking of token usage by AI features.
 - **Stream inference endpoint responses**: If your LLM provider doesn't support streaming, turn this off so {{kib}} waits for the full response. For details, refer to [Turn off streaming for {{infer}} endpoint responses](#turn-off-inference-streaming).
 - **Agent Builder Traces**: Turn collection of Agent Builder conversation traces on or off, install a prebuilt dashboard, and set which content traces capture. For details, refer to [Collect Agent Builder traces](/explore-analyze/ai-features/agent-builder/collect-traces.md).
@@ -124,7 +124,7 @@ To turn off streaming for the current space:
 2. Turn off **Stream inference endpoint responses**.
 3. Select **Save changes**.
 
-The setting applies to {{infer}} endpoints, including the AI connector, which sends its requests through one. It doesn't affect the OpenAI, Amazon Bedrock, or Google Gemini connectors. If an {{infer}} endpoint's service doesn't support non-streaming chat completion, {{kib}} keeps streaming from that endpoint even when the setting is off.
+The setting applies to {{infer}} endpoints, including the AI connector, which sends its requests through one. It doesn't affect the OpenAI, Amazon Bedrock, or Google Gemini connectors. If an {{infer}} endpoint's service doesn't support [non-streaming chat completion](/explore-analyze/elastic-inference/inference-api.md#chat-completion-non-streaming), {{kib}} keeps streaming from that endpoint even when the setting is off.
 
 ### Give {{agent-builder}} access to Elastic documentation [give-agent-builder-access-to-elastic-documentation]
 ```{applies_to}

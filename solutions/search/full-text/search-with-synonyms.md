@@ -277,6 +277,8 @@ GET /my-index/_search
 
 The response includes the document, even though its `title` doesn't contain the word `laptop`: `synonyms_analyzer` expanded the query term to `notebook` at search time.
 
+If the query doesn't return the expected document, refer to [Fix synonyms not applying](/troubleshoot/elasticsearch/troubleshooting-search-relevance.md#troubleshooting-relevance-synonyms).
+
 ## Next steps
 
 * [Create or update synonym set API examples](/solutions/search/full-text/create-update-synonyms-api-example.md): Practical examples of managing synonym sets through the API.

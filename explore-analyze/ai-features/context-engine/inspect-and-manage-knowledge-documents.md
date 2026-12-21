@@ -1,9 +1,9 @@
 ---
 navigation_title: "Manage knowledge documents"
-description: Find and inspect knowledge documents, then create, update, or delete them through supported Context Engine workflow steps.
+description: Find and inspect knowledge documents, edit, delete, or restore them in Kibana, and manage them through Context Engine workflow steps.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
@@ -19,6 +19,8 @@ products:
 
 Inspect [knowledge documents](concepts.md#knowledge-documents) in an [AI index](concepts.md#ai-indices) from {{kib}}, and change them through [workflows](/explore-analyze/workflows.md). To correct generated context, update and rerun the owning [automation](create-and-manage-automations.md). When a workflow needs to create, update, or delete individual knowledge documents, use the dedicated {{context-engine}} workflow steps.
 
+You can also [edit, delete, and restore individual knowledge documents](#change-knowledge-document-in-kibana) from their detail view in {{kib}}.
+
 ## Before you begin
 
 Requirements depend on what you want to do:
@@ -27,13 +29,16 @@ Requirements depend on what you want to do:
     - An AI index that contains at least one knowledge document.
     - The **Read** privilege for the **Context Engine** feature.
     - The `read` and `view_index_metadata` index privileges on the backing index (`ai-index-*`).
-- To create, update, or delete knowledge documents:
+- To edit, delete, or restore knowledge documents in {{kib}}:
+    - The **All** privilege for the **Context Engine** feature.
+    - {{es}} write access to the backing index.
+- To create, update, or delete knowledge documents with workflows:
     - A custom AI index.
     - The **All** privilege for the **Context Engine** feature.
     - Permission to edit and run workflows.
     - {{es}} write access to the backing index. If an operation creates the backing index, you also need permission to create it.
 
-You can inspect knowledge documents in a [managed AI index](concepts.md#managed-ai-indices), but you cannot manage them directly. The Elastic feature that provides the AI index controls their lifecycle.
+You can also edit, delete, and restore knowledge documents in a [managed AI index](concepts.md#managed-ai-indices), such as the one {{agent-builder}} provides.
 
 ## Inspect a knowledge document in {{kib}}
 
@@ -49,7 +54,7 @@ The knowledge document detail view shows the generated content and the metadata 
 
 Confirm that the title, type, status, and timestamps identify the knowledge document you expected. The knowledge document workflow steps automatically record provenance, including the workflow ID and run ID. Inspect these fields on the **Document** tab when you need to trace a knowledge document to the workflow run that wrote it; you do not need to populate them yourself.
 
-The detail view is read-only. To assess whether the content is accurate and useful to an agent, refer to [Evaluate and improve knowledge documents](evaluate-and-improve-knowledge-documents.md).
+To assess whether the content is accurate and useful to an agent, refer to [Evaluate and improve knowledge documents](evaluate-and-improve-knowledge-documents.md).
 
 <!-- Verify labels and add a screenshot after elastic/kibana#297691 and the planned follow-up knowledge document visualization changes land.
 
@@ -62,15 +67,50 @@ The following image shows the knowledge documents table and its type filter:
 :::
 -->
 
+## Edit, delete, or restore a knowledge document in {{kib}} [change-knowledge-document-in-kibana]
+
+With the **All** privilege for the **Context Engine** feature, you can change an individual knowledge document from its detail view. Users with the **Read** privilege don't see these actions.
+
+These actions change only the stored knowledge document. They don't change the automation that generated it. If a later automation run would write the same knowledge document again, update that automation as well.
+
+### Edit a knowledge document's content
+
+1. Open the knowledge document.
+2. Select **Edit**.
+3. Change the Markdown content in the editor.
+4. Select **Save**.
+
+You can edit only the content. The title, type, and other fields stay unchanged. To discard your changes, select **Cancel**. If you leave the page while editing, {{kib}} asks whether to discard your unsaved changes.
+
+### Delete a knowledge document [delete-knowledge-document-in-kibana]
+
+1. Open the knowledge document. If you are editing its content, save or cancel your changes first.
+2. Select **Delete**.
+
+Deleting a knowledge document changes its lifecycle status to deleted and keeps the stored document. Agents no longer retrieve it, and the **Knowledge documents** tab shows it only when you filter by the **Deleted** status. You can't edit a deleted knowledge document until you restore it.
+
+For a data-stream-backed AI index, each edit, delete, or restore appends a revision instead of changing the existing document. Discover can therefore show earlier revisions of the knowledge document.
+
+### Restore a deleted knowledge document [restore-knowledge-document-in-kibana]
+
+1. On the AI index's **Knowledge documents** tab, set the status filter to **Deleted**.
+2. Select the knowledge document.
+3. Select **Restore**.
+
+Restoring a knowledge document changes its lifecycle status back to active without changing its content. Agents can retrieve it again.
+
 ## Inspect raw knowledge documents
 
 Use [Discover](/explore-analyze/discover.md) when you need to compare several raw knowledge documents or inspect their stored fields.
 
 1. On the AI index's **Knowledge documents** tab, select **View raw docs in Discover**.
+
+    Discover reads the backing index directly, so it also shows knowledge documents that the query operation hides, such as deleted knowledge documents, knowledge documents that failed verification, and knowledge documents from other spaces. For details, refer to [How retrieval works](use-an-ai-index.md#how-retrieval-works).
+
 2. In Discover, filter the documents to the knowledge document or set of knowledge documents you want to inspect.
 3. Review their content, timestamps, lifecycle status, references, and provenance.
 
-Use Discover for inspection. To retrieve knowledge documents programmatically, use the list, describe, and query APIs described in [Query with APIs](retrieve-context-from-ai-index.md#query-with-apis). Manage knowledge documents through their owning automation or the supported workflow steps instead of editing the backing index directly.
+Use Discover for inspection. To retrieve knowledge documents programmatically, use the list, describe, and query APIs described in [Query with APIs](retrieve-context-from-ai-index.md#query-with-apis). To change knowledge documents, [edit, delete, or restore them in {{kib}}](#change-knowledge-document-in-kibana) or use the supported workflow steps instead of editing the backing index directly.
 
 ## Choose how to change a knowledge document
 
@@ -79,10 +119,11 @@ How you change a knowledge document depends on how it was created and whether th
 | Situation | Recommended action |
 |---|---|
 | Generated content is incomplete or incorrect | Edit the source or owning automation, then run the automation again. |
+| One knowledge document needs a correction that no later automation run replaces | [Edit its content in {{kib}}](#change-knowledge-document-in-kibana). |
+| A deleted knowledge document must be retrieved again | [Restore it in {{kib}}](#restore-knowledge-document-in-kibana). |
 | A workflow maintains a long-lived knowledge document across runs | Use `context-engine.updateKi` with a stable knowledge document ID. |
 | A workflow must write a new knowledge document | Use `context-engine.createKi`. |
 | A knowledge document must no longer be retrieved | Use `context-engine.deleteKi`, then update its automation if another run would recreate it. |
-| The knowledge document belongs to a managed AI index | Do not change it directly. The Elastic feature that provides the AI index manages its knowledge documents. |
 
 Changing the automation is the preferred way to correct generated content because later runs reproduce the improvement. A direct update is appropriate when updating the knowledge document is part of the workflow's intended design.
 
@@ -133,9 +174,9 @@ When one workflow writes knowledge documents for multiple accounts or connection
 
 For an index-backed AI index, another create operation with the same `ki_id` replaces the document. For a data-stream-backed AI index, it appends a revision.
 
-When verification passes, the step writes the knowledge document and returns its `id` and the `verification` results. If any verifier fails, the step returns `verification.passed: false` without an `id` and does not write the knowledge document. Inspect `verification.results` for the outcome of each verifier. A completed step does not by itself mean that a knowledge document was written.
+When verification passes, the step writes the knowledge document and returns its `id` and the `verification` results. If any verifier fails, the step returns `verification.passed: false` and writes the knowledge document with the lifecycle status `verification_failed`. The query operation leaves out knowledge documents with this status. Inspect `verification.results` for the outcome of each verifier. A completed step does not by itself mean that a knowledge document passed verification.
 
-For knowledge documents that contain ES|QL, you can also add the built-in `esql-valid-syntax` and `esql-valid-runtime` verifiers. Parsing and running a query does not establish that it answers the intended question.
+For knowledge documents that contain ES|QL, you can also add the built-in `esql-valid-syntax` and `esql-valid-runtime` verifiers, which check the queries in `attributes.esql`. Parsing and running a query does not establish that it answers the intended question.
 
 ### Add a custom verifier [add-custom-ki-verifier]
 
@@ -222,7 +263,7 @@ Use `context-engine.deleteKi` to prevent a knowledge document from appearing in 
     ki_id: "account-123-support-connection-456-cases"
 ```
 
-For an index-backed AI index, the step removes the document. For a data-stream-backed AI index, it marks the knowledge document as deleted and preserves its revisions. A deleted knowledge document can therefore remain visible in the inspection UI with the **Deleted** status.
+The step marks the knowledge document as deleted and keeps the stored document. For a data-stream-backed AI index, it appends a revision with the deleted status and preserves the earlier revisions. A deleted knowledge document remains visible in {{kib}} with the **Deleted** status. To restore it, refer to [Restore a deleted knowledge document](#restore-knowledge-document-in-kibana).
 
 Deleting a knowledge document does not change the workflow that generated it. If a later run would recreate the knowledge document, update or stop that automation as well.
 
@@ -240,4 +281,4 @@ After the workflow runs, confirm the intended outcome:
 4. Confirm that its ID, content, update time, status, and provenance match the workflow run.
 5. If the knowledge document includes identifying attributes, confirm that they match the intended account, connection, and source object.
 
-If the workflow completed but the expected knowledge document was not written, inspect any configured verifier results. Verification failure prevents `context-engine.createKi` from writing the knowledge document.
+If the workflow completed but queries don't return the expected knowledge document, inspect any configured verifier results. When verification fails, `context-engine.createKi` writes the knowledge document with the lifecycle status `verification_failed`, which the query operation leaves out.

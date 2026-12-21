@@ -7,14 +7,14 @@ products:
   - id: cloud-enterprise
   - id: cloud-kubernetes
   - id: elastic-stack
-description: Use Elastic Inference Service (EIS) to run inference for search, embeddings, and chat without deploying models in your environment.
+description: Use Elastic Inference Service (EIS) to run search, embedding, chat, document extraction, and decision models without managing infrastructure.
 ---
 
 # Elastic {{infer-cap}} Service [elastic-inference-service-eis]
 
 Elastic {{infer-cap}} Service (EIS) enables you to leverage AI-powered search as a service without deploying a model in your environment.
 With EIS, you don't need to manage the infrastructure and resources required for {{ml}} {{infer}} by adding, configuring, and scaling {{ml}} nodes.
-Instead, you can use {{ml}} models for ingest, search, and chat independently of your {{es}} infrastructure.
+Instead, you can use {{ml}} models for ingest, search, chat, document extraction, and structured decisions independently of your {{es}} infrastructure.
 
 {applies_to}`stack: ga 9.3` You can use EIS with your [{{ece}}](/deploy-manage/deploy/cloud-enterprise.md), [{{eck}}](/deploy-manage/deploy/cloud-on-k8s.md), or [self-managed](/deploy-manage/deploy/self-managed.md) cluster through Cloud Connect. For details, refer to [](connect-self-managed-cluster-to-eis.md).
 
@@ -27,6 +27,10 @@ Instead, you can use {{ml}} models for ingest, search, and chat independently of
 * You can use [ELSER](/explore-analyze/machine-learning/nlp/ml-nlp-elser.md) to perform semantic search as a service (ELSER on EIS). {applies_to}`stack: preview =9.1, ga 9.2+` {applies_to}`serverless: ga`
 
 * You can use the [`jina-embeddings-v3`](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md#jina-text-embeddings) multilingual dense vector embedding model to perform semantic search through the Elastic {{infer-cap}} Service. {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview`
+
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` You can use [`jina-reader`](#document-extraction-on-eis) to extract Markdown from PDFs, images, and web pages for indexing and retrieval-augmented generation (RAG).
+
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` You can use [`jina-decision-v1`](#decision-on-eis) to answer structured yes/no, choice, and score questions about text with probabilities.
 
 ## Manage your models [manage-models]
 
@@ -96,7 +100,7 @@ The list now includes the groups you set to **Show**. In card view, {{kib}} show
 
 ## Add endpoints [add-endpoint]
 
-Your deployment includes default {{infer}} endpoints which are preconfigured and ready to use.
+Your deployment includes [default {{infer}} endpoints](/explore-analyze/elastic-inference/inference-api.md#default-endpoints-eis) that are preconfigured and ready to use.
 In most cases, you should use these default endpoints.
 However, you can choose to create custom EIS endpoints if you need to instantiate a specific model version or configuration that is not covered by the defaults.
 
@@ -184,8 +188,8 @@ For examples of ingesting different media types and generating embeddings for te
 ### `jina-embeddings-v5-text-small` on EIS [jina-embeddings-v5-on-eis]
 
 ```{applies_to}
-stack: preview 9.4
-serverless: preview
+stack: ga 9.4+
+serverless: ga
 ```
 
 You can use the `jina-embeddings-v5-text-small` model through Elastic {{infer-cap}} Service. Running the model on EIS means that you use the model on GPUs, without the need of managing infrastructure and model resources.
@@ -419,6 +423,139 @@ Your application sends each document to the extraction endpoint and then indexes
     }
     ```
 
+### Decisions with Jina Decision v1 on EIS [decision-on-eis]
+
+```{applies_to}
+stack: preview 9.6
+serverless: preview
+```
+
+The `decision` task type answers questions about text. Instead of generating free-form text, the model returns structured answers with probabilities. Use it to classify, route, or score content, such as support tickets, documents, or search results, without parsing a chat response. On EIS, the `jina-decision-v1` model runs the `decision` task type. For more information about the model, refer to the [`jina-decision-v1` model card](https://jina.ai/models/jina-decision-v1/).
+
+#### Question types [decision-question-types]
+
+A decision request contains one or more named questions. Each question has a `type` and `instructions` that describe what to decide:
+
+`predicate`
+:   A yes-or-no question. Returns the probability that the answer is yes.
+
+`choice`
+:   A question with a fixed set of options. Define at least two options in `choices`. Each key is an option name, and its value is an optional description (set the value to `null` to omit it). Returns the most likely option, the probability of each option, and a confidence value.
+
+`score`
+:   A question about a position on an ordered scale. Define at least two labels in `levels`, ordered from lowest to highest (`0`-based). Returns a weighted score across those positions, the probability of each level, and a confidence value.
+
+#### Ask questions about text [decision-run]
+
+Use the preconfigured `.jina-decision-v1_decision` endpoint to send requests without creating your own. Send the text in `input` and the questions in `task_settings.questions`.
+
+The following example asks three questions about a customer message:
+
+```console
+POST _inference/decision/.jina-decision-v1_decision
+{
+  "input": "I was charged twice for my order and nobody has replied to my emails.",
+  "task_settings": {
+    "questions": {
+      "is_complaint": {
+        "type": "predicate",
+        "instructions": "Is the customer complaining?"
+      },
+      "team": {
+        "type": "choice",
+        "instructions": "Which team should handle this message?",
+        "choices": {
+          "billing": "Payments, refunds, and invoices",
+          "shipping": "Delivery and tracking",
+          "other": null
+        }
+      },
+      "anger": {
+        "type": "score",
+        "instructions": "How angry is the customer?",
+        "levels": ["calm", "annoyed", "furious"]
+      }
+    }
+  }
+}
+```
+
+The response contains one answer for each question, under `decision.answers`. The following response is an example. Actual probabilities vary:
+
+```console-result
+{
+  "decision": {
+    "answers": {
+      "is_complaint": {
+        "type": "predicate",
+        "probability": 0.98
+      },
+      "team": {
+        "type": "choice",
+        "choice": "billing",
+        "probabilities": [
+          { "value": "billing", "probability": 0.93 },
+          { "value": "shipping", "probability": 0.03 },
+          { "value": "other", "probability": 0.04 }
+        ],
+        "confidence": 0.93
+      },
+      "anger": {
+        "type": "score",
+        "score": 1.4,
+        "probabilities": [
+          { "value": 0, "label": "calm", "probability": 0.05 },
+          { "value": 1, "label": "annoyed", "probability": 0.5 },
+          { "value": 2, "label": "furious", "probability": 0.45 }
+        ],
+        "confidence": 0.5
+      }
+    }
+  }
+}
+```
+
+Keep these points in mind when you write requests:
+
+* `input` is text. The `jina-decision-v1` model doesn't accept images.
+* Use any name for each question. Those names become the keys in `decision.answers`.
+
+#### Store questions on an endpoint [decision-create-endpoint]
+
+If you ask the same questions repeatedly, create an endpoint that stores them. Then send only the input in each request.
+
+```console
+PUT _inference/decision/my-ticket-triage
+{
+  "service": "elastic",
+  "service_settings": {
+    "model_id": "jina-decision-v1" <1>
+  },
+  "task_settings": {
+    "questions": { <2>
+      "is_complaint": {
+        "type": "predicate",
+        "instructions": "Is the customer complaining?"
+      }
+    }
+  }
+}
+```
+
+1. The `jina-decision-v1` model.
+2. The questions to answer by default, using the same format as a request.
+
+Send the input to the new endpoint:
+
+```console
+POST _inference/decision/my-ticket-triage
+{
+  "input": "I was charged twice for my order and nobody has replied to my emails."
+}
+```
+
+Questions in a request replace any questions stored on the endpoint. They aren't merged. If neither the request nor the endpoint has questions, the request fails with a `400` error.
+
 ### ELSER through Elastic {{infer-cap}} Service (ELSER on EIS) [elser-on-eis]
 
 ```{applies_to}
@@ -434,7 +571,7 @@ You can now use `semantic_text` with the new ELSER endpoint on EIS. To learn how
 
 ##### Get started with semantic search with ELSER on EIS
 
-[Semantic Search with `semantic_text`](/solutions/search/semantic-search/semantic-search-semantic-text.md) has a detailed tutorial on using the `semantic_text` field and using the ELSER endpoint on EIS instead of the default endpoint. This is a great way to get started and try the new endpoint.
+[Semantic search with `semantic_text`](/solutions/search/semantic-search/semantic-search-semantic-text.md) has a step-by-step tutorial on creating a `semantic_text` index, ingesting documents, and choosing an {{infer}} endpoint such as `.elser-2-elastic`.
 
 :::{note}
 If you ran a kNN search and it failed or returned no results, [check whether your vectors are searchable and compatible with kNN search](/solutions/search/vector/knn/troubleshoot-knn-search.md).

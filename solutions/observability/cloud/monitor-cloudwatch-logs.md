@@ -128,6 +128,7 @@ Take note of the log group name for this Lambda function, as you will need it in
 
     * **Content encoding**: To reduce the data transfer costs, use GZIP encoding.
     * **Retry duration**: Determines how long Firehose continues retrying the request in the event of an error. A duration between 60 and 300 seconds should be suitable for most use cases.
+    * **Parameters**: To store the logs in the data stream that [Step 5](#firehose-cloudwatch-step-five) queries, add a parameter with the key `es_datastream_name` and the value `logs-aws.generic-default`. Without it, the logs go to `logs-awsfirehose-default`.
 
 5. It is recommended to configure S3 backup for failed records from the **Backup settings** panel. These backups can be used to restore data losses caused by unforeseen service outages.
 
@@ -231,7 +232,7 @@ The Firehose delivery stream reports:
 
 With the logs streaming to the Elastic stack, you can now visualize them in {{kib}}.
 
-In {{kib}}, open **Discover**. In {{esql}} mode, enter `FROM logs-aws.generic-default`. In classic mode, select the data view that matches the Firehose stream name. Here is a sample of logs from the Lambda function you forwarded to the `logs-aws.generic-default` data stream:
+In {{kib}}, open **Discover**. In {{esql}} mode, enter `FROM logs-aws.generic-default`. In classic mode, select or create a [data view](/explore-analyze/find-and-organize/data-views.md) that includes `logs-aws.generic-default`. Here is a sample of logs from the Lambda function you forwarded to the `logs-aws.generic-default` data stream:
 
 :::{image} /solutions/images/observability-firehose-cloudwatch-verify-discover.png
 :alt: Sample logs in Discover

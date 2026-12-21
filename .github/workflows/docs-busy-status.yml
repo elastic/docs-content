@@ -1,0 +1,61 @@
+name: Docs busy status
+
+# Dry-run only for now: reads who is Busy on the docs teams and writes it to the
+# job summary. It never posts to Slack. Requires the token policy
+# token-policy-docs-content-busy-status in elastic/catalog-info, which binds a
+# members:read token to this file on main.
+
+on:
+  schedule:
+    - cron: '0 7 * * 1-5'
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  # Teams to report on, as a comma-separated list of slugs under the elastic org.
+  BUSY_STATUS_TEAMS: ski-docs,core-docs
+  # Unset means dry-run.
+  BUSY_STATUS_MODE: ${{ vars.BUSY_STATUS_MODE || 'dry-run' }}
+
+jobs:
+  busy-status:
+    name: Read Busy status
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Fetch ephemeral GitHub token
+        id: token
+        uses: elastic/ci-gh-actions/fetch-github-token@v1
+        with:
+          vault-instance: ci-prod
+
+      - name: Read Busy status
+        uses: actions/github-script@v9.0.0
+        with:
+          github-token: ${{ steps.token.outputs.token }}
+          script: |
+            const busy = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/docs_busy_status.cjs`);
+            const teams = busy.parseTeams(process.env.BUSY_STATUS_TEAMS);
+            const result = await busy.fetchBusy({ github, teams });
+            const mode = process.env.BUSY_STATUS_MODE;
+
+            // Counts only. This repo is public, so no logins or names are printed.
+            const run = busy.renderRun(result, mode);
+            core.info(run.counts);
+            core.notice(run.notice);
+            await core.summary
+              .addHeading(run.heading, 2)
+              .addRaw(run.counts, true)
+              .write();
+            if (run.warning) core.warning(run.warning);
+            if (mode === 'enforce') {
+              core.notice('BUSY_STATUS_MODE is enforce, but posting to Slack is not implemented yet. Nothing was posted.');
+            }
