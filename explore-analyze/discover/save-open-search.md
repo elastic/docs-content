@@ -135,7 +135,7 @@ You can [open the session](#open-discover-session) and replace the missing {{dat
 :::
 
 :::{applies-item} { stack: ga 9.0-9.6 }
-**Discover** can redirect you to **{{stack-manage-app}}** instead of opening the session. To reopen the session, recreate the missing {{data-source}} with its original ID:
+**Discover** redirects you to **{{stack-manage-app}}** instead of opening the session. To reopen the session, recreate the missing {{data-source}} with its original ID:
 
 1. Copy the {{data-source}} ID from the **Saved object is missing** warning.
 2. When you [create a {{data-source}}](../find-and-organize/data-views/create-data-view.md#create-data-view-steps), use the original index pattern.
