@@ -8,7 +8,7 @@ navigation_title: Manage projects with API
 
 # Manage serverless projects using the API [serverless-api]
 
-On this page, you can find examples of how to create and manage serverless projects using the [{{serverless-full}} API]({{cloud-serverless-apis}}), covering common operations such as:
+On this page, you can find examples of how to create and manage serverless projects using the [{{serverless-full}} API](https://www.elastic.co/docs/api/cloud-serverless), covering common operations such as:
 
 - [Creating a project](#general-manage-project-with-api-create-a-serverless-elasticsearch-project)
 - [Retrieving project details](#general-manage-project-with-api-get-project)
@@ -30,7 +30,7 @@ To try the examples in this section, start by [setting up an API key](#general-m
 
 ## API resources
 
-To learn about API principles, authentication, and how to use the OpenAPI specification, refer to the [{{serverless-full}} API]({{cloud-serverless-apis}}) documentation.
+To learn about API principles, authentication, and how to use the OpenAPI specification, refer to the [{{serverless-full}} API](https://www.elastic.co/docs/api/cloud-serverless) documentation.
 
 The available APIs are grouped by project type:
 

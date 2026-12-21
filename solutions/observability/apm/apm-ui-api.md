@@ -13,5 +13,5 @@ products:
 
 Some Applications UI features are provided via the Kibana API. Read more in:
 
-* [Kibana APIs]({{kib-apis}})
-* [Kibana Serverless APIs]({{kib-serverless-apis}})
+* [Kibana APIs](https://www.elastic.co/docs/api/kibana)
+* [Kibana Serverless APIs](https://www.elastic.co/docs/api/kibana-serverless)

@@ -12,7 +12,7 @@ type: how-to
 You can use an official {{es}} client library to connect your application to {{es}} from code. This page shows how to install and initialize the client for each supported language.
 
 :::{note}
-To get started without installing a client, work with {{es}} data in the {{kib}} [{{dev-tools-app}} Console](/explore-analyze/query-filter/tools/console.md), or send requests with `curl`. For `curl` examples, refer to the [{{es}} API documentation]({{es-apis}}).
+To get started without installing a client, work with {{es}} data in the {{kib}} [{{dev-tools-app}} Console](/explore-analyze/query-filter/tools/console.md), or send requests with `curl`. For `curl` examples, refer to the [{{es}} API documentation](https://www.elastic.co/docs/api/elasticsearch).
 :::
 
 ## Before you begin

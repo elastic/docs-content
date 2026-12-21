@@ -14,10 +14,10 @@ products:
 
 {{ecloud}} API keys allow you to programmatically access the following resources:
 
-* [{{ecloud}}]({{cloud-apis}}) APIs
-* [{{ecloud}} {{serverless-short}}]({{cloud-serverless-apis}}) APIs
-* [{{ecloud}} Billing]({{cloud-billing-apis}}) APIs
-* {applies_to}`serverless: ga` Optionally, [{{es}} {{serverless-full}}]({{es-serverless-apis}}) and [{{kib}} {{serverless-full}}]({{kib-serverless-apis}})  APIs
+* [{{ecloud}}](https://www.elastic.co/docs/api/cloud) APIs
+* [{{ecloud}} {{serverless-short}}](https://www.elastic.co/docs/api/cloud-serverless) APIs
+* [{{ecloud}} Billing](https://www.elastic.co/docs/api/cloud-billing) APIs
+* {applies_to}`serverless: ga` Optionally, [{{es}} {{serverless-full}}](https://www.elastic.co/docs/api/elasticsearch-serverless) and [{{kib}} {{serverless-full}}](https://www.elastic.co/docs/api/kibana-serverless)  APIs
 
 :::{admonition} {{es}} and {{kib}} API access
 
@@ -134,9 +134,9 @@ When you grant **Organization owner** access, or **Cloud resource** access for o
 
 | Access | Grant |
 | --- | --- |
-| **Cloud API** (default) | Grants access to only [{{ecloud}}]({{cloud-apis}}) and [{{ecloud}} {{serverless-short}}]({{cloud-serverless-apis}}) APIs. No direct access to project {{es}} or {{kib}} API endpoints. |
-| **Cloud, {{es}}, and {{kib}} API** | Grants the following access:<br><br>• [{{ecloud}}]({{cloud-apis}}) and [{{ecloud}} {{serverless-short}}]({{cloud-serverless-apis}}) APIs<br><br>• [{{es}} {{serverless-short}}]({{es-serverless-apis}}), and [{{kib}} {{serverless-short}}]({{kib-serverless-apis}}) API endpoints for the relevant projects |
-| **{{es}} and {{kib}} API** | Grants access to [{{es}} {{serverless-short}}]({{es-serverless-apis}}) and [{{kib}} {{serverless-short}}]({{kib-serverless-apis}}) API endpoints for the relevant projects, with limited access to [{{ecloud}}]({{cloud-apis}}) APIs |
+| **Cloud API** (default) | Grants access to only [{{ecloud}}](https://www.elastic.co/docs/api/cloud) and [{{ecloud}} {{serverless-short}}](https://www.elastic.co/docs/api/cloud-serverless) APIs. No direct access to project {{es}} or {{kib}} API endpoints. |
+| **Cloud, {{es}}, and {{kib}} API** | Grants the following access:<br><br>• [{{ecloud}}](https://www.elastic.co/docs/api/cloud) and [{{ecloud}} {{serverless-short}}](https://www.elastic.co/docs/api/cloud-serverless) APIs<br><br>• [{{es}} {{serverless-short}}](https://www.elastic.co/docs/api/elasticsearch-serverless), and [{{kib}} {{serverless-short}}](https://www.elastic.co/docs/api/kibana-serverless) API endpoints for the relevant projects |
+| **{{es}} and {{kib}} API** | Grants access to [{{es}} {{serverless-short}}](https://www.elastic.co/docs/api/elasticsearch-serverless) and [{{kib}} {{serverless-short}}](https://www.elastic.co/docs/api/kibana-serverless) API endpoints for the relevant projects, with limited access to [{{ecloud}}](https://www.elastic.co/docs/api/cloud) APIs |
 
 % do we need an explicit list of the access to ecloud APIs?
 

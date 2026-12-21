@@ -223,7 +223,7 @@ To remove a custom tag from a project, reopen the tag management drawer by click
 
 #### Custom tags using the {{serverless-full}} API
 
-You can also manage your custom tags through the [{{serverless-full}} API]({{cloud-serverless-apis}}).
+You can also manage your custom tags through the [{{serverless-full}} API](https://www.elastic.co/docs/api/cloud-serverless).
 
 ##### Add custom tags
 

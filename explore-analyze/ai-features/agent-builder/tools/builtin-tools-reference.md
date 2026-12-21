@@ -658,7 +658,7 @@ When API discovery is off, an agent can call only operations whose identifier it
 Identifier formats depend on the service:
 
 * {{es}} identifiers combine the API group and operation name, separated by a period, such as `indices.create` or `indices.get_mapping`. Operations without a group use only the name, such as `bulk`.
-* {{kib}} identifiers combine the API group with a name based on the operation ID in the [{{kib}} API reference]({{kib-apis}}), such as `dashboards.create-dashboard` or `alerting.delete-alerting-rule-id`.
+* {{kib}} identifiers combine the API group with a name based on the operation ID in the [{{kib}} API reference](https://www.elastic.co/docs/api/kibana), such as `dashboards.create-dashboard` or `alerting.delete-alerting-rule-id`.
 
 ## Inline tools
 
