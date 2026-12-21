@@ -290,7 +290,7 @@ When `compare.to: "primary"` is first applied, Kibana sets the secondary metric 
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
 
 ### Show progress by setting a maximum value [metric-progress]
@@ -453,7 +453,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
 
 ## Metric chart settings [settings]
@@ -741,7 +741,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
 
 **Ratio of successful requests per origin**
@@ -903,7 +903,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
 
 **Website traffic with trend**
@@ -1058,5 +1058,5 @@ When `compare.to: "primary"` is first applied, Kibana sets the secondary metric 
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::

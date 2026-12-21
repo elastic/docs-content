@@ -61,7 +61,7 @@ For a non-default space, include `/s/<space-id>` at the end of `KIBANA_URL` in t
 
 ### 1. List AI indices
 
-Use the [list AI indices API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-get-context-engine-ai-index) to retrieve the AI indices that the caller can read:
+Use the [list AI indices API](https://www.elastic.co/docs/api/kibana/operation/operation-get-context-engine-ai-index) to retrieve the AI indices that the caller can read:
 
 ::::{tab-set}
 :group: context-engine-api-client
@@ -87,7 +87,7 @@ The list includes only AI indices registered in the space that the request targe
 
 ### 2. Describe an AI index
 
-Use the [describe AI index API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-get-context-engine-ai-index-aiindexid-describe) before constructing a query:
+Use the [describe AI index API](https://www.elastic.co/docs/api/kibana/operation/operation-get-context-engine-ai-index-aiindexid-describe) before constructing a query:
 
 ::::{tab-set}
 :group: context-engine-api-client
@@ -115,7 +115,7 @@ If you pass a `user_id` query parameter, the knowledge document type and tag cou
 
 ### 3. Query the AI index
 
-Construct an {{esql}} query from the describe response and submit it with the [query AI indices API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-context-engine-ai-index-query). The following example filters an AI index for knowledge documents of type `faq`:
+Construct an {{esql}} query from the describe response and submit it with the [query AI indices API](https://www.elastic.co/docs/api/kibana/operation/operation-post-context-engine-ai-index-query). The following example filters an AI index for knowledge documents of type `faq`:
 
 ::::{tab-set}
 :group: context-engine-api-client

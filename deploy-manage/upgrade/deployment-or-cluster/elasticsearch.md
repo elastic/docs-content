@@ -65,7 +65,7 @@ The recommended upgrade order for {{es}} nodes is the following:
 3. Upgrade the [`master` and `voting_only` master-eligible nodes](/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles.md#master-node-role) last.
 
 
-You can get the list of nodes in a specific node role using the [get node information](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-nodes-info) API. For example, use the following request for `data_frozen`:
+You can get the list of nodes in a specific node role using the [get node information](https://www.elastic.co/docs/api/elasticsearch/operation/operation-nodes-info) API. For example, use the following request for `data_frozen`:
 
 ```console
 GET /_nodes/data_frozen:true/_none
@@ -103,7 +103,7 @@ PUT _cluster/settings
 
 ::::
 ::::{step} (Optional) Stop non-essential indexing and perform a flush
-While you can continue indexing during the upgrade, shard recovery is much faster if you temporarily stop non-essential indexing and perform a [flush](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-flush).
+While you can continue indexing during the upgrade, shard recovery is much faster if you temporarily stop non-essential indexing and perform a [flush](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-flush).
 
 ```console
 POST /_flush
@@ -118,7 +118,7 @@ It is possible to leave your {{ml}} jobs running during the upgrade, but it puts
 Any {{ml}} indices created before 8.x must be reindexed before upgrading, which you can initiate from the **Upgrade Assistant** in 8.19.
 :::
 
-* Temporarily halt the tasks associated with your {{ml}} jobs and {{dfeeds}} and prevent new jobs from opening by using the [set upgrade mode API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ml-set-upgrade-mode):
+* Temporarily halt the tasks associated with your {{ml}} jobs and {{dfeeds}} and prevent new jobs from opening by using the [set upgrade mode API](https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-set-upgrade-mode):
 
     ```console
     POST _ml/set_upgrade_mode?enabled=true
@@ -214,13 +214,13 @@ PUT _cluster/settings
 
 ::::{step} Wait for the node to recover
 
-Before upgrading the next node, wait for the cluster to finish shard allocations by reporting `status: green`. You can check progress by submitting a [Cluster health status API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cluster-health):
+Before upgrading the next node, wait for the cluster to finish shard allocations by reporting `status: green`. You can check progress by submitting a [Cluster health status API](https://www.elastic.co/docs/api/elasticsearch/operation/operation-cluster-health):
 
 ```console
 GET _cluster/health
 ```
 
-Shards that were not flushed might take longer to recover. You can monitor the recovery status of individual shards using the [CAT recovery](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cat-recovery) API:
+Shards that were not flushed might take longer to recover. You can monitor the recovery status of individual shards using the [CAT recovery](https://www.elastic.co/docs/api/elasticsearch/operation/operation-cat-recovery) API:
 
 ```console
 GET _cat/recovery?v=true&expand_wildcards=all&active_only=true
@@ -237,13 +237,13 @@ If you temporarily halted the tasks associated with your {{ml}} jobs, use the se
 POST _ml/set_upgrade_mode?enabled=false
 ```
 
-If you closed all {{ml}} jobs before the upgrade, open the jobs and start the datafeeds from {{kib}} or with the [open jobs](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ml-open-job) and [start datafeed](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ml-start-datafeed) APIs.
+If you closed all {{ml}} jobs before the upgrade, open the jobs and start the datafeeds from {{kib}} or with the [open jobs](https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-open-job) and [start datafeed](https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-start-datafeed) APIs.
 
 :::::
 
 If you plan to upgrade nodes in quick succession, you might choose to leave indexing stopped and machine learning jobs and feeds paused throughout the entire upgrade process. You will still want to re-enable shard allocation after each node's restart.
 
-To monitor which nodes have been upgraded, use the [CAT nodes](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cat-nodes) API:
+To monitor which nodes have been upgraded, use the [CAT nodes](https://www.elastic.co/docs/api/elasticsearch/operation/operation-cat-nodes) API:
 
 ```console
 GET _cat/nodes?v=true&h=name,ip,role,master,version,uptime&s=uptime

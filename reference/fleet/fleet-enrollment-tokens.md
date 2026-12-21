@@ -62,7 +62,7 @@ All {{agents}} enrolled with this token use the selected policy unless you assig
 To learn how to install {{agents}} and enroll them in {{fleet}}, refer to [Install {{agents}}](/reference/fleet/install-elastic-agents.md).
 
 ::::{tip}
-You can use the {{fleet}} API to get a list of enrollment tokens. For more information, refer to [Fleet enrollment API keys](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-fleet-enrollment-api-keys).
+You can use the {{fleet}} API to get a list of enrollment tokens. For more information, refer to [Fleet enrollment API keys](https://www.elastic.co/docs/api/kibana/group/endpoint-fleet-enrollment-api-keys).
 ::::
 
 ## Filter enrollment tokens [filter-fleet-enrollment-tokens]
@@ -90,7 +90,7 @@ To revoke an enrollment token:
 
 {applies_to}`stack: ga 9.5+` To revoke several tokens in a single operation, refer to [Bulk revoke or delete enrollment tokens](#bulk-revoke-delete-fleet-enrollment-tokens).
 
-Revoking an enrollment token doesn't delete it immediately. Deletion occurs automatically after the duration specified in the {{es}} [`xpack.security.authc.api_key.delete.retention_period`](elasticsearch://reference/elasticsearch/configuration-reference/security-settings.md#api-key-service-settings-delete-retention-period) setting has expired. Refer to [Invalidate API key API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-invalidate-api-key) for details.
+Revoking an enrollment token doesn't delete it immediately. Deletion occurs automatically after the duration specified in the {{es}} [`xpack.security.authc.api_key.delete.retention_period`](elasticsearch://reference/elasticsearch/configuration-reference/security-settings.md#api-key-service-settings-delete-retention-period) setting has expired. Refer to [Invalidate API key API](https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-invalidate-api-key) for details.
 
 Until the enrollment token is deleted:
 
@@ -136,5 +136,5 @@ To revoke or delete multiple enrollment tokens at the same time:
 A notification reports the number of tokens that were processed successfully and any errors that occurred. Tokens that belong to managed or agentless policies are skipped automatically.
 
 ::::{tip}
-To perform bulk operations programmatically, use the `POST /api/fleet/enrollment_api_keys/_bulk_delete` endpoint. For more information, refer to [Bulk revoke or delete enrollment API keys](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-fleet-enrollment-api-keys-bulk-delete).
+To perform bulk operations programmatically, use the `POST /api/fleet/enrollment_api_keys/_bulk_delete` endpoint. For more information, refer to [Bulk revoke or delete enrollment API keys](https://www.elastic.co/docs/api/kibana/operation/operation-post-fleet-enrollment-api-keys-bulk-delete).
 ::::

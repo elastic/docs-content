@@ -43,7 +43,7 @@ The {{motlp}} validates API keys using {{product.apm}} application privileges. I
 :::
 
 :::{dropdown} Using the {{es}} API
-Use the [Create API key](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-create-api-key) API:
+Use the [Create API key](https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-create-api-key) API:
 
 ```console
 POST /_security/api_key

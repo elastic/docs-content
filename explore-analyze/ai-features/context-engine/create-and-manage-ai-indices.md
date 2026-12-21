@@ -54,7 +54,7 @@ The name also determines the generated {{es}} index used to store knowledge docu
 
 ### Use the API [create-ai-index-api]
 
-Use the [create AI index API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-context-engine-ai-index) when you need to provision AI indices programmatically. The request defines the AI index ID, its {{es}} destination, and its initial description, sources, automations, and traces.
+Use the [create AI index API](https://www.elastic.co/docs/api/kibana/operation/operation-post-context-engine-ai-index) when you need to provision AI indices programmatically. The request defines the AI index ID, its {{es}} destination, and its initial description, sources, automations, and traces.
 
 For example, run the following request in [Console](/explore-analyze/query-filter/tools/console.md):
 
@@ -87,8 +87,8 @@ In {{kib}}, open **Context** to view the AI indices available in the current spa
 
 For programmatic access, use the following APIs:
 
-- [List AI indices](https://www.elastic.co/docs/api/doc/kibana/operation/operation-get-context-engine-ai-index) returns the AI indices available to the caller.
-- [Get an AI index](https://www.elastic.co/docs/api/doc/kibana/operation/operation-get-context-engine-ai-index-aiindexid) returns the complete definition of one AI index.
+- [List AI indices](https://www.elastic.co/docs/api/kibana/operation/operation-get-context-engine-ai-index) returns the AI indices available to the caller.
+- [Get an AI index](https://www.elastic.co/docs/api/kibana/operation/operation-get-context-engine-ai-index-aiindexid) returns the complete definition of one AI index.
 
 ## Update an AI index
 
@@ -107,7 +107,7 @@ Update it as follows:
 
 ### Use the API [update-ai-index-api]
 
-Use the [create or update AI index API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-put-context-engine-ai-index-aiindexid) to update an AI index programmatically. The request body replaces the complete AI index record. Include its destination and every source, automation, and trace that you want to preserve.
+Use the [create or update AI index API](https://www.elastic.co/docs/api/kibana/operation/operation-put-context-engine-ai-index-aiindexid) to update an AI index programmatically. The request body replaces the complete AI index record. Include its destination and every source, automation, and trace that you want to preserve.
 
 For example, the following request updates the description of the AI index created previously:
 
@@ -159,7 +159,7 @@ You cannot edit or delete a managed AI index. The Elastic feature that provides 
 
 ### Use the API [delete-ai-index-api]
 
-Use the [delete AI index API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-delete-context-engine-ai-index-aiindexid) for scripted cleanup. By default, the API deletes only the {{context-engine}} entry and preserves its {{es}} destination, knowledge documents, and attached workflows. Set the cleanup parameters explicitly when you also want to delete those resources.
+Use the [delete AI index API](https://www.elastic.co/docs/api/kibana/operation/operation-delete-context-engine-ai-index-aiindexid) for scripted cleanup. By default, the API deletes only the {{context-engine}} entry and preserves its {{es}} destination, knowledge documents, and attached workflows. Set the cleanup parameters explicitly when you also want to delete those resources.
 
 For example, the following request deletes the entry, its destination and knowledge documents, and its attached workflow automations:
 

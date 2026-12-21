@@ -242,7 +242,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
 
 ### Compare multiple metrics in a pie chart [multiple-metrics]
@@ -396,7 +396,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
 
 ### Group smaller values into a single slice [other-category]
@@ -513,7 +513,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
 
 ## Pie chart settings [pie-chart-settings]
@@ -768,7 +768,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
 
 **Revenue distribution by product category**
@@ -885,7 +885,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
 
 **Error distribution by type**
@@ -1034,5 +1034,5 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
 :::::::
