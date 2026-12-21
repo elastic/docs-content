@@ -30,7 +30,7 @@ Choose a method based on the tool you want to work in and what you need to do:
 | Method | Tool | Use it when |
 | --- | --- | --- |
 | [Typed fields](#analyze-case-fields-typed) | Discover and Lens | You want to explore and visualize fields with numeric, date, and boolean operators. |
-| [`FIELD_EXTRACT`](#analyze-case-fields-field-extract) | {{esql}} | You want to query any field, including one without a typed field. |
+| [`FIELD_EXTRACT`](#analyze-case-fields-field-extract) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+, preview =9.5` | {{esql}} | You want to query any field, including one without a typed field. |
 | [`terms` aggregation](#analyze-case-fields-terms) | {{es}} API | You want to aggregate directly on a field key. |
 
 ## Use typed fields in Discover and Lens [analyze-case-fields-typed]
@@ -53,6 +53,10 @@ A newly added field can take a short time to appear. To refresh the field list i
 Fields without a typed field are still stored in `case.extended_fields`, so you can always reach them with `FIELD_EXTRACT` or a `terms` aggregation.
 
 ## Use `FIELD_EXTRACT` in {{esql}} [analyze-case-fields-field-extract]
+```{applies_to}
+serverless: ga
+stack: ga 9.6+, preview =9.5
+```
 
 `FIELD_EXTRACT` returns a string, so cast the value to the type you need, then aggregate:
 
