@@ -27,7 +27,7 @@ The connection acts as you: it can reach every {{serverless-short}} project you 
 The authorization itself can't be limited to selected projects or to read-only actions.
 Refer to [How it works](/explore-analyze/ai-features/elastic-mcp-service.md#how-it-works) for the service's access model and limitations.
 
-To stop Claude from changing anything, set the `execute_write` and `execute_destructive` tools to **Blocked** in the connector's tool permissions.
+To stop Claude from changing anything, set the `execute_write` and `execute_any` tools to **Blocked** in the connector's tool permissions.
 This restricts Claude rather than the authorization, so you can allow those tools again at any time.
 :::
 
@@ -135,7 +135,7 @@ To learn more about turning connectors on and approving tool use, refer to [Get 
 ## Approve destructive actions [elastic-mcp-claude-connector-approvals]
 
 The {{mcp-service}} separates read, write, and destructive calls into different tools, so that a destructive call can be confirmed before it runs.
-Claude groups these as read-only tools (`describe_tool`, `describe_type`, `discover_tool`, `execute_read`, and `list_projects`) and write/delete tools (`execute_destructive` and `execute_write`).
+Claude groups these as read-only tools (`describe_tool`, `describe_type`, `discover_tool`, `execute_read`, and `list_projects`) and write/delete tools (`execute_any` and `execute_write`).
 
 Review what Claude is about to run before you approve a write or delete.
 A tool call acts with your permissions, so it can change or remove data in any project you can write to.

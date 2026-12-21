@@ -55,7 +55,7 @@ The agent uses them to find your projects, find the Elastic API that matches you
 :   Lists the {{serverless-short}} projects you can access.
 
 `discover_tool`
-:   Searches for the Elastic API that matches a request. Each result names the API and which of `execute_read`, `execute_write`, or `execute_destructive` can run it.
+:   Searches for the Elastic API that matches a request. Each result names the API and which of `execute_read`, `execute_write`, or `execute_any` can run it.
 
 `describe_tool`
 :   Returns arguments and response details when the agent needs more than that result.
@@ -69,7 +69,7 @@ The agent uses them to find your projects, find the Elastic API that matches you
 `execute_write`
 :   Runs an API that reads or writes data. Refuses an API that can delete or overwrite data.
 
-`execute_destructive`
+`execute_any`
 :   Runs any API, including one that deletes or overwrites data.
 
 ## How it relates to other Elastic features [how-it-relates]
