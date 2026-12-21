@@ -252,7 +252,7 @@ A single wildcard expression like `_alias:production-*` shows `1`, even if it ma
 
 To inspect the stored routing expression programmatically:
 
-* [`GET _ml/datafeeds/{datafeed_id}`]({{es-apis}}operation/operation-ml-get-datafeed) returns the effective `project_routing` value.
+* [`GET _ml/datafeeds/{datafeed_id}`]({{es-apis}}operation/operation-ml-get-datafeeds) returns the effective `project_routing` value.
 * [`GET _ml/datafeeds/{datafeed_id}/_stats`]({{es-apis}}operation/operation-ml-get-datafeed-stats) includes `remote_cluster_stats` with search counts and status for each linked project.
 
 For valid `project_routing` values and wildcard syntax, refer to [Project routing in {{cps-init}}](/explore-analyze/cross-project-search/cross-project-search-project-routing.md).

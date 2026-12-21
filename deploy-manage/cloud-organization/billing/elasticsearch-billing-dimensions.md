@@ -122,7 +122,7 @@ To ensure optimal performance and cost-effectiveness for your project, it's impo
 
 * **Bulk indexing**: Ingest VCU consumption scales with your indexing load. After 15 minutes with no ingest activity, ingest VCU consumption scales down to zero.
  
-  Where your use case allows, batch documents into fewer, larger [`_bulk`]({{cloud-serverless-apis}}operation/operation-bulk) requests.
+  Where your use case allows, batch documents into fewer, larger [`_bulk`]({{es-serverless-apis}}operation/operation-bulk) requests.
 * **Index count and size**: Consolidate small indices for better efficiency.
   In general, avoid a design where your project contains hundreds of very small indices, specifically those under 1GB each.
   Avoiding small indices is important because every index in {{es}} has a certain amount of resource overhead.
