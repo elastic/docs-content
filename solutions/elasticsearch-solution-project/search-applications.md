@@ -4,7 +4,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/search-application-overview.html
 applies_to:
   stack: beta
-  serverless: beta
+  serverless:
+    elasticsearch: beta
 products:
   - id: elasticsearch
 ---
