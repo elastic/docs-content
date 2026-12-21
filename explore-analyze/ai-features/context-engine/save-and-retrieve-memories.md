@@ -27,7 +27,7 @@ This guide demonstrates the memory workflow with an [{{agent-builder}} agent](/e
 
 You need:
 
-- An {{stack}} 9.6 deployment with an Enterprise license, or an {{serverless-full}} project.
+- An {{stack}} 9.7 deployment with an Enterprise license, or an {{serverless-full}} project.
 - {{context-engine}} enabled in the current {{kib}} space.
 - Permission to change global [Advanced Settings](kibana://reference/advanced-settings.md).
 - The **All** privilege for the **Context Engine** feature.
