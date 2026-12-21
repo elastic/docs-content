@@ -53,7 +53,7 @@ stack: ga 9.5+, preview =9.4
 serverless: ga
 ```
 
-You can create and manage Lens visualizations programmatically using the Visualizations API ([stateful](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations), [serverless](https://www.elastic.co/docs/api/kibana-serverless/group/endpoint-visualizations)). This is useful for managing visualizations as code, automating their lifecycle, or building tooling around Lens charts.
+You can create and manage Lens visualizations programmatically using the Visualizations API ([stateful]({{kib-apis}}group/endpoint-visualizations), [serverless]({{kib-serverless-apis}}group/endpoint-visualizations)). This is useful for managing visualizations as code, automating their lifecycle, or building tooling around Lens charts.
 
 Visualizations created through this API can be added to dashboards using the Kibana UI or the Dashboards API.
 

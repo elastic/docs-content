@@ -49,7 +49,7 @@ $$$agent-builder$$$
 
 $$$agent-builder-apis$$$
 {{agent-builder}} APIs
-:   The REST API surface for working with {{agent-builder}} programmatically: endpoints for agents, tools, skills, conversations, and token consumption. {{agent-builder}} APIs are a group within the {{kib}} HTTP API, served under `/api/agent_builder/`. See [](kibana-api.md#available-apis) and the [API reference](https://www.elastic.co/docs/api/kibana/group/endpoint-agent-builder).
+:   The REST API surface for working with {{agent-builder}} programmatically: endpoints for agents, tools, skills, conversations, and token consumption. {{agent-builder}} APIs are a group within the {{kib}} HTTP API, served under `/api/agent_builder/`. See [](kibana-api.md#available-apis) and the [API reference]({{kib-apis}}group/endpoint-agent-builder).
 
 $$$agent-builder-execution$$$
 Agent Builder execution

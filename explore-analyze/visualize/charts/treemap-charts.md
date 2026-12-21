@@ -323,7 +323,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 **Flights by carrier and destination country**
@@ -441,7 +441,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 **Response status per host**
@@ -601,5 +601,5 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::

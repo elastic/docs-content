@@ -64,7 +64,7 @@ For more details, refer to [Elasticsearch API keys](/deploy-manage/api-keys/elas
 :::
 
 :::{dropdown} Using the Create API key API
-Use the [Create API key API](https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-security-create-api-key). The same request works for both {{serverless-full}} and {{ech}}. For example, to create an API key named `managed-inputs-api-key`:
+Use the [Create API key API]({{es-serverless-apis}}operation/operation-security-create-api-key). The same request works for both {{serverless-full}} and {{ech}}. For example, to create an API key named `managed-inputs-api-key`:
 
 ```console
 POST /_security/api_key

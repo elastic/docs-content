@@ -33,12 +33,12 @@ The following operations are available:
 
 | Operation | Endpoint |
 | --- | --- |
-| [List AI indices](https://www.elastic.co/docs/api/kibana/operation/operation-get-context-engine-ai-index) | `GET /api/context_engine/ai_index` |
-| [Create an AI index](https://www.elastic.co/docs/api/kibana/operation/operation-post-context-engine-ai-index) | `POST /api/context_engine/ai_index` |
-| [Query AI indices](https://www.elastic.co/docs/api/kibana/operation/operation-post-context-engine-ai-index-query) | `POST /api/context_engine/ai_index/_query` |
-| [Get an AI index](https://www.elastic.co/docs/api/kibana/operation/operation-get-context-engine-ai-index-aiindexid) | `GET /api/context_engine/ai_index/{aiIndexId}` |
-| [Create or update an AI index](https://www.elastic.co/docs/api/kibana/operation/operation-put-context-engine-ai-index-aiindexid) | `PUT /api/context_engine/ai_index/{aiIndexId}` |
-| [Delete an AI index](https://www.elastic.co/docs/api/kibana/operation/operation-delete-context-engine-ai-index-aiindexid) | `DELETE /api/context_engine/ai_index/{aiIndexId}` |
-| [Describe an AI index](https://www.elastic.co/docs/api/kibana/operation/operation-get-context-engine-ai-index-aiindexid-describe) | `GET /api/context_engine/ai_index/{aiIndexId}/_describe` |
+| [List AI indices]({{kib-apis}}operation/operation-get-context-engine-ai-index) | `GET /api/context_engine/ai_index` |
+| [Create an AI index]({{kib-apis}}operation/operation-post-context-engine-ai-index) | `POST /api/context_engine/ai_index` |
+| [Query AI indices]({{kib-apis}}operation/operation-post-context-engine-ai-index-query) | `POST /api/context_engine/ai_index/_query` |
+| [Get an AI index]({{kib-apis}}operation/operation-get-context-engine-ai-index-aiindexid) | `GET /api/context_engine/ai_index/{aiIndexId}` |
+| [Create or update an AI index]({{kib-apis}}operation/operation-put-context-engine-ai-index-aiindexid) | `PUT /api/context_engine/ai_index/{aiIndexId}` |
+| [Delete an AI index]({{kib-apis}}operation/operation-delete-context-engine-ai-index-aiindexid) | `DELETE /api/context_engine/ai_index/{aiIndexId}` |
+| [Describe an AI index]({{kib-apis}}operation/operation-get-context-engine-ai-index-aiindexid-describe) | `GET /api/context_engine/ai_index/{aiIndexId}/_describe` |
 
 For task-oriented examples, refer to [Create and manage AI indices](create-and-manage-ai-indices.md), [Add and manage sources](add-and-manage-sources.md), and [Retrieve context from an AI index](retrieve-context-from-ai-index.md).

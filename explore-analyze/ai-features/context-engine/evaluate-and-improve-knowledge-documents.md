@@ -101,7 +101,7 @@ Syntax and runtime verification show that a generated query parses and runs. The
 Use {{kib}} or the APIs to verify that later automation runs update the intended knowledge document:
 
 1. Record the knowledge document's `id`, `updated_at`, and provenance run ID.
-2. Run its automation again from the Workflows UI or with the [run workflow API](https://www.elastic.co/docs/api/kibana/operation/operation-post-workflows-workflow-id-run).
+2. Run its automation again from the Workflows UI or with the [run workflow API]({{kib-apis}}operation/operation-post-workflows-workflow-id-run).
 3. Open the knowledge document from the **Knowledge documents** tab, or retrieve it again with the query AI indices API.
 4. Confirm that the automation updated the knowledge document with the same `id` instead of creating an unintended duplicate.
 5. Confirm that `updated_at`, provenance, and any source-dependent content reflect the latest run.

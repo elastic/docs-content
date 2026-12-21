@@ -26,5 +26,5 @@ To check your billing history:
 4. On the **History** page, select the invoice number for a detailed PDF.
 
 :::{note}
-You can use the [billing history API](https://www.elastic.co/docs/api/cloud-billing/operation/operation-gethistoryv1) to retrieve invoice history programmatically.
+You can use the [billing history API]({{cloud-billing-apis}}operation/operation-gethistoryv1) to retrieve invoice history programmatically.
 :::

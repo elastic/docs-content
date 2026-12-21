@@ -180,7 +180,7 @@ A {{ml}} model that converts your source data into vector embeddings. The model 
 
 - **[Jina models](/explore-analyze/machine-learning/nlp/ml-nlp-jina.md)**: dense embedding models for text and multimodal search (for example, `jina-embeddings-v5-text-small`, `jina-embeddings-v5-omni-small`) available through [Elastic {{infer-cap}} Service](/explore-analyze/elastic-inference/eis.md) (EIS)
 
-- The [{{infer}} API](/explore-analyze/elastic-inference/inference-api.md) integrates with third-party embedding services. Examples include [Cohere](https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-cohere), [OpenAI](https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-openai), [Hugging Face](https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-hugging-face), [Amazon Bedrock](https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-amazonbedrock), [Azure OpenAI](https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-azureopenai), and [Google Vertex AI](https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-googlevertexai).
+- The [{{infer}} API](/explore-analyze/elastic-inference/inference-api.md) integrates with third-party embedding services. Examples include [Cohere]({{es-apis}}operation/operation-inference-put-cohere), [OpenAI]({{es-apis}}operation/operation-inference-put-openai), [Hugging Face]({{es-apis}}operation/operation-inference-put-hugging-face), [Amazon Bedrock]({{es-apis}}operation/operation-inference-put-amazonbedrock), [Azure OpenAI]({{es-apis}}operation/operation-inference-put-azureopenai), and [Google Vertex AI]({{es-apis}}operation/operation-inference-put-googlevertexai).
 
 ## Chunking
 

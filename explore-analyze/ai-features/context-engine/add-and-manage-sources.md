@@ -99,7 +99,7 @@ Changing the source selection does not update attached workflow automations or k
 
 ## Manage sources with the API
 
-Use the [create or update AI index API](https://www.elastic.co/docs/api/kibana/operation/operation-put-context-engine-ai-index-aiindexid) to replace the sources programmatically. Each source has a `type` and `value`:
+Use the [create or update AI index API]({{kib-apis}}operation/operation-put-context-engine-ai-index-aiindexid) to replace the sources programmatically. Each source has a `type` and `value`:
 
 - For an {{esql}} source, set `type` to `esql` and `value` to the complete query.
 - For a connector source, set `type` to `connector` and `value` to the connector ID.

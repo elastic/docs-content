@@ -155,7 +155,7 @@ To stabilize {{kib}}, we recommend temporarily disabling the Entity store featur
       }
       ```
 
-   At this point, entity engines stop running, data processing is paused, and the Entity Analytics experience becomes unavailable. For the full API reference, refer to [Stop Entity Store engines](https://www.elastic.co/docs/api/kibana/operation/operation-put-security-entity-store-stop).
+   At this point, entity engines stop running, data processing is paused, and the Entity Analytics experience becomes unavailable. For the full API reference, refer to [Stop Entity Store engines]({{kib-apis}}operation/operation-put-security-entity-store-stop).
 
 
 3. Remove the `xpack.task_manager.unsafe.exclude_task_types` setting.

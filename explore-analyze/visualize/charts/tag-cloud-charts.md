@@ -276,7 +276,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 **Most popular flight destinations**
@@ -390,5 +390,5 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
