@@ -135,7 +135,7 @@ To learn more about turning connectors on and approving tool use, refer to [Get 
 ## Approve destructive actions [elastic-mcp-claude-connector-approvals]
 
 The {{mcp-service}} separates read, write, and destructive calls into different tools, so that a destructive call can be confirmed before it runs.
-Claude groups these as read-only tools (`describe_tool`, `describe_type`, `discover_tool`, `execute_read`, and `list_projects`) and write/delete tools (`execute_all` and `execute_write`).
+Claude groups these as read-only tools (`describe_tool`, `describe_type`, `discover_tool`, `execute_read`, and `list_projects`) and write/delete tools (`execute_any` and `execute_write`).
 
 Review what Claude is about to run before you approve a write or delete.
 A tool call acts with your permissions, so it can change or remove data in any project you can write to.
