@@ -23,9 +23,9 @@ All {{ml}} {{anomaly-detect}} endpoints have the following base:
 The main resources can be accessed with a variety of endpoints:
 
 * [`/anomaly_detectors/`]({{es-apis}}operation/operation-ml-close-job): Create and manage {{anomaly-jobs}}
-* [`/calendars/`]({{es-apis}}operation/operation-ml-get-calendars-2): Create and manage calendars and scheduled events
+* [`/calendars/`]({{es-apis}}operation/operation-ml-get-calendars): Create and manage calendars and scheduled events
 * [`/datafeeds/`]({{es-apis}}operation/operation-ml-get-datafeeds): Select data from {{es}} to be analyzed
-* [`/filters/`]({{es-apis}}operation/operation-ml-get-filters-1): Create and manage filters for custom rules
+* [`/filters/`]({{es-apis}}operation/operation-ml-get-filters): Create and manage filters for custom rules
 * [`/results/`]({{es-apis}}operation/operation-ml-get-buckets): Access the results of an {{anomaly-job}}
 * {applies_to}`stack: ga` {applies_to}`serverless: unavailable` [`/model_snapshots/`]({{es-apis}}operation/operation-ml-get-model-snapshots): Manage model snapshots
 

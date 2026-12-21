@@ -17,5 +17,5 @@ To view existing auto-follow patterns and edit their settings, [access {{kib}}](
 
 Select the auto-follow pattern that you want to view or edit. You can also view the follower indices created by the pattern.
 
-Use the [get auto-follow pattern API]({{es-apis}}operation/operation-ccr-get-auto-follow-pattern-1) to inspect all configured auto-follow pattern collections.
+Use the [get auto-follow pattern API]({{es-apis}}operation/operation-ccr-get-auto-follow-pattern) to inspect all configured auto-follow pattern collections.
 
