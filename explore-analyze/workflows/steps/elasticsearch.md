@@ -118,7 +118,7 @@ The `elasticsearch.indices.create` action creates a new index with optional sett
 
 ## Generic request actions
 
-For advanced use cases or for accessing [{{es}} APIs](https://www.elastic.co/docs/api/elasticsearch) that do not have a named action, use the generic `elasticsearch.request` type. This gives you full control over the HTTP request.
+For advanced use cases or for accessing [{{es}} APIs]({{es-apis}}) that do not have a named action, use the generic `elasticsearch.request` type. This gives you full control over the HTTP request.
 
 ::::{note}
 We recommend using named actions whenever possible. They are more readable and provide a stable interface for common operations.

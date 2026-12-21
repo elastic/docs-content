@@ -84,7 +84,7 @@ In the **Actions** column, click the three dots to edit a member’s role, or re
 
 ## Manage users through the {{ecloud}} API [ec-api-organizations]
 
-You can also manage members of your organization using the [{{ecloud}} API](https://www.elastic.co/docs/api/cloud).
+You can also manage members of your organization using the [{{ecloud}} API]({{cloud-apis}}).
 
 :::{dropdown} Get information about your organization
 

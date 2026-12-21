@@ -127,7 +127,7 @@ curl \
 
 1. The required `POST` method.
 2. The user credentials for a user with permission to access {{kib}} and {{report-features}}.
-3. The required `kbn-xsrf` header for all `POST` requests to {{kib}}. For more information, refer to [API request headers](https://www.elastic.co/docs/api/kibana).
+3. The required `kbn-xsrf` header for all `POST` requests to {{kib}}. For more information, refer to [API request headers]({{kib-apis}}).
 4. The POST URL. You can copy and paste the URL for any report.
 
 A successfully queued report returns a response like this:

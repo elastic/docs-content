@@ -265,7 +265,7 @@ When attempting to use an unavailable API, you'll receive this error:
 ```
 
 ::::{tip}
-Refer to the [{{es-serverless}} API reference](https://www.elastic.co/docs/api/elasticsearch-serverless) for a complete list of available APIs.
+Refer to the [{{es-serverless}} API reference]({{es-serverless-apis}}) for a complete list of available APIs.
 ::::
 
 ### Version reporting in the root API [elasticsearch-differences-serverless-version-reporting]
@@ -316,7 +316,7 @@ When attempting to use an unavailable index setting, you'll receive this error:
 ## Learn more
 
 - [{{serverless-full}} roadmap](https://www.elastic.co/cloud/serverless/roadmap): See upcoming features and development plans for the Serverless platform. The roadmap primarily focuses on platform capabilities rather than project-specific features.
-- [Elasticsearch Serverless API reference](https://www.elastic.co/docs/api/elasticsearch-serverless): Check out the complete list of available APIs in {{serverless-full}}.
+- [Elasticsearch Serverless API reference]({{es-serverless-apis}}): Check out the complete list of available APIs in {{serverless-full}}.
 - [Project settings](/deploy-manage/deploy/elastic-cloud/project-settings.md): Configure project settings in {{serverless-full}}.
 - [Serverless regions](/deploy-manage/deploy/elastic-cloud/regions.md): Choose the right region for your {{serverless-full}} project.
 - [Resilience in Serverless](/deploy-manage/production-guidance/availability-and-resilience/resilience-in-serverless.md): Learn how {{serverless-full}} handles data durability, availability, and data recovery.

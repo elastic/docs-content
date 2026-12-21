@@ -63,7 +63,7 @@ For more information about the differences between {{ech}} and {{serverless-shor
 
 ## APIs
 
-{{ecloud}} offers APIs to manage your organization and its resources. Check the [{{ecloud}}](https://www.elastic.co/docs/api/cloud) and [{{ecloud}} serverless](https://www.elastic.co/docs/api/cloud-serverless) APIs.
+{{ecloud}} offers APIs to manage your organization and its resources. Check the [{{ecloud}}]({{cloud-apis}}) and [{{ecloud}} serverless]({{cloud-serverless-apis}}) APIs.
 
 More tools are available for you to make the most of your {{ecloud}} organization and {{es}}. Refer to [](/deploy-manage/deploy/elastic-cloud/tools-apis.md).
 

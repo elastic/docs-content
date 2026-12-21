@@ -14,7 +14,7 @@ products:
 
 This page provides cURL and {{kib}} Console examples for commonly used {{fleet}} APIs, including agent policies, integration policies, enrollment tokens, agent listing, KQL filtering, and agent rollback.
 
-For full endpoint specifications, parameters, and response schemas, refer to the [Kibana API docs](https://www.elastic.co/docs/api/kibana). For {{serverless-full}} projects, use the [Kibana Serverless API docs](https://www.elastic.co/docs/api/kibana-serverless).
+For full endpoint specifications, parameters, and response schemas, refer to the [Kibana API docs]({{kib-apis}}). For {{serverless-full}} projects, use the [Kibana Serverless API docs]({{kib-serverless-apis}}).
 
 
 ## Before you begin [fleet-api-before-you-begin]
@@ -477,7 +477,7 @@ curl -X GET 'http://<user>:<pass>@<kibana url>/api/fleet/agents?perPage=10000&se
 
 ## Filter results with KQL [filter-results-with-kql]
 
-The following {{fleet}} list endpoints accept a `kuery` query parameter that takes a [{{kib}} Query Language (KQL)](elasticsearch://reference/query-languages/kql.md) string to filter results: agents (`GET /api/fleet/agents`), agent policies (`GET /api/fleet/agent_policies`), package policies (`GET /api/fleet/package_policies`), and enrollment tokens (`GET /api/fleet/enrollment_api_keys`). To check whether another endpoint accepts `kuery`, refer to its parameters in the [Kibana API docs](https://www.elastic.co/docs/api/kibana).
+The following {{fleet}} list endpoints accept a `kuery` query parameter that takes a [{{kib}} Query Language (KQL)](elasticsearch://reference/query-languages/kql.md) string to filter results: agents (`GET /api/fleet/agents`), agent policies (`GET /api/fleet/agent_policies`), package policies (`GET /api/fleet/package_policies`), and enrollment tokens (`GET /api/fleet/enrollment_api_keys`). To check whether another endpoint accepts `kuery`, refer to its parameters in the [Kibana API docs]({{kib-apis}}).
 
 **Agents and enrollment tokens** are stored in {{es}} system indices. Reference fields directly, with no prefix. This cURL example returns only the online agents:
 
@@ -546,7 +546,7 @@ After you create agent and integration policies with the API:
 
 ## Related pages [fleet-api-related-pages]
 
-* [Kibana API docs](https://www.elastic.co/docs/api/kibana)
+* [Kibana API docs]({{kib-apis}})
 * [Run API requests](/explore-analyze/query-filter/tools/console.md)
 * [Roles and privileges](/reference/fleet/fleet-roles-privileges.md)
 * [Grant standalone {{agents}} access to {{es}}](/reference/fleet/grant-access-to-elasticsearch.md)

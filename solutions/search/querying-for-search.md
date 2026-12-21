@@ -81,7 +81,7 @@ The following table summarizes which capabilities are available in each interfac
 | Piped transformations | - | - | Yes |
 
 ::::{note}
-You can use the [{{es}} REST APIs](https://www.elastic.co/docs/api/elasticsearch) to search your data using any HTTP client, including the [{{es}} client libraries](site-or-app/clients.md), or directly in [Console](/explore-analyze/query-filter/tools/console.md). You can also run searches using [Discover](/explore-analyze/discover.md) in the UI.
+You can use the [{{es}} REST APIs]({{es-apis}}) to search your data using any HTTP client, including the [{{es}} client libraries](site-or-app/clients.md), or directly in [Console](/explore-analyze/query-filter/tools/console.md). You can also run searches using [Discover](/explore-analyze/discover.md) in the UI.
 ::::
 
 ::::{tip}

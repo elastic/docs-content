@@ -14,7 +14,7 @@ products:
 
 The following types of {{es}} API keys are available:
 
-* **Personal/User** API key: allows external services to access the {{stack}}, including the [{{es}}](https://www.elastic.co/docs/api/elasticsearch) and [{{kib}}](https://www.elastic.co/docs/api/kibana) APIs, on behalf of a user.
+* **Personal/User** API key: allows external services to access the {{stack}}, including the [{{es}}]({{es-apis}}) and [{{kib}}]({{kib-apis}}) APIs, on behalf of a user.
 * **Cross-cluster** API key: allows other clusters to connect to this cluster for tasks like {{ccs}} and replication. Refer to [](/deploy-manage/remote-clusters.md) for more information.
 * **Managed** API key: created and managed by {{kib}} to run background tasks.
 

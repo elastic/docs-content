@@ -14,7 +14,7 @@ products:
 
 Restart the {{agent}} process on one or more hosts directly from {{fleet}}, without logging in to each host. A restart can resolve common problems, for example when an agent stops sending data.
 
-You can also restart agents programmatically, using the `POST /api/fleet/agents/{agentId}/restart` endpoint for a single agent or the `POST /api/fleet/agents/bulk_restart` endpoint for multiple agents. For the endpoint specifications, refer to the [Kibana API docs](https://www.elastic.co/docs/api/kibana). For {{serverless-full}} projects, use the [Kibana Serverless API docs](https://www.elastic.co/docs/api/kibana-serverless).
+You can also restart agents programmatically, using the `POST /api/fleet/agents/{agentId}/restart` endpoint for a single agent or the `POST /api/fleet/agents/bulk_restart` endpoint for multiple agents. For the endpoint specifications, refer to the [Kibana API docs]({{kib-apis}}). For {{serverless-full}} projects, use the [Kibana Serverless API docs]({{kib-serverless-apis}}).
 
 To restart the {{agent}} service locally on the host instead, refer to [Start and stop {{agent}}s on edge hosts](/reference/fleet/start-stop-elastic-agent.md).
 

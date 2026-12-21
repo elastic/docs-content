@@ -88,4 +88,4 @@ For an overview of creating a project and the ingest and search options availabl
 * [Search use case](/solutions/search.md): Explore {{es}} search capabilities available across all deployment types, including {{vectordb}} projects.
 * [Vector search in {{es}}](/solutions/search/vector.md): Learn how vector search works, including vectors, embeddings, field types, and similarity search.
 * [Vector search use cases](/solutions/search/vector/vector-search-use-cases.md): Explore common vector search applications and implementation guidance.
-* [{{es-serverless}} API documentation](https://www.elastic.co/docs/api/elasticsearch-serverless): Find API endpoints, request parameters, and response schemas supported by serverless projects.
+* [{{es-serverless}} API documentation]({{es-serverless-apis}}): Find API endpoints, request parameters, and response schemas supported by serverless projects.

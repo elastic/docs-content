@@ -11,7 +11,7 @@ products:
 
 In {{serverless-short}} projects, the following types of API keys exist:
 
-- **Personal** API keys, that you can create to allow external services to access your serverless project, including the [{{es}}](https://www.elastic.co/docs/api/elasticsearch) and [{{kib}}](https://www.elastic.co/docs/api/kibana) APIs, on behalf of a user.
+- **Personal** API keys, that you can create to allow external services to access your serverless project, including the [{{es}}]({{es-apis}}) and [{{kib}}]({{kib-apis}}) APIs, on behalf of a user.
 - **Managed** API keys, created and managed by {{kib}} to correctly run background tasks.
 
 :::{admonition} Manage {{serverless-short}} project API access using {{ecloud}} API keys

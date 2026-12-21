@@ -138,7 +138,7 @@ To view reports, go to the **Reporting** management page in the navigation menu 
 With [{{kib}} application privileges](#grant-user-access), you can use the [role APIs]({{kib-apis}}group/endpoint-roles) to grant access to the {{report-features}}, using **All** privileges, or sub-feature privileges.
 
 :::{note}
-This API request needs to be run against the [{{kib}} API endpoint](https://www.elastic.co/docs/api/kibana).
+This API request needs to be run against the [{{kib}} API endpoint]({{kib-apis}}).
 :::
 
 ```console

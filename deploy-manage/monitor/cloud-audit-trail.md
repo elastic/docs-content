@@ -14,7 +14,7 @@ products:
 {{ecloud}} audit trail is available on {{fedramp-mod}} environments only.
 :::
 
-{{ecloud}} audit trail records actions that members of your organization perform through the {{ecloud}} Console, the Terraform Provider for {{ecloud}}, the Elastic CLI, or any other client that calls the [{{ecloud}} API](https://www.elastic.co/docs/api/cloud).
+{{ecloud}} audit trail records actions that members of your organization perform through the {{ecloud}} Console, the Terraform Provider for {{ecloud}}, the Elastic CLI, or any other client that calls the [{{ecloud}} API]({{cloud-apis}}).
 
 Using {{ecloud}} audit trail data, you can answer questions such as:
 
