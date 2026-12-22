@@ -112,9 +112,20 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
    - With **Build with form**, select a time-based data view, a function, and a metric field. Optionally, select a split field.
    - With **Write a query**, enter an {{esql}} query that includes a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command.
 
+     The form calculates an average, sum, minimum, or maximum. To look for changes in the number of events instead, use a query such as this one:
+
+     ```esql
+     FROM logs-*
+     | WHERE @timestamp >= ?_tstart AND @timestamp <= ?_tend
+     | STATS event_count = COUNT(*) BY bucket = BUCKET(@timestamp, 75, ?_tstart, ?_tend)
+     | CHANGE_POINT event_count ON bucket
+     ```
+
+     Replace `logs-*` with your own data. `?_tstart` and `?_tend` follow the dashboard time range, which needs to cover at least 22 buckets with data.
+
 3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
 
-   With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, the panel uses your query as written.
+   With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, add `| WHERE type IS NOT NULL` to your query for the same result.
 
 4. Check the preview. **Confirm configurations** stays disabled until the preview loads without an error.
 5. Select **Confirm configurations**.
