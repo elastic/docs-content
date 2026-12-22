@@ -80,11 +80,11 @@ serverless: ga
 stack: ga 9.7+
 ```
 
-To bring a session into your space from a JSON file, for example one that you exported from another space or deployment, import it from the **Open Discover session** flyout. {{kib}} checks the file before it imports it, so you can see what it leaves out.
+To copy a Discover session into another space or deployment, import a JSON file that you exported with [**Export JSON**](export-discover-session.md#export-discover-session-json). The new session contains only what the file contains. If you exported with **Export only the current tab** on, the session has that one tab. The time filter and refresh interval come along only if the export included them. {{kib}} also checks the file before it imports it, so you can see what it leaves out.
 
 1. In the application menu, select {icon}`ellipsis` **More** → **Open session**.
 2. In the **Open Discover session** flyout, select {icon}`upload` **Import session**.
-3. Under **Select a JSON file**, select a file that you exported with [**Export JSON**](export-discover-session.md#export-discover-session-json). The file can be up to 1 MB. {{kib}} checks it right away.
+3. Under **Select a JSON file**, select your file. The file can be up to 1 MB. {{kib}} checks it right away.
 4. Review the messages in the flyout. If {{kib}} shows an error, select a different file. If it shows a warning, review it before you continue.
 5. Select **Import**.
 
