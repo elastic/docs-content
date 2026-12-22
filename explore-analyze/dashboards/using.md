@@ -73,7 +73,7 @@ You can create filter pills by:
 
 - **Clicking on chart elements**, such as data points, bars, or slices.
 - **Using legend actions**: Hover over a legend item and select **Filter for** or **Filter out** to filter the dashboard by a specific series.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **Selecting a button in a custom panel**: If the panel's template has filter buttons, select one to filter the dashboard by its value. Refer to [Add buttons that filter the dashboard](../visualize/custom-panels.md#custom-panels-filter-buttons).
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **Selecting a button in a custom panel**: If the panel's template has filter buttons, select one to filter the dashboard by its value. Refer to [Filter the dashboard from a custom panel](../visualize/custom-panels.md#custom-panels-filter-dashboard).
 
 :::{note}
 :applies_to: {"stack": "ga 9.4", "serverless": "ga"}

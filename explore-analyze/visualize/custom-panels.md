@@ -276,7 +276,7 @@ This template renders one link per row:
 
 Links in **Run preview** don't open, and neither do links in a dashboard that is embedded in another web page. To test a link, save the dashboard and select the link in view mode.
 
-### Add buttons that filter the dashboard [custom-panels-filter-buttons]
+### Filter the dashboard from a custom panel [custom-panels-filter-dashboard]
 ```{applies_to}
 serverless: preview
 stack: preview 9.7+
@@ -284,7 +284,7 @@ stack: preview 9.7+
 
 A panel can narrow the whole dashboard. For example, a ranked list of countries can let viewers select a country to filter the dashboard by it. When a viewer selects a button, {{kib}} adds a filter pill to the dashboard. The panel with the button, and any other panel that the filter applies to, then shows only the matching data. The viewer can change or remove the pill like any other. In the following example, the list shrinks to the selected country until the viewer does so.
 
-To make a button filter the dashboard, write it as a `<button>` element with the following attributes:
+A filter button is a `<button>` element in your template with the following attributes:
 
 | Attribute | Description |
 | --- | --- |
@@ -362,7 +362,7 @@ To use a time range for this panel only, hover over the panel, select {icon}`gea
 Custom panels render in a sandbox that protects the dashboard and your browser:
 
 - JavaScript doesn't run. `<script>` tags and inline event handlers have no effect. For interactivity, use CSS only: `:hover` rules for tooltips, or hidden radio inputs with `:checked` rules for tabs.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` On a dashboard, filter buttons and CSS-only tabs don't work in the same panel. When a panel has [filter buttons](#custom-panels-filter-buttons), {{kib}} removes its `form`, `input`, `textarea`, `select`, and `label` elements and keeps their text. Hidden radio inputs can't switch tabs. For a section that expands and collapses, use `<details>` with a `<summary>`.
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` On a dashboard, filter buttons and CSS-only tabs don't work in the same panel. When a panel has [filter buttons](#custom-panels-filter-dashboard), {{kib}} removes its `form`, `input`, `textarea`, `select`, and `label` elements and keeps their text. Hidden radio inputs can't switch tabs. For a section that expands and collapses, use `<details>` with a `<summary>`.
 - Links work only for dashboards and **Discover**. For details, refer to [Link to dashboards and Discover](#custom-panels-links).
 - External resources don't load: no scripts, fonts, or images from URLs. For icons and illustrations, use inline SVG, CSS shapes, or Unicode symbols.
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` {{kib}} escapes values from your data as text. The Liquid `raw` filter, which turns escaping off, has no effect, and markup that the `echo` or `cycle` tags write shows as text.
