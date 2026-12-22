@@ -64,6 +64,8 @@ The `machine_learning_admin` and `machine_learning_user` built-in roles give acc
 
 ::::{important}
 Granting `All` or `Read` {{kib}} feature privilege for {{ml-app}} will also grant the role the equivalent feature privileges to certain types of {{kib}} saved objects, namely data views, dashboards, discover sessions, and visualizations as well as {{ml}} job, trained model and module saved objects.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To remove write access to data views, dashboards, Discover sessions, and visualizations, refer to [{{ml-app}} sub-feature privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-ml-subfeatures).
 ::::
 
 #### Feature visibility in Spaces [kib-visibility-spaces]
