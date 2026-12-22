@@ -112,16 +112,16 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
    - With **Build with form**, select a time-based data view, a function, and a metric field. Optionally, select a split field.
    - With **Write a query**, enter an {{esql}} query that includes a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command.
 
-     For example, this query detects changes in the number of events, something the form doesn't offer:
+     For example, with the [**Sample web logs** data](/manage-data/ingest/sample-data.md), this query finds changes in the average number of bytes transferred to each destination country:
 
      ```esql
-     FROM logs-*
-     | WHERE @timestamp >= ?_tstart AND @timestamp <= ?_tend
-     | STATS event_count = COUNT(*) BY bucket = BUCKET(@timestamp, 75, ?_tstart, ?_tend)
-     | CHANGE_POINT event_count ON bucket
+     FROM kibana_sample_data_logs
+     | STATS avg_bytes = AVG(bytes) BY geo.dest, day = BUCKET(@timestamp, 1d)
+     | CHANGE_POINT avg_bytes ON day BY geo.dest
+     | WHERE type IS NOT NULL
      ```
 
-     Replace `logs-*` with your own data. The `?_tstart` and `?_tend` parameters follow the dashboard time range. Detection needs at least 22 time buckets with data in that range.
+     To get results from the sample data, set the dashboard time range from 15 days ago to 60 days from now. With your own data, detection needs at least 22 time buckets with data in the time range.
 
 3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
 
