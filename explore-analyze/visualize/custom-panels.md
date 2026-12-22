@@ -282,18 +282,18 @@ serverless: preview
 stack: preview 9.7+
 ```
 
-A panel can narrow the whole dashboard. For example, a ranked list of countries can let viewers select a country to filter the dashboard by it. When a viewer selects a button, {{kib}} adds a filter pill to the dashboard. The panel with the button, and any other panel that the filter applies to, then shows only the matching data. The viewer can change or remove the pill like any other. In the following example, the list shrinks to the selected country until the viewer does so.
+A custom panel can filter the whole dashboard. For example, viewers can select a country in a ranked list to filter the dashboard by that country. {{kib}} adds a filter pill that they can change or remove like any other. The filter also applies to the panel with the buttons. In the following example, the list shrinks to the selected country until the viewer removes the pill.
 
 A filter button is a `<button>` element in your template with the following attributes:
 
 | Attribute | Description |
 | --- | --- |
 | `data-cc-action` | Set to `"filter"`, the only action available. |
-| `data-cc-field` | A column that the panel's query returns. |
-| `data-cc-value` | The value to filter on, usually inserted from the row with a Liquid tag. |
+| `data-cc-field` | A column that one of the panel's queries returns. A panel without a query can't filter. |
+| `data-cc-value` | The value to filter on, usually the `.value` of that column in the current row. |
 | `data-cc-op` | Optional. `is` (default) filters for the value, and `is_not` filters it out. |
 
-The following query returns the five countries with the most requests. In the template, each country is a button that filters the dashboard by that country:
+The following query returns the five countries with the most requests in the **Sample web logs** [sample data](/manage-data/ingest/sample-data.md). In the template, each country is a button that filters the dashboard by that country:
 
 ```esql
 FROM kibana_sample_data_logs
@@ -315,12 +315,14 @@ Keep the following in mind when you add filter buttons:
 
 - Only a `<button>` element filters. Links and other elements ignore the attributes.
 - If the column is a field of your data, or the query renames a field (for example `BY country = geo.dest`), {{kib}} filters the dashboard on that field. If the query creates a new column, for example with `EVAL size = CASE(...)`, {{kib}} adds an {{esql}} filter pill. That pill narrows only the panels whose {{esql}} queries create a column with the same name.
-- Write numbers plainly, such as `12.5`, and booleans as `true` or `false`.
+- If the query changes a field's values but keeps its name, for example `EVAL bytes = bytes / 1024`, the button filters the original field with the changed value. Give the column a new name instead.
 - Put attribute values that come from your data in double quotes. An unquoted value ends at its first space: `New York` becomes `New`.
+- Write numbers without units or thousands separators, such as `1234.5`, and booleans as `true` or `false`.
 - When a viewer selects a value that already has a filter, {{kib}} changes that filter to the button's operator instead of adding a second one. Selecting the same button again doesn't remove the filter.
-- A button that doesn't follow these rules does nothing, and {{kib}} shows no error.
-- Buttons filter only on a dashboard. In a panel shown in a chat conversation, they do nothing until you save the panel to a dashboard.
+- If `data-cc-field` doesn't name a returned column, or the value is empty or doesn't match the column type, selecting the button does nothing and {{kib}} shows no error.
 - A panel with filter buttons can't use form controls, such as the radio inputs behind CSS-only tabs. Refer to [Limitations](#custom-panels-limitations).
+
+Filter buttons work on a dashboard, not in **Run preview** or in a panel shown in a chat conversation. To test a button, save the dashboard and select the button in view mode.
 
 If you generate the panel with chat, ask for the buttons in your prompt. For example: "Show the top 10 hosts as buttons. Selecting a host filters the dashboard by that host."
 
@@ -361,11 +363,11 @@ To use a time range for this panel only, hover over the panel, select {icon}`gea
 
 Custom panels render in a sandbox that protects the dashboard and your browser:
 
-- JavaScript doesn't run. `<script>` tags and inline event handlers have no effect. For interactivity, use CSS only: `:hover` rules for tooltips, or hidden radio inputs with `:checked` rules for tabs.
+- JavaScript doesn't run. `<script>` tags and inline event handlers have no effect. To show tooltips or switch views without JavaScript, use CSS: `:hover` rules for tooltips, or hidden radio inputs with `:checked` rules for tabs.
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` On a dashboard, filter buttons and CSS-only tabs don't work in the same panel. When a panel has [filter buttons](#custom-panels-filter-dashboard), {{kib}} removes its `form`, `input`, `textarea`, `select`, and `label` elements and keeps their text. Hidden radio inputs can't switch tabs. For a section that expands and collapses, use `<details>` with a `<summary>`.
 - Links work only for dashboards and **Discover**. For details, refer to [Link to dashboards and Discover](#custom-panels-links).
 - External resources don't load: no scripts, fonts, or images from URLs. For icons and illustrations, use inline SVG, CSS shapes, or Unicode symbols.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` {{kib}} escapes values from your data as text. The Liquid `raw` filter, which turns escaping off, has no effect, and markup that the `echo` or `cycle` tags write shows as text.
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` The Liquid `raw` filter and the `echo` and `cycle` tags can't add markup. The `raw` filter has no effect, and markup that `echo` or `cycle` write shows as text.
 - A template can't exceed 500 KB.
 - The number of {{esql}} queries a panel can hold depends on your version:
   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` Up to 10 queries. For details, refer to [Use several queries in one panel](#custom-panels-several-queries).
