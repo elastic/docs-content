@@ -121,7 +121,7 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
      | WHERE type IS NOT NULL
      ```
 
-     To get results from the sample data, set the dashboard time range from 15 days ago to 60 days from now. With your own data, detection needs at least 22 time buckets with data in the time range.
+     To get results from the sample data, set the dashboard time range from 15 days ago to 60 days from now. With your own data, detection needs at least 22 data points per group, such as 22 days of data with one-day buckets.
 
 3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
 
