@@ -106,6 +106,8 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
 - {applies_to}`serverless: ga` A project of any type, except {{observability}} projects on the Logs Essentials tier.
 - {applies_to}`stack: ga` A [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
 
+{applies_to}`stack: ga` To follow these steps, the **Enable ES|QL** advanced setting must also be on, as it is by default. When it's off, **Change point detection** opens an older form with no **Write a query** option and no preview.
+
 1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 2. To define the query, select **Build with form** or **Write a query**:
 
@@ -140,7 +142,5 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
 5. Select **Confirm configurations**.
 
 **Result:** The panel appears on the dashboard.
-
-If the **Enable ES|QL** advanced setting is off, **Change point detection** opens an older change point form instead of these steps.
 
 To change a chart later, open the panel menu in edit mode and select **Edit change point detection**. The flyout opens with the panel's current settings. You can't change the view type of an existing panel. If you wrote the query yourself, or the form can't otherwise recreate the saved query, the flyout opens in **Write a query**. You edit a table like any other Discover session panel. Refer to [Manage Discover session panels on a dashboard](/explore-analyze/discover/use-sessions-in-dashboards.md#manage-discover-session-panels).
