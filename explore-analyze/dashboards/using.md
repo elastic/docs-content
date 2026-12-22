@@ -73,6 +73,7 @@ You can create filter pills by:
 
 - **Clicking on chart elements**, such as data points, bars, or slices.
 - **Using legend actions**: Hover over a legend item and select **Filter for** or **Filter out** to filter the dashboard by a specific series.
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **Selecting a button in a custom panel**: If the panel's template has filter buttons, select one to filter the dashboard by its value. Refer to [Filter the dashboard from a custom panel](../visualize/custom-panels.md#custom-panels-filter-dashboard).
 
 :::{note}
 :applies_to: {"stack": "ga 9.4", "serverless": "ga"}
@@ -248,6 +249,10 @@ If a panel raises a question that the dashboard can't answer, you can open the d
 * **Lens visualizations**: Open the panel menu and select **Explore in Discover**. **Discover** opens with the panel's data, and with the dashboard's filters, query, and time range applied. On {{esql}} panels, {{kib}} turns the dashboard filters and query into a `WHERE` clause and drops filters that {{esql}} can't express.
 
     The option doesn't appear when {{kib}} can't trace a chart back to one set of documents, for example when the chart has several data layers or a time shift. While you edit a visualization, you can also [explore its data in Discover](../visualize/lens.md#explore-lens-data-in-discover) from the editor toolbar.
+
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **Custom panels**: Open the panel menu and select **Explore in Discover**. **Discover** opens in a new browser tab and runs the panel's {{esql}} query in a [**Discover** tab](/explore-analyze/discover/work-with-tabs.md) named after the panel. The dashboard's time range, controls, and Fast mode setting carry over. {{kib}} adds the dashboard's query and filters, including filters from panel buttons, to the {{esql}} query as `WHERE` conditions, and drops filters that {{esql}} can't express.
+
+    The option appears only when the [custom panel](../visualize/custom-panels.md) has one query.
 
 * **Discover sessions**: In view mode, open the panel menu and select **Open in Discover**. **Discover** opens the session on the tab that the panel displays. If the session exists only on the dashboard, **Discover** opens with the panel's query, filters, and columns instead.
 
