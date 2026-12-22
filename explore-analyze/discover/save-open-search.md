@@ -82,6 +82,8 @@ stack: ga 9.7+
 
 To import a Discover session, you can use a JSON file that holds the session definition. You can get that JSON file with [**Export JSON**](export-discover-session.md#export-discover-session-json), or from the `data` object in a response of the [Discover sessions API]({{kib-apis}}group/endpoint-discover-sessions). The new session has the tabs, time filter, and refresh interval that the file includes.
 
+If you have an NDJSON file from a saved objects export, import it from the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page instead.
+
 1. In the application menu in Discover, select {icon}`ellipsis` **More** → **Open session**.
 2. In the **Open Discover session** flyout, select {icon}`upload` **Import session**.
 3. Under **Select a JSON file**, select your file. The file can be up to 1 MB. {{kib}} checks the file.
@@ -90,17 +92,15 @@ To import a Discover session, you can use a JSON file that holds the session def
 
 **Result:** {{kib}} saves the file as a new session in your space, shows a confirmation message, and opens the session. You don't need to select **Save**. Importing never updates an existing session. Importing the same file again creates another session.
 
-If you have an NDJSON file from a saved objects export, import it from the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page instead.
-
 ### Fix import errors and warnings [import-discover-session-messages]
 
 {{kib}} checks the file as soon as you select it. An error keeps **Import** unavailable. A warning leaves **Import** available.
 
 | Message | What it means | What to do |
 |---|---|---|
-| The selected file is too large. The maximum size is 1 MB. | The file is larger than 1 MB. | Select a smaller file. |
-| The selected file does not contain valid JSON. | The file isn't valid JSON. | Select a different file. |
-| The file could not be imported. | {{kib}} can't validate the file, for example because it isn't a full Discover session definition. | Select **Show details** to see why {{kib}} rejected the file, such as a missing property or a property that it doesn't recognize. Then fix the file or select a different one. A valid file comes from **Export JSON**, or is the `data` object of a Discover sessions API response. The whole API response isn't valid. If **Show details** doesn't appear, check the file and try again later. If the error persists, contact your administrator. |
+| The selected file is too large. The maximum size is 1 MB. | The file is larger than 1 MB. | Export the session again with [**Export only the current tab**](export-discover-session.md#export-discover-session-json) turned on, one tab at a time, and import each file. Each file creates its own session. If a single tab is still too large, shorten its query or remove unneeded filters and columns before you export. |
+| The selected file does not contain valid JSON. | The file has a syntax error, or it holds more than one JSON document, as an NDJSON file does. | Open the file in a text editor and look for a syntax error, such as a missing comma or a bracket that isn't closed. |
+| The file could not be imported. | {{kib}} can't validate the file, for example because it isn't a full Discover session definition. | Select **Show details** to see why {{kib}} rejected the file, such as a missing property or a property that it doesn't recognize. Then correct that property in the file, or export the session again. A valid file comes from **Export JSON**, or is the `data` object of a Discover sessions API response. The whole API response isn't valid. If **Show details** doesn't appear, check the file and try again later. If the error persists, contact your administrator. |
 | Unsupported properties were removed. | The file has properties that a Discover session doesn't support. {{kib}} leaves them out of the imported session. | Select **Show details** to see what {{kib}} removed. |
 | Review import warnings. | The session refers to related items, such as data views or tags. {{kib}} imports only the session. This warning also lists any removed properties. | Select **Show details** to see the type and ID of each item. Make sure that these items exist in the space or cluster where you import. |
 
