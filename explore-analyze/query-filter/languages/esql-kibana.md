@@ -654,7 +654,7 @@ The query profile is a view of the **Inspector**. It's available when you inspec
 ### Open the query profile [esql-kibana-query-profile-open]
 
 1. Open the **Inspector** for the query you want to profile:
-   - In **Discover**, hover over the active tab and select the {icon}`boxes_vertical` **Actions** icon, then select **Inspect**. You can also select **Inspect tab** from the application menu. If you don't see it there, open {icon}`ellipsis` **More**.
+   - In **Discover**, hover over the active tab and select the {icon}`boxes_vertical` **Actions** icon, then select **Inspect**. You can also select {icon}`ellipsis` **More** → **Inspect tab** in the application menu.
    - In **Dashboards**, open the panel menu and select **Inspect**.
 2. In the **Inspector**, change **View: Requests** (or **View: Data** for a dashboard panel) to **View: Query profile**.
 
