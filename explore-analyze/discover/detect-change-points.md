@@ -52,7 +52,7 @@ In this example, you use the sample web logs data to detect changes in the avera
 To investigate the results further, you can:
 
 - **Attach a chart to a case**: Hover over the chart and select **Add to case**. Then select an existing case or create a case. You need the `All` [**Cases** privilege](../cases/control-case-access.md#give-full-access) to use this action.
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` **Ask an AI agent about a chart**: From the chart actions, select **Add to chat**, then ask your question, for example what else changed at that time. Refer to [Ask about a chart](analyze-discover-data-with-ai.md#ask-about-chart).
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` **Ask an AI agent about a chart**: Hover over the chart and select **Add to chat** from the chart actions. Then ask your question, for example how much the values dropped after the change. Refer to [Ask about a chart](analyze-discover-data-with-ai.md#ask-about-chart).
 - **Inspect a change point**: Expand a change point in the results table. The **Overview** tab shows its chart, plus the time, field, metric, change point type, p-value, and a description. Next to the p-value, a **high**, **moderate**, or **low** badge shows how significant the change is.
 - **Look at one change in detail**: From the chart actions, select **Open in a new Discover tab** to open the series in a focused time range around the detected change. For queries that read from an index, the new tab shows the source documents.
 

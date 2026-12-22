@@ -6,17 +6,19 @@ applies_to:
 products:
   - id: kibana
 type: how-to
-description: Ask an AI agent to analyze the full dataset behind your Discover ES|QL query, chart the main finding, and suggest drill-down queries, or ask it about a chart.
+description: Ask an AI agent to analyze the full dataset behind your Discover ES|QL query, chart the main finding, and suggest drill-down queries. You can also ask the agent about a chart.
 ---
 
 # Analyze your data with AI in Discover
 
 If you want to know what is behind your {{esql}} results without writing the aggregation queries yourself, you can ask an AI agent. An agent is an AI assistant that answers questions about your data in a chat. In **Discover**, the agent runs aggregation queries on the full data behind your results, charts the main finding, and suggests follow-up queries. If your query already aggregates the data, for example with `STATS`, the agent works from the rows shown instead and runs at most one extra query. It does this with the [`discover-data-analysis` skill](../ai-features/agent-builder/builtin-skills-reference.md#agent-builder-discover-data-analysis-skill), a built-in set of instructions and tools for this task. [{{agent-builder}}](../ai-features/elastic-agent-builder.md) provides the agents and skills.
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` If your question is about a chart, in {{esql}} mode or classic mode, you can [send that chart to the agent](#ask-about-chart).
+
 ## Before you begin
 
 - To have the agent [analyze your results](#start-an-analysis), make sure **Discover** is in {{esql}} mode. Classic mode doesn't support this analysis. To switch, refer to [Switch to Discover's {{esql}} mode](switch-esql-mode.md#switch-discover-query-mode).
-- Make sure {{agent-builder}} is available for your deployment or project. On {{stack}}, it requires an Enterprise [subscription](https://www.elastic.co/pricing). On {{serverless-short}}, it requires the appropriate [project feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md#project-features-add-ons). The agent also needs an AI model to answer with. {{ech}} and {{serverless-short}} include preconfigured models. On other deployments, configure a model first. Refer to [Get started with {{agent-builder}}](../ai-features/agent-builder/get-started.md).
+- Make sure {{agent-builder}} is available for your deployment or project. On {{stack}}, it requires an Enterprise [subscription](https://www.elastic.co/pricing). On {{serverless-short}}, it requires the appropriate [project feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md#project-features-add-ons). Your role also needs [access to {{agent-builder}}](../ai-features/agent-builder/permissions.md). The agent needs an AI model to answer with. {{ech}} and {{serverless-short}} include preconfigured models. On other deployments, configure a model first. Refer to [Get started with {{agent-builder}}](../ai-features/agent-builder/get-started.md).
 - Run a query so results are loaded in the table.
 
 ## Start an analysis
@@ -49,24 +51,19 @@ serverless: ga
 stack: ga 9.7+
 ```
 
-If a spike or a drop in a chart raises a question, you can send that chart to the agent instead of describing it. The agent gets the chart with its time range and the data it's based on. This works in both {{esql}} mode and classic mode.
+If a spike or a drop in a chart raises a question, you can send that chart to the agent instead of describing it. The agent gets a copy of the chart, with the query and time range behind it.
 
 1. In **Discover**, add the chart to the chat:
 
-   - **Chart of your query results**: Next to the chart, select {icon}`add_to_chat` **Add to chat**.
-   - **[Metric](/solutions/observability/infra-and-hosts/discover-metrics.md), [change point](detect-change-points.md), or [trace](/solutions/observability/apm/discover-traces.md#traces-overview-charts) chart**: Hover over the chart, then select **Add to chat** from the chart actions.
+   - **Chart shown with your results, in {{esql}} mode or classic mode**: Next to the chart, select {icon}`add_to_chat` **Add to chat**.
+   - **Other charts in {{esql}} mode**: Hover over a [metric](/solutions/observability/infra-and-hosts/discover-metrics.md), [change point](detect-change-points.md), or [trace overview](/solutions/observability/apm/discover-traces.md#traces-overview-charts) chart, then select **Add to chat** from the chart actions.
 
-   The chart is attached to your next message. If the chat was closed, it opens. If you don't see **Add to chat**, check that [{{agent-builder}} is available and has an AI model](#before-you-begin).
+   The chart is attached to your next message. If the chat is closed, it opens. If you don't see **Add to chat**, check the [requirements for {{agent-builder}}](#before-you-begin).
 
 2. To ask about several charts together, add the others in the same way.
 3. Enter your question. For example, `When did the traffic start to increase?` or `Are these two metrics related?`.
 
-**Result:** The agent answers in the chat, based on the data behind the chart.
-
-You can also ask the agent to change the chart, for example to break it down by host. The chart in **Discover** stays the same, and what the agent does depends on the mode:
-
-- **{{esql}} mode**: The agent changes its copy of the chart and shows the new version in the chat. To keep it, [save it to a dashboard](../ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md#how-single-visualizations-appear-in-chat).
-- **Classic mode**: The agent can't change its copy of the chart. It asks you before it creates a new version in {{esql}}.
+**Result:** The agent answers in the chat. From there, you can keep asking, or ask for a different version of the chart, for example one broken down by host. If the chart comes from classic mode, the agent asks you to confirm first, because the new version uses {{esql}}. The new version appears in the chat, and the chart in **Discover** stays the same. To keep the new version, [save it to a dashboard](../ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md#how-single-visualizations-appear-in-chat).
 
 ## Next steps
 
