@@ -15,3 +15,5 @@ The request **Inspector** is available in **Discover** and for all **Dashboards*
     * {applies_to}`serverless:` **Projects**: Replaces **Clusters and shards** when your project has linked projects for [{{cps}}](/explore-analyze/cross-project-search.md). Lists the projects the request searched, so you can check which projects your query reached. Each row shows the project's status, response time, provider, region, and tag count. Expand a row to see its shard breakdown. This tab is not available for Vega visualizations.
     * **Request**: Provides a full view of the request, which you can copy or **Open in Console** to refine, if needed.
     * **Response**: Provides a full view of the response returned by the request.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` For {{esql}} requests, the **View** dropdown also has **Query profile**, which shows where the query spends its time. Refer to [](/explore-analyze/query-filter/languages/esql-kibana.md#esql-kibana-query-profile).

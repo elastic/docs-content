@@ -168,6 +168,7 @@ Choose the entry point that matches what you want to do:
 - [**Generate {{esql}} from a comment**](#esql-kibana-ai-comment) to add or change a single pipe inside the query you're writing.
 - [**Fix query errors with AI**](#esql-kibana-ai-fix) when a query fails validation.
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` [**Explain a failed query with AI**](#esql-kibana-ai-explain) in **Discover**, when a query returns an error after you run it.
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` [**Ask AI for a faster version of the query**](#esql-kibana-query-profile-ai) from the **Inspector**'s query profile, when a query runs slowly.
 
 **Requirements**
 
@@ -644,6 +645,78 @@ An approximate query returns your usual `STATS` columns, plus two extra columns 
 :::
 
 For more details, refer to [Approximate `STATS` queries](elasticsearch://reference/query-languages/esql/esql-query-approximation.md).
+
+
+## Find where an {{esql}} query spends its time [esql-kibana-query-profile]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+When an {{esql}} query runs slowly, you can inspect the query profile to see where the time goes: how long {{es}} spends planning the query and running it, which commands take the most time, and where the work waits. Use it to decide what to change in the query, or copy the full profile to share it when you report an issue or open a support case.
+
+The query profile is a view of the **Inspector**. It's available when you inspect an {{esql}} query in **Discover** or in a dashboard panel built from {{esql}}.
+
+### Open the query profile [esql-kibana-query-profile-open]
+
+1. Open the **Inspector** for the query you want to profile:
+   - In **Discover**, hover over the active tab and select the {icon}`boxes_vertical` **Actions** icon, then select **Inspect**. You can also select {icon}`ellipsis` **More** → **Inspect tab** in the application menu.
+   - In **Dashboards**, open the panel menu and select **Inspect**.
+2. In the **Inspector**, change **View: Requests** (or **View: Data** for a dashboard panel) to **View: Query profile**. This view appears only when the **Inspector** has an {{esql}} request.
+
+   {{kib}} runs the query again with profiling turned on and shows the profile of that second run. The original request and its results don't change.
+3. If the **Inspector** has several {{esql}} requests, for example for a chart with more than one layer, select the one to profile from the **Request** list.
+
+To get a new profile of the same request, select **Profile again**. If the request changed after the profile was taken, for example because the panel refreshed, the view tells you, and **Profile again** profiles the new request.
+
+### Read the profile [esql-kibana-query-profile-read]
+
+Start with the summary to see what kind of work is slow, then use the tabs to find where it happens.
+
+The summary shows:
+
+- Whether the time goes to **Planning** or **Execution**.
+- Which kind of work takes the most time, such as **Read**, **Compute**, or **Aggregate and sort**.
+
+Then open the tab that answers your question:
+
+- **Timeline**: Is the query working, waiting, or held back by one slow part? See the parts of the query that ran in parallel, called drivers, and when each one waited. Select one to see its steps and how many rows went in and out. A warning appears when one part took much longer than the others, for example because a node holds more data.
+- **By command**: Which part of the query should you change? See each command's share of the time. A command can show little or no time when {{es}} merged it into another step, such as a filter that moves into the search. In **Discover**, you can also [show these shares on your query](#esql-kibana-query-profile-editor).
+- **JSON**: Do you need to share the profile? Copy it in full, as {{es}} returned it. It doesn't contain the result rows, but it can contain parts of your query and node names. Check it before you share it.
+
+### Show each command's share on your query in Discover [esql-kibana-query-profile-editor]
+
+In **Discover**, you can see which commands take the most time without leaving your query: The editor shows each command's share next to that command. This isn't available for dashboard panels.
+
+1. In the query profile, open the **By command** tab.
+2. Select **Show on query**. This button appears only while the editor holds the query that you profiled.
+
+   The editor puts a stripe next to each line that has a command that took time, and shows the command's share of the time at the end of the line. The color gets warmer as the share grows.
+3. To see the command and the steps that took the time, hover over a share.
+4. To remove the marks, select **Hide on query**.
+
+The marks describe the run you profiled and don't change your query text or results. They stay on the query when you close the **Inspector**, and disappear when you edit the query or run it again.
+
+### Ask AI for a faster version of the query [esql-kibana-query-profile-ai]
+```{applies_to}
+serverless: preview
+stack: preview 9.7+
+```
+
+When the profile shows that a query is slow, you can ask AI to look for an equivalent version that runs faster and test it against the original without leaving the **Inspector**.
+
+This feature has the same requirements as the other {{esql}} AI features. Refer to [](#esql-kibana-ai-assistance).
+
+The AI can be wrong, so test a suggestion before you use it. {{kib}} doesn't run or apply it by itself.
+
+1. In the query profile, select **Suggest a faster query**.
+
+   {{kib}} sends your query and its profile to the [AI model that the editor uses](#esql-kibana-ai-assistance). The AI returns a rewritten query with a short reason, or **No safe improvement found** with the reason.
+2. To test the suggestion, select **Profile this suggestion**. {{kib}} runs it with profiling and compares it with the original.
+3. Review the comparison:
+   - How long each of the two runs took.
+   - Whether the columns, rows, and values match. If they differ, the suggestion isn't equivalent to your query, or your data changed between the two runs. For results of more than 500,000 cells (rows times columns), {{kib}} compares only the columns and the number of rows, not the values.
+4. To use the suggestion, copy it from the code block and replace your query with it.
 
 
 ## Related pages
