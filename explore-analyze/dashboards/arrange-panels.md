@@ -14,10 +14,11 @@ type: how-to
 
 Customize your dashboard layout by arranging panels into logical groups and adjusting their size and position. When panels are well organized, your dashboard becomes easier to read, loads faster, and helps viewers locate important information more quickly.
 
+To decide what goes where and how it should look, refer to [Dashboard design best practices](dashboard-design-best-practices.md). This page covers the mechanics of the grid, sections, and panels.
+
 This page covers:
 
-- [Dashboard grid layout and best practices](#dashboard-grid-layout)
-- [Layout examples](#dashboard-layout-examples)
+- [Dashboard grid layout and panel sizes](#dashboard-grid-layout)
 - [Collapsible sections](#collapsible-sections)
 - [Moving and resizing panels](#resizing-containers)
 - [Customizing a panel's title, description, and border](#customize-panel-settings)
@@ -28,72 +29,27 @@ This page covers:
 
 To organize dashboard panels, you need the **All** privilege for the **Dashboard** feature in {{product.kibana}}.
 
-## Dashboard grid layout and best practices [dashboard-grid-layout]
-
-:::{tip}
-:applies_to: {"serverless": "preview", "stack": "preview 9.6+"}
-To have an agent apply layout practices like these to a dashboard you already built, [enhance it with AI](enhance-dashboard-with-ai.md).
-:::
+## Dashboard grid layout and panel sizes [dashboard-grid-layout]
 
 Dashboards use a 48-column grid with rows of fixed height. When you move or resize a panel, it snaps to column and row boundaries on this grid. New panels are created at half width (24 columns) by default.
 
 Size panels to match what they show. Use these as starting points and adjust for the density of your data:
 
-| Chart type | Recommended width | Recommended height (rows) |
-| ---------- | ----------------- | ------------------------- |
-| Metric | Quarter (12) | 4–6 |
-| Metric (on dense row) | Sixth (8) | 4–5 |
-| Bar chart, gauge, pie | Half (24) | 8–12 |
-| Line chart, area chart (time series) | Third (16) to full (48) | 12–15 |
-| Heat map | Full (48) | 15–25 |
-| Table | Half (24) to full (48) | 15+ |
+| Panel type | Recommended width (columns) | Recommended height (rows) |
+| ---------- | --------------------------- | ------------------------- |
+| Metric | 12, or 8 or 6 on dense rows | 5–6 |
+| Gauge | 12 | 8 |
+| Line, area, or bar chart | 24, or 48 for the main time series | 10 |
+| Heat map, tag cloud, treemap, waffle, or mosaic chart | 24 | 10 |
+| Pie chart | 12 | 10 |
+| Table | 24–48 | 12–16 |
+| Text panel | 24–48 | 4–9 |
 
-Consider the following best practices to keep dashboards scannable as you add panels:
+Metrics stay small so that a row can hold several of them. A row of four metrics uses 12 columns each, six metrics use 8 columns each, and eight metrics use 6 columns each.
 
-* **Place KPIs and key trends above the fold.** On a 1080p screen, roughly 20–24 rows are visible without scrolling. Put metrics in the top row so viewers see the most important information first. Aim for 8–12 panels above the fold.
-* **Keep heights consistent within a row.** When several panels sit side by side, use the same height for all of them. Mismatched heights leave awkward gaps and make the row harder to read.
-* **Match panel width to importance.** Give primary charts more horizontal room, and group compact KPI metrics into narrower panels along a single row.
-* **Order panels from summary to detail.** Lead with high-level metrics, follow with time series trends, then add breakdowns and distributions such as top-N rankings. When you use sections, keep each section to one of those purposes: summary metrics, trends, or breakdowns.
-* **Separate secondary content with collapsible sections.** When a dashboard accumulates supporting panels and detail tables, place them inside a [collapsible section](#collapsible-sections) so the primary view stays focused and the dashboard loads faster.
-* **Don't use text panels as section headers.** They take up vertical space without showing data. Use collapsible section labels and descriptive panel titles instead.
+$$$dashboard-layout-examples$$$ For layouts that combine these sizes, and for guidance on ordering and grouping panels, refer to [Dashboard design best practices](dashboard-design-best-practices.md).
 
-### Layout examples [dashboard-layout-examples]
-
-**Starting point**: a metric row, two half-width charts, and a detail table.
-
-```text
-┌──────────┬──────────┬──────────┬──────────┐
-│  Metric  │  Metric  │  Metric  │  Metric  │  4 × 12 cols, ~5 rows
-├──────────┴──────────┼──────────┴──────────┤
-│  Chart              │  Chart              │  2 × 24 cols, ~10–12 rows
-├─────────────────────┴─────────────────────┤
-│  Table or distribution chart              │  48 cols, 15+ rows
-└───────────────────────────────────────────┘
-```
-
-::::{dropdown} Screenshot
-![A polished dashboard with metrics at the top, time series charts in the middle, and a bar chart and table at the bottom](/explore-analyze/images/kibana-learning-tutorial-dashboard-polished.png "")
-::::
-
-**Dense layout**: six compact metrics, two rows of three charts at third width, and a table.
-
-```text
-┌────────┬────────┬────────┬────────┬────────┬────────┐
-│ Metric │ Metric │ Metric │ Metric │ Metric │ Metric │  6 × 8 cols, ~5 rows
-├────────┴────────┼────────┴────────┼────────┴────────┤
-│  Chart          │  Chart          │  Chart          │  3 × 16 cols, ~12 rows
-├─────────────────┼─────────────────┼─────────────────┤
-│  Chart          │  Chart          │  Chart          │  3 × 16 cols, ~12 rows
-├─────────────────┴─────────────────┴─────────────────┤
-│  Table                                              │  48 cols, 15+ rows
-└─────────────────────────────────────────────────────┘
-```
-
-::::{dropdown} Screenshot
-![A Kibana dashboard showing KPI metrics at the top, followed by charts and a data table](/explore-analyze/images/kibana-dashboard-overview.png "")
-::::
-
-When you use the [Dashboards API](create-dashboards-programmatically.md) to author dashboards, you specify `x`, `y`, `w`, and `h` as grid coordinates directly. The dashboard editor's automatic packing no longer applies, so the same guidelines apply in your panel definitions.
+When you use the [Dashboards API](create-dashboards-programmatically.md) to author dashboards, you specify `x`, `y`, `w`, and `h` as grid coordinates directly. The dashboard editor's automatic packing no longer applies, so the same sizes apply in your panel definitions.
 
 ### Panel limits [dashboard-panel-limits]
 ```{applies_to}
