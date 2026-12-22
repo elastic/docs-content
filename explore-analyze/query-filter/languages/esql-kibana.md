@@ -647,7 +647,7 @@ serverless: ga
 stack: ga 9.7+
 ```
 
-When an {{esql}} query runs slowly, the query profile shows where the time goes: how long {{es}} spends planning the query and running it, which commands take the most time, and where the work waits. Use it to decide what to change in the query, or copy the full profile to share it when you report an issue or open a support case.
+When an {{esql}} query runs slowly, you can inspect the query profile to see where the time goes: how long {{es}} spends planning the query and running it, which commands take the most time, and where the work waits. Use it to decide what to change in the query, or copy the full profile to share it when you report an issue or open a support case.
 
 The query profile is a view of the **Inspector**. It's available when you inspect an {{esql}} query in **Discover** or in a dashboard panel built from {{esql}}.
 
