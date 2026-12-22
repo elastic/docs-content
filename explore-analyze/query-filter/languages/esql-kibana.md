@@ -699,12 +699,7 @@ stack: preview 9.7+
 
 When the profile shows that a query is slow, you can ask AI to look for an equivalent version that runs faster and test it against the original without leaving the **Inspector**.
 
-::::{admonition} Requirements
-**Suggest a faster query** has the same requirements as the other {{esql}} AI features. Refer to [](#esql-kibana-ai-assistance).
-
-- Without the required license, the action doesn't appear.
-- With a license but no configured model, selecting it shows **No AI connector is set up.** and, if your role lets you manage connectors, a **Set up a connector** link.
-::::
+This feature has the same requirements as the other {{esql}} AI features. Refer to [](#esql-kibana-ai-assistance).
 
 The AI can be wrong, so test a suggestion before you use it. {{kib}} doesn't run or apply it by itself.
 
