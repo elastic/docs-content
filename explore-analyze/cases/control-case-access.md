@@ -34,6 +34,7 @@ The following table shows the minimum privileges required for each activity. Hig
 | Manage connectors and push cases externally | **Cases: All** + **{{connectors-feature}}: All** (under **Management**) |
 | Manage case templates and the field library  {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5` | **Cases: All** + **Manage templates** sub-feature privilege |
 | Add alerts to cases | **Cases: All** + alert privileges for your solution (refer to [Give access to add alerts to cases](#give-alerts-access) for more information) |
+| Run workflows on cases {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | **Cases: All** + **Execute** Workflows sub-feature privilege (refer to [Run a workflow on cases](manage-cases.md#run-workflow-from-case) for more information) |
 | Report on case data in the spaces and solutions your Cases privilege covers, with the analytics indices {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5` | **Cases: Read** |
 | Report on case data beyond the spaces and solutions your Cases privilege covers, with the analytics indices | **read** and **view_index_metadata** {{es}} index privileges (refer to [Give access to the case analytics indices](#give-analytics-access) for more information) |
 
