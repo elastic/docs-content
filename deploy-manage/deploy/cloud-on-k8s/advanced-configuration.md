@@ -48,10 +48,13 @@ Starting with version 8.0.0 you will also need to ensure that your {{kib}} insta
 ```yaml
 apiVersion: kibana.k8s.elastic.co/v1
 kind: Kibana
-config:
-  xpack.fleet.packages:
-  - name: apm
-    version: latest
+metadata:
+  name: quickstart
+spec:
+  config:
+    xpack.fleet.packages:
+    - name: apm
+      version: latest
 ```
 
 
