@@ -674,7 +674,7 @@ The view starts with a summary of the total duration, how it splits between plan
 
 ### Show each command's share on your query in Discover [esql-kibana-query-profile-editor]
 
-In **Discover**'s {{esql}} mode, you can show the **By command** shares on the query itself, next to the commands they belong to. In dashboard panels, the query profile has the same tabs but no **Show on query** button.
+In **Discover**, you can show the **By command** shares on the query itself, next to the commands they belong to. This isn't available for dashboard panels, where the query profile has the same tabs but no **Show on query** button.
 
 To mark the query, open the **By command** tab and select **Show on query**. The editor puts a stripe next to each line that has a command that took time, and shows the command's share of the operator time at its end. The color gets warmer as the share grows. Hover over a share to see the command and the operators that took the time. The marks stay on the query when you close the **Inspector**.
 
