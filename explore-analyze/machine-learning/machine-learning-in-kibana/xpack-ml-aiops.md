@@ -128,6 +128,15 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
    With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, add `| WHERE type IS NOT NULL` to your query for the same result.
 
 4. Check the preview. **Confirm configurations** stays disabled until the preview loads without an error.
+
+   With the sample query and **Table** selected, the preview lists the spikes and dips for each destination country:
+
+   :::{image} /explore-analyze/images/kibana-change-point-dashboard-preview.png
+   :alt: Change point detection flyout with the sample query and a preview table of spikes and dips by destination country
+   :screenshot:
+   :width: 50%
+   :::
+
 5. Select **Confirm configurations**.
 
 **Result:** The panel appears on the dashboard.
