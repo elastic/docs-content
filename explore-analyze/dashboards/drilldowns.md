@@ -34,11 +34,17 @@ You can add three types of drilldown:
 
 ## Values that cannot open a drilldown [drilldowns-requirements]
 
-A drilldown uses a value from a field in the data source. You cannot filter or open a drilldown from a value created at query time, because that value has no field in the index. This includes a Lens formula, an aggregation result, and an {{esql}} `EVAL` or `STATS` result.
+You cannot filter or open a drilldown from a Lens formula, or from an aggregation result in a visualization that doesn't use {{esql}}, because that value has no field in the index.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If an {{esql}} visualization reads from an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md), you can filter on a column that the view computes, or open a drilldown from its values. The limit applies only to values that the visualization's own query creates.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If an {{esql}} visualization reads from an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md), you can filter on a column that the view computes, or open a drilldown from its values.
+
+If the visualization's own {{esql}} query computes a column, for example with `EVAL` or `STATS`:
+
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` You can filter on the column or open a drilldown from its values. The filter applies only to panels whose {{esql}} query computes a column with the same name.
+- {applies_to}`stack: ga 9.4-9.6` You cannot filter on the column or open a drilldown from its values, because the column has no field in the index.
 
 ::::{dropdown} ES|QL example
+:applies_to: stack: ga 9.4-9.6
 
 In the following query, `status` does not exist in the index. The query creates `status` from `response.keyword`. For that reason, you cannot filter or open a drilldown from `status` in the resulting visualization.
 
@@ -53,17 +59,19 @@ FROM kibana_sample_data_logs
 | KEEP status, `COUNT(*)`
 ```
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` When you hover over a value in an {{esql}} visualization, the chart explains that you cannot filter or open a drilldown from that value because it relies on a field created at query time.
+{applies_to}`stack: ga 9.5-9.6` When you hover over a value in an {{esql}} visualization, the chart explains that you cannot filter or open a drilldown from that value because it relies on a field created at query time.
 
 :::{image} /explore-analyze/images/kibana-esql-query-time-value.png
 :alt: Tooltip on the critical error bar of an ES|QL chart. The tooltip says you cannot filter or drill down from a value created at query time.
 :screenshot:
 :::
 
+::::
+
 :::{tip}
 :applies_to: {"serverless": "ga", "stack": "ga 9.5+"}
 
-From this version, you can filter and open a drilldown when the query gives an index field a new name.
+If the query only gives an index field a new name, you can filter and open a drilldown from its values. The filter applies to the original field, across the whole dashboard.
 
 - Assign the new name in the `BY` clause of `STATS`.
 
@@ -77,8 +85,6 @@ From this version, you can filter and open a drilldown when the query gives an i
   RENAME hostname AS host
   ```
 :::
-
-::::
 
 For more information about filter pills, refer to [Add pills by interacting with visualizations](using.md#_add_pills_by_interacting_with_visualizations).
 

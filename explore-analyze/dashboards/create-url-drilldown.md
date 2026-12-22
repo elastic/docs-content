@@ -32,7 +32,7 @@ The following panel types support URL drilldowns:
 * **Discover** sessions
 * Legacy Kibana visualization types, such as **TSVB**, **Aggregation-based**, and **Timelion**
 
-A drilldown is compatible only with indexed fields. Fields created at query time are not supported. Refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements).
+A drilldown is compatible with indexed fields. Some values that are computed at query time, such as a Lens formula, cannot open a drilldown. For {{esql}} queries, this depends on your version. Refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements).
 
 ## Triggers [url-drilldown-triggers]
 
