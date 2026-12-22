@@ -58,9 +58,9 @@ Each tool wraps one endpoint. The docstrings are the only instructions the model
 
 The following API references define the request and response schemas used by the tools:
 
-- [List AI indices](https://www.elastic.co/docs/api/doc/kibana/operation/operation-get-context-engine-ai-index)
-- [Describe an AI index](https://www.elastic.co/docs/api/doc/kibana/operation/operation-get-context-engine-ai-index-aiindexid-describe)
-- [Query AI indices](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-context-engine-ai-index-query)
+- [List AI indices]({{kib-apis}}operation/operation-get-context-engine-ai-index)
+- [Describe an AI index]({{kib-apis}}operation/operation-get-context-engine-ai-index-aiindexid-describe)
+- [Query AI indices]({{kib-apis}}operation/operation-post-context-engine-ai-index-query)
 
 Every request needs these headers:
 

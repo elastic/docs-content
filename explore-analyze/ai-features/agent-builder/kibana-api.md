@@ -907,7 +907,7 @@ To understand how token usage is calculated and how to view per-response totals 
 
 **Example:** Get token consumption for an agent
 
-This example uses the [get agent consumption data API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-agent-builder-agents-agent-id-consumption) with default pagination.
+This example uses the [get agent consumption data API]({{kib-apis}}operation/operation-post-agent-builder-agents-agent-id-consumption) with default pagination.
 
 ::::{tab-set}
 :group: api-examples

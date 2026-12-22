@@ -396,7 +396,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 **Unique IPs over time**
@@ -532,7 +532,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 ---

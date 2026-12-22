@@ -387,7 +387,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 **Sales by date and continent (pivot table)**
@@ -516,7 +516,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 **Document comparison with custom ranges**
@@ -644,7 +644,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 **Weekly sales with percentage change**
@@ -772,5 +772,5 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::

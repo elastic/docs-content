@@ -48,7 +48,7 @@ The following options are available to create an API key:
 
 * On {{ech}} and {{ece}} deployments, [use the simple API key creation menu](#simple-api-key-creation).
 * On all deployment types, and for more complex key creation needs, [use the API key page](#advanced-api-key-creation).
-* Create an API key [using the {{es}} API]({{es-apis}}/operation/operation-security-create-api-key).
+* Create an API key [using the {{es}} API]({{es-apis}}operation/operation-security-create-api-key).
 
 ### Simple API key creation
 ```{applies_to}

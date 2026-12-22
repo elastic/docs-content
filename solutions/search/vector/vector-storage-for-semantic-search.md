@@ -18,7 +18,7 @@ This guide walks you through choosing a strategy and applying it to a `semantic_
 ## Requirements
 
 - You need a `semantic_text` field that uses an {{infer}} endpoint producing **dense vector embeddings** (such as E5, OpenAI embeddings, or Cohere).
-- If you use a custom model, create the {{infer}} endpoint first using the [Create {{infer}} API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-inference-put).
+- If you use a custom model, create the {{infer}} endpoint first using the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put).
 
 ::::{note}
 These `index_options` do not apply to sparse vector models like ELSER, which use a different internal representation.
@@ -74,7 +74,7 @@ PUT semantic-embeddings-optimized
 }
 ```
 
-1. Reference to a text embedding {{infer}} endpoint. This example uses the built-in E5 endpoint, which is automatically available. For custom models, you must create the endpoint first using the [Create {{infer}} API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-inference-put).
+1. Reference to a text embedding {{infer}} endpoint. This example uses the built-in E5 endpoint, which is automatically available. For custom models, you must create the endpoint first using the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put).
 2. Uses [BBQ](elasticsearch://reference/elasticsearch/mapping-reference/bbq.md) with HNSW indexing for up to 32x memory reduction.
 
 :::{dropdown} Equivalent `curl` command
@@ -127,7 +127,7 @@ PUT semantic-embeddings-flat
   }
 }
 ```
-1. Reference to a text embedding {{infer}} endpoint. This example uses the built-in E5 endpoint, which is automatically available. For custom models, you must create the endpoint first using the [Create {{infer}} API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-inference-put).
+1. Reference to a text embedding {{infer}} endpoint. This example uses the built-in E5 endpoint, which is automatically available. For custom models, you must create the endpoint first using the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put).
 2. BBQ without HNSW for smaller datasets. Uses brute-force search, so queries are slower but indexing is lighter.
 
 :::{dropdown} Equivalent `curl` command
@@ -187,7 +187,7 @@ PUT semantic-embeddings-disk
   }
 }
 ```
-1. Reference to a text embedding {{infer}} endpoint. This example uses the built-in E5 endpoint, which is automatically available. For custom models, you must create the endpoint first using the [Create {{infer}} API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-inference-put).
+1. Reference to a text embedding {{infer}} endpoint. This example uses the built-in E5 endpoint, which is automatically available. For custom models, you must create the endpoint first using the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put).
 2. DiskBBQ keeps vectors compressed on disk, dramatically reducing RAM requirements at the cost of slower queries.
 
 :::{dropdown} Equivalent `curl` command
@@ -238,7 +238,7 @@ PUT semantic-embeddings-int8
   }
 }
 ```
-1. Reference to a text embedding {{infer}} endpoint. This example uses the built-in E5 endpoint, which is automatically available. For custom models, you must create the endpoint first using the [Create {{infer}} API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-inference-put).
+1. Reference to a text embedding {{infer}} endpoint. This example uses the built-in E5 endpoint, which is automatically available. For custom models, you must create the endpoint first using the [Create {{infer}} API]({{es-apis}}operation/operation-inference-put).
 2. 8-bit integer quantization for ~4x memory reduction. For higher compression, use `"type": "int4_hnsw"` (~8x reduction).
 
 :::{dropdown} Equivalent `curl` command

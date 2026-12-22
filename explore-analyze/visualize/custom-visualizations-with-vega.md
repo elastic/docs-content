@@ -223,7 +223,7 @@ curl -X POST "${KIBANA_URL}/api/vega" \
 
 To show the visualization on a dashboard, [add it from the library](visualize-library.md#add-a-library-panel). In a [Dashboards API](../dashboards/create-dashboards-programmatically.md) request, use a `vega` panel with `config.ref_id` set to the `id` that the Vega API returns.
 
-For more information, refer to the [Vega API](https://www.elastic.co/docs/api/doc/serverless/group/endpoint-vega).
+For more information, refer to the [Vega API]({{kib-serverless-apis}}group/endpoint-vega).
 :::::::
 
 To continue with interactive filtering and Query DSL examples, see [Create a stacked area chart from an {{es}} search query](#vega-tutorial-create-a-stacked-area-chart) and [Update {{kib}} filters from Vega](#vega-tutorial-update-kibana-filters-from-vega).
@@ -946,7 +946,7 @@ curl -X POST "${KIBANA_URL}/api/vega" \
 
 To show the visualization on a dashboard, [add it from the library](visualize-library.md#add-a-library-panel). In a [Dashboards API](../dashboards/create-dashboards-programmatically.md) request, use a `vega` panel with `config.ref_id` set to the `id` that the Vega API returns.
 
-For more information, refer to the [Vega API](https://www.elastic.co/docs/api/doc/serverless/group/endpoint-vega).
+For more information, refer to the [Vega API]({{kib-serverless-apis}}group/endpoint-vega).
 :::::::
 
 ### Update {{kib}} filters from Vega [vega-tutorial-update-kibana-filters-from-vega]
@@ -1948,7 +1948,7 @@ curl -X POST "${KIBANA_URL}/api/vega" \
 
 To show the visualization on a dashboard, [add it from the library](visualize-library.md#add-a-library-panel). In a [Dashboards API](../dashboards/create-dashboards-programmatically.md) request, use a `vega` panel with `config.ref_id` set to the `id` that the Vega API returns.
 
-For more information, refer to the [Vega API](https://www.elastic.co/docs/api/doc/serverless/group/endpoint-vega).
+For more information, refer to the [Vega API]({{kib-serverless-apis}}group/endpoint-vega).
 :::::::
 
 ## Vega reference [vega-reference]

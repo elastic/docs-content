@@ -66,7 +66,7 @@ The following search APIs support data streams:
 
 ## Get statistics for a data stream [get-stats-for-a-data-stream]
 
-Use the [data stream stats API]({{es-apis}}operation/operation-indices-data-streams-stats-1) to get statistics for one or more data streams:
+Use the [data stream stats API]({{es-apis}}operation/operation-indices-data-streams-stats) to get statistics for one or more data streams:
 
 ```console
 GET /_data_stream/my-data-stream/_stats?human=true

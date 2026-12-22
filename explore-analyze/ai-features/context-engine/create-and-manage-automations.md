@@ -154,8 +154,8 @@ To delete the detached workflow, delete it separately from the Workflows UI. You
 
 Use the Workflows APIs together with the {{context-engine}} APIs when you need to provision or operate automations programmatically:
 
-1. Create the workflow with the [create workflow API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-workflows-workflow), or modify an existing workflow with the [update workflow API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-put-workflows-workflow-id). Use the [get workflow API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-get-workflows-workflow-id) to retrieve its current definition before changing it.
-2. Attach the workflow by adding its ID to the AI index's `automations` array with the [create or update AI index API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-put-context-engine-ai-index-aiindexid):
+1. Create the workflow with the [create workflow API]({{kib-apis}}operation/operation-post-workflows-workflow), or modify an existing workflow with the [update workflow API]({{kib-apis}}operation/operation-put-workflows-workflow-id). Use the [get workflow API]({{kib-apis}}operation/operation-get-workflows-workflow-id) to retrieve its current definition before changing it.
+2. Attach the workflow by adding its ID to the AI index's `automations` array with the [create or update AI index API]({{kib-apis}}operation/operation-put-context-engine-ai-index-aiindexid):
 
     ```json
     {
@@ -168,7 +168,7 @@ Use the Workflows APIs together with the {{context-engine}} APIs when you need t
     }
     ```
 
-3. Run it with the [run workflow API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-workflows-workflow-id-run), or enable its configured trigger. Use the [get workflow executions API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-get-workflows-workflow-workflowid-executions) to inspect its runs.
-4. To detach it, remove its entry from the AI index's `automations` array. To remove the workflow itself, use the [delete workflow API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-delete-workflows-workflow-id) separately.
+3. Run it with the [run workflow API]({{kib-apis}}operation/operation-post-workflows-workflow-id-run), or enable its configured trigger. Use the [get workflow executions API]({{kib-apis}}operation/operation-get-workflows-workflow-workflowid-executions) to inspect its runs.
+4. To detach it, remove its entry from the AI index's `automations` array. To remove the workflow itself, use the [delete workflow API]({{kib-apis}}operation/operation-delete-workflows-workflow-id) separately.
 
 Updating an AI index replaces its complete record. For an example that preserves the other fields, refer to [Update an AI index with the API](create-and-manage-ai-indices.md#update-ai-index-api).
