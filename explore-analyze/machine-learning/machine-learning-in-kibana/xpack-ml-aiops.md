@@ -106,13 +106,6 @@ You can add a **Change point detection** panel if you have at least the [**Read*
 - {applies_to}`serverless: ga` A project of any type, except {{observability}} projects on the Logs Essentials tier.
 - {applies_to}`stack: ga` A [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
 
-When you add the panel, you can describe what to measure in a form:
-
-- **Data view**: The data to analyze. It needs a time field.
-- **Function** and **Metric field**: The value to track over time, such as the `avg` of `bytes`. The function can be `avg`, `max`, `min`, or `sum`.
-- **Split field** (optional): Looks for changes separately in each value of a keyword or IP field, such as each destination country.
-- **Partitions** (optional): After you select a split field, limits the analysis to the values you select.
-
 ::::::{applies-switch}
 
 :::::{applies-item} {serverless: ga, stack: ga 9.7+}
@@ -120,7 +113,13 @@ When you add the panel, you can describe what to measure in a form:
 1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 2. To define the query, select **Build with form** or **Write a query**:
 
-   - With **Build with form**, select the data view, function, and metric field, and optionally a split field and partitions. {{kib}} builds the {{esql}} query from your selections.
+   - With **Build with form**, {{kib}} builds the {{esql}} query from your selections:
+
+     - **Data view**: The data to analyze. It needs a time field.
+     - **Function** and **Metric field**: The value to track over time, such as the `avg` of `bytes`. The function can be `avg`, `max`, `min`, or `sum`.
+     - **Split field** (optional): Looks for changes separately in each value of a keyword or IP field, such as each destination country.
+     - **Partitions** (optional): After you select a split field, limits the analysis to the values you select.
+
    - With **Write a query**, enter an {{esql}} query that includes a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command.
 
      For example, with the [**Sample web logs** data](/manage-data/ingest/sample-data.md), this query finds changes in the average number of bytes transferred to each destination country:
@@ -169,7 +168,13 @@ To change a chart later, open the panel menu in edit mode and select **Edit chan
 
 2. Select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 3. In **View type**, select **Charts** or **Table**.
-4. Select the data view, function, and metric field, and optionally a split field and partitions.
+4. Describe what to measure:
+
+   - **Data view**: The data to analyze. It needs a time field.
+   - **Function** and **Metric field**: The value to track over time, such as the `avg` of `bytes`. The function can be `avg`, `max`, `min`, or `sum`.
+   - **Split field** (optional): Looks for changes separately in each value of a keyword or IP field, such as each destination country.
+   - **Partitions** (optional): After you select a split field, limits the analysis to the values you select.
+
 5. To show more or fewer change points, change **Max series**. The default is 6 and the maximum is 50. The panel shows the most significant change points first.
 6. Select **Confirm configurations**.
 
