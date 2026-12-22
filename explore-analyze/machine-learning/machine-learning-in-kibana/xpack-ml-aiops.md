@@ -116,7 +116,7 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
 
    With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, the panel uses your query as written.
 
-4. Check the preview. **Confirm configurations** stays disabled until the preview loads without an error, for example an error in your query.
+4. Check the preview. **Confirm configurations** stays disabled until the preview loads without an error.
 5. Select **Confirm configurations**.
 
 **Result:** The panel appears on the dashboard.
