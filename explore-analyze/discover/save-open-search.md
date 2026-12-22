@@ -88,13 +88,13 @@ To import a Discover session, you can use a JSON file that holds the session def
 4. Review the messages in the flyout. If {{kib}} shows an error or a warning, refer to [Fix import errors and warnings](#import-discover-session-messages).
 5. Select **Import**.
 
-**Result:** {{kib}} saves the file as a new session in your space, shows a confirmation message, and opens the session. You don't need to select **Save**. Importing never updates an existing session, so importing the same file again creates another session.
+**Result:** {{kib}} saves the file as a new session in your space, shows a confirmation message, and opens the session. You don't need to select **Save**. Importing never updates an existing session. Importing the same file again creates another session.
 
 If you have an NDJSON file from a saved objects export, import it from the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page instead.
 
 ### Fix import errors and warnings [import-discover-session-messages]
 
-{{kib}} checks the file as soon as you select it. An error keeps **Import** unavailable, so you can't import a file that {{kib}} rejects. A warning leaves **Import** available.
+{{kib}} checks the file as soon as you select it. An error keeps **Import** unavailable. A warning leaves **Import** available.
 
 | Message | What it means | What to do |
 |---|---|---|
