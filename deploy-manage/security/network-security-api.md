@@ -110,7 +110,7 @@ https://api.elastic-cloud.com/api/v1/serverless/traffic-filters \
 -d '
 {
   "name": "My ingress IP filter policy",
-  "region": "ap-southeast-1" <1>
+  "region": "aws-ap-southeast-1", <1>
   "description": "",
   "type": "ip", <2>
   "rules": [
@@ -128,7 +128,7 @@ https://api.elastic-cloud.com/api/v1/serverless/traffic-filters \
 '
 ```
 
-1. The region is always the same region as the project you want to associate with an IP filter policy. For details, check the [list of available regions](/deploy-manage/deploy/elastic-cloud/regions.md).
+1. The region is always the same region as the project you want to associate with an IP filter policy. Use the region `id` that the [Serverless List regions API]({{cloud-serverless-apis}}operation/operation-listregions) returns, for example `aws-eu-west-1`.
 
 2. The type of policy. For IP filter policies, set `type` to `ip`.
 :::
@@ -385,7 +385,7 @@ curl \
   -d '
 {
   "name": "AWS Private Link private connection policy (serverless)",
-  "region": "us-east-1",
+  "region": "aws-us-east-1",
   "description": "",
   "type": "vpce",
   "rules": [

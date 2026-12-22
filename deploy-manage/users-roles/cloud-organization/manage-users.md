@@ -97,14 +97,24 @@ curl -XGET \
 ```
 :::
 
-:::{dropdown} Invite members with {{ecloud}} Console access
+### Invite members through the API
+
+When you invite a member, the `role_id` and `application_roles` values in each role assignment set the member's [access level](/deploy-manage/users-roles/cloud-organization/user-roles.md#access).
+
+| Access | `role_id` | `application_roles` | Example |
+| --- | --- | --- | --- |
+| **Cloud Console, {{es}}, and {{kib}}** | `<project-type>-<role-name>` | Exclude | [View request](#invite-project-access) |
+| **{{es}} and {{kib}}** | `<project-type>-application-only` | [The application role to grant](/deploy-manage/users-roles/cloud-organization/user-roles.md#serverless-role-api-values), such as `["admin"]` | [View request](#invite-es-kib-access) |
+| **Cloud Console** | `<project-type>-<role-name>` | `[]` | [View request](#invite-project-access) |
+
 $$$invite-console-access$$$
+
+:::{dropdown} Invite members with {{ecloud}} Console access
 
 Invite members to your {{ecloud}} organization. 
 
 These examples grant the member [role-appropriate access to the {{ecloud}} Console](/deploy-manage/users-roles/cloud-organization/user-roles.md#access), either with or without additional project-level access. To invite a user with [limited access to the {{ecloud}} console](#invite-es-kib-access), use the application-only role IDs instead.
 
-**{{ecloud}} Console only access**
 ```sh
 curl -XPOST \
 -H 'Content-Type: application/json' \
@@ -119,8 +129,11 @@ curl -XPOST \
 ```
 
 1. One or more email addresses to invite to the organization
+:::
 
-**{{ecloud}} Console and resource access**
+$$$invite-project-access$$$
+
+:::{dropdown} Invite members with {{ecloud}} Console and project access
 
 When creating an invitation, you can define the user's roles and grant access to resources in the API request body:
 
@@ -179,8 +192,9 @@ curl -XPOST \
 :::
 
 
-:::{dropdown} Invite members with limited {{ecloud}} Console access
 $$$invite-es-kib-access$$$
+
+:::{dropdown} Invite members with limited {{ecloud}} Console access
 
 To grant a user access to a project [with limited {{ecloud}} Console access](/deploy-manage/users-roles/cloud-organization/user-roles.md#restrict-console-access), use the `*-application-only` role ID for the project type and specify the user's `application_roles`.
 
@@ -230,6 +244,8 @@ curl -XGET \
 "https://api.elastic-cloud.com/api/v1/organizations/$ORGANIZATION_ID/invitations"
 ```
 :::
+
+### View and remove members through the API
 
 :::{dropdown} View members in your organization
 

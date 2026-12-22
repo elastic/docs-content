@@ -47,8 +47,8 @@ For more information, refer to [User roles and privileges](/deploy-manage/users-
 
 ## Create an API key [ec-api-keys]
 
-::::{tab-set}
-:::{tab-item} Using the {{ecloud}} Console
+:::::{tab-set}
+::::{tab-item} Using the {{ecloud}} Console
 1. Log in to the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body).
 2. From the navigation menu, select **Organization** → **API keys**.
 3. Click **Create API key**.
@@ -63,10 +63,14 @@ The API key needs to be supplied in the `Authorization` header of a request, in 
 ```sh
 Authorization: ApiKey $EC_API_KEY
 ```
-:::
-:::{tab-item} Using the {{ecloud}} API
+::::
+::::{tab-item} Using the {{ecloud}} API
 
 You can create an API key using the [Create API key]({{cloud-apis}}/operation/operation-create-api-key) API.
+
+$$$key-example-cloud-es-kib$$$
+
+This example creates a key with Cloud, {{es}}, and {{kib}} API access:
 
 ```sh
 curl -XPOST \
@@ -97,15 +101,91 @@ curl -XPOST \
 ```
 
 1. Roles granted for [project-level access](#project-access) through the {{es}} and {{kib}} APIs.
+
+$$$key-example-cloud-api$$$
+
+:::{dropdown} Create a key with Cloud API access only
+
+The empty `application_roles` array gives the key access to the {{ecloud}} APIs and no access to {{es}} or {{kib}}.
+
+```sh
+curl -XPOST \
+-H 'Content-Type: application/json' \
+-H "Authorization: ApiKey $EC_API_KEY" \
+"https://api.elastic-cloud.com/api/v1/users/auth/keys" \
+-d '{
+  "description": "api-created-key",
+  "expiration": "90d",
+  "role_assignments": {
+    "project": {
+      "elasticsearch": [
+        {
+          "role_id": "elasticsearch-admin",
+          "organization_id": "ORG_ID_PLACEHOLDER",
+          "all": false,
+          "project_ids": [
+            "PROJECT_ID_PLACEHOLDER"
+          ],
+          "application_roles": []
+        }
+      ]
+    }
+  }
+}'
+```
+:::
+
+$$$key-example-es-kib$$$
+
+:::{dropdown} Create a key with {{es}} and {{kib}} API access only
+
+The application-only role ID requires at least one application role.
+
+```sh
+curl -XPOST \
+-H 'Content-Type: application/json' \
+-H "Authorization: ApiKey $EC_API_KEY" \
+"https://api.elastic-cloud.com/api/v1/users/auth/keys" \
+-d '{
+  "description": "api-created-key",
+  "expiration": "90d",
+  "role_assignments": {
+    "project": {
+      "elasticsearch": [
+        {
+          "role_id": "elasticsearch-application-only", <1>
+          "organization_id": "ORG_ID_PLACEHOLDER",
+          "all": false,
+          "project_ids": [
+            "PROJECT_ID_PLACEHOLDER"
+          ],
+          "application_roles": [
+            "admin"
+          ]
+        }
+      ]
+    }
+  }
+}'
+```
+
+1. Use the application-only role ID for the project type: `elasticsearch-application-only`, `observability-application-only`, `security-application-only`, or `vectordb-application-only`.
 :::
 ::::
+:::::
 
 ## Revoke an API key [ec_revoke_an_api_key]
 
 1. Log in to [{{ecloud}}](https://cloud.elastic.co?page=docs&placement=docs-body).
 2. From the navigation menu, select **Organization** → **API keys**.
 3. Find the key you want to revoke, and click the trash icon under **Actions**.
-   
+
+## Replace an API key [ec_replace_an_api_key]
+
+You can't change the roles or expiration of an API key after you create it. To change them, create a new key with the roles and expiration that you need, move your clients to the new key, and then revoke the old key.
+
+If you created or updated an alerting rule through the {{kib}} API with the old key, the rule is bound to that key and stops running when the key expires. Refer to [Rules and {{ecloud}} API keys](/explore-analyze/alerting/alerts/rules-and-elastic-cloud-api-keys.md) to update the rule's key.
+
 ## API key expiration [expiration]
 
 By default, API keys expire after three months. You can set the expiration to a different preset value or to a specific date, up to one year. If you need the key to work indefinitely, you can set its expiration to **Never**. 
@@ -137,6 +217,21 @@ When you grant **Organization owner** access, or **Cloud resource** access for o
 | **Cloud API** (default) | Grants access to only [{{ecloud}}]({{cloud-apis}}) and [{{ecloud}} {{serverless-short}}]({{cloud-serverless-apis}}) APIs. No direct access to project {{es}} or {{kib}} API endpoints. |
 | **Cloud, {{es}}, and {{kib}} API** | Grants the following access:<br><br>• [{{ecloud}}]({{cloud-apis}}) and [{{ecloud}} {{serverless-short}}]({{cloud-serverless-apis}}) APIs<br><br>• [{{es}} {{serverless-short}}]({{es-serverless-apis}}), and [{{kib}} {{serverless-short}}]({{kib-serverless-apis}}) API endpoints for the relevant projects |
 | **{{es}} and {{kib}} API** | Grants access to [{{es}} {{serverless-short}}]({{es-serverless-apis}}) and [{{kib}} {{serverless-short}}]({{kib-serverless-apis}}) API endpoints for the relevant projects, with limited access to [{{ecloud}}]({{cloud-apis}}) APIs |
+
+$$$key-access-levels-api$$$
+
+:::{dropdown} Set access levels through the API
+
+To set the access level through the API, set `role_id` and `application_roles` on each role assignment in the request body.
+
+| Access | `role_id` | `application_roles` | Example |
+| --- | --- | --- | --- |
+| **Cloud API** | `<project-type>-<role-name>`, such as `elasticsearch-admin` | `[]`, or exclude `application_roles` | [View request](#key-example-cloud-api) |
+| **Cloud, {{es}}, and {{kib}} API** | `<project-type>-<role-name>` | [The application role to grant](/deploy-manage/users-roles/cloud-organization/user-roles.md#serverless-role-api-values), such as `["admin"]` | [View request](#key-example-cloud-es-kib) |
+| **{{es}} and {{kib}} API** | `<project-type>-application-only` | [The application role to grant](/deploy-manage/users-roles/cloud-organization/user-roles.md#serverless-role-api-values), such as `["admin"]` | [View request](#key-example-es-kib) |
+
+An application-only assignment without `application_roles` is rejected with the error `role_assignments.missing_application_roles`.
+:::
 
 % do we need an explicit list of the access to ecloud APIs?
 
