@@ -103,8 +103,8 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
 
 To add a change point panel, you need:
 
-- On {{stack}}, a [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
-- To add the results as a table, access to **Discover**. Without it, **Table** isn't available.
+- {applies_to}`serverless: ga` A project of any type, except {{observability}} projects on the Logs Essentials tier.
+- {applies_to}`stack: ga` A [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
 
 1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 2. To define the query, select **Build with form** or **Write a query**:
@@ -112,7 +112,7 @@ To add a change point panel, you need:
    - With **Build with form**, select a time-based data view, a function, and a metric field. Optionally, select a split field.
    - With **Write a query**, enter an {{esql}} query that includes a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command.
 
-3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel.
+3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
 
    With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, the panel uses your query as written.
 
