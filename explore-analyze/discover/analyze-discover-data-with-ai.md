@@ -63,7 +63,9 @@ If a spike or a drop in a chart raises a question, you can send that chart to th
 2. To ask about several charts together, add the others in the same way.
 3. Enter your question. For example, `When did the traffic start to increase?` or `Are these two metrics related?`.
 
-**Result:** The agent answers in the chat. From there, you can keep asking, or ask for a different version of the chart, for example one broken down by host. If the chart comes from classic mode, the agent asks you to confirm first, because the new version uses {{esql}}. The new version appears in the chat, and the chart in **Discover** stays the same. To keep the new version, [save it to a dashboard](../ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md#how-single-visualizations-appear-in-chat).
+**Result:** The agent answers in the chat, and you can keep asking from there.
+
+You can also ask for a different version of the chart, for example one broken down by host. If the chart comes from classic mode, the agent asks you to confirm first, because the new version uses {{esql}}. The new version appears in the chat, and the chart in **Discover** stays the same. To keep the new version, [save it to a dashboard](../ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md#how-single-visualizations-appear-in-chat).
 
 ## Next steps
 

@@ -209,7 +209,7 @@ In the following cases, the agent's changes don't replace what the open dashboar
 - **Your role can't edit dashboards**: Without the **All** [privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-feature-privileges) for the **Dashboard** feature, the agent doesn't apply its changes to the open dashboard. A warning, shown once, tells you to select **Preview** on the dashboard's attachment in the chat, which shows the changes in the canvas next to the conversation.
 - **The agent updates a different saved dashboard**: The open dashboard stays as it is. A notification says **The agent updated** followed by the title of that dashboard. Select **Open** in the notification to see that dashboard in edit mode, with the changes applied and unsaved.
 
-If the open dashboard is managed or you can't edit it, and you sent one of its panels with [**Add to chat**](#add-panel-to-chat), the agent changes a copy of that panel in the chat instead.
+For a panel you sent with [Add to chat](#add-panel-to-chat), the result is different when the dashboard is managed or you can't edit it: The agent changes a copy of that panel in the chat.
 ::::
 
 ::::{applies-item} stack: ga =9.6
