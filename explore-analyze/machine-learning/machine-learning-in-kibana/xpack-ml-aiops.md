@@ -112,7 +112,7 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
    - With **Build with form**, select a time-based data view, a function, and a metric field. Optionally, select a split field.
    - With **Write a query**, enter an {{esql}} query that includes a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command.
 
-     The form calculates an average, sum, minimum, or maximum. To look for changes in the number of events instead, use a query such as this one:
+     For example, this query detects changes in the number of events, something the form doesn't offer:
 
      ```esql
      FROM logs-*
