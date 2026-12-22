@@ -121,7 +121,7 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
      | CHANGE_POINT event_count ON bucket
      ```
 
-     Replace `logs-*` with your own data. `?_tstart` and `?_tend` follow the dashboard time range. Detection needs at least 22 buckets with data in that range.
+     Replace `logs-*` with your own data. The `?_tstart` and `?_tend` parameters follow the dashboard time range. Detection needs at least 22 time buckets with data in that range.
 
 3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
 
