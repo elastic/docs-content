@@ -110,6 +110,8 @@ You can add a **Change point detection** panel if you have at least the [**Read*
 
 :::::{applies-item} {serverless: ga, stack: ga 9.7+}
 
+On {{stack}}, these steps require the **Enable ES|QL** advanced setting to be on. It's on by default.
+
 1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 2. To define the query, select **Build with form** or **Write a query**:
 
