@@ -3,7 +3,7 @@ When you install them through the plugin, these skills stay up to date. Skills t
 Refer to [AI agent skills for Elastic](/explore-analyze/ai-features/agent-skills.md) for how skills work and the areas they cover.
 
 The agent decides when to use a skill based on your request.
-You can also run a skill directly by typing `/` followed by the skill name in the chat, for example {subs}`{{skill-command-example}}`.
+You can also run a skill directly by typing {subs}`{{skill-invocation-prefix}}` followed by the skill name in the chat, for example {subs}`{{skill-command-example}}`.
 
 After you install the plugin, these skills give the agent the procedural knowledge to perform common Elastic tasks without leaving {{plugin-host}}:
 

@@ -2,12 +2,16 @@
 navigation_title: Rate limiting
 description: Rate limiting for Elastic Cloud managed inputs.
 applies_to:
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
   deployment:
     ech: ga
 products:
   - id: cloud-serverless
   - id: cloud-hosted
+  - id: elasticsearch
   - id: observability
   - id: security
 ---

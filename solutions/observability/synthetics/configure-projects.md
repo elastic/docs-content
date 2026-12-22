@@ -17,7 +17,45 @@ Synthetic tests support the configuration of dynamic parameters that can be used
 Create a `synthetics.config.js` or `synthetics.config.ts` file in the root of the Synthetics project and specify the options. For example:
 
 ::::{applies-switch}
+:::{applies-item} serverless:
 
+```ts
+import type { SyntheticsConfig } from '@elastic/synthetics';
+
+export default env => {
+  const config: SyntheticsConfig = {
+    params: {
+      url: 'https://www.elastic.co',
+    },
+    playwrightOptions: {
+      ignoreHTTPSErrors: false,
+    },
+    /**
+     * Configure global monitor settings
+     */
+    monitor: {
+      schedule: 10,
+      locations: [ 'us_east' ],
+    },
+    /**
+     * Synthetic project monitors settings
+     */
+    project: {
+      id: 'my-synthetics-project',
+      url: 'https://abc123',
+    },
+  };
+  if (env !== 'development') {
+  /**
+   * Override configuration specific to environment
+   * For example, config.params.url = ""
+   */
+  }
+  return config;
+};
+```
+
+:::
 :::{applies-item} stack:
 
 ```ts
@@ -56,47 +94,8 @@ export default env => {
   return config;
 };
 ```
+
 :::
-
-:::{applies-item} serverless:
-
-```ts
-import type { SyntheticsConfig } from '@elastic/synthetics';
-
-export default env => {
-  const config: SyntheticsConfig = {
-    params: {
-      url: 'https://www.elastic.co',
-    },
-    playwrightOptions: {
-      ignoreHTTPSErrors: false,
-    },
-    /**
-     * Configure global monitor settings
-     */
-    monitor: {
-      schedule: 10,
-      locations: [ 'us_east' ],
-    },
-    /**
-     * Synthetic project monitors settings
-     */
-    project: {
-      id: 'my-synthetics-project',
-      url: 'https://abc123',
-    },
-  };
-  if (env !== 'development') {
-  /**
-   * Override configuration specific to environment
-   * For example, config.params.url = ""
-   */
-  }
-  return config;
-};
-```
-:::
-
 ::::
 
 ::::{note}
@@ -115,7 +114,7 @@ A JSON object that defines any variables your tests require. Read more in [Work 
 For all available options, refer to the [Playwright documentation](https://playwright.dev/docs/test-configuration).
 
 ::::{note}
-Do not attempt to run in headful mode (using `headless:false`) when running through Elastic’s global managed testing infrastructure or Private Locations as this is not supported.
+Do not attempt to run in headful mode (using `headless:false`) when running through Elastic's global managed testing infrastructure or Private Locations as this is not supported.
 
 ::::
 
@@ -190,7 +189,8 @@ playwrightOptions: {
 To use a timezone and/or locale for a *specific* monitor, add these options to a journey using [`monitor.use`](/solutions/observability/synthetics/configure-individual-browser-monitors.md).
 
 :::{note}
-{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` In a [scalable {{private-location}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable), a monitor can run on any {{agent}} enrolled on the location's agent policy, and it can move between agents. To keep the timezone consistent, set the same timezone on every agent's host, or set `timezoneId` as described in this section.
+:applies_to: {"stack": "ga 9.6+", "serverless": "ga"}
+In a [scalable {{private-location}}](/solutions/observability/synthetics/monitor-resources-on-private-networks.md#synthetics-private-location-scalable), a monitor can run on any {{agent}} enrolled on the location's agent policy, and it can move between agents. To keep the timezone consistent, set the same timezone on every agent's host, or set `timezoneId` as described in this section.
 :::
 
 ### Device emulation [synthetics-config-device-emulation]
@@ -253,7 +253,7 @@ $$$synthetics-configuration-monitor-tags$$$ `tags` (`Array<string>`)
     * Find `Synthetics` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) and click **Create monitor**. Locations will be listed in *Locations*.
 
 `privateLocations` (`Array<string>`)
-:   The [{{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md) to which the monitors will be deployed. These {{private-location}}s refer to locations hosted and managed by you, whereas `locations` are hosted by Elastic. You can specify a {{private-location}} using the location’s name.
+:   The [{{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md) to which the monitors will be deployed. These {{private-location}}s refer to locations hosted and managed by you, whereas `locations` are hosted by Elastic. You can specify a {{private-location}} using the location's name.
 
     To list available {{private-location}}s you can:
 
@@ -264,7 +264,7 @@ $$$synthetics-configuration-monitor-tags$$$ `tags` (`Array<string>`)
 :   The [{{kib}} spaces](/deploy-manage/manage-spaces.md) in which the monitor will be visible. Monitors can be visible in multiple spaces simultaneously. Use `'*'` to make the monitor visible in all spaces. The project's default space is always included. 
 
 `throttling` (`boolean` | [`ThrottlingOptions`](https://github.com/elastic/synthetics/blob/v1.3.0/src/common_types.ts#L194-L198))
-:   Control the monitor’s download speeds, upload speeds, and latency to simulate your application’s behavior on slower or laggier networks. Set to `false` to deactivate throttling altogether.
+:   Control the monitor's download speeds, upload speeds, and latency to simulate your application's behavior on slower or laggier networks. Set to `false` to deactivate throttling altogether.
 
 `screenshot` ([`ScreenshotOptions`](https://github.com/elastic/synthetics/blob/v1.3.0/src/common_types.ts#L192))
 :   Control whether or not to capture screenshots. Options include `'on'`, `'off'`, or `'only-on-failure'`.
@@ -280,7 +280,7 @@ $$$synthetics-configuration-monitor-tags$$$ `tags` (`Array<string>`)
     Using `retestOnFailure` can reduce noise related to transient problems.
 
 `fields` (`object`)
-:   A list of key-value pairs that will be sent with each monitor event. The `fields` are appended to {{es}} documents as `labels`, and those labels are displayed in {{kib}} in the *Monitor details* panel in the [individual monitor’s *Overview* tab](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-individual-monitors-overview).
+:   A list of key-value pairs that will be sent with each monitor event. The `fields` are appended to {{es}} documents as `labels`, and those labels are displayed in {{kib}} in the *Monitor details* panel in the [individual monitor's *Overview* tab](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-individual-monitors-overview).
 
     For example:
 

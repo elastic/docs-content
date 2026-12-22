@@ -13,7 +13,7 @@ products:
 Use the following code to create an {{es}} cluster `elasticsearch-sample` and a "passthrough" route to access it:
 
 ::::{note}
-A namespace other than the default namespaces (default, kube-system, kube-**, openshift-**, etc) is required such that default [Security Context Constraint](https://docs.openshift.com/container-platform/4.12/authentication/managing-security-context-constraints.html) (SCC) permissions are applied automatically. Elastic resources will not work properly in any of the default namespaces.
+A namespace other than the default namespaces (default, kube-system, kube-**, openshift-**, etc) is required such that default [Security Context Constraint](https://docs.redhat.com/en/documentation/red_hat_openshift/4.22/secure-security_context_constraints_about) (SCC) permissions are applied automatically. Elastic resources will not work properly in any of the default namespaces.
 ::::
 
 

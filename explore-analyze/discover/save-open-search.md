@@ -70,6 +70,8 @@ To go back to a session you saved, or to find one that a teammate saved, open it
 
 **Result:** The session opens in **Discover**. If it uses a different {{data-source}} than the one currently selected, **Discover** switches to it. The query mode that the session used is also selected automatically.
 
+If **Discover** reports a missing {{data-source}}, [recover the session](#recover-discover-session).
+
 To rename, delete, or otherwise manage your saved sessions, select **Manage Discover sessions** in the flyout. The button opens the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page, filtered to Discover sessions. It appears if your role lets you edit or delete saved objects.
 
 ## Rename a Discover session [rename-discover-session]
@@ -115,6 +117,37 @@ To start a new session from an existing one, save a copy under a new title. The 
 
 **Result:** A new Discover session is saved with the title you entered.
 
+## Recover a Discover session when a data view is missing [recover-discover-session]
+
+If a saved session uses a [deleted {{data-source}}](../find-and-organize/data-views/delete-data-view.md) in classic mode, the session stays in the library. How you recover it depends on your version.
+
+::::{applies-switch}
+
+:::{applies-item} { serverless: ga, stack: ga 9.7+ }
+You can [open the session](#open-discover-session) and replace the missing {{data-source}} in each affected tab without losing its query or columns. {{esql}} tabs open as usual.
+
+1. In each tab that shows **Data view not found**, open **Select a data view**.
+2. Select a {{data-source}} that covers the indices and fields the tab uses. If none matches and you have the required privileges, select [**Create a data view**](../find-and-organize/data-views/create-data-view.md).
+3. Check the filters and sort order in each affected tab. **Discover** disables scripted filters from the deleted {{data-source}}.
+4. [Save the session](#_save_a_discover_session).
+
+**Result:** When you reopen the session, each affected tab uses the {{data-source}} you selected.
+:::
+
+:::{applies-item} { stack: ga 9.0-9.6 }
+**Discover** redirects you to **{{stack-manage-app}}** instead of opening the session. To reopen the session, recreate the missing {{data-source}} with its original ID:
+
+1. Copy the {{data-source}} ID from the **Saved object is missing** warning.
+2. When you [create a {{data-source}}](../find-and-organize/data-views/create-data-view.md#create-data-view-steps), use the original index pattern.
+3. Select **Show advanced settings** and enter the ID you copied in **Custom data view ID**.
+4. Save the {{data-source}} and [reopen the session](#open-discover-session).
+
+**Result:** The session opens with the new {{data-source}}. {{kib}} doesn't restore the deleted {{data-source}}'s settings.
+
+If you can't recreate the {{data-source}}, [save a new session](#_save_a_discover_session) with a different {{data-source}}.
+:::
+
+::::
 
 ## Next steps
 

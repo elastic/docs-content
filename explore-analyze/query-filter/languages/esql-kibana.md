@@ -35,7 +35,7 @@ Editor support varies by area. Some areas use the {{esql}} editor described on t
 | [Dashboards and visualizations](/explore-analyze/visualize/esorql.md) | Create visualization panels and interactive controls | {{esql}} editor |
 | [{{alerting-v2-system}}](/explore-analyze/alerting/esql/rules/create-esql-rule.md) | Create alerting rules based on {{esql}} queries | Rule form or YAML editor |
 | [{{alerting-v2-system}}](/explore-analyze/alerting/esql/system-overview.md) {applies_to}`observability: ga` {applies_to}`stack: ga 9.6+` | Build and preview rules with separate base, alert, and recovery queries | Task-specific editor and YAML editor |
-| [Maps](/explore-analyze/visualize/maps.md) {applies_to}`serverless: beta` {applies_to}`stack: beta` | Create map layers from {{esql}} queries | {{esql}} editor |
+| [Maps](/explore-analyze/visualize/maps/maps-esql-layer.md) {applies_to}`serverless: preview` {applies_to}`stack: preview` | Create map layers from {{esql}} queries | {{esql}} editor |
 | [Data Visualizer](/explore-analyze/machine-learning/machine-learning-in-kibana.md) | Explore field statistics from query results | {{esql}} editor |
 | [{{agent-builder}}](/explore-analyze/ai-features/agent-builder/tools/esql-tools.md) | Create custom tools that run parameterized queries | Task-specific editor |
 | [Streams](/solutions/observability/streams/streams.md) {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` | Define query streams | Task-specific editor |
@@ -188,20 +188,22 @@ The AI agent can also use these sources when it writes a full query in **Natural
 
 Not sure how to write an {{esql}} query? Describe what you want from your data in natural language and a specialized AI agent writes the query for you.
 
-1. If the search bar isn't visible, open it ({icon}`magnify_sparkles`).
-2. From the mode selector, select **Natural language**.
-3. In the input, describe the query you want. For example, `Show the average response time per host for the last 24 hours`.
-4. Press **Enter** to submit your request. The editor replaces or updates the current query, runs it, and saves it to your [query history](#esql-kibana-query-history).
-5. Review the generated query and refine it with any other {{esql}} command or function that you need.
+1. If the search bar isn't visible, select {icon}`magnify_sparkles` **Search your data using KQL or natural language**.
+2. If the search bar is in KQL mode, select {icon}`sparkles` **Query using natural language** or select **Natural language** from the mode selector, depending on your version.
+3. Enter a request such as `Show the average response time per host for the last 24 hours` and press {kbd}`enter`.
 
-:::{tip}
-The current query in the editor is sent to the LLM as context, so you can ask follow-up requests that build on it. For example, after running a generated query, ask `Group the results by region` to extend it.
-:::
+   What happens next depends on your version:
 
-:::{image} /explore-analyze/images/kibana-esql-search-bar-nl.png
-:alt: Natural language mode in the ES|QL editor search bar
-:screenshot:
-:width: 60%
+   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` Review the highlighted changes. Select **Replace** or **Keep** to accept the suggestion and run the query. Running the query directly from the editor also accepts the suggestion. To discard the suggestion, select **Undo**.
+   - {applies_to}`stack: preview =9.5` The editor replaces the current query with the generated query and runs it immediately.
+
+To refine the query, enter a follow-up request such as `Group the results by region`. The editor sends your current query to the LLM as context. You can return to earlier queries from your [query history](#esql-kibana-query-history).
+
+:::{note}
+If you edit your query or switch tabs in **Discover** while a suggestion is pending:
+
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` The editor discards the suggestion.
+- {applies_to}`stack: preview =9.6` Select **Replace** or **Undo** first to prevent the suggestion from changing your query unexpectedly.
 :::
 
 #### Generate {{esql}} from a comment [esql-kibana-ai-comment]
@@ -326,6 +328,10 @@ If your indices do not have a field named `@timestamp`, you can use the `?_tstar
 FROM my_index
 | WHERE custom_timestamp >= ?_tstart AND custom_timestamp < ?_tend
 ```
+
+This `WHERE` condition limits the results in **Discover** and {{esql}} visualizations to the selected time range. It includes the start time (`>= ?_tstart`) but excludes the end time (`< ?_tend`). To include the end time, use `<= ?_tend` as in the [sample orders example](../../discover/esql-results.md#_esql_and_time_series_data).
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` In **Discover** and {{esql}} visualizations, a [warning about a missing time field](#_warnings) means {{kib}} didn't apply the time filter automatically.
 
 You can also use the `?_tstart` and `?_tend` parameters with the [`BUCKET`](elasticsearch://reference/query-languages/esql/functions-operators/grouping-functions/bucket.md) function to create auto-incrementing time buckets in {{esql}} visualizations. For example:
 

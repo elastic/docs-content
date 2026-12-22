@@ -1,1 +1,4 @@
-Author,Name,ID,Model Card,Author Terms,Provider Terms,Input Modalities,Output Modalities,EOL Date,Data Retention Period (Days),Data Used To Train Models?,Inference Regions,Release Status,Stack Version
+Author,Name,ID,Model Card,Author Terms,Provider Terms,Input Modalities,Output Modalities,EOL Date,Inference Regions,Release Status,Stack Version
+Jina,Decision v1,jina-decision-v1,[jina-decision-v1](https://jina.ai/models/jina-decision-v1/),[Jina.ai terms](https://jina.ai/legal/),[Elastic Terms](https://www.elastic.co/legal/terms-of-use),Text,Text,,US,Generally Available,9.6
+Typesafe,Jev 1.13,typesafe-jev-1.13,[Jev 1.13](https://docs.typesafe.ai/models),[Typesafe Terms](https://typesafe.ai/legal/terms),[Typesafe Terms](https://typesafe.ai/legal/terms),"Text, Image",Text,,US,Generally Available,9.6
+Typesafe,Jev 1.14,typesafe-jev-1.14,[Jev 1.14](https://docs.typesafe.ai/models),[Typesafe Terms](https://typesafe.ai/legal/terms),[Typesafe Terms](https://typesafe.ai/legal/terms),"Text, Image",Text,,US,Generally Available,9.6

@@ -3,7 +3,7 @@ navigation_title: "Use an AI index"
 description: Learn how to retrieve context from an AI index through the Context Engine APIs, tools, and supported integrations.
 type: overview
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
@@ -34,11 +34,13 @@ Use the following guides to retrieve context through an agent or application:
 
 ## How retrieval works
 
-Each supported access path lists the AI indices available to the caller, describes the relevant AI index, and queries it for Knowledge Indicators (KIs) or memories. This discovery-first flow provides the correct backing index, field names, and available context instead of requiring the agent or application to guess them. For the complete workflow, refer to [Retrieve context from an AI index](retrieve-context-from-ai-index.md).
+Each supported access path lists the AI indices available to the caller, describes the relevant AI index, and queries it for knowledge documents or memories. This discovery-first flow provides the correct backing index, field names, and available context instead of requiring the agent or application to guess them. For the complete workflow, refer to [Retrieve context from an AI index](retrieve-context-from-ai-index.md).
+
+The query operation adds lifecycle, space, and user filters before it runs a query. An {{esql}} query or search that reads the backing index directly, including in Discover, doesn't get these filters. It returns knowledge documents from every space and every user, earlier revisions, deleted or expired knowledge documents, and knowledge documents that failed verification.
 
 ## Related pages
 
 The following pages provide reference and maintenance guidance:
 
 - [{{context-engine}} APIs](context-engine-api.md) lists the available operations and links to their complete {{kib}} API reference.
-- [Evaluate and improve Knowledge Indicators](evaluate-and-improve-knowledge-indicators.md) explains how to test retrieved context and improve its automations.
+- [Evaluate and improve knowledge documents](evaluate-and-improve-knowledge-documents.md) explains how to test retrieved context and improve its automations.

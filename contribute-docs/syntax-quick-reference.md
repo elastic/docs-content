@@ -186,12 +186,12 @@ The `applies-switch` directive creates tabbed content where each tab displays an
 ```markdown
 ::::{applies-switch}
 
-:::{applies-item} stack: ga 9.0+
-Content for Stack
-:::
-
 :::{applies-item} serverless: ga
 Content for Serverless
+:::
+
+:::{applies-item} stack: ga 9.0+
+Content for Stack
 :::
 
 ::::
@@ -202,12 +202,12 @@ Content for Serverless
 :open:
 ::::{applies-switch}
 
-:::{applies-item} stack: ga 9.0+
-Content for Stack
-:::
-
 :::{applies-item} serverless: ga
 Content for Serverless
+:::
+
+:::{applies-item} stack: ga 9.0+
+Content for Stack
 :::
 
 ::::

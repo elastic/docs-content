@@ -110,7 +110,7 @@ Approximate kNN works without any explicit mapping options. Unless you set them,
 | `element_type` | `float` |
 | `dims` | Inferred from the first vector indexed into the field |
 | `similarity` | `cosine`, except for `bit` vectors, which use `l2_norm` |
-| `index_options.type` | `float` and `bfloat16` vectors are quantized automatically, using BBQ where available and `int8_hnsw` for low-dimensional vectors. `byte` and `bit` vectors are not quantized. |
+| `index_options.type` | `float` and `bfloat16` vectors are quantized automatically, using BBQ where available and `int8_hnsw` for low-dimensional vectors. `byte` and `bit` vectors are not quantized.<br>{applies_to}`{ stack: ga 9.7+, serverless: ga }` To quantize `byte` vectors, set `index_options.type` to `bbq_disk`. |
 
 The `index_options.type` default is particularly important: by default your `float` vectors are quantized, which is what keeps memory use manageable at scale. Refer to [Default quantization types](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md#dense-vector-quantization) for how the default is chosen, and to [Optimize performance and accuracy](optimize-performance-accuracy.md) if you need to override it.
 

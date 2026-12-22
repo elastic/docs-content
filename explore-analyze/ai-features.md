@@ -40,7 +40,7 @@ The following AI-powered features are available across the Elastic platform. The
 
 ### Elastic {{infer-cap}}
 
-[Elastic {{infer-cap}}](/explore-analyze/elastic-inference.md) enables you to use {{ml}} models to perform operations such as text embedding or reranking on your data.
+[Elastic {{infer-cap}}](/explore-analyze/elastic-inference.md) enables you to use {{ml}} models to perform operations such as text embedding, reranking, document extraction, or structured decisions on your data.
 
 To learn more, refer to:
 
@@ -89,7 +89,7 @@ The [{{es}}](/solutions/search.md) solution view (or project type in {{serverles
 
 ### AI assistant for {{es}}
 
-{applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: deprecated` [](/solutions/observability/ai/observability-ai-assistant.md) helps you understand, analyze, and interact with your Elastic data throughout {{kib}}. It provides a chat interface where you can ask questions about the {{stack}} and your data, and provides contextual insights throughout {{kib}} that explain errors and messages and suggest remediation steps. Use [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) instead.
+{applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: unavailable` [](/solutions/observability/ai/observability-ai-assistant.md) helps you understand, analyze, and interact with your Elastic data throughout {{kib}}. It provides a chat interface where you can ask questions about the {{stack}} and your data, and provides contextual insights throughout {{kib}} that explain errors and messages and suggest remediation steps. Use [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) instead.
 
 ### Model Context Protocol (MCP) servers
 
@@ -124,7 +124,7 @@ If you're running earlier versions of {{es}} without Agent Builder, you can use 
 
 ### AI assistant for {{observability}}
 
-{applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: deprecated` [](/solutions/observability/ai/observability-ai-assistant.md) helps you understand, analyze, and interact with your Elastic data throughout {{kib}}. It provides a chat interface where you can ask questions about the {{stack}} and your data, and provides [contextual insights](/solutions/observability/ai/observability-ai-assistant.md#obs-ai-prompts) throughout {{kib}} that explain errors and messages and suggest remediation steps. Use [{{agent-builder}}](/solutions/observability/ai/agent-builder-observability.md) instead.
+{applies_to}`stack: ga 9.0-9.3, deprecated 9.4+` {applies_to}`serverless: { observability: deprecated }` [](/solutions/observability/ai/observability-ai-assistant.md) helps you understand, analyze, and interact with your Elastic data throughout {{kib}}. It provides a chat interface where you can ask questions about the {{stack}} and your data, and provides [contextual insights](/solutions/observability/ai/observability-ai-assistant.md#obs-ai-prompts) throughout {{kib}} that explain errors and messages and suggest remediation steps. Use [{{agent-builder}}](/solutions/observability/ai/agent-builder-observability.md) instead.
 
 ### Streams
 
@@ -192,6 +192,8 @@ serverless: ga
 
 The recommended way to install these skills depends on your AI tool:
 
+- **ChatGPT**: Use the [Elastic plugin for ChatGPT](/explore-analyze/ai-features/agent-plugins/chatgpt-plugin.md). It's the only way to add Elastic skills to ChatGPT, and installing it connects the {{mcp-service}}, which supports {{serverless-full}} projects only.
+- **Codex**: Use the same [Elastic plugin](/explore-analyze/ai-features/agent-plugins/chatgpt-plugin.md) in the Codex app and CLI. If you don't work with {{serverless-full}} projects, or you use the Codex IDE extension, which doesn't support plugins, [install the skills directly](/explore-analyze/ai-features/agent-skills.md#installation) instead.
 - **Claude**: Use the [Elastic plugin for Claude](/explore-analyze/ai-features/agent-plugins/claude-plugin.md).
 - **Cursor**: Use the [Elastic plugin for Cursor](/explore-analyze/ai-features/agent-plugins/cursor-plugin.md).
 - **Other agents**: [Install the skills directly](/explore-analyze/ai-features/agent-skills.md#installation) from the elastic/agent-skills repository.
