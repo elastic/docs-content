@@ -6,7 +6,7 @@ applies_to:
 products:
   - id: kibana
 type: how-to
-description: Ask an AI agent to analyze the full dataset behind your Discover ES|QL query, chart the main finding, and suggest drill-down queries.
+description: Ask an AI agent to analyze the full dataset behind your Discover ES|QL query, chart the main finding, and suggest drill-down queries, or ask it about a chart.
 ---
 
 # Analyze your data with AI in Discover
@@ -15,7 +15,7 @@ If you want to know what is behind your {{esql}} results without writing the agg
 
 ## Before you begin
 
-- Make sure **Discover** is in {{esql}} mode. Classic mode doesn't support this functionality. To switch, refer to [Switch to Discover's {{esql}} mode](switch-esql-mode.md#switch-discover-query-mode).
+- To have the agent [analyze your results](#start-an-analysis), make sure **Discover** is in {{esql}} mode. Classic mode doesn't support this analysis. To switch, refer to [Switch to Discover's {{esql}} mode](switch-esql-mode.md#switch-discover-query-mode).
 - Make sure {{agent-builder}} is available for your deployment or project. On {{stack}}, it requires an Enterprise [subscription](https://www.elastic.co/pricing). On {{serverless-short}}, it requires the appropriate [project feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md#project-features-add-ons). The agent also needs an AI model to answer with. {{ech}} and {{serverless-short}} include preconfigured models. On other deployments, configure a model first. Refer to [Get started with {{agent-builder}}](../ai-features/agent-builder/get-started.md).
 - Run a query so results are loaded in the table.
 
@@ -42,6 +42,31 @@ When your data matches one of the [context-aware experiences](discover-get-start
 - **OpenTelemetry (OTel) traces**: Focuses on latency percentiles of `duration`, throughput by service and span kind, and error rate by `status.code`.
 
 If your query doesn't match any of those experiences, the agent infers the analysis strategy from the column names and types in the results instead.
+
+## Ask about a chart [ask-about-chart]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+If a spike or a drop in a chart raises a question, you can send that chart to the agent instead of describing it. The agent gets the chart with its time range and the data it's based on. This works in both {{esql}} mode and classic mode.
+
+1. In **Discover**, add the chart to the chat:
+
+   - **Chart of your query results**: Next to the chart, select {icon}`add_to_chat` **Add to chat**.
+   - **[Metric](/solutions/observability/infra-and-hosts/discover-metrics.md), [change point](detect-change-points.md), or [trace](/solutions/observability/apm/discover-traces.md#traces-overview-charts) chart**: Hover over the chart, then select **Add to chat** from the chart actions.
+
+   The chart is attached to your next message. If the chat was closed, it opens. If you don't see **Add to chat**, check that [{{agent-builder}} is available and has an AI model](#before-you-begin).
+
+2. To ask about several charts together, add the others in the same way.
+3. Enter your question. For example, `When did the traffic start to increase?` or `Are these two metrics related?`.
+
+**Result:** The agent answers in the chat, based on the data behind the chart.
+
+You can also ask the agent to change the chart, for example to break it down by host. The chart in **Discover** stays the same, and what the agent does depends on the mode:
+
+- **{{esql}} mode**: The agent changes its copy of the chart and shows the new version in the chat. To keep it, [save it to a dashboard](../ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md#how-single-visualizations-appear-in-chat).
+- **Classic mode**: The agent can't change its copy of the chart. It asks you before it creates a new version in {{esql}}.
 
 ## Next steps
 
