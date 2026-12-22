@@ -28,9 +28,9 @@ Set these in the control's editor: when you add the control, or later by hoverin
 :   Options list only. Let viewers select multiple values (default), or restrict them to a single value where a new selection replaces the previous one.
 
 **Make selections required** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+`
-:   Pinned controls only. Keep the dashboard's panels from loading until viewers set a value in this control. Use it when loading all the data would be slow or misleading, for example when percentages only make sense for one country at a time. Off by default. For options lists that allow only a single value, this setting is named **Make selection required**.
+:   [Pinned controls](dashboard-controls.md#pinned-unpinned-controls) only. Keep all the dashboard's panels from loading until this control has a value, even while you edit the dashboard. Use it when loading all the data is slow, or when results for all the data combined are misleading. Off by default. Unpinning the control turns this setting off. For options lists that allow only a single value, this setting is named **Make selection required**.
 
-    An asterisk (`*`) before the control's label shows that it's required, and a message tells viewers [which controls to set](../dashboards/using.md#load-dashboard-required-controls). If you want the dashboard to load right away, set a starting value in the control before you save the dashboard. Unpinning the control turns this setting off.
+    An asterisk (`*`) before the control's label shows that it's required. While the panels wait, the dashboard shows a [**Waiting for required controls**](../dashboards/using.md#load-dashboard-required-controls) message. If you want the dashboard to load right away, set a starting value in the control before you save the dashboard.
 
 **Searching**
 :   Options list only. For text and IP address fields, how the search matches values: **Contains** (default for text, and text only), **Prefix** (default for IP address), or **Exact**. Searches aren't case sensitive.

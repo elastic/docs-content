@@ -212,9 +212,7 @@ serverless: ga
 stack: ga 9.7+
 ```
 
-If a dashboard shows **Waiting for required controls** instead of its panels, you need to narrow down its data first. To load the panels, set a value in each control that has an asterisk (`*`) before its label. If you clear one of these controls later, the panels are hidden until you set a new value.
-
-On dashboards that don't apply selections automatically, select **Apply** for these changes to take effect.
+If a dashboard shows **Waiting for required controls** instead of its panels, you need to choose which data to show before the panels can load. To do that, set a value in each control that has an asterisk (`*`) before its label. If an **Apply** button appears, select it. If you clear one of these controls later, the dashboard hides its panels until you set a new value.
 
 
 ### View the panel data and requests [download-csv]
