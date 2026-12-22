@@ -322,7 +322,7 @@ Keep the following in mind when you add filter buttons:
 - If `data-cc-field` doesn't name a returned column, or the value is empty or doesn't match the column type, selecting the button does nothing and {{kib}} shows no error.
 - A panel with filter buttons can't use form controls, such as the radio inputs behind CSS-only tabs. Refer to [Limitations](#custom-panels-limitations).
 
-Filter buttons work on a dashboard, not in **Run preview** or in a panel shown in a chat conversation. To test a button, save the dashboard and select the button in view mode.
+Filter buttons don't work in **Run preview**. In a panel shown in a chat conversation, they work only after you save the panel to a dashboard. To test a button, save the dashboard and select the button in view mode.
 
 If you generate the panel with chat, ask for the buttons in your prompt. For example: "Show the top 10 hosts as buttons. Selecting a host filters the dashboard by that host."
 
@@ -363,7 +363,7 @@ To use a time range for this panel only, hover over the panel, select {icon}`gea
 
 Custom panels render in a sandbox that protects the dashboard and your browser:
 
-- JavaScript doesn't run. `<script>` tags and inline event handlers have no effect. To show tooltips or switch views without JavaScript, use CSS: `:hover` rules for tooltips, or hidden radio inputs with `:checked` rules for tabs.
+- JavaScript doesn't run. `<script>` tags and inline event handlers have no effect. To show tooltips or switch views, use CSS: `:hover` rules for tooltips, or hidden radio inputs with `:checked` rules for tabs.
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` On a dashboard, filter buttons and CSS-only tabs don't work in the same panel. When a panel has [filter buttons](#custom-panels-filter-dashboard), {{kib}} removes its `form`, `input`, `textarea`, `select`, and `label` elements and keeps their text. Hidden radio inputs can't switch tabs. For a section that expands and collapses, use `<details>` with a `<summary>`.
 - Links work only for dashboards and **Discover**. For details, refer to [Link to dashboards and Discover](#custom-panels-links).
 - External resources don't load: no scripts, fonts, or images from URLs. For icons and illustrations, use inline SVG, CSS shapes, or Unicode symbols.
