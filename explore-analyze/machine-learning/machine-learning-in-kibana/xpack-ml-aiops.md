@@ -106,7 +106,7 @@ You can add a **Change point detection** panel if you have at least the [**Read*
 - {applies_to}`serverless: ga` A project of any type, except {{observability}} projects on the Logs Essentials tier.
 - {applies_to}`stack: ga` A [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
 
-With the panel form, you describe what to measure:
+When you add the panel, you can describe what to measure in a form:
 
 - **Data view**: The data to analyze. It needs a time field.
 - **Function** and **Metric field**: The value to track over time, such as the `avg` of `bytes`. The function can be `avg`, `max`, `min`, or `sum`.
@@ -120,7 +120,7 @@ With the panel form, you describe what to measure:
 1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 2. To define the query, select **Build with form** or **Write a query**:
 
-   - With **Build with form**, fill in the data view, function, and metric field, and optionally a split field and partitions. {{kib}} builds the {{esql}} query from your selections.
+   - With **Build with form**, select the data view, function, and metric field, and optionally a split field and partitions. {{kib}} builds the {{esql}} query from your selections.
    - With **Write a query**, enter an {{esql}} query that includes a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command.
 
      For example, with the [**Sample web logs** data](/manage-data/ingest/sample-data.md), this query finds changes in the average number of bytes transferred to each destination country:
@@ -136,7 +136,7 @@ With the panel form, you describe what to measure:
 
 3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
 
-   **Charts** shows one chart for each group with a detected change, such as each destination country, up to 8 charts.
+   **Charts** shows one chart for each split value with a detected change, such as each destination country, up to 8 charts.
 
    With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, add `| WHERE type IS NOT NULL` to your query for the same result.
 
@@ -169,8 +169,8 @@ To change a chart later, open the panel menu in edit mode and select **Edit chan
 
 2. Select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 3. In **View type**, select **Charts** or **Table**.
-4. Fill in the data view, function, and metric field, and optionally a split field and partitions.
-5. Optionally, change **Max series**, the maximum number of change points that the panel shows. The panel keeps the most significant ones. The default is 6, and you can show up to 50.
+4. Select the data view, function, and metric field, and optionally a split field and partitions.
+5. To show more or fewer change points, change **Max series**. The default is 6 and the maximum is 50. The panel shows the most significant change points first.
 6. Select **Confirm configurations**.
 
 **Result:** The panel appears on the dashboard and follows the dashboard time range.
