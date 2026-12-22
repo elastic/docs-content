@@ -206,6 +206,17 @@ Filter the data within a specified range of time.
 ![Time slider control](https://images.contentstack.io/v3/assets/bltefdd0b53724fa2ce/blt5a4c08f013babda6/69e74c84e0862680360136cf/time-slider-control.gif)
 
 
+#### Load a dashboard that's waiting for required controls [load-dashboard-required-controls]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+If a dashboard shows **Waiting for required controls** instead of its panels, you need to narrow down its data first. To load the panels, set a value in each control that has an asterisk (`*`) before its label. If you clear one of these controls later, the panels are hidden until you set a new value.
+
+On dashboards that don't apply selections automatically, select **Apply** for these changes to take effect.
+
+
 ### View the panel data and requests [download-csv]
 
 Viewing the details of all requests used to build a visualization and the resulting data helps you confirm that the visualization is showing the right data and that the requests are performing as expected.
