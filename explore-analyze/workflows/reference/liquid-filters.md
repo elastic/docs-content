@@ -130,12 +130,17 @@ Worked examples:
 # Custom format (strftime)
 today: "{{ now | date: '%Y-%m-%d' }}"
 
-# Timezone-aware output
-at: "{{ execution.startedAt | date: '%Y-%m-%d %H:%M:%S %Z' }}"
+# Timezone-aware output: pass an IANA timezone name as the second argument
+at: "{{ execution.startedAt | date: '%Y-%m-%d %H:%M %Z', 'America/New_York' }}"
+
+# Reuse one timezone across the workflow by defining it in `consts`
+at_local: "{{ now | date: '%H:%M', consts.timezone }}"
 
 # ISO 8601 (XML schema)
 iso: "{{ now | date_to_xmlschema }}"
 ```
+
+By default, the `date` filter formats in the timezone of the {{kib}} server, not UTC. To format in a specific timezone, pass an IANA timezone name (for example, `Europe/Rome`) as the second argument. The workflow-level `settings.timezone` setting is deprecated and has no effect on the `date` filter or on scheduling. To schedule a workflow in a timezone, set `tzid` on the scheduled trigger instead. Refer to [Scheduled triggers](/explore-analyze/workflows/triggers/scheduled-triggers.md).
 
 ## Encoding and JSON [workflows-filters-encoding]
 
