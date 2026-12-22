@@ -331,6 +331,8 @@ xpack.security.authc.providers:
 ::::{important}
 Anyone with access to the network {{kib}} is exposed to will be able to access {{kib}}. Make sure that you’ve properly restricted the capabilities of the anonymous service account so that anonymous users can’t perform destructive actions or escalate their own privileges.
 
+Anonymous users can read any data that the role of the anonymous service account grants access to, including through {{es}} APIs and {{kib}} tools such as **Dev Tools**. Don't assign broad index privileges, such as `*`, to that role. Refer to [Restrict the anonymous service account](#restrict-anonymous-account).
+
 ::::
 
 
@@ -376,6 +378,17 @@ xpack.security.authc.providers:
 One of the most popular use cases for anonymous access is when you embed {{kib}} into other applications and don’t want to force your users to log in to view it. If you configured {{kib}} to use anonymous access as the sole authentication mechanism, you don’t need to do anything special while embedding {{kib}}.
 
 For information on how to embed, refer to [Embed {{kib}} content in a web page](/explore-analyze/report-and-share.md#embed-code).
+
+
+#### Restrict the anonymous service account [restrict-anonymous-account]
+
+Before you enable anonymous access:
+
+1. Create a dedicated role for the anonymous service account. Don't reuse an existing role.
+2. Grant `read` and `view_index_metadata` only on the indices that the shared content uses. Avoid wildcard patterns such as `*`, which also match {{kib}}-managed data, such as stored report data.
+3. Grant only the {{kib}} privileges that the shared content needs, and only in the spaces where they are needed. Hiding a feature in a [space](/deploy-manage/manage-spaces.md) doesn't remove a privilege that the role has.
+4. Use [document and field level security](/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level.md) to limit what is visible within an index.
+5. Test by signing in as an anonymous user and trying to query other indices from **Dev Tools** or the {{es}} API.
 
 
 #### Anonymous access session [anonymous-access-session]
