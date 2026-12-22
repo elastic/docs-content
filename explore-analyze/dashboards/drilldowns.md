@@ -34,7 +34,7 @@ You can add three types of drilldown:
 
 ## Values that cannot open a drilldown [drilldowns-requirements]
 
-You can open a drilldown from the value of an indexed field. In a visualization that doesn't use {{esql}}, you cannot filter or open a drilldown from a number that a Lens formula or an aggregation calculates, because that number has no field in the index.
+You can open a drilldown from the value of an indexed field. In a visualization that doesn't use {{esql}}, you cannot filter or open a drilldown from a number that a Lens formula or an aggregation calculates, because that number has no field in the index. You can still use the group that the number belongs to, such as the host that a bar represents.
 
 {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If an {{esql}} visualization reads from an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md), you can filter on a column that the view computes, or open a drilldown from its values.
 
