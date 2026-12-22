@@ -653,7 +653,9 @@ The query profile is a view of the **Inspector**. It's available when you inspec
 
 ### Open the query profile [esql-kibana-query-profile-open]
 
-1. Open the **Inspector** for the query you want to profile. Refer to [](/explore-analyze/discover/inspect-documents.md#inspect-discover-request).
+1. Open the **Inspector** for the query you want to profile:
+   - In **Discover**, hover over the active tab and select the {icon}`boxes_vertical` **Actions** icon, then select **Inspect**. You can also select **Inspect tab** from the application menu.
+   - In **Dashboards**, open the panel menu and select **Inspect**.
 2. Open the **View** dropdown, then select **Query profile**.
 
 **Query profile** appears only when the **Inspector** has an {{esql}} request. {{kib}} runs the query again with profiling turned on and shows the profile of that second run. The original request and its results don't change.
@@ -676,7 +678,7 @@ In **Discover**'s {{esql}} mode, you can show the **By command** shares on the q
 
 To mark the query, open the **By command** tab and select **Show on query**. The editor puts a stripe next to each line that has a command that took time, and shows the command's share of the operator time at its end. The color gets warmer as the share grows. Hover over a share to see the command and the operators that took the time. The marks stay on the query when you close the **Inspector**.
 
-The marks don't change your query text or results. They describe the run you profiled, and they disappear when you edit the query, run it again, or profile a different request. To remove them yourself, select **Hide on query**. **Show on query** appears only while the editor holds the query that you profiled.
+The marks don't change your query text or results. They describe the run you profiled, and they disappear when you edit the query or run it again. To remove them yourself, select **Hide on query**. **Show on query** appears only while the editor holds the query that you profiled.
 
 ### Ask AI for a faster version of the query [esql-kibana-query-profile-ai]
 ```{applies_to}
