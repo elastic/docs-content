@@ -63,14 +63,10 @@ The `machine_learning_admin` and `machine_learning_user` built-in roles give acc
 ### {{kib}} security [kib-security]
 
 ::::{important}
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Granting `All` or `Read` {{kib}} feature privilege for {{ml-app}} also grants the role the equivalent feature privileges to {{ml}} job, trained model, and module saved objects, and read access to data views, dashboards, Discover sessions, and visualizations. By default, `All` also grants write access to those objects through the **Manage data views, dashboards, saved Discover sessions and visualizations** sub-feature privilege. For details, refer to [{{ml-app}} sub-feature privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-ml-subfeatures).
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Granting `All` or `Read` {{kib}} feature privilege for {{ml-app}} also grants the role the equivalent feature privileges to {{ml}} job, trained model, and module saved objects, and read access to data views, dashboards, Discover sessions, and visualizations. By default, `All` also grants write access to those objects. To remove it, refer to [{{ml-app}} sub-feature privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-ml-subfeatures).
 
 {applies_to}`stack: ga 9.0-9.6` Granting `All` or `Read` {{kib}} feature privilege for {{ml-app}} will also grant the role the equivalent feature privileges to certain types of {{kib}} saved objects, namely data views, dashboards, discover sessions, and visualizations as well as {{ml}} job, trained model and module saved objects.
 ::::
-
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Without that privilege or similar access from another feature, users can still create {{ml}} jobs. When they use a [supplied configuration](/explore-analyze/machine-learning/anomaly-detection/ootb-ml-jobs.md), {{kib}} warns them that it creates the jobs only.
-
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To create a {{data-source}} from the {{dfanalytics}} wizard, users need `Data Views Management: All`. With only the sub-feature privilege, the wizard leaves **Create data view** turned on but creates the job without a {{data-source}}.
 
 #### Feature visibility in Spaces [kib-visibility-spaces]
 
