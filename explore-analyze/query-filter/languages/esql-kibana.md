@@ -665,22 +665,18 @@ To get a new profile of the same request, select **Profile again**. If the reque
 
 ### Read the profile [esql-kibana-query-profile-read]
 
-To find what slows a query down, look at where its operator time goes. Two terms help you read the profile:
+Start with the summary to see what kind of work is slow, then use the tabs to find where it happens.
 
-- **Driver**: A chain of operators, such as reading, filtering, or aggregating data. {{es}} runs a query as a set of drivers, many of them in parallel.
-- **Operator time**: The time that a driver spends inside its operators, including any time it waits for reads. The view adds it up across all drivers, so the total can differ from the duration of the query.
+The summary shows:
 
-The view starts with a summary of the total duration, how it splits between planning and execution, and the operator time by kind of work, such as **Read**, **Compute**, and **Aggregate and sort**. To look closer, use the tabs:
+- Whether the time goes to **Planning** or **Execution**.
+- Which kind of work takes the most time, such as **Read**, **Compute**, or **Aggregate and sort**.
 
-- **Timeline**: See when each driver ran, with the planning phase first, and when it waited, for example for another driver to send data. This tab appears when the profile has timing for the drivers.
-  - To see a driver's operators, the share of time each one took, and the rows that went in and out of each, select the driver.
-  - A warning marks a group of drivers when the slowest one took much longer than the typical one.
-- **By command**: See the share of the operator time that belongs to each command of your query, with the operators that did the work. This tab appears when at least one command has a share of the operator time.
-  - A query with subqueries is split into **Outer query** and **Subquery 1**, **Subquery 2**, and so on.
-  - A command can show little or no time when {{es}} merged it into another step, such as a filter that moves into the search.
-  - The tab also reports any operator time that it couldn't match to a command.
-  - In **Discover**, you can also [show these shares on your query](#esql-kibana-query-profile-editor).
-- **JSON**: Copy the profile of this run as {{es}} returned it. This tab is always available, and it's the only place to get the profile output. The **Requests** view of the **Inspector** shows the original request, not the profiled run. Check the profile before you share it. It doesn't contain the result rows, but it can contain parts of your query and node names.
+Then open the tab that answers your question:
+
+- **Timeline**: Is the query working, waiting, or held back by one slow part? See the parts of the query that ran in parallel, called drivers, and when each one waited. Select one to see its steps and how many rows went in and out. A warning appears when one part took much longer than the others, for example because a node holds more data.
+- **By command**: Which part of the query should you change? See each command's share of the time. A command can show little or no time when {{es}} merged it into another step, such as a filter that moves into the search. In **Discover**, you can also [show these shares on your query](#esql-kibana-query-profile-editor).
+- **JSON**: Do you need to share the profile? Copy it in full, as {{es}} returned it. It doesn't contain the result rows, but it can contain parts of your query and node names. Check it before you share it.
 
 ### Show each command's share on your query in Discover [esql-kibana-query-profile-editor]
 
@@ -689,8 +685,8 @@ In **Discover**, you can see which commands take the most time without leaving y
 1. In the query profile, open the **By command** tab.
 2. Select **Show on query**. This button appears only while the editor holds the query that you profiled.
 
-   The editor puts a stripe next to each line that has a command that took time, and shows the command's share of the operator time at the end of the line. The color gets warmer as the share grows.
-3. To see the command and the operators that took the time, hover over a share.
+   The editor puts a stripe next to each line that has a command that took time, and shows the command's share of the time at the end of the line. The color gets warmer as the share grows.
+3. To see the command and the steps that took the time, hover over a share.
 4. To remove the marks, select **Hide on query**.
 
 The marks describe the run you profiled and don't change your query text or results. They stay on the query when you close the **Inspector**, and disappear when you edit the query or run it again.
