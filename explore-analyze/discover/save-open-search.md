@@ -73,7 +73,6 @@ To go back to a session you saved, or to find one that a teammate saved, open it
 
 To rename, delete, or otherwise manage your saved sessions, select **Manage Discover sessions** in the flyout. The button opens the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page, filtered to Discover sessions. It appears if your role lets you edit or delete saved objects.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` To delete the session that's open, refer to [Delete a Discover session](#delete-discover-session).
 
 ## Import a Discover session from a JSON file [import-discover-session]
 ```{applies_to}
