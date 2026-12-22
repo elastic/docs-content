@@ -81,7 +81,7 @@ Follow these guidelines:
 
 * **Default to a direct instruction.** When you describe the best approach, tell the reader what to do instead of suggesting it.
 * **Use *we recommend* sparingly.** Reserve it for a real preference when other options also work. Don't use it to express a requirement, and don't use it as a softer way to say what the reader needs to do.
-* **Avoid *should*, *could*, and *would* for instructions and options.** Don't use *it is recommended*, *it is advised*, or similar passive constructions either.
+* **Do not use *should*, *could*, and *would* for instructions and options.** Don't use *it is recommended*, *it is advised*, or similar passive constructions either.
 * **Use *should* to describe an expected outcome.** When you describe a result that the reader can verify, such as in a troubleshooting step or an API reference, *should* is acceptable. Don't use it to give an instruction.
 
 :::{dropdown} Examples
