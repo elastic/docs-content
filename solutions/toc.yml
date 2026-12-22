@@ -10,6 +10,7 @@ toc:
           - file: search/set-up/get-elasticsearch-running-for-search.md
           - file: search/set-up/api-key-and-endpoints.md
           - file: search/set-up/connect-with-an-sdk.md
+      - file: search/estimate-search-costs.md
       - file: search/ingest-for-search.md
         children:
           - file: search/search-pipelines.md
