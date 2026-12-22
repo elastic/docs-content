@@ -106,7 +106,7 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
 - {applies_to}`serverless: ga` A project of any type, except {{observability}} projects on the Logs Essentials tier.
 - {applies_to}`stack: ga` A [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
 
-{applies_to}`stack: ga` To follow these steps, the **Enable ES|QL** advanced setting must also be on, as it is by default. When it's off, **Change point detection** opens an older form with no **Write a query** option and no preview.
+{applies_to}`stack: ga` To follow these steps, you also need the **Enable ES|QL** advanced setting turned on. It's on by default. When it's off, **Change point detection** opens an older form where you can't write a query or preview the panel.
 
 1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 2. To define the query, select **Build with form** or **Write a query**:
