@@ -99,13 +99,13 @@ serverless: ga
 stack: ga 9.7+
 ```
 
-If you want change point results next to the rest of your dashboard, you can add them as charts or as a table. The panel runs an {{esql}} query with a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command, which you build with a form or write yourself. {{esql}} is on by default. If the **Enable ES|QL** advanced setting is off, **Change point detection** opens the older change point form instead. For license requirements, refer to [Detect change points in Discover](/explore-analyze/discover/detect-change-points.md#before-you-begin).
+To see where a metric spikes, dips, or shifts next to your other dashboard panels, add a change point panel. It shows your results as charts or as a table. For license requirements, refer to [Detect change points in Discover](/explore-analyze/discover/detect-change-points.md#before-you-begin).
 
 1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**.
 2. To define the query, select **Build with form** or **Write a query**:
 
    - With **Build with form**, select a time-based data view, a function, and a metric field. Optionally, select a split field.
-   - With **Write a query**, enter an {{esql}} query that includes a `CHANGE_POINT` command.
+   - With **Write a query**, enter an {{esql}} query that includes a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command.
 
 3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
 
@@ -115,5 +115,7 @@ If you want change point results next to the rest of your dashboard, you can add
 5. Select **Confirm configurations**.
 
 **Result:** The panel appears on the dashboard.
+
+If the **Enable ES|QL** advanced setting is off, **Change point detection** opens an older change point form instead of these steps.
 
 To change a chart later, open the panel menu in edit mode and select **Edit change point detection**. The flyout opens with the panel's current settings. You can't change the view type of an existing panel. If you wrote the query yourself, or the form can't otherwise recreate the saved query, the flyout opens in **Write a query**. You edit a table like any other Discover session panel. Refer to [Manage Discover session panels on a dashboard](/explore-analyze/discover/use-sessions-in-dashboards.md#manage-discover-session-panels).
