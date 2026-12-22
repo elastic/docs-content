@@ -53,6 +53,8 @@ At Search Power **100**, capacity is reserved to keep the project's full dataset
 
 Increasing Search Power reserves more capacity and raises search charges. Running more queries does not increase search charges. For current rates, refer to the [Cloud Pricing Table](https://cloud.elastic.co/cloud-pricing-table?productType=serverless).
 
+To give specific indices or data streams more or less search capacity than the project default, refer to [](/deploy-manage/deploy/elastic-cloud/search-boost.md).
+
 ### Ingest [vector-database-billing-ingest]
 
 Ingest charges are based on the volume of data written to your project, measured in GB for the billing period. This uses the same definition of billable ingested bytes as other Serverless offerings.
