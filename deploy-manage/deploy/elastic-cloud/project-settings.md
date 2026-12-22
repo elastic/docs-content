@@ -54,7 +54,7 @@ Search Power controls the search resources that are provisioned for your project
 :::{applies-item} { "serverless": {"elasticsearch": "ga"} }
 In {{es-serverless}} projects, Search Power controls the amount of baseline resources kept ready for your data and the maximum amount of resources the system can allocate to your project under high search load.
 
-Increase **Search Power** to add resources for improved query throughput and performance as load increases. Decrease it to reduce the amount of provisioned resources, which lowers both active search costs and the reduced rate billed during idle periods, at the cost of more variable query latency. The On-demand setting provides the lowest baseline and idle cost.
+Increase **Search Power** to add resources for improved query throughput and performance as load increases. Decrease it to reduce the amount of provisioned resources, which lowers both active search costs and the reduced rate billed during idle periods, at the cost of more variable query latency. The **Economy** setting provides the lowest baseline and idle cost.
 
 The following Search Power settings are available:
 
