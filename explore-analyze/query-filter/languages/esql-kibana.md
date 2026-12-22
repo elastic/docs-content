@@ -656,29 +656,44 @@ The query profile is a view of the **Inspector**. It's available when you inspec
 1. Open the **Inspector** for the query you want to profile:
    - In **Discover**, hover over the active tab and select the {icon}`boxes_vertical` **Actions** icon, then select **Inspect**. You can also select {icon}`ellipsis` **More** → **Inspect tab** in the application menu.
    - In **Dashboards**, open the panel menu and select **Inspect**.
-2. In the **Inspector**, change **View: Requests** (or **View: Data** for a dashboard panel) to **View: Query profile**.
+2. In the **Inspector**, change **View: Requests** (or **View: Data** for a dashboard panel) to **View: Query profile**. This view appears only when the **Inspector** has an {{esql}} request.
 
-**Query profile** appears only when the **Inspector** has an {{esql}} request. {{kib}} runs the query again with profiling turned on and shows the profile of that second run. The original request and its results don't change.
+   {{kib}} runs the query again with profiling turned on and shows the profile of that second run. The original request and its results don't change.
+3. If the **Inspector** has several {{esql}} requests, for example for a chart with more than one layer, select the one to profile from the **Request** list.
 
-If the **Inspector** has several {{esql}} requests, for example for a chart with more than one layer, select the one to profile from the **Request** list. To profile the same request again, select **Profile again**. If the request changed after the profile was taken, for example because the panel refreshed, the view tells you. Select **Profile again** to get a profile of the new request.
+To get a new profile of the same request, select **Profile again**. If the request changed after the profile was taken, for example because the panel refreshed, the view tells you, and **Profile again** profiles the new request.
 
 ### Read the profile [esql-kibana-query-profile-read]
 
-To find what slows a query down, look at where its operator time goes. {{es}} runs a query as a set of drivers. Each driver is a chain of operators, such as reading, filtering, or aggregating data, and many drivers run in parallel. Operator time is the time that a driver spends inside its operators, including any time it waits for reads. The view adds operator time up across all drivers, so the total can differ from the duration of the query.
+To find what slows a query down, look at where its operator time goes. Two terms help you read the profile:
 
-The view starts with a summary of the total duration, how it splits between planning and execution, and the operator time by kind of work, such as **Read**, **Compute**, and **Aggregate and sort**. Tabs show the same profile from different angles. **JSON** is always there. **Timeline** appears when the profile has timing for the drivers, and **By command** appears when at least one command has a share of the operator time.
+- **Driver**: A chain of operators, such as reading, filtering, or aggregating data. {{es}} runs a query as a set of drivers, many of them in parallel.
+- **Operator time**: The time that a driver spends inside its operators, including any time it waits for reads. The view adds it up across all drivers, so the total can differ from the duration of the query.
 
-- **Timeline**: Shows when each driver ran, with the planning phase first and the moments a driver waited, for example for another driver to send data. Select a driver to see its operators, the share of time each one took, and the rows that went in and out of each. A warning marks a group of drivers when the slowest one took much longer than the typical one.
-- **By command**: Shows the share of the operator time that belongs to each command of your query, with the operators that did the work. A query with subqueries is split into **Outer query** and **Subquery 1**, **Subquery 2**, and so on. A command can show little or no time when {{es}} merged it into another step, such as a filter that moves into the search. The tab also reports any operator time that it couldn't match to a command. In **Discover**, you can also [show these shares on your query](#esql-kibana-query-profile-editor).
-- **JSON**: Shows the profile of this run as {{es}} returned it, in a read-only code block that you can copy. The profile doesn't contain the result rows, but it can contain parts of your query and node names. Check it before you share it. The **Requests** view of the **Inspector** shows the original request, not the profiled run. **JSON** is the only place to get the profile output.
+The view starts with a summary of the total duration, how it splits between planning and execution, and the operator time by kind of work, such as **Read**, **Compute**, and **Aggregate and sort**. To look closer, use the tabs:
+
+- **Timeline**: See when each driver ran, with the planning phase first, and when it waited, for example for another driver to send data. This tab appears when the profile has timing for the drivers.
+  - To see a driver's operators, the share of time each one took, and the rows that went in and out of each, select the driver.
+  - A warning marks a group of drivers when the slowest one took much longer than the typical one.
+- **By command**: See the share of the operator time that belongs to each command of your query, with the operators that did the work. This tab appears when at least one command has a share of the operator time.
+  - A query with subqueries is split into **Outer query** and **Subquery 1**, **Subquery 2**, and so on.
+  - A command can show little or no time when {{es}} merged it into another step, such as a filter that moves into the search.
+  - The tab also reports any operator time that it couldn't match to a command.
+  - In **Discover**, you can also [show these shares on your query](#esql-kibana-query-profile-editor).
+- **JSON**: Copy the profile of this run as {{es}} returned it. This tab is always available, and it's the only place to get the profile output. The **Requests** view of the **Inspector** shows the original request, not the profiled run. Check the profile before you share it. It doesn't contain the result rows, but it can contain parts of your query and node names.
 
 ### Show each command's share on your query in Discover [esql-kibana-query-profile-editor]
 
 In **Discover**, you can see which commands take the most time without leaving your query: The editor shows each command's share next to that command. This isn't available for dashboard panels.
 
-To mark the query, open the **By command** tab and select **Show on query**. The editor puts a stripe next to each line that has a command that took time, and shows the command's share of the operator time at its end. The color gets warmer as the share grows. Hover over a share to see the command and the operators that took the time. The marks stay on the query when you close the **Inspector**.
+1. In the query profile, open the **By command** tab.
+2. Select **Show on query**. This button appears only while the editor holds the query that you profiled.
 
-The marks don't change your query text or results. They describe the run you profiled, and they disappear when you edit the query or run it again. To remove them yourself, select **Hide on query**. **Show on query** appears only while the editor holds the query that you profiled.
+   The editor puts a stripe next to each line that has a command that took time, and shows the command's share of the operator time at the end of the line. The color gets warmer as the share grows.
+3. To see the command and the operators that took the time, hover over a share.
+4. To remove the marks, select **Hide on query**.
+
+The marks describe the run you profiled and don't change your query text or results. They stay on the query when you close the **Inspector**, and disappear when you edit the query or run it again.
 
 ### Ask AI for a faster version of the query [esql-kibana-query-profile-ai]
 ```{applies_to}
@@ -688,11 +703,23 @@ stack: preview 9.7+
 
 When the profile shows that a query is slow, you can ask AI to look for an equivalent version that runs faster and test it against the original without leaving the **Inspector**.
 
-**Suggest a faster query** has the same requirements as the other {{esql}} AI features. Refer to [](#esql-kibana-ai-assistance). Without the required license, the action doesn't appear. With a license but no configured model, selecting it shows **No AI connector is set up.** and, if your role lets you manage connectors, a **Set up a connector** link.
+::::{admonition} Requirements
+**Suggest a faster query** has the same requirements as the other {{esql}} AI features. Refer to [](#esql-kibana-ai-assistance).
 
-To get a suggestion, select **Suggest a faster query** in the query profile. {{kib}} sends your query and its profile to the [AI model that the editor uses](#esql-kibana-ai-assistance). The AI returns a rewritten query with a short reason, or **No safe improvement found** with the reason.
+- Without the required license, the action doesn't appear.
+- With a license but no configured model, selecting it shows **No AI connector is set up.** and, if your role lets you manage connectors, a **Set up a connector** link.
+::::
 
-{{kib}} doesn't run or apply the suggestion by itself, and the AI can be wrong. To test the suggestion, select **Profile this suggestion**. {{kib}} runs it with profiling and compares it with the original: the duration of both runs, and whether the results match. For results of more than 500,000 cells (rows times columns), {{kib}} compares only the columns and the number of rows, not the values. If the columns, rows, or values differ, the suggestion isn't equivalent to your query, or your data changed between the two runs. To use a suggestion, copy it from the code block and replace your query with it.
+The AI can be wrong, so test a suggestion before you use it. {{kib}} doesn't run or apply it by itself.
+
+1. In the query profile, select **Suggest a faster query**.
+
+   {{kib}} sends your query and its profile to the [AI model that the editor uses](#esql-kibana-ai-assistance). The AI returns a rewritten query with a short reason, or **No safe improvement found** with the reason.
+2. To test the suggestion, select **Profile this suggestion**. {{kib}} runs it with profiling and compares it with the original.
+3. Review the comparison:
+   - How long each of the two runs took.
+   - Whether the columns, rows, and values match. If they differ, the suggestion isn't equivalent to your query, or your data changed between the two runs. For results of more than 500,000 cells (rows times columns), {{kib}} compares only the columns and the number of rows, not the values.
+4. To use the suggestion, copy it from the code block and replace your query with it.
 
 
 ## Related pages
