@@ -180,6 +180,50 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes the Synthetics monitors API ignoring an explicit `namespace` when creating a monitor [#277720]({{kib-pull}}277720).
 * Fixes slow daily Synthetics private location clean up on large deployments, and bumps every private location's agent policy even when a {{fleet}} delete fails partway [#294989]({{kib-pull}}294989).
 
+## 9.5.9 [elastic-observability-9.5.9-release-notes]
+
+### Fixes [elastic-observability-9.5.9-fixes]
+
+#### Alerting and SLOs [elastic-observability-9.5.9-fixes-alerting-and-slos]
+
+* Fixes burn rates on the SLO details page and in composite SLO summaries leaving out recent data and not matching the SLO burn rate rule, because the SLO delay was applied twice [#311183]({{kib-pull}}311183).
+
+#### {{product.apm}} [elastic-observability-9.5.9-fixes-apm]
+
+* Fixes transaction names being hidden in the **Transactions** table of the {{product.apm}} service map flyout on smaller screens [#310227]({{kib-pull}}310227).
+
+#### Synthetics [elastic-observability-9.5.9-fixes-synthetics]
+
+* Fixes the background private location sync dropping monitor-level params from lightweight (HTTP, TCP, and ICMP) monitors, which left unresolved `${key}` references in the {{fleet}} package policy and stopped the monitor from running [#311511]({{kib-pull}}311511).
+* Fixes the Uptime data check answering for the wrong time range, which could cause the Exploratory View to report that no Uptime data is available [#306868]({{kib-pull}}306868).
+* Fixes slow daily Synthetics private location clean up on large deployments, and bumps every private location's agent policy even when a {{fleet}} delete fails partway [#294989]({{kib-pull}}294989).
+
+## 9.5.8 [elastic-observability-9.5.8-release-notes]
+
+### Fixes [elastic-observability-9.5.8-fixes]
+
+#### AI Assistant and Agent Builder [elastic-observability-9.5.8-fixes-ai-assistant-and-agent-builder]
+
+* Fixes {{observability}} Agent Builder tools and AI insights using the `default` space's logs, {{product.apm}}, and metrics data sources instead of the current space's data sources [#307240]({{kib-pull}}307240).
+
+#### Alerting and SLOs [elastic-observability-9.5.8-fixes-alerting-and-slos]
+
+* Fixes high memory use and excess queries when an SLO burn rate rule evaluates a grouped SLO with many breaching instances. The rule now stops evaluating once it reaches its alert limit [#307098]({{kib-pull}}307098).
+* Fixes the SLO burn rate rule missing alerts for grouped SLOs with more than 1,000 instances [#306568]({{kib-pull}}306568).
+
+#### {{product.apm}} [elastic-observability-9.5.8-fixes-apm]
+
+* Fixes the horizontal scrollbar of a trace waterfall row being hidden behind the next row when the transaction result wraps onto two lines [#309528]({{kib-pull}}309528).
+* Fixes broken documentation links on the {{product.apm}} tutorial page and in the RUM (JS) agent instructions of the {{fleet}} {{product.apm}} integration [#308905]({{kib-pull}}308905).
+
+#### Infrastructure [elastic-observability-9.5.8-fixes-infrastructure]
+
+* Fixes the **Processes** tab in the host details flyout loading indefinitely when auto-refresh is on, or when auto-refresh is turned off right after opening the tab [#306998]({{kib-pull}}306998).
+
+#### Synthetics [elastic-observability-9.5.8-fixes-synthetics]
+
+* Fixes saving the Synthetics **Alerting** settings removing actions that you added to the default monitor status and TLS rules [#305594]({{kib-pull}}305594).
+
 ## 9.5.7 [elastic-observability-9.5.7-release-notes]
 
 :::{important}

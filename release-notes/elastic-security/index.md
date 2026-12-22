@@ -383,6 +383,86 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fixes detection rules created or enabled by a workflow so they use their own {{es}} API key instead of the workflow's, which previously caused the rule to stop running once the workflow's API key was revoked [#292911]({{kib-pull}}292911).
 * Fixes the Alert Analysis workflow so the {{agent-builder}} conversation it creates is linked from each alert's verdict note and can be opened by the analyst who started the run [#302452]({{kib-pull}}302452).
 
+## 9.5.9 [elastic-security-9.5.9-release-notes]
+
+### Features and enhancements [elastic-security-9.5.9-features-enhancements]
+
+* Adds scanning of NTFS alternate data streams to {{elastic-defend}} scan response actions on Windows.
+* Updates the {{elastic-defend}} `status` command to show the version of the global protection artifacts in its full and JSON outputs.
+
+### Fixes [elastic-security-9.5.9-fixes]
+
+* Fixes Attack Discovery so settings saved in one space, such as the time range, query, filters, and connector, no longer appear in other spaces [#310937]({{kib-pull}}310937), [#311333]({{kib-pull}}311333).
+* Fixes the **Today** and **This week** options in the Attack Discovery schedule execution logs, which previously showed no runs [#310936]({{kib-pull}}310936).
+* Fixes the Analyzer failing to load for users who don't have access to the alerts index. The Analyzer now shows the process tree and related events without alert data [#310935]({{kib-pull}}310935).
+* Fixes the **Inspect** button being disabled in the **Entities** section of the alert details flyout for a user that has no entity store record [#310927]({{kib-pull}}310927).
+* Fixes the Session View **Toggle TTY player** icon being almost invisible when the session has no TTY output [#310917]({{kib-pull}}310917).
+% !!DEFERRED!! The 9.5 backport (#312049) merged on 2026-12-18, after the 9.5.9 build candidate (9.5.9-7ae680ff) was built. Add this entry only if a later build candidate includes it.
+% * Fixes Session View using excessive {{es}} memory when you open a session, which might trip the circuit breaker and cause {{es}} to reject unrelated requests, such as detection rule runs [#310631]({{kib-pull}}310631).
+* Fixes the **Filter For** and **Filter Out** cell actions on Timeline columns that aren't in the ECS field list, such as `url.full`. Previously, they created a "field does not exist" filter instead of filtering by the cell value [#309627]({{kib-pull}}309627).
+* Fixes the **Value** field in the **Add trusted device** form never suggesting values when an {{elastic-defend}} namespace has no device events. Value suggestions for endpoint exceptions had the same problem and are also fixed [#309575]({{kib-pull}}309575).
+* Fixes {{elastic-defend}} policies updating about every minute and repeatedly re-applying when two or more endpoint artifact entries have the same creation timestamp [#309556]({{kib-pull}}309556).
+* Fixes the Alerts table showing an error when you sort by a column that isn't mapped in the alerts index. You can no longer sort by these columns [#309414]({{kib-pull}}309414).
+* Fixes the **Assign attack** panel in the attack details flyout so you can select users when the browser window is short. Previously, the panel could extend past the bottom of the window, and selecting a user did nothing [#309321]({{kib-pull}}309321).
+* Fixes the **Copy link to attack** share link so it opens the attack details flyout instead of showing the error `Unable to fetch attack document.` This affected users whose roles grant access to the Attack Discovery alerts aliases but not the underlying indices [#309317]({{kib-pull}}309317).
+* Fixes a rare hang in {{elastic-defend}} on Linux that stopped policy updates. The hang might occur after {{elastic-defend}} turned off real-time file scans because file access stalled, or when those scans failed to start.
+* Fixes {{elastic-defend}} not reporting credential access events after you turn credential access event collection off and back on in the policy, until {{elastic-defend}} restarts. In rare cases, turning it off also stopped {{elastic-defend}} from applying policy changes.
+* Fixes {{elastic-defend}} on Linux trusting cached file data after a file is rewritten with its modification time restored. After you upgrade, Linux hosts scan each file once more while the local scan cache rebuilds.
+% !!DEFERRED!! {{elastic-defend}} on Windows. The 9.5 backport merged on 2026-12-18, after the {{elastic-defend}} commit in the 9.5.9 build candidate (9.5.9-7ae680ff, built 2026-12-15). Add this entry only if a later build candidate includes it.
+% * Fixes {{elastic-defend}} process events for 32-bit processes on 64-bit Windows missing `process.working_directory`.
+% !!DEFERRED!! {{elastic-defend}} on macOS. The fix is labeled v9.5.9, but no 9.5 backport exists in the build candidate or on the 9.5 branch. Confirm the scope with the Defend team before adding it.
+% * Improves {{elastic-defend}} self-protection on macOS.
+
+## 9.5.8 [elastic-security-9.5.8-release-notes]
+
+### Features and enhancements [elastic-security-9.5.8-features-enhancements]
+
+* Updates MITRE ATT&CK mappings to `v20.1` [#307081]({{kib-pull}}307081).
+* Updates the {{elastic-defend}} `get-file` response action on Windows so it no longer downloads a file that is only in the cloud (for example, a OneDrive file that is not on the disk). The action returns the error `ra_get-file_error_cloud-only` instead. Download the file on the host, then run the action again.
+* Updates {{elastic-defend}} on macOS to report DNS lookups that are sent to a local DNS resolver, such as the one used by Cloudflare WARP and some VPN clients. On macOS 12 and 13, lookups sent to a local resolver at `127.0.0.1` are not reported, because those macOS versions don't make them visible to {{elastic-defend}}; local resolvers at other loopback addresses, such as WARP's, are reported. Hosts that run a local DNS forwarder, such as dnsmasq or unbound, might report an uncached lookup twice: once to the local resolver and once upstream, from different processes. Set `mac.advanced.kernel.network_extension.enable_dns_loopback_monitoring` to `false` to turn this off.
+* Updates {{elastic-defend}} to report each Linux session started through the Teleport node agent as its own session in Session View, with entry type `teleport`, instead of grouping all of them under the Teleport service.
+
+### Fixes [elastic-security-9.5.8-fixes]
+
+* Fixes **Add rule exception** failing with an `Invalid uuid` error for alerts whose rule has been deleted. The action is no longer available for these alerts [#309658]({{kib-pull}}309658).
+* Fixes the Alerts table failing to load after you add `_source` as a column. The field no longer appears in the fields browser [#309649]({{kib-pull}}309649).
+* Fixes the Alerts table failing to load when you sort by a column for a nested field, such as `threat.enrichments.matched.*`. These columns can no longer be sorted [#309648]({{kib-pull}}309648).
+* Fixes the **Table** tab of the alert and attack details flyouts so field values keep their leading and trailing whitespace when displayed and selected [#309634]({{kib-pull}}309634).
+* Fixes the **Take action** menu in the alert details flyout and the Alerts table so all its items stay reachable at 400% browser zoom [#309514]({{kib-pull}}309514).
+* Fixes auto-refresh on {{elastic-sec}} pages, such as **Alerts**, not reloading data when the time filter uses a rounded range such as **Today**. Previously, only the countdown updated [#309359]({{kib-pull}}309359).
+* Fixes antivirus software flagging the Security Labs knowledge base files when you host them yourself, for example for an air-gapped installation. {{kib}} now installs an encrypted copy of the Security Labs content when one is available [#309002]({{kib-pull}}309002).
+* Fixes the alert details flyout failing with an `e.startsWith is not a function` error for alerts from {{esql}} rules that aggregate the `_id` and `_index` metadata columns [#308727]({{kib-pull}}308727).
+* Fixes the **Insights** and AI summary sections of the alert details flyout being expanded by default. They're now collapsed by default, and sections you've already expanded or collapsed keep their state [#308571]({{kib-pull}}308571).
+* Fixes the alert details flyout running its prevalence query twice each time it opens, and continuing to run it after you close the flyout [#308455]({{kib-pull}}308455).
+* Fixes the **Endpoints** list showing deleted {{elastic-defend}} integration policies as existing for users with the {{elastic-defend}} Policy Management privilege but no {{fleet}} or Integrations privileges [#308354]({{kib-pull}}308354).
+* Improves the rendering speed of the Alerts table, especially in **Event rendered view** and when you expand large alert groups [#308143]({{kib-pull}}308143), [#308145]({{kib-pull}}308145).
+* Fixes opening a related case from the alert details flyout in Timeline, which opened the case in a new tab with Timeline on top of it [#307089]({{kib-pull}}307089).
+* Fixes Session View so every alert that's newer than the point you opened it from shows the alert button on its process, including alerts raised after the last process event of a session [#306664]({{kib-pull}}306664), [#307137]({{kib-pull}}307137).
+* Fixes the AI summary in the alert details flyout failing on every alert when the default model is an external inference endpoint and other models aren't allowed. The AI summary and the AI Assistant now use your default model instead of falling back to another available model [#306533]({{kib-pull}}306533), [#306604]({{kib-pull}}306604).
+* Fixes a crash when you switch to **Advanced** mode while creating a trusted application from an Automatic Troubleshooting insight on the endpoint details page [#306415]({{kib-pull}}306415).
+* Improves the performance of bulk rule operations, such as importing rules, by skipping response action privilege checks for rules that don't have response actions [#304858]({{kib-pull}}304858).
+* Fixes a privilege bypass that allowed users with detection rule management privileges to change a rule's exception lists, custom highlighted fields, or investigation guide through the generic Alerting API without the corresponding sub-feature privileges [#281745]({{kib-pull}}281745).
+* Improves TLS certificate validation for {{elastic-defend}} {{ls}} outputs.
+* Reduces delays in {{elastic-defend}} Kafka outputs while a Kafka broker is unreachable.
+* Fixes {{elastic-defend}} logging the per-document info message `Failed to resolve default topic, using fallback` when the Kafka output topic is a template.
+* Updates {{elastic-defend}} to retry documents that {{es}} fails with a temporary server error in a bulk response, instead of dropping them.
+* Updates {{elastic-defend}} to back off on repeated {{es}} `_bulk` failures, such as a `403` from an output API key without index privileges, instead of retrying every few seconds.
+* Fixes an issue where {{elastic-defend}} could drop queued events and alerts during uninstall when the host had recently reconnected after a long offline period. {{elastic-defend}} now retries the output connection immediately on uninstall.
+* Fixes {{elastic-defend}} reporting Linux process start times that were too early by the time that the host was in suspend. This also fixes `kill-process` failures with "Timestamp mismatch" after a suspend, and Session View trees that showed processes before they started.
+* Fixes {{elastic-defend}} memory growth on Linux hosts that make many failed TCP connections, such as load balancers with unavailable backends. Also fixes closed outgoing IPv6 connections reported with source and destination reversed, false `memfd_create` events, and file events that could be missed on busy hosts.
+* Fixes Linux filesystem monitoring reliability in {{elastic-defend}} across additional mount configurations.
+* Extends on-demand directory scan support to Btrfs on Linux in {{elastic-defend}}. Linux installations now report service startup failures more reliably.
+* Improves the accuracy of file hashes in {{elastic-defend}} malware alerts on Linux.
+* Fixes an issue where {{elastic-defend}} could report incorrect file paths in some Linux events.
+* Fixes an issue where {{elastic-defend}} didn't treat the descendants of a trusted ancestor as trusted on Windows, and could lose track of the start time of processes trusted through a trusted ancestor on Linux and macOS.
+* Fixes an issue where {{elastic-defend}} could miss some descendants of a process, or act on processes outside the tree, when terminating a process tree.
+* Fixes a crash in {{elastic-defend}} on Windows that could occur with debug logging enabled when ransomware protection detected a modified canary file.
+* Fixes an issue in {{elastic-defend}} where files extracted from a `runscript` ZIP archive on Windows could get unexpected file attributes.
+* Fixes a small memory leak when {{elastic-defend}} collects disk image metadata on macOS.
+* Fixes an issue where {{elastic-defend}} occasionally permitted the parsing of incorrect JSON.
+* Updates an OpenSSL dependency in {{elastic-defend}} to resolve [CVE-2026-75805](https://github.com/advisories/GHSA-gpg3-m652-f2vc).
+* Updates a `curl` dependency in {{elastic-defend}} to resolve multiple CVEs.
+
 ## 9.5.7 [elastic-security-9.5.7-release-notes]
 
 :::{important}

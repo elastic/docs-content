@@ -22,7 +22,7 @@ After you authorize it, the host and any agent in it can find your projects, ans
 ## Use cases [use-cases]
 
 - **Manage your {{serverless-short}} projects from your everyday host**. Use your existing IDE, CLI, or chat app to sign in to the service, then ask it to create a {{serverless-short}} project and work with the data you add to it.
-- **Work with all projects you have access to from a single connection**. Unlike the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md), you do not need separate access to each project. This service is one URL, {{mcp-service-url}}. After you authorize the connection, your agents can take the same actions as you.
+- **Work with all projects you have access to from a single connection**. Unlike the [{{agent-builder}} MCP server](/explore-analyze/ai-features/agent-builder/mcp-server.md), you do not need separate access to each project. This service is one URL, {subs}`{{mcp-service-mcp-url}}`. After you authorize the connection, your agents can take the same actions as you.
 
 Choose a different option when:
 
@@ -32,7 +32,7 @@ Choose a different option when:
 
 ## How it works [how-it-works]
 
-You connect the MCP host to {{mcp-service-mcp-url}} and authorize it with OAuth 2.1. The service finds the {{serverless-short}} projects you can access and routes each call to the project. Your data stays in the project. The connection acts as you.
+You connect the MCP host to {subs}`{{mcp-service-mcp-url}}` and authorize it with OAuth 2.1. The service finds the {{serverless-short}} projects you can access and routes each call to the project. Your data stays in the project. The connection acts as you.
 
 The {{mcp-service}} maps {{es}}, {{kib}}, and {{ecloud}} REST APIs onto the [tools](#available-tools) below.
 One tool searches the API catalog so the host can find the operation it needs, read its schema, and run the call.
@@ -55,7 +55,7 @@ The agent uses them to find your projects, find the Elastic API that matches you
 :   Lists the {{serverless-short}} projects you can access.
 
 `discover_tool`
-:   Searches for the Elastic API that matches a request. Each result names the API and which of `execute_read`, `execute_write`, or `execute_destructive` can run it.
+:   Searches for the Elastic API that matches a request. Each result names the API and which of `execute_read`, `execute_write`, or `execute_any` can run it.
 
 `describe_tool`
 :   Returns arguments and response details when the agent needs more than that result.
@@ -69,7 +69,7 @@ The agent uses them to find your projects, find the Elastic API that matches you
 `execute_write`
 :   Runs an API that reads or writes data. Refuses an API that can delete or overwrite data.
 
-`execute_destructive`
+`execute_any`
 :   Runs any API, including one that deletes or overwrites data.
 
 ## How it relates to other Elastic features [how-it-relates]

@@ -36,7 +36,7 @@ To remove elevated privileges from one or more {{agents}} using the {{fleet}} UI
 
 2. Select one or more agents for which you want to remove the elevated privileges.
 
-3. Select **Actions** → **Security and removal** → **Remove root access for N agents** where N is the number of agents you've selected. A flyout opens.
+3. Select **Actions** → **Security and removal** → **Remove root privilege for N agents** where N is the number of agents you've selected. A flyout opens.
 
 4. Review the information in the flyout:
 
@@ -95,7 +95,7 @@ You can only use the {{fleet}} API to remove elevated privileges. Restoring elev
 To remove elevated privileges from a single agent, use the following API endpoint:
 
 ```bash
-POST /api/fleet/agent/{agent_id}/privilege_level_change
+POST /api/fleet/agents/{agent_id}/privilege_level_change
 ```
 
 Replace the path parameter `{agent_id}` with the ID of the agent.

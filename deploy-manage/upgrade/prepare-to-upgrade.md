@@ -11,7 +11,7 @@ products:
 ---
 # Prepare to upgrade {{es}}
 
-This document describes the preparation steps for upgrading {{es}}, which vary depending on the type of upgrade. These steps follow the [upgrade planning](./plan-upgrade.md) phase, and should be completed before proceeding to [upgrade your deployment or cluster](./deployment-or-cluster.md).
+After you [plan your upgrade](./plan-upgrade.md), follow these steps to prepare for an {{es}} upgrade. These steps apply to {{ech}}, {{ece}}, {{eck}}, and self-managed clusters.
 
 When upgrading an existing cluster, you perform a major, minor, or patch upgrade. A minor upgrade, for example, can take you from version 9.0.2 to 9.1.x; a major upgrade from 8.19.x to {{version.stack}}; and a patch upgrade from 9.0.1 to 9.0.4.
 
@@ -26,9 +26,9 @@ The following steps and recommendations are common to all types of upgrades, reg
 :::::{stepper}
 
 ::::{step} Review breaking changes
-Although breaking changes typically affect [major upgrades](#prepare-upgrade-from-8.x), they can also occur in minor or patch releases. Review the [breaking changes](../../release-notes/index.md) for each product you use to learn more about potential impacts on your applications. Ensure you test with the new version before upgrading production deployments.
+Although breaking changes typically affect [major upgrades](#prepare-upgrade-from-8.x), they can also occur in minor or patch releases. Review the [breaking changes](../../release-notes/index.md) for each product you use to learn more about potential impacts on your applications.
 
-If you are affected by a breaking change, you have to take action before upgrading. This can include updating your code, change configuration settings, or other steps.
+If you are affected by a breaking change, you have to take action before upgrading. This can include updating your code, change configuration settings, or other steps. When possible, [test the upgrade in a non-production environment](./plan-upgrade.md#test-in-a-non-production-environment) to verify that your changes work with the target version before upgrading production.
 ::::
 
 ::::{step} Check for archived settings
@@ -44,8 +44,12 @@ Refer to [Archived settings](/deploy-manage/upgrade/deployment-or-cluster/archiv
 If you use [{{es}} plugins](elasticsearch://reference/elasticsearch-plugins/index.md), ensure each plugin is compatible with the {{es}} version you're upgrading to. How you install and update plugins and custom configuration files depends on your deployment type, as described in [](/deploy-manage/plugins-and-custom-configuration-files.md).
 ::::
 
-::::{step} Create a snapshot for backup
+::::{step} Back up your cluster
+:anchor: create-a-snapshot-for-backup
+
 Take a [snapshot](/deploy-manage/tools/snapshot-and-restore/create-snapshots.md) of your cluster before starting the upgrade. This provides a recovery point in case the upgrade needs to be rolled back.
+
+On {{ech}}, check your snapshots in **Snapshot and Restore** in {{kib}}. {{ech}} takes [periodic snapshots](/deploy-manage/tools/snapshot-and-restore/elastic-cloud-hosted.md) using the built-in `cloud-snapshot-policy`. To take a snapshot on demand, [run `cloud-snapshot-policy`](/deploy-manage/tools/snapshot-and-restore/create-snapshots.md#manually-run-slm-policy).
 
 :::{important}
 After you start to upgrade your {{es}} cluster, you cannot downgrade any of its nodes. If you can't complete the upgrade process, you must [restore from a snapshot](/deploy-manage/tools/snapshot-and-restore/restore-snapshot.md) which was taken before starting the upgrade.
@@ -58,7 +62,7 @@ After you start to upgrade your {{es}} cluster, you cannot downgrade any of its 
 ::::
 
 ::::{step} Test in a non-production environment
-Before upgrading your production deployment, test the upgrade using a non-production environment. Make sure the test environment mirrors production as closely as possible, including configuration and client interactions. Refer to [](./plan-upgrade.md#test-in-a-non-production-environment) for more details and recommendations.
+When possible, test the upgrade in a non-production environment before upgrading your production deployment. Make sure the test environment mirrors production as closely as possible, including configuration and client interactions. Refer to [](./plan-upgrade.md#test-in-a-non-production-environment) for more details and recommendations.
 
 :::{note}
 The upgraded version of {{es}} may interact with its environment in different ways from the version you are currently running. It is possible that your environment behaves incorrectly in a way that does not matter to the version of {{es}} that you are currently running, but which does matter to the upgraded version. In this case, the upgraded version will not work correctly until you address the incorrect behavior in your environment.
@@ -67,7 +71,7 @@ The upgraded version of {{es}} may interact with its environment in different wa
 ::::
 
 ::::{step} Upgrade your monitoring cluster first
-If you use a separate [monitoring cluster](/deploy-manage/monitor/stack-monitoring/elasticsearch-monitoring-self-managed.md), upgrade the monitoring cluster before the production cluster.
+If you use a separate [monitoring cluster](/deploy-manage/monitor/stack-monitoring.md#production-architecture), upgrade the monitoring cluster before the production cluster.
 
 The monitoring cluster should be running the same version, or a newer one, than the clusters being monitored. It cannot monitor clusters running a newer version of the {{stack}}. If necessary, the monitoring cluster can monitor clusters running the latest release of the previous major version.
 ::::
@@ -86,7 +90,7 @@ To reduce overhead on the cluster during the upgrade, close [{{ml}} jobs](/explo
 
 :::::
 
-If you are preparing a minor or patch upgrade, you're ready to [upgrade your deployment or cluster](./deployment-or-cluster.md). If you are preparing a major upgrade, continue with the [preparations to upgrade from 8.x](#prepare-upgrade-from-8.x).
+If you are preparing a minor or patch upgrade, follow the [upgrade procedure for your deployment type](./deployment-or-cluster.md#upgrade-methods). If you are preparing a major upgrade, continue with the [preparations to upgrade from 8.x](#prepare-upgrade-from-8.x).
 
 ## Additional preparation steps to upgrade from 8.x [prepare-upgrade-from-8.x]
 
@@ -100,12 +104,10 @@ Follow these steps to prepare for a successful major upgrade from 8.x to 9.x:
 
 ::::{step} Upgrade to the latest 8.19 patch release
 
-To perform a major upgrade from 8.x to 9.x of {{es}}, you must first upgrade to 8.19.x. This allows you to use the [Upgrade Assistant](prepare-to-upgrade/upgrade-assistant.md) to identify and resolve issues, reindex indices created before 8.0.0, and prepare the cluster for the actual upgrade. Upgrading to 8.19 is required regardless of whether you perform a rolling upgrade or a full cluster restart to upgrade.
+To perform a major upgrade from 8.x to {{version.stack}} of {{es}}, you must first upgrade to 8.19.x. This allows you to use the [Upgrade Assistant](prepare-to-upgrade/upgrade-assistant.md) to identify and resolve issues, reindex indices created before 8.0.0, and prepare the cluster for the actual upgrade. Upgrading to 8.19 is required regardless of whether you perform a rolling upgrade or a full cluster restart to upgrade.
 
 :::{note}
 Because 8.18.0 and 9.0.0 were released simultaneously, upgrading from 8.18.x to 9.0.x is supported, as long as the versions comply with the supported [upgrade paths](../upgrade.md#upgrade-paths). However, upgrading to 9.1.0 or later requires starting from 8.19.x.
-
-If you're upgrading to the current {{version.stack}} release from an earlier 8.x version, first upgrade to the latest available 8.19 release.
 :::
 
 If you are already running an 8.19.x version, it's also recommended to upgrade to the latest 8.19 patch release before upgrading to 9.x. This ensures that the latest version of the upgrade assistant is used, and any bug fixes that could have implications for the upgrade are applied.
@@ -170,7 +172,7 @@ If you are currently using App Search, Workplace Search, or the Elastic Web Craw
 
 :::::
 
-After completing all the preparation steps, you're ready to [upgrade your deployment or cluster](./deployment-or-cluster.md).
+After completing all the preparation steps, follow the [upgrade procedure for your deployment type](./deployment-or-cluster.md#upgrade-methods).
 
 ## Upgrade uni-directional {{ccr}} clusters with followed data streams [upgrade-ccr-data-streams]
 

@@ -211,15 +211,19 @@ If you omit `LIMIT`, the table shows up to 1,000 rows. When a query uses `TS` wi
 
 When the data has an `@timestamp` field, the time filter applies to the table and the chart.
 
-If the time field has another name, reference it in the query with the `?_tstart` and `?_tend` parameters. These parameters hold the start and end of the time filter. For the editor behavior, refer to [Custom time parameters](../query-filter/languages/esql-kibana.md#_custom_time_parameters).
+If the time field has another name, use the [custom time parameters](../query-filter/languages/esql-kibana.md#_custom_time_parameters) `?_tstart` and `?_tend` in your query. They hold the start and end of the selected time range.
 
-For example, the eCommerce sample data set has no `@timestamp` field. It has an `order_date` field. With this query, the time filter doesn't apply, and Discover shows no chart:
+To try this example, [install **Sample eCommerce orders**](/manage-data/ingest/sample-data.md). The orders have an `order_date` field instead of `@timestamp`. Run this query in **Discover**:
 
 ```esql
 FROM kibana_sample_data_ecommerce
 ```
 
-Add the parameters on `order_date`. The time filter then applies, and Discover shows the chart.
+The time filter doesn't apply to this query, and **Discover** shows no chart.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` The editor warns that it couldn't detect a time field. Select the warning count in the editor footer to see an example `WHERE` condition. For the sample orders, use `order_date` in place of `<date_field>`.
+
+To filter orders by date, add a `WHERE` condition on `order_date` and run the query again:
 
 ```esql
 FROM kibana_sample_data_ecommerce
@@ -232,7 +236,7 @@ FROM kibana_sample_data_ecommerce
 :screenshot:
 :::
 
-**Result:** The time filter sets the time range for that table and chart.
+**Result:** The table and chart show orders in the selected time range, including orders at the exact end of the range. If the table is empty, expand the time range to include an `order_date` from the first query's results.
 
 ## Keep the chart or the table [_edit_the_esql_visualization]
 
