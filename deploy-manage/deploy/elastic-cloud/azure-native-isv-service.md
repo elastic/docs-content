@@ -172,32 +172,17 @@ The integrated billing process involves the following concepts:
 * **{{ecloud}} organization**: An [organization](/deploy-manage/cloud-organization.md) is the foundational construct under which everything in {{ecloud}} is grouped and managed. An organization is created as a step during the creation of your first Elastic resource, whether that's done through Microsoft Azure (Portal, API, SDK, or Terraform). The initial member of the {{ecloud}} organization can then invite other users.
 * **Elastic resource (deployment or project)**: An {{ecloud}} deployment or project helps you manage an {{es}} cluster and instances of other Elastic products in one place. You can work with Elastic resources from within the Azure ecosystem. Multiple users in the {{ecloud}} organization can create different resources from different Azure subscriptions. They can also create resources from the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body).
 
-The following diagram shows the mapping between Microsoft Azure IDs, {{ecloud}} organization IDs, and your Elastic resources (deployments).
+The following diagram shows the mapping between Microsoft Azure IDs, {{ecloud}} organization IDs, and your Elastic resources. A single email address can be a member of multiple {{ecloud}} organizations.
 
-% TODO: update diagram for multi-org
 :::{image} /deploy-manage/images/cloud-ec-azure-billing-mapping.png
-:alt: Azure to {{ecloud}} mappings
+:alt: Mapping between a Microsoft Azure user email, the Azure Marketplace SaaS ID, the Azure subscription ID, the Elastic Cloud organization, its users, and its Elastic Cloud Hosted deployments and Serverless projects
 :::
 
 The following diagram shows how your {{ecloud}} organization costs are reported in Microsoft Azure.
 
 :::{image} /deploy-manage/images/cloud-ec-azure-billing-reporting.png
-:alt: Azure to {{ecloud}} mappings
+:alt: Elastic Cloud organization costs for Hosted deployments and Serverless projects are posted to the Azure Marketplace SaaS ID, which is held by an Azure subscription. The SaaS ID is shown on the Azure Marketplace invoice as one line item for each organization, identified by the instance name format AzureElastic_GUID_Name
 :::
-
-### Resubscribe to Azure [azure-resubscribe-flow]
-
-If your organization is currently unsubscribed from the Microsoft Marketplace, you can resubscribe through any of your existing Azure deployments in the Azure portal:
-
-1. Open one of your deployments or projects to view its overview page.
-2. From the left navigation pane, select **Connected Elastic Cloud Resources**.
-
-:::{image} /deploy-manage/images/azure-reconnect-window.png
-:alt: The resubscription illustration
-:::
-
-3. Click **Resubscribe**. A new window should appear.
-4. Choose the subscription you want to resubscribe to and confirm.
 
 ### Cost visibility in Azure [ec-azure-integration-billing-faq]
 
@@ -230,6 +215,20 @@ $$$azure-integration-billing-instance-values$$$
     For instance: Elastic Organization `Org1` is associated with a Marketplace SaaS (Microsoft.SaaS) asset `AzureElastic_GUID_NAME`. The Elastic resources (`Microsoft.Elastic`) `E1`, `E2`, and `E3` within `Org1` are all mapped to `AzureElastic_GUID_NAME`.
 
 * `Microsoft.SaaS` (Instance name) asset is shown in the Microsoft Marketplace invoice and represents costs related to an {{ecloud}} organization and not individual Elastic resources. To understand the cost breakdown for individual Elastic resources, refer to [Monitor and analyze your account usage](../../cloud-organization/billing/monitor-analyze-usage.md).
+
+### Resubscribe to Azure [azure-resubscribe-flow]
+
+If your organization is currently unsubscribed from the Microsoft Marketplace, you can resubscribe through any of your existing Azure deployments in the Azure portal:
+
+1. Open one of your deployments or projects to view its overview page.
+2. From the left navigation pane, select **Connected Elastic Cloud Resources**.
+
+:::{image} /deploy-manage/images/azure-reconnect-window.png
+:alt: The resubscription illustration
+:::
+
+3. Click **Resubscribe**. A new window should appear.
+4. Choose the subscription you want to resubscribe to and confirm.
 
 ## Users and access [ec-azure-integration-users-access]
 
