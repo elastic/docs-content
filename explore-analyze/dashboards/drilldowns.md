@@ -34,17 +34,35 @@ You can add three types of drilldown:
 
 ## Values that cannot open a drilldown [drilldowns-requirements]
 
-You cannot filter or open a drilldown from a Lens formula, or from an aggregation result in a visualization that doesn't use {{esql}}, because that value has no field in the index.
+You can open a drilldown from the value of an indexed field. In a visualization that doesn't use {{esql}}, you cannot filter or open a drilldown from a number that a Lens formula or an aggregation calculates, because that number has no field in the index.
 
 {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If an {{esql}} visualization reads from an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md), you can filter on a column that the view computes, or open a drilldown from its values.
 
-If the visualization's own {{esql}} query computes a column, for example with `EVAL` or `STATS`:
+:::{tip}
+:applies_to: {"serverless": "ga", "stack": "ga 9.5+"}
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` You can filter on the column or open a drilldown from its values. The filter applies only to panels whose {{esql}} query computes a column with the same name.
-- {applies_to}`stack: ga 9.4-9.6` You cannot filter on the column or open a drilldown from its values, because the column has no field in the index.
+If the visualization's {{esql}} query only gives an index field a new name, you can filter and open a drilldown from its values. The filter applies to the original field, across the whole dashboard. To rename the field, use one of these methods:
+
+- Assign the new name in the `BY` clause of `STATS`.
+
+  ```esql
+  STATS count(*) BY host = hostname
+  ```
+
+- Rename the field with the `RENAME` command.
+
+  ```esql
+  RENAME hostname AS host
+  ```
+:::
+
+If the visualization's {{esql}} query computes a column, for example with `EVAL` or a `STATS` aggregation:
+
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` You can filter on the column or open a drilldown from its values. If the drilldown opens another dashboard, the filter applies there only to panels whose {{esql}} query computes a column with the same name.
+- {applies_to}`stack: ga 9.0-9.6` You cannot filter on the column or open a drilldown from its values, because the column has no field in the index.
 
 ::::{dropdown} ES|QL example
-:applies_to: stack: ga 9.4-9.6
+:applies_to: stack: ga 9.0-9.6
 
 In the following query, `status` does not exist in the index. The query creates `status` from `response.keyword`. For that reason, you cannot filter or open a drilldown from `status` in the resulting visualization.
 
@@ -67,24 +85,6 @@ FROM kibana_sample_data_logs
 :::
 
 ::::
-
-:::{tip}
-:applies_to: {"serverless": "ga", "stack": "ga 9.5+"}
-
-If the query only gives an index field a new name, you can filter and open a drilldown from its values. The filter applies to the original field, across the whole dashboard.
-
-- Assign the new name in the `BY` clause of `STATS`.
-
-  ```esql
-  STATS count(*) BY host = hostname
-  ```
-
-- Rename the field with the `RENAME` command.
-
-  ```esql
-  RENAME hostname AS host
-  ```
-:::
 
 For more information about filter pills, refer to [Add pills by interacting with visualizations](using.md#_add_pills_by_interacting_with_visualizations).
 

@@ -34,7 +34,7 @@ The following panel types support dashboard drilldowns:
 * **Maps**
 * Legacy Kibana visualization types, such as **TSVB**, **Aggregation-based**, and **Timelion**
 
-A drilldown is compatible with indexed fields. Some values that are computed at query time, such as a Lens formula, cannot open a drilldown. For {{esql}} queries, this depends on your version. Refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements).
+A drilldown is compatible with indexed fields, but not with every value that is computed at query time. For example, a Lens formula cannot open a drilldown, and a column that an {{esql}} query computes can open one only in some versions. Refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements).
 
 ## Create the drilldown [_create_the_dashboard_drilldown]
 

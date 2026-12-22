@@ -65,7 +65,7 @@ Use filter pills to focus in on the specific data you want.
 
 #### Add pills by interacting with visualizations [_add_pills_by_interacting_with_visualizations]
 
-You can interact with some panel visualizations to explore specific data more in depth. Upon clicking, filter pills are added and applied to the entire dashboard, so that surrounding panels and visualizations also reflect your browsing.
+You can interact with some panel visualizations to explore specific data more in depth. When you select a value, {{kib}} adds a filter pill to the dashboard, so that surrounding panels and visualizations can also reflect your browsing.
 
 ![Browsing a chart creates a filter dynamically](https://images.contentstack.io/v3/assets/bltefdd0b53724fa2ce/blt83219d7540514a69/69e74978735697c284b920a5/filter-by-interacting.gif)
 
@@ -79,13 +79,14 @@ You can create filter pills by:
 The value you select determines which panels the pill filters, and whether you can create a pill at all:
 
 - **A field in an {{es}} index**: The pill applies to the whole dashboard.
-- **A column that the visualization's own {{esql}} query computes**, for example with `EVAL` or `STATS`:
-  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` The pill filters only the panels whose {{esql}} query computes a column with the same name. Other panels ignore it. You can exclude, disable, or delete the pill, but you can't edit it or pin it across apps. If another panel computes a column with the same name but a different data type, such as numbers instead of text, that panel shows an error while the pill is active.
-  - {applies_to}`stack: ga 9.4-9.6` You can't create a pill, because the index has no matching field to filter on.
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` **An index field that the visualization's {{esql}} query only renames**, for example with `RENAME`: The pill applies to the original field, across the whole dashboard.
+- **A column that the visualization's {{esql}} query computes**, for example with `EVAL` or a `STATS` aggregation:
+  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` The pill filters only the panels whose {{esql}} query computes a column with the same name. Other panels ignore it. If one of those columns has a different data type, such as numbers instead of text, its panel shows an error while the pill is active.
+  - {applies_to}`stack: ga 9.0-9.6` You can't create a pill, because the index has no matching field to filter on.
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **A column that an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md) returns**: The pill applies to the whole dashboard. If the view computes the column, for example with an aggregation, the column isn't a field in the underlying {{es}} index. The pill then works in the visualization that reads the view, but by default, panels that query the index directly show no results.
-- **A Lens formula, or an aggregation result in a visualization that doesn't use {{esql}}**: You can't create a pill, because the index has no matching field to filter on.
+- **A number that a Lens formula or an aggregation calculates, in a visualization that doesn't use {{esql}}**: You can't create a pill from the number, because the index has no matching field to filter on. You can still filter on the group that the number belongs to, such as the host that a bar represents.
 
-A value that can't create a pill can't open a drilldown either. For an {{esql}} example, refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements).
+To find out which values can open a drilldown, refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements).
 
 
 #### Add pills using the filter editor [_add_pills_using_the_filter_editor]
@@ -101,6 +102,8 @@ As an alternative to the main query bar, you can filter dashboard data by defini
 
 :::{include} ../_snippets/global-filters.md
 :::
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` If you created the pill from a column that an {{esql}} query computes, **Edit filter** and **Pin across all apps** aren't available. To change the value, delete the pill and select another value in the visualization.
 
 
 ### Filter dashboards using the KQL query bar [_filter_dashboards_using_the_kql_query_bar]
