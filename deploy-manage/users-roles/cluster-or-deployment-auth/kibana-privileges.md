@@ -140,7 +140,7 @@ Each of the following privileges controls access to a different feature.
 | **Dashboard** | Access [dashboards](/explore-analyze/dashboards.md), and create and edit them. To add new visualizations or maps to a dashboard, users also need the **Visualize library** or **Maps** privilege. Turn on **Customize sub-feature privileges** to grant individual dashboard privileges. For the full list, refer to [Dashboard sub-feature privileges](#kibana-privileges-dashboard-subfeatures). |
 | **Canvas** {applies_to}`serverless: unavailable` | Access [Canvas](/explore-analyze/visualize/canvas.md), and create and edit workpads. Turn on **Customize sub-feature privileges** to grant the reporting privilege. For details, refer to [Canvas sub-feature privileges](#kibana-privileges-canvas-subfeatures). |
 | **Maps** | Access [Maps](/explore-analyze/visualize/maps.md), create and edit maps, and add maps to dashboards. |
-| **Machine Learning** | Access [{{ml}}](/explore-analyze/machine-learning.md), and create and manage jobs and trained models.<br> {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` **Read** also allows viewing {{data-sources}}, dashboards, Discover sessions, and visualizations. By default, **All** also allows creating and changing them. To remove that write access from a role, turn on **Customize sub-feature privileges** and clear the **Kibana saved objects** privilege. For details, refer to [Machine Learning sub-feature privileges](#kibana-privileges-ml-subfeatures).<br> {applies_to}`stack: ga 9.0-9.6` This privilege grants the same access level to {{data-sources}}, dashboards, Discover sessions, and visualizations. |
+| **Machine Learning** | Access [{{ml}}](/explore-analyze/machine-learning.md), and create and manage jobs and trained models.<br> {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` **Read** also gives read access to saved {{data-sources}}, dashboards, Discover sessions, and visualizations. By default, **All** also gives write access. To learn what that allows and how to remove it, refer to [Machine Learning sub-feature privileges](#kibana-privileges-ml-subfeatures).<br> {applies_to}`stack: ga 9.0-9.6` This privilege grants the same access level to {{data-sources}}, dashboards, Discover sessions, and visualizations. |
 | **Graph** {applies_to}`serverless: unavailable` | Access [Graph](/explore-analyze/visualize/graph.md), and create and edit graphs. |
 | **Visualize library** | Access the [Visualize library](/explore-analyze/visualize.md), create and edit visualizations, and add visualizations to dashboards. Turn on **Customize sub-feature privileges** to grant individual Visualize library privileges. For the full list, refer to [Visualize library sub-feature privileges](#kibana-privileges-visualize-subfeatures). |
 | **Agent Builder** {applies_to}`stack: ga 9.2+` | Access [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md), including agents, tools, and conversations.<br> {applies_to}`stack: ga 9.4+` Turn on **Customize sub-feature privileges** to grant individual {{agent-builder}} privileges. For the full list, refer to [{{agent-builder}} permissions](/explore-analyze/ai-features/agent-builder/permissions.md). |
@@ -202,15 +202,19 @@ serverless: ga
 stack: ga 9.7+
 ```
 
-This privilege controls whether users with **Machine Learning** access can create and change {{data-sources}}, dashboards, saved Discover sessions, and visualizations. Selecting **All** includes everything in the following table, so existing roles keep their access unless you clear the privilege. Clearing it removes only the access that **Machine Learning** grants. Privileges for other features, such as **Dashboard**, still apply.
+This privilege controls whether **Machine Learning** lets users save {{data-sources}}, dashboards, saved Discover sessions, and visualizations. Selecting **All** includes everything in the following table, so existing roles with **All** keep this access.
 
 :::{table}
 :widths: description
 
 | Privilege | What it allows |
 | --- | --- |
-| **Kibana saved objects** | Create and change {{data-sources}}, dashboards, saved Discover sessions, and visualizations, for example when you create a {{dfanalytics-job}} or set up {{anomaly-jobs}} from a [supplied configuration](/explore-analyze/machine-learning/anomaly-detection/ootb-ml-jobs.md). In the role editor, this privilege appears as **Manage data views, dashboards, saved Discover sessions and visualizations**. Without it, users can still create the jobs. For what they see instead, refer to [{{kib}} security](/explore-analyze/machine-learning/setting-up-machine-learning.md#kib-security). |
+| **Manage data views, dashboards, saved Discover sessions and visualizations** | Save the dashboards, visualizations, and saved Discover sessions that come with a [supplied anomaly detection configuration](/explore-analyze/machine-learning/anomaly-detection/ootb-ml-jobs.md). Import these objects and {{data-sources}}, including over existing ones, with the [import saved objects API]({{kib-apis}}operation/operation-post-saved-objects-import). |
 :::
+
+To remove this access, turn on **Customize sub-feature privileges** and clear the checkbox. Users can still create jobs. With a supplied configuration, {{kib}} warns them that it creates the jobs only. You can also add this privilege to a **Read** role.
+
+This privilege doesn't give access to the **Dashboards** or **Discover** apps. To create a {{data-source}} from the {{dfanalytics}} wizard, users also need **Data Views Management: All**. Access that other features grant still applies.
 
 ### Visualize library sub-feature privileges [kibana-privileges-visualize-subfeatures]
 
