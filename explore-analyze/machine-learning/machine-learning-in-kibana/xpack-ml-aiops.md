@@ -96,7 +96,7 @@ You can attach change point charts to a dashboard or a case from the context men
 ### Add change point charts and tables to a dashboard [change-point-dashboard]
 ```{applies_to}
 serverless: ga
-stack: ga
+stack: ga 9.5+, preview 9.0-9.4
 ```
 
 To see where a metric spikes, dips, or shifts next to your other dashboard panels, add a change point panel. It shows your results as charts or as a table.
@@ -161,12 +161,12 @@ To change a chart later, open the panel menu in edit mode and select **Edit chan
 
 :::::
 
-:::::{applies-item} {stack: ga 9.0-9.6}
+:::::{applies-item} {stack: "ga 9.5-9.6, preview 9.0-9.4"}
 
 1. On a dashboard in edit mode, open the list of panels:
 
-   - {applies_to}`stack: ga 9.2-9.6` Select **Add** in the application menu and, if required, **New panel**.
-   - {applies_to}`stack: ga 9.0-9.1` Select **Add panel** in the application menu.
+   - {applies_to}`stack: preview 9.2-9.4, ga 9.5-9.6` Select **Add** in the application menu and, if required, **New panel**.
+   - {applies_to}`stack: preview 9.0-9.1` Select **Add panel** in the application menu.
 
 2. Select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 3. In **View type**, select **Charts** or **Table**.
@@ -177,10 +177,10 @@ To change a chart later, open the panel menu in edit mode and select **Edit chan
    - **Split field** (optional): Looks for changes separately in each value of a keyword or IP field, such as each destination country.
    - **Partitions** (optional): After you select a split field, limits the analysis to the values you select.
 
-5. To show more or fewer change points, change **Max series**. The default is 6 and the maximum is 50. The panel shows the most significant change points first.
+5. To show more or fewer change points, change **Max series**. The default is 6 and the maximum is 50. The panel shows the most significant change points first. You can't change this field if you select partitions.
 6. Select **Confirm configurations**.
 
-**Result:** The panel appears on the dashboard and follows the dashboard time range.
+**Result:** The panel appears on the dashboard and follows the dashboard time range. If it shows no change points, widen the time range or try another metric.
 
 To change the panel later, edit it from its panel menu. The same flyout opens.
 
