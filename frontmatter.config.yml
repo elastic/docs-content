@@ -15,6 +15,8 @@ valid_items:
   - key: applies_to
     type: object
     children:
+      - key: cloud
+        type: string
       - key: stack
         type: string
       - key: deployment
