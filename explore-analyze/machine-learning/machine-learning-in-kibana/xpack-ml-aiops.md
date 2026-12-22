@@ -92,3 +92,98 @@ You can further examine a selected change point in a detailed view. A chart visu
 :::
 
 You can attach change point charts to a dashboard or a case from the context menu. If the split field is selected, you can either select specific charts (partitions) or set the maximum number of top change points to plot. You can preserve the applied time range or use the time bound from the page date picker. You can also add or edit change point charts directly from the **Dashboard** app.
+
+### Add change point charts and tables to a dashboard [change-point-dashboard]
+```{applies_to}
+serverless: ga
+stack: ga 9.5+, preview 9.0-9.4
+```
+
+To see where a metric spikes, dips, or shifts next to your other dashboard panels, add a change point panel. It shows your results as charts or as a table.
+
+You can add a **Change point detection** panel if you have at least the [**Read** privilege for the **Machine Learning** feature](/explore-analyze/machine-learning/setting-up-machine-learning.md#kib-security-privileges) and:
+
+- {applies_to}`serverless: ga` A project of any type, except {{observability}} projects on the Logs Essentials tier.
+- {applies_to}`stack: ga` A [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
+
+::::::{applies-switch}
+
+:::::{applies-item} {serverless: ga, stack: ga 9.7+}
+
+On {{stack}}, these steps require the **Enable ES|QL** [advanced setting](kibana://reference/advanced-settings.md#enableESQL) to be on. It's on by default.
+
+1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
+2. To define the query, select **Build with form** or **Write a query**:
+
+   - With **Build with form**, {{kib}} builds the {{esql}} query from your selections:
+
+     - **Data view**: The data to analyze. It needs a time field.
+     - **Function** and **Metric field**: The value to track over time, such as the `avg` of `bytes`. The function can be `avg`, `max`, `min`, or `sum`.
+     - **Split field** (optional): Looks for changes separately in each value of a keyword or IP field, such as each destination country.
+     - **Partitions** (optional): After you select a split field, limits the analysis to the values you select.
+
+   - With **Write a query**, enter an {{esql}} query that includes a [`CHANGE_POINT`](elasticsearch://reference/query-languages/esql/commands/change-point.md) command.
+
+     For example, with the [**Sample web logs** data](/manage-data/ingest/sample-data.md), this query finds changes in the average number of bytes transferred to each destination country:
+
+     ```esql
+     FROM kibana_sample_data_logs
+     | STATS avg_bytes = AVG(bytes) BY geo.dest, day = BUCKET(@timestamp, 1d)
+     | CHANGE_POINT avg_bytes ON day BY geo.dest
+     | WHERE type IS NOT NULL
+     ```
+
+     To get results from the sample data, set the dashboard time range from 15 days ago to 60 days from now.
+
+3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
+
+   **Charts** shows one chart for each split value with a detected change, such as each destination country, up to 8 charts.
+
+   With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, add `| WHERE type IS NOT NULL` to your query for the same result.
+
+4. Check the preview. **Confirm configurations** stays disabled until the preview loads without an error.
+
+   With the sample query and **Table** selected, the preview lists each detected change, such as a spike or a dip, with its destination country:
+
+   :::{image} /explore-analyze/images/kibana-change-point-dashboard-preview.png
+   :alt: Change point detection flyout with the sample query and a preview table of spikes and dips by destination country
+   :screenshot:
+   :width: 50%
+   :::
+
+   If the preview shows no change points, widen the dashboard time range or try another metric. Detection needs data in at least 22 time intervals, counted separately for each split value. With the form, {{kib}} divides the time range into up to 75 intervals.
+
+5. Select **Confirm configurations**.
+
+**Result:** The panel appears on the dashboard.
+
+To change a chart later, open the panel menu in edit mode and select **Edit change point detection**. The flyout opens with the panel's current settings. You can't change the view type of an existing panel. If you wrote the query yourself, or the form can't otherwise recreate the saved query, the flyout opens in **Write a query**. You edit a table like any other Discover session panel. Refer to [Manage Discover session panels on a dashboard](/explore-analyze/discover/use-sessions-in-dashboards.md#manage-discover-session-panels).
+
+:::::
+
+:::::{applies-item} {stack: ga 9.0-9.6}
+
+1. On a dashboard in edit mode, open the list of panels:
+
+   - {applies_to}`stack: ga 9.2-9.6` Select **Add** in the application menu and, if required, **New panel**.
+   - {applies_to}`stack: ga 9.0-9.1` Select **Add panel** in the application menu.
+
+2. Select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
+3. In **View type**, select **Charts** or **Table**.
+4. Describe what to measure:
+
+   - **Data view**: The data to analyze. It needs a time field.
+   - **Function** and **Metric field**: The value to track over time, such as the `avg` of `bytes`. The function can be `avg`, `max`, `min`, or `sum`.
+   - **Split field** (optional): Looks for changes separately in each value of a keyword or IP field, such as each destination country.
+   - **Partitions** (optional): After you select a split field, limits the analysis to the values you select.
+
+5. To show more or fewer change points, change **Max series**. The default is 6 and the maximum is 50. The panel shows the most significant change points first. If you select partitions, you can't change **Max series**.
+6. Select **Confirm configurations**.
+
+**Result:** The panel appears on the dashboard and follows the dashboard time range. If it shows no change points, widen the dashboard time range or try another metric.
+
+To change the panel later, edit it from its panel menu. The same flyout opens.
+
+:::::
+
+::::::

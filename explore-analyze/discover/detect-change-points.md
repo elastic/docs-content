@@ -98,3 +98,4 @@ Discover displays a separate chart for each group that contains a detected chang
 - [How to query in Discover's {{esql}} mode](use-esql.md)
 - [`CHANGE_POINT` command reference](elasticsearch://reference/query-languages/esql/commands/change-point.md)
 - [Detect change points in AIOps Labs](../machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#change-point-detection)
+- [Add change point charts and tables to a dashboard](../machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#change-point-dashboard)
