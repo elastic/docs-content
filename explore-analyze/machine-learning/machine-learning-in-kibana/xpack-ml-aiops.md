@@ -99,7 +99,7 @@ serverless: ga
 stack: ga 9.7+
 ```
 
-To see where a metric spikes, dips, or shifts next to your other dashboard panels, add a change point panel. It shows your results as charts or as a table. For license requirements, refer to [Detect change points in Discover](/explore-analyze/discover/detect-change-points.md#before-you-begin).
+To see where a metric spikes, dips, or shifts next to your other dashboard panels, add a change point panel. It shows your results as charts or as a table. On {{stack}}, the panel needs a [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
 
 1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 2. To define the query, select **Build with form** or **Write a query**:
