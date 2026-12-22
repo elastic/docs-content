@@ -24,7 +24,7 @@ If you tried {{alerting-v2-system-short}} while it was experimental in {{stack}}
 - **Data to query**: Rules can only find conditions in data that's already in {{es}}. [Ingest your data](/manage-data/ingest.md) before you create rules.
 - **A space to work in**: Rules, [action policies](action-policies/about-action-policies.md), and the privileges that control them belong to a single space. [Create or switch spaces](/deploy-manage/manage-spaces.md) if you need to.
 - **A connector, if you want notifications**: [Workflows](workflows-alerting.md) send notifications through [connectors](/deploy-manage/manage-connectors.md), such as Slack, email, or PagerDuty.
-- **An Enterprise license, if you want notifications on {{stack}}**: Compare subscriptions for [{{ecloud}}](https://www.elastic.co/subscriptions/cloud) and [self-managed](https://www.elastic.co/subscriptions) deployments.
+- **An Enterprise license, if you want notifications on {{stack}}**: Compare subscriptions for [{{ecloud}}](https://www.elastic.co/subscriptions/cloud) and [self-managed](https://www.elastic.co/subscriptions) deployments. Without this license, you can still view, disable, snooze, and delete existing action policies and rotate their API keys, but you can't create, edit, or enable them.
 
 ## Adjust {{alerting-v2-system-short}} settings [alerting-setup-settings]
 
