@@ -101,7 +101,7 @@ stack: ga 9.7+
 
 To see where a metric spikes, dips, or shifts next to your other dashboard panels, add a change point panel. It shows your results as charts or as a table.
 
-**Change point detection** appears in the **Add** menu if you have at least the **Read** privilege for the **Machine Learning** feature and:
+**Change point detection** appears in the **Add** menu if you have at least the [**Read** privilege for the **Machine Learning** feature](/explore-analyze/machine-learning/setting-up-machine-learning.md#kib-security-privileges) and:
 
 - {applies_to}`serverless: ga` A project of any type, except {{observability}} projects on the Logs Essentials tier.
 - {applies_to}`stack: ga` A [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
