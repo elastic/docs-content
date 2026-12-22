@@ -129,7 +129,7 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
 
 4. Check the preview. **Confirm configurations** stays disabled until the preview loads without an error.
 
-   With the sample query and **Table** selected, the preview lists the spikes and dips for each destination country:
+   With the sample query and **Table** selected, the preview lists each detected change, such as a spike or a dip, with its destination country:
 
    :::{image} /explore-analyze/images/kibana-change-point-dashboard-preview.png
    :alt: Change point detection flyout with the sample query and a preview table of spikes and dips by destination country
