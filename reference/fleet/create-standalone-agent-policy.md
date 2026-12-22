@@ -50,6 +50,12 @@ You don’t need {{fleet}} to perform the following steps, but on self-managed c
 11. Select **Run standalone** and follow the in-product instructions to download {{agent}} (if you haven’t already).
 12. Select **Download Policy** to download the policy file.
 
+    ::::{important}
+    If you haven't yet created an [API key for your standalone {{agent}}](/reference/fleet/grant-access-to-elasticsearch.md), select **Create API key**. {{kib}} generates the key and adds it to the policy file.
+
+    If you already created an API key, add it manually to the `output` section of `elastic-agent.yml`.
+    ::::
+
     :::{image} images/download-agent-policy.png
     :alt: Add data screen with option to download the default agent policy
     :screenshot:
