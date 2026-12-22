@@ -105,6 +105,7 @@ To see where a metric spikes, dips, or shifts next to your other dashboard panel
 
 - {applies_to}`serverless: ga` A project of any type, except {{observability}} projects on the Logs Essentials tier.
 - {applies_to}`stack: ga` A [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
+
 1. On a dashboard in edit mode, select **Add** in the application menu and, if required, **New panel**. Then select **Change point detection** under **Machine Learning and Analytics**. A flyout opens where you set up the panel.
 2. To define the query, select **Build with form** or **Write a query**:
 
