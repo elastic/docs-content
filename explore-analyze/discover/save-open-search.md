@@ -80,7 +80,7 @@ serverless: ga
 stack: ga 9.7+
 ```
 
-To copy a Discover session into another space or deployment, import a JSON file that you exported with [**Export JSON**](export-discover-session.md#export-discover-session-json). The new session contains only what the file contains. If you exported with **Export only the current tab** on, the session has that one tab. The time filter and refresh interval come along only if the export included them. {{kib}} also checks the file before it imports it, so you can see what it leaves out.
+To copy a Discover session into another space or deployment, import a JSON file that you exported with [**Export JSON**](export-discover-session.md#export-discover-session-json). The new session has the tabs, time filter, and refresh interval that the export included. With **Export only the current tab** on, that's one tab. {{kib}} also checks the file before it imports it, so you can see what it leaves out.
 
 1. In the application menu, select {icon}`ellipsis` **More** → **Open session**.
 2. In the **Open Discover session** flyout, select {icon}`upload` **Import session**.
