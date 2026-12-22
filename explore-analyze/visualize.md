@@ -37,7 +37,7 @@ $$$panels-editors$$$
 | Machine Learning and Analytics | [Anomaly swim lane](machine-learning/anomaly-detection/ml-ad-view-results.md) | Display the results from machine learning anomaly detection jobs |
 |  | [Anomaly chart](machine-learning/anomaly-detection/ml-ad-view-results.md) | Display an anomaly chart from the **Anomaly Explorer** |
 |  | [Single metric viewer](machine-learning/anomaly-detection/ml-ad-view-results.md) | Display an anomaly chart from the **Single Metric Viewer** |
-|  | [Change point detection](machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#change-point-detection) | Display change points in your data as charts or as a table. |
+|  | [Change point detection](machine-learning/machine-learning-in-kibana/xpack-ml-aiops.md#change-point-detection) | Display change points in your data as charts or as a table |
 |  | | |
 | Observability | [SLO overview](/solutions/observability/incident-management/service-level-objectives-slos.md) | Visualize a selected SLO's health, including name, current SLI value, target, and status |
 |  | [SLO Alerts](/solutions/observability/incident-management/service-level-objectives-slos.md) | Visualize one or more SLO alerts, including status, rule name, duration, and reason. In addition, configure and update alerts, or create cases directly from the panel. |
