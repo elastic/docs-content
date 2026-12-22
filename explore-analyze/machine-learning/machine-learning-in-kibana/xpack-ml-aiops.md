@@ -116,7 +116,7 @@ To add a change point panel, you need:
 
    With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, the panel uses your query as written.
 
-4. Check the preview. **Confirm configurations** stays disabled until the preview loads without an error, such as a query or license error.
+4. Check the preview. **Confirm configurations** stays disabled until the preview loads without an error, such as an error in your query or a missing subscription.
 5. Select **Confirm configurations**.
 
 **Result:** The panel appears on the dashboard.
