@@ -148,7 +148,7 @@ Customized circuit breaker limits can cause {{es}} to reject requests at lower m
 
 3. Review the circuit breaker settings in the node configuration, for example in `elasticsearch.yml`. On {{ech}}, check the [user settings](/deploy-manage/deploy/elastic-cloud/edit-stack-settings.md) of your deployment.
 
-If a limit was lowered unintentionally, you can clear persistent and transient overrides by setting them to `null` with the [cluster update settings API]({{es-apis}}operation/operation-cluster-put-settings). {{es}} then uses the value from the node configuration, and otherwise the default value.
+If a limit was lowered unintentionally, you can clear persistent and transient overrides by setting them to `null` with the [cluster update settings API]({{es-apis}}operation/operation-cluster-put-settings). {{es}} then uses the value from the node configuration, or if that's not available, the default value.
 
 Don't raise or reset a limit only because the monitored memory usage looks low. First find out why the limit was customized.
 
