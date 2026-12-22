@@ -34,6 +34,8 @@ When {{ilm}} rolls over a matching leader index, the auto-follow pattern detects
 ::::{admonition} Index deletions
 {{ccr-cap}} does not propagate index deletions. Auto-follow patterns do not delete follower indices when their leader indices are deleted.
 
+If a deleted leader index is recreated with the same name while the previous follower index or an open index with the same name still exists on the local cluster, the auto-follow pattern cannot automatically follow the recreated index until the existing local index is closed or deleted.
+
 The {{ilm}} delete action on a leader index waits until all follower indices cease following it. To manage follower index retention, define an appropriate lifecycle policy on the local cluster.
 ::::
 
@@ -48,5 +50,52 @@ From this tab, you can create, pause, resume, and delete auto-follow patterns.
 
 
 
+## Manage auto-follow patterns with the API [ccr-auto-follow-api]
 
+You can also manage auto-follow patterns on the local cluster using the {{ccr-init}} REST APIs.
 
+### Create or update an auto-follow pattern
+
+Use the [create or update auto-follow pattern API]({{es-apis}}operation/operation-ccr-put-auto-follow-pattern) to configure a pattern that automatically replicates matching indices from a remote cluster. Omit `follow_index_pattern` to replicate indices with the same name as the leader indices.
+
+```console
+PUT /_ccr/auto_follow/my_auto_follow_pattern
+{
+  "remote_cluster": "leader_cluster",
+  "leader_index_patterns": [
+    "logs-*",
+    "metrics-*"
+  ],
+  "settings": {
+    "index.number_of_replicas": 1
+  }
+}
+```
+
+### Retrieve auto-follow patterns
+
+Use the [get auto-follow pattern API]({{es-apis}}operation/operation-ccr-get-auto-follow-pattern) to inspect a specific pattern or all configured patterns:
+
+```console
+GET /_ccr/auto_follow/my_auto_follow_pattern
+```
+
+### Pause or resume an auto-follow pattern
+
+Use the [pause auto-follow pattern API]({{es-apis}}operation/operation-ccr-pause-auto-follow-pattern) to stop creating new follower indices without affecting existing follower indices. Use the [resume auto-follow pattern API]({{es-apis}}operation/operation-ccr-resume-auto-follow-pattern) to re-enable it.
+
+```console
+POST /_ccr/auto_follow/my_auto_follow_pattern/pause
+```
+
+```console
+POST /_ccr/auto_follow/my_auto_follow_pattern/resume
+```
+
+### Delete an auto-follow pattern
+
+Use the [delete auto-follow pattern API]({{es-apis}}operation/operation-ccr-delete-auto-follow-pattern) to remove an auto-follow pattern. Deleting a pattern does not delete or unfollow existing follower indices.
+
+```console
+DELETE /_ccr/auto_follow/my_auto_follow_pattern
+```
