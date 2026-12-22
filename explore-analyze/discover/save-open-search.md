@@ -103,7 +103,7 @@ If you have an NDJSON file from a saved objects export, import it from the [{{sa
 | The selected file is too large. The maximum size is 1 MB. | The file is larger than 1 MB. | Export the session again with [**Export only the current tab**](export-discover-session.md#export-discover-session-json) turned on, one tab at a time, and import each file. Each file creates its own session. If a single tab is still too large, shorten its query or remove unneeded filters and columns before you export. |
 | The selected file does not contain valid JSON. | The file has a syntax error, or it holds more than one JSON document, as an NDJSON file does. | Open the file in a text editor and look for a syntax error, such as a missing comma or a bracket that isn't closed. |
 | The file could not be imported. | {{kib}} can't validate the file, for example because it isn't a full Discover session definition. | Select **Show details** to see why {{kib}} rejected the file, such as a missing property or a property that it doesn't recognize. Then correct that property in the file, or export the session again. A valid file comes from **Export JSON**, or is the `data` object of a Discover sessions API response. The whole API response isn't valid. If **Show details** doesn't appear, check the file and try again later. If the error persists, contact your administrator. |
-| Unsupported properties were removed. | The file has properties that a Discover session doesn't support. {{kib}} leaves them out of the imported session. | Select **Show details** to see what {{kib}} removed. |
+| Unsupported properties were removed. | The file has content that {{kib}} can't import, such as a control that isn't valid. {{kib}} leaves it out of the imported session. | Select **Show details** to see what {{kib}} removed. To keep it, correct it in the file before you select **Import**. |
 | Review import warnings. | The session refers to related items, such as data views or tags. {{kib}} imports only the session. This warning also lists any removed properties. | Select **Show details** to see the type and ID of each item. Make sure that these items exist in the space or cluster where you import. |
 
 If the import fails after you select **Import**, {{kib}} shows an error notification and doesn't create a session. Try again later. If the error persists, contact your administrator.
@@ -178,8 +178,8 @@ To leave without restoring anything, select **Back to Discover**.
 
 To see exactly what changed between two saved versions, for example before you restore one, open **History** and compare from the **Version history** list:
 
-- Select the changes link on a version, such as **3 changes**, to compare it with the version before it.
-- To compare the selected version with a different one, from the **Version actions** menu {icon}`boxes_vertical` on that other version, select **Compare to this version**.
+1. In the **Version history** list, select one of the two versions to preview it.
+2. From the **Version actions** menu {icon}`boxes_vertical` on the other version, select **Compare to this version**. The current version has no **Version actions** menu. To compare an earlier version with the current one, select the current version in the previous step.
 
 **Result:** {{kib}} shows the differences as JSON, with a **Comparing with** label for the version it's compared against. Use **Previous change** and **Next change** to step through the changes one at a time. To switch between **Unified** and **Split** views, select **Settings** {icon}`controls` and then a **Comparison mode**.
 
