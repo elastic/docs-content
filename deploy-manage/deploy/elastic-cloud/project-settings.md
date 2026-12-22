@@ -54,18 +54,18 @@ Search Power controls the search resources that are provisioned for your project
 :::{applies-item} { "serverless": {"elasticsearch": "ga"} }
 In {{es-serverless}} projects, Search Power controls the amount of baseline resources kept ready for your data and the maximum amount of resources the system can allocate to your project under high search load.
 
-Increase **Search Power** to add resources for improved query throughput and performance as load increases. Decrease it to reduce the amount of provisioned resources, which lowers both active search costs and the reduced rate billed during idle periods, at the cost of more variable query latency. The On-demand setting provides the lowest baseline and idle cost.
+Increase **Search Power** to add resources for improved query throughput and performance as load increases. Decrease it to reduce the amount of provisioned resources, which lowers both active search costs and the reduced rate billed during idle periods, at the cost of more variable query latency. The **Economy** setting provides the lowest baseline and idle cost.
 
 The following Search Power settings are available:
 
-**On-demand**
-:   Low cost option. Query latency is variable and maximum throughput is limited, particularly during demand spikes.
+**Economy**
+:   Lowest cost option. Resources scale with demand with a limited ceiling.
 
-**Performant**
-:   Delivers low _average_ query latency with no practical query throughput limits to meet varying demand.
+**Balanced**
+:   Resources scale with demand with a balance of performance and cost.
 
-**High availability**
-:   Maintains consistent low query latency across most search workloads, from steady baseline to peak demand.
+**High capacity**
+:   Resources scale with demand with a higher baseline capacity provisioned.
 
 During a trial, some limits apply to {{es-serverless}} projects. Refer to [Trial limitations](/deploy-manage/deploy/elastic-cloud/create-an-organization.md#general-sign-up-trial-what-limits-are-in-place-during-a-trial).
 :::
