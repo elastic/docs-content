@@ -20,16 +20,22 @@ Many of these recommendations help improve search speed. With approximate kNN, t
 ## Use the `vectordb_document` index mode [_vectordb_document_index_mode]
 ```{applies_to}
 stack: ga 9.5+
+serverless: ga
 ```
 
-If an index exists primarily for vector search, create it with the `vectordb_document` [index mode](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#index-mode-setting), which applies several of the recommendations on this page as index defaults: `bfloat16` vectors, vectors excluded from `_source`, preloaded vector index files, and merges that parallelize internally and run unthrottled. Because `index.mode` is final, set it at index creation and reindex to adopt it for existing data.
+If an index exists primarily for vector search, create it with the `vectordb_document` [index mode](elasticsearch://reference/elasticsearch/index-settings/index-modules.md#index-mode-setting). That mode applies several of the recommendations on this page as index defaults: `bfloat16` vectors, vectors excluded from `_source`, preloaded vector index files, and merges that parallelize internally and run unthrottled. It does not change [`index.merge.policy.max_merged_segment`](#_increase_maximum_segment_size). You might still need to raise that limit for large vector shards. Because `index.mode` is final, set it at index creation and reindex to adopt it for existing data.
 
 For the setup example, see [Vector index mode](/solutions/search/vector/knn/approximate-knn.md#approximate-knn-vector-index-mode). For the full list of defaults, see [Index modes for vector search](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md#dense-vector-index-modes).
 
 
 ## Reduce vector memory footprint [_reduce_vector_memory_foot_print]
 
-The default [`element_type`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md#dense-vector-element-type) is `float`. But this can be automatically quantized during index time through [`quantization`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md#dense-vector-quantization). Quantization will reduce the required memory by 4x, 8x, or as much as 32x, but it will also reduce the precision of the vectors and increase disk usage for the field (by up to 25%, 12.5%, or 3.125%, respectively). Increased disk usage is a result of {{es}} storing both the quantized and the unquantized vectors. For example, when int8 quantizing 40GB of floating point vectors an extra 10GB of data will be stored for the quantized vectors. The total disk usage amounts to 50GB, but the memory usage for fast search will be reduced to 10GB.
+The default [`element_type`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md#dense-vector-element-type) is `float`. Vectors can be automatically quantized during index time through [`quantization`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md#dense-vector-quantization). Quantization will reduce the required memory by 4x, 8x, or as much as 32x, but it will also reduce the precision of the vectors and increase disk usage for the field (by up to 25%, 12.5%, or 3.125%, respectively). Increased disk usage is a result of {{es}} storing both the quantized and the unquantized vectors. For example, when int8 quantizing 40GB of floating point vectors an extra 10GB of data will be stored for the quantized vectors. The total disk usage amounts to 50GB, but the memory usage for fast search will be reduced to 10GB.
+
+::::{note}
+:applies_to: { "stack": "ga 9.5+" }
+For the `vectordb_document` index mode, `element_type` defaults to `bfloat16` instead of `float`. You can still set a different type.
+::::
 
 For `float` vectors with `dim` greater than or equal to `384`, using a [`quantized`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md#dense-vector-quantization) index is highly recommended.
 
@@ -56,7 +62,12 @@ stack: ga 9.2+
 
 For vector fields specifically, prefer the [`index.mapping.exclude_source_vectors`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) index setting over the generic `excludes` mapping parameter. Vectors excluded through this setting are rehydrated automatically, so reindex, update, and recovery continue to work as expected. To retrieve vector values in a specific search response, use the `fields` option. 
 
-This setting is enabled by default for indices created on 9.2+. 
+This setting is enabled by default for indices created on 9.2+.
+
+::::{note}
+:applies_to: { "stack": "ga 9.5+" }
+The `vectordb_document` index mode forces `index.mapping.exclude_source_vectors` to `true` and does not allow you to set it to `false`.
+:::: 
 
 ### Exclude without rehydration
 
@@ -249,6 +260,8 @@ Data nodes should also leave a buffer for other ways that RAM is needed. For exa
 
 If the machine running {{es}} is restarted, the filesystem cache will be empty, so it will take some time before the operating system loads hot regions of the index into memory so that search operations are fast. You can explicitly tell the operating system which files should be loaded into memory eagerly depending on the file extension using the [`index.store.preload`](elasticsearch://reference/elasticsearch/index-settings/preloading-data-into-file-system-cache.md) setting.
 
+{applies_to}`stack: ga 9.5+` The `vectordb_document` index mode already sets `index.store.preload` to `["vex", "veq", "veb", "cenivf"]` unless you configure it yourself. Size the filesystem cache for that working set. Refer to [Ensure data nodes have enough capacity](#_ensure_data_nodes_have_enough_memory).
+
 ::::{warning}
 Loading data into the filesystem cache eagerly on too many indices or too many files will make search *slower* if the filesystem cache is not large enough to hold all the data. Use with caution.
 ::::
@@ -299,7 +312,12 @@ GET my_index/_stats?filter_path=indices.my_index.primaries.dense_vector
 
 ### Increase maximum segment size [_increase_maximum_segment_size]
 
-{{es}} provides many tunable settings for controlling the merge process. One important setting is `index.merge.policy.max_merged_segment`. This controls the maximum size of the segments that are created during the merge process. By increasing the value, you can reduce the number of segments in the index. The default value is `5GB`, but that might be too small for larger dimensional vectors. Consider increasing this value to `10GB` or `20GB` can help reduce the number of segments.
+{{es}} provides many tunable settings for controlling the merge process. One important setting is `index.merge.policy.max_merged_segment`. This controls the maximum size of the segments that are created during the merge process. By increasing the value, you can reduce the number of segments in the index. The default value is `5GB`, but that might be too small for larger dimensional vectors. Consider increasing this value to `10GB` or `20GB` to reduce the number of segments.
+
+::::{note}
+:applies_to: { "stack": "ga 9.5+" }
+The `vectordb_document` index mode does not change `index.merge.policy.max_merged_segment`. Faster, unthrottled merges are a separate default. For large vector shards, raise this limit as you would for other index modes.
+::::
 
 
 ### Create large segments during bulk indexing [_create_large_segments_during_bulk_indexing]
