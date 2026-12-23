@@ -34,11 +34,11 @@ The Alerts page is your central hub for triaging and investigating detection ale
 | View alert details | Click the **View details** icon {icon}`expand` in the Alerts table |
 | Filter by rule | Use KQL: `kibana.alert.rule.name: "Rule Name"` |
 | Filter by time | Use the date/time picker (default: last 24 hours) |
-| Change alert status | Click the **More actions** icon {icon}`boxes_horizontal` → select status, or use bulk selection |
-| Add to case | Click the **More actions** icon {icon}`boxes_horizontal` → **Add to case** |
+| Change alert status | Click the **More actions** icon ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version) → select status, or use bulk selection |
+| Add to case | Click the **More actions** icon ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version) → **Add to case** |
 | Add to chat {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | Select alerts → **Selected *x* alerts** → **Add to chat**. Requires {{agent-builder}}. |
 | Investigate in Timeline | Click **Investigate in timeline** icon {icon}`timeline` |
-| Add exception | Click the **More actions** icon {icon}`boxes_horizontal` → **Add exception** |
+| Add exception | Click the **More actions** icon ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version) → **Add exception** |
 | CSV export {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | In the toolbar, select the option to export to CSV. Requires [reporting privileges](/deploy-manage/kibana-reporting-configuration.md#grant-user-access). |
 
 
@@ -172,7 +172,7 @@ Alert statuses track investigation progress:
 
 | Scope | How to do it |
 |-------|--------------|
-| Single alert | **More actions** icon {icon}`boxes_horizontal` → select status |
+| Single alert | **More actions** icon ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version) → select status |
 | Multiple alerts | Select alerts → **Selected *x* alerts** → select status |
 | Grouped alerts | **Take actions** menu on group row → select status |
 | From flyout | **Take action** → select status |
@@ -245,7 +245,7 @@ Tags help organize alerts into filterable categories.
 
 | Task | How to do it |
 |------|--------------|
-| Tag single alert | **More actions** icon {icon}`boxes_horizontal` → **Apply alert tags** |
+| Tag single alert | **More actions** icon ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version) → **Apply alert tags** |
 | Tag multiple alerts | Select alerts → **Selected *x* alerts** → **Apply alert tags** |
 | Tag from flyout | **Take action** → **Apply alert tags** |
 | Filter by tag | KQL: `kibana.alert.workflow_tags: "False Positive"` |
@@ -263,10 +263,10 @@ Users are not notified when assigned or unassigned.
 
 | Task | How to do it |
 |------|--------------|
-| Assign to single alert | **More actions** icon {icon}`boxes_horizontal` → **Assign alert** → select users |
+| Assign to single alert | **More actions** icon ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version) → **Assign alert** → select users |
 | Assign to multiple alerts | Select alerts → **Selected *x* alerts** → **Assign alert** |
 | Assign from flyout | **Take action** → **Assign alert**, or click the assign icon at top |
-| Unassign all users | **More actions** icon {icon}`boxes_horizontal` → **Unassign alert** |
+| Unassign all users | **More actions** icon ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version) → **Unassign alert** |
 | Show assignees column | **Fields** → add `kibana.alert.workflow_assignee_ids` |
 | Filter by assignee | Click **Assignees** filter above table |
 
@@ -282,7 +282,7 @@ Create an [exception](/solutions/security/detect-and-alert/rule-exceptions.md) t
 
 | Location | How to do it |
 |----------|--------------|
-| Alerts table | **More actions** icon {icon}`boxes_horizontal` → **Add exception** |
+| Alerts table | **More actions** icon ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version) → **Add exception** |
 | Alert details flyout | **Take action** → **Add rule exception** |
 
 
