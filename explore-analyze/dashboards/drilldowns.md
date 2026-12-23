@@ -58,7 +58,7 @@ If the visualization's {{esql}} query only gives an index field a new name, you 
 
 If the visualization's {{esql}} query computes a column, for example with `EVAL` or a `STATS` aggregation:
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` You can filter on the column or open a drilldown from its values. If the drilldown opens another dashboard, the filter applies there only to panels whose {{esql}} query computes a column with the same name.
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` You can filter on the column or open a drilldown from its values. If the drilldown opens another dashboard, the filter applies there only to panels whose {{esql}} query computes a column with the same name, or groups results by a field with that name.
 - {applies_to}`stack: ga 9.0-9.6` You cannot filter on the column or open a drilldown from its values, because the column has no field in the index.
 
 ::::{dropdown} ES|QL example
