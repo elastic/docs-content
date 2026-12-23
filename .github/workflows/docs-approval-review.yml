@@ -1,0 +1,20 @@
+name: Docs approval review
+
+# Phase 1 of the docs-approval status for review events. pull_request_review has
+# no pull_request_target equivalent, so it runs the workflow from the PR merge
+# ref and gets no token and no OIDC for fork PRs. This job does nothing and
+# holds no token. Its completion triggers docs-approval.yml, which runs from the
+# default branch and posts the status.
+
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  noop:
+    runs-on: ubuntu-slim
+    timeout-minutes: 1
+    steps:
+      - run: echo "Review event received. docs-approval.yml posts the status."
