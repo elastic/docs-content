@@ -1,5 +1,6 @@
 ---
 navigation_title: Watermark errors
+description: Fix Elasticsearch disk watermark errors, including flood-stage read-only blocks and HTTP 429 cluster_block_exception responses. Free disk space or add capacity, then remove the write block.
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/fix-watermark-errors.html
 applies_to:
@@ -10,9 +11,13 @@ products:
 
 
 
-# Watermark errors [fix-watermark-errors]
+# Fix disk watermark errors in {{es}} [fix-watermark-errors]
 
-When a data node reaches critical disk space usage, its [disk-based shard allocation watermark settings](elasticsearch://reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings.md#disk-based-shard-allocation) trigger to protect the node's disk. The default watermark percentage thresholds, the summary of {{es}}'s response, and their corresponding {{es}} log are:
+Watermark errors occur when a data node's disk usage crosses a [disk-based shard allocation watermark](elasticsearch://reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings.md#disk-based-shard-allocation), and {{es}} restricts allocation, moves shards away, or, at the `flood-stage` watermark, blocks writes to protect the node. To fix them, free disk space or add capacity, as described in [how to resolve watermark errors permanently](#fix-watermark-errors-resolve). To restore writes right away, follow [how to restore writes temporarily](#fix-watermark-errors-temporary).
+
+## What watermark errors look like [fix-watermark-errors-symptoms]
+
+The default watermark percentage thresholds, the summary of {{es}}'s response, and their corresponding {{es}} log are:
 
 * 85% [`low`](elasticsearch://reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings.md#cluster-routing-watermark-low): {{es}} stops allocating replica shards and primary shards unless from newly-created indices to the affected node(s).
     ```
@@ -44,6 +49,8 @@ To prevent a full disk, when a node reaches `flood-stage` watermark, {{es}} [blo
     }
     ```
 
+## Why watermark errors happen [fix-watermark-errors-causes]
+
 The following are some common setup issues leading to watermark errors:
 
 * Sudden ingestion of large volumes of data that consumes disk above peak load testing expectations. Refer to [Indexing performance considerations](/deploy-manage/production-guidance/optimize-performance/indexing-speed.md) for guidance.
@@ -53,7 +60,7 @@ The following are some common setup issues leading to watermark errors:
 
 For more causes and remediation guidance, refer to the Elastic blog post [Why your Elasticsearch cluster is hitting disk watermarks](https://www.elastic.co/search-labs/blog/elasticsearch-disk-watermark-troubleshooting).
 
-## Monitor disk usage [fix-watermark-errors-monitor]
+## How to monitor disk usage [fix-watermark-errors-monitor]
 
 :::{include} /deploy-manage/_snippets/autoops-callout-with-ech.md
 :::
@@ -76,7 +83,7 @@ To track disk usage over time, enable monitoring using one of the following opti
 :::::::
 
 
-## Monitor rebalancing [fix-watermark-errors-rebalance]
+## How to check that shards are moving off the node [fix-watermark-errors-rebalance]
 
 To verify that shards are moving off the affected node until it falls below high watermark, use the following {{es}} APIs:
 
@@ -115,7 +122,7 @@ If shards remain on the node keeping it above high watermark, use the following 
 
 You should normally wait for {{es}} to balance itself. If advanced users determine shards which should migrate off node faster, whether due to forecasted ingestion rate or existing disk usage, they might consider using the [Reroute the cluster API]({{es-apis}}operation/operation-cluster-reroute) to push their chosen shard to immediately rebalance to their determined target node.
 
-## Temporary relief [fix-watermark-errors-temporary]
+## How to restore writes temporarily [fix-watermark-errors-temporary]
 
 To immediately restore write operations, you can temporarily increase [disk watermarks](elasticsearch://reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings.md#disk-based-shard-allocation) and remove the [write block](elasticsearch://reference/elasticsearch/index-settings/index-block.md).
 
@@ -162,7 +169,7 @@ PUT _cluster/settings
 {{es}} recommends using default watermark settings. Advanced users can override [the watermark thresholds and headroom](elasticsearch://reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings.md) but risk not giving enough disk for background processes such as force merge, not being right-sized to data ingestion rates vs {{ilm}} settings, and possibly `disk is full` errors if 100% disk is reached.
 ::::
 
-## Resolve [fix-watermark-errors-resolve]
+## How to resolve watermark errors permanently [fix-watermark-errors-resolve]
 
 To resolve watermark errors permanently, perform one of the following actions:
 
@@ -174,7 +181,7 @@ To resolve watermark errors permanently, perform one of the following actions:
 On {{ech}} and {{ece}}, you might need to temporarily delete indices using the [{{es}} API Console](cloud://reference/cloud-hosted/ec-api-console.md). This can resolve a `status: red` [cluster health]({{es-apis}}operation/operation-cluster-health) status, which blocks [deployment changes](/deploy-manage/deploy/elastic-cloud/keep-track-of-deployment-activity.md). After resolving the issue, you can [restore](/deploy-manage/tools/snapshot-and-restore/restore-snapshot.md) the indices from a snapshot. If you experience issues with this resolution flow, reach out to [Elastic Support](/troubleshoot/index.md#troubleshoot-work-with-support) for assistance.
 ::::
 
-## Preventing watermark errors  
+## How to prevent watermark errors [preventing-watermark-errors]
 
 To reduce the likelihood of watermark errors:  
 
