@@ -45,7 +45,7 @@ The `spec.plugins` field accepts the following settings. For the full schema, re
 :   A list of plugins to install. The list must contain at least one entry, and each `id` must be unique.
 
     `id`
-    :   The name of the plugin. For a custom plugin, it must match the `name` in the plugin's `plugin-descriptor.properties` file, otherwise {{es}} fails to start.
+    :   The name of the plugin. For a custom plugin, it must match the `name` in the plugin's descriptor file, otherwise {{es}} fails to start.
 
     `location`
     :   The URL, `file://` path, or Maven coordinates of a custom plugin. Omit it for [official {{es}} plugins](elasticsearch://reference/elasticsearch-plugins/index.md). Any other plugin requires it, otherwise {{es}} fails to start.
@@ -68,22 +68,30 @@ When you apply the manifest, the ECK [validating webhook](/deploy-manage/deploy/
 * Every `location` is a valid URL, `file://` path, or Maven coordinates. A location without a scheme, such as `/mnt/plugins/my-plugin.zip`, is rejected. Use `file:///mnt/plugins/my-plugin.zip` instead. This check is best effort, so a location that passes it can still fail when {{es}} starts.
 * The `proxy` is in `host:port` form, with a numeric port.
 
-Error messages from the webhook omit credentials that you might include in a `location` or `proxy` value. If you [turn off the validating webhook](/deploy-manage/deploy/cloud-on-k8s/configure-validating-webhook.md#k8s-disable-webhook), these checks don't run, and configuration errors only appear when {{es}} starts.
+If you [turn off the validating webhook](/deploy-manage/deploy/cloud-on-k8s/configure-validating-webhook.md#k8s-disable-webhook), ECK performs these checks during reconciliation instead. It marks the resource as invalid and reports validation errors as Kubernetes events.
+
+::::{warning}
+Don't include credentials, such as a user name and password or a signed URL, in a `location` or `proxy` value. Webhook error messages omit them, but the values are stored in the {{es}} resource, and {{es}} prints the plugin URL in the container logs when it installs the plugin.
+::::
 
 ## Init containers and custom images [k8s-declarative-plugins-sync]
 
-Don't combine `spec.plugins` with [init containers](init-containers-for-plugin-downloads.md) that install or remove plugins. Those init containers fail when `spec.plugins` is set, and ECK shows a warning when you apply a manifest that includes one. Move their plugins to `spec.plugins` instead.
+Don't combine `spec.plugins` with [init containers](init-containers-for-plugin-downloads.md) that install or remove plugins. Those init containers fail when `spec.plugins` is set. ECK can show a warning when you apply a manifest that includes one, but the check is best effort: it looks for `elasticsearch-plugin` in the command and arguments of the init container, so it can miss an installer that a wrapper script runs. Move their plugins to `spec.plugins` instead.
 
-If you set `spec.plugins` on a cluster that runs a [custom image](/deploy-manage/deploy/cloud-on-k8s/create-custom-images.md), list every plugin that you want to keep, including the ones built into the image. {{es}} removes any installed plugin that isn't in the list. Without `spec.plugins`, the plugins built into the image are loaded as usual.
+If you set `spec.plugins` on a cluster that runs a [custom image](/deploy-manage/deploy/cloud-on-k8s/create-custom-images.md), {{es}} removes any installed plugin that isn't in the list. Without `spec.plugins`, the plugins built into the image are loaded as usual. With `spec.plugins`, follow these rules:
+
+* List the official plugins built into the image by `id`, so {{es}} keeps them.
+* Declare custom plugins with a `location`, because a custom plugin without one stops {{es}} from starting. {{es}} installs each plugin that has a `location` from that location when the pod starts, even if the image already contains it.
+* If your pods can't reach a plugin source, copy the plugin's `.zip` file into the image, outside the `/usr/share/elasticsearch/plugins` directory, and use a `file://` location. {{es}} rejects a `file://` location inside the plugins directory.
 
 ## Upgrades with custom plugins [k8s-declarative-plugins-upgrade]
 
-Custom plugins are built for a specific {{es}} version, so plan their upgrade together with the cluster upgrade. Official plugins don't need any change: {{es}} upgrades them automatically.
+Official plugins don't need any change: {{es}} upgrades them automatically. Custom plugins that are built for a specific {{es}} version, such as classic plugins, must be upgraded together with the cluster. Custom text analysis plugins built with the [stable plugin API](elasticsearch://extend/creating-stable-plugins.md) are an exception. You can use the same build across minor and patch versions of the same major version, so they don't need these steps.
 
-To upgrade a cluster that uses custom plugins:
+To upgrade a cluster that uses version-specific custom plugins:
 
-1. Get the build of each custom plugin for the target {{es}} version, and make it available at a location that the nodes can reach.
-2. In the {{es}} resource, update `spec.version` and the `location` of each custom plugin in the same change. If you update only one of them, the nodes can fail to start because the plugin and {{es}} versions don't match.
+1. Get the build of each version-specific custom plugin for the target {{es}} version, and make it available at a location that the nodes can reach.
+2. In the {{es}} resource, update `spec.version` and the `location` of each version-specific custom plugin in the same change. If you update only one of them, the nodes can fail to start because the plugin and {{es}} versions don't match.
 3. Apply the manifest. ECK performs a rolling upgrade, and each node restarts with the new {{es}} version and the matching plugins.
 
 ::::{warning}
