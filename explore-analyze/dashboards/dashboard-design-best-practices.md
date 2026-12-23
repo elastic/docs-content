@@ -38,7 +38,9 @@ Every panel needs a purpose. Add panels when your data supports a question that 
 
 If readers need context, start with a short text panel that says what the dashboard monitors and where its data comes from. Not every dashboard needs one. Keep the panel wide and short, because a narrow, tall panel pushes the panels beside it into awkward sizes.
 
-Don't use text panels as section headers. They take vertical space without showing data. Use [collapsible section](arrange-panels.md#collapsible-sections) labels and descriptive panel titles instead.
+Don't use text panels as section headers. They take vertical space without showing data. Use descriptive panel titles to say what each group of panels shows.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` To label a whole group of panels, use the label of a [collapsible section](arrange-panels.md#collapsible-sections) instead.
 
 ## Group related panels [dashboard-design-group]
 
@@ -46,9 +48,9 @@ Readers assume that panels close to each other belong together. You can use that
 
 - **Keep related panels together.** Place panels that show the same kind of data, or that answer the same question, next to each other, ideally in the same row. When related panels sit far apart, readers have to work to connect them.
 - **Match colors across related panels.** When a metric panel and a line chart use the same color for the same measure, readers can tell them apart without a legend, and you can hide the legend on the line chart.
-- **Use sections to group larger dashboards.** Once a dashboard holds about six or more visualizations, [collapsible sections](arrange-panels.md#collapsible-sections) help readers find their way. Give each section one job, such as summary metrics, trends, or breakdowns, or give it one area of your data, such as a service, and repeat the summary-to-detail order inside it. Small dashboards read better without sections.
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` **Use sections to group larger dashboards.** Once a dashboard holds about six or more visualizations, [collapsible sections](arrange-panels.md#collapsible-sections) help readers find their way. Give each section one job, such as summary metrics, trends, or breakdowns, or give it one area of your data, such as a service, and repeat the summary-to-detail order inside it. Small dashboards read better without sections.
 
-To keep the main view focused, collapse sections that hold secondary content, such as supporting panels and detail tables. A section that stays collapsed loads only when a reader expands it, so the dashboard loads faster too.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` To keep the main view focused, collapse sections that hold secondary content, such as supporting panels and detail tables. A section that stays collapsed loads only when a reader expands it, so the dashboard loads faster too.
 
 ## Fill the space [dashboard-design-fill-space]
 
@@ -132,7 +134,7 @@ Color helps readers when it carries meaning and distracts them when it doesn't:
 - **Add color only where it means something.** Use neutral colors for general elements and one accent color for the behavior you want readers to notice. Keep red, yellow, and green for status.
 - **Keep one color per category.** When a service or a status code appears in several panels, give it the same color in each.
 - **Color the value, not the whole panel.** In a metric, color the number rather than the panel background, and only when the value means something, such as an error rate against a threshold.
-- **Limit custom colors.** If you need brand colors, pick a few, and keep enough contrast between them and the background for everyone to read.
+- **Limit custom colors.** If you need brand colors, use only a few, and keep enough contrast between them and the background for everyone to read.
 
 ## Keep titles, labels, and numbers short [dashboard-design-text]
 
