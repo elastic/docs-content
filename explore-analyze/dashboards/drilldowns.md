@@ -34,36 +34,39 @@ You can add three types of drilldown:
 
 ## Values that cannot open a drilldown [drilldowns-requirements]
 
-You can open a drilldown from the value of an indexed field. In a visualization that doesn't use {{esql}}, you cannot filter or open a drilldown from a number that a Lens formula or an aggregation calculates, because that number has no field in the index. You can still use the group that the number belongs to, such as the host that a bar represents.
+Whether you can filter the dashboard or open a drilldown with a value depends on where the value comes from, and on your version.
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If an {{esql}} visualization reads from an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md), you can filter on a column that the view computes, or open a drilldown from its values.
+::::::{applies-switch}
 
-:::{tip}
-:applies_to: {"serverless": "ga", "stack": "ga 9.5+"}
+:::::{applies-item} {serverless: ga, stack: ga 9.7+}
 
-If the visualization's {{esql}} query only gives an index field a new name, you can filter and open a drilldown from its values. The filter applies to the original field, across the whole dashboard. To rename the field, use one of these methods:
+You can filter the dashboard or open a drilldown with:
 
-- Assign the new name in the `BY` clause of `STATS`.
+- Values of indexed fields.
+- Fields that the visualization's {{esql}} query only renames, for example with `RENAME hostname AS host` or `STATS count(*) BY host = hostname`. The filter applies to the original field.
+- Columns that the visualization's {{esql}} query computes, for example with `EVAL` or an aggregation such as `count(*)`. The filter applies only to panels whose {{esql}} query computes a column with the same name, or groups results by a field with that name. The same limit applies on a dashboard that the drilldown opens.
+- Columns that an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md) computes. By default, the filter then leaves panels that query the index directly with no results.
 
-  ```esql
-  STATS count(*) BY host = hostname
-  ```
+You can't filter the dashboard or open a drilldown with:
 
-- Rename the field with the `RENAME` command.
+- Numbers that a Lens formula or an aggregation calculates, in visualizations that don't use {{esql}}. These numbers have no field in the index. You can still filter or open a drilldown with the group that a number belongs to, such as the host that a bar represents.
 
-  ```esql
-  RENAME hostname AS host
-  ```
-:::
+:::::
 
-If the visualization's {{esql}} query computes a column, for example with `EVAL` or a `STATS` aggregation:
+:::::{applies-item} stack: ga 9.5-9.6
 
-- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` You can filter on the column or open a drilldown from its values. If the drilldown opens another dashboard, the filter applies there only to panels whose {{esql}} query computes a column with the same name, or groups results by a field with that name.
-- {applies_to}`stack: ga 9.0-9.6` You cannot filter on the column or open a drilldown from its values, because the column has no field in the index.
+You can filter the dashboard or open a drilldown with:
 
-::::{dropdown} ES|QL example
-:applies_to: stack: ga 9.0-9.6
+- Values of indexed fields.
+- Fields that the visualization's {{esql}} query only renames, for example with `RENAME hostname AS host` or `STATS count(*) BY host = hostname`. The filter applies to the original field.
+- {applies_to}`stack: ga 9.6+` Columns that an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md) computes. By default, the filter then leaves panels that query the index directly with no results.
 
+You can't filter the dashboard or open a drilldown with:
+
+- Columns that the visualization's {{esql}} query computes, for example with `EVAL` or an aggregation such as `count(*)`. These columns have no field in the index.
+- Numbers that a Lens formula or an aggregation calculates, in visualizations that don't use {{esql}}. You can still filter or open a drilldown with the group that a number belongs to, such as the host that a bar represents.
+
+::::{dropdown} ES|QL example of a computed column
 In the following query, `status` does not exist in the index. The query creates `status` from `response.keyword`. For that reason, you cannot filter or open a drilldown from `status` in the resulting visualization.
 
 ```esql
@@ -77,14 +80,44 @@ FROM kibana_sample_data_logs
 | KEEP status, `COUNT(*)`
 ```
 
-{applies_to}`stack: ga 9.5-9.6` When you hover over a value in an {{esql}} visualization, the chart explains that you cannot filter or open a drilldown from that value because it relies on a field created at query time.
+When you hover over a `status` value, the chart explains that you cannot filter or open a drilldown from that value because it relies on a field created at query time.
 
 :::{image} /explore-analyze/images/kibana-esql-query-time-value.png
 :alt: Tooltip on the critical error bar of an ES|QL chart. The tooltip says you cannot filter or drill down from a value created at query time.
 :screenshot:
 :::
-
 ::::
+
+:::::
+
+:::::{applies-item} stack: ga =9.4
+
+You can filter the dashboard or open a drilldown with:
+
+- Values of indexed fields.
+
+You can't filter the dashboard or open a drilldown with:
+
+- Fields that the visualization's {{esql}} query renames, for example with `RENAME hostname AS host`. The new name has no field in the index.
+- Columns that the visualization's {{esql}} query computes, for example with `EVAL` or an aggregation such as `count(*)`. These columns have no field in the index.
+- Numbers that a Lens formula or an aggregation calculates, in visualizations that don't use {{esql}}. You can still filter or open a drilldown with the group that a number belongs to, such as the host that a bar represents.
+
+:::::
+
+:::::{applies-item} stack: ga 9.0-9.3
+
+You can filter the dashboard or open a drilldown with:
+
+- Values of indexed fields, in visualizations that don't use {{esql}}.
+
+You can't filter the dashboard or open a drilldown with:
+
+- Any value in an {{esql}} visualization. These visualizations don't support drilldowns.
+- Numbers that a Lens formula or an aggregation calculates. You can still filter or open a drilldown with the group that a number belongs to, such as the host that a bar represents.
+
+:::::
+
+::::::
 
 For more information about filter pills, refer to [Add pills by interacting with visualizations](using.md#_add_pills_by_interacting_with_visualizations).
 
