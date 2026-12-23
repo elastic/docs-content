@@ -127,8 +127,8 @@ You can add any type of panel to the chat and ask about it, except controls and 
 
 - **{{esql}} visualizations, including Vega-Lite visualizations that use an {{esql}} query**: The agent can change the visualization.
 - **Text (Markdown) and {{anomaly-detect}} panels**: The agent can change the panel only if you can edit the dashboard and have it open in the **Dashboards** app.
-- **Other panels, such as maps, Discover sessions, and visualizations that use a {{data-source}}, and any panel saved to the [Visualize library](/explore-analyze/visualize/visualize-library.md)**: The agent can't change the panel, but it can replace it on the dashboard with a new {{esql}} visualization. It asks you to confirm first.
-- **Custom panels**: [Refine the panel with chat](/explore-analyze/visualize/custom-panels.md#custom-panels-refine-with-chat) instead.
+- **Other panels, such as maps, Discover sessions, and visualizations that use a {{data-source}}, and any panel saved to the [Visualize library](/explore-analyze/visualize/visualize-library.md)**: The agent can replace the panel with a new {{esql}} visualization, but it can't change the original. It asks you to confirm first.
+- **Custom panels**: You can change the panel from its own chat option, [**Refine with chat**](/explore-analyze/visualize/custom-panels.md#custom-panels-refine-with-chat).
 
 1. Open the dashboard, or another page that shows its panels, such as a service dashboard in {{product.apm}}.
 2. Hover over the panel, then select {icon}`add_to_chat` **Add to chat**.
