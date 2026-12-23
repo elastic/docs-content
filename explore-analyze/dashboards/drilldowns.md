@@ -43,13 +43,38 @@ Whether you can filter the dashboard or open a drilldown with a value depends on
 You can filter the dashboard or open a drilldown with:
 
 - Values of indexed fields.
-- Fields that the visualization's {{esql}} query only renames, for example with `RENAME hostname AS host` or `STATS count(*) BY host = hostname`. The filter applies to the original field.
-- Columns that the visualization's {{esql}} query computes, for example with `EVAL` or an aggregation such as `count(*)`. The filter applies only to panels whose {{esql}} query computes a column with the same name, or groups results by a field with that name. The same limit applies on a dashboard that the drilldown opens.
+- Fields that the visualization's {{esql}} query only renames, for example with `RENAME`. The filter applies to the original field.
+- Columns that the visualization's {{esql}} query computes, for example with `EVAL` or an aggregation such as `count(*)`. The filter applies only to panels whose {{esql}} query computes and returns a column with the same name. A field that the query groups results by counts as computed. The same limit applies on a dashboard that the drilldown opens.
 - Columns that an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md) computes. By default, the filter then leaves panels that query the index directly with no results.
 
 You can't filter the dashboard or open a drilldown with:
 
 - Numbers that a Lens formula or an aggregation calculates, in visualizations that don't use {{esql}}. These numbers have no field in the index. You can still filter or open a drilldown with the group that a number belongs to, such as the host that a bar represents.
+
+With a computed column:
+
+```esql
+FROM kibana_sample_data_logs
+| STATS COUNT(*) BY response.keyword
+| EVAL status = CASE( <1>
+    response.keyword == "200", "ok",
+    response.keyword == "503", "critical error",
+    response.keyword == "404", "warning"
+  )
+| KEEP status, `COUNT(*)` <2>
+```
+
+1. `status` doesn't exist in the index. The query computes it from `response.keyword`.
+2. The query returns `status`, and the visualization lets you filter on it and open a drilldown.
+
+With a renamed field:
+
+```esql
+FROM kibana_sample_data_logs
+| STATS requests = COUNT(*) BY status_code = response.keyword <1>
+```
+
+1. `status_code` doesn't exist in the index. It's a new name for `response.keyword`. You can filter on it and open a drilldown, and the filter applies to `response.keyword`.
 
 :::::
 
@@ -58,7 +83,7 @@ You can't filter the dashboard or open a drilldown with:
 You can filter the dashboard or open a drilldown with:
 
 - Values of indexed fields.
-- Fields that the visualization's {{esql}} query only renames, for example with `RENAME hostname AS host` or `STATS count(*) BY host = hostname`. The filter applies to the original field.
+- Fields that the visualization's {{esql}} query only renames, for example with `RENAME`. The filter applies to the original field.
 - {applies_to}`stack: ga 9.6+` Columns that an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md) computes. By default, the filter then leaves panels that query the index directly with no results.
 
 You can't filter the dashboard or open a drilldown with:
@@ -66,27 +91,37 @@ You can't filter the dashboard or open a drilldown with:
 - Columns that the visualization's {{esql}} query computes, for example with `EVAL` or an aggregation such as `count(*)`. These columns have no field in the index.
 - Numbers that a Lens formula or an aggregation calculates, in visualizations that don't use {{esql}}. You can still filter or open a drilldown with the group that a number belongs to, such as the host that a bar represents.
 
-::::{dropdown} ES|QL example of a computed column
-In the following query, `status` does not exist in the index. The query creates `status` from `response.keyword`. For that reason, you cannot filter or open a drilldown from `status` in the resulting visualization.
+With a computed column:
 
 ```esql
 FROM kibana_sample_data_logs
 | STATS COUNT(*) BY response.keyword
-| EVAL status = CASE(
+| EVAL status = CASE( <1>
     response.keyword == "200", "ok",
     response.keyword == "503", "critical error",
     response.keyword == "404", "warning"
   )
-| KEEP status, `COUNT(*)`
+| KEEP status, `COUNT(*)` <2>
 ```
 
-When you hover over a `status` value, the chart explains that you cannot filter or open a drilldown from that value because it relies on a field created at query time.
+1. `status` doesn't exist in the index. The query computes it from `response.keyword`.
+2. The query returns `status` and the visualization shows it, but you can't filter on it or open a drilldown.
+
+When you hover over a `status` value, the chart explains why:
 
 :::{image} /explore-analyze/images/kibana-esql-query-time-value.png
 :alt: Tooltip on the critical error bar of an ES|QL chart. The tooltip says you cannot filter or drill down from a value created at query time.
 :screenshot:
 :::
-::::
+
+With a renamed field:
+
+```esql
+FROM kibana_sample_data_logs
+| STATS requests = COUNT(*) BY status_code = response.keyword <1>
+```
+
+1. `status_code` doesn't exist in the index. It's a new name for `response.keyword`. You can filter on it and open a drilldown, and the filter applies to `response.keyword`.
 
 :::::
 
@@ -98,9 +133,34 @@ You can filter the dashboard or open a drilldown with:
 
 You can't filter the dashboard or open a drilldown with:
 
-- Fields that the visualization's {{esql}} query renames, for example with `RENAME hostname AS host`. The new name has no field in the index.
+- Fields that the visualization's {{esql}} query renames. The new name has no field in the index.
 - Columns that the visualization's {{esql}} query computes, for example with `EVAL` or an aggregation such as `count(*)`. These columns have no field in the index.
 - Numbers that a Lens formula or an aggregation calculates, in visualizations that don't use {{esql}}. You can still filter or open a drilldown with the group that a number belongs to, such as the host that a bar represents.
+
+With a computed column:
+
+```esql
+FROM kibana_sample_data_logs
+| STATS COUNT(*) BY response.keyword
+| EVAL status = CASE( <1>
+    response.keyword == "200", "ok",
+    response.keyword == "503", "critical error",
+    response.keyword == "404", "warning"
+  )
+| KEEP status, `COUNT(*)` <2>
+```
+
+1. `status` doesn't exist in the index. The query computes it from `response.keyword`.
+2. The query returns `status` and the visualization shows it, but you can't filter on it or open a drilldown.
+
+With a renamed field:
+
+```esql
+FROM kibana_sample_data_logs
+| STATS requests = COUNT(*) BY status_code = response.keyword <1>
+```
+
+1. `status_code` doesn't exist in the index. It's a new name for `response.keyword`. You can't filter on it or open a drilldown.
 
 :::::
 
