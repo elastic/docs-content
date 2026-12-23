@@ -39,6 +39,7 @@ You can open the full-screen chat, or open the chat beside the page you are on.
 - Select **AI Agent** in the header to keep the page you are on open, with the [chat beside it](standalone-and-flyout-modes.md#sidebar-mode).
 - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` While you edit a dashboard, select **Create with chat** to open that chat beside it with the dashboard attached. On an empty dashboard, the card includes pre-populated examples, and a blank **Open chat** option. When the dashboard already has panels, select **Add** → **Create with chat**.
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` To improve a dashboard you already built, select **Enhance** while you edit it. The chat opens in the sidebar with the dashboard attached, and the agent tidies its text, layout, and chart styling. Refer to [](/explore-analyze/dashboards/enhance-dashboard-with-ai.md).
+- To get answers about one dashboard panel, or to change only that panel, point the agent to it from the dashboard. Refer to [Ask about or change a dashboard panel](#add-panel-to-chat).
 
 ## How dashboards appear in chat
 
@@ -111,6 +112,51 @@ Editing and saving inline visualizations requires the **All** privilege for **Da
 3. Select **Save and go to dashboard**. The dashboard opens in edit mode with the visualization added.
 4. Save the dashboard to keep the visualization.
 
+## Ask about or change a dashboard panel [add-panel-to-chat]
+
+If you have a question about one dashboard panel or want to change it, you can have the agent focus on that panel. You need [access to {{agent-builder}}](permissions.md) and a configured [model](models.md).
+
+If you plan to ask for a change and have unsaved edits, save the dashboard first. That way, you can discard the agent's changes later without losing your own work.
+
+:::::{applies-switch}
+
+::::{applies-item} { "serverless": "ga", "stack": "ga 9.7+" }
+With **Add to chat**, you send the panel to the agent instead of describing it. The agent takes into account the time range, filters, and controls that apply to the panel.
+
+You can add any type of panel to the chat and ask about it, except controls and custom panels. If you want to change the panel, what the agent can do depends on its type:
+
+- **{{esql}} visualizations, including Vega-Lite visualizations that use an {{esql}} query**: The agent can change the visualization.
+- **Text (Markdown) and {{anomaly-detect}} panels**: The agent can change the panel only if you can edit the dashboard and have it open in the **Dashboards** app.
+- **Other panels, such as maps, Discover sessions, and visualizations that use a {{data-source}}, and any panel saved to the [Visualize library](/explore-analyze/visualize/visualize-library.md)**: The agent can replace the panel with a new {{esql}} visualization, but it can't change the original. It asks you to confirm first.
+- **Custom panels**: You can change the panel from its own chat option, [**Refine with chat**](/explore-analyze/visualize/custom-panels.md#custom-panels-refine-with-chat).
+
+1. Open the dashboard, or another page that shows its panels, such as a service dashboard in {{product.apm}}.
+2. Hover over the panel, then select {icon}`add_to_chat` **Add to chat**.
+
+   The panel is attached to your next message. In the **Dashboards** app, its dashboard is attached too. If the chat is closed, it opens in the [sidebar](standalone-and-flyout-modes.md#sidebar-mode).
+
+3. To include other panels in the same request, for example to merge two tables, add them in the same way.
+4. In the chat, enter your question or describe the change you want. For example, `Which hosts have the most errors?` or `Show only the top 5 hosts`.
+
+**Result:** If you asked a question, the agent answers in the chat, and your dashboard stays the same. If you asked for a change, the result depends on where you opened the dashboard and whether you can edit it:
+
+- **You opened it in the Dashboards app and can edit it**: The dashboard switches to edit mode with the panel changed or replaced. The changes stay unsaved until you [review them and decide to keep them](#review-agent-changes-to-open-dashboard).
+- **You opened it in another app, you can't edit it, or it's [managed](/explore-analyze/dashboards/duplicate-dashboards.md)**: Any change applies to a copy of the panel in the chat, and your dashboard stays the same. If your role can edit dashboards, you can [save the copy to a dashboard](#how-single-visualizations-appear-in-chat).
+::::
+
+::::{applies-item} stack: ga 9.5-9.6, preview =9.4
+1. Open the dashboard, then select **AI Agent** in the header. The chat opens beside the dashboard. If it shows an earlier conversation, start a new one to attach the dashboard.
+2. In the chat, name the panel by its title, then enter your question or describe the change you want. For example, `Which hosts have the most errors in the Errors by host panel?` or `In the Errors by host panel, show only the top 5 hosts`.
+
+   If you ask to change a visualization that uses a {{data-source}}, the agent asks you to confirm before it replaces the visualization with a new {{esql}} one.
+
+**Result:** The agent answers in the chat.
+
+{applies_to}`stack: ga 9.5-9.6` If you asked for a change, what the dashboard shows depends on your version. Refer to [Review the agent's changes to the dashboard you have open](#review-agent-changes-to-open-dashboard).
+::::
+
+:::::
+
 ## Manage dashboards
 
 Agent-created dashboards start as in-memory attachments in the conversation. You can save them as {{kib}} objects when you are ready, and pull in changes if the saved dashboard is edited outside the conversation.
@@ -169,6 +215,8 @@ In the following cases, the agent's changes don't replace what the open dashboar
 - **The dashboard is [managed](/explore-analyze/dashboards/duplicate-dashboards.md) or [view-only for you](/explore-analyze/dashboards/sharing.md#manage-dashboard-access)**: The open dashboard stays as it is. The changes open in a new unsaved dashboard in the **Dashboards** app, in edit mode, and a warning says **The agent's changes were opened in a new dashboard**. Save the new dashboard to keep the changes. Later changes from the same conversation go to that dashboard.
 - **Your role can't edit dashboards**: Without the **All** [privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-feature-privileges) for the **Dashboard** feature, the agent doesn't apply its changes to the open dashboard. A warning, shown once, tells you to select **Preview** on the dashboard's attachment in the chat, which shows the changes in the canvas next to the conversation.
 - **The agent updates a different saved dashboard**: The open dashboard stays as it is. A notification says **The agent updated** followed by the title of that dashboard. Select **Open** in the notification to see that dashboard in edit mode, with the changes applied and unsaved.
+
+For a panel you sent with [Add to chat](#add-panel-to-chat), the result is different when the dashboard is managed or you can't edit it: The agent changes a copy of that panel in the chat.
 ::::
 
 ::::{applies-item} stack: ga =9.6
@@ -191,6 +239,7 @@ Agents can create and manage the following panel types:
 | --- | --- |
 | [{{esql}} visualizations](/explore-analyze/visualize/esorql.md) | Charts, tables, and metrics powered by {{esql}}, rendered with [Lens](/explore-analyze/visualize/lens.md) by default. If a dashboard contains [data view](/explore-analyze/find-and-organize/data-views.md)-based visualizations, the agent asks to replace them with {{esql}} equivalents when making changes. |
 | [Vega-Lite visualizations](/explore-analyze/visualize/custom-visualizations-with-vega.md) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` | Used for chart shapes that Lens can't express, such as small multiples, layered or combination charts, scatter plots, and bubble charts, or when you ask for a Vega or custom visualization. The agent supports Vega-Lite specifications only, not raw Vega. Shapes that Vega-Lite can't express, such as Sankey, radar, or network diagrams, fall back to the closest supported chart. |
+| [{{anomaly-detect-cap}} panels](/explore-analyze/machine-learning/anomaly-detection/ml-ad-view-results.md) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` | Anomaly swim lanes, anomaly charts, and single metric viewers that show the results of your {{anomaly-jobs}}. |
 | Markdown panels | Text panels for notes, headings, and other context. |
 | Collapsible sections | Grouped panels that readers can expand or collapse. |
 | [Filter controls](/explore-analyze/visualize/dashboard-controls.md) {applies_to}`stack: ga 9.5` | Interactive filters that appear above the dashboard and let users filter data without editing queries. The agent can add and remove **Options list**, **Range slider**, and **Time slider** controls, and can proactively add **Options list** controls for useful categorical fields such as service or host names. A dashboard can contain only one **Time slider** control. |

@@ -143,6 +143,7 @@ For each metric chart, you can perform the following actions:
 * **View details** ({icon}`eye`): Get additional information about the metric like metric type, dimensions, and ES|QL query.
 * **Copy to dashboard** ({icon}`app_dashboard`): Save the metric chart to an existing or new [dashboard](/explore-analyze/dashboards.md).
 * **Add to case** ({icon}`app_cases`): Add the metric chart to a [case](/solutions/observability/incident-management/observability-cases.md).
+* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` **Add to chat** ({icon}`add_to_chat`): Ask an AI agent about the metric, for example when it started to increase. To compare metrics, add several charts to the same conversation. Refer to [Ask about a chart](/explore-analyze/discover/analyze-discover-data-with-ai.md#ask-about-chart).
 
 ## Save or share your metrics exploration [save-or-share-metrics-exploration]
 ```{applies_to}
