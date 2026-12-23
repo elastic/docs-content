@@ -354,7 +354,7 @@ serverless: ga
 - [URL](../dashboards/create-url-drilldown.md) drilldowns: Open an external URL from a data point.
 - {applies_to}`stack: ga 9.5+` {applies_to}`serverless:` [Discover](../dashboards/create-discover-drilldown.md) drilldowns: Open **Discover** from a data point. Dashboard filters and the dashboard KQL or Lucene query are translated into the panel's ES|QL query, so the same context applies.
 
-Drilldowns are compatible with indexed fields. A column that the query computes, for example with `EVAL` or a `STATS` aggregation, can open a drilldown only in some versions. Refer to [Values that cannot open a drilldown](../dashboards/drilldowns.md#drilldowns-requirements).
+You can open a drilldown with the value of an indexed field. You can use a column that the query computes, for example with `EVAL` or a `STATS` aggregation, only in some versions. Refer to [Values that cannot open a drilldown](../dashboards/drilldowns.md#drilldowns-requirements).
 
 {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If the visualization reads from an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md), you can also open a drilldown from a column that the view computes.
 
