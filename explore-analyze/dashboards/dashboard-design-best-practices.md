@@ -11,7 +11,7 @@ type: overview
 
 # Dashboard design best practices [dashboard-design-best-practices]
 
-If a dashboard feels crowded or hard to read, the cause is usually a design choice: what comes first, which panels sit together, or how much each chart tries to say. The practices on this page help you build dashboards that people can scan at a glance. They apply whether you build a dashboard in the {{kib}} UI, with the API, or with an {{agent-builder}} agent.
+If a dashboard feels crowded or hard to read, the cause is usually a design choice: what comes first, which panels sit together, or how much each chart tries to say. The practices on this page help you build dashboards that people can scan at a glance. They apply whether you build a dashboard in the {{kib}} UI, with the API, or with an [{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) agent.
 
 Treat them as starting points and adjust for your data and your readers.
 
@@ -158,7 +158,7 @@ If you'd rather not apply these practices by hand, an agent can build or improve
 - {applies_to}`serverless: ga` {applies_to}`stack: preview =9.4, ga 9.5+` [Create dashboards using AI](create-dashboards-using-ai.md): Generate a dashboard from a request in natural language.
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` [Enhance a dashboard with AI](enhance-dashboard-with-ai.md): Improve the text, layout, and chart styling of a dashboard that you already built.
 
-Results can vary between runs, so review the dashboard before you save it.
+[{{agent-builder}}](/explore-analyze/ai-features/elastic-agent-builder.md) agents and the [kibana-dashboards agent skill](https://github.com/elastic/agent-skills/tree/main/skills/kibana/kibana-dashboards) apply these practices by default, for example when you enhance a dashboard with AI. Results can vary between runs, so review the dashboard before you save it.
 
 ## Related pages [dashboard-design-related]
 
