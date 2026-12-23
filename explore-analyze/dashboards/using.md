@@ -65,7 +65,7 @@ Use filter pills to focus in on the specific data you want.
 
 #### Add pills by interacting with visualizations [_add_pills_by_interacting_with_visualizations]
 
-You can interact with some panel visualizations to explore specific data more in depth. Upon clicking, filter pills are added and applied to the entire dashboard, so that surrounding panels and visualizations also reflect your browsing.
+You can interact with some panel visualizations to explore specific data more in depth. When you select a value, {{kib}} adds a filter pill to the dashboard, so that surrounding panels and visualizations can also reflect your browsing.
 
 ![Browsing a chart creates a filter dynamically](https://images.contentstack.io/v3/assets/bltefdd0b53724fa2ce/blt83219d7540514a69/69e74978735697c284b920a5/filter-by-interacting.gif)
 
@@ -74,14 +74,21 @@ You can create filter pills by:
 - **Clicking on chart elements**, such as data points, bars, or slices.
 - **Using legend actions**: Hover over a legend item and select **Filter for** or **Filter out** to filter the dashboard by a specific series.
 
-:::{note}
-:applies_to: {"stack": "ga 9.4", "serverless": "ga"}
-{{esql}}-based visualizations and Discover sessions imported to a dashboard also support interactive filtering. This works for fields that exist in the underlying {{es}} indices. Computed fields, such as those that the visualization's own query creates with {{esql}} commands like `EVAL` or `STATS`, Lens formulas, or aggregation results, do not support filtering or drilldown actions, because there is no matching field in the underlying index to filter on. When you click a value that comes from a computed field, the filter and drilldown options are not available.
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` You can also select values in {{esql}}-based visualizations and in Discover sessions that you added to the dashboard. In a Discover session panel, you can't create a pill from a column that its {{esql}} query computes.
 
-Refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements) for an {{esql}} example.
-:::
+When you select a bar or a slice, the value is the group that it represents, such as a host, and not the number that it shows. In a table, the value is the one in the cell that you select. Where that value comes from determines which panels the pill filters, and whether you can create a pill at all:
 
-{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` If a visualization reads from an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md), you can filter on a column that the view returns. You can also open a drilldown from the values in that column. A column that the view itself computes, such as an aggregation, isn't a field in the underlying {{es}} index. Filtering on it works in the visualization that reads the view, but by default it leaves panels that query the index directly with no results. The computed-field limit still applies to columns that the visualization's own query creates on top of the view.
+- **A field in an {{es}} index**: The pill applies to the whole dashboard.
+- **An index field that the visualization's {{esql}} query only renames**, for example with `RENAME` or `STATS count(*) BY host = hostname`:
+  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` The pill applies to the original field, across the whole dashboard.
+  - {applies_to}`stack: ga 9.0-9.4` You can't create a pill, because the index has no field with the new name.
+- **A column that the visualization's {{esql}} query computes**, for example with `EVAL` or a `STATS` aggregation:
+  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` The pill filters only the panels whose {{esql}} query computes and returns a column with the same name. That includes a panel that groups its results by a field with that name, for example with `STATS count(*) BY host`. All other panels ignore the pill, including panels that don't use {{esql}}. A panel also ignores it if its query only returns the field, for example with `KEEP`, or computes the column but leaves it out of the results. If that column has a different data type in one of the filtered panels, such as numbers where you selected text, that panel shows an error while the pill is active.
+  - {applies_to}`stack: ga 9.0-9.6` You can't create a pill, because the index has no matching field to filter on.
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **A column that an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md) returns**: The pill applies to the whole dashboard. If the view computes the column, for example with an aggregation, the column isn't a field in the underlying {{es}} index. By default, the pill then leaves panels that query the index directly with no results.
+- **A number that a Lens formula or an aggregation calculates, in a visualization that doesn't use {{esql}}**: You can't create a pill from the number, because the index has no matching field to filter on.
+
+To find out which values can open a drilldown, refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements).
 
 
 #### Add pills using the filter editor [_add_pills_using_the_filter_editor]
@@ -97,6 +104,8 @@ As an alternative to the main query bar, you can filter dashboard data by defini
 
 :::{include} ../_snippets/global-filters.md
 :::
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` If you created the pill from a column that the visualization's {{esql}} query computes, **Edit filter** and **Pin across all apps** aren't available. To change the value, delete the pill and select another value in the visualization.
 
 
 ### Filter dashboards using the KQL query bar [_filter_dashboards_using_the_kql_query_bar]
