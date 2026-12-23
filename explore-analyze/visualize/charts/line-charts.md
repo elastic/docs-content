@@ -112,7 +112,7 @@ After building the chart with the point-and-click editor or an {{esql}} query, c
     {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Lens automatically applies the **Elastic (line optimized)** palette to line charts, which reorders colors for better contrast between adjacent series. You can override this by manually selecting a different palette.
 
 **Provide context**
-:   Add a legend and descriptive axis titles, or remove them for obvious axes.
+:   Give the panel a self-explanatory title, and hide the axis titles to leave more room for the data. Show a legend when the chart has several series. Refer to [Keep titles, labels, and numbers short](../../dashboards/dashboard-design-best-practices.md#dashboard-design-text) for more guidance.
 
 Refer to [Line chart settings](#settings) for all line chart configuration options. For panel sizing and layout guidance, refer to [Organize dashboard panels](../../dashboards/arrange-panels.md#dashboard-grid-layout).
 

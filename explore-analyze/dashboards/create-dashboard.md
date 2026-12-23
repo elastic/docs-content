@@ -47,7 +47,7 @@ If **Dashboards** asks you to add data or create a data view instead of opening 
 
     {applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` You can add up to 1,000 panels to a dashboard. Refer to [Panel limits](arrange-panels.md#dashboard-panel-limits) for the full breakdown.
 
-4. Organize your dashboard by [organizing the various panels](arrange-panels.md).
+4. Organize your dashboard by [organizing the various panels](arrange-panels.md). For guidance on what to put first and how to group panels, refer to [Dashboard design best practices](dashboard-design-best-practices.md).
 5. Define the main settings of your dashboard from the **Settings** menu in the application menu.
 
     1. A meaningful title, description, and [tags](../find-and-organize/tags.md) allow you to find the dashboard quickly later when browsing your list of dashboards or using the {{kib}} search bar.

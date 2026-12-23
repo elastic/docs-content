@@ -80,7 +80,7 @@ Where you put a control in the request decides which panels it filters. A contro
 
 - To change a dashboard that you built in {{kib}}, export its JSON, edit it, and save it back with the API. For the steps, refer to [Edit a dashboard with the Dashboards API](edit-dashboard-with-api.md).
 - For the full request schema, panel types, and authentication requirements, refer to the [Dashboards API reference](https://www.elastic.co/docs/api/kibana/group/endpoint-dashboards).
-- For panel sizing and layout guidance when specifying grid coordinates by hand, refer to [Organize dashboard panels](arrange-panels.md#dashboard-grid-layout). The [layout examples](arrange-panels.md#dashboard-layout-examples) on that page give the column and row sizes of common arrangements, such as a row of metrics above charts and a full-width table.
+- For panel sizing and layout guidance when specifying grid coordinates by hand, refer to [Organize dashboard panels](arrange-panels.md#dashboard-grid-layout). The [layout examples](dashboard-design-best-practices.md#dashboard-layout-examples) give the column and row sizes of common arrangements, such as a row of metrics above charts and a full-width table.
 
 ## Visualizations API [lens-visualizations-api]
 ```{applies_to}

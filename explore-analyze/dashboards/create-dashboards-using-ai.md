@@ -40,7 +40,7 @@ Use {{agent-builder}} when you want to:
 
 {{agent-builder}} generates ES|QL-powered visualizations, [Vega-Lite visualizations](/explore-analyze/visualize/custom-visualizations-with-vega.md), markdown panels, collapsible sections, and interactive [filter controls](/explore-analyze/visualize/dashboard-controls.md).
 
-Refer to [Chat with {{agent-builder}} agents](/explore-analyze/ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md).
+Refer to [Chat with {{agent-builder}} agents](/explore-analyze/ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md). To review what an agent builds, refer to [Dashboard design best practices](dashboard-design-best-practices.md).
 
 ## {{product.kibana}} dashboards agent skill [dashboards-agent-skill]
 ```{applies_to}

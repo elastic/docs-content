@@ -41,6 +41,7 @@ Once you understand the basics, explore these common tasks:
 - [Add dashboard controls](visualize/dashboard-controls.md): Enable interactive filtering with options lists, range sliders, time sliders, and ES|QL variable controls.
 - [Drilldowns](dashboards/drilldowns.md): Open another dashboard, a URL, or Discover from a panel.
 - [Organize dashboard panels](dashboards/arrange-panels.md): Arrange panels using collapsible sections, resizing, and positioning.
+- [Dashboard design best practices](dashboards/dashboard-design-best-practices.md): Plan, order, and style your panels so people can scan the dashboard at a glance.
 
 **Manage and share**
 - [Manage dashboards](dashboards/managing.md): Browse, search, organize, and track usage of your dashboards.
