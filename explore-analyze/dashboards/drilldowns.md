@@ -44,7 +44,7 @@ You can filter the dashboard or open a drilldown with:
 
 - Values of indexed fields.
 - Fields that the visualization's {{esql}} query only renames, for example with `RENAME`. The filter applies to the original field.
-- Columns that the visualization's {{esql}} query computes, for example with `EVAL` or an aggregation such as `count(*)`. The filter applies only to panels whose {{esql}} query computes and returns a column with the same name. A field that the query groups results by counts as computed. The same limit applies on a dashboard that the drilldown opens.
+- Columns that the visualization's {{esql}} query computes, for example with `EVAL` or an aggregation such as `count(*)`. The filter applies only to panels whose {{esql}} query computes and returns a column with the same name, including a panel that groups its results by a field with that name. The same limit applies on a dashboard that the drilldown opens.
 - Columns that an [{{esql}} view](elasticsearch://reference/query-languages/esql/esql-views.md) computes. By default, the filter then leaves panels that query the index directly with no results.
 
 You can't filter the dashboard or open a drilldown with:
@@ -172,7 +172,7 @@ You can filter the dashboard or open a drilldown with:
 
 You can't filter the dashboard or open a drilldown with:
 
-- Any value in an {{esql}} visualization. These visualizations don't support drilldowns.
+- Any value in an {{esql}} visualization.
 - Numbers that a Lens formula or an aggregation calculates. You can still filter or open a drilldown with the group that a number belongs to, such as the host that a bar represents.
 
 :::::
