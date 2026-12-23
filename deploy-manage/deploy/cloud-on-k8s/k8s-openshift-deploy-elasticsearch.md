@@ -51,6 +51,8 @@ OpenShift sets `vm.max_map_count` to `262144` on its nodes by default, which is 
 
 ## {{es}} plugins [k8s-openshift-es-plugins]
 
-{{es}} plugins cannot be installed at runtime in most OpenShift environments. This is because the plugin installer must run as root, but {{es}} is restricted from running as root. To add plugins to {{es}}, you can use custom images as described in [*Create custom images*](create-custom-images.md).
+Installing {{es}} plugins at runtime, for example by running the plugin installer in an init container, can fail in OpenShift environments that restrict {{es}} from running as root.
 
+{applies_to}`eck: ga 3.7+` You can install plugins with the [`spec.plugins` field](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/declarative-plugins.md) of the {{es}} resource. {{es}} installs the plugins itself when it starts, as the same unprivileged user that OpenShift assigns to the pod, so it doesn't need root. The field requires {{es}} 8.17.0 or later. Unless the `location` of a plugin is a `file://` path, the pods need network access to the plugin source.
 
+If you can't use `spec.plugins`, for example because your cluster runs an earlier version, or because the pods can't reach the plugin source, use a custom image as described in [*Create custom images*](create-custom-images.md).
