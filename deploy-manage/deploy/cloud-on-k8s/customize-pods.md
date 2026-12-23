@@ -123,6 +123,7 @@ The following table lists the container names that ECK uses:
 ## More examples [k8s_more_examples_2] 
 
 * [Init containers for plugin downloads](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/init-containers-for-plugin-downloads.md)
+* {applies_to}`eck: ga 3.7+` [Install plugins with the `spec.plugins` field](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/declarative-plugins.md)
 * [*Manage compute resources*](manage-compute-resources.md)
 
 For further information:

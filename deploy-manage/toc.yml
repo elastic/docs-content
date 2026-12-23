@@ -489,6 +489,7 @@ toc:
         children:
           - file: plugins-and-custom-configuration-files/cloud-on-k8s/init-containers-for-plugin-downloads.md
           - file: plugins-and-custom-configuration-files/cloud-on-k8s/custom-configuration-files-plugins.md
+          - file: plugins-and-custom-configuration-files/cloud-on-k8s/declarative-plugins.md
           - file: plugins-and-custom-configuration-files/cloud-on-k8s/k8s-kibana-plugins.md
       - file: plugins-and-custom-configuration-files/self-managed/manage-plugins.md
   - file: cloud-connect.md

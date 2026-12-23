@@ -10,7 +10,11 @@ products:
 
 # Create custom images [k8s-custom-images]
 
-You can create your own custom application images ({{eck_resources_list}}) instead of using the base images provided by Elastic. You might want to do this to have a canonical image with all the necessary plugins pre-loaded rather than [installing them through an init container](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/init-containers-for-plugin-downloads.md) each time a Pod starts.  You must use the official image as the base for custom images. For example, if you want to create an {{es}} {{version.stack}} image with the [ICU Analysis Plugin](elasticsearch://reference/elasticsearch-plugins/analysis-icu.md), you can do the following:
+You can create your own custom application images ({{eck_resources_list}}) instead of using the base images provided by Elastic. You might want to do this to have a canonical image with all the necessary plugins pre-loaded rather than [installing them through an init container](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/init-containers-for-plugin-downloads.md) each time a Pod starts.
+
+{applies_to}`eck: ga 3.7+` If you also set the [`spec.plugins` field](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/declarative-plugins.md), {{es}} removes any installed plugin that isn't in the list. List the official plugins built into the image by `id`. For custom plugins, don't build them into the image. Declare them in `spec.plugins` with a `location` instead. If your pods can't reach a plugin source, copy the plugin's `.zip` file into the image, outside the `/usr/share/elasticsearch/plugins` directory, and use a `file://` location.
+
+You must use the official image as the base for custom images. For example, if you want to create an {{es}} {{version.stack}} image with the [ICU Analysis Plugin](elasticsearch://reference/elasticsearch-plugins/analysis-icu.md), you can do the following:
 
 1. Create a `Dockerfile` containing:
 
