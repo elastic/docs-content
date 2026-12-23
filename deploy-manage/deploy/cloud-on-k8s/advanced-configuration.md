@@ -121,9 +121,9 @@ deployment:
   eck: ga 3.7+
 ```
 
-When you configure `spec.secureSettings`, ECK injects the `elastic-internal-init-keystore` init container to populate the {{apm-server}} keystore before {{apm-server}} starts. On {{apm-server}} 8.19.26+, 9.5.7+, and 9.6.1+, ECK runs the `apm-server` binary directly with `keystore add --from-dir` instead of a bash script, so the container image doesn't need a shell. This lets you use `spec.secureSettings` with hardened [Wolfi images](wolfi-stack-images.md) and other minimal {{apm-server}} images that don't include a shell.
+You can only use `spec.secureSettings` with [Wolfi images](wolfi-stack-images.md) in ECK 3.7 or later, with {{apm-server}} 8.19.26+, 9.5.7+, or 9.6.1+. This version combination also works with other minimal {{apm-server}} images that do not include a shell.
 
-For other {{apm-server}} versions, and on ECK versions earlier than 3.7, ECK runs a bash script in the init container to populate the keystore. That script requires a shell in the container image and isn't supported on Wolfi images.
+With earlier ECK versions or other {{apm-server}} versions, the init container that populates the keystore runs a bash script that requires a shell. Wolfi images do not include a shell, so `spec.secureSettings` is not supported on them.
 
 
 ## Reference an existing {{es}} cluster [k8s-apm-existing-es]

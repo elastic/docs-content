@@ -26,7 +26,7 @@ The following requirements and limitations apply to Wolfi images for stack compo
 
 - The {{apm-server}} Wolfi image does not include a shell:
 
-  - {applies_to}`eck: ga 3.7+` `spec.secureSettings` is supported for {{apm-server}} `8.19.26+`, `9.5.7+`, and `9.6.1+`, where ECK runs `apm-server keystore add --from-dir` directly instead of a bash script. For other {{apm-server}} versions, `spec.secureSettings` is not supported on Wolfi images. Refer to [Use secure settings with Wolfi images](advanced-configuration.md#k8s-apm-secure-settings-wolfi).
+  - {applies_to}`eck: ga 3.7+` `spec.secureSettings` is supported for {{apm-server}} `8.19.26+`, `9.5.7+`, and `9.6.1+`. For other {{apm-server}} versions, `spec.secureSettings` is not supported on Wolfi images. Refer to [Use secure settings with Wolfi images](advanced-configuration.md#k8s-apm-secure-settings-wolfi).
   - {applies_to}`eck: ga =3.6` Because ECK's keystore init container requires a shell, `spec.secureSettings` is not supported on {{apm-server}} resources that use Wolfi images.
 
 ## Enable Wolfi images [k8s-wolfi-enable]
