@@ -123,25 +123,32 @@ If you plan to ask for a change and have unsaved edits, save the dashboard first
 ::::{applies-item} { "serverless": "ga", "stack": "ga 9.7+" }
 With **Add to chat**, you send the panel to the agent instead of describing it. The agent takes into account the time range, filters, and controls that apply to the panel.
 
+You can add any type of panel to the chat and ask about it, except controls and custom panels. If you want to change the panel, what the agent can do depends on its type:
+
+- **{{esql}} visualizations, including Vega-Lite visualizations that use an {{esql}} query**: The agent can change the visualization.
+- **Text (Markdown) and {{anomaly-detect}} panels**: The agent can change the panel only if you can edit the dashboard and have it open in the **Dashboards** app.
+- **Other panels, such as maps, Discover sessions, and visualizations that use a {{data-source}}, and any panel saved to the [Visualize library](/explore-analyze/visualize/visualize-library.md)**: The agent can't change the panel, but it can replace it on the dashboard with a new {{esql}} visualization. It asks you to confirm first.
+- **Custom panels**: [Refine the panel with chat](/explore-analyze/visualize/custom-panels.md#custom-panels-refine-with-chat) instead.
+
 1. Open the dashboard, or another page that shows its panels, such as a service dashboard in {{product.apm}}.
-2. Hover over the panel, then select {icon}`add_to_chat` **Add to chat**. Controls and custom panels don't have this button. To change a custom panel, [refine it with chat](/explore-analyze/visualize/custom-panels.md#custom-panels-refine-with-chat) instead.
+2. Hover over the panel, then select {icon}`add_to_chat` **Add to chat**.
 
    The panel is attached to your next message. In the **Dashboards** app, its dashboard is attached too. If the chat is closed, it opens in the [sidebar](standalone-and-flyout-modes.md#sidebar-mode).
 
 3. To include other panels in the same request, for example to merge two tables, add them in the same way.
-4. Enter your question, or describe the change you want. For example, `Which hosts have the most errors?` or `Show only the top 5 hosts`.
-
-   If the panel is a map or uses a {{data-source}}, the agent can answer questions about it. To change it, the agent has to recreate it as an {{esql}} visualization, and asks you to confirm first.
+4. In the chat, enter your question or describe the change you want. For example, `Which hosts have the most errors?` or `Show only the top 5 hosts`.
 
 **Result:** If you asked a question, the agent answers in the chat, and your dashboard stays the same. If you asked for a change, the result depends on where you opened the dashboard and whether you can edit it:
 
-- **You opened it in the Dashboards app and can edit it**: The dashboard switches to edit mode with the panel changed. The changes stay unsaved until you [review them and decide to keep them](#review-agent-changes-to-open-dashboard).
-- **You opened it in another app, you can't edit it, or it's managed**: The agent changes a copy of the panel in the chat, and your dashboard stays the same. If your role can edit dashboards, you can [save the copy to a dashboard](#how-single-visualizations-appear-in-chat).
+- **You opened it in the Dashboards app and can edit it**: The dashboard switches to edit mode with the panel changed or replaced. The changes stay unsaved until you [review them and decide to keep them](#review-agent-changes-to-open-dashboard).
+- **You opened it in another app, you can't edit it, or it's [managed](/explore-analyze/dashboards/duplicate-dashboards.md)**: Any change applies to a copy of the panel in the chat, and your dashboard stays the same. If your role can edit dashboards, you can [save the copy to a dashboard](#how-single-visualizations-appear-in-chat).
 ::::
 
 ::::{applies-item} stack: ga 9.5-9.6, preview =9.4
 1. Open the dashboard, then select **AI Agent** in the header. The chat opens beside the dashboard. If it shows an earlier conversation, start a new one to attach the dashboard.
-2. Name the panel by its title, then enter your question or describe the change you want. For example, `Which hosts have the most errors in the Errors by host panel?` or `In the Errors by host panel, show only the top 5 hosts`.
+2. In the chat, name the panel by its title, then enter your question or describe the change you want. For example, `Which hosts have the most errors in the Errors by host panel?` or `In the Errors by host panel, show only the top 5 hosts`.
+
+   If you ask to change a visualization that uses a {{data-source}}, the agent asks you to confirm before it replaces the visualization with a new {{esql}} one.
 
 **Result:** The agent answers in the chat.
 

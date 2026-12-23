@@ -61,7 +61,7 @@ If a spike or a drop in a chart raises a question, you can send that chart to th
    The chart is attached to your next message. If the chat is closed, it opens. If you don't see **Add to chat**, check the [requirements for {{agent-builder}}](#before-you-begin).
 
 2. To ask about several charts together, add the others in the same way.
-3. Enter your question. For example, `When did the traffic start to increase?` or `Are these two metrics related?`.
+3. In the chat, enter your question. For example, `When did the traffic start to increase?` or `Are these two metrics related?`.
 
 **Result:** The agent answers in the chat, and you can keep asking from there.
 
