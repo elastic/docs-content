@@ -114,6 +114,17 @@ The APM Server keystore can be used to store sensitive settings in the APM Serve
 
 3. Reference the key in the APM Server configuration, as described in the [Secrets keystore for secure settings](/solutions/observability/apm/apm-server/secrets-keystore-for-secure-settings.md).
 
+### Use secure settings with Wolfi images [k8s-apm-secure-settings-wolfi]
+
+```{applies_to}
+deployment:
+  eck: ga 3.7+
+```
+
+You can only use `spec.secureSettings` with [Wolfi images](wolfi-stack-images.md) in ECK 3.7 or later, with {{apm-server}} 8.19.26+, 9.5.7+, or 9.6.1+. This version combination also works with other minimal {{apm-server}} images that do not include a shell.
+
+With earlier ECK versions or other {{apm-server}} versions, the init container that populates the keystore runs a bash script that requires a shell. Wolfi images do not include a shell, so `spec.secureSettings` is not supported on them.
+
 
 ## Reference an existing {{es}} cluster [k8s-apm-existing-es]
 
