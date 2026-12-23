@@ -107,8 +107,6 @@ spec:
           configMapName: my-client-cas
 ```
 
-When client authentication is required, ECK adds the CA certificates from the ConfigMap to the client trust bundle alongside the ECK-managed certificates, so {{fleet-server}} accepts client certificates issued by those CAs. ECK watches the ConfigMap and automatically updates the trust bundle and restarts {{fleet-server}} pods when its contents change.
-
 The referenced ConfigMap must contain a `ca.crt` entry with one or more PEM-encoded CA certificates:
 
 ```yaml
@@ -123,13 +121,15 @@ data:
     -----END CERTIFICATE-----
 ```
 
-:::{note}
+When client authentication is required, ECK adds the CA certificates from the ConfigMap to the client trust bundle alongside the ECK-managed certificates, so {{fleet-server}} accepts client certificates issued by those CAs. ECK watches the ConfigMap and automatically updates the trust bundle and restarts {{fleet-server}} pods when its contents change.
+
+ECK applies these rules when it reads the ConfigMap:
+
 * `spec.http.tls.client.certificateAuthorities` is only supported on {{agent}} resources with `spec.fleetServerEnabled: true` and HTTP TLS enabled.
 * The ConfigMap must be in the same namespace as the {{fleet-server}} resource.
 * Every certificate in `ca.crt` must be a CA certificate (with the `BasicConstraints` extension set to `CA:TRUE`). If any certificate isn't a CA certificate, none of the certificates in the ConfigMap are trusted. Other PEM blocks are ignored.
 * If client authentication isn't required or an Enterprise license isn't enabled, ECK ignores the ConfigMap and emits a warning event.
 * If the ConfigMap is missing or invalid, ECK emits an error event and omits it from the trust bundle without blocking pod reconciliation. ECK adds the CAs as soon as the ConfigMap is created or fixed.
-:::
 
 ## Disable client authentication on Fleet Server [k8s-fleet-server-disable-client-auth]
 

@@ -299,8 +299,6 @@ spec:
           configMapName: my-client-cas
 ```
 
-When client certificate authentication is required, ECK adds the CA certificates from the ConfigMap to the client trust bundle alongside the ECK-managed certificates, so {{es}} accepts client certificates issued by those CAs. ECK watches the ConfigMap and automatically updates the trust bundle when its contents change.
-
 The referenced ConfigMap must contain a `ca.crt` entry with one or more PEM-encoded CA certificates:
 
 ```yaml
@@ -315,12 +313,14 @@ data:
     -----END CERTIFICATE-----
 ```
 
-:::{note}
+When client certificate authentication is required, ECK adds the CA certificates from the ConfigMap to the client trust bundle alongside the ECK-managed certificates, so {{es}} accepts client certificates issued by those CAs. ECK watches the ConfigMap and automatically updates the trust bundle when its contents change.
+
+ECK adds the CAs to the trust bundle only when the ConfigMap and the {{es}} resource meet these conditions:
+
 * The ConfigMap must be in the same namespace as the {{es}} resource.
 * Every certificate in `ca.crt` must be a CA certificate (with the `BasicConstraints` extension set to `CA:TRUE`). If any certificate isn't a CA certificate, none of the certificates in the ConfigMap are trusted. Other PEM blocks are ignored.
 * `spec.http.tls.client.certificateAuthorities` requires HTTP TLS to be enabled. If client certificate authentication isn't required or an Enterprise license isn't enabled, ECK ignores the ConfigMap and emits a warning event.
 * If the ConfigMap is missing or invalid, ECK emits an error event and omits it from the trust bundle without blocking node reconciliation. ECK adds the CAs as soon as the ConfigMap is created or fixed.
-:::
 
 ## Disable client certificate authentication [k8s-disable-client-cert-auth]
 
