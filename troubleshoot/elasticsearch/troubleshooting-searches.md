@@ -118,6 +118,14 @@ GET /my-index-000001/_analyze
 
 To change the mapping of an existing field, refer to [Changing the mapping of a field](../../manage-data/data-store/mapping.md#updating-field-mappings).
 
+## Debug tokenization [troubleshooting-searches-tokenization]
+
+If a `match` query misses a document you expect to find, use the [analyze API]({{es-apis}}operation/operation-indices-analyze) to compare the tokens generated at index time and search time.
+
+1. Analyze the document text using `field`, as shown above. This runs the index analyzer.
+2. Analyze the query text using `analyzer`. Specify the name of the field's search analyzer. If the `match` query specifies an analyzer, use that name instead.
+
+For examples, refer to [Test an analyzer](../../manage-data/data-store/text-analysis/test-an-analyzer.md) and [Fix token mismatches between index and query](troubleshooting-search-relevance.md#troubleshooting-relevance-tokens).
 
 ## Check the field’s values [troubleshooting-check-field-values]
 
