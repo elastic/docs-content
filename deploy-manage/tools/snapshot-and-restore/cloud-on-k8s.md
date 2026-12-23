@@ -504,7 +504,7 @@ spec:
 
 ### Install a snapshot repository plugin [k8s-install-plugin]
 
-If you are running a version of {{es}} before 8.0 or you need a snapshot repository plugin that is not already pre-installed you have to install the plugin yourself. To install the snapshot repository plugin, you can either use a [custom image](../../deploy/cloud-on-k8s/create-custom-images.md) or [add your own init container](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/init-containers-for-plugin-downloads.md) which installs the plugin when the Pod is created.
+If you are running a version of {{es}} before 8.0 or you need a snapshot repository plugin that is not already pre-installed you have to install the plugin yourself. To install the snapshot repository plugin, you can use a [custom image](../../deploy/cloud-on-k8s/create-custom-images.md) or [add your own init container](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/init-containers-for-plugin-downloads.md) which installs the plugin when the Pod is created. For the available installation methods and their requirements, refer to [](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/manage-plugins.md#install-plugins).
 
 To use your own custom image with all necessary plugins pre-installed, use an {{es}} resource like the following:
 

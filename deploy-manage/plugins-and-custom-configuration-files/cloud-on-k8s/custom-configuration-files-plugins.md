@@ -17,7 +17,7 @@ On {{eck}}, custom configuration files such as synonym dictionaries, SAML metada
 This page walks through a synonyms file for the [synonym token filter](elasticsearch://reference/text-analysis/analysis-synonym-tokenfilter.md). You can use the same pattern for any other file you want to mount into the configuration directory of {{es}}, like adding CA certificates of external systems for example.
 
 ::::{note}
-ConfigMaps and Secrets are for custom configuration files only. They do not install plugins. To install plugins, use a [custom image](/deploy-manage/deploy/cloud-on-k8s/create-custom-images.md) or [init containers](init-containers-for-plugin-downloads.md).
+ConfigMaps and Secrets are for custom configuration files only. They do not install plugins. To install plugins, use a [custom image](/deploy-manage/deploy/cloud-on-k8s/create-custom-images.md), [init containers](init-containers-for-plugin-downloads.md), or the [`spec.plugins` field](declarative-plugins.md).
 ::::
 
 ## Create the ConfigMap or Secret [use-a-volume-and-volume-mount-together-with-a-configmap-or-secret]
