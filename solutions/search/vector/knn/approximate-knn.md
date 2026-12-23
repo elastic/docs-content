@@ -1,6 +1,6 @@
 ---
 navigation_title: Approximate kNN search
-description: Run fast, scalable approximate k-nearest neighbor (kNN) vector search in Elasticsearch, including search methods and indexing considerations.
+description: Run fast, scalable approximate kNN (also called approximate nearest neighbor or ANN) vector search in Elasticsearch, with search methods and indexing guidance.
 applies_to:
   stack:
   serverless:
@@ -8,7 +8,7 @@ applies_to:
 
 # Approximate kNN search [approximate-knn]
 
-Approximate kNN search uses graph-based or clustered index structures to find similar vectors quickly at scale. Use it for most production workloads where you need low latency at scale. This page covers approximate kNN search methods, a basic example, mapping defaults, indexing considerations, and vector index mode.
+Approximate kNN search, also known as approximate nearest neighbor (ANN) search, uses graph-based or clustered index structures to find similar vectors quickly at scale. Use it for most production workloads where you need low latency at scale. This page covers approximate kNN search methods, a basic example, mapping defaults, indexing considerations, and vector index mode.
 
 ::::{tip}
 If you use `semantic_text` fields, query them with a [`match` query](elasticsearch://reference/query-languages/query-dsl/query-dsl-match-query.md) for the simplest approach, or use the [`knn` query](elasticsearch://reference/query-languages/query-dsl/query-dsl-knn-query.md#knn-query-with-semantic-text) when you need more control over the search.
