@@ -32,6 +32,8 @@ Readers see the top of a dashboard first. Put the answer to the main question th
 3. Breakdowns and distributions, such as rankings of the most frequent values and splits by category.
 4. Detail tables.
 
+![A dashboard wireframe with four numbered bands. Band 1 holds four summary metrics, band 2 a time series chart, band 3 a ranking and a bar chart, and band 4 a detail table.](/explore-analyze/images/kibana-dashboard-design-order.svg "")
+
 On a 1080p screen, roughly 20–24 rows are visible without scrolling. Aim to fit your key metrics and trends in that space, usually 8–12 panels. Give the most important chart the most room: Primary charts get more width, and compact KPI metrics share a single row.
 
 Every panel needs a purpose. Add panels when your data supports a question that readers ask, and leave out panels that only fill space.
@@ -44,7 +46,9 @@ Don't use text panels as section headers. They take vertical space without showi
 
 ## Group related panels [dashboard-design-group]
 
-Readers assume that panels close to each other belong together. You can use that to guide them:
+Readers assume that panels close to each other belong together. You can use that to guide them.
+
+![Two metric panels, Inbound traffic in blue and Outbound traffic in teal, next to a line chart that draws the same two measures in the same colors and has no legend.](/explore-analyze/images/kibana-dashboard-design-group.svg "")
 
 - **Keep related panels together.** Place panels that show the same kind of data, or that answer the same question, next to each other, ideally in the same row. When related panels sit far apart, readers have to work to connect them.
 - **Match colors across related panels.** When a metric panel and a line chart use the same color for the same measure, readers can tell them apart without a legend, and you can hide the legend on the line chart.
@@ -61,6 +65,8 @@ Gaps and uneven rows make a dashboard look unfinished and harder to scan:
 - **Keep metrics small.** Group metrics in one row. A single number stretched across the full width wastes space.
 - **Mix chart types.** Several time series in a row show the same kind of information repeatedly. A breakdown or a distribution next to a trend adds contrast.
 
+![Two dashboard wireframes. In the first, a stretched metric, panels of different heights, and a lone chart leave gaps. In the second, four metrics share a row and charts of equal height fill each row.](/explore-analyze/images/kibana-dashboard-design-fill-space.svg "")
+
 For recommended widths and heights by panel type, refer to [Dashboard grid layout and panel sizes](arrange-panels.md#dashboard-grid-layout).
 
 ## Layout examples [dashboard-layout-examples]
@@ -69,15 +75,7 @@ The following layouts apply these practices. Start from one and adjust it for yo
 
 **Starting point**: A metric row, two half-width charts, and a detail table.
 
-```text
-┌──────────┬──────────┬──────────┬──────────┐
-│  Metric  │  Metric  │  Metric  │  Metric  │  4 × 12 cols, ~5 rows
-├──────────┴──────────┼──────────┴──────────┤
-│  Chart              │  Chart              │  2 × 24 cols, ~10 rows
-├─────────────────────┴─────────────────────┤
-│  Table or distribution chart              │  48 cols, 12–16 rows
-└───────────────────────────────────────────┘
-```
+![A wireframe on the 48-column grid with a row of four metrics, two charts side by side, and a full-width table. Each metric is 12 columns wide and 5 rows tall, each chart is 24 columns by 10 rows, and the table is 48 columns by 12 to 16 rows.](/explore-analyze/images/kibana-dashboard-design-layout-starting-point.svg "")
 
 ::::{dropdown} Screenshot
 ![A polished dashboard with metrics at the top, time series charts in the middle, and a bar chart and table at the bottom](/explore-analyze/images/kibana-learning-tutorial-dashboard-polished.png "")
@@ -85,17 +83,7 @@ The following layouts apply these practices. Start from one and adjust it for yo
 
 **Dense layout**: Six compact metrics, two rows of three charts at third width, and a table.
 
-```text
-┌────────┬────────┬────────┬────────┬────────┬────────┐
-│ Metric │ Metric │ Metric │ Metric │ Metric │ Metric │  6 × 8 cols, ~5 rows
-├────────┴────────┼────────┴────────┼────────┴────────┤
-│  Chart          │  Chart          │  Chart          │  3 × 16 cols, ~10 rows
-├─────────────────┼─────────────────┼─────────────────┤
-│  Chart          │  Chart          │  Chart          │  3 × 16 cols, ~10 rows
-├─────────────────┴─────────────────┴─────────────────┤
-│  Table                                              │  48 cols, 12–16 rows
-└─────────────────────────────────────────────────────┘
-```
+![A wireframe on the 48-column grid with a row of six metrics, two rows of three charts, and a full-width table. Each metric is 8 columns wide and 5 rows tall, each chart is 16 columns by 10 rows, and the table is 48 columns by 12 to 16 rows.](/explore-analyze/images/kibana-dashboard-design-layout-dense.svg "")
 
 ::::{dropdown} Screenshot
 ![A Kibana dashboard showing KPI metrics at the top, followed by charts and a data table](/explore-analyze/images/kibana-dashboard-overview.png "")
@@ -126,6 +114,8 @@ A few choices make a chart easier to read:
 - **Replace a chart that has a single bar.** A bar chart with one bar says little. Show that value as a metric.
 - **Give time series room to run wide.** Wide shapes show trends and small variations best. Avoid charts that are very narrow or very short.
 
+![Two charts of the same six series. In the area chart, overlapping fills hide each other. In the line chart, every series stays visible.](/explore-analyze/images/kibana-dashboard-design-chart-choice.svg "")
+
 ## Use color with purpose [dashboard-design-color]
 
 Color helps readers when it carries meaning and distracts them when it doesn't:
@@ -135,6 +125,8 @@ Color helps readers when it carries meaning and distracts them when it doesn't:
 - **Keep one color per category.** When a service or a status code appears in several panels, give it the same color in each.
 - **Color the value, not the whole panel.** In a metric, color the number rather than the panel background, and only when the value means something, such as an error rate against a threshold.
 - **Limit custom colors.** If you need brand colors, use only a few, and keep enough contrast between them and the background for everyone to read.
+
+![Two bar charts. In the first, every bar has a different color. In the second, all bars are neutral except one blue accent bar. A strip shows the ten colors of the default Elastic palette.](/explore-analyze/images/kibana-dashboard-design-color.svg "")
 
 ## Keep titles, labels, and numbers short [dashboard-design-text]
 
@@ -147,9 +139,13 @@ Text that repeats what the chart already shows takes space from the data:
 - **Show legends where they help.** Place the legend at the bottom of the chart. Show it when a chart has several series, and hide it when the chart has one series or when matching colors already identify the series.
 - **Keep margins between panels.** Turn on **Use margins between panels** in the [dashboard settings](create-dashboard.md#create-dashboard-steps) so panels stay visually separate.
 
+![Two line charts of the same data. The first has a generic title, two axis titles, and a legend for one series. The second has the title Inbound traffic (KB/s) and no axis titles or legend.](/explore-analyze/images/kibana-dashboard-design-text.svg "")
+
 ## Add controls for the fields people filter by [dashboard-design-controls]
 
 Filter controls let readers narrow the whole dashboard without editing a query. Three to five controls on the fields people ask about, such as service, host, or status code, usually cover the common questions.
+
+![A dashboard with three controls at the top, Service, Host, and Status code, followed by four metrics and a time series chart.](/explore-analyze/images/kibana-dashboard-design-controls.svg "")
 
 Select fields with a limited set of values. A control on a field with many unique values, such as an ID, produces a long list that is hard to use. Skip controls on a dashboard that already covers a single entity, such as one host.
 
