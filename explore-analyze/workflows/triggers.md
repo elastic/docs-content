@@ -29,6 +29,7 @@ The following types of triggers are available:
 * [Scheduled triggers](#scheduled-triggers)
 * [Alert triggers](#alert-triggers)
 * [Event-driven triggers](#event-driven-triggers)
+* {applies_to}`stack: preview 9.7+` [Form triggers](#form-triggers)
 
 ### Manual triggers
 
@@ -125,9 +126,32 @@ Use the trigger that matches the activity you want to automate:
 * {applies_to}`observability: preview` {applies_to}`stack: preview 9.6+` **Track rule changes in {{alerting-v2-system-short}}**: Use a [rule lifecycle trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#alerting-rule-lifecycle-triggers-event-driven) to audit rule management actions, sync your rule inventory with an external system, or notify a channel when someone changes a rule.
 * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` **React to {{agent-builder}} conversation changes**: Use an [{{agent-builder}} trigger](/explore-analyze/workflows/triggers/event-driven-triggers.md#agent-builder-triggers) to act when a conversation changes, such as sharing a dashboard with your team when an agent attaches it to a conversation.
 
+### Form triggers
+
+```{applies_to}
+stack: preview 9.7+
+serverless: unavailable
+```
+
+Form triggers run workflows when someone submits a hosted web form. {{kib}} builds the form from the trigger's fields and serves it at a secret link. Visitors don't need a {{kib}} login, and each submission runs the workflow as its service account. For example:
+
+```yaml
+triggers:
+  - type: form
+    title: Report a suspicious email
+    inputs:
+      properties:
+        subject:
+          type: string
+      required:
+        - subject
+```
+
+Refer to [](/explore-analyze/workflows/triggers/form-triggers.md) for more information.
+
 ## Trigger context
 
-Each trigger type provides different data to the workflow context through the `event` field:
+Each trigger type provides different data to the workflow context. Most triggers use the `event` field:
 
 * **Manual**: User information and any parameters passed.
 * **Scheduled**: Execution time and schedule information.
@@ -142,6 +166,7 @@ Each trigger type provides different data to the workflow context through the `e
   * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` {{agent-builder}} triggers provide `event.conversationId` and event-specific fields. Attachment triggers also provide `event.attachmentId`, `event.attachmentType`, and `event.source`.
 
   Refer to [Event-driven triggers](/explore-analyze/workflows/triggers/event-driven-triggers.md) for the full payload shapes.
+* {applies_to}`stack: preview 9.7+` **Form**: The submitted values, in `form.inputs`. Refer to [Read the submitted values](/explore-analyze/workflows/triggers/form-triggers.md#workflows-form-triggers-read-values).
 
 Access trigger data in your workflow using template variables:
 
