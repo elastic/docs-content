@@ -44,7 +44,7 @@ In the Claude Console, open the [OpenTelemetry settings](https://platform.claude
 ::::{step} Select Elastic
 For **Provider**, select **Elastic**. Optionally, enter a **Name** for the destination, such as `Elastic production`.
 
-Enter your {{motlp}} endpoint, then set the header `Authorization` to ApiKey and add the encoded key.
+Enter your {{motlp}} endpoint and add the encoded API key.
 ::::
 
 ::::{step} Choose a content mode
@@ -63,7 +63,7 @@ For **Workspaces**, choose which Claude workspaces send spans to Elastic: **All*
 ::::
 
 ::::{step} Save and test the destination
-Select **Add destination**. Then open the destination's **More actions** menu and select **Test**. The Claude Console reports whether the test span was delivered.
+Select **Add destination**. Then select **Send test**. The Claude Console reports whether the test span was delivered.
 ::::
 
 :::::
@@ -86,14 +86,23 @@ Select **Add destination**. Then open the destination's **More actions** menu an
     | WHERE service.name == "claude-platform" AND span.name == "anthropic.test"
     ```
 
-The main spans that the Claude Platform sends are:
+The API spans that the Claude Platform sends include the following. In span names, `<method>` and `<tool>` stand for the method and tool names.
 
 | Span | What it represents |
 |---|---|
 | `anthropic.messages.create` | A Messages API request. With **Full content**, it holds the system prompt, input messages, and response. |
+| `anthropic.chat.completions.create` | A request to the OpenAI-compatible chat completions endpoint. |
+| `anthropic.messages.count_tokens` | A token-counting request. |
+| `anthropic.messages.batches.<method>` | A Message Batches API request. |
+| `anthropic.sessions.<method>` | A Sessions API request, such as `anthropic.sessions.create`, `anthropic.sessions.events.send`, or `anthropic.sessions.update`. |
 | `anthropic.model_request` | One model request within a Messages API request or a Managed Agents turn, with the model and token usage. |
 | `anthropic.session.turn` | One Managed Agents turn. With **Full content**, it holds the turn's input and output. |
-| `anthropic.tool_use`, `anthropic.mcp_tool_use` | A tool that the API runs, such as a server tool or an MCP connector tool. |
+| `anthropic.tool_use <tool>`, `anthropic.mcp_tool_use <tool>` | A tool that the API runs, such as a server tool or an MCP connector tool. |
+| MCP method names, such as `initialize`, `tools/list`, and `tools/call <tool>` | A request or notification to an MCP server. |
+| `anthropic.compaction` | Context compaction during a request or turn. |
+| `anthropic.session.outcome_evaluation` | One outcome evaluation iteration in a Managed Agents session. |
+
+SDK-only spans, such as `anthropic.messages.tool_runner` and `anthropic.custom_tool_use <tool>`, require you to [send SDK spans from your application](#send-sdk-spans).
 
 To group the spans of one Managed Agents session across traces, filter on `anthropic.session.id`. For every span and attribute, refer to the [OpenTelemetry span reference](https://platform.claude.com/docs/en/api/opentelemetry/spans) in the Anthropic documentation.
 
@@ -152,17 +161,23 @@ Some Claude Platform spans report the same token usage, so summing usage across 
 
 Input token counts already include tokens read from and written to the prompt cache, so don't add the cache attributes to them. Anthropic can deliver the same span more than once, so count each span once by its trace ID and span ID. For details, refer to [Counting tokens](https://platform.claude.com/docs/en/manage-claude/opentelemetry#count-tokens) in the Anthropic documentation.
 
-For example, the following {{esql}} query sums token usage by model:
+For example, the following {{esql}} query converts token counts to `long` to handle differences in field mappings across indices. It then counts each span once before summing token usage by model. Repeated deliveries of a span are expected to contain the same token counts. `MAX` retains one token count for each group of matching trace ID, span ID, and model values instead of adding the counts from repeated deliveries.
 
 ```esql
 FROM traces-*
 | WHERE service.name == "claude-platform"
     AND name IN ("anthropic.model_request", "anthropic.compaction", "anthropic.session.outcome_evaluation")
 | STATS
-    input_tokens = SUM(attributes.gen_ai.usage.input_tokens),
-    output_tokens = SUM(attributes.gen_ai.usage.output_tokens)
+    span_input_tokens = MAX(TO_LONG(attributes.gen_ai.usage.input_tokens)),
+    span_output_tokens = MAX(TO_LONG(attributes.gen_ai.usage.output_tokens))
+  BY trace_id, span_id, attributes.gen_ai.request.model
+| STATS
+    input_tokens = SUM(span_input_tokens),
+    output_tokens = SUM(span_output_tokens)
   BY attributes.gen_ai.request.model
 ```
+
+If a token count can't be converted to `long`, the conversion returns `null` and produces a warning. Check for conversion warnings because those values aren't included in the totals.
 
 ## Related pages
 
