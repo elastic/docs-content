@@ -141,7 +141,15 @@ GET /my-index-000001/_analyze
 
 The `english` analyzer removes the stop word `with` and stems `getting` to `get` and `started` to `start`. Removing `with` leaves a gap, so `elasticsearch` keeps position `3`.
 
-Then run the same text through the analyzer your query uses. By default, a `match` query uses the analyzer defined on the field, so the tokens only differ if the field has a different `search_analyzer` or the query overrides the analyzer. For example, if your `title` field uses the `english` analyzer but the query sets `"analyzer": "standard"`, the tokens differ:
+Then run the same text through the analyzer your query uses. A `match` query uses the field's search analyzer unless the query sets `analyzer`:
+
+- The search analyzer is the field's [`search_analyzer`](elasticsearch://reference/elasticsearch/mapping-reference/search-analyzer.md) when the field sets it.
+- When the field sets no `analyzer` and the index defines [`default_search`](../../manage-data/data-store/text-analysis/specify-an-analyzer.md#specify-search-default-analyzer), the search analyzer is `default_search`. That can differ from the index analyzer without a field-level `search_analyzer`. The index analyzer is the index `default` analyzer, or the `standard` analyzer when the index doesn't define `default`.
+- Otherwise, the search analyzer is the same analyzer used at index time.
+
+A phrase query uses [`search_quote_analyzer`](elasticsearch://reference/elasticsearch/mapping-reference/analyzer.md#search-quote-analyzer) unless the query sets `analyzer`. This includes `match_phrase`, `match_phrase_prefix`, and quoted text in a `query_string` query. The phrase uses the field's `search_quote_analyzer` when the field sets it. When the field sets neither `analyzer` nor `search_analyzer` and the index defines `default_search_quoted`, the phrase uses `default_search_quoted`. Otherwise, the phrase uses the search analyzer.
+
+For example, if your `title` field uses the `english` analyzer but the query sets `"analyzer": "standard"`, the tokens differ:
 
 ```console
 GET /my-index-000001/_analyze
