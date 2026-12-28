@@ -38,7 +38,7 @@ The detection APIs are part of the {{kib}} API. For a full operation list, refer
 | Applies bulk edit, duplicate, or delete actions to multiple rules. | [`detection_engine/rules/_bulk_action`]({{kib-apis}}operation/operation-performrulesbulkaction) | [`detection_engine/rules/_bulk_action`]({{kib-serverless-apis}}operation/operation-performrulesbulkaction) |
 | Imports detection rules from an NDJSON file. | [`detection_engine/rules/_import`]({{kib-apis}}operation/operation-importrules) | [`detection_engine/rules/_import`]({{kib-serverless-apis}}operation/operation-importrules) |
 | Exports detection rules to NDJSON. | [`detection_engine/rules/_export`]({{kib-apis}}operation/operation-exportrules) | [`detection_engine/rules/_export`]({{kib-serverless-apis}}operation/operation-exportrules) |
-| Installs and updates Elastic prebuilt detection rules and Timelines. | [`detection_engine/rules/prepackaged`]({{kib-apis}}operation/operation-installprebuiltrulesandtimelines) | `detection_engine/rules/prepackaged` |
+| Installs and updates Elastic prebuilt detection rules and Timelines. | [`detection_engine/rules/prepackaged`]({{kib-apis}}operation/operation-installprebuiltrulesandtimelines) | Not available |
 :::
 
 ### Detection alerts APIs
