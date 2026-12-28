@@ -58,17 +58,20 @@ refer to [the applies_to syntax guide](https://elastic.github.io/docs-builder/sy
 
 ## Dimensions
 
-The `applies_to` keys fall into three dimensions based on the products and user contexts being documented on the page:
+The `applies_to` keys fall into four dimensions based on the products and user contexts being documented on the page:
 
 | Dimension | Description | Values |
 | --- | --- | --- |
+| Cloud | Represents {{ecloud}}, the Elastic-managed layer that includes the console, organizations, user management and authentication, and billing. It hosts {{ech}} deployments and {{serverless-short}} projects, and runs the Cloud Connect services that clusters on other infrastructure connect to. Use when your content is primarily about this layer. | `cloud` |
 | Stack/Serverless | Represents the version or "flavor" of the core Elastic platform. Use when your content is primarily about features, functionality, or workflows that vary based on which version of the Elastic platform users are running.<br><br>Also use for deployment, configuration, or management tasks that are available or consistent across deployment types (these are often built into Elasticsearch - see tips). | `stack`, `serverless` |
 | Deployment | Represents how the Elastic platform is deployed and orchestrated. Use when your content is primarily about deployment, configuration, or management tasks that differ based on how users have deployed Elasticsearch and Kibana, or a deployment-specific tutorial for a stack task. | `deployment` (with subkeys: `ece`, `eck`, `ech`, `self`), `serverless` |
 | Product | Represents software outside the core Elastic platform that has its own versioning scheme. Use when your content is primarily about features or functionality specific to these standalone products. | `product` (with subkeys, including those for APM agents, EDOT SDKs, and client libraries) |
 
 For background on the deployment types and stack flavors these dimensions map to, and additional guidance on writing content that varies by deployment type, refer to [](/contribute-docs/how-to/deployment-types/index.md).
 
-Most pages focus on one primary context, so you should only use keys from one dimension at the page level. For example, a page about a Kibana feature would use the Stack/Serverless dimension, while a page about configuring cluster settings would use the Deployment dimension.
+Most pages focus on one primary context, so you should tag the primary dimension at the page level. For example, a page about a Kibana feature would use the Stack/Serverless dimension, while a page about configuring cluster settings would use the Deployment dimension, and a page about organization settings would use the Cloud dimension.
+
+Overview pages that disambiguate which features are available in which contexts can tag keys from more than one dimension at the page level. Refer to [Overview pages and dimensions](#overview-pages-and-dimensions).
 
 ### Dimension usage tips
 
@@ -76,6 +79,10 @@ Most pages focus on one primary context, so you should only use keys from one di
 :::
 * If your content has nuances specific to another dimension, determine the "primary" dimension for the page level `applies_to` frontmatter, and then add the secondary dimension information as requirements, or as tagged sections later on the page. 
 * To determine the primary dimension of a page, consider what the main focus of the page is, what most of the content relates to, and what context users will primarily identify with when they arrive at the page. For example, if a page is primarily about a Kibana feature but mentions deployment-specific configuration, use the Stack/Serverless dimension as primary. Refer to [Cumulative docs example scenarios](/contribute-docs/how-to/cumulative-docs/example-scenarios.md#primary-dimension) for an example.
+
+### Overview pages and dimensions
+
+Only overview pages that disambiguate which features are available in which contexts can tag more than one dimension at the page level. These pages route readers to the version of a feature for their context, such as [API keys](https://www.elastic.co/docs/deploy-manage/api-keys) and [Users and roles](https://www.elastic.co/docs/deploy-manage/users-roles). Tag the keys for each context that the page points to.
 
 ## General guidelines
 
@@ -160,9 +167,10 @@ Key ordering only occurs if all keys are declared in the same directive. Keys de
 
 Keys are ordered as follows:
 
-1. **Stack/Serverless**: Stack, Serverless
-2. **Deployment types**: ECH (Elastic Cloud Hosted), ECK (Elastic Cloud on Kubernetes), ECE (Elastic Cloud Enterprise), Self-Managed
-3. **ProductApplicability**: ECCTL, Curator, {{edot}} items (alphabetically), APM Agent items (alphabetically)
+1. **Cloud**: Elastic Cloud
+2. **Stack/Serverless**: Stack, Serverless
+3. **Deployment types**: ECH (Elastic Cloud Hosted), ECK (Elastic Cloud on Kubernetes), ECE (Elastic Cloud Enterprise), Self-Managed
+4. **ProductApplicability**: ECCTL, Curator, {{edot}} items (alphabetically), APM Agent items (alphabetically)
 
 For example this syntax:
 
@@ -204,8 +212,8 @@ refer to [](reference.md#key).
 * **Always include page-level product and deployment model applicability information**.
   This is _mandatory_ for all pages.
 * **Use only one dimension at the page level.**
-  Choose either the Stack/Serverless dimension, the Deployment dimension, or the Product dimension.
-  See [Dimensions](#dimensions) for more information.
+  Choose the Cloud dimension, the Stack/Serverless dimension, the Deployment dimension, or the Product dimension.
+  Overview pages that disambiguate which features are available in which contexts are the only exception. See [Overview pages and dimensions](#overview-pages-and-dimensions) for more information.
 * **Determine if section or inline applicability information is necessary.**
   This _depends on the situation_.
   * For example, if a portion of a page is applicable to a different context than what was specified at the page level,
