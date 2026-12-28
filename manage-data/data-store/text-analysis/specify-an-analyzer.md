@@ -92,14 +92,18 @@ If you choose to specify a separate search analyzer, we recommend you thoroughly
 ::::
 
 
-At search time, {{es}} determines which analyzer to use by checking the following parameters in order:
+At search time, {{es}} determines which search analyzer to use by checking the following parameters in order:
 
 1. The [`analyzer`](elasticsearch://reference/elasticsearch/mapping-reference/analyzer.md) parameter in the search query. See [Specify the search analyzer for a query](#specify-search-query-analyzer).
 2. The [`search_analyzer`](elasticsearch://reference/elasticsearch/mapping-reference/search-analyzer.md) mapping parameter for the field. See [Specify the search analyzer for a field](#specify-search-field-analyzer).
-3. The `analysis.analyzer.default_search` index setting. See [Specify the default search analyzer for an index](#specify-search-default-analyzer).
-4. The [`analyzer`](elasticsearch://reference/elasticsearch/mapping-reference/analyzer.md) mapping parameter for the field. See [Specify the analyzer for a field](#specify-index-field-analyzer).
+3. The `analysis.analyzer.default_search` index setting, when the field doesn't set `analyzer`. See [Specify the default search analyzer for an index](#specify-search-default-analyzer).
+4. The index analyzer for the field. See [How {{es}} determines the index analyzer](#specify-index-time-analyzer).
+
+`default_search` applies only when the field doesn't set `analyzer`. When the field sets `analyzer` and doesn't set `search_analyzer`, the query uses that field analyzer.
 
 If none of these parameters are specified, the [`standard` analyzer](elasticsearch://reference/text-analysis/analysis-standard-analyzer.md) is used.
+
+A phrase query uses [`search_quote_analyzer`](elasticsearch://reference/elasticsearch/mapping-reference/analyzer.md#search-quote-analyzer) instead of the search analyzer, unless the query sets `analyzer`. This includes `match_phrase`, `match_phrase_prefix`, and quoted text in a `query_string` query. When the field sets `search_quote_analyzer`, the phrase uses it. When the field sets neither `analyzer` nor `search_analyzer` and the index defines `default_search_quoted`, the phrase uses `default_search_quoted`. Otherwise, the phrase uses the search analyzer selected in the list above.
 
 
 ## Specify the search analyzer for a query [specify-search-query-analyzer]
