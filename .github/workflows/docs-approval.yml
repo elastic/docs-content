@@ -1,0 +1,41 @@
+name: Docs approval
+
+# Posts the informational docs-approval status on the PR head commit.
+# Runs from the default branch only: pull_request_target, workflow_run (after a
+# review event) and workflow_dispatch. It never checks out PR code.
+# Do not add a paths filter or a job-level if. A skipped or filtered status job
+# leaves the required check pending or counts as a success.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  workflow_run:
+    workflows: [Docs approval review]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: 'Pull request number to replay'
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  # The newest run for a PR wins. A dispatch replay has its own group per PR.
+  group: docs-approval-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', inputs.pr-number) || format('{0}-{1}', github.event.pull_request.head.repo.full_name || github.event.workflow_run.head_repository.full_name, github.event.pull_request.head.ref || github.event.workflow_run.head_branch) }}
+  cancel-in-progress: true
+
+jobs:
+  status:
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+      id-token: write
+    uses: elastic/docs-actions/.github/workflows/docs-approval.yml@v1
+    with:
+      pr-number: ${{ inputs.pr-number }}
+      # Unset means dry-run.
+      mode: ${{ vars.DOCS_APPROVAL_MODE }}
+      token-policy: token-policy-d9a4652a76c6
