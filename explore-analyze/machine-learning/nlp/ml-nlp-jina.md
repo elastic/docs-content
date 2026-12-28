@@ -1,6 +1,6 @@
 ---
 navigation_title: Jina
-description: Use Elastic Jina embedding, reranker, reader, and OCR models on Elastic Hosted and Serverless, the Jina platform, cloud marketplaces, or on-prem.
+description: Use Elastic Jina embedding, reranker, reader, OCR, and decision models on Elastic Hosted and Serverless, the Jina platform, cloud marketplaces, or on-prem.
 applies_to:
   stack: ga
   serverless: ga
@@ -10,7 +10,7 @@ products:
 
 # Jina models [ml-nlp-jina]
 
-Jina models are designed and trained for search and retrieval workflows. You can use them to create embeddings for text and multimodal semantic similarity search, rerank candidate results to improve the precision of hybrid search and retrieval-augmented generation (RAG) systems, and extract structured content from HTML and complex documents before indexing.
+Jina models are designed and trained for search, retrieval, and classification workflows. You can use them to create embeddings for text and multimodal semantic similarity search, rerank candidate results to improve the precision of hybrid search and retrieval-augmented generation (RAG) systems, extract structured content from HTML and complex documents before indexing, and return structured decisions with probabilities for text inputs.
 
 ## Model overview [jina-model-overview]
 
@@ -161,6 +161,14 @@ Reranker models reorder candidate documents by predicted relevance to improve to
 :::
 
 ::::
+
+### Decision models [jina-decision-models]
+
+Decision models answer structured yes/no, multiple-choice, and ordered-scale questions about text and return probabilities instead of free-form text.
+
+| Model | Description | Deployment | Access |
+| --- | --- | --- | --- |
+| [`jina-decision-v1`](https://jina.ai/models/jina-decision-v1/) | Multilingual decision model for classification, routing, and scoring. Accepts text input and returns structured answers with probabilities. Supports input lengths up to 32K tokens. | [Elastic Hosted](#jina-elastic-hosted), [Elastic Serverless](#jina-elastic-hosted), [Jina](#jina-hosted) | [EIS](#jina-eis-decision), [Jina API](#jina-external) |
 
 ## Deploy models [jina-deploy]
 
@@ -762,6 +770,8 @@ POST _inference/chat_completion/eis-jina-ocr-v1/_stream
 }
 ```
 
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` You can also send a non-streaming chat completion request by omitting the `/_stream` suffix. For details, refer to [Non-streaming](/explore-analyze/elastic-inference/inference-api.md#chat-completion-non-streaming).
+
 #### Reranker models [jina-eis-rerank]
 
 The following examples use the `rerank` task type. Create an {{infer}} endpoint and reference the `inference_id` in `rerank` {{infer}} tasks:
@@ -816,6 +826,14 @@ POST _inference/rerank/jina-reranker-v2-base-multilingual
 :::
 
 ::::
+
+#### Decision models [jina-eis-decision]
+```{applies_to}
+serverless: preview
+stack: preview 9.6+
+```
+
+The `decision` task type answers structured yes/no (`predicate`), multiple-choice (`choice`), and ordered-scale (`score`) questions about text with probabilities. Refer to [](/explore-analyze/elastic-inference/eis.md#decision-on-eis).
 
 ### Jina API [jina-external]
 

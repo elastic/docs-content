@@ -35,6 +35,8 @@ For more information about installing these products, refer to [](/deploy-manage
 Refer to [](/deploy-manage/deploy.md).
 ::::
 
+If you use {{eck}} (ECK), you can [deploy APM Server on Kubernetes](/deploy-manage/deploy/cloud-on-k8s/apm-server.md).
+
 To download and install APM Server, use the commands below that work with your system. If you use `apt` or `yum`, you can [install APM Server from our repositories](#apm-setup-repositories) to update to the newest version more easily.
 
 $$$apm-deb$$$

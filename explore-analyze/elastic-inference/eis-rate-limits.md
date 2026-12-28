@@ -44,3 +44,13 @@ Reranking models are used at search time only.
 | Jina Reranker v2 {applies_to}`stack: ga 9.3+`     | 600             | 6,000,000     |
 | Jina Reranker v3 {applies_to}`stack: ga 9.3+`     | 600             | 6,000,000     |
 | Jina Reranker v3.5 {applies_to}`stack: ga 9.5+`   | 600             | 6,000,000     |
+
+## Decision models [eis-rate-limits-decision]
+
+Decision models are used at search time only. A single limit applies, whether the request comes from ingest or search.
+
+| Model                                             | Requests/minute | Tokens/minute |
+|---------------------------------------------------|-----------------|---------------|
+| Jina Decision v1 {applies_to}`stack: ga 9.6+`     | 600             | 6,000,000     |
+
+For Jina Decision v1, the token count includes input tokens only.

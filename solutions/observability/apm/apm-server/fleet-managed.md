@@ -16,7 +16,7 @@ Fleet is a web-based UI in {{kib}} that is used to centrally manage {{agent}}s. 
 :alt: APM Server fleet overview
 :::
 
-This guide will explain how to set up and configure a Fleet-managed APM Server.
+This guide shows you how to set up and configure a Fleet-managed APM Server on a host. If you use {{eck}} (ECK), refer to the [example of deploying the APM integration on Kubernetes](/deploy-manage/deploy/cloud-on-k8s/configuration-examples-fleet.md#k8s_apm_integration).
 
 ## Prerequisites [_prerequisites_6]
 

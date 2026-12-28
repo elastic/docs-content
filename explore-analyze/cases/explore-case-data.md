@@ -21,22 +21,35 @@ Case analytics data behaves like any other {{es}} data in [Discover](../discover
 
 :::::{applies-switch}
 
-::::{applies-item} { "stack": "ga 9.5", "serverless": "ga" }
-The first time a case is created or used in a space, {{kib}} creates a managed **Case Analytics** {{data-source}} that covers all three analytics indices and is ready to use in Discover and Lens.
+::::{applies-item} { serverless: ga, stack: ga 9.5+ }
+By default, the **Read** or **All** privilege for **Cases** gives you [access to case analytics](control-case-access.md#give-analytics-access) for the spaces and solutions your role covers.
 
-1. Go to [Discover](../discover.md) or [Lens](../visualize/lens.md).
-2. Select the **Case Analytics** {{data-source}}.
-3. Search, filter, and visualize case fields. To find typed case fields in the field list, filter by `_as_` (for example, `case.effort_as_integer`).
+The first time anyone creates or uses a case in a space, {{kib}} creates a managed **Case Analytics** {{data-source}} for all three analytics indices.
+
+1. Open [Discover](../discover.md) or [Lens](../visualize/lens.md).
+
+   - In Discover's **{{esql}} mode**, run `FROM .cases` for case details. To see actions taken on cases, query `.cases-activity`. For attached items, query `.cases-attachments`.
+   - In Discover's **[classic mode](../discover/switch-esql-mode.md#revert-to-classic-mode)** or **Lens**, select the **Case Analytics** {{data-source}}.
+
+2. Search, filter, or visualize case fields. For example, if your case template has an integer field named `effort`, you can explore its values.
+
+   - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+, preview =9.5` In Discover's {{esql}} mode, [extract the value with `FIELD_EXTRACT`](analyze-case-fields.md#analyze-case-fields-field-extract).
+   - If you're using the **Case Analytics** {{data-source}}, filter the field list by `_as_` to find typed fields such as `case.effort_as_integer`.
 
 You can save visualizations to dashboards and use the same indices as the basis for [alerting rules](../alerting.md), like any other {{es}} data.
 ::::
 
 ::::{applies-item} stack: preview 9.2-9.4
-Create a [{{data-source}}](../find-and-organize/data-views/create-data-view.md) that points to one or more case analytics indices or their aliases. To point to all case analytics indices in your space, use the `.internal.cases*` index pattern.
+1. Make sure your administrator has [turned on case analytics](case-analytics.md) and [granted you `read` and `view_index_metadata`](control-case-access.md#give-analytics-access) on the analytics indices.
+2. Find the [index name for your solution and space](case-analytics-indices.md#case-analytics-indices-list). For example, `.internal.cases.observability-default` holds Observability cases in the default space.
+3. Open [Discover](../discover.md) or [Lens](../visualize/lens.md).
 
-:::{note}
-Case data is stored in hidden indices. To display hidden indices, select **Show advanced settings**, then turn on **Allow hidden and system indices**.
-:::
+   - In Discover's **{{esql}} mode**, replace the index name in `FROM .internal.cases.observability-default` with yours and run the query. Refer to [Query case data with {{esql}}](query-case-data-esql.md) for more examples.
+   - In Discover's **[classic mode](../discover/switch-esql-mode.md#revert-to-classic-mode)** or **Lens**, [create a {{data-source}}](../find-and-organize/data-views/create-data-view.md).
+
+     1. To include the hidden case indices, select **Show advanced settings** and turn on **Allow hidden and system indices**.
+     2. In **Index pattern**, enter one or more index names or aliases separated by commas. To include all case analytics indices you can access across solutions and spaces, enter `.internal.cases*`.
+     3. Save and select the {{data-source}}.
 ::::
 
 :::::

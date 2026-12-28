@@ -296,11 +296,13 @@ toc:
       - file: ai-features/agent-skills.md
       - file: ai-features/agent-plugins.md
         children:
+          - file: ai-features/agent-plugins/chatgpt-plugin.md
           - file: ai-features/agent-plugins/claude-plugin.md
           - file: ai-features/agent-plugins/cursor-plugin.md
       - file: ai-features/elastic-mcp-service.md
         children:
           - file: ai-features/connect-elastic-mcp-service.md
+          - file: ai-features/elastic-mcp-claude-connector.md
       - file: ai-features/claude-connector.md
       - file: ai-features/llm-guides/llm-connectors.md
         children:

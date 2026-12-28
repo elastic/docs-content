@@ -13,6 +13,7 @@ products:
   - id: cloud-serverless
 sub:
   plugin-host: "Claude"
+  skill-invocation-prefix: "/"
   skill-command-example: "/elastic:elasticsearch-esql"
 ---
 
