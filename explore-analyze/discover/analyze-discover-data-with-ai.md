@@ -18,7 +18,7 @@ If you want to know what is behind your {{esql}} results without writing the agg
 ## Before you begin
 
 - To have the agent [analyze your results](#start-an-analysis), make sure **Discover** is in {{esql}} mode. Classic mode doesn't support this analysis. To switch, refer to [Switch to Discover's {{esql}} mode](switch-esql-mode.md#switch-discover-query-mode).
-- Make sure {{agent-builder}} is available for your deployment or project. On {{stack}}, it requires an Enterprise [subscription](https://www.elastic.co/pricing). On {{serverless-short}}, it requires the appropriate [project feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md#project-features-add-ons). Your role also needs [access to {{agent-builder}}](../ai-features/agent-builder/permissions.md). The agent needs an AI model to answer with. {{ech}} and {{serverless-short}} include preconfigured models. On other deployments, configure a model first. Refer to [Get started with {{agent-builder}}](../ai-features/agent-builder/get-started.md).
+- Make sure {{agent-builder}} is available for your deployment or project, and that your role has [access to it](../ai-features/agent-builder/permissions.md). On {{stack}}, it requires an Enterprise [subscription](https://www.elastic.co/pricing). On {{serverless-short}}, it requires the appropriate [project feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md#project-features-add-ons). The agent needs an AI model to answer with. {{ech}} and {{serverless-short}} include preconfigured models. On other deployments, configure a model first. Refer to [Get started with {{agent-builder}}](../ai-features/agent-builder/get-started.md).
 - Run a query so results are loaded in the table.
 
 ## Start an analysis
@@ -56,7 +56,7 @@ If a spike or a drop in a chart raises a question, you can send that chart to th
 1. In **Discover**, add the chart to the chat:
 
    - **Chart shown with your results, in {{esql}} mode or classic mode**: Next to the chart, select {icon}`add_to_chat` **Add to chat**.
-   - **Other charts in {{esql}} mode**: Hover over a [metric](/solutions/observability/infra-and-hosts/discover-metrics.md), [change point](detect-change-points.md), or [trace overview](/solutions/observability/apm/discover-traces.md#traces-overview-charts) chart, then select **Add to chat** from the chart actions.
+   - **Other charts in {{esql}} mode**: Hover over a [metric](/solutions/observability/infra-and-hosts/discover-metrics.md), [change point](detect-change-points.md), or [trace overview](/solutions/observability/apm/discover-traces.md#traces-overview-charts) chart, then select **Add to chat** from the chart actions. On change point and trace overview charts, select it from the panel menu.
 
    The chart is attached to your next message. If the chat is closed, it opens. If you don't see **Add to chat**, check the [requirements for {{agent-builder}}](#before-you-begin).
 
