@@ -35,7 +35,7 @@ You can use federated identity authentication with these {{managed-integrations}
   - CSPM: [CSPM on Azure](/solutions/security/cloud/get-started-with-cspm-for-azure.md); [CSPM on AWS](/solutions/security/cloud/get-started-with-cspm-for-aws.md)
 
   {applies_to}`serverless: { security: preview }` {applies_to}`stack: preview 9.4+` CSPM and Cloud Asset Discovery also support federated identity on {{gcp}}.
-- {applies_to}`{serverless: preview}` **{{aws}} integrations** that offer the **Identity Federation** setup option: [AWS](integration-docs://reference/aws.md), [Amazon Bedrock](integration-docs://reference/aws_bedrock.md), [Amazon Bedrock AgentCore](integration-docs://reference/aws_bedrock_agentcore.md), [Amazon MQ](integration-docs://reference/aws_mq.md), [AWS Security Hub](integration-docs://reference/aws_securityhub.md), and [Custom AWS Logs](integration-docs://reference/aws_logs.md). To set one up, refer to [Set up federated identity for an AWS integration](#federated-identity-aws-setup).
+- {applies_to}`serverless: { security: preview }` **{{aws}} integrations** that offer the **Identity Federation** setup option: [AWS](integration-docs://reference/aws.md), [Amazon Bedrock](integration-docs://reference/aws_bedrock.md), [Amazon Bedrock AgentCore](integration-docs://reference/aws_bedrock_agentcore.md), [Amazon MQ](integration-docs://reference/aws_mq.md), [AWS Security Hub](integration-docs://reference/aws_securityhub.md), and [Custom AWS Logs](integration-docs://reference/aws_logs.md). To set one up, refer to [Set up federated identity for an AWS integration](#federated-identity-aws-setup).
 
   In the [AWS](integration-docs://reference/aws.md) integration, federated identity works with most, but not all, data streams. For example, it isn’t available for AWS CloudTrail, Amazon VPC Flow Logs, or AWS WAF. Check the integration’s documentation for the data streams you need.
 
@@ -47,7 +47,8 @@ In this version, to use cloud connector authentication for CSPM or Cloud Asset D
 ## Set up federated identity for an AWS integration [federated-identity-aws-setup]
 
 ```{applies_to}
-serverless: preview
+serverless:
+  security: preview
 ```
 
 Use these steps for the {{aws}} integrations listed in [Integrations that support federated identity authentication](#federated-identity-supported-integrations). For CSPM and Cloud Asset Discovery, follow the deployment instructions for those integrations instead.
@@ -61,7 +62,7 @@ When you create a federated identity, {{kib}} opens an AWS CloudFormation templa
 - An IAM role that only your deployment or project can assume.
 - IAM policies that grant the role the permissions required by the integrations you enabled.
 
-Because the role can only be assumed by the deployment or project it was created for, you can reuse a federated identity across integrations in the same deployment or project, but not across deployments or projects. When you add an integration that needs more permissions, you update the stack to add them. For details, refer to [Update a federated identity's stack](#federated-identity-aws-update).
+Because the role can only be assumed by the deployment or project it was created for, you can reuse a federated identity across integrations in the same deployment or project, but not across deployments or projects. When you add an integration that needs more permissions, you update the stack to add them. For details, refer to [Update a federated identity's CloudFormation stack](#federated-identity-aws-update).
 
 ### Before you begin [federated-identity-aws-prerequisites]
 
@@ -86,7 +87,7 @@ To set up federated identity authentication for an {{aws}} integration, you need
      6. Return to {{kib}}. When the stack is created, it reports back to {{kib}}, and the new identity is created and selected for you.
 
      If the stack can't report back to {{kib}}, expand **Create stack manually** and follow the steps there, then select **Create Identity**.
-   - To reuse an identity, select the **Existing Identity** tab, then select the identity from the **Federated Identity Name** list. If the identity doesn't have the permissions the integrations you're setting up need, update its stack as described in [Update a federated identity's stack](#federated-identity-aws-update).
+   - To reuse an identity, select the **Existing Identity** tab, then select the identity from the **Federated Identity Name** list. If the identity doesn't have the permissions the integrations you're setting up need, update its stack as described in [Update a federated identity's CloudFormation stack](#federated-identity-aws-update).
 
 4. Configure the rest of the integration, then save it.
 
@@ -113,15 +114,16 @@ To update the stack:
 ## Federated identity names
 
 ```{applies_to}
-stack: ga 9.5+, preview 9.3-9.4
-serverless: ga
+stack: preview 9.3+
+serverless:
+  security: preview
 ```
 
 Federated identity names help you keep track of each identity's purpose and reuse it appropriately. For example, you could name two AWS identities `aws-prod` and `aws-testing`.
 
 When you create a new federated identity you must name it:
 
-- {applies_to}`{ "serverless": "ga", "stack": "ga 9.5+, preview =9.4" }` Enter the name in the **Federated Identity Name** field. When you're deploying an integration, select the **Existing Identity** tab to reuse an existing identity by name.
+- {applies_to}`serverless: { security: preview }` {applies_to}`stack: preview 9.4+` Enter the name in the **Federated Identity Name** field. When you're deploying an integration, select the **Existing Identity** tab to reuse an existing identity by name.
 - {applies_to}`stack: preview =9.3` Enter the name in the **Cloud Connector Name** field. When you're deploying an integration, if you select **Existing Connection**, a dropdown menu with the names of existing cloud connectors appears.
 
 To rename a federated identity, go to the tab that lists existing identities and click the **Edit** icon {icon}`pencil` next to the identity's name, then enter a new name.
