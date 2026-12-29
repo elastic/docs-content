@@ -25,7 +25,7 @@ The privileges you need depend on what you do on this page:
 - **Add the session to a dashboard when you save it:** The privileges to access and create dashboards, in addition to the **All** privilege for **Discover**. Without them, the **Add to dashboard** option isn't available.
 - **Open a saved session:** Access to **Discover**.
 - **Rename or delete saved sessions:** Edit or delete access to saved objects, which the {{saved-objects-app}} feature grants. You reach this from the **Open Discover session** flyout, where you open sessions.
-- **Import a session, delete the open session, or restore an earlier version:** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` The **All** privilege for the **Discover** feature. Without it, **Import session** and **Delete session** aren't available, and **History** lets you view and compare versions but not restore one.
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` **Import a session, delete the open session, or restore an earlier version:** The **All** privilege for the **Discover** feature. Without it, **Import session** and **Delete session** aren't available, and **History** lets you view and compare versions but not restore one.
 
 For more information, refer to [Granting access to {{kib}}](elasticsearch://reference/elasticsearch/roles.md).
 
@@ -82,7 +82,7 @@ serverless: ga
 stack: ga 9.7+
 ```
 
-To import a Discover session, you can use a JSON file that holds the session definition. You can get that JSON file with [**Export JSON**](export-discover-session.md#export-discover-session-json), or from the `data` object in a response of the [Discover sessions API]({{kib-apis}}group/endpoint-discover-sessions). The new session has the tabs, time filter, and refresh interval that the file includes.
+To import a Discover session, you can use a JSON file that holds the session definition. To get the file, export the session with [**Export JSON**](export-discover-session.md#export-discover-session-json), or save only the `data` object of a [Discover sessions API]({{kib-apis}}group/endpoint-discover-sessions) response as a JSON file. The new session has the tabs, time filter, and refresh interval that the file includes.
 
 If you have an NDJSON file from a saved objects export, import it from the [{{saved-objects-app}}](../find-and-organize/saved-objects.md) page instead.
 
@@ -92,19 +92,19 @@ If you have an NDJSON file from a saved objects export, import it from the [{{sa
 4. Review the messages in the flyout. If {{kib}} shows an error or a warning, refer to [Fix import errors and warnings](#import-discover-session-messages).
 5. Select **Import**.
 
-**Result:** {{kib}} saves the file as a new session in your space, shows a confirmation message, and opens the session. You don't need to select **Save**. Importing never updates an existing session. Importing the same file again creates another session.
+**Result:** The session is imported and already saved in your space, so you don't need to select **Save**. {{kib}} shows a confirmation message and opens the session. Importing never updates an existing session. Importing the same file again creates another session.
 
 ### Fix import errors and warnings [import-discover-session-messages]
 
-{{kib}} checks the file as soon as you select it. An error keeps **Import** unavailable. A warning leaves **Import** available.
+{{kib}} checks the file as soon as you select it. If it finds an error, you can't import the file until you fix the file and select it again. If it finds only warnings, you can still import the file.
 
 | Message | What it means | What to do |
 |---|---|---|
 | The selected file is too large. The maximum size is 1 MB. | The file is larger than 1 MB. | Export the session again with [**Export only the current tab**](export-discover-session.md#export-discover-session-json) turned on, one tab at a time, and import each file. Each file creates its own session. If a single tab is still too large, shorten its query or remove unneeded filters and columns before you export. |
 | The selected file does not contain valid JSON. | The file has a syntax error, or it holds more than one JSON document, as an NDJSON file does. | Open the file in a text editor and look for a syntax error, such as a missing comma or a bracket that isn't closed. |
-| The file could not be imported. | {{kib}} can't validate the file, for example because it isn't a full Discover session definition. | Select **Show details** to see why {{kib}} rejected the file, such as a missing property or a property that it doesn't recognize. Then correct that property in the file, or export the session again. A valid file comes from **Export JSON**, or is the `data` object of a Discover sessions API response. The whole API response isn't valid. If **Show details** doesn't appear, check the file and try again later. If the error persists, contact your administrator. |
-| Unsupported properties were removed. | The file has content that {{kib}} can't import, such as a control that isn't valid. {{kib}} leaves it out of the imported session. | Select **Show details** to see what {{kib}} removed. To keep it, correct it in the file before you select **Import**. |
-| Review import warnings. | The session refers to related items, such as data views or tags. {{kib}} imports only the session. This warning also lists any removed properties. | Select **Show details** to see the type and ID of each item. Make sure that these items exist in the space or cluster where you import. |
+| The file could not be imported. | {{kib}} can't validate the file, for example because it isn't a full Discover session definition. | Select **Show details** to see why {{kib}} rejected the file, such as a missing property or a property that it doesn't recognize. Then correct that property in the file, or export the session again. A valid file comes from **Export JSON**, or holds only the `data` object of a Discover sessions API response. A file with the whole API response isn't valid. If **Show details** doesn't appear, check the file and try again later. If the error persists, contact your administrator. |
+| Unsupported properties were removed. | The file has content that {{kib}} can't import, such as a control that isn't valid. {{kib}} leaves it out of the imported session. | Select **Show details** to see what {{kib}} removed. To keep it, correct it in the file and select the file again before you select **Import**. |
+| Review import warnings. | The session refers to related items, such as data views or tags. {{kib}} imports only the session. This warning also lists any removed properties. | Select **Show details** to see the type and ID of each item. Make sure that these items exist in the space where you import. |
 
 If the import fails after you select **Import**, {{kib}} shows an error notification and doesn't create a session. Try again later. If the error persists, contact your administrator.
 
@@ -159,14 +159,14 @@ stack: ga 9.7+
 
 You can browse the earlier versions of a session, compare them, and restore one. Each time you save a session and its content changes, {{kib}} records a new version with a number (v1, v2, and so on), the name of the user who saved it, and the time. This includes saves through the [Discover sessions API]({{kib-apis}}group/endpoint-discover-sessions). Saving without changing anything doesn't create a version, and changes saved before version history was available aren't recorded. By default, versions are kept indefinitely.
 
-Before you restore, save any changes that you want to keep. Restoring replaces every tab of the open session, including changes that you haven't saved. Saving first records those changes as a version that you can restore later.
+Before you restore, save any changes that you want to keep. Restoring replaces every tab of the open session and discards changes that you haven't saved. Saving first records those changes as a version that you can restore later.
 
 To restore an earlier version:
 
 1. In **Discover**, open the session. In the application menu, select {icon}`ellipsis` **More** → **History**. **History** is unavailable until you save the session for the first time.
 2. In the **Version history** list, select a version to preview it. The preview shows the session definition as JSON, including every tab. The current version is marked with a **Current version** badge. To see exactly what changed, [compare it with another version](#compare-discover-session-versions).
 3. Select **Restore**, or from the **Version actions** menu {icon}`boxes_vertical` on the version, select **Restore this version**. The current version has no restore option.
-4. Confirm the restore. {{kib}} saves the restored version as a new version, which appears at the top of the list with a note such as **Restored from v3**. Restoring never rewinds the history. The earlier versions stay in the list.
+4. Confirm the restore. {{kib}} saves the restored version as a new version, which appears at the top of the list with a note such as **Restored from v3**. Restoring doesn't remove any version, including the ones saved after the version that you restore.
 
 **Result:** The open session shows the restored version in every tab.
 
