@@ -3,7 +3,7 @@ navigation_title: "APIs"
 description: Use the Context Engine APIs to manage, inspect, and query AI indices programmatically.
 type: reference
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch

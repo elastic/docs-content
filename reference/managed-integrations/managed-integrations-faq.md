@@ -122,9 +122,9 @@ serverless: ga
 
 Yes. {{managed-integrations}} support traffic filtering, and no additional configuration is necessary.
 
-### Are {{managed-integrations}} supported in environments with Private Link enabled?
+### Are {{managed-integrations}} supported in environments with Private Link enabled? [managed-integrations-faq-private-link]
 
-Yes. {{managed-integrations}} are supported with AWS PrivateLink, Azure Private Link, and GCP Private Service Connect across both {{serverless-full}} and {{ech}} deployments.
+{{managed-integrations}} support AWS PrivateLink, Azure Private Link, and GCP Private Service Connect in both {{serverless-full}} and {{ech}} deployments. Data sent to your project or deployment can travel over a private connection. However, {{managed-integrations}} can't pull data from cloud sources over a private connection. Because private connections can only be started from your network, only data sent to Elastic uses them. Requests to your cloud sources use their public endpoints. Requests to third-party services, such as GitHub, go over the public internet, while requests to a cloud provider's own services can stay on that provider's network.
 
 ## Limits and behavior [managed-integrations-faq-limits]
 

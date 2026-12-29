@@ -163,7 +163,7 @@ The response should include the indexed document:
 
 ## Supported models with EIS through Cloud Connect
 
-Using Elastic {{infer-cap}} Service through Cloud Connect, you have access to all available models listed under [Supported models](/explore-analyze/elastic-inference/eis-supported-models.md), including LLMs, embedding models, and rerankers.
+Using Elastic {{infer-cap}} Service through Cloud Connect, you have access to all available models listed under [Supported models](/explore-analyze/elastic-inference/eis-supported-models.md), including LLMs, embedding models, rerankers, and decision models.
 
 To use these models:
 

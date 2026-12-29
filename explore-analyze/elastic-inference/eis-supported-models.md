@@ -17,7 +17,7 @@ The following tables list the models supported by Elastic {{infer-cap}} Service 
 The corresponding {{kib}} connectors and {{infer}} endpoints for these models are created automatically. To customize the configuration, you can create [your own connectors](kibana://reference/connectors-kibana.md#creating-new-connector) or [{{infer}} endpoints](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-inference-put).
 
 ::::{note}
-The **{{infer-cap}} Regions** column shows the regions where {{infer}} requests are processed and where data is sent.
+The **{{infer-cap}} Regions** column shows the regions where {{infer}} requests are processed and where data is sent. To see the exact geographies and regions where a model is available for your deployment or project, open the **Elastic Inference Service** page in {{kib}} and check **Region options** (or **Regions** in earlier versions) in the model's details.
 ::::
 
 For region availability and request routing, refer to [Region and hosting](eis-region-and-hosting.md). For rate limits, refer to [Rate limits](eis-rate-limits.md).
@@ -41,6 +41,8 @@ For region availability and request routing, refer to [Region and hosting](eis-r
 :::
 
 ### Decision models
+
+Decision models answer structured yes/no, choice, and score questions about text and return probabilities. To get started with `jina-decision-v1` on EIS, refer to [](/explore-analyze/elastic-inference/eis.md#decision-on-eis).
 
 :::{csv-include} decision-models.csv
 :caption: Scroll horizontally to view more information.

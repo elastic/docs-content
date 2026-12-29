@@ -61,6 +61,8 @@ Because vectors and other fields share the same index, you can combine semantic 
 
 To use {{es}} as a vector database, you can use the [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field type. When you index content into a `semantic_text` field, {{es}} automatically generates vector embeddings using a configured {{ml}} model and stores them in the underlying vector field. These embeddings are indexed for efficient [k-nearest neighbor (kNN) search](elasticsearch://reference/query-languages/query-dsl/query-dsl-knn-query.md), enabling fast similarity-based retrieval at query time.
 
+{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` You can also generate embeddings while an {{esql}} query runs, without indexing them, using the [`DENSE_VECTOR` command](elasticsearch://reference/query-languages/esql/commands/dense-vector.md). This helps you test which text to embed, or which model to use, before you choose a mapping, because you only change the query. Every query pays the embedding cost, so embed data at index time for the searches you run regularly. Refer to [{{esql}} for search](/solutions/search/esql-for-search.md#dense_vector-command).
+
 For an overview of use cases and guidance on how to implement them, refer to [Vector search use cases](vector/vector-search-use-cases.md).
 
 The easiest way to run {{es}} as a vector database is on {{serverless-full}}, using an [{{es}} {{vectordb}} project](/solutions/vector-database.md). New users can [sign up for a free 14-day trial](https://cloud.elastic.co/serverless-registration?onboarding_token=vector). However, you can use {{es}} as a vector database on [any deployment type](/get-started/deployment-options.md) you prefer. 

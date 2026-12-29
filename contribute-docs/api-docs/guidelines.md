@@ -376,11 +376,11 @@ Here are some principles for effective examples:
 
 #### Generated examples
 
-Sometimes examples are automatically generated as part of the publishing process.
+When an operation has no `x-codeSamples`, docs-builder generates a minimal Console and `curl` sample from the method, path, and required parameters. When a response has no example, it builds a representative body from the schema. The API Explorer marks these samples as generated from the API spec.
 It's preferable to include curated examples in your OpenAPI document with a realistic combination of property values.
 You can provide more than one example object in the examples field, so consider adding examples that reflect the most common use cases.
 
-To override generated `curl` examples and optionally provide an equivalent Console or language-specific example, use the `x-codeSamples` extension described in [Custom code examples in Bump.sh](https://docs.bump.sh/help/specification-support/doc-code-samples).
+To override generated `curl` examples and optionally provide an equivalent Console or language-specific example, use the `x-codeSamples` extension described in [Multi-language code examples](https://elastic.github.io/docs-builder/data/openapi/api-explorer/#x-codesamples).
 
 :::{tip}
 When you use validation tools to check your API specification, examples are helpful for ensuring that you haven't missed things like nullable data types.
@@ -626,6 +626,8 @@ Default values only work on optional properties and appear in parameter document
 ## Lint your API docs
 
 Linting your API docs helps ensure consistency, correctness, and adherence to best practices. It catches common issues like missing descriptions, inconsistent naming, and formatting errors.
+
+The CI also runs the shared Elastic linter, `openapi/lint`, on your pull request. It checks that the document is valid OpenAPI and warns about missing summaries, descriptions, and tags.
 
 :::::{tab-set}
 :group: implementations

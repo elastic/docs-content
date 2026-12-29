@@ -23,6 +23,8 @@ Every anomaly has an anomaly score assigned to it. That score indicates how anom
 * multi-bucket impact,
 * anomaly characteristics impact.
 
+Each impact is a relative value with no fixed range. In the **Anomaly explanation** section of an anomaly, {{kib}} shows each impact as one to five filled boxes, and the tooltip describes it as low, medium, or high.
+
 ### Single bucket impact [single-bucket-impact]
 
 The probability of the actual value in the bucket is calculated first. This probability depends on how many similar values were seen in the past. It often relates to the difference between actual and typical values. The typical value is the median value of the probability distribution for the bucket. This probability leads to the single bucket impact. It usually dominates the initial anomaly score of a short spike or dip.
@@ -31,7 +33,7 @@ The probability of the actual value in the bucket is calculated first. This prob
 
 The probabilities of the values in the current bucket and the preceding 11 buckets contribute to the multi-bucket impact. The accumulated differences between the actual and typical values result in the multi-bucket impact on the initial anomaly score of the current bucket. High multi-bucket impact indicates unusual behavior in the interval preceding the current bucket, even if the value of this bucket may be within the 95% confidence interval.
 
-Different signs mark the anomalies with high multi-bucket impact to highlight the distinction. A cross sign "+" represents these anomalies in {{kib}}, instead of a circle.
+{{kib}} marks an anomaly with a cross (+) instead of a dot when its multi-bucket impact clearly outweighs its single bucket impact.
 
 ### Anomaly characteristics impact [anomaly-characteristics-impact]
 
@@ -63,4 +65,4 @@ Real-world anomalies often show the impacts of several factors. The **Anomaly ex
 :screenshot:
 :::
 
-You can also find this information in the `anomaly_score_explanation` field of the [get record API]({{es-apis}}operation/operation-ml-get-records).
+{applies_to}`stack: ga` {applies_to}`serverless: unavailable` You can also find this information in the `anomaly_score_explanation` field of the [get record API]({{es-apis}}operation/operation-ml-get-records).

@@ -42,14 +42,7 @@ In this example, the conditions state that you receive a critical alert for host
 
 {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Crossing the warning threshold triggers the **Warning** action group. Crossing the critical threshold triggers the **Alert** action group. The alert's severity matches whichever threshold triggered it (`warning` or `critical`), and you can use those values in [per-alert snooze](/explore-analyze/alerting/alerts/view-alerts.md) conditions to automatically unsnooze an alert when its severity changes.
 
-{applies_to}`stack: ga =9.0, removed 9.1+` {applies_to}`serverless: unavailable` When you select **Alert me if there’s no data**, the rule triggers if the metrics don’t report any data over the expected time period, or if the rule fails to query {{es}}. 
-
-
-:::{image} /solutions/images/observability-metrics-alert-nodata.png
-:alt: Metric threshold alert with alert if there is no data
-:screenshot:
-:width: 90%
-:::
+In the **Advanced options**, you can change the number of consecutive runs that must meet the rule conditions before an alert occurs. The default value is `1`.
 
 ## Filtering and grouping [filtering-and-grouping]
 
@@ -70,11 +63,15 @@ If you include the same field in both your **Filter** and your **Group by**, you
 
 ::::
 
+## Handle missing data
+
+Configure how the rule responds when it has no data to evaluate or when a previously detected group stops reporting.
+
 :::::{applies-switch}
 
-::::{applies-item} stack: ga 9.1+
+::::{applies-item} stack: ga 9.2+
 
-If there is no data, you have the following options to control the alert behavior:
+Under **If there is no data**, choose one of the following options.
 
 :::{image} /solutions/images/observability-metrics-alertfiltersandgroup-nodata-options.png
 :alt: Metric threshold alert with alert if there is no data
@@ -82,19 +79,39 @@ If there is no data, you have the following options to control the alert behavio
 :width: 90%
 :::
 
-- **Recover active alerts**: Recover active alerts when data is missing; no new alerts are created.
+- **Recover active alerts**: Recover active alerts when data is missing without creating new alerts.
+
+  If you upgrade from a version that used the no-data checkboxes, rules without grouping that had **Alert me if there's no data** unchecked continue to behave this way. Grouped rules show this option if **Alert me if a group stops reporting data** was unchecked, even when **Alert me if there's no data** was selected.
+
 - **Alert me about the missing data**
   - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
   - If **Group alerts by** is not used: Trigger a “no data” alert when no data is returned during rule execution, or when the rule fails to query {{es}}.
 - **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
+
 ::::
 
-::::{applies-item} stack: ga =9.0
+::::{applies-item} stack: ga 9.0-9.1
 
-When you select **Alert me if a group stops reporting data**, the rule is triggered if a group that previously reported metrics does not report them again over the expected time period.
+To get alerts about missing data, use the no-data alerting checkboxes in the rule settings.
+
+:::{warning}
+When missing-data alerts are turned off, Kibana can mark an active alert as recovered if data stops arriving. In a grouped rule, this also happens when a group stops reporting, unless **Alert me if a group stops reporting data** is selected.
+:::
+
+Which checkboxes are available depends on whether you use **Group alerts by**.
+
+For any rule, grouped or not, expand **Advanced options** and select **Alert me if there's no data**. This setting alerts you when the metrics stop reporting over the expected time period or when the rule fails to query {{es}}.
+
+:::{image} /solutions/images/observability-metrics-alert-nodata.png
+:alt: Metric threshold rule with the missing-data checkbox under Advanced options
+:screenshot:
+:width: 90%
+:::
+
+For a grouped rule, you can also select **Alert me if a group stops reporting data**. This setting alerts you when a previously detected group stops reporting metrics over the expected time period.
 
 :::{image} /solutions/images/observability-metrics-alertfiltersandgroup-nodata-alert.png
-:alt: Metric threshold alert with alert if there is no data
+:alt: Metric threshold rule with the missing-data checkbox for grouped rules
 :screenshot:
 :width: 90%
 :::
@@ -102,9 +119,6 @@ When you select **Alert me if a group stops reporting data**, the rule is trigge
 ::::
 
 :::::
-
-In the **Advanced options**, you can change the number of consecutive runs that must meet the rule conditions before an alert occurs. The default value is `1`.
-
 
 ## Action types [action-types-metrics]
 

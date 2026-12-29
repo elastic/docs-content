@@ -10,9 +10,12 @@ products:
 
 # Plan for production
 
-{{ecloud}} Hosted supports a wide range of configurations. With such flexibility comes great freedom, but also the first rule of deployment planning: Your deployment needs to be matched to the workloads that you plan to run on your {{es}} clusters and {{kib}} instances. Specifically, this means two things:
+{{ech}} supports a wide range of configurations to accommodate different workloads and operational requirements. When planning a production deployment, consider the workloads that you intend to run on your {{es}} clusters and {{kib}} instances, as well as your availability, scalability, and security requirements.
+
+To help you plan your deployment, consider the following questions:
 * [Does your data need to be highly available?](elastic-cloud-hosted-planning.md#ec-ha)
 * [Do you know when to scale?](elastic-cloud-hosted-planning.md#ec-workloads)
+* [Do you need to audit security events?](elastic-cloud-hosted-planning.md#ec-audit-logging)
 
 ## Does your data need to be highly available? [ec-ha]
 
@@ -66,6 +69,24 @@ Scaling with {{ecloud}} is easy:
 * Or, if you prefer manual control, log in to the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body), select your deployment, select *Edit*, and either increase the number of zones or the size per zone.
 
 The recommendation is to scale up the resources within a single zone until the cluster can take the full load (add some buffer to be prepared for a peak of requests), then scale out by adding additional zones depending on your requirements: two zones for High Availability, three zones for Fault Tolerance. 
+
+## Do you need to audit security events? [ec-audit-logging]
+
+Audit logs record security-related events such as authentication attempts, authorization decisions, and changes to users, roles, and indices. Audit logging is not enabled by default and only records events from the moment you enable it. Turning it on ahead of time means the detailed record is already there when you need to investigate a security event.
+
+For production deployments, you should:
+
+1. [Ship your deployment logs to a dedicated monitoring deployment](/deploy-manage/monitor/stack-monitoring/ece-ech-stack-monitoring.md#logging-and-monitoring-production). A single monitoring deployment can receive logs from all your deployments in the same region, so you usually need only one per region. It must run the same major version as the deployments that ship to it, and ideally the same {{stack}} version. Refer to [restrictions and limitations](/deploy-manage/monitor/stack-monitoring/ece-ech-stack-monitoring.md#restrictions-monitoring).
+2. [Enable audit logging](/deploy-manage/monitor/stack-audit-logging/enabling-audit-logs.md) for both {{es}} and {{kib}}.
+
+:::{note}
+You can also ship a deployment's logs to the deployment itself. This adds indexing and storage load to your production deployment and is less secure, but it's still better than having no audit logs at all.
+:::
+
+When you plan the monitoring deployment, keep in mind:
+
+* Shipped logs use the `elastic-cloud-logs` {{ilm-init}} policy, which has no delete phase by default. Add one that matches your retention requirements. Refer to [retention of logging and monitoring indices](/deploy-manage/monitor/stack-monitoring/ece-ech-stack-monitoring.md#logging-and-monitoring-retention).
+* Audit logs can be high-volume. Size the monitoring deployment accordingly, and [configure which events are logged](/deploy-manage/monitor/stack-audit-logging/configuring-audit-logs.md) or use [ignore policies](/deploy-manage/monitor/stack-audit-logging/logfile-audit-events-ignore-policies.md) to reduce volume.
 
 ## Minimum size recommendations for production use [ec-minimum-recommendations]
 

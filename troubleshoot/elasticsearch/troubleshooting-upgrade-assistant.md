@@ -36,7 +36,7 @@ Reindexing errors usually stem from configuration problems with templates or ind
 
 ### Index block errors [troubleshooting-upgrade-assistant-migrations-blocks]
 
-{{es}} can return `cluster_block_exception` [index block](elasticsearch:/reference/elasticsearch/index-settings/index-block.md) errors. These blocks protect an index and are usually intentional, so review your index's configuration before you remove one.
+{{es}} can return `cluster_block_exception` [index block](elasticsearch://reference/elasticsearch/index-settings/index-block.md) errors. These blocks protect an index and are usually intentional, so review your index's configuration before you remove one.
 
 The most common is `FORBIDDEN/8/index write (api)`, from an index that has the `index.blocks.write` setting enabled. The error looks like this:
 

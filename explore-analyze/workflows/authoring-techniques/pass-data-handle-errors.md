@@ -163,6 +163,8 @@ on-failure:
   continue: true
 ```
 
+A step that fails with `continue` doesn't fail the run. If no later step fails, the run ends with the **Success** status and [`workflows.failed` handler workflows](#workflows-cross-workflow-handler) don't start. To see the failure afterward, open the run in the **Executions** tab. To run different steps when the step fails, add an [`if` step](/explore-analyze/workflows/steps/if.md) later in the workflow that checks `steps.<name>.error`. For an example, refer to [`steps.<name>.error`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-step-error).
+
 ### Abort [workflows-on-failure-abort]
 
 Stops the workflow. This is the default when no `on-failure` is configured, so you rarely need to write it explicitly. Use `abort` when a downstream step depends on this step's output and continuing makes no sense.
@@ -214,7 +216,7 @@ For production-critical workflows, the final layer is a separate handler workflo
 |---|---|
 | "This API is flaky and should retry automatically." | Per-step `on-failure: retry`. |
 | "Every step in this workflow should get 2 retries by default." | Workflow-level `settings.on-failure: retry`. |
-| "This step is nice-to-have, so don't fail the workflow if it dies." | Per-step `on-failure: continue`. |
+| "This step is nice-to-have, so don't fail the workflow if it dies." | Per-step `on-failure: continue`. The step's failure doesn't fail the run. |
 | "Try the primary API, and if it fails, use the backup API." | Per-step `on-failure: fallback`. |
 | "When a production workflow fails, page on-call and open a case." | A separate [`workflows.failed` handler workflow](/explore-analyze/workflows/triggers/event-driven-triggers.md). |
 | "This workflow is critical and I want monitoring on its failure rate." | `workflows.failed` handler that writes to an index, plus your existing observability stack. |

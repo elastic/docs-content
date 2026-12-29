@@ -45,7 +45,10 @@ Entity risk scores are determined by the following risk inputs:
 
 :::::
 
-The resulting entity risk scores are stored in the `risk-score.risk-score-<space-id>` data stream alias, and the latest score for each entity is stored in `risk-score.risk-score-latest-<space-id>`.
+The resulting entity risk scores are stored in the `risk-score.risk-score-<space-id>` data stream alias. Where the latest score for each entity is stored depends on your version:
+
+* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+` On the entity itself, in the `entity.risk` fields of the `entities-latest-<space-id>` index alias.
+* {applies_to}`stack: ga 9.0-9.3` In the `risk-score.risk-score-latest-<space-id>` index.
 
 
 ## How are risk scores calculated? [how-is-risk-score-calculated]

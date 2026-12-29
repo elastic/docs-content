@@ -31,7 +31,7 @@ Use this checklist to verify the quality, completeness, and consistency of your 
 
 ## Quality assurance
 
-- Preview your changes locally before submitting (see [Quickstarts](./quickstart.md))
+- Preview your changes before merging (see [Quickstarts](./quickstart.md))
 - [Lint your API docs](guidelines.md#lint-your-api-docs) to identify and fix issues
 - Check all links to ensure they work correctly
 - Ensure examples are realistic and error-free

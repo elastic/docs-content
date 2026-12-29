@@ -187,6 +187,8 @@ If you need to [customize the configuration](/solutions/observability/get-starte
 edot_collector: ga 9.5.5+
 ```
 
+To monitor OpenShift itself, Elastic recommends the Red Hat build of OpenTelemetry at the edge. To choose which Collector to run, refer to [Red Hat OpenShift](opentelemetry://reference/compatibility/collectors.md#red-hat-openshift).
+
 On OpenShift, follow the [operator installation instructions](#operator-installation) and in step 4 use the following command to apply the OpenShift values file after the base values file:
 
 ```bash subs=true
@@ -196,7 +198,7 @@ helm upgrade --install --namespace opentelemetry-operator-system opentelemetry-k
       --version {{kube-stack-version}}
 ```
 
-The OpenShift values file configures the minimum permissions required to run the chart and collect Kubernetes telemetry. It creates a custom [security context constraint (SCC)](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/authentication_and_authorization/managing-pod-security-policies) for the daemon collector. Refer to the [OpenShift values file](https://raw.githubusercontent.com/elastic/elastic-agent/refs/tags/v{{version.edot_collector}}/deploy/helm/edot-collector/kube-stack/openshift/values.yaml) for the complete configuration.
+The OpenShift values file configures the minimum permissions required to run the chart and collect Kubernetes telemetry. It creates a custom [security context constraint (SCC)](https://docs.redhat.com/en/documentation/red_hat_openshift/4.22/secure-security_context_constraints_about) for the daemon collector. Refer to the [OpenShift values file](https://raw.githubusercontent.com/elastic/elastic-agent/refs/tags/v{{version.edot_collector}}/deploy/helm/edot-collector/kube-stack/openshift/values.yaml) for the complete configuration.
 
 #### Run the daemon collector as non-root
 

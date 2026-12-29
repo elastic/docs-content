@@ -3,7 +3,7 @@ navigation_title: "Build an AI index"
 description: Plan the sources, knowledge documents, automations, and refresh behavior for an AI index.
 type: overview
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch

@@ -214,7 +214,7 @@ Anomaly detection isn't available for OpenTelemetry hosts. When the **Schema** i
 
 The **Anomalies** tab displays a list of each single metric {{anomaly-detect}} job for the specific host. By default, anomaly jobs are sorted by time, showing the most recent jobs first.
 
-Along with the name of each anomaly job, detected anomalies with a severity score equal to 50 or higher are listed. These scores represent a severity of "warning" or higher in the selected time period. The **summary** value represents the increase between the actual value and the expected ("typical") value of the host metric in the anomaly record result.
+Along with the name of each anomaly job, the tab lists the anomalies in the selected time period. By default, it shows anomalies with a severity score of 50 or higher, which {{kib}} labels [major or critical](/explore-analyze/machine-learning/anomaly-detection/ml-ad-view-results.md#ml-ad-severity). To change this minimum, set **Minimum severity score** in the **Machine Learning** section of the [infrastructure settings](/solutions/observability/infra-and-hosts/configure-settings.md). The **summary** value represents the increase between the actual value and the expected ("typical") value of the host metric in the anomaly record result.
 
 To drill down and analyze the metric anomaly, select **Actions** → **Open in Anomaly Explorer**. You can also select **Actions** → **Show in Inventory** to view the host Inventory page, filtered by the specific metric.
 

@@ -34,13 +34,6 @@ To learn how private connection policies impact your deployment or project, refe
 {{ech}} and {{serverless-full}} also support [IP filters](/deploy-manage/security/ip-filtering-cloud.md). You can apply both IP filters and private connections to a single {{ecloud}} resource.
 :::
 
-:::{warning} - Limited regional availability
-:applies_to: serverless: ga
-Private Service Connect for {{serverless-full}} is currently available in a limited set of GCP regions. Projects in other GCP regions can't use Private Service Connect yet. Support for more regions is planned. 
-
-Refer to the [list of supported regions](#ec-private-service-connect-uris) for current availability.
-:::
-
 ## Requirements
 ```{applies_to}
 serverless:
@@ -57,8 +50,6 @@ There are no specific requirements for other {{serverless-short}} project types 
 
 * Private connectivity with Private Service Connect is supported only in Google Cloud regions.
 
-* {applies_to}`serverless: ga` Private Service Connect for {{serverless-full}} is available in a limited set of GCP regions. Before you plan your setup, confirm that the region where your project is hosted is in the [list of supported regions](#ec-private-service-connect-uris). Your Private Service Connect endpoint must be in the same region as your project.
-
 * Private Service Connect connections are regional. As a result, your Private Service Connect endpoint needs to be created in the same region as your deployment or project. The endpoint can be accessed from any region after you enable its [Global Access](https://cloud.google.com/vpc/docs/about-accessing-vpc-hosted-services-endpoints#global-access) feature.
 
 
@@ -68,8 +59,6 @@ When using GCP Private Service Connect, the following limitations apply:
 
 ```{include} _snippets/private-connectivity-limitations-ech.md
 ```
-
-* {applies_to}`serverless: ga` **Limited region availability:** Private Service Connect for {{serverless-full}} is available in a limited set of GCP regions. Projects in other regions can't use it. Before you plan your setup, confirm that the region where your project is hosted is in the [list of supported regions](#ec-private-service-connect-uris). Your Private Service Connect endpoint must be in the same region as your project.
 
 * {applies_to}`ech: ga` **Remote clusters with API key authentication:** Remote cluster connections that use the API key based security model are not yet supported over GCP Private Service Connect because traffic on port `9443` is not currently allowed. Only the TLS certificate based security model (port `9400`) is currently supported for remote cluster traffic.
 
@@ -106,18 +95,23 @@ Service Attachments are set up by Elastic in all supported GCP regions under the
 :::
 ::::
 ::::{applies-item} serverless: ga
-:::{warning}
-{{serverless-full}} supports Private Service Connect only in the regions in the following table. If the region of your project is not listed, then you can't set up Private Service Connect for that project.
-:::
+The following table lists the GCP regions where {{serverless-full}} supports Private Service Connect, with the service attachment URI and private zone DNS name for each.
 
 :::{dropdown} GCP public regions
 | Region | Service attachment URI | Private zone DNS name |
 | --- | --- | --- |
+| `asia-northeast1` | `projects/esp-prod-asne1-ecp-privatelink/regions/asia-northeast1/serviceAttachments/asia-northeast1-production-privatelink-serverless` | `private.asia-northeast1.gcp.elastic.cloud` |
+| `asia-south1` | `projects/esp-prod-ass1-ecp-privatelink/regions/asia-south1/serviceAttachments/asia-south1-production-privatelink-serverless` | `private.asia-south1.gcp.elastic.cloud` |
 | `asia-southeast1` | `projects/esp-prod-asse1-ecp-privatelink/regions/asia-southeast1/serviceAttachments/asia-southeast1-production-privatelink-serverless` | `private.asia-southeast1.gcp.elastic.cloud` |
+| `europe-southwest1` | `projects/esp-prod-eusw1-ecp-privatelink/regions/europe-southwest1/serviceAttachments/europe-southwest1-production-privatelink-serverless` | `private.europe-southwest1.gcp.elastic.cloud` |
 | `europe-west1` | `projects/esp-prod-euw1-ecp-privatelink/regions/europe-west1/serviceAttachments/europe-west1-production-privatelink-serverless` | `private.europe-west1.gcp.elastic.cloud` |
+| `europe-west2` | `projects/esp-prod-euw2-ecp-privatelink/regions/europe-west2/serviceAttachments/europe-west2-production-privatelink-serverless` | `private.europe-west2.gcp.elastic.cloud` |
+| `europe-west3` | `projects/esp-prod-euw3-ecp-privatelink/regions/europe-west3/serviceAttachments/europe-west3-production-privatelink-serverless` | `private.europe-west3.gcp.elastic.cloud` |
+| `europe-west4` | `projects/esp-prod-euw4-ecp-privatelink/regions/europe-west4/serviceAttachments/europe-west4-production-privatelink-serverless` | `private.europe-west4.gcp.elastic.cloud` |
 | `us-central1` | `projects/esp-prod-usc1-ecp-privatelink/regions/us-central1/serviceAttachments/us-central1-production-privatelink-serverless` | `private.us-central1.gcp.elastic.cloud` |
 | `us-east1` | `projects/esp-prod-use1-ecp-privatelink/regions/us-east1/serviceAttachments/us-east1-production-privatelink-serverless` | `private.us-east1.gcp.elastic.cloud` |
 | `us-east4` | `projects/esp-prod-use4-ecp-privatelink/regions/us-east4/serviceAttachments/us-east4-production-privatelink-serverless` | `private.us-east4.gcp.elastic.cloud` |
+| `us-west1` | `projects/esp-prod-usw1-ecp-privatelink/regions/us-west1/serviceAttachments/us-west1-production-privatelink-serverless` | `private.us-west1.gcp.elastic.cloud` |
 
 :::
 
