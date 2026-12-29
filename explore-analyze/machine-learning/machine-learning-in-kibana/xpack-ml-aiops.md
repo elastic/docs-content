@@ -99,7 +99,7 @@ serverless: ga
 stack: ga 9.5+, preview 9.0-9.4
 ```
 
-To see where a metric spikes, dips, or shifts next to your other dashboard panels, add a change point panel. It shows your results as charts or as a table.
+A **Change point detection** panel shows where a metric spikes, dips, or shifts, next to your other dashboard panels. You can view the results as charts or as a table.
 
 You can add a **Change point detection** panel if you have at least the [**Read** privilege for the **Machine Learning** feature](/explore-analyze/machine-learning/setting-up-machine-learning.md#kib-security-privileges) and:
 
@@ -135,7 +135,7 @@ On {{stack}}, these steps require the **Enable ES|QL** [advanced setting](kibana
 
      To get results from the sample data, set the dashboard time range from 15 days ago to 60 days from now.
 
-3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you can open **Discover**.
+3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you have at least the **Read** privilege for the **Discover** feature.
 
    **Charts** shows one chart for each split value with a detected change, such as each destination country, up to 8 charts.
 
