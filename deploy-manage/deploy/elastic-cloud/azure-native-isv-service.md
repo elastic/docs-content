@@ -286,10 +286,17 @@ After you subscribe to {{ecloud}} through the Azure Native Service, Elastic has 
 
 Elastic can also access data from {{ecloud}} Azure Native Service features, such as [resource and activity log data](https://docs.microsoft.com/en-us/azure/azure-monitor/essentials/platform-logs-overview), but only when [log ingestion](azure-native-isv-service-logs-metrics.md#configure-log-ingestion) is configured. By default, Elastic doesn't have access to this data.
 
+## Move a resource across Azure resource groups [ec-azure-integration-move]
+
+On the resource details page in the Azure Portal, next to the name of the Resource group, you can click on `(move)`. This enables you to change the location of the logical resource within Azure Resource Manager, but doesn't affect the underlying Elastic Cloud resource. There is no downtime for this action, and the resource region or endpoints do not change.
+At the moment, you cannot move the resource across Azure Subscriptions.
+
 ## Delete a resource or Azure resource group [ec-azure-integration-delete]
 
 $$$azure-integration-delete-deployment$$$
-Delete the deployment directly from the Azure portal. The delete operation performs clean-up activities in the Elastic console to ensure any running components are removed, so that no additional charges occur.
+Delete the deployment or project directly from the Azure portal. The delete operation performs clean-up activities in the Elastic console to ensure any running components are removed, so that no additional charges occur.
+
+If you uncheck "Delete the associated Elastic Cloud resource", you can keep the corresponding Elastic Cloud resource and access it from the Elastic Cloud console. You will continue getting billed for it via Microsoft Marketplace, even if the resource is no longer visible in the Azure Portal.
 
 $$$azure-integration-delete-resource-group$$$
 If you delete an Azure Resource Group containing {{ecloud}} resources, the latter will be deleted automatically. However, you should not delete the Azure Resource Group containing the first deployment or project that you created. The usage associated with any other Elastic deployment created outside of the first resource group will continue to get reported and charged against this resource group. If you want to stop all charges to this Resource Group, you should delete the individual deployments.
