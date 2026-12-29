@@ -2,8 +2,9 @@
 navigation_title: Federated identity authentication
 description: Use federated identity authentication to connect Elastic Managed integrations to AWS, Azure, and Google Cloud without long-lived credentials.
 applies_to:
-  stack: ga 9.5+, preview 9.2-9.4
-  serverless: ga
+  stack: preview 9.2+
+  serverless:
+    security: preview
 products:
   - id: fleet
   - id: observability
@@ -68,7 +69,7 @@ Because the role can only be assumed by the deployment or project it was created
 
 To set up federated identity authentication for an {{aws}} integration, you need:
 
-- An {{serverless-full}} project.
+- An {{sec-serverless}} project hosted on {{aws}}.
 - The latest version of the integration you're setting up.
 - Administrator access to the {{aws}} account you want to onboard.
 
