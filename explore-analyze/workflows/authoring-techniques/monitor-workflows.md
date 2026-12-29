@@ -57,7 +57,7 @@ serverless: ga
 
 Every execution begins with a trigger entry that shows how the run started, such as a manual run, a schedule, an alert, or an event. Expand this entry to see the input the workflow received, including the full event payload for [event-driven](/explore-analyze/workflows/triggers/event-driven-triggers.md) runs. This lets you trace an execution back to the event or action that started it, which is especially useful when workflows react to one another through event-driven triggers.
 
-{applies_to}`stack: ga 9.6+` For workflows assigned to a service account, **Triggered by** shows the identity associated with the start of the run, which can be a user or a service account. **Run as** shows the assigned service account used for authorization. For details, refer to [](/explore-analyze/workflows/authorization.md#workflows-authorization-audit).
+{applies_to}`stack: ga 9.6+` For workflows assigned to a service account, **Started by** or **Triggered by** (depending on your {{stack}} version) shows the identity associated with the start of the run, which can be a user or a service account. **Run as** shows the assigned service account used for authorization. For details, refer to [](/explore-analyze/workflows/authorization.md#workflows-authorization-audit).
 
 ## View execution history [workflows-execution-history]
 
@@ -72,6 +72,8 @@ To review past runs, select the **Executions** tab, then select each run to see 
 - **Canceled**: The run was stopped before it finished.
 - **Timed out**: The run exceeded its workflow timeout.
 - **Skipped**: The run was discarded because another execution was already in flight.
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` When runs use a service account, the **Ran as** column shows which one. To list only those runs, select {icon}`filter` **Filter executions**, then set **Run as mode** to **Service account**. To narrow the list to one account, select it under **Ran as**.
 
 To start a new test run with data from a past execution, open the workflow in the editor and follow [Reuse data from a previous run](/explore-analyze/workflows/authoring-techniques/use-yaml-editor.md#workflows-supply-test-input-historical). After a run from the editor finishes, you can also click the **Run again** icon {icon}`refresh` in the execution panel to open the **Test workflow** dialog with that run already selected.
 
