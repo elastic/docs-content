@@ -152,17 +152,23 @@ Some Claude Platform spans report the same token usage, so summing usage across 
 
 Input token counts already include tokens read from and written to the prompt cache, so don't add the cache attributes to them. Anthropic can deliver the same span more than once, so count each span once by its trace ID and span ID. For details, refer to [Counting tokens](https://platform.claude.com/docs/en/manage-claude/opentelemetry#count-tokens) in the Anthropic documentation.
 
-For example, the following {{esql}} query sums token usage by model:
+For example, the following {{esql}} query converts token counts to `long` to handle differences in field mappings across indices. It then counts each span once before summing token usage by model. Repeated deliveries of a span are expected to contain the same token counts. `MAX` retains one token count for each group of matching trace ID, span ID, and model values instead of adding the counts from repeated deliveries.
 
 ```esql
 FROM traces-*
 | WHERE service.name == "claude-platform"
     AND name IN ("anthropic.model_request", "anthropic.compaction", "anthropic.session.outcome_evaluation")
 | STATS
-    input_tokens = SUM(attributes.gen_ai.usage.input_tokens),
-    output_tokens = SUM(attributes.gen_ai.usage.output_tokens)
+    span_input_tokens = MAX(TO_LONG(attributes.gen_ai.usage.input_tokens)),
+    span_output_tokens = MAX(TO_LONG(attributes.gen_ai.usage.output_tokens))
+  BY trace_id, span_id, attributes.gen_ai.request.model
+| STATS
+    input_tokens = SUM(span_input_tokens),
+    output_tokens = SUM(span_output_tokens)
   BY attributes.gen_ai.request.model
 ```
+
+If a token count can't be converted to `long`, the conversion returns `null` and produces a warning. Check for conversion warnings because those values aren't included in the totals.
 
 ## Related pages
 

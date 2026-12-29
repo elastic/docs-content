@@ -98,16 +98,24 @@ If the logs show `Forbidden` errors from Application Insights, assign the agent'
 
 ## Example: Token usage by model
 
-In {{kib}} **Discover**, run this {{esql}} query to sum input and output tokens by model. The `attributes.gen_ai.operation.name == "chat"` filter restricts the query to the spans of model calls:
+In {{kib}} **Discover**, run this {{esql}} query to sum input and output tokens by model. The `attributes.gen_ai.operation.name == "chat"` filter restricts the query to the spans of model calls.
+
+The query also converts token counts to `long` to handle differences in field mappings across indices. It then counts each span once before summing token usage by model, in case the same span is delivered more than once. Repeated deliveries of a span are expected to contain the same token counts. `MAX` retains one token count for each group of matching trace ID, span ID, and model values instead of adding the counts from repeated deliveries.
 
 ```esql
 FROM traces-generic.otel-default
 | WHERE service.name == "<your-agent-name>" AND attributes.gen_ai.operation.name == "chat"
 | STATS
-    input_tokens = SUM(attributes.gen_ai.usage.input_tokens),
-    output_tokens = SUM(attributes.gen_ai.usage.output_tokens)
+    span_input_tokens = MAX(TO_LONG(attributes.gen_ai.usage.input_tokens)),
+    span_output_tokens = MAX(TO_LONG(attributes.gen_ai.usage.output_tokens))
+  BY trace_id, span_id, attributes.gen_ai.request.model
+| STATS
+    input_tokens = SUM(span_input_tokens),
+    output_tokens = SUM(span_output_tokens)
   BY attributes.gen_ai.request.model
 ```
+
+If a token count can't be converted to `long`, the conversion returns `null` and produces a warning. Check for conversion warnings because those values aren't included in the totals.
 
 ## Related pages
 
