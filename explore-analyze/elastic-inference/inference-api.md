@@ -17,21 +17,33 @@ Alternatively, you can use [EIS](/explore-analyze/elastic-inference/eis.md) or [
 
 ## Default {{infer}} endpoints [default-enpoints]
 
-Your {{es}} deployment contains preconfigured {{infer}} endpoints, which makes them easier to use when defining `semantic_text` fields or using {{infer}} processors. These endpoints come in two forms:
+Your {{es}} deployment contains preconfigured {{infer}} endpoints, which makes them easier to use when defining [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) fields, using {{infer}} processors, or calling the {{infer}} API directly. These endpoints come in two forms:
 
 - **Elastic Inference Service (EIS) endpoints**, which provide {{infer}} as a managed service and do not consume resources from your own nodes.
 
 - **ML node-based endpoints**, which run on your dedicated {{ml}} nodes.
 
-The following section lists the default {{infer}} endpoints, identified by their `inference_id`, grouped by whether they are EIS- or ML node–based.
+:::{tip}
+If you omit `inference_id`, `semantic_text` automatically selects a [default endpoint](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-setup-configuration.md#default-endpoints).
+:::
 
-### Default endpoints for Elastic {{infer-cap}} Service (EIS)
+The following sections describe the default {{infer}} endpoints, identified by their `inference_id`, grouped by whether they are EIS- or ML node-based.
 
-- `.elser-2-elastic`: uses the [ELSER](/explore-analyze/machine-learning/nlp/ml-nlp-elser.md) trained model as an Elastic {{infer-cap}} Service for `sparse_embedding` tasks (recommended for English language text). The `model_id` is `.elser_model_2`. {applies_to}`stack: preview 9.1` {applies_to}`self: unavailable` {applies_to}`serverless: preview`
+### Default endpoints for Elastic {{infer-cap}} Service (EIS) [default-endpoints-eis]
 
-For more information, refer to [](/explore-analyze/elastic-inference/eis-supported-models.md).
+When [EIS is available in your deployment](/explore-analyze/elastic-inference/eis-region-and-hosting.md), {{es}} automatically provides preconfigured endpoints for different task types. Each preconfigured endpoint has an `inference_id` that starts with `.`.
+
+Available endpoints depend on your {{stack}} version, [region preferences](/explore-analyze/elastic-inference/eis-region-and-hosting.md#inference-region-preferences), and model availability. To see which ones are available in your deployment, open the [**Elastic inference**](/explore-analyze/elastic-inference/eis.md#manage-models) page in {{kib}} or call the [Get {{infer}} API]({{es-apis}}operation/operation-inference-get):
+
+```console
+GET _inference
+```
+
+For the full list of models available on EIS, refer to [Supported models](/explore-analyze/elastic-inference/eis-supported-models.md).
 
 ### Default endpoints used on ML-nodes
+
+The following preconfigured endpoints run built-in models on your cluster's {{ml}} nodes through the `elasticsearch` service:
 
 - `.elser-2-elasticsearch`: uses the [ELSER](/explore-analyze/machine-learning/nlp/ml-nlp-elser.md) built-in trained model for `sparse_embedding` tasks (recommended for English language text). The `model_id` is `.elser_model_2_linux-x86_64`.
 - `.multilingual-e5-small-elasticsearch`: uses the [E5](../../explore-analyze/machine-learning/nlp/ml-nlp-e5.md) built-in trained model for `text_embedding` tasks (recommended for non-English language texts). The `model_id` is `.e5_model_2_linux-x86_64`.

@@ -11,21 +11,26 @@ description: See the documents behind each STATS group in Discover, including CA
 
 # Inspect grouped STATS results in Discover
 
-If you group results with [`STATS BY`](elasticsearch://reference/query-languages/esql/commands/stats-by.md), you can look inside each group to see the documents behind a count or an average. When a query groups by one field, **Discover** shows each group as a row that you can expand, instead of a flat table with one row per group. Each row stands for one unique value of the grouping field, which is the field after `BY`.
+When you group results by one field with [`STATS BY`](elasticsearch://reference/query-languages/esql/commands/stats-by.md), you can expand individual rows in **Discover** to see the documents behind a count or an average. Each row represents a unique value of the grouping field, which is the field after `BY`.
 
 ## Before you begin
 
 - Make sure **Discover** is in {{esql}} mode. Classic mode doesn't support this functionality. To switch, refer to [Switch to Discover's {{esql}} mode](switch-esql-mode.md#switch-discover-query-mode).
 - If you're new to {{esql}} in Discover, start with [Get started with {{esql}} in Discover](try-esql.md).
-- To get expandable groups, your query needs to group by a single field, or by a single [`CATEGORIZE`](elasticsearch://reference/query-languages/esql/functions-operators/grouping-functions/categorize.md) call on a field. If your query has more than one `STATS` command, **Discover** uses the last one. The `CATEGORIZE` function requires a [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
+- To get expandable groups, the last `STATS` command in your query must group by a single field or by a single [`CATEGORIZE`](elasticsearch://reference/query-languages/esql/functions-operators/grouping-functions/categorize.md) call on a field. The `CATEGORIZE` function requires a [Platinum or Enterprise subscription](https://www.elastic.co/subscriptions) or an active trial.
 - These queries keep the standard flat results table:
   - Queries that group by more than one field, for example `BY clientip, extension.keyword`.
   - Queries that use other grouping functions, such as `BUCKET` or `TBUCKET`, or that nest a function inside `CATEGORIZE`.
   - Queries where a later `KEEP` command drops the grouping field.
   - Queries whose data source is a subquery.
+  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Queries that use `FORK`.
+  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Queries where a `DROP` command removes the grouping field after `STATS`.
+  - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` Time series queries that start with `TS` and use more than one `STATS` command.
   - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` Queries that use [`TS_INFO`](elasticsearch://reference/query-languages/esql/commands/ts-info.md) or [`METRICS_INFO`](elasticsearch://reference/query-languages/esql/commands/metrics-info.md). Their rows describe metrics and have no documents to expand.
 
 ## View grouped results from a STATS query [esql-cascade-layout]
+
+To try the following query, [install **Sample web logs**](/manage-data/ingest/sample-data.md). Set the time filter to include the seven days before you installed the data.
 
 1. In **Discover**, in {{esql}} mode, enter a `STATS BY` query with a single grouping field. For example:
 
@@ -44,12 +49,24 @@ If you group results with [`STATS BY`](elasticsearch://reference/query-languages
    :screenshot:
    :::
 
-3. Expand a row to inspect the underlying documents.
+3. Expand a row to inspect the underlying documents. In this example, you see the web logs for that destination.
 
 :::{note}
 :applies_to: { serverless: preview, stack: preview 9.5+ }
 On large data sets, you can get faster, estimated results by turning on {icon}`bolt` **Fast mode**. Refer to [](/explore-analyze/query-filter/languages/esql-kibana.md#approximation-fast-mode).
 :::
+
+### How Discover filters documents in time series groups [time-series-group-filters]
+```{applies_to}
+serverless: ga
+stack: ga 9.7+
+```
+
+In a [`TS`](elasticsearch://reference/query-languages/esql/commands/ts.md) query that groups by one field, [`VALUES()`](elasticsearch://reference/query-languages/esql/functions-operators/aggregation-functions/values.md) lists the distinct values of a field for each group. When you expand a row, **Discover** filters the group's documents to show those that match at least one value in the list.
+
+For example, `STATS VALUES(log.level) BY host.name` groups logs by host. If the only log level in a host's row is `error`, expanding the row shows that host's error logs.
+
+If you see a warning icon next to the result count, hover over it to see which filters **Discover** skipped and why. For example, if a `VALUES()` column lists more than 20 distinct values in one row, **Discover** skips the filter for that column. The expanded row can then include documents with other values in that column, but the other filters still apply.
 
 ## Show CATEGORIZE patterns in the group titles [pattern-rendering]
 

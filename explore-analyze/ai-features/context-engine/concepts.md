@@ -3,7 +3,7 @@ navigation_title: "Concepts"
 description: Understand AI indices, sources, automations, knowledge documents, memory, and agent access in Context Engine.
 type: overview
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
