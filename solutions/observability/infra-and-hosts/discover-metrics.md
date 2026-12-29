@@ -45,9 +45,9 @@ To visualize your metrics data as charts:
   - The data stream needs its **Index mode** set to **Time series**. Open **Index Management** using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then select the **Data Streams** tab to find your data stream's index mode.
   - The metric must be a time series metric. Gauge, counter, and histogram metrics are supported.
 
-    {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Histogram metrics are charted using the 95th percentile by default. Supported field types are [`tdigest`](elasticsearch://reference/elasticsearch/mapping-reference/t-digest.md) and [`exponential_histogram`](elasticsearch://reference/elasticsearch/mapping-reference/exponential-histogram.md).
+    {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The supported histogram field types are [`tdigest`](elasticsearch://reference/elasticsearch/mapping-reference/t-digest.md) and [`exponential_histogram`](elasticsearch://reference/elasticsearch/mapping-reference/exponential-histogram.md).
 
-    Metrics stored as the legacy [`histogram`](elasticsearch://reference/elasticsearch/mapping-reference/histogram.md) field type are also charted, but their percentiles are calculated assuming T-Digest encoding. If the histogram was encoded differently, the chart shows a warning that the values might be approximate.
+    Metrics stored as the legacy [`histogram`](elasticsearch://reference/elasticsearch/mapping-reference/histogram.md) field type are also charted. When histograms are displayed as percentiles, the percentiles are calculated assuming T-Digest encoding. If the histogram was encoded differently, the chart shows a warning that the values might be approximate.
 
 :::{note}
 By default, all data stored in a `metrics-*` index is recognized as metrics data and triggers the **Discover** experience described on this page.
@@ -124,11 +124,15 @@ Select specific values to focus on within the dimension. You can select up to 10
 
 :::::
 
-**Change how metrics are aggregated** {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
-:   Select **Edit grid of metrics** ({icon}`pencil`) in the toolbar to open the **Configuration** flyout, where you can change the default aggregation for each metric type. Select **Apply and close** to update every metric of that type in the current Discover tab.
+**Change how metrics are displayed** {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+:   Select **Edit grid of metrics** ({icon}`pencil`) in the toolbar to open the **Configuration** flyout, where you can change how each metric type is displayed. Select **Apply and close** to update every metric of that type in the current Discover tab.
     - **Counter**: average, sum (default), minimum, and maximum
     - **Gauge**: average (default), sum, minimum, and maximum
-    - **Histogram**: 50th percentile, 75th percentile, 90th percentile, 95th percentile (default), and 99th percentile
+    - **Histogram**:
+      - {applies_to}`stack: ga 9.7+` {applies_to}`serverless: ga` Display histograms as a distribution or as percentiles:
+        - **Distribution** (default): a heatmap of how values are spread over time. When you break down by dimensions, the chart shows the selected percentile instead.
+        - **Percentile**: a line for the percentile you select: 50th percentile, 75th percentile, 90th percentile, 95th percentile (default), or 99th percentile.
+      - {applies_to}`stack: ga 9.6-9.6` 50th percentile, 75th percentile, 90th percentile, 95th percentile (default), and 99th percentile
 
 **View metric charts in full screen**
 
