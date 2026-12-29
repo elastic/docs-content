@@ -13,7 +13,7 @@ Use this checklist to verify the quality, completeness, and consistency of your 
 ## Structure, organization, and metadata
 - Include required [OpenAPI document info](./organize-annotate.md#add-openapi-document-info)
 - Include [OpenAPI specification version](./organize-annotate.md#add-openapi-specification-version)
-- Define unique [operation identifiers](./organize-annotate.md#add-operation-identifiers) using camelCase
+- Define unique [operation identifiers](./organize-annotate.md#add-operation-identifiers)
 - Use consistent [tags](./organize-annotate.md#group-apis-with-tags) to group related operations
 - Document [API lifecycle status](./organize-annotate.md#specify-api-lifecycle-status) (availability, stability, version information)
 - Mark deprecated APIs and properties with appropriate notices
@@ -31,7 +31,7 @@ Use this checklist to verify the quality, completeness, and consistency of your 
 
 ## Quality assurance
 
-- Preview your changes locally before submitting (see [Quickstarts](./quickstart.md))
+- Preview your changes before merging (see [Quickstarts](./quickstart.md))
 - [Lint your API docs](guidelines.md#lint-your-api-docs) to identify and fix issues
 - Check all links to ensure they work correctly
 - Ensure examples are realistic and error-free

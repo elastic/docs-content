@@ -40,10 +40,10 @@ The following sections describe these phases in detail and point to the relevant
 
 Refer to [upgrade paths](/deploy-manage/upgrade.md#upgrade-paths) for more information.
 
-::::{dropdown} Alternative method: Reindex to upgrade
-For basic use cases that do not rely on {{kib}} dashboards or {{stack}} features such as {{ml}}, transforms, {{kib}} alerting, or detection rules, instead of performing two sequential upgrades (7.17 → 8.19 → {{version.stack}}), you can create a new {{version.stack}} cluster or deployment and migrate your data from the 7.17 cluster by reindexing.
+::::{dropdown} Alternative: Migrate data to a new cluster
+For basic use cases that do not rely on {{kib}} dashboards or {{stack}} features such as {{ml}}, transforms, {{kib}} alerting, or detection rules, instead of performing two sequential upgrades (7.17 → 8.19 → {{version.stack}}), you can create a new {{version.stack}} cluster or deployment and migrate your data from the 7.17 cluster.
 
-For detailed guidance on how to plan and execute this method, refer to [Reindex to upgrade](/deploy-manage/upgrade/prepare-to-upgrade.md#reindex-to-upgrade).
+For migration methods and detailed guidance, refer to [Migrate your {{es}} data](/manage-data/migrate.md).
 
 It may be suitable when:
 - You prefer to build new infrastructure rather than modify an existing one.
@@ -136,7 +136,7 @@ You should make sure to:
    * Remove or update deprecated settings and mappings.
    * Review deprecation logs for both {{es}} and {{kib}}.
 
-2. If you use [custom plugins or bundles](/deploy-manage/deploy/elastic-cloud/upload-custom-plugins-bundles.md), make sure they're compatible with the next major release.
+2. If you use [custom plugins or bundles](/deploy-manage/plugins-and-custom-configuration-files/elastic-cloud/upload-custom-plugins-bundles.md), make sure they're compatible with the next major release.
 
 3. If you use custom-developed applications that are impacted by API-related breaking changes, make the recommended changes to ensure that your applications continue to operate as expected after the upgrade, or, as a temporary solution, you can use [REST API compatibility mode](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/rest-api-compatibility.html) to submit requests to 8.x using the 7.x syntax.
 
@@ -166,7 +166,7 @@ You should make sure to:
    * Remove or update deprecated settings and mappings.
    * Review deprecation logs for both {{es}} and {{kib}}.
 
-2. If you use [custom plugins or bundles](/deploy-manage/deploy/elastic-cloud/upload-custom-plugins-bundles.md), make sure they're compatible with the next major release.
+2. If you use [custom plugins or bundles](/deploy-manage/plugins-and-custom-configuration-files/elastic-cloud/upload-custom-plugins-bundles.md), make sure they're compatible with the next major release.
 
 3. If you use custom-developed applications that are impacted by API-related breaking changes, make the recommended changes to ensure that your applications continue to operate as expected after the upgrade, or, as a temporary solution, you can use [REST API compatibility mode](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/rest-api-compatibility.html) to submit requests to 8.x using the 7.x syntax.
 
@@ -351,7 +351,7 @@ To prepare your deployment for the upgrade, review the [Prepare to upgrade](/dep
     * [Manage old Transform indices](/deploy-manage/upgrade/prepare-to-upgrade.md#manage-old-transform-indices)
     :::
 
-2. If you use [custom plugins or bundles](/deploy-manage/deploy/elastic-cloud/upload-custom-plugins-bundles.md), make sure they’re compatible with the next major release.
+2. If you use [custom plugins or bundles](/deploy-manage/plugins-and-custom-configuration-files/elastic-cloud/upload-custom-plugins-bundles.md), make sure they’re compatible with the next major release.
 
 3. If you use custom-developed applications that are impacted by API-related breaking changes, make the recommended changes to ensure that your applications continue to operate as expected after the upgrade, or, as a temporary solution, you can use [REST API compatibility mode](elasticsearch://reference/elasticsearch/rest-apis/compatibility.md) to submit requests to 9.x using the 8.x syntax.
 
@@ -387,7 +387,7 @@ To prepare your deployment for the upgrade, review the [Prepare to upgrade](/dep
     * [Manage old Transform indices](/deploy-manage/upgrade/prepare-to-upgrade.md#manage-old-transform-indices)
     :::
 
-2. If you use [custom plugins or bundles](/deploy-manage/deploy/elastic-cloud/upload-custom-plugins-bundles.md), make sure they're compatible with the next major release.
+2. If you use [custom plugins or bundles](/deploy-manage/plugins-and-custom-configuration-files/elastic-cloud/upload-custom-plugins-bundles.md), make sure they're compatible with the next major release.
 
 3. If you use custom-developed applications that are impacted by API-related breaking changes, make the recommended changes to ensure that your applications continue to operate as expected after the upgrade, or, as a temporary solution, you can use [REST API compatibility mode](elasticsearch://reference/elasticsearch/rest-apis/compatibility.md) to submit requests to 9.x using the 8.x syntax.
 

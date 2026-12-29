@@ -22,6 +22,8 @@ The **Elastic AI Agent** is the default general-purpose agent. It is designed to
 
 The Elastic AI Agent is a standard persisted agent that is space-aware. A separate instance is created automatically in each [{{kib}} space](/deploy-manage/manage-spaces.md) when first accessed, and each instance can be customized independently: change its instructions, assign [skills](builtin-skills-reference.md) and [tools](./tools/builtin-tools-reference.md), or clone it as a starting point for a new agent.
 
+[Elastic capabilities](agent-builder-agents.md#elastic-capabilities) are **enabled** by default for the Elastic AI Agent, which means it is automatically assigned all Elastic-built [tools](./tools/builtin-tools-reference.md), [skills](builtin-skills-reference.md), and plugins.
+
 :::{note}
 In 9.2  and 9.3, the Elastic AI Agent cannot be modified or deleted. To customize it, clone it and [create a custom agent](custom-agents.md#create-a-new-agent).
 :::
@@ -63,6 +65,11 @@ A specialized agent for security alert analysis tasks, including alert investiga
 The standalone **Threat Hunting Agent** is removed in 9.4. Threat hunting workflows now use the [Elastic AI Agent](#elastic-ai-agent) with the [`threat-hunting`](builtin-skills-reference.md#agent-builder-threat-hunting-skill) skill enabled, which provides the same capabilities without switching between separate built-in agents. For Security-specific context, refer to [](/solutions/security/ai/agent-builder/skills-model.md).
 
 **Migration path:** Enable the [`threat-hunting`](builtin-skills-reference.md#agent-builder-threat-hunting-skill) skill on the Elastic AI Agent in place of that standalone agent. The skill ships with the same tool set and query templates previously bundled into the agent, plus platform core tools for generating and running {{esql}} queries. For use cases and example prompts, refer to [Security use cases for {{agent-builder}}](/solutions/security/ai/agent-builder/skills-use-cases.md#threat-hunting).
+
+::::{note}
+:applies_to: {stack: ga 9.4+, serverless: ga}
+Conversations previously stored against the standalone Threat Hunting Agent (`agent_id: security.agent`) no longer appear in the conversation list and can't be continued from the UI after upgrading to {{stack}} 9.4.
+::::
 
 ## Related pages
 

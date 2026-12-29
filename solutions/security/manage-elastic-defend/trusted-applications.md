@@ -32,21 +32,20 @@ You must have the **Trusted Applications** [privilege](/solutions/security/confi
 Trusted applications are blindspots for {{elastic-defend}}, because they are not monitored for threats. One avenue attackers use to exploit these blindspots is by DLL (Dynamic Link Library) side-loading, where they leverage processes signed by trusted vendors — such as antivirus software — to execute malicious DLLs. Such activity appears to originate from the trusted application’s process.
 
 ::::{applies-switch}
-
-:::{applies-item} { stack: ga 9.0-9.1}
-Trusted applications can still generate alerts if the application’s process events indicate malicious behavior. To reduce false positive alerts, add an [Endpoint alert exception](/solutions/security/manage-elastic-defend/elastic-endpoint-exceptions.md), which prevents {{elastic-defend}} from generating alerts. To compare trusted applications with other endpoint artifacts, refer to [](/solutions/security/manage-elastic-defend/optimize-elastic-defend.md).
-:::
-
 :::{applies-item} { stack: ga 9.2.5+, serverless: ga }
 Trusted applications are not monitored for malicious behavior, which improves performance.
 :::
-
+:::{applies-item} { stack: ga 9.0-9.1}
+Trusted applications can still generate alerts if the application’s process events indicate malicious behavior. To reduce false positive alerts, add an [Endpoint alert exception](/solutions/security/manage-elastic-defend/elastic-endpoint-exceptions.md), which prevents {{elastic-defend}} from generating alerts. To compare trusted applications with other endpoint artifacts, refer to [](/solutions/security/manage-elastic-defend/optimize-elastic-defend.md).
+:::
 ::::
 
 
 Additionally, trusted applications still generate process events for visualizations and other internal use by the {{stack}}. To prevent process events from being written to {{es}}, use an [event filter](/solutions/security/manage-elastic-defend/event-filters.md) to filter out the specific events that you don’t want stored in {{es}}, but be aware that features that depend on these process events may not function correctly.
 
 By default, a trusted application is recognized globally across all hosts running {{elastic-defend}}. You can also assign a trusted application to a specific {{elastic-defend}} integration policy, enabling the application to be trusted by only the hosts assigned to that policy.
+
+## Add a trusted application [add-trusted-app]
 
 To add a trusted application:
 
@@ -75,11 +74,11 @@ To add a trusted application:
         * `Signature`: (Windows and macOS only) The name of the application’s digital signer.
 
             ::::{tip}
-            To find the signer’s name for an application, go to **Discover** and query the process name of the application’s executable (for example, `process.name : "mctray.exe"` for a McAfee security binary). Then, search the results for the `process.code_signature.subject_name` field, which contains the signer’s name (for example, `McAfee, Inc.`).
+            To find the signer’s name for an application, go to **Discover** and query the process name of the application’s executable. For example, for a McAfee security binary, enter `FROM logs-endpoint.events.* | WHERE process.name == "mctray.exe"` in {{esql}} mode, or `process.name : "mctray.exe"` in classic mode. Then, search the results for the `process.code_signature.subject_name` field, which contains the signer’s name (for example, `McAfee, Inc.`).
             ::::
 
             ::::{note}
-            If you use only a hash to identify a trusted application, the entry may stop working when the application is updated, since updates often change the hash. For a more reliable match, combine `Path` and `Signature` conditions instead.
+            If you use only a hash to identify a trusted application, the entry might stop working when the application is updated, since updates often change the hash. For a more reliable match, combine `Path` and `Signature` conditions instead.
             ::::
 
     3. `Operator`: Select an operator to define the condition:
@@ -139,6 +138,12 @@ To add a trusted application:
 
 5. Click **Add trusted application**. The application is added to the **Trusted applications** list.
 
+::::{tip}
+:applies_to: { stack: ga 9.4+, serverless: ga }
+
+To add multiple trusted applications at once, you can import an NDJSON file instead. Refer to [Import and export trusted applications](#import-export-trusted-apps).
+::::
+
 
 ## View and manage trusted applications [trusted-apps-list]
 
@@ -148,6 +153,36 @@ The **Trusted applications** UI displays all the trusted applications that have 
 :alt: trusted apps list
 :screenshot:
 :::
+
+
+### Import and export trusted applications [import-export-trusted-apps]
+
+```{applies_to}
+stack: ga 9.4+
+serverless: ga
+```
+
+::::{admonition} Requirements
+* To export trusted applications, you need the **Trusted Applications: Read** [privilege](/solutions/security/configure-elastic-defend/elastic-defend-feature-privileges.md).
+* To import per-policy items, you need the **Trusted Applications: All** privilege.
+* To import global items, you need the **Trusted Applications: All** and the **Global artifact management: All** privilege.
+* To import items to a different space, you need the **Global artifact management: All** privilege.
+::::
+
+You can import and export trusted applications as NDJSON files:
+
+- **When the list is empty**: Click **Import trusted applications**.
+- **When the list has entries**: Click the actions menu {icon}`boxes_vertical`, then select **Import trusted applications** or **Export trusted applications**.
+
+::::{note}
+The imported file must be an NDJSON file exported from {{kib}}. Files exported from third-party software are not supported.
+::::
+
+When you import an NDJSON file, the imported trusted applications are appended to your existing entries — existing entries are not removed or overwritten.
+
+Items are processed individually on import — per-policy items that are not visible in the current space are skipped, while the remaining items are imported.
+
+If an imported per-policy item is assigned to a policy that doesn't exist in the current environment, the item is imported with the policy assignment removed.
 
 
 ### Edit a trusted application [edit-trusted-app]

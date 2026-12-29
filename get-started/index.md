@@ -29,19 +29,21 @@ In this section, we'll walk you through the basics of what our products offer, w
 
 You'll also find other helpful information, such as how to use our docs, training resources, and a link to our glossary so you can familiarize yourself with our terminology.
 
+For in-depth documentation about {{es}}, the search and analytics engine at the core of Elastic, go to the [{{es}} documentation hub](/products/elasticsearch.md).
+
 ## What is Elastic? [what-is-es]
 
 :::{image} /get-started/images/elastic-platform.png
 :alt: The Elastic platform
 :::
 
-Elastic provides an open source search, analytics, and AI platform, and out-of-the-box solutions for observability and security. The Search AI platform combines the power of search and generative AI to provide near real-time search and analysis with relevance to reduce your time to value.
+Elastic provides an open source search, analytics, and AI platform, and out-of-the-box solutions for observability and security. The Elastic platform combines the power of search and generative AI to provide near real-time search and analysis with relevance to reduce your time to value.
 
 ## Explore the fundamentals
 
 Continue your journey with these essential guides that will help you understand and work with Elastic:
 
-* **[](/get-started/introduction.md)**: Get an introduction to the {{es}}, Elastic {{observability}}, and {{elastic-sec}} solutions and projects.
+* **[](/get-started/introduction.md)**: Get an introduction to the {{es}}, Elastic {{observability}}, and {{elastic-sec}} solutions and {{serverless-short}} project types, plus {{es}} {{vectordb}}, an additional {{serverless-short}}-only project type.
 
 * **[](/get-started/the-stack.md)**: Dive deeper into how the {{stack}}—our suite of open-source tools, including {{es}}, {{kib}}, {{beats}}, and {{ls}}—components work together. Learn about data ingestion methods and understand the core concepts of storing, visualizing, and querying your data.
 

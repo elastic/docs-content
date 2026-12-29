@@ -78,10 +78,12 @@ For {{ech}} and {{ece}} deployments, you edit {{stack}} settings through the {{e
 6. Apply the necessary settings in the flyout and select **Back**.
 7. Select **Save** to apply the changes to the deployment. Saving your changes initiates a configuration plan change that restarts the affected components for you.
 
-For further details and examples, refer to the resource for your deployment type: 
+:::{note}
+For further details and examples, including how to manage settings through the API for each deployment type, refer to:
 
 * [{{ech}}](/deploy-manage/deploy/elastic-cloud/edit-stack-settings.md)
 * [{{ece}}](/deploy-manage/deploy/cloud-enterprise/edit-stack-settings.md)
+:::
 
 ::::
 
@@ -107,9 +109,9 @@ The method and location where you can update your {{stack}} settings depends on 
 
 #### Elasticsearch (`elasticsearch.yml`)
 
-Most settings can be changed on a running cluster using the [Cluster update settings]({{es-apis}}operation/operation-cluster-put-settings) API.
+Most settings can be changed on a running cluster using the [Cluster update settings]({{es-apis}}operation/operation-cluster-put-settings) API, while others must be configured statically in `elasticsearch.yml` and require a cluster restart. To learn more, refer to [Dynamic and static {{es}} settings](#static-dynamic).
 
-You can also set {{es}} settings in `elasticsearch.yml`.  Some settings require a cluster restart. To learn more, refer to [Dynamic and static {{es}} settings](#static-dynamic).
+In a multi-node cluster, `elasticsearch.yml` settings must be applied across all relevant nodes.
 
 To learn more about configuring {{es}} in a self-managed environment, refer to [](/deploy-manage/deploy/self-managed/configure-elasticsearch.md).
 

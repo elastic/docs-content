@@ -15,7 +15,9 @@ products:
 The **Query activity** page in {{kib}} gives you a real-time view of all search work running in your {{es}} cluster. Use it to find long-running or resource-intensive queries, trace them back to their source, and cancel them when needed.
 
 Query activity surfaces all in-flight search requests in your cluster, including ES|QL, DSL, EQL, and SQL queries, multi-search requests, and background searches.
-It shows only what is currently running. For historical query data, use {applies_to}`stack: preview 9.4` {applies_to}`serverless: unavailable` [query logs](/deploy-manage/monitor/logging-configuration/query-logs.md) or [AutoOps](/deploy-manage/monitor/autoops.md).
+It shows only what is currently running. For historical query data, use [query logs](/deploy-manage/monitor/logging-configuration/query-logs.md) or [AutoOps](/deploy-manage/monitor/autoops.md).
+
+{applies_to}`serverless: unavailable` You can also find and cancel queries with the task management APIs. Refer to [Find and cancel long-running queries](elasticsearch://reference/query-languages/query-task-management.md).
 
 :::{image} /deploy-manage/images/query-activity.png
 :alt: The Query activity page showing a list of running queries with their task ID, query type, source, start time, and run time
@@ -35,12 +37,12 @@ If you don't have the required privileges, the page displays a message asking yo
 
 ## Access query activity
 
-To open **Query activity**, go to **{{stack-manage-app}} → Cluster performance → Query activity**.
+Find the **Query activity** page using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 
 ## View running queries
 
 The **Query activity** page lists all in-flight search tasks in your cluster.
-The list does not auto-refresh. Select **Refresh** to update the data. The time of the last refresh is displayed next to the button.
+The list does not auto-refresh. Select **Refresh** to update the data. The page also shows how long ago the data was last refreshed.
 
 :::{tip}
 Searches that users [send to the background](/explore-analyze/discover/background-search.md) from Discover or Dashboards also appear on this page as **Async search** queries. Background search lets users queue their own Discover and Dashboards long-running searches and return to view results later. Query activity gives administrators cluster-wide visibility to monitor and manage all running queries.
@@ -121,13 +123,14 @@ This filters out fast-completing queries so you can focus on the ones that are m
 
 To change this threshold:
 
-1. Go to **{{stack-manage-app}} → Advanced Settings**.
+1. Find the **Advanced Settings** page using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Search for `query_activity:minRunningTime`.
 3. Enter a new value in milliseconds.
 4. Select **Save changes**.
 
 ## Related pages
 
-- {applies_to}`stack: preview 9.4` {applies_to}`serverless: unavailable` [Query logging](/deploy-manage/monitor/logging-configuration/query-logs.md)
-- [Slow query and index logging](/deploy-manage/monitor/logging-configuration/slow-logs.md)
-- [Tune for search speed](/deploy-manage/production-guidance/optimize-performance/search-speed.md)
+- [](/deploy-manage/monitor/logging-configuration/query-logs.md)
+- [](/deploy-manage/monitor/logging-configuration/slow-logs.md)
+- [](/deploy-manage/production-guidance/optimize-performance/search-speed.md)
+- [Optimize {{esql}} query performance](elasticsearch://reference/query-languages/esql/esql-query-performance.md)

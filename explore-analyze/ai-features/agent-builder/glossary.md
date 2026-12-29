@@ -32,6 +32,13 @@ $$$a2a-server$$$
 A2A server
 :   The {{agent-builder}} endpoint that exposes agents to external A2A clients. Use it to integrate {{agent-builder}} agents with third-party agent frameworks. See [](a2a-server.md).
 
+$$$access-control$$$
+$$$visibility$$$
+Access control
+:   A custom agent's sharing setting that controls who can view and edit it. The levels, from least to most restrictive, are **Public** (anyone can view and edit), **Shared** (anyone can view; only the owner or an administrator can edit), and **Private** (only the owner or an administrator). See [](custom-agents.md#access-control-settings).
+
+    {applies_to}`stack: ga =9.4` This setting is labeled **Visibility**.
+
 $$$agent$$$
 Agent
 :   A capability that iteratively uses a large language model (LLM), system context, and a set of tools and skills to complete a task. Each agent translates a user's natural language request into a sequence of tool calls and reasoning steps to answer questions, take actions, or support workflows. {{agent-builder}} ships with built-in agents and lets you create custom agents. See [](agent-builder-agents.md#how-agents-work).
@@ -70,7 +77,7 @@ AI Agent button
 
 $$$api-key$$$
 API key
-:   A credential used for programmatic access to {{agent-builder}} APIs, including the MCP server and A2A server endpoints. The API key inherits the privileges of the user who created it. See [](permissions.md#grant-access-with-api-keys).
+:   A credential used for programmatic access to {{agent-builder}} APIs, including the MCP server and A2A server endpoints. The API key inherits the privileges of the user who created it. See [](permissions.md#api-keys-for-clients).
 
 $$$attachment$$$
 Attachment
@@ -118,7 +125,7 @@ Conversation history
 
 $$$custom-agent$$$
 Custom agent
-:   An agent you create with your own system prompt, tools, skills, and visibility settings. Custom agents are space-aware and exist only in the {{kib}} space where they were created. See [](custom-agents.md#create-a-custom-agent).
+:   An agent you create with your own system prompt, tools, skills, and access control settings. Custom agents are space-aware and exist only in the {{kib}} space where they were created. See [](custom-agents.md#create-a-custom-agent).
 
 $$$custom-instructions$$$
 Custom instructions
@@ -134,7 +141,7 @@ Custom tool
 
 $$$customize-accordion$$$
 Customize accordion {applies_to}`stack: ga 9.4+`
-:   The expandable section in the standalone-mode left sidebar that groups the agent-scoped configuration pages: Overview, Skills, Plugins, and Tools. See [](standalone-and-flyout-modes.md#sidebar-mode).
+    {applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` **Connectors** is available in this section.
 
 ## D
 
@@ -142,9 +149,11 @@ $$$default-agent$$$
 Default agent {applies_to}`stack: ga 9.4+`
 :   The Elastic AI Agent, which is automatically created in each {{kib}} space and acts as the starting agent for new conversations. See [](builtin-agents-reference.md#elastic-ai-agent).
 
+    {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Not the same as the [](#space-default-agent).
+
 $$$default-model$$$
 Default model
-:   The LLM that {{agent-builder}} uses for any agent that doesn't explicitly select a different one. Configure it from **GenAI Settings**. See [](models.md#default-model-configuration).
+:   The LLM that {{agent-builder}} uses for any agent that doesn't explicitly select a different one. See [](models.md#change-the-default-model).
 
 ## E
 
@@ -158,11 +167,11 @@ Elastic Inference Service (EIS)
 
 $$$elastic-managed-llm$$$
 Elastic Managed LLM
-:   A pre-configured LLM provided by Elastic and powered by the Elastic Inference Service. On {{ech}} and {{serverless-full}}, an Elastic Managed LLM is available out of the box, so {{agent-builder}} works with no additional connector setup. See [](models.md#default-model-configuration).
+:   A pre-configured LLM provided by Elastic and powered by the Elastic Inference Service. On {{ech}} and {{serverless-full}}, an Elastic Managed LLM is available out of the box, so {{agent-builder}} works with no additional setup. See [](models.md#default-model-configuration).
 
 $$$enable-elastic-capabilities$$$
-Enable Elastic Capabilities {applies_to}`stack: ga 9.4+`
-:   The toggle on a custom agent's **Settings** tab that opts the agent in to all current and future Elastic-built skills, plugins, and tools. The toggle is off by default. See [](custom-agents.md#enable-elastic-capabilities).
+Elastic capabilities {applies_to}`stack: ga 9.4+`
+:   The toggle on an agent's **Settings** tab that opts the agent in to all current and future Elastic-built [tools](tools/builtin-tools-reference.md), [skills](builtin-skills-reference.md), and plugins. Enabled by default for built-in agents, disabled by default for custom agents. See [](agent-builder-agents.md#elastic-capabilities).
 
 $$$entity-store$$$
 Entity store
@@ -180,15 +189,29 @@ Flyout mode
 
 ## G
 
+$$$generative-ai-connector$$$
+Generative AI connector {applies_to}`stack: deprecated 9.5` {applies_to}`serverless: deprecated`
+:   A {{kib}} connector that connects {{agent-builder}} to an LLM provider. The connector types are OpenAI (which also covers Azure OpenAI and OpenAI-compatible providers), Amazon Bedrock, Google Gemini, and AI Connector. Distinct from a [](#connector), which connects {{agent-builder}} to non-LLM external services. Deprecated in favor of the [](#inference-endpoint). See [](models.md#configure-a-connector).
+
 $$$genai-settings$$$
 GenAI Settings {applies_to}`stack: ga 9.4+`
 :   The {{kib}} settings page where you configure the default model and other generative-AI options that affect {{agent-builder}}. See [](models.md#change-the-default-model).
+
+## H
+
+$$$human-in-the-loop$$$
+Human-in-the-loop (HITL)
+:   A pattern where an agent pauses during a conversation and waits for you to respond before it continues. {{agent-builder}} uses human-in-the-loop prompts to request confirmation for some actions, authorize access to external connectors, and ask clarifying questions. See [](chat.md#human-in-the-loop-prompts).
 
 ## I
 
 $$$index-search-tool$$$
 Index search tool
 :   A type of custom tool that performs natural-language search over a configured set of indices, aliases, or data streams. The tool selects an appropriate query strategy (keyword, semantic, or hybrid) automatically. See [](tools/index-search-tools.md#when-to-use-index-search-tools).
+
+$$$inference-endpoint$$$
+Inference endpoint
+:   An {{es}} resource that connects the cluster to a third-party or Elastic-managed model on EIS. {{agent-builder}} can use any inference endpoint that supports the `chat_completion` task type as a model source. Inference endpoints are managed from **Elastic inference**, **External inference**, or the [{{infer}} APIs]({{es-apis}}group/endpoint-inference). See [](models.md#add-an-inference-endpoint).
 
 $$$inline-tool$$$
 Inline tool
@@ -228,7 +251,7 @@ MCP tool {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview`
 
 $$$model$$$
 Model
-:   The LLM that an agent uses to reason and produce responses. Models are accessed through Elastic Managed LLMs or through GenAI connectors. See [](models.md#default-model-configuration).
+:   The LLM that an agent uses to reason and produce responses. {{agent-builder}} can use Elastic Managed LLMs or third-party models accessed through an [](#inference-endpoint). Models accessed through a [](#generative-ai-connector) are also supported, but that mechanism is deprecated. See [](models.md#use-additional-models).
 
 $$$model-selector$$$
 Model selector
@@ -236,7 +259,7 @@ Model selector
 
 $$$monitor-inference$$$
 `monitor_inference`
-:   The {{es}} cluster privilege required when an agent uses an AI connector that calls the {{es}} Inference API. Built-in tools such as `search` and `generate_esql`, and all index search tools, depend on this privilege. See [](permissions.md#es-cluster-privileges).
+:   The {{es}} cluster privilege required when an agent uses a model that calls the {{es}} Inference API, such as an [](#inference-endpoint) or the Elastic Managed LLM. Built-in tools such as `search` and `generate_esql`, and all index search tools, depend on this privilege when the selected model routes through the Inference API. See [](permissions.md#es-privileges).
 
 ## O
 
@@ -260,9 +283,13 @@ $$$reasoning$$$
 Reasoning
 :   The iterative process an agent follows to answer a request: analyzing the input, choosing tools, executing them, and incorporating results into a response. Each iteration is a _reasoning step_. See [](agent-builder-agents.md#how-agents-work).
 
+$$$reasoning-events$$$
+Reasoning events {applies_to}`stack: ga 9.5+`
+:   The inline sequence in Agent Chat that shows an agent's reasoning steps, tool calls, tool responses, and final answer in the order they happen. See [](chat.md#inspect-tool-calls-and-reasoning).
+
 $$$reasoning-panel$$$
-Reasoning panel
-:   The expandable section of the chat reply that shows the underlying reasoning steps, tool calls, and tool responses behind an agent's answer. See [](chat.md#inspect-tool-calls-and-reasoning).
+Reasoning panel {applies_to}`stack: removed 9.5`
+:   The pre-9.5 expandable section of the chat reply that showed the reasoning steps, tool calls, and tool responses behind an agent's answer. In 9.5 and later, Agent Chat uses inline reasoning events instead. See [](chat.md#inspect-tool-calls-and-reasoning).
 
 $$$rest-api$$$
 REST API
@@ -284,7 +311,7 @@ Skill {applies_to}`stack: ga 9.4+`
 
 $$$skill-library$$$
 Skill library {applies_to}`stack: ga 9.4+`
-:   The deployment-wide collection of custom skills. Any custom agent can pull skills from the library. Built-in skills appear alongside them as read-only entries. See [](custom-skills.md#create-a-custom-skill).
+:   The deployment-wide collection of custom skills. Any custom agent can pull skills from the library. Most built-in skills appear alongside them as read-only entries. See [](custom-skills.md#create-a-custom-skill).
 
 $$$slash-command$$$
 Slash command {applies_to}`stack: ga 9.4+`
@@ -296,7 +323,11 @@ Solution view
 
 $$$space$$$
 Space
-:   A {{kib}} space. Custom agents and custom tools are _space-aware_: they exist only in the space where they were created. The Elastic AI Agent is also space-aware. See [](/deploy-manage/manage-spaces.md) and [](permissions.md#working-with-spaces).
+:   A {{kib}} space. Custom agents and custom tools are _space-aware_: they exist only in the space where they were created. The Elastic AI Agent is also space-aware. See [](/deploy-manage/manage-spaces.md) and [](permissions.md#space-scope).
+
+$$$space-default-agent$$$
+Space default agent {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga`
+:   The only agent that users without the privilege to create and edit agents can use in the {{agent-builder}} UI for a {{kib}} space. Users with the privilege set it. See [](agent-builder-agents.md#space-default-agent).
 
 $$$standalone-mode$$$
 Standalone mode
@@ -316,12 +347,6 @@ $$$tool$$$
 Tool
 :   A modular function an agent can call to search, retrieve, or manipulate {{es}} data. Tools are the primary mechanism for grounding agent capabilities in your data. {{agent-builder}} provides built-in tools; you can also create custom tools of four types: {{esql}}, index search, MCP, and workflow. See [](tools.md#how-agents-use-tools).
 
-## V
-
-$$$visibility$$$
-Visibility
-:   A custom agent's sharing setting that controls who can see and edit it. Options are **Public** (anyone in the space), **Shared** (anyone can view; only owners and admins can edit), and **Private** (only owners and admins). See [](custom-agents.md#visibility-settings).
-
 ## W
 
 $$$workflow-tool$$$
@@ -330,4 +355,4 @@ Workflow tool {applies_to}`stack: preview 9.3+` {applies_to}`serverless: preview
 
 $$$workflows$$$
 Workflows
-:   Elastic's native automation engine for declarative, event-driven automation defined in YAML. {{agent-builder}} integrates with workflows in two directions: agents can trigger workflows through workflow tools, and workflows can call agents through the `ai.agent` and `kibana.request` steps. See [](agents-and-workflows.md#approaches).
+:   Elastic's native automation engine for declarative, event-driven automation defined in YAML. You can use {{agent-builder}} and workflows together in three ways: {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` [create workflows from Agent Chat](chat.md#create-skills-and-workflows-directly-from-chat), trigger existing workflows from agents through [workflow tools](tools/workflow-tools.md), and call agents from workflows through the [`ai.agent` and `kibana.request` steps](agents-and-workflows.md#approaches).

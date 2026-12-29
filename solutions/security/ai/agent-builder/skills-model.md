@@ -30,13 +30,13 @@ Refer to [Skills in {{agent-builder}}](/explore-analyze/ai-features/agent-builde
 
 ## Relationship to the standalone Threat Hunting Agent
 
-In {{stack}} 9.3 and earlier {{agent-builder}} documentation, {{elastic-sec}} documented a separate Threat Hunting Agent built-in agent. That standalone agent is deprecated starting in 9.4. Threat hunting workflows now use the Elastic AI Agent with the Threat Hunting skill enabled. For migration guidance, refer to the [Threat Hunting Agent](/explore-analyze/ai-features/agent-builder/builtin-agents-reference.md#threat-hunting-agent) section in the built-in agents reference.
+In {{stack}} 9.3 and earlier {{agent-builder}} documentation, {{elastic-sec}} documented a separate Threat Hunting Agent built-in agent. That standalone agent was removed in 9.4. Threat hunting workflows now use the Elastic AI Agent with the Threat Hunting skill enabled. For migration guidance, refer to the [Threat Hunting Agent](/explore-analyze/ai-features/agent-builder/builtin-agents-reference.md#threat-hunting-agent) section in the built-in agents reference.
 
 ## Frequently asked questions
 
 ### How is this different from Elastic AI Assistant?
 
-[Elastic AI Assistant](/solutions/security/ai/ai-assistant.md) is the legacy in-product assistant embedded across {{elastic-sec}} workflows. {{agent-builder}} is the platform for configurable agents, tools, and skills. Skills and tools in {{agent-builder}} replace the older split between broad capabilities and one-off workflows. For how skills relate to tools and prompts, refer to [Skills in {{agent-builder}}](/explore-analyze/ai-features/agent-builder/skills.md).
+[Elastic AI Assistant](/solutions/security/ai/ai-assistant.md) is the original in-product assistant embedded across {{elastic-sec}} workflows. {applies_to}`stack: deprecated 9.6+` {applies_to}`serverless: deprecated` AI Assistant is deprecated. Use {{agent-builder}} instead. {{agent-builder}} is the platform for configurable agents, tools, and skills. Skills and tools in {{agent-builder}} replace the older split between broad capabilities and one-off workflows. For how skills relate to tools and prompts, refer to [Skills in {{agent-builder}}](/explore-analyze/ai-features/agent-builder/skills.md).
 
 ### Can I use more than one skill in a conversation?
 

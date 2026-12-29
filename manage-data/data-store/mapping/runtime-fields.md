@@ -55,9 +55,15 @@ To balance search performance and flexibility, index fields that you’ll freque
 Use the [asynchronous search API]({{es-apis}}operation/operation-async-search-submit) to run searches that include runtime fields. This method of search helps to offset the performance impacts of computing values for runtime fields in each document containing that field. If the query can’t return the result set synchronously, you’ll get results asynchronously as they become available.
 
 ::::{important}
-Queries against runtime fields are considered expensive. If [`search.allow_expensive_queries`](../../../explore-analyze/query-filter/languages/querydsl.md#query-dsl-allow-expensive-queries) is set to `false`, expensive queries are not allowed and {{es}} will reject any queries against runtime fields.
+Queries against runtime fields are considered expensive. If [`search.allow_expensive_queries`](elasticsearch://reference/query-languages/querydsl.md#query-dsl-allow-expensive-queries) is set to `false`, expensive queries are not allowed and {{es}} will reject any queries against runtime fields.
 ::::
 
+
+## Runtime fields in {{esql}} [runtime-esql]
+
+In {{esql}}, runtime fields defined in the index mapping function as regular mapped fields. However, {{esql}} does not support defining new runtime fields at search time. To create computed columns at query time, use the [`EVAL`](elasticsearch://reference/query-languages/esql/commands/eval.md) command instead.
+
+Runtime fields are also different from unmapped fields. For information on how {{esql}} handles fields that don't exist in the mapping, refer to [Unmapped fields](elasticsearch://reference/query-languages/esql/esql-unmapped-fields.md).
 
 
 

@@ -1,4 +1,5 @@
 ---
+navigation_title: Self-managed cluster
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/dependencies-versions.html
   - https://www.elastic.co/guide/en/elastic-stack/current/installing-stack-demo-self.html
@@ -9,31 +10,14 @@ products:
   - id: elasticsearch
 ---
 
-# Self-managed cluster
+# Self-managed {{es}} cluster
 
 If you want to install Elastic on your own premises without the assistance of an [orchestrator](/deploy-manage/deploy.md#about-orchestration), then you can deploy a self-managed cluster. If you deploy a self-managed cluster, then you have complete control and responsibility over every aspect of your Elastic deployment.
 
 To quickly set up {{es}} and {{kib}} in Docker for local development or testing, jump to [](/deploy-manage/deploy/self-managed/local-development-installation-quickstart.md).
 
-:::{admonition} Simplify the deployment process
-Self-managed clusters are useful for local development, and for exploring Elastic features. However, Elastic offers several deployment options that can simplify the process of deploying and managing multi-node deployments, especially in production. They also allow you to deploy and manage multiple deployments from a single surface.
-
-Managed by Elastic:
-* [{{serverless-full}}](/deploy-manage/deploy/elastic-cloud/serverless.md)
-* [{{ech}}](/deploy-manage/deploy/elastic-cloud/cloud-hosted.md)
-
-Self-hosted options:
-* [{{eck}}](/deploy-manage/deploy/cloud-on-k8s.md)
-* [{{ece}}](/deploy-manage/deploy/cloud-enterprise.md)
-
-For a comparison of these deployment options, refer to [Choosing your deployment type](/deploy-manage/deploy.md#choosing-your-deployment-type) and [](/deploy-manage/deploy/deployment-comparison.md).
+:::{include} /deploy-manage/deploy/_snippets/deploy-options.md
 :::
-
-:::{admonition} Use cloud services in your self-managed cluster with Cloud Connect
-If you need to run Elastic on your own infrastructure, use [Cloud Connect](/deploy-manage/cloud-connect.md). Cloud connect enables you to use Elastic-managed cloud services in your self-managed cluster without having to install and manage their infrastructure yourself.
-
-This way, you can get faster access to new cloud features while still meeting your infrastructure requirements.
-:::: 
 
 ## Section overview
 
@@ -111,6 +95,12 @@ Monitor the performance of your Elastic environment, administer your license, se
 * [](/deploy-manage/license.md): Learn how to manage your Elastic license.
 * [](/deploy-manage/maintenance/start-stop-services.md): Learn how to isolate or deactivate parts of your Elastic environment to perform maintenance, or restart parts of Elastic.
 * [](/deploy-manage/maintenance/add-and-remove-elasticsearch-nodes.md): Learn how to add nodes to a cluster or remove them from a cluster to change the size and capacity of {{es}}.
+
+### Connect your cluster to {{ecloud}} for additional features
+
+Some Elastic features, such as [AutoOps](/deploy-manage/monitor/autoops.md) and [Elastic {{infer-cap}} Service](/explore-analyze/elastic-inference/eis.md), are available to self-managed clusters through Cloud Connect. Elastic runs these features on {{ecloud}}, and your cluster connects to them while it stays on your own infrastructure.
+
+To get started, refer to [Cloud Connect](/deploy-manage/cloud-connect.md).
 
 ### Upgrade
 

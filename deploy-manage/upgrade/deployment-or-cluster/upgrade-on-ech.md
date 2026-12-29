@@ -15,13 +15,17 @@ products:
 
 # Upgrade on {{ech}} (ECH)
 
-Once you are [prepared to upgrade](/deploy-manage/upgrade/prepare-to-upgrade.md), a single click in the {{ecloud}} console can upgrade a deployment to a newer version, add more processing capacity, change plugins, and enable or disable high availability, all at the same time. During the upgrade process, {{es}}, {{kib}}, Elastic APM, and all of your deployment components are upgraded simultaneously.
+When you upgrade your deployment from the {{ecloud}} console, {{ech}} upgrades the components it hosts, including {{es}}, {{kib}}, and any {{integrations-server}}, in a single plan. To also change capacity, plugins, or availability zones, you can [edit your deployment configuration](/deploy-manage/deploy/elastic-cloud/configure.md) as part of the same plan.
 
 {{ecloud}} only supports and enables upgrades to released versions that comply with the supported [upgrade paths](/deploy-manage/upgrade.md#upgrade-paths). Release candidate builds and master snapshots are not supported.
 
-::::{important}
-Although it’s simple to upgrade an {{ecloud}} deployment, the new version might include breaking changes that affect your application. Ensure you review breaking changes and deprecation logs, make any necessary changes, and test against the new version before upgrading your production deployment.
-::::
+## Before you begin
+
+Before you upgrade your {{ech}} deployment, make sure to [plan your upgrade](/deploy-manage/upgrade/plan-upgrade.md) and follow the [preparation steps](/deploy-manage/upgrade/prepare-to-upgrade.md), with special attention to the following items:
+
+- Review [breaking changes](/release-notes/index.md) and any relevant deprecation logs. Make any necessary changes and, when possible, [test the upgrade in a non-production environment](/deploy-manage/upgrade/plan-upgrade.md#test-in-a-non-production-environment) first.
+- [Verify that your clients are compatible](/deploy-manage/upgrade/plan-upgrade.md#compatibility-checks) with the target version.
+- Make sure your cluster has a recent, successful snapshot. If it doesn't, [take a snapshot on demand](/deploy-manage/upgrade/prepare-to-upgrade.md#create-a-snapshot-for-backup) before you start the upgrade.
 
 ## Availability during upgrades
 
@@ -47,6 +51,10 @@ Increasing the instance size above 1 GB [affects billing](/deploy-manage/cloud-o
 
 ## Perform the upgrade [perform-cloud-upgrade]
 
+::::{note}
+The steps in this section focus on upgrading from the {{ecloud}} UI. If you want to perform the upgrade through the API, use the dedicated [Upgrade deployment endpoint]({{cloud-apis}}operation/operation-upgrade-deployment).
+::::
+
 Log in to your {{ecloud}} environment:
 
 1. Log in to the [{{ech}} console](https://cloud.elastic.co/login).
@@ -65,18 +73,8 @@ To upgrade a deployment:
     If any incompatibilities are detected when you attempt to upgrade, the UI provides a link to the Upgrade Assistant, which checks for deprecated settings in your cluster and indices and helps you resolve them. If there are any issues that would prevent a successful upgrade, the upgrade is blocked. After resolving the issues, return to the **Hosted deployments** page and restart the upgrade. Also check the [release notes](/release-notes/index.md) to stay aware of changes and known issues for the version you're upgrading to.
     ::::
 
-
 Snapshots
-:   To keep your data safe during the upgrade process, a snapshot is taken automatically before any changes are made to your cluster. After a major version upgrade is complete and a snapshot of the upgraded cluster is available, all snapshots taken with the previous major version of {{es}} are stored in the snapshot repository.
-
-
-Security realm settings
-:   During the upgrade process, you are prompted to update the security realm settings if your user settings include a `xpack.security.authc.realms` value.
-
-    If the security realms are configured in `user_settings`, you’ll be prompted to modify the settings:
-
-    1. On the **Update security realm settings** window, edit the settings.
-    2. Click **Update settings**. If the security realm settings are located in `user_settings_override`, contact support to help you upgrade.
+:   For major upgrades, {{ech}} automatically attempts to take a snapshot before and after the upgrade. Snapshots taken with the previous major version of {{es}} remain in the snapshot repository.
 
 ## Archived settings [archived-settings]
 
@@ -85,4 +83,4 @@ Security realm settings
 
 ## Next steps
 
-Once you've successfully upgraded on {{ech}}, [upgrade your ingest components](/deploy-manage/upgrade/ingest-components.md), such as {{ls}}, {{agents}}, or {{beats}}.
+Once you've successfully upgraded on {{ech}}, you can [upgrade your ingest components](/deploy-manage/upgrade/ingest-components.md), such as {{ls}}, {{agents}}, or {{beats}}, to match your deployment's new version.

@@ -1,11 +1,12 @@
 ---
+description: Find out which prebuilt rules turn Elastic Defend detections into Elastic Security alerts, how those alerts get their names, and which fields identify the behavior rule behind an alert.
 mapped_pages:
   - https://www.elastic.co/guide/en/security/current/endpoint-protection-rules.html
   - https://www.elastic.co/guide/en/serverless/current/endpoint-protection-rules.html
 applies_to:
-  stack: all
+  stack: ga
   serverless:
-    security: all
+    security: ga
 products:
   - id: security
   - id: cloud-serverless
@@ -24,6 +25,8 @@ When endpoint protection rules are triggered, {{elastic-endpoint}} alerts are di
 
 * Malware Prevention Alert
 * Malware Detection Alert
+
+On a malicious behavior alert, `rule.name` and `rule.id` identify the {{elastic-endpoint}} behavior rule that detected the activity. Elastic publishes the logic of these behavior rules in the [`elastic/protections-artifacts`](https://github.com/elastic/protections-artifacts/tree/main/behavior/rules) repository. To identify the prebuilt rule that created the detection alert, use `kibana.alert.rule.uuid` or `kibana.alert.rule.rule_id`.
 
 
 ## Endpoint Security rule [endpoint-sec-rule]
@@ -54,7 +57,7 @@ If you choose to use the feature-specific protection rules, we recommend that yo
 ::::
 
 
-To use these rules, you need to manually enable them from the **Rules** page in the {{security-app}}. Follow the instructions for [installing and enabling Elastic prebuilt rules](../detect-and-alert/install-prebuilt-rules.md#load-prebuilt-rules).
+To use these rules, you need to manually enable them from the **{{siem-rules-ui}}** page in the {{security-app}}. Follow the instructions for [installing and enabling Elastic prebuilt rules](../detect-and-alert/install-prebuilt-rules.md#load-prebuilt-rules).
 
 
 ## Endpoint security exception handling [_endpoint_security_exception_handling]

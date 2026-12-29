@@ -1,18 +1,26 @@
 ---
-description: Learn how to use the Elastic Cloud Managed OTLP Endpoint to send logs, metrics, and traces to Elastic Serverless and Elastic Cloud Hosted.
+navigation_title: "Quickstart: Send OTLP data to Elastic Cloud"
+description: Configure the Managed OTLP Endpoint to send logs, metrics, and traces from any OTLP-compatible collector or SDK to Elastic Serverless or Elastic Cloud Hosted.
 mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/collect-data-with-native-otlp.html
 applies_to:
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
   deployment:
-    ech:
+    ech: ga
+products:
+  - id: cloud-serverless
+  - id: cloud-hosted
+  - id: observability
 ---
 
 # Quickstart: Send OTLP data to Elastic Serverless or Elastic Cloud Hosted
 
-You can send OpenTelemetry data to Elastic Serverless and Elastic Cloud Hosted using the {{motlp}} endpoint.
+Use this guide if you have an existing OTLP-compatible collector or SDK and want to send data directly to Elastic using the {{motlp}} — without switching to {{edot}}.
 
-The {{motlp}} provides an endpoint for OpenTelemetry SDKs and Collectors to send telemetry data, with Elastic handling scaling, data processing, and storage. Refer to [{{motlp}}](opentelemetry://reference/motlp.md) for more information.
+The {{motlp}} provides an endpoint for OpenTelemetry SDKs and Collectors to send telemetry data, with Elastic handling scaling, data processing, and storage. Refer to [{{motlp}}](/reference/managed-inputs/managed-otlp-endpoint.md) for more information.
 
 The {{motlp}} is designed for the following use cases:
 
@@ -38,25 +46,30 @@ Follow these steps to send data to Elastic using the {{motlp}}.
 ::::{applies-item} serverless:
 1. Log in to the {{ecloud}} Console.
 2. Find your project and select **Manage**.
-3. In the **Application endpoints, cluster and component IDs** section, select **Ingest**.
-4. Copy the endpoint value.
+3. Under **Application endpoints**, select **OpenTelemetry**.
+4. Copy the **Direct endpoint** value from the flyout.
 
 :::{tip}
-Alternatively, from within your project, go to **Add data**, select **Applications**, then **OpenTelemetry**, and copy the endpoint value. The Add data wizard also generates a pre-configured API key for authentication with the {{motlp}}. Copy the authentication headers value from the same screen to skip the next step.
+:applies_to: {"serverless": {"observability": "ga"}}
+Alternatively, from within your Observability project, go to **Add data** and select **OpenTelemetry** under **Applications**. In **Configure the OpenTelemetry SDK**, copy the `OTEL_EXPORTER_OTLP_ENDPOINT` value. The same step shows an `OTEL_EXPORTER_OTLP_HEADERS` value in the form `Authorization=ApiKey <key>`, which contains a pre-configured API key for the {{motlp}}. Copy the `<key>` part to skip the next step.
 :::
 ::::
 
 ::::{applies-item} ech:
 1. Log in to the {{ecloud}} Console.
 2. From the home page, find your deployment in **Hosted deployments**, and select **Manage**.
-3. In the **Application endpoints, cluster and component IDs** section, select **Managed OTLP**.
-4. Copy the public endpoint value.
+3. Under **Application endpoints, cluster and component IDs**, select **Managed OTLP**.
+4. Copy the **Direct endpoint** value from the flyout.
 ::::
 :::::
 
 ::::::
 
 ::::::{step} Create an API key
+
+:::{note}
+The {{motlp}} validates API keys using {{product.apm}} application privileges. Index-level privilege scoping is not yet supported, meaning that API keys with custom index-level role descriptors return a `PermissionDenied` error.
+:::
 
 :::::{applies-switch}
 ::::{applies-item} serverless:
@@ -69,11 +82,11 @@ Alternatively, from within your project, go to **Add data**, select **Applicatio
     ```json
     {
       "otlp_writer": {
-        "cluster": [],
-        "indices": [
+        "applications": [
           {
-            "names": ["traces-*.otel-*", "metrics-*.otel-*", "logs-*.otel-*"],
-            "privileges": ["auto_configure", "create_doc"]
+            "application": "apm",
+            "resources": ["*"],
+            "privileges": ["event:write"]
           }
         ]
       }
@@ -92,11 +105,11 @@ POST /_security/api_key
   "name": "otlp-writer",
   "role_descriptors": {
     "otlp_writer": {
-      "cluster": [],
-      "indices": [
+      "applications": [
         {
-          "names": ["traces-*.otel-*", "metrics-*.otel-*", "logs-*.otel-*"],
-          "privileges": ["auto_configure", "create_doc"]
+          "application": "apm",
+          "resources": ["*"],
+          "privileges": ["event:write"]
         }
       ]
     }
@@ -104,7 +117,7 @@ POST /_security/api_key
 }
 ```
 :::{note}
-The API key authenticates the OTLP shipper to the {{motlp}} and authorizes writes to the destination {{es}} data streams. The `auto_configure` and `create_doc` privileges are required for all target data streams. The patterns above cover all dataset names for the three OTLP signal types. If you use data streams outside the `*.otel-*` pattern, add the corresponding index patterns to the `names` list.
+The API key authenticates the OTLP shipper to the {{motlp}}. To send data through the endpoint, the API key needs, at minimum, the `event:write` privilege for the `apm` application.
 :::
 :::
 ::::
@@ -118,11 +131,11 @@ The API key authenticates the OTLP shipper to the {{motlp}} and authorizes write
     ```json
     {
       "otlp_writer": {
-        "cluster": [],
-        "indices": [
+        "applications": [
           {
-            "names": ["traces-*.otel-*", "metrics-*.otel-*", "logs-*.otel-*"],
-            "privileges": ["auto_configure", "create_doc"]
+            "application": "apm",
+            "resources": ["*"],
+            "privileges": ["event:write"]
           }
         ]
       }
@@ -141,17 +154,20 @@ POST /_security/api_key
   "name": "otlp-writer",
   "role_descriptors": {
     "otlp_writer": {
-      "cluster": [],
-      "indices": [
+      "applications": [
         {
-          "names": ["traces-*.otel-*", "metrics-*.otel-*", "logs-*.otel-*"],
-          "privileges": ["auto_configure", "create_doc"]
+          "application": "apm",
+          "resources": ["*"],
+          "privileges": ["event:write"]
         }
       ]
     }
   }
 }
 ```
+:::{note}
+The API key authenticates the OTLP shipper to the {{motlp}}. The `event:write` privilege for the `apm` application is the minimum required to send data through the endpoint.
+:::
 :::
 ::::
 :::::
@@ -222,7 +238,7 @@ env:
 ```
 
 :::{important}
-When creating a Kubernetes secret, always encode the full string in Base64, including the scheme (for example, `ApiKey abc123`).
+Always include the `ApiKey` scheme in the stored value. `kubectl create secret --from-literal` encodes the value for you. If you write the Secret manifest by hand instead, Base64-encode the full string, including the scheme, and put it under `data:`.
 :::
 ::::
 
@@ -232,19 +248,20 @@ When creating a Kubernetes secret, always encode the full string in Base64, incl
 
 :::::::
 
-## Differences from the Elastic APM Endpoint
+## Differences from the Elastic APM endpoint
 
-The Elastic Cloud Managed OTLP Endpoint ensures that OpenTelemetry data is stored without any schema translation, preserving both OpenTelemetry semantic conventions and resource attributes. It supports ingesting OTLP logs, metrics, and traces in a unified manner, ensuring consistent treatment across all telemetry data.
+:::{include} /solutions/observability/get-started/opentelemetry/_snippets/motlp-vs-apm-endpoint.md
+:::
 
 ## Troubleshooting
 
-Refer to the [Troubleshoot EDOT](opentelemetry://reference/motlp/troubleshooting.md) guide for troubleshooting information for the {{motlp}}.
+Refer to [Troubleshoot the {{motlp}}](/reference/managed-inputs/troubleshooting.md).
 
 ## Provide feedback
 
 Help improve the Elastic Cloud Managed OTLP Endpoint by sending us feedback in our [discussion forum](https://discuss.elastic.co/c/apm) or [community Slack](https://elasticstack.slack.com/signup#/domain-signup).
 
-For EDOT collector feedback, open an issue in the [elastic-agent repository](https://github.com/elastic/elastic-agent/issues).
+For {{agent}} feedback, open an issue in the [elastic-agent repository](https://github.com/elastic/elastic-agent/issues).
 
 ## What's next
 

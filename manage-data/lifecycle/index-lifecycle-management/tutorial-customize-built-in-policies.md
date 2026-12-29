@@ -48,7 +48,7 @@ Once applied, your customized policy will govern any new indices created after t
 
 * If you're looking for a more advanced use case, such as customizing an ILM policy for a selected set of data streams in one or more integrations or namespaces, check the set of tutorials in [](/reference/fleet/data-streams-ilm-tutorial.md) in the {{fleet}} and {{agent}} reference documentation.
 
-    These tutorials go into greater depth about creating and using `@custom` component templates. For example, the tutorial [Apply an ILM policy to all data streams generated from {{fleet}} integrations across all namespaces](/reference/fleet/data-streams-scenario1.md) shows how to create and use the `logs@custom` and `metrics@custom` component templates to customize {{ilm-init}} policies associated with data streams in integrations.
+    These tutorials go into greater depth about creating and using `@custom` component templates. For example, the tutorial [](/reference/fleet/data-streams-scenario1.md) shows how to create and use the `logs@custom` and `metrics@custom` component templates to customize {{ilm-init}} policies associated with data streams in integrations.
 :::
 
 ## Scenario [example-using-index-lifecycle-policy-scenario]
@@ -167,7 +167,7 @@ Many {{es}} managed index templates include one or more `@custom` component temp
 
 For example, if you're ingesting OpenTelemetry (OTel) logs, any OTel log data streams and their backing indices are configured by the `logs-otel@template` managed index template. That index template automatically applies settings defined in the `logs@custom` and the `logs-otel@custom` template when they exist.
 
-Go to **Index Management > Index Templates** and select any managed index to view the `@custom` component templates associated with it. 
+Go to **Index Management** → **Index Templates** and select any managed index to view the `@custom` component templates associated with it. 
 
 :::{image} /manage-data/images/elasticsearch-reference-tutorial-custom-policies-otel-template.png
 :alt: A screenshot showing the logs@custom and logs-otel@custom component templates associated with the logs-otel@template index template.

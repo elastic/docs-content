@@ -1,21 +1,23 @@
 ---
-navigation_title: Hosts / VMs
-description: Learn how to set up the EDOT Collector and EDOT SDKs to collect host metrics, logs and application traces.
+navigation_title: Hosts and VMs
+description: Learn how to set up Elastic Agent and EDOT SDKs to collect host metrics, logs, and application traces.
 applies_to:
-  stack:
-  serverless:
-    observability:
-  product:
-    edot_collector: ga
+  deployment:
+    self: ga
 products:
-  - id: cloud-serverless
   - id: observability
   - id: edot-collector
 ---
 
-# Quickstart for hosts / VMs on self-managed deployments
+# Quickstart for hosts and VMs on self-managed deployments
 
-Learn how to set up the EDOT Collector and EDOT SDKs to collect host metrics, logs and application traces.
+Learn how to set up the {{agent}} and EDOT SDKs to collect host metrics, logs, and application traces.
+
+## Prerequisites
+
+- A self-managed {{stack}} deployment running version 9.0 or later.
+- The host or VM running a supported operating system (Linux, macOS, or Windows).
+- A user with the **Integrations: All** and **Fleet: Agent policies: All** {{kib}} privileges to install the content packs. The manual installation steps also need the `manage_own_api_key` cluster privilege to create the API key.
 
 ## Guided setup
 
@@ -24,16 +26,16 @@ Learn how to set up the EDOT Collector and EDOT SDKs to collect host metrics, lo
 
 ## Manual installation
 
-Follow these steps to deploy the EDOT Collector and EDOT OTel SDKs.
+Follow these steps to deploy the {{agent}} and EDOT SDKs.
 
 ::::::{stepper}
 
-:::::{step} Download the EDOT Collector
+:::::{step} Download the {{agent}}
 
-[Download the EDOT Collector](elastic-agent://reference/edot-collector/download.md) for your operating system, extract the archive and move to the extracted directory.
+[Download the {{agent}}](elastic-agent://reference/edot-collector/download.md) for your operating system, extract the archive and move to the extracted directory.
 :::::
 
-:::::{step} Configure the EDOT Collector
+:::::{step} Configure the {{agent}}
 
 Retrieve your [{{es}} endpoint](/solutions/elasticsearch-solution-project/search-connection-details.md) and [API key](/deploy-manage/api-keys/elasticsearch-api-keys.md) and replace `<ELASTICSEARCH_ENDPOINT>` and `<ELASTIC_API_KEY>` before applying the following command.
 
@@ -81,12 +83,12 @@ $content | Set-Content .\otel.yml
 
 :::::
 
-:::::{step} Run the EDOT Collector
+:::::{step} Run the {{agent}}
 
-Run the following command to run the EDOT Collector.
+Run the following command to run the {{agent}}.
 
 :::{note}
-The Collector will open the ports `4317` and `4318` to receive application data from locally running OTel SDKs.
+By default, the Collector opens ports `4317` and `4318` to receive application data from locally running EDOT SDKs.
 :::
 
 ::::{tab-set}
@@ -107,7 +109,7 @@ sudo ./otelcol --config otel.yml
 
 :::::{step} (Optional) Instrument your applications
 
-To collect telemetry from applications and use the EDOT Collector as a gateway,
+To collect telemetry from applications and use the {{agent}} as a gateway,
 instrument your target applications following the setup instructions:
 
 - [Android](apm-agent-android://reference/edot-android/index.md)
@@ -118,26 +120,28 @@ instrument your target applications following the setup instructions:
 - [PHP](elastic-otel-php://reference/edot-php/setup/index.md)
 - [Python](elastic-otel-python://reference/edot-python/setup/index.md)
 
-Configure your SDKs to send the data to the local EDOT Collector using OTLP/gRPC (`http://localhost:4317`) or OTLP/HTTP (`http://localhost:4318`).
+Configure your SDKs to send the data to the local {{agent}} using OTLP/gRPC (`http://localhost:4317`) or OTLP/HTTP (`http://localhost:4318`).
 
 :::{tip}
-Activate Central Configuration to configure your EDOT SDKs from within {{product.kibana}}. Refer to [EDOT SDKs Central Configuration](opentelemetry://reference/central-configuration.md).
+:applies_to: stack: preview 9.1+
+Enable central configuration to configure your EDOT SDKs from within {{product.kibana}}. Refer to [Central configuration for EDOT SDKs](opentelemetry://reference/central-configuration.md).
 :::
 :::::
 
 :::::{step} Install the content pack
 
-Install the **[System OpenTelemetry Assets](integration-docs://reference/system_otel.md)** integration in {{kib}}.
+In {{kib}}, find **{{integrations}}** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). Search for **[System OpenTelemetry Assets](integration-docs://reference/system_otel.md)**, open the integration, and select **Install System OpenTelemetry Assets**.
 
 :::::
 
 :::::{step} Explore your data
 
-Go to {{kib}} and select **Dashboards** to explore your newly collected data.
+:::{include} ../../_snippets/explore-your-data.md
+:::
 
 :::::
 ::::::
 
 ## Troubleshooting
 
-Having issues with EDOT? Refer to the [Troubleshooting common issues with the EDOT Collector](/troubleshoot/ingest/opentelemetry/edot-collector/index.md) and [Troubleshooting the EDOT SDKs](/troubleshoot/ingest/opentelemetry/edot-sdks/index.md) for help.
+Having issues with {{edot}}? Refer to the [Troubleshooting common issues with the {{agent}}](/troubleshoot/ingest/opentelemetry/edot-collector/index.md) and [Troubleshooting the EDOT SDKs](/troubleshoot/ingest/opentelemetry/edot-sdks/index.md) for help.

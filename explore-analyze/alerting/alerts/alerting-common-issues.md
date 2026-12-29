@@ -9,9 +9,9 @@ products:
   - id: kibana
 ---
 
-# Common issues with {{kib}} alerting [alerting-common-issues]
+# Common issues with {{alerting-v1-system}} [alerting-common-issues]
 
-This page describes how to resolve common problems you might encounter with Alerting.
+This page describes how to resolve common problems you might encounter with {{alerting-v1-system}}.
 
 ## Rules with small check intervals run late [rules-small-check-interval-run-late]
 
@@ -51,7 +51,7 @@ A connector gets a TLS socket error when connecting to the server to run an acti
 
 **Solution**
 
-Configuration options are available to specialize connections to TLS servers, including ignoring server certificate validation and providing certificate authority data to verify servers using custom certificates. For more details, see [Action settings](kibana://reference/configuration-reference/alerting-settings.md#action-settings).
+Configuration options are available to specialize connections to TLS servers, including ignoring server certificate validation and providing certificate authority data to verify servers using custom certificates. For more details, see [Action settings](kibana://reference/configuration-reference/alerting-settings.md).
 
 ## Rules take a long time to run [rules-long-run-time]
 
@@ -79,7 +79,7 @@ and in the [details page](create-manage-rules.md#rule-details):
 :screenshot:
 :::
 
-If you want your rules to run longer, update the `xpack.alerting.rules.run.timeout` configuration in your [Alerting settings](kibana://reference/configuration-reference/alerting-settings.md#alert-settings). You can also target a specific rule type by using `xpack.alerting.rules.run.ruleTypeOverrides`.
+If you want your rules to run longer, update the `xpack.alerting.rules.run.timeout` configuration in your [Alerting settings](kibana://reference/configuration-reference/alerting-settings.md). You can also target a specific rule type by using `xpack.alerting.rules.run.ruleTypeOverrides`.
 
 Rules that consistently run longer than their [check interval](create-manage-rules.md#create-edit-rules) may produce unexpected results. If the average run duration, visible on the [details page](create-manage-rules.md#rule-details), is greater than the check interval, consider increasing the check interval.
 
@@ -248,7 +248,7 @@ This error happens when the `xpack.encryptedSavedObjects.encryptionKey` value us
 | --- | --- |
 | If the value in `xpack.encryptedSavedObjects.encryptionKey` was manually changed, and the previous encryption key is still known. | Ensure any previous encryption key is included in the keys used for [decryption only](kibana://reference/configuration-reference/security-settings.md#xpack-encryptedsavedobjects-keyrotation-decryptiononlykeys). |
 | If another {{kib}} instance with a different encryption key connects to the cluster. | The other {{kib}} instance might be trying to run the rule using a different encryption key than what the rule was created with. Ensure the encryption keys among all the {{kib}} instances are the same, and setting [decryption only keys](kibana://reference/configuration-reference/security-settings.md#xpack-encryptedsavedobjects-keyrotation-decryptiononlykeys) for previously used encryption keys. |
-| If other scenarios don’t apply. | Generate a new API key for the rule. For example, in **{{stack-manage-app}} > {{rules-ui}}**, select **Update API key** from the action menu. |
+| If other scenarios don’t apply. | Generate a new API key for the rule. For example, in **{{stack-manage-app}}** → **{{rules-ui}}**, select **Update API key** from the action menu. |
 
 ## Rules stop running after upgrade [known-issue-upgrade-rule]
 
@@ -262,4 +262,4 @@ Alerting rules that were created or edited in 8.2 stop running after you upgrade
 
 **Solution**:
 
-Upgrade to 8.3.2 or later releases to avoid the problem. To fix failing rules, go to **{{stack-manage-app}} > {{rules-ui}}** and multi-select the rules. Choose **Manage rules > Update API Keys** to generate new API keys. For more details about API key authorization, refer to [API keys](alerting-setup.md#alerting-authorization).
+Upgrade to 8.3.2 or later releases to avoid the problem. To fix failing rules, go to **{{stack-manage-app}}** → **{{rules-ui}}** and multi-select the rules. Choose **Manage rules** → **Update API Keys** to generate new API keys. For more details about API key authorization, refer to [API keys](alerting-setup.md#alerting-authorization).

@@ -59,8 +59,11 @@ The end date is related to the check interval for the rule. You can use this vie
 
 There is a rich set of HTTP endpoints to introspect and manage rules and connectors. One of the HTTP endpoints available for actions is the run connector API. You can use this to “test” an action. For instance, if you have a server log action created, you can run it via curling the endpoint:
 
+::::{include} /deploy-manage/_snippets/curl-k-generic.md
+::::
+
 ```txt
-curl -X POST -k \
+curl -X POST \
  -H 'kbn-xsrf: foo' \
  -H 'content-type: application/json' \
  api/actions/connector/a692dc89-15b9-4a3c-9e47-9fb6872e49ce/_execute \
@@ -80,6 +83,9 @@ kbn-action execute a692dc89-15b9-4a3c-9e47-9fb6872e49ce ‘{"params":{"subject":
 ```
 
 The result of this HTTP request (and printed to stdout by [kbn-action](https://github.com/pmuellr/kbn-action)) will be data returned by the action, along with error messages if errors were encountered.
+
+:::{include} /explore-analyze/alerting/alerts/_snippets/email-connector-test-message.md
+:::
 
 
 ## Look for error banners [alerting-error-banners]
@@ -210,4 +216,4 @@ The following limitations and known problems apply to the {{version.stack}} rele
 
 ### Alert visibility [_alert_visibility]
 
-If you create a rule in the {{observability}} or {{security-app}}, its alerts are not visible in **{{stack-manage-app}} > {{rules-ui}}**. You can view them only in the {{kib}} app where you created the rule. If you use the create rule API, the visibility of the alerts is related to the `consumer` property.
+If you create a rule in the {{observability}} or {{security-app}}, its alerts are not visible in **{{stack-manage-app}}** → **{{rules-ui}}**. You can view them only in the {{kib}} app where you created the rule. If you use the create rule API, the visibility of the alerts is related to the `consumer` property.

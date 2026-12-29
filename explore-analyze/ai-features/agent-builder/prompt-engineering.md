@@ -35,6 +35,8 @@ When you chat with an agent, your message is combined with the agent's system-le
 
 This means your chat prompts work together with the agent's instructions. A well-designed custom agent with clear instructions requires less detailed chat prompts, while a general-purpose built-in agent may need more specific prompts to achieve the same results.
 
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The instructions of every agent also include [details about the deployment](agent-builder-agents.md#elastic-deployment-awareness) it runs in, such as the environment and the project type or {{stack}} version.
+
 :::{tip}
 To understand the baseline reasoning patterns of your agent, refer to the official prompt engineering guides provided by LLM vendors. Understanding the "system prompt" philosophy of the underlying model helps you write instructions and chat prompts that complement, rather than contradict, the model's native behavior.
 :::
@@ -46,7 +48,7 @@ Not every task benefits from prompt engineering. Some tasks are better suited to
 | Task requirement | Recommended approach |
 | :--- | :--- |
 | **High accuracy & sequential steps** | **Workflow**: Use a Workflow for logic that must be executed in a specific order (for example Step 1 must complete before Step 2). Hard-coded logic is more reliable than probabilistic reasoning. |
-| **Independent, complex tasks** | **Specialized agents**: Break tasks into sub-agents to keep the context window focused and reduce tool-selection errors. |
+| **Independent, complex tasks** | **Specialized agents**: Break tasks into [subagents](agent-builder-agents.md#subagents) to keep the context window focused and reduce tool-selection errors. |
 | **Open-ended discovery** | **Agent**: Use a standard agent when the path to a solution requires dynamic reasoning or varied data exploration. |
 
 :::{tip}
@@ -125,11 +127,9 @@ Define formatting rules to ensure consistency between the LLM, the tools, and th
 
 ### Instruct agents to search remote clusters
 
-[Index search tools](tools/index-search-tools.md) do not automatically discover remote cluster indices. If your data spans multiple clusters, add custom instructions that tell the agent to query remote clusters using the `remote_cluster:index_name` syntax in {{esql}} queries.
+If your data spans multiple clusters, create an [index search tool](tools/index-search-tools.md) with a cross-cluster target pattern such as `remote_cluster:logs-*`. Add a descriptive tool name and description so the agent knows when to route queries to the remote cluster.
 
-For example, you could add an instruction like: "When searching for security logs, also query the `remote_dc:logs-security-*` index on the remote cluster."
-
-To learn more about cross-cluster search limitations, refer to [Limitations](limitations-known-issues.md#cross-cluster-search-limitations).
+To learn more, refer to [Index search tools](tools/index-search-tools.md#common-patterns).
 
 ## Error handling and guardrails
 

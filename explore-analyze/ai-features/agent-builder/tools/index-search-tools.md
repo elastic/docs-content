@@ -50,18 +50,29 @@ Index search tools support the following configuration parameters:
 `custom_instructions` (optional)
 :   Domain-specific guidance for {{esql}} query generation. For example: `"Always include @timestamp and filter out records where environment='test'"`.
 
+`include_frozen` (optional) {applies_to}`stack: ga 9.4.9+`
+:   Whether the tool searches data stored in the [frozen tier](/manage-data/lifecycle/data-tiers.md#frozen-tier). Defaults to `false`.
+
+    In **Data tiers**, select **Include frozen tier data**. Searching frozen tier data is slow and can cause the tool to time out. For more information, refer to [Frozen tier data excluded by default](../limitations-known-issues.md#frozen-tier-data).
+
 ## How it works
 
 When an agent calls an index search tool:
 
 1. The agent provides a natural language query (for example, "find recent errors related to authentication")
-2. The tool analyzes the query intent and available indices
+2. The tool selects a single index from the configured pattern based on the query intent and available index metadata
 3. It automatically orchestrates built-in tools to:
-   - Explore the index structure and mappings
+   - Explore the selected index's structure and mappings
    - Generate appropriate queries ({{esql}} or query DSL)
    - Execute semantic search if relevant
    - Rank and format results
 4. Returns results in a format the agent can interpret and present
+
+:::{important}
+Even when the configured pattern matches multiple indices, the tool selects only one index per query. It does not search across all matching indices simultaneously.
+
+If your use case requires searching across multiple indices in a single query, use the built-in [search tool](builtin-tools-reference.md#agent-builder-builtin-search-tool) instead, which supports multi-index {{esql}} queries across index patterns. {applies_to}`stack: ga 9.4+`
+:::
 
 To help agents make better decisions during the source selection phase, you can optimize your index metadata and tool configurations.
 
@@ -122,6 +133,7 @@ The following examples show typical index patterns and domain-specific tool conf
 
 * **Wildcard patterns**: `logs-*`, `metrics-*`, `events-*`
 * **Specific indices**: `products`, `users`, `orders`
+* **Cross-cluster patterns** {applies_to}`stack: ga 9.4+`: `remote_cluster:logs-*`, `cluster_a:events-*`. For previous versions, refer to [Cross-cluster search support](../limitations-known-issues.md#cross-cluster-search-support).
 
 Instead of creating a single generic search tool, consider creating multiple focused tools that target specific data domains. This gives the agent a smaller, higher-quality list of potential data sources, reducing the chance of retrieving irrelevant data.
 
@@ -139,6 +151,16 @@ Instead of creating a single generic search tool, consider creating multiple foc
 **Pattern**: `finance-invoices-*`
 
 **Description**: "Search through settled and pending invoices. Use this to retrieve payment status, billing addresses, or invoice details for accounting queries."
+:::
+
+:::{dropdown} Cross-cluster search tool example
+**Tool name**: `Search Remote Logs`
+
+**Pattern**: `remote_cluster:logs-*`
+
+**Description**: "Search log data stored on remote_cluster. Use this tool when the user asks about remote logs or logs on a specific remote cluster."
+
+Index search tools only search remote clusters when you explicitly configure a cross-cluster pattern. Without a remote pattern, the tool resolves indices locally.
 :::
 
 :::{dropdown} Security alerts tool example

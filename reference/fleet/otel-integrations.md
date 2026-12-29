@@ -18,10 +18,6 @@ To display the available OpenTelemetry integration packages:
 1. In {{kib}}, find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Select the **OpenTelemetry** category.
 
-:::{note}
-Some OpenTelemetry integrations are in technical preview and only appear in the list when you enable the setting to show beta integrations.
-:::
-
 There are two types of OpenTelemetry integration packages:
 
 - Input packages which include an OTel Collector configuration.
@@ -42,10 +38,12 @@ When the integration policy for the input package is created, {{fleet}} creates 
 
 On the OpenTelemetry input package's **Configs** page, you can view a generated sample configuration, which you can use as a starting point to set up the integration on a standalone {{agent}}. 
 
-This is a partial configuration because it doesn't include an exporter component. For more information on setting up the exporter, refer to [{{es}} exporter](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md).
+This is a partial configuration because it doesn't include an exporter component. OpenTelemetry input packages support sending data using the {{es}} output. For more information on setting up the exporter, refer to [{{es}} exporter](elastic-agent://reference/edot-collector/components/elasticsearchexporter.md).
 
 :::{note}
-Currently, OpenTelemetry input packages only support sending data using the {{es}} output.
+:applies_to: {serverless: preview, stack: preview 9.5+}
+
+The [remote {{es}} output](/reference/fleet/remote-elasticsearch-output.md) is also supported as an exporter target.
 :::
 
 Only {{agents}} on version 9.2 or later can collect OTel data using OpenTelemetry input packages. OpenTelemetry input packages added to an agent policy do not affect enrolled agents on prior versions.

@@ -122,10 +122,7 @@ Attaching indicators to cases provides more context and available actions for yo
 To add indicators to cases:
 
 1. From the Indicators table, click the **More actions** (**…**) menu. Alternatively, open an indicator’s details, then select **Take action**.
-2. Select one of the following:
-
-    * **Add to existing case**: From the **Select case** dialog box, select the case to which you want to attach the indicator.
-    * **Add to new case**: Configure the case details. Refer to [Open a new case](/explore-analyze/cases/create-cases.md) to learn more about opening a new case.
+2. Select **Add to case** (or, depending on your version, **Add to new case** or **Add to existing case**). Then select an existing case, or configure the details of a new case. Refer to [Open a new case](/explore-analyze/cases/create-cases.md) to learn more about opening a new case.
 
     The indicator is added to the case as a new comment.
 
@@ -174,5 +171,9 @@ You can add indicator values to the blocklist from the Indicators table or the I
 ::::{note}
 Refer to [Blocklist](/solutions/security/manage-elastic-defend/blocklist.md) for more information about blocklist entries.
 ::::
+
+## Automate threat-intel enrichment with workflows [indicators-automate-enrichment]
+
+Use [Elastic Workflows](/explore-analyze/workflows.md) to query external threat-intel providers on demand or in response to an alert, attach the result to the alert's case, and gate downstream actions on the reputation score. The [Enrich an alert with threat intelligence](/explore-analyze/workflows/use-cases/security/automate-security-operations/enrich-alert-with-threat-intel.md) workflow shows the pattern using a VirusTotal hash lookup.
 
 

@@ -1,5 +1,6 @@
 ---
 navigation_title: "Syntax quick reference"
+description: "Quick reference for commonly used Markdown syntax elements in Elastic documentation, including directives, metadata, and tagging."
 ---
 
 # Syntax quick reference
@@ -18,6 +19,7 @@ Contributing to [elastic.co/guide](https://www.elastic.co/guide/index.html)? Ref
 ## Admonitions
 
 Use admonitions to caution users, or to provide helpful tips or extra information.
+Admonitions work best when they flag something the reader shouldn't miss, so use them sparingly. Before adding one, consider whether the text could be part of the body. If readers need it to understand or complete the task, it usually belongs in the main flow. Reserve warnings and cautions for real risk, such as data loss, security issues, or irreversible actions, and try to avoid more than one in the same section.
 
 ::::{dropdown} Types
 :open:
@@ -184,12 +186,12 @@ The `applies-switch` directive creates tabbed content where each tab displays an
 ```markdown
 ::::{applies-switch}
 
-:::{applies-item} stack: ga 9.0+
-Content for Stack
-:::
-
 :::{applies-item} serverless: ga
 Content for Serverless
+:::
+
+:::{applies-item} stack: ga 9.0+
+Content for Stack
 :::
 
 ::::
@@ -200,12 +202,12 @@ Content for Serverless
 :open:
 ::::{applies-switch}
 
-:::{applies-item} stack: ga 9.0+
-Content for Stack
-:::
-
 :::{applies-item} serverless: ga
 Content for Serverless
+:::
+
+:::{applies-item} stack: ga 9.0+
+Content for Stack
 :::
 
 ::::
@@ -528,7 +530,7 @@ Include icons inline using the `` {icon}`icon-name` `` syntax.
 :open:
 ```markdown
 Click the {icon}`gear` **Settings** icon.
-Status: {icon}`checkCircle` Success | {icon}`warning` Warning | {icon}`error` Error
+Status: {icon}`check_circle` Success | {icon}`warning` Warning | {icon}`error` Error
 ```
 :::
 
@@ -536,7 +538,7 @@ Status: {icon}`checkCircle` Success | {icon}`warning` Warning | {icon}`error` Er
 :open:
 Click the {icon}`gear` **Settings** icon.
 
-Status: {icon}`checkCircle` Success | {icon}`warning` Warning | {icon}`error` Error
+Status: {icon}`check_circle` Success | {icon}`warning` Warning | {icon}`error` Error
 :::
 
 **DOs**<br>

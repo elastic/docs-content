@@ -63,7 +63,10 @@ $$$glossary-apm-server$$$ APM Server
 :   An open-source application that receives data from [APM agents](/reference/glossary/index.md#glossary-apm-agent) and sends it to {{es}}.
 
 $$$glossary-app$$$ app
-:   A top-level {{kib}} component that is accessed through the side navigation. Apps include core {{kib}} components such as Discover and Dashboard, solutions like {{observability}} and Security, and special-purpose tools like Maps and {{stack-manage-app}}.
+:   A top-level {{kib}} feature such as Agent Builder, Discover, Dashboards, Synthetics, Workflows, and many more.
+
+$$$glossary-application-menu$$$ application menu
+:   The bar above the [workspace](/reference/glossary/index.md#glossary-workspace) in {{kib}} that hosts actions specific to the active [app](/reference/glossary/index.md#glossary-app).
 
 $$$glossary-auto-follow-pattern$$$ auto-follow pattern
 :   [Index pattern](/reference/glossary/index.md#glossary-index-pattern) that automatically configures new [indices](/reference/glossary/index.md#glossary-index) as [follower indices](/reference/glossary/index.md#glossary-follower-index) for [{{ccr}}](/reference/glossary/index.md#glossary-ccr). See [Manage auto-follow patterns](/deploy-manage/tools/cross-cluster-replication/manage-auto-follow-patterns.md).
@@ -106,6 +109,9 @@ $$$glossary-certainty$$$ certainty
 $$$CA$$$CA
 :   Certificate authority. An entity that issues digital certificates to verify identities over a network.
 
+$$$glossary-classic-view$$$ classic view
+:   The non-solution option in the [solution view](/reference/glossary/index.md#glossary-solution-view) setting in {{kib}}. The classic view surfaces all solutions in a [space](/reference/glossary/index.md#glossary-space) through a multi-layered [navigation menu](/reference/glossary/index.md#glossary-navigation-menu), instead of a navigation dedicated to a single solution.
+
 $$$glossary-client-forwarder$$$ client forwarder
 :   Used for secure internal communications between various components of {{ece}} and ZooKeeper.
 
@@ -141,7 +147,7 @@ $$$glossary-connector$$$ connector
 $$$glossary-console$$$ Console
 :   In {{kib}}, a tool for interacting with the {{es}} REST API. You can send requests to {{es}}, view responses, view API documentation, and get your request history. See [Console](/explore-analyze/query-filter/tools/console.md).
 
-    In {{ecloud}}, provides web-based access to manage your {{ecloud}} deployments.
+    In {{ecloud}}, provides web-based access to manage your {{ech}} deployments and {{serverless-short}} projects.
 
 
 $$$glossary-constructor$$$ constructor
@@ -162,7 +168,7 @@ $$$glossary-ccr$$$ {{ccr}} (CCR)
 $$$glossary-ccs$$$ {{ccs}} (CCS)
 :   Searches [data streams](/reference/glossary/index.md#glossary-data-stream) and [indices](/reference/glossary/index.md#glossary-index) on [remote clusters](/reference/glossary/index.md#glossary-remote-cluster) from a [local cluster](/reference/glossary/index.md#glossary-local-cluster). See [Search across clusters](/explore-analyze/cross-cluster-search.md).
 
-$$$glossary-cps$$$ {{cps}} ({{cps-init}}) {applies_to}`serverless: preview`
+$$$glossary-cps$$$ {{cps}} ({{cps-init}}) {applies_to}`serverless: ga`
 :   Searches across multiple {{serverless-full}} [linked projects](/reference/glossary/index.md#glossary-linked-project) from a single [origin project](/reference/glossary/index.md#glossary-origin-project). See [{{cps-cap}}](/explore-analyze/cross-project-search.md).
 
 $$$CRD$$$CRD
@@ -208,7 +214,7 @@ $$$glossary-deployment-template$$$ deployment template
 :   A reusable configuration of Elastic products and solutions used to create an {{ecloud}} [deployment](/reference/glossary/index.md#glossary-deployment).
 
 $$$glossary-deployment$$$ deployment
-:   One or more products from the {{stack}} configured to work together and run on {{ecloud}}.
+:   One or more products from the {{stack}}, such as {{es}} and {{kib}}, configured to work together. You can create a deployment using {{ecloud}} ({{ech}}), {{ece}}, or {{eck}}. You can also install these products directly. This is referred to as a self-managed deployment.
 
 $$$glossary-detection-alert$$$ detection alert
 :   {{elastic-sec}} produced alerts. Detection alerts are never received from external systems. When a rule's conditions are met, {{elastic-sec}} writes a detection alert to an {{es}} alerts index.
@@ -243,11 +249,20 @@ $$$glossary-edge$$$ edge
 $$$glossary-elastic-agent$$$ {{agent}}
 :   A single, unified way to add monitoring for logs, metrics, and other types of data to a host. It can also protect hosts from security threats, query data from operating systems, forward data from remote services or hardware, and more. See [{{agent}} overview](/reference/fleet/index.md).
 
+$$$glossary-elastic-cloud$$$ {{ecloud}}
+:   Elastic's managed cloud service, at [cloud.elastic.co](https://cloud.elastic.co). {{ecloud}} hosts [{{ech}}](#glossary-ech) deployments and [{{serverless-full}}](#glossary-serverless) projects. These resources belong to an [organization](/deploy-manage/cloud-organization.md). You manage your resources and organization settings, such as users, authentication, and billing, from the {{ecloud}} [Console](#glossary-console). Clusters on your own infrastructure can also use {{ecloud}} features, such as AutoOps and the Elastic {{infer-cap}} Service, through [Cloud Connect](/deploy-manage/cloud-connect.md). To learn more, go to [](/deploy-manage/deploy/elastic-cloud.md).
+
 $$$glossary-ece$$$ {{ece}} (ECE)
 :   The official enterprise offering to host and manage the {{stack}} yourself at scale. Can be installed on a public cloud platform, such as AWS, GCP or Microsoft Azure, on your own private cloud, or on bare metal.
 
+$$$glossary-ech$$$ {{ech}} (ECH)
+:   A deployment type that runs the [{{stack}}](#glossary-elastic-stack) as hosted deployments, in the cloud provider and region of your choice. You create and manage {{ech}} deployments from [{{ecloud}}](#glossary-elastic-cloud), with operational responsibility [shared with Elastic](https://www.elastic.co/cloud/shared-responsibility). Formerly known as [Elasticsearch Service](#glossary-elasticsearch-service). To learn more, go to [](/deploy-manage/deploy/elastic-cloud/cloud-hosted.md).
+
 $$$glossary-eck$$$ {{eck}} (ECK)
 :   Built on the Kubernetes Operator pattern, ECK extends the basic Kubernetes orchestration capabilities to support the setup and management of Elastic products and solutions on Kubernetes.
+
+$$$glossary-serverless$$$ {{serverless-full}}
+:   A fully managed deployment type that runs Elastic as projects, with no clusters, infrastructure, or upgrades to manage. You create and manage {{serverless-short}} projects from [{{ecloud}}](#glossary-elastic-cloud). Project types include {{es}}, {{vectordb}}, {{observability}}, and Security. To learn more, go to [](/deploy-manage/deploy/elastic-cloud/serverless.md).
 
 $$$glossary-ecs$$$ Elastic Common Schema (ECS)
 :   A document schema for Elasticsearch, for use cases such as logging and metrics. ECS defines a common set of fields, their datatype, and gives guidance on their correct usage. ECS is used to improve uniformity of event data coming from different sources.
@@ -258,6 +273,11 @@ $$$EKS$$$ Elastic Kubernetes Service (EKS)
 $$$glossary-ems$$$ Elastic Maps Service (EMS)
 :   A service that provides basemap tiles, shape files, and other key features that are essential for visualizing geospatial data.
 
+$$$glossary-elastic-platform$$$ Elastic platform
+:   The [{{stack}}](#glossary-elastic-stack) plus other foundational products, such as the [Elastic {{infer-cap}} Service](/explore-analyze/elastic-inference/eis.md), that the Elastic [solutions](/solutions/index.md) run on and that you can build on.
+
+    You can run the Elastic platform on {{ecloud}} or on your own infrastructure. To compare options, refer to [](/deploy-manage/deploy.md).
+
 $$$glossary-epr$$$ Elastic Package Registry (EPR)
 :   A service hosted by Elastic that stores Elastic package definitions in a central location. See the [EPR GitHub repository](https://github.com/elastic/package-registry).
 
@@ -265,15 +285,19 @@ $$$glossary-elastic-security-indices$$$ {{elastic-sec}} indices
 :   Indices containing host and network source events (such as `packetbeat-*`, `log-*`, and `winlogbeat-*`). When you [create a new rule in {{elastic-sec}}](/solutions/security/detect-and-alert/using-the-rule-ui.md), the default index pattern corresponds to the values defined in the `securitySolution:defaultIndex` advanced setting.
 
 $$$glossary-elastic-stack$$$ {{stack}}
-:   Also known as the *ELK Stack*, the {{stack}} is the combination of various Elastic products that integrate for a scalable and flexible way to manage your data.
+:   Also known as the *ELK Stack*, the {{stack}} is the combination of various Elastic products that integrate for a scalable and flexible way to manage your data. The {{stack}} includes [{{es}}](#glossary-elasticsearch), [{{kib}}](#glossary-kibana), [{{agent}}](#glossary-elastic-agent), [{{beats}}](beats://reference/index.md), and [{{ls}}](logstash://reference/index.md). It is part of the larger [Elastic platform](#glossary-elastic-platform).
+
+    To browse all {{stack}} documentation, go to the [{{stack}} documentation hub](/products/elastic-stack.md).
 
 $$$glossary-elasticsearch$$$ {{es}}
-:   The [open source](https://github.com/elastic/elasticsearch) search and analytics engine, data store, and vector database which powers the Elastic platform and is fundamental to every Elastic [deployment type](/deploy-manage/deploy.md).
+:   The [open source](https://github.com/elastic/elasticsearch) search database for AI. It is the search and analytics engine, data store, and vector database at the core of the Elastic platform, and it is part of every Elastic [deployment type](/deploy-manage/deploy.md).
 
-    The term "{{es}}" has several additional meanings depending on the context in which it is used:
-  - {{es}} is the name of a [**project** type](/deploy-manage/deploy/elastic-cloud/create-serverless-project.md) on {{serverless-full}}, tailored for general-purpose search use cases.
-  - {{es}} is also the name of a **solution** in other Elastic deployment types. Each [space](#glossary-space) has its own navigation or **solution view**.
-  - The **{{es}} platform** (also known as the Elastic platform or Search AI Platform) is the umbrella term for Elastic's full suite of products and capabilities, built on the core {{es}} technology. It encompasses what was initially known as the {{stack}}, extended with additional capabilities (such as the Search AI Lake) to power Elastic's various deployment types and managed services.
+    Depending on the context, "{{es}}" can also refer to the following:
+  - A [project type](/solutions/elasticsearch-solution-project.md) on {{serverless-full}} that is designed for general-purpose search use cases.
+  - A [solution](/solutions/elasticsearch-solution-project.md) in other Elastic deployment types. Each [space](#glossary-space) has its own [solution view](#glossary-solution-view).
+  - A cluster that you install and manage yourself. The Elastic docs call this a [self-managed](/deploy-manage/deploy/self-managed.md) deployment.
+
+    To browse all {{es}} documentation, go to the [{{es}} documentation hub](/products/elasticsearch.md).
 
 $$$glossary-elasticsearch-service$$$ Elasticsearch Service
 :   The former name of {{ech}}, which is the official hosted {{stack}} offering, from the makers of {{es}}. Available as a software-as-a-service (SaaS) offering on different cloud platforms, such as AWS, GCP, and Microsoft Azure.
@@ -338,6 +362,9 @@ $$$glossary-fleet$$$ Fleet
 $$$glossary-flush$$$ flush
 :   Writes data from the [transaction log](elasticsearch://reference/elasticsearch/index-settings/translog.md) to disk for permanent storage.
 
+$$$glossary-flyout$$$ flyout
+:   A panel that slides in from the right of the [workspace](/reference/glossary/index.md#glossary-workspace) in {{kib}} to show contextual content for the active [app](/reference/glossary/index.md#glossary-app).
+
 $$$glossary-follower-index$$$ follower index
 :   Target [index](/reference/glossary/index.md#glossary-index) for [{{ccr}}](/reference/glossary/index.md#glossary-ccr). A follower index exists in a [local cluster](/reference/glossary/index.md#glossary-local-cluster) and replicates a [leader index](/reference/glossary/index.md#glossary-leader-index). See [{{ccr-cap}}](/deploy-manage/tools/cross-cluster-replication.md).
 
@@ -370,6 +397,9 @@ $$$glossary-geo-shape$$$ geo-shape
 
 $$$glossary-geojson$$$ GeoJSON
 :   A format for representing geospatial data. GeoJSON is also a file-type, commonly used in the **Maps** application to upload a file of geospatial data. See [GeoJSON data](/explore-analyze/visualize/maps/indexing-geojson-data-tutorial.md).
+
+$$$glossary-global-header$$$ global header
+:   The top bar of {{kib}} that hosts global controls, such as the global search field and the [space](/reference/glossary/index.md#glossary-space) selector.
 
 $$$glossary-graph$$$ graph
 :   A data structure and visualization that shows interconnections between a set of entities. Each entity is represented by a node. Connections between nodes are represented by [edges](/reference/glossary/index.md#glossary-edge). See [Graph](/explore-analyze/visualize/graph.md).
@@ -485,13 +515,13 @@ $$$glossary-kql$$$ {{kib}} Query Language (KQL)
 :   The default language for querying in {{kib}}. KQL provides support for scripted fields. See [Kibana Query Language](/explore-analyze/query-filter/languages/kql.md).
 
 $$$glossary-kibana$$$ {{kib}}
-:   A user interface that lets you visualize your {{es}} data and navigate the {{stack}}.
+:   A user interface that lets you visualize your {{es}} data and navigate the {{stack}}. To browse all {{kib}} documentation, go to the [{{kib}} documentation hub](/products/kibana.md).
 
 
 ## L [l-glos]
 
 $$$glossary-labs$$$ labs
-:   An in-progress or experimental feature in **Canvas** or **Dashboard** that you can try out and provide feedback. When enabled, you'll see **Labs** in the toolbar.
+:   An in-progress or experimental feature in **Canvas** or **Dashboard** that you can try out and provide feedback on. When enabled, you'll see **Labs** in the [application menu](/reference/glossary/index.md#glossary-application-menu).
 
 $$$glossary-leader-index$$$ leader index
 :   Source [index](/reference/glossary/index.md#glossary-index) for [{{ccr}}](/reference/glossary/index.md#glossary-ccr). A leader index exists on a [remote cluster](/reference/glossary/index.md#glossary-remote-cluster) and is replicated to [follower indices](/reference/glossary/index.md#glossary-follower-index). See [{{ccr-cap}}](/deploy-manage/tools/cross-cluster-replication.md).
@@ -550,6 +580,9 @@ $$$glossary-multifactor$$$ multifactor authentication (MFA)
 $$$glossary-namespace$$$ namespace
 :   A user-configurable arbitrary data grouping, such as an environment (`dev`, `prod`, or `qa`), a team, or a strategic business unit.
 
+$$$glossary-navigation-menu$$$ navigation menu
+:   The primary navigation of {{kib}}. Its contents and structure depend on the active [solution view](/reference/glossary/index.md#glossary-solution-view) in the current [space](/reference/glossary/index.md#glossary-space) or on the project type.
+
 $$$glossary-nlp$$$ natural language processing (NLP)
 :   A {{ml}} feature that enables you to perform operations such as language identification, named entity recognition (NER), text classification, or text embedding. See [NLP overview](/explore-analyze/machine-learning/nlp/ml-nlp-overview.md).
 
@@ -606,6 +639,11 @@ $$$glossary-plugin$$$ plugin
 
 $$$glossary-primary-shard$$$ primary shard
 :   Lucene instance containing some or all data for an [index](/reference/glossary/index.md#glossary-index). When you index a [document](/reference/glossary/index.md#glossary-document), {{es}} adds the document to primary shards before [replica shards](/reference/glossary/index.md#glossary-replica-shard). See [Clusters, nodes, and shards](/deploy-manage/production-guidance/elasticsearch-in-production-environments.md).
+
+$$$glossary-project$$$ project
+:   In [{{serverless-full}}](#glossary-serverless), the unit that you create to run Elastic for a use case. Each project has a project type, such as {{es}}, {{vectordb}}, {{observability}}, or Security, and Elastic manages its infrastructure. A project is the {{serverless-short}} equivalent of a [deployment](#glossary-deployment). To learn more, go to [](/deploy-manage/deploy/elastic-cloud/serverless.md).
+   
+    In {{observability}}, a project can also refer to a [Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md), which is a set of monitors that you define as code and deploy with a command line tool.
 
 $$$glossary-project-tag$$$ project tag
 :   A key-value pair that you use as metadata for an {{serverless-full}} project. You can use project tags to categorize and organize projects, and to filter lists of projects. If [{{cps}}](/reference/glossary/index.md#glossary-cps) is enabled, you can also use project tags to [route searches to specific projects](/explore-analyze/cross-project-search/cross-project-search-tags.md). See [Project tags](/deploy-manage/deploy/elastic-cloud/project-settings.md#project-tags). _For tags on {{kib}} saved objects, see [tag](/reference/glossary/index.md#glossary-tag)._
@@ -702,8 +740,14 @@ $$$glossary-searchable-snapshot-index$$$ searchable snapshot index
 $$$glossary-searchable-snapshot$$$ searchable snapshot
 :   [Snapshot](/reference/glossary/index.md#glossary-snapshot) of an [index](/reference/glossary/index.md#glossary-index) mounted as a [searchable snapshot index](/reference/glossary/index.md#glossary-searchable-snapshot-index). You can search this index like a regular index. See [searchable snapshots](/deploy-manage/tools/snapshot-and-restore/searchable-snapshots.md).
 
+$$$glossary-secondary-navigation$$$ secondary navigation
+:   The panel that opens to the right of the [navigation menu](/reference/glossary/index.md#glossary-navigation-menu) in {{kib}} when a top-level item expands into sub-items.
+
 $$$glossary-segment$$$ segment
 :   Data file in a [shard](/reference/glossary/index.md#glossary-shard)'s Lucene instance. {{es}} manages Lucene segments automatically.
+
+$$$glossary-serverless-short$$$ {{serverless-short}}
+:   Short for [{{serverless-full}}](#glossary-serverless).
 
 $$$glossary-services-forwarder$$$ services forwarder
 :   Routes data internally in an {{ece}} installation.
@@ -720,6 +764,9 @@ $$$glossary-shipper$$$ shipper
 $$$glossary-shrink$$$ shrink
 :   Reduces the number of [primary shards](/reference/glossary/index.md#glossary-primary-shard) in an index.
 
+$$$glossary-sidebar$$$ sidebar
+:   A resizable panel on the right side of {{kib}} that hosts specific functionality, such as the {{agent-builder}} chat. Unlike a [flyout](/reference/glossary/index.md#glossary-flyout), which is contextual to the active app, the sidebar persists across apps when you navigate {{kib}}.
+
 $$$glossary-snapshot-lifecycle-policy$$$ snapshot lifecycle policy
 :   Specifies how frequently to perform automatic backups of a cluster and how long to retain the resulting [snapshots](/reference/glossary/index.md#glossary-snapshot). See [Automate snapshots with {{slm-init}}](/deploy-manage/tools/snapshot-and-restore/create-snapshots.md#automate-snapshots-slm).
 
@@ -730,7 +777,10 @@ $$$glossary-snapshot$$$ snapshot
 :   Backup taken of a running [cluster](/reference/glossary/index.md#glossary-cluster). You can take snapshots of the entire cluster or only specific [data streams](/reference/glossary/index.md#glossary-data-stream) and [indices](/reference/glossary/index.md#glossary-index). See [Snapshot and restore](/deploy-manage/tools/snapshot-and-restore.md).
 
 $$$glossary-solution$$$ solution
-:   In {{ecloud}}, deployments with specialized [templates](/reference/glossary/index.md#glossary-deployment-template) that are pre-configured with sensible defaults and settings for common use cases.
+:   A package of Elastic capabilities optimized for a use case, such as search, observability, or security. In {{stack}} deployments, each [space](#glossary-space) has a [solution view](#glossary-solution-view) that sets its navigation. In [{{serverless-full}}](#glossary-serverless), you choose a solution by choosing a project type. To learn more, go to [](/solutions/index.md).
+
+$$$glossary-solution-view$$$ solution view
+:   The per-[space](/reference/glossary/index.md#glossary-space) setting that controls the [navigation menu](/reference/glossary/index.md#glossary-navigation-menu) in {{kib}}.
 
 $$$glossary-source_field$$$ source field
 :   Original JSON object provided during [indexing](/reference/glossary/index.md#glossary-index). See the [`_source` field](elasticsearch://reference/elasticsearch/mapping-reference/mapping-source-field.md).
@@ -848,6 +898,9 @@ $$$glossary-worker$$$ worker
 
 $$$glossary-workpad$$$ workpad
 :   A workspace where you build presentations of your live data in [Canvas](/reference/glossary/index.md#glossary-canvas). See [Create a workpad](/explore-analyze/visualize/canvas.md).
+
+$$$glossary-workspace$$$ workspace
+:   The main area of the active [app](/reference/glossary/index.md#glossary-app) in {{kib}}.
 
 
 ## X [x-glos]

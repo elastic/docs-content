@@ -4,13 +4,17 @@ description: Resolve HTTP 429 `Too Many Requests` errors when sending data throu
 applies_to:
   stack:
   serverless:
+    elasticsearch:
     observability:
+    security:
   product:
     edot_collector:
 products:
   - id: cloud-serverless
   - id: cloud-hosted
+  - id: elasticsearch
   - id: observability
+  - id: security
   - id: edot-collector
 ---
 
@@ -22,7 +26,7 @@ This issue can occur in both {{serverless-full}} and {{ech}} (ECH) environments.
 
 ## Symptoms
 
-You might notice log messages similar to the following in your EDOT Collector output or SDK logs:
+You might notice log messages similar to the following in your {{agent}} output or SDK logs:
 
 ```json
 {
@@ -41,7 +45,7 @@ A 429 status means that the rate of requests sent to the Managed OTLP endpoint h
 * Bursts of telemetry data exceed the short-term burst limit, even if your sustained rate is within limits.
 
     Exact limits vary by deployment type, subscription, and current configuration.
-    Refer to the [Rate limiting section](opentelemetry://reference/motlp.md#rate-limiting) in the mOTLP reference documentation for details.
+    Refer to [Managed inputs rate limiting](/reference/managed-inputs/rate-limiting.md) for details.
 
 * In {{ech}}, the {{es}} capacity for your deployment might be underscaled for the current ingest rate.
 * In {{serverless-full}}, rate limiting should not result from {{es}} capacity, since the platform automatically scales ingest capacity. If you suspect a scaling issue, [contact Elastic Support](/troubleshoot/ingest/opentelemetry/contact-support.md).
@@ -65,7 +69,7 @@ After scaling, monitor your ingest metrics to verify that the rate of accepted r
 
 ### Reduce ingest rate or enable backpressure
 
-Lower the telemetry export rate by enabling batching and retry mechanisms in your EDOT Collector or SDK configuration. For example:
+Lower the telemetry export rate by enabling batching and retry mechanisms in your {{agent}} or SDK configuration. For example:
 
 ```yaml
 processors:
@@ -112,5 +116,5 @@ To prevent 429 errors and maintain reliable telemetry data flow, implement these
 
 ## Resources
 
-* [{{motlp}} reference](opentelemetry://reference/motlp.md)
-* [Quickstart: Send OTLP data to Elastic Serverless or {{ech}}](../../../solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md)
+* [{{motlp}} reference](/reference/managed-inputs/managed-otlp-endpoint.md)
+* [Send OTLP data to Elastic Serverless or {{ech}}](../../../solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md)

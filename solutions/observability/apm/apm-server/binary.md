@@ -35,6 +35,8 @@ For more information about installing these products, refer to [](/deploy-manage
 Refer to [](/deploy-manage/deploy.md).
 ::::
 
+If you use {{eck}} (ECK), you can [deploy APM Server on Kubernetes](/deploy-manage/deploy/cloud-on-k8s/apm-server.md).
+
 To download and install APM Server, use the commands below that work with your system. If you use `apt` or `yum`, you can [install APM Server from our repositories](#apm-setup-repositories) to update to the newest version more easily.
 
 $$$apm-deb$$$
@@ -773,7 +775,7 @@ To add the apm-server repository for APT:
 1. Download and install the Public Signing Key:
 
     ```shell
-    wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
+    wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg
     ```
 
 1. You may need to install the `apt-transport-https` package on Debian before proceeding:
@@ -785,7 +787,7 @@ To add the apm-server repository for APT:
 1. Save the repository definition to `/etc/apt/sources.list.d/elastic-9.0.0.list`:
 
     ```shell
-    echo "deb https://artifacts.elastic.co/packages/9.0.0-prerelease/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-9.0.0-prerelease.list
+    echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/9.0.0-prerelease/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-9.0.0-prerelease.list
     ```
 
     :::{warning}

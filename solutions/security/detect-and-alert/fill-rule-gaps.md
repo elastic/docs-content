@@ -3,7 +3,7 @@ navigation_title: Fill rule execution gaps
 applies_to:
   stack: ga
   serverless:
-    security: ga all
+    security: ga
 products:
   - id: security
   - id: cloud-serverless
@@ -25,11 +25,27 @@ You can find gaps from two locations:
 
 ### Rule Monitoring tab [rule-monitoring-tab-gaps]
 
-From the **Rule Monitoring** tab on the {{rules-ui}} page, you can get an overview of existing gaps and their status. The total number of rules with gaps is tracked in the panel above the Rules table.
+From the **Rule Monitoring** tab on the **{{siem-rules-ui}}** page, you can get an overview of existing gaps and their status in the panel above the Rules table.
 
 ::::{applies-switch}
 
-:::{applies-item} { "stack": "ga 9.3+"}
+:::{applies-item} { "serverless": "ga", "stack": "ga 9.4+" }
+Use the **Rule Monitoring Overview** panel to check how every rule in the current {{kib}} space last ran and how much gap time is still unfilled.
+
+**Last response summary** counts rules by the [outcome of their most recent run](/solutions/security/detect-and-alert/monitor-rule-executions.md#rule-status). `No response` counts rules that don't have a result yet, such as a new rule that hasn't run. Rules that you turn off still count, grouped by the outcome of their last run.
+
+**Rule gap summary** shows how much gap time rules had in the last 90 days, split by [gap fill status](#gap-fill-status). Together, `Unfilled` and `Error` show how much time still has no detection coverage, so alerts from that time might be missing. `Error` is gap time that automatic gap fill couldn't fill after repeated attempts. To cover it, [fill the gaps manually](#fill-gaps-manually).
+
+The total in the center of the **Rule gap summary** chart:
+
+* Includes gap time that's already filled.
+* Adds up each rule's gap time separately, so it can be much larger than the outage that caused it. For example, a one-hour outage that affects 20 rules adds 20 hours.
+* Leaves out gaps from when a rule was off, unless you include them in your [gap detection scope](#gap-detection-scope-and-gap-reasons).
+
+The charts don't change when you filter or search the Rules table. To find the rules behind a number, filter the table by **Last response** or **Gap fill status**.
+:::
+
+:::{applies-item} { "stack": "ga =9.3"}
 The panel displays:
 * **Rules with gaps**: The number of rules with gaps (left metric) and the number of rules with all gaps filled (right metric). Shows data from the last 90 days.
 :::
@@ -50,9 +66,6 @@ The panel displays:
 
 ::::
 
-
-{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` The **Rules with gaps** overview above the Rules table is expanded by default so you can review gap metrics without opening the section first.
-
 #### Gap information [gap-information]
 
 Within the **Rule Monitoring** tab **Rules** table, several columns provide gap data:
@@ -60,7 +73,7 @@ Within the **Rule Monitoring** tab **Rules** table, several columns provide gap 
 | Column | Description |
 |--------|-------------|
 | Gap fill status | {applies_to}`stack: ga 9.3+` Shows whether unfilled gaps remain, a gap-fill run is in progress, every gap is filled, and more. Refer to the [Gap status](#gap-fill-status) table for the available statuses. |
-| Last Gap (if any) | How long the most recent gap lasted. |
+| Last Gap (if any) | {applies_to}`stack: ga 9.0-9.4, removed 9.5` How long the most recent gap lasted. |
 | Unfilled gaps duration | Total duration of remaining unfilled or partially filled gaps. The total can change based on the time range you select (data on gaps older than 90 days is not retained). If a rule has no gaps, the column displays a dash (`––`). |
 
 #### Gap fill status [gap-fill-status]
@@ -129,7 +142,7 @@ stack: ga 9.1+
 
 From the Rules table, fill gaps for multiple rules using the **Fill gaps** bulk action.
 
-1. Find **Detection rules (SIEM)** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+1. Find **{{siem-rules-ui}}** in the navigation menu or by using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. In the Rules table, select the **Rule Monitoring** tab, then do one of the following:
 
     * Fill rules with unfilled or partially filled gaps: Select the appropriate rules or all rules on the page, then select **Bulk actions** > **Fill gaps**.
@@ -140,7 +153,7 @@ From the Rules table, fill gaps for multiple rules using the **Fill gaps** bulk 
 3. Specify when to start and end the manual run that fills the gaps.
 4. Select **Schedule gap fills**. The rule runs over unfilled gaps in the selected time range.
 
-After scheduling the manual run, track gap fill progress by checking the **Total rules with gaps** field in the panel above the Rules table. The left metric shows remaining rules with unfilled gaps; the right metric shows rules currently having their gaps filled.
+After scheduling the manual run, track gap fill progress in the panel above the Rules table, described in [Rule Monitoring tab](#rule-monitoring-tab-gaps).
 
 You can also check gap fill progress for individual rules by opening their details page and viewing the [Gaps table](#gaps-table) on the **Execution results** tab.
 
@@ -159,7 +172,7 @@ When enabled, the automatic gap fill feature runs a job every two minutes to che
 
 ### Enable automatic gap fill
 
-1. On the {{rules-ui}} page, select **Settings** (above the Rules table).
+1. On the **{{siem-rules-ui}}** page, select **Settings** (above the Rules table).
 2. In the **Auto gap fill settings** section, turn on the toggle.
 
 ::::{tip}
@@ -189,9 +202,9 @@ Gap reasons describe the source of a gap. It can be either of the following:
 * **Rule was disabled** - The rule was off during part of the gap interval.
 * **Rule did not run** - The rule did not execute, for example, when {{kib}} was not available.
 
-These values appear in the **Reason** column on the **Execution results** tab (and in related filters). They also drive which gaps are included in the **Rules with gaps** overview and in automatic gap fill.
+These values appear in the **Reason** column on the **Execution results** tab (and in related filters). They also drive which gaps are included in the **Rule gap summary** chart and in automatic gap fill.
 
-The **Gap detection scope** applies to the whole {{kib}} space. Use it to include or exclude gaps that occurred while a rule was turned off. By default, those gaps are excluded from the overview and from automatic gap fill because they often reflect planned maintenance rather than an unexpected detection failure.
+The **Gap detection scope** applies to the whole {{kib}} space. Use it to include or exclude gaps that occurred while a rule was turned off. By default, those gaps are excluded from the **Rule gap summary** chart and from automatic gap fill because they often reflect planned maintenance rather than an unexpected detection failure.
 
 When gaps from disabled rules are excluded, the **Fill gaps** bulk action shows a reminder that rules with that gap type won't be filled.
 

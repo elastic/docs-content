@@ -22,7 +22,7 @@ Agent Builder integrates tightly with {{elastic-sec}}, shipping with built-in ag
 
 ## Recommended models
 
-While Agent Builder works with any [configured LLM connector](/explore-analyze/ai-features/llm-guides/llm-connectors.md), model performance varies. Refer to the [LLM performance matrix for {{elastic-sec}}](/solutions/security/ai/large-language-model-performance-matrix.md) to select a model that performs well for your intended use cases.
+While Agent Builder works with any [configured model](/explore-analyze/ai-features/agent-builder/models.md), model performance varies. Refer to the [LLM performance matrix for {{elastic-sec}}](/solutions/security/ai/large-language-model-performance-matrix.md) to select a model that performs well for your intended use cases.
 
 ::::{applies-switch}
 
@@ -38,7 +38,7 @@ Read these pages next:
 * [Security skills use cases](skills-use-cases.md)
 * [Skills in {{agent-builder}}](/explore-analyze/ai-features/agent-builder/skills.md) for the full platform reference
 
-The standalone [Threat Hunting Agent](/explore-analyze/ai-features/agent-builder/builtin-agents-reference.md#threat-hunting-agent) is deprecated. Hunting use cases now use the Elastic AI Agent with the Threat Hunting skill. For details, refer to the built-in agents reference.
+The standalone [Threat Hunting Agent](/explore-analyze/ai-features/agent-builder/builtin-agents-reference.md#threat-hunting-agent) was removed in 9.4. Hunting use cases now use the Elastic AI Agent with the Threat Hunting skill. For details, refer to the built-in agents reference.
 
 :::
 
@@ -64,7 +64,7 @@ serverless:
 
 You can pass a detection rule into the Agent Builder chat so you can ask questions about it, get suggestions for improving rule fields, or request an appropriate investigation guide, without copying and pasting rule content between the UI and the chat. Open Agent Builder with a rule in context from any of these places:
 
-- **AI rule creation**: On the [Detection rules (SIEM)](/solutions/security/detect-and-alert/manage-detection-rules.md) page, choose **Create a rule > AI rule creation**. The flyout opens with an empty rule attachment and a prefilled prompt for an {{esql}} detection rule with the main rule fields. You can edit the prompt before sending the message.
+- **AI rule creation**: On the [Detection rules (SIEM)](/solutions/security/detect-and-alert/manage-detection-rules.md) page, choose **Create a rule** → **AI rule creation**. The flyout opens with an empty rule attachment and a prefilled prompt for an {{esql}} detection rule with the main rule fields. You can edit the prompt before sending the message.
 - **Rule details**: Open a rule from the list, then use **Add to chat** on the rule details page.
 - **Rule form (create or edit)**: While [creating](/solutions/security/detect-and-alert/using-the-rule-ui.md) or [editing](/solutions/security/detect-and-alert/manage-detection-rules.md#edit-single-rule) a rule, use **Add to chat** to send the current rule draft.
 - **Alerts flyout**: Open an alert, expand the rule summary in the flyout, then use **Add to chat**.
