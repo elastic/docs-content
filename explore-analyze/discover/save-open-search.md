@@ -92,11 +92,11 @@ If you have an NDJSON file from a saved objects export, import it from the [{{sa
 4. Review the messages in the flyout. If {{kib}} shows an error or a warning, refer to [Fix import errors and warnings](#import-discover-session-messages).
 5. Select **Import**.
 
-**Result:** The session is imported and already saved in your space, so you don't need to select **Save**. {{kib}} shows a confirmation message and opens the session. Importing never updates an existing session. Importing the same file again creates another session.
+**Result:** {{kib}} imports the session and saves it in your space right away, then shows a confirmation message and opens the session. You don't need to select **Save**. Importing never updates an existing session. Importing the same file again creates another session.
 
 ### Fix import errors and warnings [import-discover-session-messages]
 
-{{kib}} checks the file as soon as you select it. If it finds an error, you can't import the file until you fix the file and select it again. If it finds only warnings, you can still import the file.
+{{kib}} checks the file as soon as you select it. If {{kib}} finds an error, fix the file and select it again before you import. If it finds only warnings, you can still import the file.
 
 | Message | What it means | What to do |
 |---|---|---|
