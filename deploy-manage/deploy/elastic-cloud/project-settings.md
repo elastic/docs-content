@@ -242,12 +242,14 @@ PATCH /api/v1/serverless/projects/elasticsearch/1234 <1>
   "metadata": {
     "tags": {
       "dept": "support_eng",
-      "env": "staging",
+      "env": "staging"
     }
   }
 }
 ```
 1. `/api/v1/serverless/projects/{project-type}/{project-id}`
+
+A `PATCH` request changes only the tags that it names. The project keeps any existing tags that you leave out.
 
 ##### Remove custom tags
 
@@ -256,11 +258,10 @@ To remove a custom tag, pass a `null` value for that tag:
 ```console
 PATCH /api/v1/serverless/projects/elasticsearch/1234 <1>
 
-
 {
   "metadata": {
     "tags": {
-      "dept": null,
+      "dept": null
     }
   }
 }
