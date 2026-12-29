@@ -194,11 +194,11 @@ To get started with unmanaged vectors:
 - Follow [Nested approximate kNN search](vector/knn/nested-knn-search.md) for manually chunked passages, per-chunk filters, and `inner_hits`.
 - Refer to [Sparse vectors](vector/sparse-vector.md) for learned sparse representations and [Semantic search and vector search](vector.md#semantic-search-vs-vector-search) to compare managed and unmanaged approaches.
 
-## Legacy ingest-pipeline workflows [semantic-search-legacy-workflows]
+## Ingest-pipeline workflows [semantic-search-ingest-pipelines]
 
-Older {{es}} workflows manually paired `dense_vector` or `sparse_vector` mappings with {{infer}} ingest pipelines or models deployed directly via Eland. For new projects, use [`semantic_text`](semantic-search/semantic-search-semantic-text.md) or [bring your own vectors](vector/bring-own-vectors.md) instead.
+You can also pair `dense_vector` or `sparse_vector` mappings with {{infer}} ingest pipelines or models deployed directly via Eland. For most new projects, [`semantic_text`](semantic-search/semantic-search-semantic-text.md) or [bringing your own vectors](vector/bring-own-vectors.md) is simpler to set up and maintain.
 
-If you maintain an existing pipeline, the legacy tutorials remain available for reference:
+If you use or maintain an ingest-pipeline workflow, refer to:
 
 - [Semantic search with the {{infer}} API](semantic-search/semantic-search-inference.md)
 - [Semantic search with ELSER (ingest pipelines)](semantic-search/semantic-search-elser-ingest-pipelines.md)

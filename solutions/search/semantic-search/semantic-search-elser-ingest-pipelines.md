@@ -19,7 +19,7 @@ Elastic Learned Sparse EncodeR - or ELSER - is an NLP model trained by Elastic t
 The instructions in this tutorial show you how to use ELSER to perform semantic search on your data.
 
 ::::{important}
-This tutorial uses a legacy {{infer}} ingest-pipeline workflow. For new projects, use [`semantic_text`](semantic-search-semantic-text.md) for managed embeddings and automatic chunking, or [Bring your own dense vectors](../vector/bring-own-vectors.md) if you generate embeddings outside {{es}}.
+This tutorial uses an {{infer}} ingest pipeline. For most new projects, use [`semantic_text`](semantic-search-semantic-text.md) for managed embeddings and automatic chunking, or [Bring your own dense vectors](../vector/bring-own-vectors.md) if you generate embeddings outside {{es}}.
 ::::
 
 Only the first 512 extracted tokens per field are considered during semantic search with ELSER without chunking. Refer to [NLP limitations](/explore-analyze/machine-learning/nlp/ml-nlp-limitations.md#ml-nlp-elser-v1-limit-512) for more information.

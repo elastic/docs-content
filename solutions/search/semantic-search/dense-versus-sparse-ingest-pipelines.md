@@ -13,7 +13,7 @@ products:
 # Tutorial: Dense and sparse workflows using ingest pipelines [semantic-search-deployed-nlp-model]
 
 ::::{important}
-This tutorial uses a legacy ingest-pipeline workflow that predates the [{{infer}} API]({{es-apis}}group/endpoint-inference) and the [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field type. For new projects, use [`semantic_text`](semantic-search-semantic-text.md) for managed embeddings and automatic chunking, or [Bring your own dense vectors](../vector/bring-own-vectors.md) if you generate embeddings outside {{es}}.
+This tutorial uses an ingest-pipeline workflow that predates the [{{infer}} API]({{es-apis}}group/endpoint-inference) and the [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field type. For most new projects, use [`semantic_text`](semantic-search-semantic-text.md) for managed embeddings and automatic chunking, or [Bring your own dense vectors](../vector/bring-own-vectors.md) if you generate embeddings outside {{es}}.
 ::::
 
 This guide shows how to implement semantic search in {{es}} with deployed NLP models: from selecting a model, to configuring ingest pipelines, to running queries.
