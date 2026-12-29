@@ -15,7 +15,7 @@ products:
 The instructions in this tutorial show you how to use the {{infer}} API workflow with various services to perform semantic search on your data.
 
 ::::{important}
-For the easiest way to perform semantic search in the {{stack}}, refer to the [`semantic_text`](semantic-search-semantic-text.md) end-to-end tutorial.
+This tutorial uses a legacy {{infer}} ingest-pipeline workflow. For new projects, use [`semantic_text`](semantic-search-semantic-text.md) for managed embeddings and automatic chunking, or [Bring your own dense vectors](../vector/bring-own-vectors.md) if you generate embeddings outside {{es}}.
 ::::
 
 
