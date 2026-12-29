@@ -190,7 +190,7 @@ An {{slm-init}} policy’s retention rules only apply to snapshots created using
 
 We recommend you include retention rules in your {{slm-init}} policy to delete snapshots you no longer need.
 
-A snapshot repository can safely scale to thousands of snapshots. However, to manage its metadata, a large repository requires more memory on the master node. Retention rules ensure a repository’s metadata doesn’t grow to a size that could destabilize the master node.
+A snapshot repository can safely scale to thousands of snapshots. However, to manage its metadata, a large repository requires more memory on the master node. Retention rules ensure a repository’s metadata doesn’t grow to a size that could destabilize the master node. Taking and deleting snapshots also uses more heap when you retain more snapshots that contain different data for the same index. For a sizing guideline, refer to [Size your shards](/deploy-manage/production-guidance/optimize-performance/size-shards.md#snapshot-retention-recommendation).
 
 ### Update an existing {{slm-init}} policy [update-slm-policy]
 
