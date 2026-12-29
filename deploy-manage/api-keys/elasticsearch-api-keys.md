@@ -112,3 +112,4 @@ If you have `manage_security` or `manage_api_key` permissions, you can view the 
 
 You can delete API keys individually or in bulk, but you need the `manage_api_keys` or `manage_own_api_key` privileges.
 
+Expired and invalidated API keys are not kept indefinitely. After the retention period (7 days by default), they become eligible for automatic deletion by a periodic cleanup job in {{es}}. Once deleted, a key no longer appears on the **API Keys** page and can't be restored. Because the job runs periodically, a key might remain listed for somewhat longer than the retention period. The retention period and the job interval are controlled by the `xpack.security.authc.api_key.delete.retention_period` and `xpack.security.authc.api_key.delete.interval` settings. Refer to [Security settings](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/security-settings) for details.
