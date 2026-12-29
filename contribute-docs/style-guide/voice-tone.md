@@ -323,7 +323,9 @@ Many English words have more than one meaning, so whenever possible, choose word
 | Since | Because |
 | The minute you | When you |
 | Watch the following clip | Watch the following tutorial |
-| Don't fall into the habit | We recommend, we encourage |
+| Don't fall into the habit | Avoid, don't |
+
+Words like *should*, *could*, and *would* are ambiguous too: readers can't tell whether an action is required, recommended, or optional, so they might skip a necessary step or do extra work. To make clear what readers must do, what they can do, and what we recommend, refer to [Recommendations and modal verbs](/contribute-docs/style-guide/grammar-spelling.md#recommendations-modal-verbs).
 
 ### Active and passive voice
 

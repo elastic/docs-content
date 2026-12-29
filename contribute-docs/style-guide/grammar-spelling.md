@@ -48,7 +48,7 @@ Select the checkbox that says, "Confirm my selection."
 
 ### Use plural first-person pronouns wisely (*we*, *us*, *our*, *our*)
 
-First-person plural pronouns can sometimes convey a stuffy and serious tone—the opposite of Elastic's more casual tone. In some instances, however, it's okay to use these sparingly. For example, it's perfectly acceptable to say *we recommend*, and in fact is preferable over *it is recommended* since that uses passive voice.
+First-person plural pronouns can sometimes convey a stuffy and serious tone—the opposite of Elastic's more casual tone. In some instances, however, it's okay to use these sparingly. For example, you can use *we recommend* to share a preference when several valid options exist. Prefer it over *it is recommended*, which uses passive voice.
 
 ### Avoid gendered pronouns
 
@@ -56,12 +56,54 @@ Use gender-neutral pronouns as appropriate. Avoid using *he*, *him*, *his*, *she
 
 ## Verb tense
 
-Avoid temporal words like *currently*, *now*, or *will* and conditional words like *should* or *could*. Write in the present tense to describe the state of the product as it is now. You may need to use the past tense occasionally, but try to change it to the present tense to see if that's a better fit.
+Avoid temporal words like *currently*, *now*, or *will* and conditional words like [*should* or *could*](#recommendations-modal-verbs). Write in the present tense to describe the state of the product as it is now. You may need to use the past tense occasionally, but try to change it to the present tense to see if that's a better fit.
 
 :::{dropdown} Example
-❌ **Don't**: If you didn't select all the required permissions, an error message will appear.
+❌ **Don't**: If you didn't select all the required permissions, an error message will display.
 
-✔️ **Do**: If you don't select all the required permissions, an error message appears.
+✔️ **Do**: If you don't select all the required permissions, an error message displays.
+:::
+
+### Recommendations and modal verbs [recommendations-modal-verbs]
+
+Modal verbs such as *should*, *could*, and *would* make instructions ambiguous. Readers can't tell whether an action is required, recommended, or optional. Choose the wording that matches what you mean.
+
+:::{dropdown} Wording by intent
+| If the action is... | Use | Example |
+| --- | --- | --- |
+| The best or recommended approach | The imperative (active voice, second person) | Back up your data before you upgrade. |
+| Required | The imperative, or *must* or *need to* | Set `xpack.security.enabled` to `true`.<br>You must set `xpack.security.enabled` to `true`.<br>You need to set `xpack.security.enabled` to `true`. |
+| Optional | *can* or *might* | You can use a filter to narrow the results.<br>This setting might increase memory use. |
+| A preference among several valid options | *We recommend*, used sparingly | We recommend data streams for append-only time series data. |
+:::
+
+Follow these guidelines:
+
+* **Default to a direct instruction.** When you describe the best approach, tell the reader what to do instead of suggesting it.
+* **Use *we recommend* sparingly.** Reserve it for a real preference when other options also work. Don't use it to express a requirement, and don't use it as a softer way to say what the reader needs to do.
+* **Do not use *should*, *could*, and *would* for instructions and options.** Don't use *it is recommended*, *it is advised*, or similar passive constructions either.
+* **Use *should* to describe an expected outcome.** When you describe a result that the reader can verify, such as in a troubleshooting step or an API reference, *should* is acceptable. Don't use it to give an instruction.
+
+:::{dropdown} Examples
+❌ **Don't**: You should set `xpack.security.enabled` to `true`.
+
+✔️ **Do**: Set `xpack.security.enabled` to `true`.
+
+❌ **Don't**: It is recommended that you back up your data first.
+
+✔️ **Do**: Back up your data first.
+
+❌ **Don't**: We recommend restarting the node. The change doesn't take effect until you do.
+
+✔️ **Do**: Restart the node. The change doesn't take effect until you do.
+
+❌ **Don't**: You could use a filter to narrow the results.
+
+✔️ **Do**: You can use a filter to narrow the results.
+
+✔️ **Do**: You can authenticate with a password or an API key. We recommend API keys for automated scripts.
+
+✔️ **Do**: After you restart the node, the request should return a `200` status code.
 :::
 
 ## Contraction do's and dont's
@@ -221,7 +263,7 @@ Use commas:
 * After an introductory word or phrase.
 
 :::{dropdown} Examples
-* Generally, the monitoring cluster and the clusters being monitored should be running the same version.
+* Generally, the monitoring cluster and the clusters being monitored need to run the same version.
 * For additional context, alert events are stored in hidden Elasticsearch indices.
 :::
 
