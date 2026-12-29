@@ -52,7 +52,7 @@ Granting access to `Saved Objects Management` authorizes users to manage all sav
 ## View and delete [saved-objects-view-and-delete]
 
 * To view and edit a saved object in its associated application, click the object title.
-* To show objects that use this object, so you know the impact of deleting it, click the actions icon ![More actions](/explore-analyze/images/serverless-boxesHorizontal.svg "") and then select **Relationships**.
+* To show objects that use this object, so you know the impact of deleting it, click the actions icon {icon}`boxes_vertical` (or {icon}`boxes_horizontal` in earlier versions) and then select **Relationships**.
 * To delete one or more objects, select their checkboxes, and then click **Delete**.
 
 
@@ -60,7 +60,7 @@ Granting access to `Saved Objects Management` authorizes users to manage all sav
 
 Use import and export to move objects between different {{kib}} instances. These actions are useful when you have multiple environments for development and production. Import and export also work well when you have a large number of objects to update and want to batch the process.
 
-{{kib}} also provides import and export saved objects APIs for your [Elastic Stack deployments](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-saved-objects) and [serverless projects](https://www.elastic.co/docs/api/doc/serverless/group/endpoint-saved-objects) to automate this process.
+{{kib}} also provides import and export saved objects APIs for your [Elastic Stack deployments]({{kib-apis}}group/endpoint-saved-objects) and [serverless projects]({{kib-serverless-apis}}group/endpoint-saved-objects) to automate this process.
 
 
 ### Import [saved-objects-import]
@@ -95,7 +95,7 @@ The [`savedObjects.maxImportExportSize`](kibana://reference/configuration-refere
 
 Copy saved objects and their related objects between spaces.
 
-1. Click the actions icon ![Actions](/explore-analyze/images/serverless-boxesHorizontal.svg "").
+1. Click the actions icon {icon}`boxes_vertical` (or {icon}`boxes_horizontal` in earlier versions).
 2. Click **Copy to spaces**.
 3. Specify whether to automatically overwrite any objects that already exist in the target spaces, or resolve them on a per-object basis.
 4. Select the spaces in which to copy the object.
@@ -170,7 +170,7 @@ When you import a saved object and it is created with a different ID, if 1. it c
 If you are using the saved objects APIs directly, you should be aware of these changes:
 
 ::::{warning}
-Some of the saved objects APIs are deprecated since version 8.7.0. For more information, refer to the [API docs](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-saved-objects)
+Some of the saved objects APIs are deprecated since version 8.7.0. For more information, refer to the [API docs]({{kib-apis}}group/endpoint-saved-objects)
 ::::
 
 

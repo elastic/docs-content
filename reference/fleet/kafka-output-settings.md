@@ -11,13 +11,26 @@ products:
 
 # Kafka output settings [kafka-output-settings]
 
+:::{note}
+If you plan to use {{ls}} to modify {{agent}} output data before it’s sent to Kafka, refer to our [guidance](#kafka-output-settings-ls-warning) for doing so, further in on this page.
+:::
+
 Specify these settings to send data over a secure connection to Kafka. In the {{fleet}} [Output settings](/reference/fleet/fleet-settings.md#output-settings), make sure that the Kafka output type is selected.
 
-::::{note}
-If you plan to use {{ls}} to modify {{agent}} output data before it’s sent to Kafka, refer to our [guidance](#kafka-output-settings-ls-warning) for doing so, further in on this page.
-::::
+:::{admonition} Kafka timestamps and {{agent}}
+* Kafka 3.6+ introduces stricter timestamp validation with the introduction of two new broker/topic-level properties: [log.message.timestamp.before.max.ms](https://docs.confluent.io/platform/current/installation/configuration/topic-configs.html#message-timestamp-before-max-ms) and
+[log.message.timestamp.after.max.ms](https://docs.confluent.io/platform/current/installation/configuration/topic-configs.html#message-timestamp-after-max-ms).
 
+  These properties limit the time difference between the message timestamp (from {{agent}}) and the Kafka broker receive time.
+  Messages can be rejected if the values are exceeded and `log.message.timestamp.type=CreateTime` is set.
 
+  These checks are ignored if `log.message.timestamp.type=LogAppendTime` is set.
+
+* For Kafka version 0.10.0.0+ the message creation timestamp is set by {{agent}} and equals the initial timestamp of the event. This behavior affects the retention policy in Kafka. For example, if an {{agent}} event was created 2 weeks ago, the retention policy is set to 7 days and the message from {{agent}} arrives to Kafka today, it is immediately discarded because the timestamp value is before the last 7 days.
+
+  You can change this behavior by setting timestamps on message arrival instead.
+  The message is not discarded but kept for 7 more days. Set `log.message.timestamp.type` to `LogAppendTime` (default `CreateTime`) in the Kafka configuration.
+:::
 
 ### General settings [_general_settings]
 
@@ -64,7 +77,7 @@ Select the mechanism that {{agent}} uses to authenticate with Kafka.
     * SCRAM-SHA-256 - uses the SHA-256 hashing function
     * SCRAM-SHA-512 - uses the SHA-512 hashing function
 
-    To prevent unauthorized access your Kafka password is stored as a secret value. While secret storage is recommended, you can choose to override this setting and store the password as plain text in the agent policy definition. Secret storage requires {{fleet-server}} version 8.12 or higher.
+    To prevent unauthorized access your Kafka password is stored as a secret value. While secret storage is recommended, you can choose to override this setting and store the password as plain text in the agent policy definition. Secret storage requires {{fleet-server}} version 8.12 or later.
 
     Note that this setting can also be stored as a secret value or as plain text for preconfigured outputs. See [Preconfiguration settings](kibana://reference/configuration-reference/fleet-settings.md#_preconfiguration_settings_for_advanced_use_cases) in the {{kib}} Guide to learn more.
 
@@ -82,7 +95,7 @@ Select the mechanism that {{agent}} uses to authenticate with Kafka.
 
         In cases where each client has a unique certificate key, the local path to that certificate key can be placed here. The agents will pick the certificate key in that location when establishing a connection to Kafka.
 
-        To prevent unauthorized access the certificate key is stored as a secret value. While secret storage is recommended, you can choose to override this setting and store the key as plain text in the agent policy definition. Secret storage requires {{fleet-server}} version 8.12 or higher.
+        To prevent unauthorized access the certificate key is stored as a secret value. While secret storage is recommended, you can choose to override this setting and store the key as plain text in the agent policy definition. Secret storage requires {{fleet-server}} version 8.12 or later.
 
         Note that this setting can also be stored as a secret value or as plain text for preconfigured outputs. See [Preconfiguration settings](kibana://reference/configuration-reference/fleet-settings.md#_preconfiguration_settings_for_advanced_use_cases) in the {{kib}} Guide to learn more.
 
@@ -125,7 +138,7 @@ The number of partitions created is set automatically by the Kafka broker based 
 :   Publish records to Kafka output broker event partitions based on a hash computed from the specified list of fields. If a field is not specified, the Kafka event key value is used.
 
 
-### Topics settings [_topics_settings]
+### Topic settings [_topics_settings]
 
 Use this option to set the Kafka topic for each {{agent}} event.
 
@@ -150,7 +163,7 @@ Use this option to set the Kafka topic for each {{agent}} event.
     - add_fields:
         target: ''
         fields: 
-          kafka_topic: '${data_stream.type}-${data_stream.dataset}-${data_stream.namespace}' <1>
+          kafka_topic: '%{[data_stream.type]}-%{[data_stream.dataset]}-%{[data_stream.namespace]}' <1>
     ```
     1. Depending on the values of the data stream fields, this generates topic names such as `logs-nginx.access-production` or `metrics-system.cpu-staging` as the value of the custom `kafka_topic` field.
 
@@ -191,7 +204,7 @@ You can enable compression to reduce the volume of Kafka output.
 Configure timeout and buffer size values for the Kafka brokers.
 
 **Broker timeout** $$$kafka-output-broker-timeout$$$
-:   The maximum length of time a Kafka broker waits for the required number of ACKs before timing out (see the `ACK reliability` setting further in). The default is 30 seconds.
+:   The maximum length of time a Kafka broker waits for the required number of ACKs before timing out (see the `ACK reliability` setting further in). The default is 10 seconds.
 
 **Broker reachability timeout** $$$kafka-output-broker-reachability-timeout$$$
 :   The maximum length of time that an {{agent}} waits for a response from a Kafka broker before timing out. The default is 30 seconds.
@@ -246,15 +259,27 @@ Configure timeout and buffer size values for the Kafka brokers.
 
     **Default:** `2048`
 
-`bulk_flush_frequency` $$$output-kafka-fleet-settings-flush_frequency-setting$$$
+`bulk_flush_frequency` $$$output-kafka-fleet-settings-flush_frequency-setting$$$ {applies_to}`stack: removed 9.4.0+`
 :   (int) Duration to wait before sending bulk Kafka request. `0` is no delay.
 
     **Default:** `0`
 
-`channel_buffer_size` $$$output-kafka-fleet-settings-channel_buffer_size-setting$$$
-:   (int) Per Kafka broker number of messages buffered in output pipeline.
+    :::{note}
+    :applies_to: stack: ga 9.4.0+
+    Starting in 9.4.0, the Kafka client uses franz-go, so `bulk_flush_frequency` no longer applies.
+    :::
 
+    
+
+`channel_buffer_size` $$$output-kafka-fleet-settings-channel_buffer_size-setting$$$ {applies_to}`stack: removed 9.4.0+`
+:   (int) Per Kafka broker number of messages buffered in output pipeline.     
+    
     **Default:** `256`
+
+    :::{note}
+    :applies_to: stack: ga 9.4.0+
+    Starting in 9.4.0, the Kafka client uses franz-go, so `channel_buffer_size` no longer applies.
+    :::
 
 `client_id` $$$output-kafka-fleet-settings-client_id-setting$$$
 :   (string) The configurable ClientID used for logging, debugging, and auditing purposes.
@@ -289,6 +314,10 @@ Configure timeout and buffer size values for the Kafka brokers.
 
     **Default:** `json`
 
+`default_processors` {applies_to}`stack: ga 9.6+`
+:   :::{include} /reference/fleet/_snippets/output-default-processors-setting.md
+    :::
+
 `keep_alive` $$$output-kafka-fleet-settings-keep_alive-setting$$$
 :   (string) The keep-alive period for an active network connection. If `0s`, keep-alives are disabled.
 
@@ -305,13 +334,18 @@ Configure timeout and buffer size values for the Kafka brokers.
     **`refresh_frequency`**
     :   Metadata refresh interval. Defaults to 10 minutes.
 
-    **`full`**
+    :::{note}
+    :applies_to: stack: ga 9.4.0+
+    Starting in 9.4.0, the Kafka client uses franz-go, so the `full`, `retry.max`, and `retry.backoff` metadata options no longer apply.
+    :::
+
+    **`full`** {applies_to}`stack: removed 9.4+`
     :   Strategy to use when fetching metadata. When this option is `true`, the client will maintain a full set of metadata for all the available topics. When set to `false` it will only refresh the metadata for the configured topics. The default is false.
 
-    **`retry.max`**
+    **`retry.max`** {applies_to}`stack: removed 9.4+`
     :   Total number of metadata update retries. The default is 3.
 
-    **`retry.backoff`**
+    **`retry.backoff`** {applies_to}`stack: removed 9.4+`
     :   Waiting time between retries. The default is 250ms.
 
 `queue.mem.events` $$$output-kafka-fleet-settings-queue.mem.events-setting$$$

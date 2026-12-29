@@ -1,33 +1,41 @@
 ---
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/elasticsearch-intro-what-is-es.html
-navigation_title: Solutions
+navigation_title: Solutions overview
+description: "Overview of Elastic's four search-powered solutions—Elasticsearch, Elasticsearch Vector Database, Elastic Observability, and Elastic Security—with guidance on choosing the right one."
 products:
   - id: elasticsearch
 applies_to:
   stack:
   serverless:
-navigation_title: Solutions
 ---
 
-# Solutions overview [introduction]
+# Elastic solutions overview [introduction]
 
-Elastic offers three major search-powered solutions: {{es}}, Elastic {{observability}}, and {{elastic-sec}}—all built on an open source, extensible [platform](/get-started/the-stack.md).
-Whether you're building a search experience, monitoring your infrastructure, or securing your environment, there is a solution that is right for your business needs.
+A solution is a package of Elastic capabilities optimized for a use case. Solutions run on the [Elastic platform](/get-started/index.md), which includes {{es}} and {{kib}}.
 
-| Your need | Recommended solution | Best for |
+Elastic offers four search-powered solution and project types: {{es}}, {{es}} {{vectordb}}, Elastic {{observability}}, and {{elastic-sec}}.
+
+Whether you're building a search or retrieval experience, monitoring your infrastructure, or securing your environment, there is a solution or project type that is right for your business needs.
+
+| Your need | What to use | Best for |
 |-----------|-------------------|----------|
-| Build powerful, scalable searches to quickly search, analyze, and visualize large amounts of data for real-time insights| [{{es}}](/solutions/search.md)<br>• [Get started](/solutions/search/get-started.md)| Developers, architects, data engineers |
+| Build powerful, scalable searches to quickly search, analyze, and visualize large amounts of data for real-time insights across structured data, logs, metrics, documents, and vectors | [{{es}}](/solutions/elasticsearch-solution-project.md)<br>• [Get started](/solutions/elasticsearch-solution-project/get-started.md)| Developers, architects, data engineers |
+| Build embedding-driven workloads such as semantic search, RAG, and AI-powered retrieval | [{{es}} {{vectordb}}](/solutions/vector-database.md) ({{serverless-short}}-only) <br>• [Get started](/solutions/vector-database/get-started.md) | Developers, architects, data engineers |
 | Observe and monitor system health and performance, or send telemetry data | [Elastic {{observability}}](/solutions/observability.md)<br>• [Get started](/solutions/observability/get-started.md) | DevOps, SREs, IT operations |
 | Monitor data for anomalous activity, detect, prevent, and respond to security incidents | [{{elastic-sec}}](/solutions/security.md)<br>• [Get started](/solutions/security/get-started.md)| SOC teams, security analysts, IT security admins |
 
-:::{tip}
-Check out our [customer success stories](https://www.elastic.co/customers/success-stories) to learn how various organizations utilize our products for their specific business needs.
+:::{note}
+The core [{{es}} search capabilities](/solutions/search.md) are available across all deployment types, solutions, and project types. The [{{es}} solution](/solutions/elasticsearch-solution-project.md) adds UI tools on top of these capabilities to help you build search-powered applications faster.
 :::
 
-Each of our solutions is available as a fully managed {{serverless-short}} project, a managed service on {{ech}}, or a self-managed deployment. Refer to [deployment options](../get-started/deployment-options.md) to learn about these options.
+:::{tip}
+Check out our [customer success stories](https://www.elastic.co/customers/success-stories) to learn how various organizations use our products for their specific business needs.
+:::
 
-If you're new to Elastic, you can find quickstarts and introductory steps for each solution within [](/solutions/index.md).
+Most solutions are available as a fully managed {{serverless-short}} project, as an {{ech}} deployment, or as a deployment on your own infrastructure. Refer to [deployment options](/get-started/deployment-options.md) to compare the ways you can run Elastic.
+
+If you're new to Elastic, you can find quickstarts and introductory steps for each solution and project type within [](/solutions/index.md).
 
 <!--
 ## {{es}}
@@ -37,9 +45,6 @@ If you're new to Elastic, you can find quickstarts and introductory steps for ea
 :::{include} _snippets/observability-overview.md
 :::
 
-## {{elastic-sec}}
-:::{include} _snippets/security-overview.md
-:::
 -->
 % TODO: cleanup these links, consolidate with Explore and analyze
 $$$what-is-kib$$$

@@ -26,7 +26,8 @@ To send data from {{agent}} to {{ls}} securely, you need to configure Transport 
 You can use whatever process you typically use to generate PEM-formatted certificates. The examples shown here use the `certutil` tool provided by {{es}}.
 
 ::::{tip}
-The `certutil` tool is not available on {{ecloud}}, but you can still use it to generate certificates for {{agent}} to {{ls}} connections. [Download an {{es}} package](https://www.elastic.co/downloads/elasticsearch), extract it to a local directory, and run the `elasticsearch-certutil` command. There's no need to start {{es}}!
+* The `certutil` tool is not available on {{ecloud}}, but you can still use it to generate certificates for {{agent}} to {{ls}} connections. [Download an {{es}} package](https://www.elastic.co/downloads/elasticsearch), extract it to a local directory, and run the `elasticsearch-certutil` command. There's no need to start {{es}}!
+* If you choose not to use [`certutil`](elasticsearch://reference/elasticsearch/command-line-tools/certutil.md), the certificates that you obtain must allow for both `clientAuth` and `serverAuth` if the extended key usage extension is present.
 ::::
 
 
@@ -102,7 +103,35 @@ In your {{ls}} configuration directory, open the `pipelines.yml` file and add th
 
 In the `elastic-agent-pipeline.conf` file, add the pipeline configuration. The configuration needed for {{ech}} is different from self-managed {{es}} clusters. If you copied the configuration shown in {{fleet}}, adjust it as needed.
 
-{{ech}} example:
+
+### {{es-serverless}} example
+
+```text
+input {
+  elastic_agent {
+    port => 5044
+    ssl_enabled => true
+    ssl_certificate_authorities => ["/path/to/ca.crt"]
+    ssl_certificate => "/path/to/logstash.crt"
+    ssl_key => "/path/to/logstash.pkcs8.key"
+    ssl_client_authentication => "required"
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => "ELASTICSEARCH_ENDPOINT_URL" <1>
+    api_key => "xxxx:xxxx" <2>
+    data_stream => true
+  }
+}
+```
+
+1. The {{es}} endpoint URL for your {{es-serverless}} project is available on the project overview page in the **Application endpoints** flyout. Select **Manage** next to your project to access this information. Use the **Direct endpoint** value.
+
+2. In {{fleet}}, you can generate this API key when you add a {{ls}} output.
+
+### {{ech}} example
 
 ```text
 input {
@@ -129,7 +158,7 @@ output {
 2. In {{fleet}}, you can generate this API key when you add a {{ls}} output.
 
 
-Self-managed {{es}} cluster example:
+### Self-managed {{es}} cluster example
 
 ```text
 input {
@@ -173,7 +202,7 @@ bin/logstash
 
 This section describes how to add a {{ls}} output and configure SSL settings in {{fleet}}. If you’re running {{agent}} standalone, refer to the [{{ls}} output](/reference/fleet/logstash-output.md) configuration docs.
 
-1. In {{kib}}, go to **{{fleet}} > Settings**.
+1. In {{kib}}, go to **{{fleet}}** → **Settings**.
 2. Under **Outputs**, click **Add output**. If you’ve been following the {{ls}} steps in {{fleet}}, you might already be on this page.
 3. Specify a name for the output.
 4. For **Type**, select **Logstash**.
@@ -194,7 +223,7 @@ When you’re done, save and apply the settings.
 
 {{ls}} is now listening for events from {{agent}}, but events are not streaming into {{es}} yet. You need to select the {{ls}} output in an agent policy. You can edit an existing policy or create a new one:
 
-1. In {{kib}}, go to **{{fleet}} > Agent policies** and either create a new agent policy or click an existing policy to edit it:
+1. In {{kib}}, go to **{{fleet}}** → **Agent policies** and either create a new agent policy or click an existing policy to edit it:
 
     * To change the output settings in a new policy, click **Create agent policy** and expand **Advanced options**.
     * To change the output settings in an existing policy, click the policy to edit it, then click **Settings**.

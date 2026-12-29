@@ -1,5 +1,5 @@
 ---
-navigation_title: Scenario 2
+navigation_title: Specific data streams, all namespaces
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/data-streams-scenario2.html
 applies_to:
@@ -10,7 +10,7 @@ products:
   - id: elastic-agent
 ---
 
-# Scenario 2: Apply an ILM policy to specific data streams generated from Fleet integrations across all namespaces [data-streams-scenario2]
+# Apply an ILM policy to specific data streams across all namespaces [data-streams-scenario2]
 
 
 Mappings and settings for data streams can be customized through the creation of `*@custom` component templates, which are referenced by the index templates created by each integration. The easiest way to configure a custom index lifecycle policy per data stream is to edit this template.
@@ -75,7 +75,7 @@ To confirm that the index template is using the `logs@custom` component template
 2. Search for `system` and select the `logs-system.auth@custom` component template.
 3. The **Summary** shows the list of all data streams that use the component template, and the **Settings** view shows your newly configured ILM policy.
 
-New ILM policies only take effect when new indices are created, so you either must wait for a rollover to occur (usually after 30 days or when the index size reaches 50 GB), or force a rollover of the data stream using the {{es}} [rollover API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-rollover):
+New ILM policies only take effect when new indices are created, so you either must wait for a rollover to occur (usually after 30 days or when the index size reaches 50 GB), or force a rollover of the data stream using the {{es}} [rollover API]({{es-apis}}operation/operation-indices-rollover):
 
 ```bash
 POST /logs-system.auth/_rollover/

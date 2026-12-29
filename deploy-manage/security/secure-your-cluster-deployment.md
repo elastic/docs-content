@@ -6,6 +6,14 @@ applies_to:
     ece: all
     ess: all
   serverless: all
+products:
+  - id: elasticsearch
+  - id: kibana
+  - id: cloud-hosted
+  - id: cloud-enterprise
+  - id: cloud-kubernetes
+  - id: cloud-serverless
+  - id: elastic-stack
 ---
 
 # Secure your cluster, deployment, or project
@@ -50,6 +58,8 @@ You can configure the following aspects of your Elastic cluster, deployment, or 
 
 :::{include} /deploy-manage/security/_snippets/audit-logging.md
 :::
+
+[Learn how to enable audit logging](/deploy-manage/monitor/stack-audit-logging.md).
 
 ## FIPS 140-2 compliant mode
 ```{applies_to}

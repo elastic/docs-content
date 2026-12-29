@@ -20,7 +20,7 @@ This guide introduces you to three basic user and access management features: [s
 
 Do you have multiple teams using {{kib}}? Do you want a “playground” to experiment with new visualizations or rules? If so, then [{{kib}} Spaces](../../manage-spaces.md) can help.
 
-Think of a space as another instance of {{kib}}. A space allows you to organize your [dashboards](../../../explore-analyze/dashboards.md), [rules](../../../explore-analyze/alerts-cases/alerts.md), [machine learning jobs](../../../explore-analyze/machine-learning/machine-learning-in-kibana.md), and much more into their own categories. For example, you might have a **Marketing** space for your marketers to track the results of their campaigns, and an **Engineering** space for your developers to [monitor application performance](/solutions/observability/apm/index.md).
+Think of a space as another instance of {{kib}}. A space allows you to organize your [dashboards](../../../explore-analyze/dashboards.md), [rules](../../../explore-analyze/alerting/alerts.md), [machine learning jobs](../../../explore-analyze/machine-learning/machine-learning-in-kibana.md), and much more into their own categories. For example, you might have a **Marketing** space for your marketers to track the results of their campaigns, and an **Engineering** space for your developers to [monitor application performance](/solutions/observability/apm/index.md).
 
 The assets you create in one space are isolated from other spaces, so when you enter a space, you only see the assets that belong to that space.
 
@@ -60,11 +60,11 @@ Let’s work through an example together. Consider a marketing analyst who wants
 Create a **Marketing** space for your marketing analysts to use.
 
 1. Go to the **Spaces** management page using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
-2. Click **Create a space**.
+2. Click **Create space**.
 3. Give this space a unique name. For example: `Marketing`.
 4. Click **Create space**.
 
-    If you’ve followed the example above, you should end up with a space that looks like this:
+    If you’ve followed the previous example, you should end up with a space that looks like this:
 
     :::{image} /deploy-manage/images/kibana-tutorial-secure-access-example-1-space.png
     :alt: Create space UI
@@ -94,15 +94,15 @@ To create the role:
         You can add multiple patterns of indices, and grant different access levels to each. Click **Add index privilege** to grant additional access.
         ::::
 
-5. To grant access to dashboards in the `Marketing` space, locate the {{kib}} section, and click **Add {{kib}} privilege**:
+5. To grant access to dashboards in the `Marketing` space, locate the {{kib}} section, and click **Assign to space**:
 
-    1. From the **Spaces** dropdown, select the `Marketing` space.
+    1. In the **Select spaces** field, select the `Marketing` space.
     2. Expand the **Analytics** section, and select the **Read** privilege for **Dashboard**.
-    3. Click **Add {{kib}} privilege**.
+    3. Click **Assign role**.
 
 6. Click **Create role**.
 
-    If you’ve followed the example above, you should end up with a role that looks like this:
+    If you’ve followed the previous example, you should end up with a role that looks like this:
 
     :::{image} /deploy-manage/images/kibana-tutorial-secure-access-example-1-role.png
     :alt: Create role UI
@@ -135,11 +135,6 @@ Verify that the user and role are working correctly.
 2. In the login screen, enter the username and password for the account you created.
 
     You’re taken into the `Marketing` space, and the main navigation shows only the **Dashboard** application.
-
-    :::{image} /deploy-manage/images/kibana-tutorial-secure-access-example-1-test.png
-    :alt: Verifying access to dashboards
-    :screenshot:
-    :::
 
 
 

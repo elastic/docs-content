@@ -9,10 +9,7 @@ products:
   - id: observability
 ---
 
-
-
 # Create a metric threshold rule [metrics-threshold-alert]
-
 
 Based on the metrics that are listed on the **Metrics Explorer** page within the {{infrastructure-app}}, you can create a threshold rule to notify you when a metric has reached or exceeded a value for a specific time period.
 
@@ -22,36 +19,37 @@ Additionally, each rule can be defined using multiple conditions that combine me
 When you create this rule on the **Metrics Explorer** page, the rule is automatically populated with the same parameters as the page. If you’ve chosen a **graph per** value, your rule is preconfigured to monitor and notify about each individual graph displayed on the page.
 
 You can also create a rule based on a single graph. On the **Metrics Explorer** page, click **Alerts and rules** → **Create alert**. The condition and filter sections of the threshold rule are automatically populated.
-
 ::::
 
+## Requirements
 
+To create metric threshold rules, you need the following:
+
+- {applies_to}`stack: ga` The permission for the [Infrastructure application](/solutions/observability/infra-and-hosts/get-started-with-system-metrics.md#logs-metrics-prereqs).
+
+:::{include} /solutions/_snippets/api-key-rules.md
+:::
+
+## Indices used by this rule
+
+This rule queries the metrics indices from the [Infrastructure and Metrics Explorer settings](/solutions/observability/infra-and-hosts/configure-settings.md). The default are `metrics-*` and `metricbeat-*`. You cannot override these indices on a per-rule basis.
 
 ## Metric conditions [metrics-conditions]
 
 Conditions for each rule can be applied to specific metrics that you select. You can select the aggregation type (refer to [Aggregation options](aggregation-options.md)), the metric, and by including a warning threshold value, you can be alerted on multiple threshold values based on severity scores. To help you determine which thresholds are meaningful to you, the preview charts provide a visualization.
 
-In this example, the conditions state that you will receive a critical alert for hosts with a CPU usage of 120% or above and a warning alert if CPU usage is 100% or above. Note that you will receive an alert only if memory usage is 20% or above, as per the second condition.
+In this example, the conditions state that you receive a critical alert for hosts with a CPU usage of 120% or above and a warning alert if CPU usage is 100% or above. Note that you will receive an alert only if memory usage is 20% or above, as per the second condition.
 
-:::{image} /solutions/images/observability-metrics-alert.png
-:alt: Metric threshold alert
-:screenshot:
-:::
+{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` Crossing the warning threshold triggers the **Warning** action group. Crossing the critical threshold triggers the **Alert** action group. The alert's severity matches whichever threshold triggered it (`warning` or `critical`), and you can use those values in [per-alert snooze](/explore-analyze/alerting/alerts/view-alerts.md) conditions to automatically unsnooze an alert when its severity changes.
 
-When you select **Alert me if there’s no data**, the rule is triggered if the metrics don’t report any data over the expected time period, or if the rule fails to query {{es}}.
-
+In the **Advanced options**, you can change the number of consecutive runs that must meet the rule conditions before an alert occurs. The default value is `1`.
 
 ## Filtering and grouping [filtering-and-grouping]
-
-:::{image} /solutions/images/observability-metrics-alert-filters-and-group.png
-:alt: Metric threshold filter and group fields
-:screenshot:
-:::
 
 The **Filters** control the scope of the rule. If used, the rule will only evaluate metric data that matches the query in this field. In this example, the rule will only alert on metrics reported from a Cloud region called `us-east`.
 
 ::::{note}
-If you've made a rule with the [create rule API](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-alerting-rule-id) and added Query DSL filters using the `filterQuery` parameter, the filters won't appear in the UI for editing a rule. As a workaround, manually re-add the filters through the UI and save the rule. As you're modifying the rule's filters from the UI, be mindful of the following:
+If you've made a rule with the [create rule API]({{kib-apis}}operation/operation-post-alerting-rule-id) and added Query DSL filters using the `filterQuery` parameter, the filters won't appear in the UI for editing a rule. As a workaround, manually re-add the filters through the UI and save the rule. As you're modifying the rule's filters from the UI, be mindful of the following:
 
 - The **Filter** field only accepts KQL syntax, meaning you may need to manually convert your Query DSL filters to KQL.
 - After you save the rule, filters you've added to the **Filter** field are converted appropriately and specified in the rule's `filterQuery` parameter.
@@ -59,16 +57,68 @@ If you've made a rule with the [create rule API](https://www.elastic.co/docs/api
 
 The **Group alerts by** creates an instance of the alert for every unique value of the `field` added. For example, you can create a rule per host or every mount point of each host. You can also add multiple fields. In this example, the rule will individually track the status of each `host.name` in your infrastructure. You will only receive an alert about `host-1`, if `host.name: host-1` passes the threshold, but `host-2` and `host-3` do not.
 
-When you select **Alert me if a group stops reporting data**, the rule is triggered if a group that previously reported metrics does not report them again over the expected time period.
 
 ::::{important}
 If you include the same field in both your **Filter** and your **Group by**, you may receive fewer results than you’re expecting. For example, if you filter by `cloud.region: us-east`, then grouping by `cloud.region` will have no effect because the filter query can only match one region.
 
 ::::
 
+## Handle missing data
 
-In the **Advanced options**, you can change the number of consecutive runs that must meet the rule conditions before an alert occurs. The default value is `1`.
+Configure how the rule responds when it has no data to evaluate or when a previously detected group stops reporting.
 
+:::::{applies-switch}
+
+::::{applies-item} stack: ga 9.2+
+
+Under **If there is no data**, choose one of the following options.
+
+:::{image} /solutions/images/observability-metrics-alertfiltersandgroup-nodata-options.png
+:alt: Metric threshold alert with alert if there is no data
+:screenshot:
+:width: 90%
+:::
+
+- **Recover active alerts**: Recover active alerts when data is missing without creating new alerts.
+
+  If you upgrade from a version that used the no-data checkboxes, rules without grouping that had **Alert me if there's no data** unchecked continue to behave this way. Grouped rules show this option if **Alert me if a group stops reporting data** was unchecked, even when **Alert me if there's no data** was selected.
+
+- **Alert me about the missing data**
+  - If **Group alerts by** is used: Trigger a “no data” alert when a previously detected group stops reporting data; not recommended for dynamically scaling infrastructures that start and stop nodes automatically.
+  - If **Group alerts by** is not used: Trigger a “no data” alert when no data is returned during rule execution, or when the rule fails to query {{es}}.
+- **Do nothing**: Keep active alerts unchanged and do not create new alerts for missing data.
+
+::::
+
+::::{applies-item} stack: ga 9.0-9.1
+
+To get alerts about missing data, use the no-data alerting checkboxes in the rule settings.
+
+:::{warning}
+When missing-data alerts are turned off, Kibana can mark an active alert as recovered if data stops arriving. In a grouped rule, this also happens when a group stops reporting, unless **Alert me if a group stops reporting data** is selected.
+:::
+
+Which checkboxes are available depends on whether you use **Group alerts by**.
+
+For any rule, grouped or not, expand **Advanced options** and select **Alert me if there's no data**. This setting alerts you when the metrics stop reporting over the expected time period or when the rule fails to query {{es}}.
+
+:::{image} /solutions/images/observability-metrics-alert-nodata.png
+:alt: Metric threshold rule with the missing-data checkbox under Advanced options
+:screenshot:
+:width: 90%
+:::
+
+For a grouped rule, you can also select **Alert me if a group stops reporting data**. This setting alerts you when a previously detected group stops reporting metrics over the expected time period.
+
+:::{image} /solutions/images/observability-metrics-alertfiltersandgroup-nodata-alert.png
+:alt: Metric threshold rule with the missing-data checkbox for grouped rules
+:screenshot:
+:width: 90%
+:::
+
+::::
+
+:::::
 
 ## Action types [action-types-metrics]
 
@@ -133,7 +183,7 @@ Use the default notification message or customize it. You can add more context t
 :screenshot:
 :::
 
-The following variables are specific to this rule type. You an also specify [variables common to all rules](/explore-analyze/alerts-cases/alerts/rule-action-variables.md).
+The following variables are specific to this rule type. You an also specify [variables common to all rules](/explore-analyze/alerting/alerts/rule-action-variables.md).
 
 `context.alertDetailsUrl`
 :   Link to the alert troubleshooting view for further context and details. This will be an empty string if the `server.publicBaseUrl` is not configured.

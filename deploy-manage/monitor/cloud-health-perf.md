@@ -27,26 +27,17 @@ To view the health for a deployment:
 :::{include} ../_snippets/find-manage-deployment-ech-and-ece.md
 :::
 
-4. From the navigation menu, select **Monitoring**.
+4. From the navigation menu, select **Health**.
 
-The **Monitoring** page provides the following information:
+This page provides the following information:
 
 * Health issues for {{kib}}, Enterprise Search, APM, and plan changes are reported in the health banner.
 * Health issues for {{es}} clusters are broken down into a table with more details.
-
-:::{image} /deploy-manage/images/cloud-es-monitoring-page.png
-:alt: {{es}} Monitoring page
-:::
-
 * **Severity**: A critical issue impacts operations such as search and ingest and should be addressed as soon as possible. Warnings don’t impact the cluster immediately but might lead to more critical issues over time such as a corrupted repository might lead to no backups being available in the future.
 * **Description**: For most issues, you can click the description to get more details page on the specific issue and on how to fix it.
 * **Affected capabilities**: Each of these areas might impact search, ingest, backups, or deployment management capabilities.
 
 You can also search and filter the table based on affected resources, such as indices, repositories, nodes, or SLM policies. Individual issues can be further expanded to get more details and guided troubleshooting.
-
-:::{image} /deploy-manage/images/cloud-es-monitoring-page-table.png
-:alt: {{es}} Expanded health issue with details and troubleshooting
-:::
 
 For more information about specific errors, refer to [](/troubleshoot/elasticsearch.md). You can also [contact us](/troubleshoot/index.md#contact-us) if you need more help.
 
@@ -122,7 +113,7 @@ deployment:
 
 {{ecloud}} allows smaller instance sizes to get temporarily boosted vCPU when under heavy load. [vCPU boosting](/deploy-manage/deploy/elastic-cloud/ec-vcpu-boost-instance.md) is governed by vCPU credits that instances can earn over time when vCPU usage is less than the assigned amount.
 
-You can check the **Monitoring > Performance > CPU Credits** section of the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body), and find the related metrics:
+You can check the **Monitoring** → **Performance** → **CPU Credits** section of the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body), and find the related metrics:
 
 :::{image} /deploy-manage/images/cloud-metrics-credits.png
 :alt: CPU usage versus CPU credits over time

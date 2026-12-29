@@ -5,10 +5,10 @@ applies_to:
   serverless:
 ---
 
-# Visualize OTLP data
+# Visualize OpenTelemetry data
 
 :::{tip}
-Want to ingest OpenTelemetry data? See [](/solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md).
+To ingest OpenTelemetry data, refer to [](/solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md).
 :::
 
 ## Get creative with Discover
@@ -24,7 +24,7 @@ You can correlate all signals with a single `resource.attributes.*`.
 :alt: resource attributes
 :::
 
-See [](/explore-analyze/discover.md) to learn more.
+Refer to [](/explore-analyze/discover.md) to learn more.
 
 ## Monitor application performance
 
@@ -48,9 +48,8 @@ On the Hosts page, you can view health and performance metrics to help you quick
 
 See [](/solutions/observability/infra-and-hosts/analyze-compare-hosts.md) to learn more.
 
-### (Optional) Install the OpenTelemetry Assets integration
+### (Optional) Install the Kubernetes OpenTelemetry Assets integration
 
-Install the OpenTelemetry Assets integrations to access the "[OTEL][Metrics Kubernetes] Cluster Overview" dashboard.
+The Kubernetes OpenTelemetry Assets integration adds dashboards for your Kubernetes OpenTelemetry data. {{fleet}} installs it automatically when your project receives Kubernetes data from the OpenTelemetry receivers.
 
-In your {{obs-serverless}} project, go to **Integrations** and toggle **Display beta integrations**.
-Search for "OpenTelemetry" to select and install **Kubernetes OpenTelemetry Assets**.
+To install it yourself, go to **Integrations** in your {{obs-serverless}} project, search for "Kubernetes OpenTelemetry", and install **Kubernetes OpenTelemetry Assets**. Then open the **[Kubernetes OTel] Overview** dashboard to start exploring your Kubernetes resources.

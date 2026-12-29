@@ -10,11 +10,17 @@ products:
 
 # Control access to APM data [apm-spaces]
 
-Starting in version 8.2.0, the Applications UI is [Kibana space](/deploy-manage/manage-spaces.md) aware. This allows you to separate your data—and access to that data—by team, use case, service environment, or any other filter that you choose.
+## APM index settings [apm-index-settings]
+
+The Applications UI uses {{data-sources}} to query {{product.apm}} indices. To change the default {{product.apm}} indices, open the Applications UI and go to **Settings** → **Indices**. Settings configured in the UI take precedence over those set in `kibana.yml`.
+
+{{product.apm}} index settings are [{{kib}} Spaces](/deploy-manage/manage-spaces.md)-aware, which means that changes apply only to the currently enabled space. For an example, refer to [Separate staging and production data](#apm-spaces-example).
+
+{applies_to}`stack: ga 8.2+` The Applications UI is [Kibana space](/deploy-manage/manage-spaces.md)-aware. This allows you to separate your data—and access to that data—by team, use case, service environment, or any other filter that you choose.
 
 To take advantage of this feature, your APM data needs to be written to different data streams. One way to accomplish this is with different namespaces. For example, you can send production data to an APM integration with a namespace of `production`, while sending staging data to a different APM integration with a namespace of `staging`.
 
-Multiple APM integration instances is not required though. The simplest way to take advantage of this feature is by creating filtered aliases. See the guide below for more information.
+Multiple APM integration instances are not required. The simplest way to take advantage of this feature is by creating filtered aliases. Refer to [Separate staging and production data](#apm-spaces-example) for more information.
 
 ## Guide: Separate staging and production data [apm-spaces-example]
 
@@ -51,7 +57,7 @@ To separate `staging` and `production` APM data, we’d need to create six filte
 
 The `production-<event>-apm` aliases will contain a filter that only provides access to documents where the `service.environment` is `production`. Similarly, the `staging-<event>-apm` aliases will contain a filter that only provides access to documents where the `service.environment` is `staging`.
 
-To create these six filtered aliases, use the {{es}} [Aliases API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-update-aliases). In {{kib}}, open **Dev Tools** and run the following POST requests.
+To create these six filtered aliases, use the {{es}} [Aliases API]({{es-apis}}operation/operation-indices-update-aliases). In {{kib}}, open **Dev Tools** and run the following POST requests.
 
 ::::{dropdown} traces-apm* production alias example
 ```console
@@ -258,7 +264,7 @@ Using the table below, assign each role the following privileges:
 :screenshot:
 :::
 
-Alternatively, you can use the {{es}} [Create or update roles API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-put-role):
+Alternatively, you can use the {{es}} [Create or update roles API]({{es-apis}}operation/operation-security-put-role):
 
 ::::{dropdown} Create a production_apm_viewer role
 This request creates a `production_apm_viewer` role:
@@ -332,7 +338,7 @@ The last thing to do is assign users to the newly created roles above. Users wil
 
 For information on how to create users and assign them roles with the {{kib}} UI, see [](/deploy-manage/users-roles/cluster-or-deployment-auth/quickstart.md).
 
-Alternatively, you can use the {{es}} [Create or update users API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-put-user).
+Alternatively, you can use the {{es}} [Create or update users API]({{es-apis}}operation/operation-security-put-user).
 
 This example creates a new user and assigns them the `production_apm_viewer` role created in the previous step. This user will only have access to the production space and data with a `service.environment` of `production`. Remember to change the `password`, `full_name`, and `email` fields.
 

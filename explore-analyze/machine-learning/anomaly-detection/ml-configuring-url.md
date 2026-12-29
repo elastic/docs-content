@@ -3,7 +3,10 @@ mapped_pages:
   - https://www.elastic.co/guide/en/machine-learning/current/ml-configuring-url.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
 products:
   - id: machine-learning
 ---
@@ -25,6 +28,9 @@ When you create or edit an {{anomaly-job}} in {{kib}}, it simplifies the creatio
 :::
 
 For each custom URL, you must supply the URL and a label, which is the link text that appears in the anomalies table. You can also optionally supply a time range. When you link to **Discover** or a {{kib}} dashboard, you’ll have additional options for specifying the pertinent {{data-source}} or dashboard name and query entities.
+
+::::{include} _snippets/ml-ad-cps-results-links.md
+::::
 
 ## String substitution in custom URLs [ml-configuring-url-strings]
 

@@ -13,33 +13,34 @@ products:
 
 # Create an SLO burn rate rule [observability-create-slo-burn-rate-alert-rule]
 
-% Stateful only for the important admonition below?
+Create an SLO burn rate rule to get alerts when the burn rate is too high over a defined threshold for two different lookback periods: a long period and a short period. The short period lets the alert recover faster once the burn rate drops. You set both periods for each burn rate window. For example, a window with a long lookback period of one hour might use a short lookback period of five minutes.
 
-::::{important}
-
-**For Observability serverless projects**, The **Editor** role or higher is required to create SLOs. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
-
-**For Elastic Stack**, to create and manage SLOs, you need an [appropriate license](https://www.elastic.co/subscriptions), an {{es}} cluster with both `transform` and `ingest` [node roles](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#node-roles) present, and [SLO access](/solutions/observability/incident-management/configure-service-level-objective-slo-access.md) must be configured.
-
-::::
-
-
-Create an SLO burn rate rule to get alerts when the burn rate is too high over a defined threshold for two different lookback periods: a long period and a short period that is 1/12th of the long period. For example, if your long lookback period is one hour, your short lookback period is five minutes.
-
-Choose which SLO to monitor and then define multiple burn rate windows with appropriate severity. For each period, the burn rate is computed as the error rate divided by the error budget. When the burn rates for both periods surpass the threshold, an alert is triggered. Add actions to raise alerts via services or third-party integrations e.g. mail, Slack, Jira.
+Choose which SLO to monitor and then define multiple burn rate windows with appropriate severity. For each period, the burn rate is computed as the error rate divided by the error budget. When the burn rates for both periods surpass the threshold, an alert is triggered. Add actions to raise alerts through services or third-party integrations for example, mail, Slack, Jira.
 
 :::{image} /solutions/images/serverless-slo-alerts-create-rule.png
 :alt: Create rule for failed transaction rate threshold
 :screenshot:
 :::
 
-::::{tip}
-These steps show how to use the **Alerts** UI. You can also create an SLO burn rate rule directly from **Observability** → **SLOs**. Click the more options icon (![More options](/solutions/images/serverless-boxesVertical.svg "")) to the right of the SLO you want to add a burn rate rule for, and select **![Bell](/solutions/images/serverless-bell.svg "") Create new alert rule** from the menu.
+:::{include} /solutions/_snippets/api-key-rules.md
+:::
 
-When you use the UI to create an SLO, a default SLO burn rate alert rule is created automatically. The burn rate rule will use the default configuration and no connector. You must configure a connector if you want to receive alerts for SLO breaches.
+## Requirements
 
-::::
+To create SLO burn rate rules, you need the following:
 
+- {applies_to}`stack: ga` An [appropriate license](https://www.elastic.co/subscriptions), an {{es}} cluster with both `transform` and `ingest` [node roles](elasticsearch://reference/elasticsearch/configuration-reference/node-settings.md#node-roles) present, and [SLO access](/solutions/observability/incident-management/configure-service-level-objective-slo-access.md) must be configured.
+- {applies_to}`serverless: ga` The **Editor** role or higher is required to create SLOs for {{observability}} serverless projects. To learn more, refer to [Assign user roles and privileges](/deploy-manage/users-roles/cloud-organization/user-roles.md#general-assign-user-roles).
+
+## Indices used by this rule
+
+This rule queries the SLO Observability SLI and summary indices. The defaults are `.slo-observability.sli*` and `.slo-observability.summary*`. You cannot override these indices on a per-rule basis.
+
+## Create SLO burn rate rules
+
+These steps show how to use the **Alerts** UI. You can also create an SLO burn rate rule directly from **Observability** → **SLOs**. Click the more options icon ({icon}`boxes_vertical`) to the right of the SLO you want to add a burn rate rule for, and select {icon}`bell` **Create new alert rule** from the menu.
+
+When you create an SLO in the UI, {{kib}} also creates a default SLO burn rate rule. The rule uses the [default windows](#slo-burn-rate-default-windows) and has no connector. You must configure a connector if you want to receive alerts for SLO breaches.
 
 To create an SLO burn rate rule:
 
@@ -48,13 +49,23 @@ To create an SLO burn rate rule:
 3. Enter a **Name** for your rule, and any optional **Tags** for more granular reporting (leave blank if unsure).
 4. Select **SLO burn rate** from the **Select rule type** list.
 5. Select the **SLO** you want to monitor.
-6. Define multiple burn rate windows for each **Action Group** (defaults to 4 windows but you can edit):
+6. Define multiple burn rate windows for each **Action Group**. The rule starts with four windows, with defaults based on the SLO's time window. You can edit or delete them, or select **Add window** to add more, up to four windows. For each window, set the following:
 
-    * **Lookback (hours)**: Enter the lookback period for this window. A shorter period equal to 1/12th of this period will be used for faster recovery.
-    * **Burn rate threshold**: Enter a burn rate for this window.
+    * **Long lookback (hours)**: Enter the long lookback period for this window, from 1 to 72 hours.
+    * **Short lookback (min)**: Enter the short lookback period for this window, in minutes. It can't be longer than the long lookback period. A good starting point is 1/12th of the long lookback period. For example, use 5 minutes for a 1-hour long lookback period.
+    * **% Budget consumed**: Enter how much of the error budget is consumed before the first alert fires. To enter a burn rate instead, turn on **Burn rate mode** below the windows, then set the **Burn rate threshold**.
     * **Action Group**: Select a severity for this window.
 
-7. Define the interval to check the rule e.g. check every 1 minute.
+    $$$slo-burn-rate-default-windows$$$
+    By default, the rule has one window per action group. Each action group has the same lookback for every SLO, shown in parentheses in the following table. The burn rate threshold depends on the SLO's time window:
+
+    | SLO time window | Critical (1 hour) | High (6 hours) | Medium (24 hours) | Low (72 hours) |
+    | --- | --- | --- | --- | --- |
+    | 7 days rolling, or weekly calendar aligned | 3.36 | 1.4 | 0.7 | 0.234 |
+    | 30 days rolling, or monthly calendar aligned | 14.4 | 6 | 3 | 1 |
+    | 90 days rolling | 43.2 | 18 | 9 | 3 |
+
+7. Define the interval to check the rule for example check every 1 minute.
 8. (Optional) Set up **Actions**.
 9. **Save** your rule.
 
@@ -127,7 +138,7 @@ Use the default notification message or customize it. You can add more context t
 :screenshot:
 :::
 
-The following variables are specific to this rule type. You can also specify [variables common to all rules](/explore-analyze/alerts-cases/alerts/rule-action-variables.md).
+The following variables are specific to this rule type. You can also specify [variables common to all rules](/explore-analyze/alerting/alerts/rule-action-variables.md).
 
 `context.alertDetailsUrl`
 :   Link to the alert troubleshooting view for further context and details. This will be an empty string if the `server.publicBaseUrl` is not configured.

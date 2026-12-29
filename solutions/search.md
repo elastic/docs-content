@@ -1,58 +1,93 @@
 ---
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/search-with-elasticsearch.html
-  - https://www.elastic.co/guide/en/serverless/current/what-is-elasticsearch-serverless.html
-  - https://www.elastic.co/guide/en/kibana/current/search-space.html
 applies_to:
   stack:
   serverless:
 products:
   - id: elasticsearch
   - id: cloud-serverless
-  - id: kibana
-navigation_title: Elasticsearch
+navigation_title: Search use case
+description: Learn what you can build with Elasticsearch search, how search applications work, and where to find resources for getting started.
 ---
 
-# Elasticsearch solution overview
+# Search with {{es}}
 
-The {{es}} solution and serverless project type enable you to build your own applications on top of the {{es}} platform's scalable data store, search engine, and vector database capabilities.
+{{es}} is a search database: one place to store and search documents, vectors, logs, and metrics. You can search them with full-text, semantic, and hybrid techniques. Search capabilities are available across all Elastic deployments, solutions, and project types.
 
-{{es}} is a distributed datastore that can ingest, index, and manage various types of data in near real-time, making them both searchable and analyzable.
-With specialized user interfaces and tools, it provides the flexibility to create, deploy, and run a wide range of applications, from search to analytics to AI-driven solutions.
+This overview explains what you can build with {{es}} and how the pieces fit together. It also provides resources to help you learn more and get started with your own data.
 
-## Use cases
+:::{note}
+Not every capability described on this page is available in every deployment or {{serverless-short}} project type. For broader comparisons, refer to [](/deploy-manage/deploy/deployment-comparison.md) and [](/deploy-manage/deploy/elastic-cloud/differences-from-other-elasticsearch-offerings.md). For exact availability, refer to the documentation for the specific feature.
+:::
 
-Here are a few common real-world applications:
+::::{admonition} Looking for something else?
+This section describes the {{es}} search capabilities that work across deployment types.
 
-| Use case                             | Business goals                                                     | Technical requirements                                        |
-| ------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------- |
-| **Vector search/hybrid search** | Run nearest neighbour search, combine with text for hybrid results | Dense embeddings, sparse embeddings, combined with text/BM25       |
-| **Ecommerce/product catalog search** | Provide fast, relevant, and up-to-date results, faceted navigation | Inventory sync, user behavior tracking, results caching       |
-| **Workplace/knowledge base search**  | Search across range of data sources, enforcing permissions         | Third-party connectors, document-level security, role mapping |
-| **Website search**                   | Deliver relevant, up-to-date results                               | Web crawling, incremental indexing, query caching             |
-| **Customer support search**          | Surface relevant solutions, manage access controls, track metrics  | Knowledge graph, role-based access, analytics                 |
-| **Chatbots/RAG**                     | Enable natural conversations, provide context, maintain knowledge  | Vector search, ML models, knowledge base integration          |
-| **Geospatial search**                | Process location queries, sort by proximity, filter by area        | Geo-mapping, spatial indexing, distance calculations          |
-
-If you're new to {{es}} and want to try out some simple search use cases, go to [](/solutions/search/get-started.md) and [](/solutions/search/get-started/quickstarts.md).
-
-## Core concepts [search-concepts]
-
-For an introduction to core {{es}} concepts such as indices, documents, and mappings, refer to [](/manage-data/data-store.md).
-
-To dive more deeply into the building blocks of {{es}} clusters, including nodes, shards, primaries, and replicas, refer to [](/deploy-manage/distributed-architecture.md).
-
-## Related reference
-
-* [{{es}} reference documentation](elasticsearch://reference/elasticsearch/index.md)
-* [Content connectors](elasticsearch://reference/search-connectors/index.md)
-* [{{es}} API documentation]({{es-apis}})
-
-::::{tip}
-Not sure whether {{es}} on {{serverless-full}} is the right deployment choice for you?
-
-Check out the following resources to help you decide:
-
-- [What’s different?](/deploy-manage/deploy/elastic-cloud/differences-from-other-elasticsearch-offerings.md): Understand the differences between {{serverless-full}} and other deployment types.
-- [Billing](/deploy-manage/cloud-organization/billing/elasticsearch-billing-dimensions.md): Learn about the billing model for {{es}} on {{serverless-full}}.
+For documentation about {{es}} beyond search, go to [Related pages](#related-pages) or the [{{es}} documentation hub](/products/elasticsearch.md).
 ::::
+
+## What you can build
+
+{{es}} powers applications, AI systems, and agents that need fast, relevant results over large amounts of data. Common use cases include:
+
+- **Retrieval Augmented Generation (RAG):** Retrieve relevant context from your own data to ground responses from large language models.
+- **Agentic retrieval:** Give AI agents access to your data so they can find the context they need to act.
+- **Question answering systems:** Return answers based on what a query means, not only on the words it contains.
+- **Website and documentation search:** Help visitors find the right page with typo tolerance, synonyms, and relevance tuning.
+- **Ecommerce product catalogs:** Combine text relevance with filters, facets, and business signals such as price or popularity.
+- **Content recommendation systems:** Surface similar items by meaning, using vector similarity.
+- **Multimodal search:** Search across images, video, or audio using a text description, or use an image as the query itself.
+- **Geospatial search applications:** Find results by location and distance.
+- **Analytics dashboards and data exploration:** Filter, sort, and aggregate the same data that you search.
+- **Observability and security:** Search and analyze logs, events, metrics, and other operational data.
+
+## A flexible data store for search
+
+{{es}} stores data as JSON documents in indices. Each field in a document is indexed according to its type, so one index can support several ways of retrieving the same data:
+
+- Text fields support full-text search, with analysis, relevance scoring, and synonyms.
+- Vector fields store embeddings generated by machine learning models, and support semantic similarity search. Vectors live in the same search database as your other fields, so you can use {{es}} as a vector database without adding a separate system.
+- Structured fields such as numbers, dates, keywords, and geo points support exact-match filters, sorting, and aggregations.
+
+Event and time series data, such as application logs and infrastructure metrics, is stored and searched in the same search database as your documents and vectors, so you can analyze operational data alongside the rest of your data.
+
+Because these capabilities share one data store, you don't need a separate system for each retrieval method. You can add a retrieval method later without moving your data. Features such as [Better Binary Quantization (BBQ)](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md#dense-vector-quantization-bbq) for vectors help you retain more data using less storage.
+
+For logs, the [`logsdb` index mode](/manage-data/data-store/data-streams/logs-data-stream-configure.md) also helps reduce storage.
+
+## How it works
+
+The following flow shows how data moves through a search application built on {{es}}. It describes the stages, not the steps you must follow in order.
+
+:::{image} /solutions/images/search-engine-flow.png
+:alt: Flow through an Elasticsearch search application. Data is ingested and indexed, then the search engine combines it with a query before ranking and delivering results.
+:::
+
+- **Ingest:** You send data from your sources to {{es}}, where it is stored in indices. You can transform it on the way in, for example by generating vector embeddings.
+- **Index:** {{es}} builds data structures for each field type to support efficient searches. For search performance guidance, refer to [](/deploy-manage/production-guidance/optimize-performance/search-speed.md).
+- **Search:** Your application sends a query. {{es}} retrieves matching documents using one or more search approaches.
+- **Rank:** Results are scored and ordered by relevance. You can refine the order with reranking techniques.
+- **Deliver:** Your application displays the results, or passes them to a large language model as context for RAG.
+
+## Key concepts
+
+These concepts provide the foundation for understanding how {{es}} stores data and supports different search approaches.
+
+- [The {{es}} data store](/manage-data/data-store.md): How {{es}} stores data as documents in indices and how mappings define fields.
+- [Search approaches](/solutions/search/search-approaches.md): How full-text, vector, semantic, and hybrid search compare, and which fits your goals.
+- [Distributed architecture](/deploy-manage/distributed-architecture.md): How nodes, shards, primaries, and replicas work together to scale and protect your data.
+- [Vector search](/solutions/search/vector.md): How vector embeddings and semantic search work, and how {{es}} functions as a vector database.
+
+## Next steps
+
+- [](/solutions/search/get-started/quickstarts.md): Index sample data and run your first search.
+- [Set up {{es}}](/solutions/search/set-up.md): Choose where it runs and connect to it.
+
+## Related pages [related-pages]
+
+- For an overview of the Elastic platform, go to [](/get-started/index.md).
+- To look up {{es}} settings and configuration options, go to the [{{es}} reference](elasticsearch://reference/elasticsearch/index.md).
+- To compare deployment types and choose where to run Elastic, go to [](/deploy-manage/deploy.md).
+- For the {{es}} solution and serverless project type, which add UI tools for building search applications, go to [](/solutions/elasticsearch-solution-project.md).
+- For details about {{es}} API endpoints, go to the [Elastic API documentation]({{apis}}).

@@ -11,7 +11,11 @@ navigation_title: Google Cloud Storage
 
 # Configure a Google Cloud Storage snapshot repository in {{ece}}
 
-Snapshots to Google Cloud Storage (GCS) are supported using an [advanced repository configuration](cloud-enterprise.md) and service account credentials that can administer your GCS bucket.
+This guide focuses on registering a Google Cloud Storage (GCS) snapshot repository at the {{ece}} (ECE) platform level. Platform-level repositories can be assigned to deployments and are used by ECE to automatically manage snapshots through the `found-snapshots` repository.
+
+If you have custom requirements or deployment-specific use cases that are independent of the ECE-managed automation, you can also register snapshot repositories directly at the deployment level. To do that, follow the [{{ech}} guide for Google Cloud Storage](/deploy-manage/tools/snapshot-and-restore/ec-gcs-snapshotting.md), which is also applicable to {{ece}} deployments.
+
+At ECE platform level, snapshots to Google Cloud Storage (GCS) are supported using an [advanced repository configuration](cloud-enterprise.md) and service account credentials that can administer your GCS bucket.
 
 ## Set up your service account credentials [ece_set_up_your_service_account_credentials]
 
@@ -29,7 +33,7 @@ You’ll need to have an existing Google Cloud account and have the appropriate 
 Add your Google Cloud Storage bucket as a repository to the platform:
 
 1. [Log into the Cloud UI](../../deploy/cloud-enterprise/log-into-cloud-ui.md).
-2. Go to **Platform > Repositories** and add the following snapshot repository configuration under the advanced mode:
+2. Go to **Platform** → **Repositories** and add the following snapshot repository configuration under the advanced mode:
 
     Repository GCS (check: [supported settings](/deploy-manage/tools/snapshot-and-restore/google-cloud-storage-repository.md#repository-gcs-repository))
 
@@ -38,7 +42,7 @@ Add your Google Cloud Storage bucket as a repository to the platform:
       "type": "gcs",
       "settings": {
         "bucket": "acme-snapshot-repo",
-        "bucket": "acme-snapshots"
+        "client": "acme-snapshots"
       }
     }
     ```
@@ -61,7 +65,7 @@ To save deployment snapshots to the custom GCS repository:
     The contents within *credentials_file* must be the exact contents of your GCS credentials file.
     ::::
 
-2. Configure your deployment to [snapshot to the GCS repository](cloud-enterprise.md).
+2. Configure your deployment to [snapshot to the GCS repository](cloud-enterprise.md#ece-manage-repositories-clusters).
 
 After you enable snapshots, snapshotting will begin within 30 minutes (the default snapshot interval).
 

@@ -19,7 +19,7 @@ This requires a valid Enterprise license or Enterprise trial license. Check [the
 ::::
 
 
-In {{eck}}, you can use {{stack}} configuration policies to configure {{es}} security realms for more than one cluster at once. The authentication will apply to all {{es}} clusters and {{kib}} instances managed by the {{stack}} configuration policy.
+In {{eck}}, you can use [{{stack}} configuration policies](/deploy-manage/deploy/cloud-on-k8s/elastic-stack-configuration-policies.md) to configure {{es}} security realms for more than one cluster at once. The authentication will apply to all {{es}} clusters and {{kib}} instances managed by the {{stack}} configuration policy.
 
 Examples for configuring some of the authentication methods can be found below:
 
@@ -396,7 +396,7 @@ Configuring JWT with {{stack}} configuration policy
         ```yaml
           elasticsearch:
             secureSettings:
-        :   - secretName: shared-secret
+            - secretName: shared-secret
         ```
 
 3. Add an additional volume to the {{es}} pods that contain the JSON Web Keys, it should be mounted to the path that is configured for the `xpack.security.authc.realms.jwt.jwt1.pkc_jwkset_path` config. The file path is resolved relative to the {{es}} configuration directory.

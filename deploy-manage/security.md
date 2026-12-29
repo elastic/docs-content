@@ -42,10 +42,6 @@ serverless: all
 :::{include} /deploy-manage/_snippets/ecloud-security.md
 :::
 
-::::{note}
-Serverless projects are fully managed and secured by Elastic, and do not have any configurable Security features at the project level.
-::::
-
 ## Securing your orchestrator
 ```yaml {applies_to}
 deployment:
@@ -100,6 +96,7 @@ You can configure the following aspects of your Elastic cluster or deployment to
 :::{include} /deploy-manage/security/_snippets/audit-logging.md
 :::
 
+[Learn how to enable audit logging](/deploy-manage/monitor/stack-audit-logging.md).
 
 % missing: fips mode, manual config
 

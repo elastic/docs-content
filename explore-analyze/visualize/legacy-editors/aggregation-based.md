@@ -1,7 +1,15 @@
 ---
+description: Create aggregation-based visualizations such as bar, line, and pie charts in Kibana, convert them to Lens, and add them to a dashboard.
 applies_to:
   stack: ga
-  serverless: ga
+  serverless: unavailable
+products:
+  - id: kibana
+  - id: cloud-hosted
+  - id: cloud-enterprise
+  - id: cloud-kubernetes
+  - id: elastic-stack
+type: how-to
 ---
 
 # Aggregation-based [add-aggregation-based-visualization-panels]
@@ -46,7 +54,7 @@ Aggregation-based visualizations include the following limitations:
 
 Choose the type of visualization you want to create, then use the editor to configure the options.
 
-1. On the dashboard, click **All types > Aggregation based**.
+1. [Create a visualization from the Visualize library](../visualize-library.md#visualize-library-create), open the **Legacy** tab, then select **Aggregation-based**.
 
     1. Select the visualization type you want to create.
     2. Select the data source you want to visualize.
@@ -55,7 +63,7 @@ Choose the type of visualization you want to create, then use the editor to conf
        There is no performance impact on the data source you select. For example, saved Discover sessions perform the same as {{data-sources}}.
        ::::
 
-2. Add the [aggregations](../supported-chart-types.md#aggregation-reference) you want to visualize using the editor, then click **Update**.
+2. Add the aggregations you want to visualize using the editor, then click **Update**.
 
    ::::{note}
    For the **Date Histogram** to use an **auto interval**, the date field must match the primary time field of the {{data-source}}.
@@ -87,15 +95,15 @@ Add the sample web logs data that you’ll use to create the bar chart, then cre
 
 ### Open and set up the aggregation-based bar chart [_open_and_set_up_the_aggregation_based_bar_chart]
 
-Open the **Aggregation based** editor and change the time range.
+Open the **Aggregation-based** editor and change the time range.
 
-1. On the dashboard, click **All types > Aggregation based**, select **Vertical bar**, then select **Kibana Sample Data Logs**.
+1. [Create a visualization from the Visualize library](../visualize-library.md#visualize-library-create), open the **Legacy** tab, select **Aggregation-based** and **Vertical bar**, then select **Kibana Sample Data Logs**.
 2. Make sure the [time filter](../../query-filter/filtering.md) is **Last 7 days**.
 
 
 ### Create the bar chart [tutorial-configure-the-bar-chart]
 
-To create the bar chart, add a [bucket aggregation](../supported-chart-types.md#bucket-aggregations), then add the terms sub-aggregation to display the top values.
+To create the bar chart, add a bucket aggregation, then add the terms sub-aggregation to display the top values.
 
 1. Add a **Buckets** aggregation.
 
@@ -137,7 +145,9 @@ You can open the following aggregation-based visualizations in **Lens**:
 * Pie
 * Vertical bar
 
-To get started, click **Edit visualization in Lens** in the toolbar.
+To get started, select **Edit visualization in Lens** in the [application menu](/explore-analyze/find-and-organize/kibana-interface.md#application-menu).
+
+You can also convert an aggregation-based visualization that's already on a dashboard. In **Edit** mode, open the panel menu {icon}`boxes_vertical` and select **Convert to Lens**. The option appears only when {{kib}} can convert the visualization's configuration, and you need at least **Read** access to the **Visualize library** feature. **Lens** opens with the converted visualization. To replace the panel with it, select **Save and return**.
 
 For more information, check out [Create visualizations with Lens](../lens.md).
 
@@ -148,7 +158,10 @@ Save the panel to the **Visualize Library** and add it to the dashboard, or add 
 
 To save the panel to the **Visualize Library**:
 
-1. Click **Save to library**.
+1. In the application menu, select **Save to library**.
+
+    :::{include} ../_snippets/save-to-library-more.md
+    :::
 2. Enter the **Title** and add any applicable [**Tags**](../../find-and-organize/tags.md).
 3. Make sure that **Add to Dashboard after saving** is selected.
 4. Click **Save and return**.
@@ -161,5 +174,4 @@ To save the panel to the dashboard:
     1. In the panel header, click **No Title**.
     2. On the **Panel settings** window, select **Show title**.
     3. Enter the **Title**, then click **Save**.
-
 

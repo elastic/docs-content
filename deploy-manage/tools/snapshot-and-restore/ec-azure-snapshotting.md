@@ -5,15 +5,18 @@ mapped_pages:
 applies_to:
   deployment:
     ess:
+    ece:
 products:
   - id: cloud-hosted
 navigation_title: Azure Blob Storage
 ---
 
-# Configure an Azure Blob Storage snapshot repository in {{ech}} [ec-azure-snapshotting]
+# Configure an Azure Blob Storage snapshot repository in ECH and ECE [ec-azure-snapshotting]
 
 Configure a custom snapshot repository using your Azure Blob Storage account.
 
+::::{include} _snippets/ece_ech_custom_repo.md
+::::
 
 ## Prepare a container [ec-prepare-azure-container]
 
@@ -36,7 +39,7 @@ Create an entry for the Azure client in the {{es}} keystore:
 
 ## Create the repository [ec-create-azure-repository]
 
-1. Open {{kib}} and go to **Management** > **Snapshot and Restore**.
+1. Open {{kib}} and go to **Management** → **Snapshot and Restore**.
 2. On the **Repositories** tab, select **Register a repository**.
 3. Provide a name for your repository and select type **Azure**.
 4. Provide the following settings:

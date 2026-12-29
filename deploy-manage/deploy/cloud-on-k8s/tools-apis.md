@@ -3,6 +3,8 @@ applies_to:
   deployment:
     eck: all
 navigation_title: Tools and APIs
+products:
+  - id: cloud-kubernetes
 ---
 
 # Tools and APIs for {{eck}}
@@ -38,4 +40,5 @@ Refer to [{{es}} API conventions](elasticsearch://reference/elasticsearch/rest-a
 
 ## Tools
 
-* [ECK diagnostics tool](/troubleshoot/deployments/cloud-on-k8s/run-eck-diagnostics.md): Use the `eck-diagnostics` command line tool to create a diagnostic archive to help troubleshoot issues with ECK. 
+* [ECK diagnostics tool](/troubleshoot/deployments/cloud-on-k8s/run-eck-diagnostics.md): Use the `eck-diagnostics` command line tool to create a diagnostic archive to help troubleshoot issues with ECK.
+* {applies_to}`stack: preview` [Elastic CLI](cli://index.md): Interact with the {{es}} and {{kib}} APIs of clusters managed by {{eck}}.

@@ -18,12 +18,9 @@ Follow these steps to create a customized copy of a built-in {{ilm-init}} policy
 While this tutorial uses [{{agent}}](/reference/fleet/index.md) and its built-in `logs@lifecycle` policy as an example, the same process can be applied to any built-in policies. Common examples include:
 
 * `logs@lifecycle`
-* `logs-otel@lifecycle`
 * `metrics@lifecycle`
-* `metrics-otel@lifecycle`
 * `synthetics@lifecycle`
 * `traces@lifecycle`
-* `traces-otel@lifecycle`
 
 Customizing an {{ilm-init}} policy is useful when you have specific data retention or rollover requirements. For example, large log or metrics data streams might need different retention periods than the built-in defaults.
 
@@ -44,14 +41,14 @@ The process involves three main steps:
  2. [Modify the new policy to suit your requirements](#ilm-ex-modify-policy).
  3. [Apply the new policy to your log data using a `logs@custom` component template](#example-using-index-lifecycle-policy-apply-policy).
 
-Once applied, your customized policy will govern any new indices created after the change. Existing indices will continue to use their current lifecycle policy until they roll over. If you want the policy to take effect immediately, you can manually [roll over](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-rollover) the data stream.
+Once applied, your customized policy will govern any new indices created after the change. Existing indices will continue to use their current lifecycle policy until they roll over. If you want the policy to take effect immediately, you can manually [roll over]({{es-apis}}operation/operation-indices-rollover) the data stream.
 
 :::{tip}
 * If you're using [Elastic integrations](https://docs.elastic.co/en/integrations) and are not yet familiar with which data streams are associated with them, refer to [](/manage-data/lifecycle/index-lifecycle-management/manage-lifecycle-integrations-data.md).
 
 * If you're looking for a more advanced use case, such as customizing an ILM policy for a selected set of data streams in one or more integrations or namespaces, check the set of tutorials in [](/reference/fleet/data-streams-ilm-tutorial.md) in the {{fleet}} and {{agent}} reference documentation.
 
-    These tutorials go into greater depth about creating and using `@custom` component templates. For example, the tutorial [Apply an ILM policy to all data streams generated from {{fleet}} integrations across all namespaces](/reference/fleet/data-streams-scenario1.md) shows how to create and use the `logs@custom` and `metrics@custom` component templates to customize {{ilm-init}} policies associated with data streams in integrations.
+    These tutorials go into greater depth about creating and using `@custom` component templates. For example, the tutorial [](/reference/fleet/data-streams-scenario1.md) shows how to create and use the `logs@custom` and `metrics@custom` component templates to customize {{ilm-init}} policies associated with data streams in integrations.
 :::
 
 ## Scenario [example-using-index-lifecycle-policy-scenario]
@@ -64,7 +61,7 @@ You want to send log files to an {{es}} cluster so you can visualize and analyze
 
     * Move indices to the warm data tier.
     * Set replica shards to 1.
-    * [Force merge](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-forcemerge) multiple index segments to free up the space used by deleted documents.
+    * [Force merge]({{es-apis}}operation/operation-indices-forcemerge) multiple index segments to free up the space used by deleted documents.
 
 * Delete indices 90 days after rollover.
 
@@ -153,7 +150,7 @@ The default `logs@lifecycle` policy is designed to prevent the creation of many 
 3. Click **Save as new policy**.
 
 ::::{tip}
-Copies of managed {{ilm-init}} policies are also marked as **Managed**. You can use the [Create or update lifecycle policy API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ilm-put-lifecycle) to update the `_meta.managed` parameter to `false`.
+Copies of managed {{ilm-init}} policies are also marked as **Managed**. You can use the [Create or update lifecycle policy API]({{es-apis}}operation/operation-ilm-put-lifecycle) to update the `_meta.managed` parameter to `false`.
 ::::
 
 
@@ -170,7 +167,7 @@ Many {{es}} managed index templates include one or more `@custom` component temp
 
 For example, if you're ingesting OpenTelemetry (OTel) logs, any OTel log data streams and their backing indices are configured by the `logs-otel@template` managed index template. That index template automatically applies settings defined in the `logs@custom` and the `logs-otel@custom` template when they exist.
 
-Go to **Index Management > Index Templates** and select any managed index to view the `@custom` component templates associated with it. 
+Go to **Index Management** → **Index Templates** and select any managed index to view the `@custom` component templates associated with it. 
 
 :::{image} /manage-data/images/elasticsearch-reference-tutorial-custom-policies-otel-template.png
 :alt: A screenshot showing the logs@custom and logs-otel@custom component templates associated with the logs-otel@template index template.
@@ -178,7 +175,7 @@ Go to **Index Management > Index Templates** and select any managed index to vie
 :::::
 
 :::{tip}
-If you want your {{ilm-init}} changes to apply only to specific indices, you can create a custom index template directly instead of modifying the custom component template. Use the **Index management** page in {{kib}} or the [index template](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-put-index-template) API to create a new template.
+If you want your {{ilm-init}} changes to apply only to specific indices, you can create a custom index template directly instead of modifying the custom component template. Use the **Index management** page in {{kib}} or the [index template]({{es-apis}}operation/operation-indices-put-index-template) API to create a new template.
 :::
 
 1. Click on the **Component Template** tab and click **Create component template**.

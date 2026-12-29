@@ -64,7 +64,7 @@ After you've deployed {{elastic-sec}}, the next step is to get data into the pro
 Elastic also provides different [ingestion methods](/manage-data/ingest.md) to meet your infrastructure needs. 
 
 :::{{tip}}
-If you have data from a source that doesn't yet have an integration, you can use [Automatic Import](/solutions/security/get-started/automatic-import.md) to create one using AI.   
+If you have data from a source that doesn't yet have an integration, you can use [Automatic Import](/explore-analyze/ai-features/automatic-import.md) to create one using AI.   
 :::
 ::::
 
@@ -79,8 +79,9 @@ or which features may be relevant to you? Continue to the next topic to view our
 
 Use these resources to learn more about {{elastic-sec}} or get started in a different way.
 
-* Migrate your SIEM rules from Splunk's Search Processing Language (SPL) to Elasticsearch Query Language ({{esql}}) using [Automatic Migration](../security/get-started/automatic-migration.md). 
+* Learn what {{elastic-sec}} can do and which features depend on your deployment and license in the [{{elastic-sec}} overview](/solutions/security.md).
+* Migrate your detection rules and dashboards from another SIEM using [Automatic Migration](../security/get-started/automatic-migration.md). Supported SIEMs and asset types vary by deployment type and {{stack}} version.
 * Check out the numerous [Security integrations](https://www.elastic.co/integrations/data-integrations?solution=security) available to collect and process your data.  
-* Get started with [AI for Security](../security/ai.md). 
+* Get started with [AI-assisted operations](../security/ai.md). 
 * Learn how to use {{es}} Query Language ({{esql}}) for [security use cases](/solutions/security/esql-for-security.md). 
 * View our [release notes](../../release-notes/elastic-security/index.md) for the latest updates. 

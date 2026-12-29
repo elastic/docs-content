@@ -39,11 +39,6 @@ Isolated hosts, however, can still send data to {{elastic-sec}}. You can also cr
 
 You can isolate a host from a detection alert’s details flyout, from the Endpoints page, or from the endpoint response console. Once a host is successfully isolated, an `Isolated` status displays next to the `Agent status` field, which you can view on the alert details flyout or Endpoints list table.
 
-::::{tip}
-If the request fails, verify that the {{agent}} and your endpoint are both online before trying again.
-::::
-
-
 All actions executed on a host are tracked in the host’s response actions history, which you can access from the Endpoints page. Refer to [](/solutions/security/endpoint-response-actions/isolate-host.md#view-host-isolation-details) for more information.
 
 
@@ -55,7 +50,7 @@ All actions executed on a host are tracked in the host’s response actions hist
     * From the Alerts table or Timeline: Click **View details** (![View details icon](/solutions/images/security-view-details-icon.png "title =20x20")).
     * From a case with an attached alert: Click **Show alert details** (**>**).
 
-2. Click **Take action → Isolate host**.
+2. Click **Take action** → **Isolate host**.
 3. Enter a comment describing why you’re isolating the host (optional).
 4. Click **Confirm**.
 ::::
@@ -64,7 +59,7 @@ All actions executed on a host are tracked in the host’s response actions hist
 ::::{dropdown} Isolate a host from an endpoint
 1. Find **Endpoints** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then either:
 
-    * Select the appropriate endpoint in the **Endpoint** column, and click **Take action → Isolate host** in the endpoint details flyout.
+    * Select the appropriate endpoint in the **Endpoint** column, and click **Take action** → **Isolate host** in the endpoint details flyout.
     * Click the **Actions** menu (**…**) on the appropriate endpoint, then select **Isolate host**.
 
 2. Enter a comment describing why you’re isolating the host (optional).
@@ -100,7 +95,7 @@ Be aware that automatic host isolation can result in unintended consequences, su
 
 1. Add an endpoint response action to a new or existing custom query rule. The endpoint response action will run whenever rule conditions are met:
 
-    * **New rule**: On the last step of [custom query rule](/solutions/security/detect-and-alert/create-detection-rule.md#create-custom-rule) creation, go to the **Response Actions** section and select **{{elastic-defend}}**.
+    * **New rule**: On the last step of [custom query rule](/solutions/security/detect-and-alert/custom-query.md) creation, go to the **Response Actions** section and select **{{elastic-defend}}**.
     * **Existing rule**: Edit the rule’s settings, then go to the **Actions** tab. In the tab, select **{{elastic-defend}}** under the **Response Actions** section.
 
 2. In the **Response action** field, select **Isolate**.
@@ -126,7 +121,7 @@ After the host is successfully isolated, an **Isolated** status is added to the 
     * From the Alerts table or Timeline: Click **View details** (![View details icon](/solutions/images/security-view-details-icon.png "title =20x20")).
     * From a case with an attached alert: Click **Show alert details** (**>**).
 
-2. From the alert details flyout, click **Take action → Release host**.
+2. From the alert details flyout, click **Take action** → **Release host**.
 3. Enter a comment describing why you’re releasing the host (optional).
 4. Click **Confirm**.
 ::::
@@ -135,7 +130,7 @@ After the host is successfully isolated, an **Isolated** status is added to the 
 ::::{dropdown} Release a host from an endpoint
 1. Find **Endpoints** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then either:
 
-    * Select the appropriate endpoint in the **Endpoint** column, and click **Take action → Release host** in the endpoint details flyout.
+    * Select the appropriate endpoint in the **Endpoint** column, and click **Take action** → **Release host** in the endpoint details flyout.
     * Click the **Actions** menu (**…**) on the appropriate endpoint, then select **Release host**.
 
 2. Enter a comment describing why you’re releasing the host (optional).

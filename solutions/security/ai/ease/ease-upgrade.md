@@ -3,6 +3,9 @@ navigation_title: Upgrade from EASE to Elastic Security
 applies_to:
   serverless:
     security: preview
+products:
+  - id: security
+  - id: cloud-serverless
 ---
 
 # Upgrade from Elastic AI SOC Engine to {{elastic-sec}} to access additional features
@@ -21,7 +24,7 @@ The AI features present in EASE are not available on the Essentials tier.
 
 ## How to upgrade from EASE to other feature tiers
 
-1. Log in to the [{{ecloud}} console](https://console.qa.cld.elstc.co/).
+1. Log in to the [{{ecloud}} console](https://cloud.elastic.co/).
 2. Find the project you wish to upgrade on the list of serverless projects, and click **Manage**. 
 
    :::{image} /solutions/images/security-ease-cloud-console-manage-project.png

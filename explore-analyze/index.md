@@ -3,7 +3,6 @@ navigation_title: Explore and analyze
 mapped_pages:
   - https://www.elastic.co/guide/en/serverless/current/elasticsearch-explore-your-data.html
   - https://www.elastic.co/guide/en/kibana/current/introduction.html#visualize-and-analyze
-  - https://www.elastic.co/guide/en/kibana/current/get-started.html
   - https://www.elastic.co/guide/en/kibana/current/introduction.html
 applies_to:
   stack: ga
@@ -13,14 +12,14 @@ products:
   - id: kibana
 description: Explore and analyze your data with Kibana. Query, filter, visualize,
   and create interactive dashboards to gain insights from your Elasticsearch data.
-  Utilize machine learning, geospatial analysis, and more.
+  Use machine learning, geospatial analysis, and more.
 ---
 
 # Explore and analyze data with Kibana
 
 $$$elasticsearch-explore-your-data-visualizations-save-to-the-visualize-library$$$
 
-The Elasticsearch platform and its UI, also known as Kibana, provide a comprehensive suite of tools to help you search, interact with, explore, and analyze your data effectively. These features empower you to gain deep insights, uncover trends, and take actionable steps based on your findings. This page is an overview of the key capabilities.
+The Elastic platform and its UI, also known as Kibana, provide a comprehensive suite of tools to help you search, interact with, explore, and analyze your data effectively. These features empower you to gain deep insights, uncover trends, and take actionable steps based on your findings. This page is an overview of the key capabilities.
 
 ## Querying and filtering
 
@@ -107,7 +106,13 @@ You can set up alerts to monitor your data continuously. Alerts notify you when 
 
 ## Bringing it all together
 
-Elasticsearch's features integrate seamlessly, offering an end-to-end solution for exploring, analyzing, and acting on data. If you want to explore any of the listed features in greater depth, refer to their respective documentation pages and check the provided hands-on examples and tutorials.
+Elasticsearch's features integrate seamlessly, offering an end-to-end solution for exploring, analyzing, and acting on data.
+
+:::{tip}
+New to {{kib}}? **[Learn data exploration and visualization](kibana-data-exploration-learning-tutorial.md)** walks you through {{kib}}'s core analyst features (Discover, Lens, and Dashboards) using sample web logs data and {{esql}}.
+:::
+
+If you want to explore any of the listed features in greater depth, refer to their respective documentation pages and check the provided hands-on examples and tutorials.
 
 If you'd like to explore some features but don't have data ready yet, some sample data sets are available in {{kib}} for you to install and play with.
 
@@ -117,7 +122,7 @@ Sample data sets come with sample visualizations, dashboards, and more to help y
 
 1. Open the **Integrations** page from the navigation menu or using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. In the list of integrations, select **Sample Data**.
-3. On the page that opens, select **Other sample data sets**.
+3. {applies_to}`stack: ga 9.0-9.3` On the page that opens, select **Other sample data sets**.
 4. Install the sample data sets that you want.
 
 Once installed, you can access the sample data in the various {{kib}} apps available to you.

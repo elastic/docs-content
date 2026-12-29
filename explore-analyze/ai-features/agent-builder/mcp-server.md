@@ -1,127 +1,89 @@
 ---
 navigation_title: "MCP server"
+description: "Learn how to connect Claude Desktop, Cursor, and VS Code to Elastic Agent Builder tools using the Model Context Protocol (MCP) server."
 applies_to:
-  stack: preview 9.2
+  stack: preview =9.2, ga 9.3+
   serverless:
-    elasticsearch: preview
-    observability: unavailable
-    security: unavailable
+    elasticsearch: ga
+    observability: ga
+    security: ga
+products:
+  - id: elasticsearch
+  - id: kibana
+  - id: observability
+  - id: security
+  - id: cloud-serverless
 ---
 
-# Model Context Protocol (MCP) server
+# {{agent-builder}} MCP server
 
-The [**Model Context Protocol (MCP) server**](https://modelcontextprotocol.io/docs/getting-started/intro) provides a standardized interface for external clients to access {{agent-builder}} tools.
+The [**Model Context Protocol (MCP) server**](https://modelcontextprotocol.io/docs/getting-started/intro) provides a standardized interface for external MCP hosts to access {{agent-builder}} tools. For example, you can run an {{esql}} query against your data from Claude Desktop without opening {{kib}}.
 
-## MCP server endpoint
+:::{note}
+On this page, {{agent-builder}} acts as the MCP server: external MCP hosts connect to it to use your {{agent-builder}} tools. To instead let your agents use tools hosted on an external MCP server, refer to [](tools/mcp-tools.md).
+:::
 
-The MCP server is available at:
+## MCP server endpoint [mcp-server-endpoint]
+
+The MCP server is available at the following endpoint:
 
 ```
 {KIBANA_URL}/api/agent_builder/mcp
 ```
 
-When using a custom {{kib}} Space, include the space name in the URL:
+If you use a custom {{kib}} space, include the space ID in the endpoint path:
 
 ```
-{KIBANA_URL}/s/{SPACE_NAME}/api/agent_builder/mcp
+{KIBANA_URL}/s/{SPACE_ID}/api/agent_builder/mcp
 ```
+
+{applies_to}`serverless: ga` If you authenticate with [OAuth](/deploy-manage/app-connections/oauth-clients.md), don't build this URL yourself. Use the **MCP server URL** shown in your OAuth client's details. The client works only with that URL, not with the endpoint of any other space.
 
 :::{tip}
-You can copy your MCP server URL directly in the Tools GUI. Refer to [](tools.md#copy-your-mcp-server-url).
+You can copy the MCP server URL for the current space in the Tools GUI. Refer to [MCP server access in the Tools GUI](tools.md#mcp-server-access).
 :::
 
-## Configuring MCP clients
+{applies_to}`stack: preview =9.2.0` **Copy MCP Server URL** on the Tools page doesn't include the space ID. Refer to the [known issue](limitations-known-issues.md#mcp-server-url-copy-button-omits-space-name).
 
-Most MCP clients (such as Claude Desktop, Cursor, VS Code, etc.) have similar configuration patterns. To connect to your Elastic instance, you need to provide your {{kib}} URL and API key in the client's configuration file, typically in the following format:
+{applies_to}`serverless: ga` For setup instructions for specific MCP hosts, including prebuilt Elastic connectors in their directories, refer to [](/deploy-manage/app-connections/connect-mcp-host.md).
 
-```json
-{
-  "mcpServers": {
-    "elastic-agent-builder": {
-      "command": "npx",
-      "args": [
-        "mcp-remote",
-        "${KIBANA_URL}/api/agent_builder/mcp",
-        "--header",
-        "Authorization:${AUTH_HEADER}"
-      ],
-      "env": {
-        "KIBANA_URL": "${KIBANA_URL}",
-        "AUTH_HEADER": "ApiKey ${API_KEY}" <1>
-      }
-    }
-  }
-}
-```
-1. Refer to [](#api-key-application-privileges)
+For a reference architecture that uses Agent Builder and the MCP server, refer to the Elastic Search Labs blog post [Implementing an agentic reference architecture with Elastic Agent Builder and MCP](https://www.elastic.co/search-labs/blog/agent-builder-mcp-reference-architecture-elasticsearch).
 
-:::{note}
-Set the following environment variables:
+## Authentication and configuration [mcp-server-authentication]
 
-```bash
-export KIBANA_URL="your-kibana-url"
-export API_KEY="your-api-key"
-```
+External MCP hosts need credentials to reach the MCP server endpoint. The way that you configure your MCP server depends on your authentication method. Choose API keys or OAuth 2.1 based on your deployment type and use case.
 
-For information on generating API keys, refer to [API keys](https://www.elastic.co/docs/solutions/search/search-connection-details).
+Use one of the following authentication paths:
 
-Tools execute with the scope assigned to the API key. Make sure your API key has the appropriate permissions to only access the indices and data that you want to expose through the MCP server. To learn more, refer to [](#api-key-application-privileges).
-:::
+- [API key authentication](mcp-server-api-keys.md)
+- [OAuth 2.1 authentication](/deploy-manage/app-connections/oauth-clients.md) using an [application connection](/deploy-manage/app-connections.md) {applies_to}`serverless: ga`
 
-## API key application privileges
+The following table compares the two paths.
 
-To access the MCP server endpoint, your API key must include {{kib}} application privileges. 
+| Consideration | API key | OAuth |
+| --- | --- | --- |
+| Supported platforms | {{stack}} deployments and {{serverless-short}} projects | {{serverless-short}} projects only {applies_to}`serverless: ga` |
+| Best for | Automation, unattended access, and shared machine-to-machine use | Interactive MCP hosts acting on behalf of a person (Claude Desktop, Cursor), including teams that share one client |
+| Multi-user access | One shared key means one shared identity; all callers act with the same permissions | One client registration serves many users. Each person consents separately and gets their own connection, acting with their own permissions and revocable individually |
+| Identity | The key's snapshotted permissions | The consenting user; permissions are the user's live permissions in the project |
+| Credential lifetime | Long-lived until the key expires or is revoked | Short-lived tokens, refreshed automatically unless revoked. Require a new connection if unused for 30+ days. |
+| Setup | Generate a key and add it to the host configuration | Register an MCP client, then consent in the browser |
+| {{agent-builder}} tools through MCP | Built-in and custom tools, including [Elastic Workflows](/explore-analyze/workflows.md) | Built-in and custom tools, limited by the [authorizing user's](/deploy-manage/app-connections/connect-mcp-host.md#authorize-connection) permissions |
 
-### Development and testing
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` Some built-in tools aren't available through the MCP server, mostly because they return results that only {{agent-builder}} chat can use, such as `platform.core.create_visualization` and most [cases tools](tools/builtin-tools-reference.md#cases-tools). The [built-in tools reference](tools/builtin-tools-reference.md) notes which of the documented tools aren't available.
 
-For development and testing purposes, you can create an unrestricted API key with full access:
+In 9.2 to 9.5, the MCP server doesn't exclude any built-in tools.
 
-```json
-POST /_security/api_key
-{
-  "name": "my-mcp-api-key",
-  "expiration": "1d",
-  "role_descriptors": {
-    "unrestricted": {
-      "cluster": ["all"],
-      "indices": [
-        {
-          "names": ["*"],
-          "privileges": ["all"]
-        }
-      ]
-    }
-  }
-}
+## Use tools with data from multiple projects [agent-builder-mcp-cps]
+```{applies_to}
+stack: unavailable
+serverless: ga
 ```
 
-### Production
+When you have projects [linked](/deploy-manage/cross-project-search-config/cps-config-link-and-manage.md) through [{{cps}}](/explore-analyze/cross-project-search.md), tool calls use the [default {{cps}} scope](/deploy-manage/cross-project-search-config/cps-config-access-and-scope.md#cps-default-search-scope) for the space in the MCP URL. Requests without `/s/<space-id>` use the default space.
 
-For production environments, use a restricted API key with specific application privileges:
+## Related pages
 
-```json
-POST /_security/api_key
-{
-  "name": "my-mcp-api-key",
-  "expiration": "1d",   
-  "role_descriptors": { 
-    "mcp-access": {
-      "cluster": ["all"],
-      "indices": [
-        {
-          "names": ["*"],
-          "privileges": ["read", "view_index_metadata"]
-        }
-      ],
-      "applications": [
-        {
-          "application": "kibana-.kibana",
-          "privileges": ["read_onechat", "space_read"], <1>
-          "resources": ["space:default"]
-        }
-      ]
-    }
-  }
-}
-```
-1. The `read_onechat` and `space_read` application privileges are required to authorize access to the MCP endpoint. Without these privileges, you'll receive a 403 Forbidden error.
+- [](programmatic-access.md)
+- [Create API keys for {{agent-builder}} APIs](api-keys.md)
+- [](/deploy-manage/app-connections/oauth-clients.md)

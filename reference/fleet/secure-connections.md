@@ -2,8 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/secure-connections.html
 applies_to:
-  stack: ga
-  serverless: unavailable
+  deployment: 
+    self: ga
 products:
   - id: fleet
   - id: elastic-agent
@@ -22,13 +22,12 @@ For a summary of flow by which TLS is established between components using eithe
 ::::
 
 
-
 ## Prerequisites [prereqs]
 
-Configure security and generate certificates for the {{stack}}. For more information about securing the {{stack}}, refer to [Configure security for the {{stack}}](/deploy-manage/deploy/self-managed/installing-elasticsearch.md).
+Configure security and generate certificates for the {{stack}}. For more information about securing the {{stack}}, refer to [Secure your cluster, deployment, or project](/deploy-manage/security/secure-your-cluster-deployment.md).
 
 ::::{important}
-{{agent}}s require a PEM-formatted CA certificate to send encrypted data to {{es}}. If you followed the steps in [Configure security for the {{stack}}](/deploy-manage/deploy/self-managed/installing-elasticsearch.md), your certificate will be in a p12 file. To convert it, use OpenSSL:
+{{agent}}s require a PEM-formatted CA certificate to send encrypted data to {{es}}. If you followed the steps in [Secure your cluster, deployment, or project](/deploy-manage/security/secure-your-cluster-deployment.md), your certificate will be in a p12 file. To convert it, use OpenSSL:
 
 ```shell
 openssl pkcs12 -in path.p12 -out cert.crt -clcerts -nokeys
@@ -41,7 +40,13 @@ Key passwords are not currently supported.
 
 
 ::::{important}
-When you run {{agent}} with the {{elastic-defend}} integration, the [TLS certificates](https://en.wikipedia.org/wiki/X.509) used to connect to {{fleet-server}} and {{es}} need to be generated using [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)). For a full list of available algorithms to use when configuring TLS or mTLS, see [Configure SSL/TLS for standalone {{agents}}](/reference/fleet/elastic-agent-ssl-configuration.md). These settings are available for both standalone and {{fleet}}-managed {{agent}}.
+When you run {{agent}} with the {{elastic-defend}} integration, note the following TLS certificate requirements:
+
+* {applies_to}`stack: ga 9.1+` The [TLS certificates](https://en.wikipedia.org/wiki/X.509) used to connect to {{fleet-server}} and {{es}} can use either [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) or Elliptic Curve (EC) keys.
+
+* {applies_to}`stack: ga =9.0` The TLS certificates used to connect to {{fleet-server}} and {{es}} need to be generated using RSA.
+
+For a full list of available algorithms to use when configuring TLS or mTLS, refer to [Configure SSL/TLS for standalone {{agents}}](/reference/fleet/elastic-agent-ssl-configuration.md). These settings are available for both standalone and {{fleet}}-managed {{agent}}.
 ::::
 
 
@@ -90,6 +95,10 @@ This section describes how to use the `certutil` tool provided by {{es}}, but yo
 
 Use the CLI to configure SSL or TLS when installing or enrolling {{fleet-server}}. This method gives you granular control over certificate paths, verification modes, and authentication behavior.
 
+::::{note}
+The `install` command covers certificates, certificate authorities, keys, and client authentication, but not the allowed TLS versions (`supported_protocols`) or cipher suites (`cipher_suites`). To configure those, refer to [Configure advanced SSL/TLS settings for {{fleet-server}}](#fleet-server-advanced-ssl-settings).
+::::
+
 ### Encrypt traffic between {{agent}}s, {{fleet-server}}, and {{es}} [_encrypt_traffic_between_agents_fleet_server_and_es]
 
 {{fleet-server}} needs a CA certificate or the CA fingerprint to connect securely to {{es}}. It also needs to expose a {{fleet-server}} certificate so other {{agent}}s can connect to it securely.
@@ -106,7 +115,7 @@ For the steps in this section, imagine you have the following files:
 To encrypt traffic between {{agent}}s, {{fleet-server}}, and {{es}}:
 
 1. Configure {{fleet}} settings. These settings are applied to all {{fleet}}-managed {{agent}}s.
-2. In {{kib}}, open the main menu, then select **Management > {{fleet}} > Settings**.
+2. In {{kib}}, open the main menu, then select **Management** → **{{fleet}}** → **Settings**.
 
     1. Under **{{fleet-server}} hosts**, specify the URLs {{agent}}s will use to connect to {{fleet-server}}. For example, [https://192.0.2.1:8220](https://192.0.2.1:8220), where 192.0.2.1 is the host IP where you will install {{fleet-server}}.
 
@@ -114,50 +123,51 @@ To encrypt traffic between {{agent}}s, {{fleet-server}}, and {{es}}:
         For host settings, use the `https` protocol. DNS-based names are also allowed.
         ::::
 
-    2. Under **Outputs**, search for the default output, then select the **Edit** icon in the **Action** column.
+    2. In the **Outputs** section, search for the default output, then select the **Edit** icon in the **Actions** column.
     3. In the **Hosts** field, specify the {{es}} URLs where {{agent}}s will send data. For example, [https://192.0.2.0:9200](https://192.0.2.0:9200).
-    4. Specify either a CA certificate or CA fingerprint to connect securely {{es}}:
+    4. Specify either a CA certificate or a CA fingerprint to connect securely to {{es}}:
 
+        * If you have a valid HEX-encoded SHA-256 CA trusted fingerprint, specify it in the **Elasticsearch CA trusted fingerprint** field. The fingerprint must be for a CA certificate that's present in the certificate chain {{es}} sends during the TLS handshake. For more information, refer to [Using certificate fingerprints](/reference/fleet/certificate-fingerprints.md).
+        * Otherwise, specify the certificate authorities to use to connect to {{es}}.
+        
+          You can specify the path to one or more CA certificates (if the files are available), or embed the certificate content directly. If you specify file paths, the certificates must be available on the hosts running the {{agent}}s.
 
-* If you have a valid HEX encoded SHA-256 CA trusted fingerprint from root CA, specify it in the **Elasticsearch CA trusted fingerprint** field. To learn more, refer to the [{{es}} security documentation](/deploy-manage/deploy/self-managed/installing-elasticsearch.md).
-* Otherwise, under **Advanced YAML configuration**, set `ssl.certificate_authorities` and specify the CA certificate to use to connect to {{es}}. You can specify a list of file paths (if the files are available), or embed a certificate directly in the YAML configuration. If you specify file paths, the certificates must be available on the hosts running the {{agent}}s.
+          ::::{applies-switch}
 
-    File path example:
+          :::{applies-item} stack: ga 9.1+
 
-    ```yaml
-    ssl.certificate_authorities: ["/path/to/your/elasticsearch-ca.crt"] <1>
-    ```
+          1. Expand the **Authentication** section.
+          2. In the **Server SSL certificate authorities** field, specify the path to the CA certificate, or paste the certificate content directly.
+          3. (Optional) Select **Add row** to provide additional certificate authorities.
 
-    1. The path to the CA certificate on the {{agent}} host.
+          :::
 
+          ::::{applies-item} stack: ga =9.0
 
-    Pasted certificate example:
+          In the **Advanced YAML configuration** field, set `ssl.certificate_authorities` and specify one or more CA certificates to use to connect to {{es}}.
 
-    ```yaml
-    ssl:
-      certificate_authorities:
-      - |
-        -----BEGIN CERTIFICATE-----
-        MIIDSjCCAjKgAwIBAgIVAKlphSqJclcni3P83gVsirxzuDuwMA0GCSqGSIb3DQEB
-        CwUAMDQxMjAwBgNVBAMTKUVsYXN0aWMgQ2VydGlmaWNhdGUgVG9vbCBBdXRvZ2Vu
-        ZXJhdGVkIENBMB4XDTIxMDYxNzAxMzIyOVoXDTI0MDYxNjAxMzIyOVowNDEyMDAG
-        A1UEAxMpRWxhc3RpYyBDZXJ0aWZpY2F0ZSBUb29sIEF1dG9nZW5lcmF0ZWQgQ0Ew
-        ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDOFgtVri7Msy2iR33nLrVO
-        /M/6IyF72kFXup1E67TzetI22avOxNlq+HZTpZoWGV1I4RgxiQeN12FLuxxhd9nm
-        rxfZEqpuIjvo6fvU9ifC03WjXg1opgdEb6JqH93RHKw0PYimxhQfFcwrKxFseHUx
-        DeUNQgHkMQhDZgIfNgr9H/1X6qSU4h4LemyobKY3HDKY6pGsuBzsF4iOCtIitE9p
-        sagiWR21l1gW/lNaEW2ICKhJXbaqbE/pis45/yyPI4Q1Jd1VqZv744ejnZJnpAx9
-        mYSE5RqssMeV6Wlmu1xWljOPeerOVIKUfHY38y8GZwk7TNYAMajratG2dj+v9eAV
-        AgMBAAGjUzBRMB0GA1UdDgQWBBSCNCjkb66eVsIaa+AouwUsxU4b6zAfBgNVHSME
-        GDAWgBSCNCjkb66eVsIaa+AouwUsxU4b6zAPBgNVHRMBAf8EBTADAQH/MA0GCSqG
-        SIb3DQEBCwUAA4IBAQBVSbRObxPwYFk0nqF+THQDG/JfpAP/R6g+tagFIBkATLTu
-        zeZ6oJggWNSfgcBviTpXc6i1AT3V3iqzq9KZ5rfm9ckeJmjBd9gAcyqaeF/YpWEb
-        ZAtbxfgPLI3jK+Sn8S9fI/4djEUl6F/kARpq5ljYHt9BKlBDyL2sHymQcrDC3pTZ
-        hEOM4cDbyKHgt/rjcNhPRn/q8g3dDhBdzjlNzaCNH/kmqWpot9AwmhhfPTcf1VRc
-        gxdg0CTQvQvuceEvIYYYVGh/cIsIhV2AyiNBzV5jJw5ztQoVyWvdqn3B1YpMP8oK
-        +nadUcactH4gbsX+oXRULNC7Cdd9bp2G7sQc+aZm
-        -----END CERTIFICATE-----
-    ```
+          File path example:
+
+          ```yaml
+          ssl.certificate_authorities: ["/path/to/your/elasticsearch-ca.crt"] <1>
+          ```
+
+          1. The path to the CA certificate on the {{agent}} host.
+
+          Pasted certificate example:
+
+          ```yaml
+          ssl:
+            certificate_authorities:
+            - |
+              -----BEGIN CERTIFICATE-----
+              MIIDSjCCAjKgAwIBAgIVAKlphSqJclcni3P83gVsirxzuDuwMA0GCSqGSIb3DQEB
+              ...
+              -----END CERTIFICATE-----
+          ```
+          :::
+          ::::
+        
 
     1. Install an {{agent}} as a {{fleet-server}} on the host and configure it to use TLS:
 
@@ -277,6 +287,7 @@ To encrypt traffic between {{agent}}s, {{fleet-server}}, and {{es}}:
 
 
 ## Configure SSL/TLS using {{kib}} [fleet-server-ssl-ui-settings]
+
 ```{applies_to}
   stack: ga 9.1
 ```
@@ -285,7 +296,7 @@ You can configure SSL/TLS settings for {{fleet-server}} hosts directly in the {{
 
 To access these settings:
 
-1. In **Kibana**, go to **Management > {{fleet}} > Settings**.
+1. In **Kibana**, go to **Management** → **{{fleet}}** → **Settings**.
 2. Under **{{fleet-server}} hosts**, select **Add host** or edit an existing host.
 3. Expand the **SSL options** section.
 
@@ -310,3 +321,39 @@ Editing SSL or proxy settings for an existing {{fleet-server}} might cause agent
 :::
 
 To configure a mutual TLS connection from {{fleet-server}} to {{es}}, use the {{es}} output settings. For more information, refer to [Output SSL options](/reference/fleet/tls-overview.md#output-ssl-options).
+
+## Configure advanced SSL/TLS settings for {{fleet-server}} [fleet-server-advanced-ssl-settings]
+
+The {{fleet}} UI and the `elastic-agent install` command cover the most common SSL/TLS settings, such as certificates, certificate authorities, and client authentication. Granular options like the allowed TLS versions (`supported_protocols`) and cipher suites (`cipher_suites`) aren't exposed as UI fields or install command flags. To set them, add a `server.ssl` block to the {{fleet-server}} integration policy's advanced YAML configuration. {{fleet-server}} applies these settings to the HTTPS endpoint that {{agents}} connect to.
+
+To edit the advanced YAML configuration:
+
+1. Find {{fleet}} in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Select the **Agent policies** tab, then select the policy that runs {{fleet-server}}.
+3. Open the **Actions** menu {icon}`ellipsis` for the {{fleet-server}} integration, and select **Edit integration**.
+4. Expand **Advanced options** in the **Fleet Server** section.
+5. In the **Custom fleet-server configurations** field, add a `server.ssl` block with the required SSL configurations. For example:
+
+    ```yaml
+    server:
+      ssl:
+        enabled: true
+        supported_protocols:
+          - TLSv1.2
+          - TLSv1.3
+        cipher_suites:
+          - ECDHE-RSA-AES-256-GCM-SHA384
+          - ECDHE-RSA-AES-128-GCM-SHA256
+          - ECDHE-ECDSA-AES-256-GCM-SHA384
+          - ECDHE-ECDSA-AES-128-GCM-SHA256
+    ```
+
+6. Save the integration to roll out the updated policy to your {{fleet-server}}s.
+
+If you omit `supported_protocols`, {{fleet-server}} allows `TLSv1.2` and `TLSv1.3`. If you omit `cipher_suites`, the default cipher suites are used. TLS 1.3 cipher suites can't be configured individually.
+
+For the full list of SSL settings and their allowed values, refer to the server configuration options in [Configure SSL/TLS for standalone {{agents}}](/reference/fleet/elastic-agent-ssl-configuration.md#server-ssl-config-options).
+
+:::{warning}
+Editing SSL settings for an existing {{fleet-server}} might cause agents to lose connectivity. If you restrict `supported_protocols` or `cipher_suites` to values that connected {{agents}} don't support, those agents fail to check in. Verify that your chosen protocols and cipher suites are compatible with all connected {{agents}} before you apply the change.
+:::

@@ -1,4 +1,5 @@
 ---
+description: Synthetic monitoring with Elastic. Run HTTP, TCP, and ICMP checks and browser monitors from Elastic's global locations or your own private locations.
 mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-uptime-synthetics.html
   - https://www.elastic.co/guide/en/serverless/current/observability-monitor-synthetics.html
@@ -12,9 +13,14 @@ products:
 
 # Synthetic monitoring [monitor-uptime-synthetics]
 
-::::{note}
-The Synthetics UI is for viewing result data from monitors created and managed directly in the [Synthetics UI](/solutions/observability/synthetics/create-monitors-ui.md) or managed externally using a [Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md). This can include both lightweight and browser-based monitors, and can include monitors running from either Elastic’s global managed testing infrastructure or from [{{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md).
+Use the Synthetics UI to view results from monitors you create and manage directly in the [Synthetics UI](/solutions/observability/synthetics/create-monitors-ui.md) or externally through a [Synthetics project](/solutions/observability/synthetics/create-monitors-with-projects.md). You can run lightweight or browser-based monitors from Elastic's global managed testing infrastructure or from your own [{{private-location}}s](/solutions/observability/synthetics/monitor-resources-on-private-networks.md).
 
+::::{important}
+The {{synthetics-app}} runs active checks against URLs and user journeys. It does not discover infrastructure or {{k8s}} targets on its own.
+
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` The Synthetics UI lists monitors that {{heartbeat}} or {{agent}} runs, including autodiscovered ones, as read-only entries. Refer to [Autodiscovered monitors](/solutions/observability/synthetics/analyze-data.md#synthetics-analyze-autodiscovered-monitors) for more information.
+
+For infrastructure or {{k8s}} uptime monitoring, refer to [monitoring infrastructure and {{k8s}}](/solutions/observability/synthetics/scale-architect-synthetics-deployment.md#synthetics-no-autodiscovery-for-k8s-infra).
 ::::
 
 Synthetics periodically checks the status of your services and applications. Monitor the availability of network endpoints and services using the following types of monitors:
@@ -23,7 +29,7 @@ Synthetics periodically checks the status of your services and applications. Mon
 * [Browser monitors](/solutions/observability/synthetics/index.md#monitoring-synthetics)
 
 :::{image} /solutions/images/observability-synthetics-monitor-page.png
-:alt: {{synthetics-app}} in {{kib}}
+:alt: Synthetics Overview in 9.6 with monitor status counts, ping history, and monitor cards
 :screenshot:
 :::
 

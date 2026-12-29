@@ -12,9 +12,7 @@ products:
 
 ::::{admonition} 🍿 Prefer a video introduction?
 Check out [this short video](https://www.youtube.com/watch?v=OS4ZefUPAks) from the Elastic Snackable Series.
-
 ::::
-
 
 Retrieval Augmented Generation (RAG) is a technique for improving language model responses by grounding the model with additional, verifiable sources of information. It works by first retrieving relevant context from an external datastore, which is then added to the model’s context window.
 
@@ -57,25 +55,33 @@ The workflow is as follows:
 
 ::::{tip}
 A more advanced setup might include query rewriting between steps 1 and 2. This intermediate step could use one or more additional language models with different instructions to reformulate queries for more specific and detailed responses.
-
 ::::
 
+## Building RAG applications [rag-elasticsearch-getting-started]
 
+You can build RAG applications with {{es}} by retrieving relevant context from your indices and passing it to a language model. The basic approach works across all deployment types, solutions, and project types:
 
-## Getting started [rag-elasticsearch-getting-started]
+1. Use {{es}} search capabilities (full-text, vector, semantic, or hybrid search) to retrieve relevant documents
+2. Pass the retrieved content as context to your language model
+3. The language model generates a response grounded in your data
 
-Start building RAG applications quickly with Playground, which seamlessly integrates {{es}} with language model providers. The Playground UI enables you to build, test, and deploy RAG interfaces on top of your {{es}} indices.
+On {{serverless-full}}, it's recommended to use an [{{es}} {{vectordb}} project](/solutions/vector-database.md). New users can [sign up for a free 14-day trial](https://cloud.elastic.co/serverless-registration?onboarding_token=vector). For other deployment types, refer to [Quick start options](/get-started/deployment-options.md#quick-start-options).
 
-Playground automatically selects the best retrieval methods for your data, while providing full control over the final {{es}} queries and language model instructions. You can also download the underlying Python code to integrate with your existing applications.
+### Core search options
 
-Learn more in the [Playground documentation](rag/playground.md) and try the [interactive lab](https://www.elastic.co/demo-gallery/ai-playground) for hands-on experience.
+**{{esql}} `COMPLETION` command:** Use the [`COMPLETION`](elasticsearch://reference/query-languages/esql/commands/completion.md) command to send prompts and context directly to language models within your {{esql}} queries.
 
+**Agent Builder:** Create AI agents that can search your {{es}} indices, use tools, and maintain conversational context. Agent Builder provides a complete framework for building stateful RAG applications. Learn more in the [Agent Builder documentation](/explore-analyze/ai-features/elastic-agent-builder.md).
 
-## Learn more [rag-elasticsearch-learn-more]
+**Custom implementation:** Retrieve documents using any {{es}} [search approach](/solutions/search/search-approaches.md) (Query DSL, {{esql}}, or retrievers), then integrate with your choice of language model provider in your application's code using their APIs or SDKs.
 
-Learn more about building RAG systems using {{es}} in these blog posts:
+### {{es}} solution UI tools
 
-* [Beyond RAG Basics: Advanced strategies for AI applications](https://www.elastic.co/blog/beyond-rag-basics)
-* [Building a RAG system with Gemma, Hugging Face, and Elasticsearch](https://www.elastic.co/search-labs/blog/building-a-rag-system-with-gemma-hugging-face-elasticsearch)
-* [Building an agentic RAG tool with Elasticsearch and Langchain](https://www.elastic.co/search-labs/blog/rag-agent-tool-elasticsearch-langchain)
+If you're using the {{es}} solution or serverless project type, these additional tools enable RAG workflows:
 
+**Agent Builder:** Build AI-powered search experiences using [Agent Builder](/explore-analyze/ai-features/elastic-agent-builder.md), which provides built-in agents, tools, and skills for interacting with your {{es}} data through a chat interface.
+
+**Playground:** {applies_to}`stack: preview =9.0, beta 9.1-9.3, deprecated 9.4-9.5, removed 9.6+` {applies_to}`serverless: unavailable` [Playground](/solutions/elasticsearch-solution-project/playground.md) is deprecated and removed. Use Agent Builder instead.
+
+:::{related-learning} rag-foundation, rag-beyond-basics, rag-build-system, rag-build-agentic 
+:::

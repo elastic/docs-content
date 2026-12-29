@@ -1,4 +1,5 @@
 ---
+navigation_title: Important settings configuration
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/important-settings.html
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/networkaddress-cache-ttl.html
@@ -9,10 +10,11 @@ products:
   - id: elasticsearch
 ---
 
-# Important settings configuration [important-settings]
+# Important {{es}} settings [important-settings]
 
 {{es}} requires very little configuration to get started, but there are a number of items which **must** be considered before using your cluster in production:
 
+* [Bootstrap checks](#bootstrap-checks)
 * [Path settings](#path-settings)
 * [Cluster name setting](#_cluster_name_setting)
 * [Node name setting](#node-name)
@@ -26,6 +28,18 @@ products:
 * [Cluster backups](#important-settings-backups)
 * [DNS cache settings](#networkaddress-cache-ttl)
 
+## Bootstrap checks [bootstrap-checks]
+
+When each node starts, {{es}} runs [bootstrap checks](/deploy-manage/deploy/self-managed/bootstrap-checks.md) against {{es}} settings, JVM configuration, and the host operating system to confirm they meet minimum safety requirements. If a check fails, you can resolve it by updating the cluster or JVM settings described on this page (for example networking or discovery settings), by adjusting the server as described in [Important system configuration](/deploy-manage/deploy/self-managed/important-system-configuration.md) (for example file descriptors or `vm.max_map_count`), or both.
+
+### Development mode vs. production mode
+
+When `network.host` or `transport.host` [network settings](elasticsearch://reference/elasticsearch/configuration-reference/networking-settings.md) are set to a localhost address, {{es}} considers the node to be in development mode. If a bootstrap check fails in development mode, {{es}} writes a warning to the log file, but the node still starts.
+
+When `network.host` or `transport.host` are configured to a non-loopback address, {{es}} considers the node to be in production mode, and failed bootstrap checks become startup exceptions and prevent the node from starting. This reduces the risk of data loss from a misconfigured cluster or host.
+
+For the precise definition of development vs. production mode, refer to [Development vs. production mode](/deploy-manage/deploy/self-managed/bootstrap-checks.md#dev-vs-prod-mode).
+
 ## Path settings [path-settings]
 
 {{es}} writes the data you index to indices and data streams to a `data` directory. {{es}} writes its own application logs, which contain information about cluster health and operations, to a `logs` directory.
@@ -38,7 +52,7 @@ In production, we strongly recommend you set the `path.data` and `path.logs` in 
 {{es}} also supports the `path.repo` setting, which is used to register shared filesystem locations for snapshot repositories. For more information, refer to [Shared filesystem repository](/deploy-manage/tools/snapshot-and-restore/shared-file-system-repository.md).
 ::::
 
-Supported `path.data` and `path.logs` values vary by platform:
+Supported `path.data` and `path.logs` values vary by operating system:
 
 :::::::{tab-set}
 
@@ -63,7 +77,9 @@ path:
 ::::::
 :::::::
 
-{{es}} offers a deprecated setting that allows you to specify multiple paths in `path.data`. To learn about this setting, and how to migrate away from it, refer to [Multiple data paths](elasticsearch://reference/elasticsearch/index-settings/path.md#multiple-data-paths).
+{{es}} offers a deprecated setting that allows you to specify multiple paths in `path.data`. To learn about this setting, and how to migrate away from it, refer to [Multiple data paths](elasticsearch://reference/elasticsearch/configuration-reference/path.md#multiple-data-paths).
+
+If a node has a shared cache for partially mounted indices, such as a dedicated frozen tier node, the filesystem that holds its data path must also meet specific free space requirements. For example, space that the filesystem reserves for `root` can prevent the node from starting. Refer to [Filesystem requirements for nodes with a shared cache](elasticsearch://reference/elasticsearch/configuration-reference/path.md#shared-cache-filesystem).
 
 ::::{warning}
 * Don’t modify anything within the data directory or run processes that might interfere with its contents.
@@ -110,7 +126,7 @@ network.host: 192.168.1.10
 ```
 
 ::::{important}
-When you provide a value for `network.host`, {{es}} assumes that you are moving from development mode to production mode, and upgrades a number of system startup checks from warnings to exceptions. See the differences between [development and production modes](important-system-configuration.md#dev-vs-prod).
+When you provide a value for `network.host`, {{es}} assumes that you are moving from development mode to production mode, and upgrades a number of system startup checks from warnings to exceptions. Refer to [bootstrap checks](#bootstrap-checks) for more information.
 ::::
 
 
@@ -202,7 +218,7 @@ To see further options not contained in the original JEP, see [Enable Logging wi
 Change the default GC log output location to `/opt/my-app/gc.log` by creating `$ES_HOME/config/jvm.options.d/gc.options` with some sample options:
 
 ```sh
-# Turn off all previous logging configuratons
+# Turn off all previous logging configurations
 -Xlog:disable
 
 # Default settings from JEP 158, but with `utctime` instead of `uptime` to match the next line

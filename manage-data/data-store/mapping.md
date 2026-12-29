@@ -1,4 +1,5 @@
 ---
+navigation_title: Mapping
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.html
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-mapper.html
@@ -9,13 +10,13 @@ products:
   - id: elasticsearch
 ---
 
-# Mapping
+# Mapping in {{es}}
 
 % What needs to be done: Refine
 
 % GitHub issue: docs-projects#370
 
-% Scope notes: Use the content in the linked source and add links to the relevent reference content.
+% Scope notes: Use the content in the linked source and add links to the relevant reference content.
 
 % Use migrated content from existing pages that map to this page:
 
@@ -83,9 +84,9 @@ Use [runtime fields](/manage-data/data-store/mapping/runtime-fields.md) to make 
 
 Explicit mappings should be defined at index creation for fields you know in advance. You can still add new fields to mappings at any time, as your data evolves.
 
-Use the [Update mapping API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-put-mapping) to update an existing mapping.
+Use the [Update mapping API]({{es-apis}}operation/operation-indices-put-mapping) to update an existing mapping.
 
-In most cases, you can’t change mappings for fields that are already mapped. These changes require [reindexing](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex).
+In most cases, you can’t change mappings for fields that are already mapped. These changes require [reindexing]({{es-apis}}operation/operation-reindex).
 
 However, you can update mappings under certain conditions:
 
@@ -104,3 +105,6 @@ Defining too many fields in an index can lead to a mapping explosion, which can 
 Consider a situation where every new document inserted introduces new fields, such as with [dynamic mapping](/manage-data/data-store/mapping/dynamic-mapping.md). Each new field is added to the index mapping, which can become a problem as the mapping grows.
 
 Use the [mapping limit settings](elasticsearch://reference/elasticsearch/index-settings/mapping-limit.md) to limit the number of field mappings (created manually or dynamically) and prevent documents from causing a mapping explosion.
+
+:::{related-learning} data-types-and-mappings
+:::

@@ -1,5 +1,5 @@
 ---
-navigation_title: Optimize alerting performance
+navigation_title: Optimize {{alerting-v1-system-short}} performance
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/alerting-production-considerations.html
 applies_to:
@@ -12,11 +12,15 @@ products:
   - id: kibana
 ---
 
-# {{kib}} alerting: performance and scaling [alerting-production-considerations]
+# {{alerting-v1-system}}: Performance and scaling [alerting-production-considerations]
 
-Alerting runs both rule checks and actions as persistent background tasks managed by the Task Manager.
+{{alerting-v1-system-short}} runs both rule checks and actions as persistent background tasks managed by the Task Manager.
 
 When relying on rules and actions as mission critical services, make sure you follow the [production considerations](kibana-task-manager-scaling-considerations.md) for Task Manager.
+
+<!-- TODO: @nastasha to validate this paragraph with the RnA team and or ResponseOps before uncommenting it.
+{applies_to}`stack: ga 9.6+` {{alerting-v2-system}} rules also run as Task Manager tasks, one recurring task for each rule, so they use the same Task Manager capacity as {{alerting-v1-system-short}} rules. The `xpack.alerting.*` settings on this page apply only to {{alerting-v1-system-short}}. To limit how much data each {{alerting-v2-system-short}} rule run searches, set a [lookback window](/explore-analyze/alerting/esql/rules/configure-rule-schedule.md#schedule-lookback-window) that covers only the data the rule needs.
+-->
 
 ## Running background rule checks and actions [alerting-background-tasks]
 
@@ -33,7 +37,7 @@ Rule and action tasks can run late or at an inconsistent schedule. This is typic
 
 You can address such issues by tweaking the [Task Manager settings](kibana://reference/configuration-reference/task-manager-settings.md) or scaling the deployment to better suit your use case.
 
-For detailed guidance, see [Alerting Troubleshooting](../../explore-analyze/alerts-cases/alerts/alerting-troubleshooting.md).
+For detailed guidance, see [Alerting Troubleshooting](../../explore-analyze/alerting/alerts/alerting-troubleshooting.md).
 
 ::::
 
@@ -60,15 +64,15 @@ Alerts and actions log activity in a set of "event log" data streams, one per {{
 
 For more information on data stream lifecycle management, see: [Data stream lifecycle](../../manage-data/lifecycle/data-stream.md).
 
-## Circuit breakers [alerting-circuit-breakers]
+## Performance guardrails [alerting-circuit-breakers]
 
-There are several scenarios where running alerting rules and actions can start to negatively impact the overall health of a {{kib}} instance either by clogging up Task Manager throughput or by consuming so much CPU/memory that other operations cannot complete in a reasonable amount of time. There are several [configurable](kibana://reference/configuration-reference/alerting-settings.md#alert-settings) circuit breakers to help minimize these effects.
+There are several scenarios where running alerting rules and actions can start to negatively impact the overall health of a {{kib}} instance either by clogging up Task Manager throughput or by consuming so much CPU/memory that other operations cannot complete in a reasonable amount of time. There are several [configurable settings](kibana://reference/configuration-reference/alerting-settings.md) that act as performance guardrails (sometimes referred to as _alerting circuit breakers_), placing limits on how frequently rules run, how long they can execute, and how many actions they can generate, helping minimize these effects.
 
 ### Rules with very short intervals [_rules_with_very_short_intervals]
 
 Running large numbers of rules at very short intervals can quickly clog up Task Manager throughput, leading to higher schedule drift. Use `xpack.alerting.rules.minimumScheduleInterval.value` to set a minimum schedule interval for rules. The default (and recommended) value for this configuration is `1m`. Use `xpack.alerting.rules.minimumScheduleInterval.enforce` to specify whether to strictly enforce this minimum. While the default value for this setting is `false` to maintain backwards compatibility with existing rules, set this to `true` to prevent new and updated rules from running at an interval below the minimum.
 
-Another related setting is `xpack.alerting.rules.maxScheduledPerMinute`, which limits the number of rules that can run per minute. For example if it’s set to `400`, you can have 400 rules with one minute check intervals or 2,000 rules with 5 minute check intervals. You cannot create or edit a rule if its check interval would cause this setting to be exceeded. To stay within this limit, delete or disable some rules or update the check intervals so that your rules run less frequently. Default value of this config is 32,000, you should change this if you want to run more than 32,000 rules per minute.
+Another related setting is `xpack.alerting.rules.maxScheduledPerMinute`, which limits the number of rules that can run per minute. For example if it’s set to `400`, you can have 400 rules with one minute check intervals or 2,000 rules with 5 minute check intervals. You cannot create or edit a rule if its check interval would cause this setting to be exceeded. To stay within this limit, delete or disable some rules or update the check intervals so that your rules run less frequently. Default value of this config is `32000`, you should change this if you want to run more than 32,000 rules per minute.
 
 ### Rules that run for a long time [_rules_that_run_for_a_long_time]
 

@@ -6,15 +6,18 @@ mapped_pages:
 applies_to:
   deployment:
     ess:
+    ece:
 products:
   - id: cloud-hosted
 navigation_title: AWS S3
 ---
 
-# Configure an AWS S3 snapshot repository in {{ech}} [ec-aws-custom-repository]
+# Configure an AWS S3 snapshot repository in ECH and ECE [ec-aws-custom-repository]
 
 Configure a custom snapshot repository using an S3 storage bucket in your AWS account.
 
+::::{include} _snippets/ece_ech_custom_repo.md
+::::
 
 ## Prepare an S3 bucket [ec-prepare-aws-bucket]
 
@@ -24,7 +27,7 @@ Next, create an IAM user, copy the access key ID and secret, and configure the f
 
 ```json
 {
-  "Version": "policy-language-YYYY-MM-dd",<1>
+  "Version": "policy-language-YYYY-MM-dd", <1>
   "Statement": [
     {
       "Action": [
@@ -68,7 +71,7 @@ You can use the {{es}} keystore to store the credentials to access your AWS acco
 
 ## Create the repository [ec-create-aws-repository]
 
-1. Open {{kib}} and go to **Management** > **Snapshot and Restore**.
+1. Open {{kib}} and go to **Management** → **Snapshot and Restore**.
 2. On the **Repositories** tab, select **Register a repository**.
 3. Provide a name for your repository and select type **AWS S3**.
 4. Provide the following settings:

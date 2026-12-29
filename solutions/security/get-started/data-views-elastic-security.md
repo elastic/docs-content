@@ -34,24 +34,24 @@ The active {{data-source}} appears under **{{data-source-cap}}** in the upper-ri
 
 :::{note}
 :applies_to: {"stack": "ga 9.2", "serverless": "ga"}
-Some data views are managed by Elastic and cannot be edited. However, you can [duplicate them](/explore-analyze/find-and-organize/data-views.md#duplicate-managed-data-view) and make changes to duplicated versions without affecting managed data views. 
+Some data views are managed by Elastic and cannot be edited. However, you can [duplicate them](/explore-analyze/find-and-organize/data-views/duplicate-data-view.md) and make changes to duplicated versions without affecting managed data views. 
 :::
 
-To learn how to modify the default **Security Default Data View**, refer to [Update default {{elastic-sec}} indices](/solutions/security/get-started/configure-advanced-settings.md#update-sec-indices).
+To learn how to modify the default **Security Default Data View**, refer to [](#default-data-view-security).
 
 To learn how to modify, create, or delete another {{data-source}} refer to [{{kib}} {{data-sources-cap}}](/explore-analyze/find-and-organize/data-views.md).
 
 {applies_to}`stack: removed 9.2` {applies_to}`serverless: removed` You can also temporarily modify the active {{data-source}} from the **{{data-source-cap}}** menu by clicking **Advanced options**, then adding or removing index patterns. This only allows you to add index patterns that match indices that currently contain data (other index patterns are unavailable). Note that any changes you make are saved in the browser and won’t persist if you open a new tab.
 
 ::::{note}
-You cannot update the data view for the Alerts page. This includes referencing a cross-cluster search (CCS) data view or any other data view. The Alerts page always shows data from `.alerts-security.alerts-default`.
+You cannot update the data view for the Alerts page. This includes referencing a cross-cluster search (CCS) data view or any other data view. The Alerts page always shows data from `.alerts-security.alerts-<space-id>`.
 ::::
 
 
 
 ## The default {{data-source}} [default-data-view-security]
 
-The default {{data-source}} is defined by the `securitySolution:defaultIndex` setting, which you can modify in [advanced settings](/solutions/security/get-started/configure-advanced-settings.md#update-sec-indices).
+The default {{data-source}} is defined by the `securitySolution:defaultIndex` setting, which you can modify in [advanced settings](kibana://reference/advanced-settings.md#kibana-siem-settings).
 ::::{note}
 If you modify this view directly in the Edit data view UI, the changes will not persist.
 ::::
