@@ -282,7 +282,7 @@ serverless: preview
 stack: preview 9.7+
 ```
 
-A custom panel can filter the whole dashboard. For example, viewers can select a country in a ranked list to filter the dashboard by that country. {{kib}} adds a filter pill that they can change or remove like any other. The filter also applies to the panel with the buttons. In the following example, the list shrinks to the selected country until the viewer removes the pill.
+A custom panel can filter the whole dashboard through buttons in its template. When a viewer selects a button, {{kib}} adds a filter pill that the viewer can change or remove like any other filter pill. The filter also applies to the panel itself. For example, in a panel that lists countries as buttons, selecting a country filters the dashboard by that country, and the list shows only that country until the viewer removes the pill.
 
 A filter button is a `<button>` element in your template with the following attributes:
 
@@ -293,15 +293,7 @@ A filter button is a `<button>` element in your template with the following attr
 | `data-cc-value` | The value to filter on, usually the `.value` of that column in the current row. |
 | `data-cc-op` | Optional. `is` (default) filters for the value, and `is_not` filters it out. |
 
-The following query returns the five countries with the most requests in the **Sample web logs** [sample data](/manage-data/ingest/sample-data.md). In the template, each country is a button that filters the dashboard by that country:
-
-```esql
-FROM kibana_sample_data_logs
-| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend
-| STATS requests = COUNT(*) BY geo.dest
-| SORT requests DESC
-| LIMIT 5
-```
+The following query returns the five countries with the most requests in the **Sample web logs** [sample data](/manage-data/ingest/sample-data.md):
 
 ```html
 {% for row in rows %}
@@ -343,7 +335,7 @@ A panel without a query renders the same content regardless of the dashboard sta
 
 To find out why a panel with a query shows unexpected values, open the panel menu and select **Inspect**. The **Inspector** shows each {{esql}} request with the dashboard's query bar, filters, time range, and variable controls applied, and the response that {{es}} returned. Refer to [View the panel data and requests](/explore-analyze/dashboards/using.md#download-csv).
 
-{applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` To run a panel's query in **Discover** and keep working with the results there, open the panel menu and select **Explore in Discover**. The option appears when the panel has one query and you have at least **Read** access to the **Discover** feature. For details, refer to [Open the data behind a panel in Discover](/explore-analyze/dashboards/using.md#explore-panel-data-in-discover).
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` To run a panel's query in **Discover** and keep working with the results there, open the panel menu and select **Explore in Discover**. The option appears when the panel has exactly one query and you have at least **Read** access to the **Discover** feature. For details, refer to [Open the data behind a panel in Discover](/explore-analyze/dashboards/using.md#explore-panel-data-in-discover).
 
 ### Connect the panel to the time filter [custom-panels-time-filter]
 
@@ -364,7 +356,7 @@ To use a time range for this panel only, hover over the panel, select {icon}`gea
 Custom panels render in a sandbox that protects the dashboard and your browser:
 
 - JavaScript doesn't run. `<script>` tags and inline event handlers have no effect. To show tooltips or switch views, use CSS: `:hover` rules for tooltips, or hidden radio inputs with `:checked` rules for tabs.
-- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` On a dashboard, filter buttons and CSS-only tabs don't work in the same panel. When a panel has [filter buttons](#custom-panels-filter-dashboard), {{kib}} removes its `form`, `input`, `textarea`, `select`, and `label` elements and keeps their text. Hidden radio inputs can't switch tabs. For a section that expands and collapses, use `<details>` with a `<summary>`.
+- {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` On a dashboard, CSS-only tabs stop working in a panel that has [filter buttons](#custom-panels-filter-dashboard). {{kib}} removes the panel's `form`, `input`, `textarea`, `select`, and `label` elements and keeps their text, so hidden radio inputs can't switch tabs. For a section that expands and collapses, use `<details>` with a `<summary>`.
 - Links work only for dashboards and **Discover**. For details, refer to [Link to dashboards and Discover](#custom-panels-links).
 - External resources don't load: no scripts, fonts, or images from URLs. For icons and illustrations, use inline SVG, CSS shapes, or Unicode symbols.
 - {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` The Liquid `raw` filter and the `echo` and `cycle` tags can't add markup. The `raw` filter has no effect, and markup that `echo` or `cycle` write shows as text.

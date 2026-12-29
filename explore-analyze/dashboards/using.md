@@ -252,7 +252,7 @@ If a panel raises a question that the dashboard can't answer, you can open the d
 
 * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` **Custom panels**: Open the panel menu and select **Explore in Discover**. **Discover** opens in a new browser tab and runs the panel's {{esql}} query in a [**Discover** tab](/explore-analyze/discover/work-with-tabs.md) named after the panel. The dashboard's time range, controls, and Fast mode setting carry over. {{kib}} adds the dashboard's query and filters, including filters from panel buttons, to the {{esql}} query as `WHERE` conditions, and drops filters that {{esql}} can't express.
 
-    The option appears only when the [custom panel](../visualize/custom-panels.md) has one query.
+    The option appears only when the [custom panel](../visualize/custom-panels.md) has exactly one query.
 
 * **Discover sessions**: In view mode, open the panel menu and select **Open in Discover**. **Discover** opens the session on the tab that the panel displays. If the session exists only on the dashboard, **Discover** opens with the panel's query, filters, and columns instead.
 
