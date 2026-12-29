@@ -3,7 +3,7 @@ navigation_title: "Agent Builder"
 description: Make an AI index available to an Agent Builder agent, configure source access, and test how the agent uses knowledge documents.
 type: how-to
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch

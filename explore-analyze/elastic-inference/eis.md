@@ -100,7 +100,7 @@ The list now includes the groups you set to **Show**. In card view, {{kib}} show
 
 ## Add endpoints [add-endpoint]
 
-Your deployment includes default {{infer}} endpoints which are preconfigured and ready to use.
+Your deployment includes [default {{infer}} endpoints](/explore-analyze/elastic-inference/inference-api.md#default-endpoints-eis) that are preconfigured and ready to use.
 In most cases, you should use these default endpoints.
 However, you can choose to create custom EIS endpoints if you need to instantiate a specific model version or configuration that is not covered by the defaults.
 

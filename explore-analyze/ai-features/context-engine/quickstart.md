@@ -3,7 +3,7 @@ navigation_title: "Quickstart"
 description: Hands-on tutorial for creating reusable context from existing Elasticsearch data and testing it with an Agent Builder agent.
 type: tutorial
 applies_to:
-  stack: experimental 9.6
+  stack: experimental 9.7
   serverless: experimental
 products:
   - id: elasticsearch
@@ -31,7 +31,7 @@ An automation, implemented as a workflow in [Elastic Workflows](/explore-analyze
 
 You need:
 
-- An {{stack}} 9.6 deployment with an Enterprise license, or an {{serverless-full}} project.
+- An {{stack}} 9.7 deployment with an Enterprise license, or an {{serverless-full}} project.
 - Permission to change Advanced Settings in the current Kibana space.
 - Permission to [create and run workflows](/explore-analyze/workflows/get-started/setup.md) and manage {{context-engine}} AI indices.
 - Elasticsearch data that you can read. If you do not have suitable data, install the [**Sample eCommerce orders** data](https://www.elastic.co/docs/manage-data/ingest/sample-data#add-sample-data-sets), which creates the `kibana_sample_data_ecommerce` index.

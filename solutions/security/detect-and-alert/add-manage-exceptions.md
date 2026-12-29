@@ -191,7 +191,7 @@ In later versions, {{elastic-endpoint}} exceptions are managed from the **Artifa
 You can add Endpoint exceptions from the following places:
 
 * **Rule details page**: Find **{{siem-rules-ui}}** in the navigation menu, select an [endpoint protection rule](../manage-elastic-defend/endpoint-protection-rules.md), scroll to the **Endpoint exceptions** tab, and click **Add endpoint exception**.
-* **Alerts table**: Find **Alerts** in the navigation menu, go to an {{elastic-endpoint}} alert, click the **More actions** menu {icon}`boxes_horizontal`, and select **Add Endpoint exception**. The flyout starts with conditions taken from the alert, which you can edit or remove. For a malicious behavior alert, the first condition is `rule.id`, the ID of the {{elastic-endpoint}} behavior rule that detected the activity.
+* **Alerts table**: Find **Alerts** in the navigation menu, go to an {{elastic-endpoint}} alert, click the **More actions** menu ({icon}`boxes_vertical` or {icon}`boxes_horizontal`, depending on your {{stack}} version), and select **Add Endpoint exception**. The flyout starts with conditions taken from the alert, which you can edit or remove. For a malicious behavior alert, the first condition is `rule.id`, the ID of the {{elastic-endpoint}} behavior rule that detected the activity.
 * **Shared Exception Lists page**: Find **Shared exception lists** in the navigation menu, expand the **Endpoint Security Exception List** (or click its name), and click **Add endpoint exception**.
 
     ::::{note}
