@@ -114,6 +114,22 @@ Alert trigger example:
       First host: {{ event.alerts[0].host.name }}
 ```
 
+### `form.inputs.<name>` [workflows-ctx-form-inputs]
+
+```{applies_to}
+stack: preview 9.7+
+serverless: unavailable
+```
+
+The values a visitor submitted through a [form trigger](/explore-analyze/workflows/triggers/form-triggers.md). `<name>` is a field name under the trigger's `inputs.properties`. Submitted values are untrusted: anyone with the form link can supply them. They are set only in form runs, and `inputs.*` doesn't hold them.
+
+```yaml
+- name: log_report
+  type: console
+  with:
+    message: "Report about {{ form.inputs.subject }}"
+```
+
 ### `execution.*` [workflows-ctx-execution]
 
 Metadata about the current workflow execution.
@@ -139,6 +155,7 @@ $$$workflows-ctx-execution-triggeredby$$$
 `execution.triggeredBy` values include:
 
 * `manual`, `scheduled`, and `alert`.
+* {applies_to}`stack: preview 9.7+` `form` when a visitor submits a [workflow form](/explore-analyze/workflows/triggers/form-triggers.md).
 * The trigger ID for runs started by an event trigger, such as `workflows.failed`.
 * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.4+` `workflow-step` when a parent workflow starts the run with a [`workflow.execute` or `workflow.executeAsync`](/explore-analyze/workflows/steps/composition.md) step.
 * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` `agent-builder-hook` when {{agent-builder}} starts the workflow as a [pre-execution](/explore-analyze/ai-features/agent-builder/agents-and-workflows.md#pre-execution-workflows) or [post-execution](/explore-analyze/ai-features/agent-builder/agents-and-workflows.md#post-execution-workflows) workflow.
