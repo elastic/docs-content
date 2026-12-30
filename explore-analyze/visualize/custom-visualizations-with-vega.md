@@ -424,7 +424,7 @@ To generate the data, **Vega-Lite** uses the `source_0` and `data_0`. `source_0`
 
 To return to the spec, depending on where you edit it:
 
-- In the flyout on a dashboard, open the panel menu and select **Edit Vega configuration**.
+- In the flyout on a dashboard, open the panel menu and select **Edit Vega** or **Edit Vega configuration** (depending on your {{kib}} version).
 - In the full-page **Vega** editor, close the **Inspector**.
 
 
@@ -465,7 +465,7 @@ In the **Vega-Lite** spec, add the `encoding` block, then select **Run preview**
 
 To return to the spec, depending on where you edit it:
 
-- In the flyout on a dashboard, open the panel menu and select **Edit Vega configuration**.
+- In the flyout on a dashboard, open the panel menu and select **Edit Vega** or **Edit Vega configuration** (depending on your {{kib}} version).
 - In the full-page **Vega** editor, close the **Inspector**.
 
 
@@ -492,7 +492,7 @@ In the **Vega-Lite** spec, add a `transform` block, then select **Run preview** 
     Vega-Lite displays **undefined** values because there are duplicate names.
 
 4. Return to the spec, depending on where you edit it:
-   - In the flyout on a dashboard, open the panel menu and select **Edit Vega configuration**.
+   - In the flyout on a dashboard, open the panel menu and select **Edit Vega** or **Edit Vega configuration** (depending on your {{kib}} version).
    - In the full-page **Vega** editor, close the **Inspector**.
 5. To resolve the duplicate names, add the `transform` and `encoding` blocks, then select **Run preview** or **Update** (depending on your {{kib}} version):
 
