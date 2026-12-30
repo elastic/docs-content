@@ -2,7 +2,8 @@
 navigation_title: AI onboarding
 applies_to:
   stack: ga 9.4+
-  serverless: ga
+  serverless:
+    elasticsearch: ga
 products:
   - id: cloud-serverless
   - id: elasticsearch
