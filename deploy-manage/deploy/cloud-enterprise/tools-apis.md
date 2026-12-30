@@ -60,6 +60,8 @@ The Elastic CLI doesn't support the {{ece}} API. To manage deployments at the pl
 :::{include} /deploy-manage/deploy/_snippets/cloud-api-console.md
 :::
 
+The API console sends your requests with the {{es}} role that matches your {{ece}} role. Refer to [Available roles and permissions](/deploy-manage/users-roles/cloud-enterprise-orchestrator/manage-users-roles.md#ece-user-role-permissions).
+
 ## {{ecloud}} Control: command-line interface for {{ecloud}} [ecctl]
 
 :::{include} /deploy-manage/deploy/_snippets/ecctl.md
