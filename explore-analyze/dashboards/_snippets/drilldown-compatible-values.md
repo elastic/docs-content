@@ -1,0 +1,1 @@
+You can open a drilldown with the value of an indexed field, but not with every calculated value. For example, you can't use the number that a Lens formula calculates, and you can use a column that an {{esql}} query computes only in some versions. Refer to [Values that cannot open a drilldown](/explore-analyze/dashboards/drilldowns.md#drilldowns-requirements).

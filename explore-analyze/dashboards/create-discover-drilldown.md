@@ -37,7 +37,8 @@ The following panel types support Discover drilldowns:
 You can [open the data behind a panel in Discover](using.md#explore-panel-data-in-discover) without setting up a drilldown.
 ::::
 
-A drilldown is compatible only with indexed fields. Fields created at query time are not supported. Refer to [Values that cannot open a drilldown](drilldowns.md#drilldowns-requirements).
+:::{include} _snippets/drilldown-compatible-values.md
+:::
 
 ## Create the drilldown [_create_the_discover_drilldown]
 
