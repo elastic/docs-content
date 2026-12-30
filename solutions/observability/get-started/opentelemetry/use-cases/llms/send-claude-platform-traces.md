@@ -29,7 +29,7 @@ Make sure you have the following:
 
 * The **admin** role in your [Claude Console](https://platform.claude.com) organization, the one where your Claude API keys are created. This isn't the same as an organization you use at claude.ai. Users with the developer role can see destinations but can't add them. If someone else administers your Claude organization, give them the endpoint and API key from the next item.
 * An {{obs-serverless}} project or an {{ech}} deployment. On {{ech}}, the {{motlp}} requires version 9.0 or later. The {{motlp}} isn't available for self-managed, {{ece}}, or {{eck}} deployments.
-* Your {{motlp}} endpoint and an API key with the `event:write` privilege for the `apm` application. To get both, follow the **Find your endpoint** and **Create an API key** steps in [Quickstart: Send OTLP data to Elastic Serverless or Elastic Cloud Hosted](/solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md#send-data-to-elastic).
+* Your {{motlp}} and an API key with the `event:write` privilege for the `apm` application. To get both, follow the **Find your endpoint** and **Create an API key** steps in [Quickstart: Send OTLP data to Elastic Serverless or Elastic Cloud Hosted](/solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md#send-data-to-elastic).
 
 ## Add Elastic as a destination to send API spans
 
@@ -44,7 +44,7 @@ In the Claude Console, open the [OpenTelemetry settings](https://platform.claude
 ::::{step} Select Elastic
 For **Provider**, select **Elastic**. Optionally, enter a **Name** for the destination, such as `Elastic production`.
 
-Enter your {{motlp}} endpoint and add the encoded API key.
+Enter your {{motlp}} and add the encoded API key.
 ::::
 
 ::::{step} Choose a content mode

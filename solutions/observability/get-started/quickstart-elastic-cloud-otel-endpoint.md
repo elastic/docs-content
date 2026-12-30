@@ -176,7 +176,7 @@ The API key authenticates the OTLP shipper to the {{motlp}}. The `event:write` p
 
 ::::::{step} Configure your OTLP shipper
 
-The final step is to configure your Collector or SDK to use the {{motlp}} endpoint and your Elastic API key to send data to {{ecloud}}.
+The final step is to configure your Collector or SDK to use the {{motlp}} and your Elastic API key to send data to {{ecloud}}.
 
 :::::{tab-set}
 

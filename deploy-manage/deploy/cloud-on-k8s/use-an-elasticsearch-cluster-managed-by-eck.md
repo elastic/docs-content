@@ -42,10 +42,13 @@ Starting with version 8.0.0 the following {{kib}} configuration is required to r
 ```yaml
 apiVersion: kibana.k8s.elastic.co/v1
 kind: Kibana
-config:
-  xpack.fleet.packages:
-  - name: apm
-    version: latest
+metadata:
+  name: quickstart
+spec:
+  config:
+    xpack.fleet.packages:
+    - name: apm
+      version: latest
 ```
 
 By default `elasticsearchRef` targets all nodes in your {{es}} cluster. If you want to direct traffic to specific nodes of your cluster, refer to [*Traffic Splitting*](requests-routing-to-elasticsearch-nodes.md) for more information and examples.
