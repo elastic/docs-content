@@ -55,3 +55,5 @@ data: {
 }
 (...)
 ```
+
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` To receive one complete response instead of a stream, send the same request without the `/_stream` suffix. For details, refer to [Chat completion: Streaming and non-streaming](/explore-analyze/elastic-inference/inference-api.md#chat-completion).

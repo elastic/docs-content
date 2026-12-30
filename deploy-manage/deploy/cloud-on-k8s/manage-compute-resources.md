@@ -19,12 +19,14 @@ The operator applies default requests and limits for memory and CPU. They may be
 
 Consider that Kubernetes throttles containers exceeding the CPU limit defined in the `limits` section. Do not set this value too low, or it would affect the performance of your workloads, even if you have enough resources available in the Kubernetes cluster.
 
-Also, to minimize disruption caused by Pod evictions due to resource contention, you can run Pods at the "Guaranteed" QoS level by setting both `requests` and `limits` to the same value.
+Also, to minimize disruption caused by Pod evictions due to resource contention, you can run Pods at the [Guaranteed QoS](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#guaranteed) level by setting both `requests` and `limits` to the same value.
 
 
 ## Set compute resources [k8s-compute-resources]
 
 You can set compute resource constraints in the `podTemplate` of objects managed by the operator.
+
+Use the container names that ECK expects, otherwise your settings don't apply to the operator-managed container. Refer to [Container and init container names](/deploy-manage/deploy/cloud-on-k8s/customize-pods.md#k8s-customize-pods-container-names).
 
 
 ### Set compute resources for {{es}} [k8s-compute-resources-elasticsearch]
@@ -54,9 +56,9 @@ spec:
 
 #### Memory limit and JVM Heap settings [k8s-elasticsearch-memory]
 
-Starting with {{es}} 7.11, the heap size of the JVM is automatically calculated based on the node roles and the available memory. The available memory is defined by the value of `resources.limits.memory` set on the `elasticsearch` container in the Pod template, or the available memory on the Kubernetes node if no limit is set.
+The heap size of the JVM is automatically calculated based on the node roles and the available memory. The available memory is defined by the value of `resources.limits.memory` set on the `elasticsearch` container in the Pod template, or the available memory on the Kubernetes node if no limit is set.
 
-For {{es}} before 7.11, or if you want to override the default calculated heap size on newer versions, set the `ES_JAVA_OPTS` environment variable in the `podTemplate` to an appropriate value:
+To override the default calculated heap size, set the `ES_JAVA_OPTS` environment variable in the `podTemplate` to an appropriate value:
 
 ```yaml subs=true
 apiVersion: elasticsearch.k8s.elastic.co/v1
@@ -86,15 +88,32 @@ spec:
 
 #### CPU resources [k8s-elasticsearch-cpu]
 
-The value set for CPU limits or requests directly impacts the {{es}} `node.processors` setting. By default {{es}} automatically detects the number of processors and sets the thread pool settings based on it. The following table gives the default value for `node.processors` given the CPU limits and requests set on the `elasticsearch` container:
+ECK does not set the {{es}} `node.processors` setting. {{es}} automatically detects the number of processors available to the JVM and sets the thread pool sizes based on it:
 
-|  | No CPU limit | With CPU limit |
-| --- | --- | --- |
-| No CPU request | `All the available cores on the K8S node` | `Value of the CPU limit` |
-| CPU request set to 1 | `All the available cores on the K8S node` | `Value of the CPU limit` |
-| Other CPU requests | `Value of the CPU request` | `Value of the CPU limit` |
+* With a CPU limit, {{es}} detects the CPU limit, rounded up.
+* Without a CPU limit, {{es}} detects all the available cores on the {{k8s}} node, whatever the CPU request is.
 
-You can also set your own value for `node.processors` in the {{es}} config.
+CPU requests do not affect the processors detected by {{es}}. If you set CPU requests without a CPU limit, {{es}} sizes its thread pools for all the cores of the {{k8s}} node, which can be much more than the CPU time the Pod is guaranteed. This can cause thread contention and higher latencies on nodes with many cores.
+
+To make {{es}} size its thread pools for the CPU resources you allocated, set `node.processors` explicitly in the {{es}} configuration of the node set, for example to the value of the CPU request:
+
+```yaml
+spec:
+  nodeSets:
+  - name: default
+    count: 1
+    config:
+      node.processors: 8
+    podTemplate:
+      spec:
+        containers:
+        - name: elasticsearch
+          resources:
+            requests:
+              cpu: 8
+```
+
+`node.processors` accepts fractional values, but it cannot exceed the number of processors that {{es}} detects. If you set a CPU limit, `node.processors` must not be higher than the limit rounded up, otherwise {{es}} fails to start.
 
 ::::{note}
 A [known Kubernetes issue](https://github.com/kubernetes/kubernetes/issues/51135) may lead to over-aggressive CPU limits throttling. If the host Linux Kernel does not include [this CFS quota fix](https://github.com/kubernetes/kubernetes/issues/67577), you may want to:
@@ -315,19 +334,25 @@ For the container name, use `autoops-agent`.
 
 ## Default behavior [k8s-default-behavior]
 
-If `resources` is not defined in the specification of an object, then the operator applies a default memory limit to ensure that Pods have enough resources to start correctly. This memory limit will also be applied to any user-defined init containers that do not have explict resource requirements set. As the operator cannot make assumptions about the available CPU resources in the cluster, no CPU limits will be set — resulting in the Pods having the "Burstable" QoS class. Check if this is acceptable for your use case and follow the instructions in [Set compute resources](#k8s-compute-resources) to configure appropriate limits.
+If `resources` is not defined in the specification of an object, then the operator applies a default memory limit to ensure that Pods have enough resources to start correctly. This memory limit will also be applied to any user-defined init containers that do not have explicit resource requirements set. As the operator cannot make assumptions about the available CPU resources in the cluster, no CPU limits will be set — resulting in the Pods having the "Burstable" QoS class. Check if this is acceptable for your use case and follow the instructions in [Set compute resources](#k8s-compute-resources) to configure appropriate limits.
 
 | Type | Requests | Limits |
 | --- | --- | --- |
 | APM Server | `512Mi` | `512Mi` |
 | {{es}} | `2Gi` | `2Gi` |
-| {{kib}} | `1Gi` | `1Gi` |
+| {{kib}} | {applies_to}`eck: ga 3.4` `2Gi`<br>{applies_to}`eck: ga 3.0-3.3` `1Gi` | {applies_to}`eck: ga 3.4` `2Gi`<br>{applies_to}`eck: ga 3.0-3.3` `1Gi` |
 | Beat | `300Mi` | `300Mi` |
 | Elastic Agent | `400Mi` | `400Mi` |
 | Elastic Maps Server | `200Mi` | `200Mi` |
 | Logstash | `2Gi` | `2Gi` |
 | Elastic Package Registry | `1Gi` | `1Gi` |
 | AutoOps Agent | `400Mi` | `400Mi` |
+
+::::{note}
+:applies_to: eck: ga 3.0-3.3
+
+The default 1 Gi {{kib}} memory limit is sufficient for core functionality. However, Platinum and Enterprise features such as Security detection rules, reporting, workflows, and Agent Builder can require additional memory. For these use cases, we recommend increasing the memory limit to at least 2 Gi per {{kib}} instance to avoid service interruptions.
+::::
 
 If the Kubernetes cluster is configured with [LimitRanges](https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/memory-default-namespace/) that enforce a minimum memory constraint, they could interfere with the operator defaults and cause object creation to fail.
 

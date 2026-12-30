@@ -16,7 +16,7 @@ products:
 
 # Manage your subscription
 
-When you decide to add your credit card and become a paying customer, you can choose a subscription level.
+When you decide to [subscribe to {{ecloud}}](/deploy-manage/cloud-organization/billing/add-billing-details.md), you can choose a subscription level.
 
 Depending on whether you're using {{ech}} deployment or {{serverless-full}} projects, your subscription level might dictate what features you can access or what level of support you receive. On the following pricing pages, you can review additional details about what you get at each subscription level:
 
@@ -32,12 +32,11 @@ If, at any time during your monthly subscription with {{ecloud}}, you decide you
 
 To change your subscription level:
 
-1. Log in to the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body).
-2. From a deployment or project on the home page, select **Manage**.
-3. From the lower navigation menu, select **Billing and Subscription**.
-4. On the **Overview** page, select **Update subscription**.
-5. Choose a new subscription level.
-6. Save your changes.
+1. Log in to [{{ecloud}}](https://cloud.elastic.co?page=docs&placement=docs-body).
+2. From the navigation menu, select **Billing**.
+3. On the **Overview** page, select **Update subscription**.
+4. Choose a new subscription level.
+5. Save your changes.
 
 ::::{important}
 * Changing to a higher subscription level takes place immediately. Moving to a lower subscription level takes effect 30 days after you most recently changed to a higher subscription level. In the interim, you pay the current rate. If you haven’t performed a self-service change in the past 30 days, then the change to the lower subscription level is immediate.

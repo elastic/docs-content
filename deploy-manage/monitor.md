@@ -55,7 +55,11 @@ stack:
 :::{include} /deploy-manage/monitor/_snippets/stack-monitoring-def.md
 :::
 
-In {{ece}} and {{ech}}, Elastic manages the installation and configuration of the monitoring agent for you, simplifying the stack monitoring setup process.
+In {{ece}} and {{ech}}, Elastic manages the installation and configuration of the monitoring agent for you, simplifying the stack monitoring setup process. To enable it, refer to [](/deploy-manage/monitor/stack-monitoring/ece-ech-stack-monitoring.md).
+
+For self-managed, refer to enablement options under [](/deploy-manage/monitor/stack-monitoring/elasticsearch-monitoring-self-managed.md).
+
+In {{eck}}, the operator manages the installation once enabled. For more information, refer to [](/deploy-manage/monitor/stack-monitoring/eck-stack-monitoring.md).
 
 :::{include} /deploy-manage/monitor/_snippets/stack-monitoring-prod.md
 :::
@@ -68,7 +72,7 @@ deployment:
   ess:
 ```
 
-{{ece}} and {{ech}} provide out of the box tools for monitoring the health of your deployment and resolving health issues when they arise:
+{{ece}} and {{ech}} provide out of the box tools for monitoring the health of your deployments and resolving health issues when they arise:
 
 * [Cluster health information](/deploy-manage/monitor/cloud-health-perf.md#ec-es-cluster-health), including [health warnings](/deploy-manage/monitor/cloud-health-perf.md#ec-es-health-warnings)
 * A [JVM memory pressure indicator](/deploy-manage/monitor/ec-memory-pressure.md)
@@ -85,6 +89,14 @@ Out of the box logs and metrics tools, including ECH preconfigured logs and metr
 :::
 
 To learn more about the health and performance tools in {{ecloud}}, refer to [](/deploy-manage/monitor/cloud-health-perf.md).
+
+## Query activity
+```{applies_to}
+stack: preview 9.4
+serverless: preview
+```
+
+The [Query activity](/deploy-manage/monitor/query-activity.md) page in {{kib}} gives you a real-time view of all search queries currently running in your {{es}} cluster. Use it to identify long-running queries, inspect their details, trace them back to their source, and cancel them when needed.
 
 ## {{kib}} task manager monitoring
 
@@ -111,6 +123,30 @@ Learn how to enable monitoring of your orchestrator:
 Elastic monitors [{{ecloud}}](/deploy-manage/deploy/elastic-cloud.md) service metrics and performance as part of [our shared responsibility](https://www.elastic.co/cloud/shared-responsibility). We provide service availability information on our [service status page](/deploy-manage/cloud-organization/service-status.md).
 :::
 
-## Logging
+## Activity logging
+```{applies_to}
+stack: ga
+serverless: ga
+```
 
-You can configure several types of logs in {{stack}} that can help you to gain insight into {{stack}} operations, diagnose issues, and track certain types of events. [Learn about the types of logs available, where to find them, and how to configure them](/deploy-manage/monitor/logging-configuration.md).
+Activity logging records actions taken by users and systems, such as authentication events, search queries, and configuration changes. Use these logs for security auditing, compliance, and debugging.
+
+| Feature | Description | Availability |
+|---|---|---|
+| [](./monitor/logging-configuration/query-logs.md) | Log every search, {{esql}}, SQL, or EQL query for analysis and debugging. | {applies_to}`stack: preview 9.4` |
+| [](./monitor/logging-configuration/slow-logs.md) | Identify slow queries and indexing operations. | {applies_to}`stack: ga` |
+| [](./monitor/stack-audit-logging.md) | Enable and configure audit logging for {{es}} and {{kib}} deployments. | {applies_to}`stack: ga` |
+| [](./monitor/cloud-audit-trail.md) | Audit organization-level actions such as sign-in activity, deployment management, user and role changes, and API key usage. | {applies_to}`ech: ga` {{fedramp-mod}} only |
+| [{{kib}} user activity](kibana://reference/user-activity.md) | Track user actions in {{kib}}, such as dashboard views, creation, and updates. | {applies_to}`stack: preview 9.5` |
+| [](./monitor/log-delivery.md) | Ship selected log types from one {{serverless-short}} project to another. The first available log type is the audit trail, covering configuration changes, data access, and UI access. | {applies_to}`serverless: ga` |
+
+For more information about these features, and when to use each one, refer to [](./monitor/activity-logging.md).
+
+## Operational logging
+```{applies_to}
+stack: ga
+```
+
+{{es}} and {{kib}} are able to produce diagnostic logs as they run. You can enable {{es}} and {{kib}} logging features to gain insight into {{stack}} operations and diagnose issues. 
+
+To configure these logs, including log levels, output format, and deprecation warning logging, refer to [](/deploy-manage/monitor/logging-configuration.md).

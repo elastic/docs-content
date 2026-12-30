@@ -35,7 +35,7 @@ Specifically:
 * To be able to use {{kib}} sample data, install or update hundreds of prebuilt alert rules, and explore available data integrations, you need to set up and configure the [{{package-registry}}](/deploy-manage/deploy/self-managed/air-gapped-install.md#air-gapped-elastic-package-registry).
 * To provide detection rule updates for {{endpoint-sec}} agents, you need to set up and configure the [Elastic Endpoint Artifact Repository](/deploy-manage/deploy/self-managed/air-gapped-install.md#air-gapped-elastic-endpoint-artifact-repository).
 * To access the APM integration, you need to set up and configure [Elastic APM](/deploy-manage/deploy/self-managed/air-gapped-install.md#air-gapped-elastic-apm).
-* To install and use the Elastic documentation for {{kib}} AI assistants, you need to set up and configure the [Elastic product documentation for {{kib}}](/deploy-manage/deploy/self-managed/air-gapped-install.md#air-gapped-kibana-product-documentation).
+* To install and use Elastic documentation in {{kib}} AI chat, set up and configure [Elastic product documentation for {{kib}}](/deploy-manage/deploy/self-managed/air-gapped-install.md#air-gapped-kibana-product-documentation).
 
 
 ## {{beats}} [air-gapped-beats]
@@ -68,7 +68,7 @@ To learn more about installing {{fleet-server}}, refer to the [{{fleet-server}} 
 
 Air-gapped setup of the APM server is possible in two ways:
 
-* By setting up one of the {{agent}} deployments with an APM integration, as described in [Switch a self-installation to the APM integration](/solutions/observability/apm/switch-self-installation-to-apm-integration.md). See [air gapped installation guidance for {{agent}}](#air-gapped-elastic-agent).
+* By setting up one of the {{agent}} deployments with an APM integration, as described in [Switch a self-installation to the APM integration](/solutions/observability/apm/switch-self-installation-to-apm-integration.md). See [air-gapped installation guidance for {{agent}}](#air-gapped-elastic-agent).
 * Or, by installing a standalone Elastic APM Server, as described in the [APM configuration documentation](/solutions/observability/apm/apm-server/configure.md).
 
 
@@ -79,13 +79,15 @@ Refer to [Connect to {{ems}}](../../../explore-analyze/visualize/maps/maps-conne
 
 ## {{package-registry}} [air-gapped-elastic-package-registry]
 
-Air-gapped install of the EPR is possible using any OCI-compatible runtime like Podman (a typical choice for RHEL-like Linux systems) or Docker. Links to the official container image and usage guide is available on the [Air-gapped environments](/reference/fleet/air-gapped.md) page in the {{fleet}} and {{agent}} Guide.
+Air-gapped install of the {{package-registry}} (EPR) is possible using any OCI-compatible runtime like Podman (a typical choice for RHEL-like Linux systems) or Docker. Usage instructions, along with container image names and pull instructions are available on [Run {{agents}} in an air-gapped environment](/reference/fleet/air-gapped.md).
 
-If using {{eck}}, you can follow the instructions in [Deploy {{package-registry}} on {{eck}}](/deploy-manage/deploy/cloud-on-k8s/package-registry.md).
+{applies_to}`stack: ga 9.6+` If your environment requires FIPS 140-3 validated cryptography, use the [FIPS 140-3 images](/reference/fleet/air-gapped.md#air-gapped-diy-epr-fips) of the {{package-registry}}.
 
 ::::{note}
-Besides setting up the EPR service, you also need to [configure {{kib}}](/deploy-manage/deploy/self-managed/air-gapped-install.md#air-gapped-kibana) to use this service. If using TLS with the EPR service, it is also necessary to set up {{kib}} to trust the certificate presented by the EPR.
+After you set up the EPR, [connect {{kib}} to it](/reference/fleet/air-gapped.md#air-gapped-diy-epr-kibana). If the EPR uses a self-signed certificate or a custom CA, also [configure {{kib}} to trust that CA](/reference/fleet/air-gapped.md#_using_custom_ca_certificates).
 ::::
+
+For {{eck}}, follow the instructions in [](/deploy-manage/deploy/cloud-on-k8s/package-registry.md).
 
 ### Additional {{package-registry}} examples
 
@@ -452,6 +454,6 @@ Some {{ml}} features, like natural language processing (NLP), require you to dep
 * [Install trained models in an air-gapped environment with Eland](eland://reference/machine-learning.md#ml-nlp-pytorch-air-gapped).
 
 
-## {{kib}} Product documentation for AI Assistants [air-gapped-kibana-product-documentation]
+## {{kib}} product documentation for AI chat [air-gapped-kibana-product-documentation]
 
-Detailed install and configuration instructions are available in the [{{kib}} AI Assistants settings documentation](kibana://reference/configuration-reference/ai-assistant-settings.md).
+Installing Elastic documentation for {{agent-builder}} or AI Assistant requires access to the artifact host at `https://kibana-knowledge-base-artifacts.elastic.co/`. If {{kib}} can't reach it, which is common in air-gapped or restricted networks, mirror the artifacts to infrastructure that {{kib}} can reach. For details, refer to [Host an artifact repo for Elastic product documentation](../../../explore-analyze/ai-features/ai-chat-experiences/ai-assistant-host-doc-artifacts.md).

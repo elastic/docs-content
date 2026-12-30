@@ -1,13 +1,17 @@
-name: "Label new issues with needs-team"
+name: "Issues: Flag missing team"
 
 on:
   issues:
     types: [opened]
 
+permissions: {}
+
 jobs:
   add-needs-triage-label:
     name: Add `needs-team` label
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
     steps:
       - name: Add the needs-team label
         uses: actions-ecosystem/action-add-labels@v1

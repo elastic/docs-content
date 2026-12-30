@@ -1,25 +1,27 @@
 **Examples**
 
-* Integrate filtering into your {{esql}} experience
+* To filter by a value that users select, use `?`. In this query, a variable control named `?carrier` that offers carrier names limits the results to the selected carrier:
 
   ```esql
-  | WHERE field == ?value
+  FROM kibana_sample_data_flights
+  | WHERE Carrier == ?carrier
   ```
 
-* Fields in controls for dynamic group by
+* To change the field that a query uses, use `??`. In this query, a variable control named `??field` that offers `AvgTicketPrice` and `FlightDelayMin` changes which field `AVG` averages:
 
   ```esql
-  | STATS count=COUNT(*) BY ??field
+  FROM kibana_sample_data_flights
+  | STATS average = AVG(??field)
   ```
 
-* Variable time ranges? Bind function configuration settings to a control
+* To adjust a function setting, such as a date histogram interval, use `?`:
 
   ```esql
-  | BUCKET(@timestamp, ?interval),
+  | STATS count = COUNT(*) BY BUCKET(@timestamp, ?interval)
   ```
 
-* Make the function itself dynamic
+* To switch the aggregation function, use `??`:
 
   ```esql
-  | STATS metric = ??function
+  | STATS metric = ??function(field)
   ```

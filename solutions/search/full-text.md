@@ -1,4 +1,5 @@
 ---
+navigation_title: Full-text search
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/full-text-search.html
 applies_to:
@@ -8,10 +9,10 @@ products:
   - id: elasticsearch
 ---
 
-# Full-text search [full-text-search]
+# Full-text search in {{es}} [full-text-search]
 
 ::::{tip}
-Would you prefer to start with a hands-on example? Refer to our [full-text search tutorial](elasticsearch://reference/query-languages/query-dsl/full-text-filter-tutorial.md).
+If you'd prefer to start with a hands-on example, refer to our [full-text search tutorial](elasticsearch://reference/query-languages/query-dsl/full-text-filter-tutorial.md).
 ::::
 
 Full-text search, also known as lexical search, is a technique for fast, efficient searching through text fields in documents. Documents and search queries are transformed to enable returning [relevant](https://www.elastic.co/what-is/search-relevance) results instead of simply exact term matches. Fields of type [`text`](elasticsearch://reference/elasticsearch/mapping-reference/text.md#text-field-type) are analyzed and indexed for full-text search.
@@ -48,6 +49,7 @@ Learn how to build full-text search queries using {{es}}'s query languages:
 
 * [Full-text queries using Query DSL](elasticsearch://reference/query-languages/query-dsl/full-text-queries.md)
 * [Full-text search functions in {{esql}}](elasticsearch://reference/query-languages/esql/functions-operators/search-functions.md)
+* [Search by term proximity and order with the Query DSL intervals query](full-text/intervals-query-tutorial.md)
 
 **Advanced topics**
 

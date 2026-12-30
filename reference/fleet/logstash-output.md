@@ -49,22 +49,37 @@ input {
 }
 
 output {
-  elasticsearch {
-    hosts => ["http://localhost:9200"] <2>
-    # cloud_id => "..."
-    data_stream => "true"
-    api_key => "<api_key>" <3>
-    data_stream => true
-    ssl_enabled => true
-    ssl_certificate_authorities => "<elasticsearch_ca_path>"
+
+  if [@metadata][_id] { 
+    elasticsearch {
+      hosts => ["http://localhost:9200"] <2>
+      # cloud_id => "..."
+      document_id => "%{[@metadata][_id]}" <3>
+      api_key => "<api_key>" <4>
+      data_stream => true
+      ssl_enabled => true
+      ssl_certificate_authorities => "<elasticsearch_ca_path>"
+      manage_template => false
+    }
+  } else {
+    elasticsearch {
+      hosts => ["http://localhost:9200"]
+      # cloud_id => "..."
+      api_key => "<api_key>"
+      data_stream => true
+      ssl_enabled => true
+      ssl_certificate_authorities => "<elasticsearch_ca_path>"
+      manage_template => false
+    }
   }
+
 }
 ```
 
 1. Do not modify the events' schema.
 2. The {{es}} server and the port (`9200`) where {{es}} is running.
-3. The API Key used by {{ls}} to ship data to the destination data streams.
-
+3. If the integration running on {{agent}} is sending `_id`, `logstash-output-elasticsearch` plugin sets it to the document ID
+4. The API Key used by {{ls}} to ship data to the destination data streams.
 
 For more information about configuring {{ls}}, refer to [Configuring {{ls}}](logstash://reference/creating-logstash-pipeline.md) and [{{agent}} input plugin](logstash-docs-md://lsr/plugins-inputs-elastic_agent.md).
 
@@ -177,7 +192,7 @@ Settings that may affect performance.
     **Default:** `1s`
 
 `backoff.max` $$$output-logstash-backoff.max-setting$$$
-:   (string) The maximum number of seconds to wait before attempting to connect to {{es}} after a network error.
+:   (string) The maximum number of seconds to wait before attempting to connect to {{ls}} after a network error.
 
     **Default:** `60s`
 
@@ -206,7 +221,7 @@ Settings that may affect performance.
     * {{agent}} reads batches of events and sends each batch to one {{ls}} worker dynamically, based on a work-queue shared between the outputs.
     * If a connection drops, {{agent}} takes the disconnected {{ls}} worker out of its pool.
     * {{agent}} tries to reconnect. If it succeeds, it re-adds the {{ls}} worker to the pool.
-    * If one of the {{ls}} nodes is slow but "healthy", it sends a keep-alive signal until the full batch of data is processed. This prevents {{agent}} from sending further data until it receives an acknowledgement signal back from {{ls}}. {{agent}} keeps all events in memory until after that acknowledgement occurs.
+    * If one of the {{ls}} nodes is slow but "healthy," it sends a keep-alive signal until the full batch of data is processed. This prevents {{agent}} from sending further data until it receives an acknowledgment signal back from {{ls}}. {{agent}} keeps all events in memory until after that acknowledgment occurs.
 
     Without `loadbalance` enabled:
     * {{agent}} picks a random {{ls}} host and sends batches of events to it. Due to the random algorithm, the load on the {{ls}} nodes should be roughly equal.

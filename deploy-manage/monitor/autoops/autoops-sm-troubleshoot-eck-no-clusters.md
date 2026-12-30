@@ -64,7 +64,7 @@ If no deployments appeared in the previous step, run the following command to ch
 ```shell
 kubectl get elasticsearch <elasticsearch_cluster_name> --show-labels
 ```
-Make sure that the label you applied in the [Launch AutoOps](../autoops/cc-connect-self-managed-to-autoops.md#launch-autoops) step of the wizard appears correctly in the list.
+Make sure that the label you applied in the [Open AutoOps](../autoops/cc-connect-self-managed-to-autoops.md#open-autoops) step of the wizard appears correctly in the list.
 
 If deployments appeared in the previous step, run the following command to check pod status.
 ```shell
@@ -91,9 +91,11 @@ Run the following command.
 kubectl get secret <secret_name> -o yaml
 ```
 Make sure the secret has the following required keys:
-* `autoops-token`
 * `autoops-otel-url`
 * `cloud-connected-mode-api-key`
+* {applies_to}`eck: ga 3.3-3.5` `autoops-token`
+
+{applies_to}`eck: ga 3.6+` The `autoops-token` key is no longer used. The agent authenticates with the `cloud-connected-mode-api-key` key only. If the secret still contains `autoops-token`, ECK ignores it.
 ::::
 
 ::::{step} Confirm secret reference
@@ -126,6 +128,42 @@ If any errors in the logs mention "authorization" or "unauthorized connection", 
 
 :::{include} ../_snippets/autoops-allowlist-port-and-urls.md
 :::
+
+## Verify {{agent}} version meets license requirements
+
+```{applies_to}
+eck: ga 3.3.1
+```
+
+The minimum required {{agent}} version for the ECK installation method depends on your license type. If the agent version is below the minimum for your license, the `AutoOpsAgentPolicy` resource enters the `Invalid` phase.
+
+| License type | Minimum agent version |
+| --- | --- |
+| Basic | 9.2.4 |
+| Enterprise | 9.2.1 |
+
+:::::{stepper}
+
+::::{step} Check the policy status and version
+Run the following command.
+```shell
+kubectl get autoopsagentpolicy <policy_name> -o jsonpath='{.spec.version}{"\n"}{.status.phase}{"\n"}'
+```
+If the status is `Invalid` with a version-related message, {{agent}} does not meet the minimum version requirement for your license type.
+::::
+
+::::{step} Check your license type
+Run the following command to check your cluster's license type.
+```shell
+kubectl get configmap elastic-licensing -n <ECK_operator_namespace> -o jsonpath='{.data.eck_license_level}'
+```
+::::
+
+::::{step} Upgrade {{agent}}
+Based on your findings in the previous steps, upgrade {{agent}} to the appropriate version.
+::::
+
+:::::
 
 ## Check cluster health
 

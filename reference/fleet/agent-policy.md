@@ -1,5 +1,6 @@
 ---
 navigation_title: Policies
+description: Create and manage Elastic Agent policies with Fleet. Add integrations, apply policies to agents, and configure outputs, monitoring, upgrades, logging, and other agent settings.
 mapped_pages:
   - https://www.elastic.co/guide/en/fleet/current/agent-policy.html
 applies_to:
@@ -57,13 +58,15 @@ Hosted policies display a lock icon in the {{fleet}} UI, and actions are restric
 | [Copy a policy](#copy-policy) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Edit or delete a policy](#policy-main-settings) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Add custom fields](#add-custom-fields) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
+| [Include agent tags in events](#agent-policy-include-agent-tags) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Configure agent monitoring](#change-policy-enable-agent-monitoring) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
-| [Configure an automatic {{agent}} upgrade](#agent-policy-automatic-agent-upgrade) {applies_to}`stack: ga 9.1.0` | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
+| [Configure an automatic {{agent}} upgrade](#agent-policy-automatic-agent-upgrade) {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Change the output of a policy](#change-policy-output) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Add a {{fleet-server}} to a policy](#add-fleet-server-to-policy) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Configure secret values in a policy](#agent-policy-secret-values) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Set the maximum CPU usage](#agent-policy-limit-cpu) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Set the {{agent}} log level](#agent-policy-log-level) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
+| [Configure log file rotation and retention](#agent-policy-log-file-rotation-retention) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Change the {{agent}} binary download location](#agent-binary-download-settings) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Set the {{agent}} host name format](#fleet-agent-hostname-format-settings) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
 | [Set an unenrollment timeout for inactive agents](#fleet-agent-unenrollment-timeout) | ![yes](images/green-check.svg "") | ![no](images/red-x.svg "") |
@@ -91,31 +94,25 @@ Also see [Create an agent policy without using the UI](/reference/fleet/create-p
 
 An {{agent}} policy consists of one or more integrations that are applied to the agents enrolled in that policy. When you add an integration, the policy created for that integration can be shared with multiple {{agent}} policies. This reduces the number of integrations policies that you need to actively manage.
 
-To add a new integration to one or more {{agent}} policies:
+To add a new integration to an {{agent}} policy:
 
 1. In {{fleet}}, click **Agent policies**. Click the name of a policy you want to add an integration to.
-2. Click **Add <integration>**.
-3. The Integrations page shows {{agent}} integrations along with other types, such as {{beats}}. Scroll down and select **Elastic Agent only** to view only integrations that work with {{agent}}.
-4. You can opt to install an {{agent}} if you haven’t already, or choose **Add integration only** to proceed.
-5. In Step 1 on the **Add <integration>** page, you can select the configuration settings specific to the integration.
-6. In Step 2 on the page, you have two options:
+2. Select **Add integration**.
 
-    1. If you’d like to create a new policy for your {{agent}}s, on the **New hosts** tab specify a name for the new agent policy and choose whether or not to collect system logs and metrics. Collecting logs and metrics will add the System integration to the new agent policy.
-    2. If you already have an {{agent}} policy created, on the **Existing hosts** tab use the drop-down menu to specify one or more agent policies that you'd like to add the integration to. This feature, known as **reusable integration policies**, is available only for certain subscription levels. For more information, refer to [Elastic subscriptions](https://www.elastic.co/subscriptions).
+    :::{note}
+    :applies_to: stack: ga =9.0
+    In this version, **Add integration** opens the **Integrations** page instead of a flyout. To add the integration from there, follow the steps in [](/reference/fleet/add-integration-to-policy.md).
+    :::
 
-7. Click **Save and continue** to confirm your settings.
+3. In the **Add integration to policy** flyout, under **Select integration**, search for and select an integration.
+4. Under **Configure integration**, configure the settings specific to the integration.
+5. Select **Add integration**.
+
+To add the integration to several agent policies at once, [add it from the **Integrations** page](/reference/fleet/add-integration-to-policy.md) instead, and select the policies on the **Existing hosts** tab. This feature, known as **reusable integration policies**, is available only for certain subscription levels. For more information, refer to [Elastic subscriptions](https://www.elastic.co/subscriptions).
 
 This action installs the integration and adds it to the {{agent}} policies that you specified. {{fleet}} distributes the new integration policy to all {{agent}}s that are enrolled in the agent policies.
 
-You can update the settings for an installed integration at any time:
-
-1. In {{kib}}, go to the **Integrations** page.
-2. On the **Integration policies** tab, for the integration that you like to update open the **Actions** menu and select **Edit integration**.
-3. On the **Edit <integration>** page you can update any configuration settings and also update the list of {{agent}} polices to which the integration is added.
-
-    If you clear the **Agent policies** field, the integration will be removed from any {{agent}} policies to which it had been added.
-
-    To identify any integrations that have been "orphaned", that is, not associated with any {{agent}} policies, check the **Agent polices** column on the **Integration policies** tab. Any integrations that are installed but not associated with an {{agent}} policy are as labeled as `No agent policies`.
+You can update the settings of an integration policy, or the {{agent}} policies that it's added to, at any time. Refer to [Edit or delete an {{agent}} integration policy](/reference/fleet/edit-delete-integration-policy.md).
 
 
 
@@ -137,20 +134,22 @@ You can apply policies to one or more {{agent}}s. To apply a policy:
 
 3. Select the {{agent}} policy from the dropdown list, and click **Assign policy**.
 
-The {{agent}} status indicator and {{agent}} logs indicate that the policy is being applied. It may take a few minutes for the policy change to complete before the {{agent}} status updates to "Healthy".
+The {{agent}} status indicator and {{agent}} logs indicate that the policy is being applied. It might take a few minutes for the policy change to complete before the {{agent}} status updates to **Healthy**.
 
+:::{note}
+:applies_to: { stack: ga 9.4+, serverless: ga }
+
+When you assign an agent to a policy that contains an integration with a minimum {{agent}} version requirement, {{fleet}} automatically reassigns the agent to the matching [version-specific agent policy](/reference/fleet/version-specific-agent-policies.md). This typically happens within a minute.
+:::
 
 ## Edit or delete an integration policy [policy-edit-or-delete]
 
-Integrations can easily be reconfigured or deleted. To edit or delete an integration policy:
+To edit or delete an integration policy from the {{agent}} policy that it's added to:
 
-1. In {{fleet}}, click **Agent policies**. Click the name of the policy you want to edit or delete.
-2. Search or scroll to a specific integration. Open the **Actions** menu and select **Edit integration** or **Delete integration**.
+1. In {{fleet}}, select **Agent policies**. Select the name of the {{agent}} policy that includes the integration policy.
+2. Find the integration policy. From its **Actions** menu, select **Edit integration** or **Delete integration**.
 
-    Editing or deleting an integration is permanent and cannot be undone. If you make a mistake, you can always re-configure or re-add an integration.
-
-
-Any saved changes are immediately distributed and applied to all {{agent}}s enrolled in the given policy.
+For the full steps, and what happens when you delete an integration policy, refer to [](/reference/fleet/edit-delete-integration-policy.md).
 
 To update any secret values in an integration policy, refer to [Configure secret values in a policy](#agent-policy-secret-values).
 
@@ -160,9 +159,9 @@ To update any secret values in an integration policy, refer to [Configure secret
 Policy definitions are stored in a plain-text YAML file that can be downloaded or copied to another policy:
 
 1. In {{fleet}}, click **Agent policies**. Click the name of the policy you want to copy or download.
-2. To copy a policy, click **Actions → Copy policy**. Name the new policy, and provide a description. The exact policy definition is copied to the new policy.
+2. To copy a policy, click **Actions** → **Copy policy**. Name the new policy, and provide a description. The exact policy definition is copied to the new policy.
 
-    Alternatively, view and download the policy definition by clicking **Actions → View policy**.
+    Alternatively, view and download the policy definition by clicking **Actions** → **View policy**.
 
 
 
@@ -189,7 +188,7 @@ To add a custom field:
 4. Specify a field name and value.
 
     :::{image} images/agent-policy-custom-field.png
-    :alt: Sceen capture showing the UI to add a custom field and value
+    :alt: Screen capture showing the UI to add a custom field and value
     :screenshot:
     :::
 
@@ -201,7 +200,7 @@ To edit a custom field:
 2. Click the **Settings** tab and scroll to **Custom fields**. Any custom fields that have been configured are shown.
 3. Click the edit icon to update a field or click the delete icon to remove it.
 
-Adding custom tags is not supported for a small set of inputs:
+Adding custom fields is not supported for a small set of inputs:
 
 * `apm`
 * `cloudbeat` and all `cloudbeat/*` inputs
@@ -209,6 +208,55 @@ Adding custom tags is not supported for a small set of inputs:
 * `fleet-server`
 * `pf-elastic-collector`, `pf-elastic-symbolizer`, and `pf-host-agent`
 * `endpoint` inputs. Instead, use the advanced settings (`*.advanced.document_enrichment.fields`) of the {{elastic-defend}} Integration.
+* `elastic_agent` inputs
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` To add a value that differs from one agent to another in the same policy, use [agent tags](#agent-policy-include-agent-tags) instead.
+
+
+## Include agent tags in events [agent-policy-include-agent-tags]
+
+```{applies_to}
+stack: ga 9.6+
+serverless: ga
+```
+
+Use this setting to add the [tags](/reference/fleet/filter-agent-list-by-tags.md) of each {{agent}} to the data it collects. You can then filter and group the data by agent tag in Discover, dashboards, alerting rules, and detection rules. Unlike [custom fields](#add-custom-fields), which add the same values for every agent in a policy, tags can differ from one agent to another.
+
+This setting is off by default. It takes effect only for {{agents}} on version 9.6 or later that connect to {{fleet-server}} 9.6 or later. On {{serverless-short}}, Elastic manages {{fleet-server}} for you, so only the {{agent}} version matters.
+
+To include agent tags in events:
+
+1. In {{fleet}}, select **Agent policies**, then select the name of the policy you want to edit.
+2. Select the **Settings** tab and scroll to **Advanced settings**.
+3. For the **Include agent tags in events** setting, select **Enable**.
+4. Select **Save changes**.
+
+{{agent}} adds its tags to the `tags` field of each event, after any tags that the integration sets. For example, if an agent has the tags `production` and `eu-west`, and an integration adds the tag `forwarded`, the events from that integration contain:
+
+```json
+"tags": ["forwarded", "production", "eu-west"]
+```
+
+When you [add or remove tags](/reference/fleet/filter-agent-list-by-tags.md#add-tags-in-fleet) for an agent, you don't need to update the agent policy. The agent gets the new tags the next time it checks in with {{fleet}}. Events collected before the change keep their previous tags.
+
+Agent tags are added to data from most integrations, including when they run in the [OTel runtime](/reference/fleet/elastic-agent-as-otel-collector.md). They aren't added to data from the following integrations:
+
+* {{elastic-defend}}
+* Elastic APM
+* Synthetics monitors
+* Universal Profiling
+* [OpenTelemetry input packages](/reference/fleet/otel-integrations.md)
+
+You can query the `tags` field to find data by agent tag in [Discover](/explore-analyze/discover.md), [dashboards](/explore-analyze/dashboards.md), [alerting rules](/explore-analyze/alerting.md), and [{{elastic-sec}} detection rules](/solutions/security/detect-and-alert.md). For example, the [KQL](/explore-analyze/query-filter/languages/kql.md) query `tags : "production"` matches events from agents tagged `production`.
+
+In [{{esql}}](/explore-analyze/query-filter/languages/esql-kibana.md), use the [`MATCH`](elasticsearch://reference/query-languages/esql/functions-operators/search-functions/match.md) function instead of the `==` operator, because `==` doesn't match fields with more than one value, such as `tags`. For example, to find events from agents tagged `production` in your logs and metrics, use:
+
+```esql
+FROM logs-*, metrics-*
+| WHERE MATCH(tags, "production")
+```
+
+To include agent tags in events for standalone {{agents}}, refer to [Configure feature flags for standalone {{agent}}s](/reference/fleet/elastic-agent-standalone-feature-flags.md#elastic-agent-standalone-feature-flag-settings).
 
 
 ## Configure agent monitoring [change-policy-enable-agent-monitoring]
@@ -267,7 +315,8 @@ This setting configures retries for the file upload client handling diagnostics 
 ## Configure an automatic {{agent}} upgrade [#agent-policy-automatic-agent-upgrade]
 
 ```{applies_to}
-stack: ga 9.1.0
+stack: ga 9.1+
+serverless: ga
 ```
 
 For a high-scale deployment of {{fleet}}, you can configure an automatic, gradual rollout of a new minor or patch version to a percentage of the {{agents}} in your policy. For more information, refer to [Auto-upgrade agents enrolled in a policy](/reference/fleet/upgrade-elastic-agent.md#auto-upgrade-agents).
@@ -284,6 +333,8 @@ If your [Elastic subscription level](https://www.elastic.co/subscriptions) suppo
 1. In {{fleet}}, click **Settings** and view the list of available outputs. If necessary, click **Add output** to add a new output with the settings you require. For more information, refer to [Output settings](/reference/fleet/fleet-settings.md#output-settings).
 2. Click **Agent policies**. Click the name of the policy you want to change, then click **Settings**.
 3. Set **Output for integrations** and (optionally) **Output for agent monitoring** to use a different output, for example, {{ls}}. You might need to scroll down to see these options.
+
+    {applies_to}`serverless: ga` If an AWS PrivateLink connection is set up for your project, you can select **Private Elasticsearch Output** to send this policy's data over your private endpoint while other policies keep using the default. Refer to [AWS PrivateLink and {{fleet}}](/deploy-manage/security/private-connectivity-aws.md#aws-privatelink-and-fleet).
 
     Unable to select a different output? Confirm that your [Elastic subscription level](https://www.elastic.co/subscriptions) supports **per policy output assignment** in {{fleet}}.
 
@@ -315,7 +366,7 @@ Make sure that the {{agent}}s assigned to this policy all have connectivity to t
 
 When you create an integration policy you often need to provide sensitive information such as an API key or a password. To help ensure that data can’t be accessed inappropriately, any secret values used in an integration policy are stored separately from other policy details.
 
-As well, after you’ve saved a secret value in {{fleet}}, the value is hidden in both the {{fleet}} UI and in the agent policy definition. When you view the agent policy (**Actions → View policy**), an environment variable is displayed in place of any secret values, for example `${SECRET_0}`.
+As well, after you’ve saved a secret value in {{fleet}}, the value is hidden in both the {{fleet}} UI and in the agent policy definition. When you view the agent policy (**Actions** → **View policy**), an environment variable is displayed in place of any secret values, for example `${SECRET_0}`.
 
 ::::{warning}
 In order for sensitive values to be stored secretly in {{fleet}}, all configured {{fleet-server}}s must be on version 8.10.0 or higher.
@@ -369,17 +420,61 @@ You can also set the log level for an individual agent:
 3. Set the **Agent logging level** and apply your changes. Or, you can choose to reset the agent to use the logging level specified in the agent policy.
 
 
+## Configure log file rotation and retention [agent-policy-log-file-rotation-retention]
+
+You can configure log file rotation and retention settings for {{agents}} enrolled in the selected policy. These settings control how {{agents}} manage their log files, including file size limits, the number of files to keep, and time-based rotation intervals.
+
+To configure log file rotation and retention:
+
+1. In {{fleet}}, click **Agent policies**. Select the name of the policy you want to edit.
+2. Click the **Settings** tab and scroll to **Advanced settings**.
+3. Configure the file logging settings as needed:
+
+::::{note}
+The fields are empty by default. When left empty, the values are set by {{agent}}. The default {{agent}} values are shown in the following table for reference.
+::::
+
+| Setting | Description |
+| ------- | ----------- |
+| **Agent logging to files** | When enabled, agents enrolled in the policy write logs to rotating files. |
+| **Agent logging file size limit** | The maximum size limit of a log file in bytes. When the limit is reached, a new log file is generated automatically.<br><br>Agent default value: `10485760` (10 MB) |
+| **Agent logging number of files** | The number of rotated log files to keep on disk. When this limit is reached, the oldest files are deleted first during log rotation. The value must be an integer between `2` and `1024`.<br><br>Agent default value: `7`|
+| **Agent logging file rotation interval** | Enables log file rotation on time intervals in addition to size-based rotation. Specify a duration string such as `1s`, `1m`, `1h`, or `24h`. Time intervals of `1m`, `1h`, `24h`, `7*24h`, `30*24h`, and `365*24h` are boundary-aligned with minutes, hours, days, weeks, months, and years as reported by the local system clock. All other intervals are calculated from the Unix epoch.<br><br>Agent default value: `0` (Deactivated) |
+
+4. Save your changes.
+
+
 ## Change the {{agent}} binary download location [agent-binary-download-settings]
 
 {{agent}}s must be able to access the {{artifact-registry}} to download binaries during upgrades. By default {{agent}}s download artifacts from the artifact registry at `https://artifacts.elastic.co/downloads/`.
 
 For {{agent}}s that cannot access the internet, you can specify agent binary download settings, and then configure agents to download their artifacts from the alternate location. For more information about running {{agent}}s in a restricted environment, refer to [Air-gapped environments](/reference/fleet/air-gapped.md).
 
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` An agent policy can use up to three download sources in priority order. When an upgrade starts, {{agent}} downloads the binaries from the first source. If that download fails, {{agent}} tries the next sources in order. {{agents}} earlier than version 9.6 only use the first source.
+
 To change the binary download location:
 
-1. In {{fleet}}, click **Agent policies**. Select the name of the policy you want to edit.
-2. Click the **Settings** tab and scroll to **Agent binary download**.
-3. Specify the address where you are hosting the artifacts repository or select the default to use the location specified in the {{fleet}} [agent binary download settings](/reference/fleet/fleet-settings.md#fleet-agent-binary-download-settings).
+1. In {{fleet}}, select **Agent policies**. Select the name of the policy you want to edit.
+2. Select the **Settings** tab and scroll to **Agent binary download**.
+3. Select the download location:
+
+    ::::{applies-switch}
+
+    :::{applies-item} { serverless: ga, stack: ga 9.6+ }
+    1. In the **Download source order** section, select the first download source. To use the default source from the {{fleet}} [agent binary download settings](/reference/fleet/fleet-settings.md#fleet-agent-binary-download-settings), select **Default (currently *name*)**. This option follows the default source, even when you change it later.
+    2. (Optional) To add a fallback source, select **Add download source**, and then select the source. You can add each source once.
+    3. (Optional) To change the order, select a different source in each row. To remove a fallback source, select the **Remove download source** icon next to it.
+    4. Select **Save changes**.
+
+    The proxy, TLS, authentication, and disk space settings of the first source apply to all the sources in the list. For details, refer to [Fallback download sources](/reference/fleet/fleet-settings.md#agent-binary-multiple-sources).
+    :::
+
+    :::{applies-item} { stack: ga 9.0-9.5 }
+    1. Select a download source from the list. The list includes the sources from the {{fleet}} [agent binary download settings](/reference/fleet/fleet-settings.md#fleet-agent-binary-download-settings). To use the default source, select **Default (currently *name*)**. This option follows the default source, even when you change it later.
+    2. Select **Save changes**.
+    :::
+
+    ::::
 
 
 ## Set the {{agent}} host name format [fleet-agent-hostname-format-settings]
@@ -428,6 +523,10 @@ A single instance of {{fleet}} supports a maximum of 1000 {{agent}} policies. If
 
 If you are using {{agent}} with [{{serverless-full}}](/deploy-manage/deploy/elastic-cloud/serverless.md), the maximum supported number of {{agent}} policies is 500.
 
+To stay within these limits, group agents by role rather than creating a policy for each host. Refer to [](/reference/fleet/scale-integration-policies.md).
+
 ## Scaling limitations of integration package policies [integration-policies-scale-limitations]
 
 A single {{agent}} policy supports a maximum of 10,000 integration package policies.
+
+If you're approaching this limit because you've created one integration policy per host, you can usually consolidate them into a single policy. Refer to [](/reference/fleet/scale-integration-policies.md).

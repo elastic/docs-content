@@ -53,9 +53,9 @@ A {{ctransform}} periodically checks for changes to source data. The functionali
 
 When a pivot transform is first started, it will deduce the mappings required for the destination index. This process is based on the field types of the source index and the aggregations used. If the fields are derived from [`scripted_metrics`](elasticsearch://reference/aggregations/search-aggregations-metrics-scripted-metric-aggregation.md) or [`bucket_scripts`](elasticsearch://reference/aggregations/search-aggregations-pipeline-bucket-script-aggregation.md), [dynamic mappings](../../manage-data/data-store/mapping/dynamic-mapping.md) will be used. In some instances the deduced mappings may be incompatible with the actual data. For example, numeric overflows might occur or dynamically mapped fields might contain both numbers and strings. Check {{es}} logs if you think this may have occurred.
 
-You can view the deduced mappings by using the [preview transform API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-transform-preview-transform). See the `generated_dest_index` object in the API response.
+You can view the deduced mappings by using the [preview transform API]({{es-apis}}operation/operation-transform-preview-transform). See the `generated_dest_index` object in the API response.
 
-If it’s required, you may define custom mappings prior to starting the transform by creating a custom destination index using the [create index API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-create). As deduced mappings cannot be overwritten by an index template, use the create index API to define custom mappings. The index templates only apply to fields derived from scripts that use dynamic mappings.
+If it’s required, you may define custom mappings prior to starting the transform by creating a custom destination index using the [create index API]({{es-apis}}operation/operation-indices-create). As deduced mappings cannot be overwritten by an index template, use the create index API to define custom mappings. The index templates only apply to fields derived from scripts that use dynamic mappings.
 
 ### Batch transforms may not account for changed documents [transform-batch-limitations]
 
@@ -143,7 +143,7 @@ Although the error suggests that the transform is broken and should be deleted, 
 
 If you encounter this error, do not delete the transform. If a transform was already deleted, you can restore it by resetting the SLO, either in the {{kib}} or with the API:
 
-- In {{kib}}, go to the **Observability** > **SLOs application**, open the menu for the affected SLO, and click **Reset**.
+- In {{kib}}, go to the **Observability** → **SLOs application**, open the menu for the affected SLO, and click **Reset**.
 
 - If you use the API, run the following request:
 
@@ -176,7 +176,7 @@ To fix this issue permanently, upgrade to the following versions or later: 8.18.
 
 ### Transforms are visible in all {{kib}} spaces [transform-space-limitations]
 
-[Spaces](../../deploy-manage/manage-spaces.md) enable you to organize your source and destination indices and other saved objects in {{kib}} and to see only the objects that belong to your space. However, a transform is a long running task which is managed on cluster level and therefore not limited in scope to certain spaces. Space awareness can be implemented for a {{data-source}} under **Stack Management > Kibana** which allows privileges to the transform destination index.
+[Spaces](../../deploy-manage/manage-spaces.md) enable you to organize your source and destination indices and other saved objects in {{kib}} and to see only the objects that belong to your space. However, a transform is a long running task which is managed on cluster level and therefore not limited in scope to certain spaces. Space awareness can be implemented for a {{data-source}} under **Stack Management** → **Kibana** which allows privileges to the transform destination index.
 
 ### Up to 1,000 transforms are listed in {{kib}} [transform-kibana-limitations]
 
@@ -184,4 +184,4 @@ The transforms management page in {{kib}} lists up to 1000 transforms.
 
 ### {{kib}} might not support every transform configuration option [transform-ui-support]
 
-There might be configuration options available through the transform APIs that are not supported in {{kib}}. For an exhaustive list of configuration options, refer to the [documentation](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-transform).
+There might be configuration options available through the transform APIs that are not supported in {{kib}}. For an exhaustive list of configuration options, refer to the [documentation]({{es-apis}}group/endpoint-transform).

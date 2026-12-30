@@ -41,20 +41,20 @@ While agents can generate {{esql}} queries dynamically using [index search tools
 
 ::::{applies-switch}
 
-:::{applies-item} { stack: ga 9.2-9.3 }
-{{esql}} tools support the following parameter types:
-
-* **String types**: `text`, `keyword`
-* **Numeric types**: `long`, `integer`, `double`, `float`
-* **Other types**: `boolean`, `date`, `object`, `nested`
-:::
-
 :::{applies-item} { stack: ga 9.4+, serverless: ga }
 {{esql}} tools support the following parameter types:
 
 * **Textual types**: `string`
 * **Numeric types**: `integer`, `float`
 * **Other types**: `boolean`, `date`, `array`
+:::
+
+:::{applies-item} { stack: ga 9.2-9.3 }
+{{esql}} tools support the following parameter types:
+
+* **String types**: `text`, `keyword`
+* **Numeric types**: `long`, `integer`, `double`, `float`
+* **Other types**: `boolean`, `date`, `object`, `nested`
 :::
 
 ::::
@@ -88,7 +88,7 @@ stack: ga 9.3
 
 When creating {{esql}} tools via the API, default values for optional parameters are not required. However, they are strongly recommended to prevent query syntax errors when agents don't provide values. Without defaults, optional parameters that agents don't specify will be `null`, which can cause queries to fail.
 
-For details about the {{esql}} tools API, refer to the [API documentation](https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-agent-builder-tools).
+For details about the {{esql}} tools API, refer to the [API documentation]({{kib-apis}}operation/operation-post-agent-builder-tools).
 
 ## Query syntax
 
@@ -130,6 +130,24 @@ FROM finance-orders-*
 ```
 1. The `?region` parameter gives agents flexibility while keeping the core calculation logic consistent and reliable
 :::
+
+## Frozen tier data [esql-tools-frozen-tier]
+
+```{applies_to}
+stack: ga 9.4.8+
+```
+
+By default, {{esql}} tools exclude data stored in the [frozen tier](/manage-data/lifecycle/data-tiers.md#frozen-tier). When some of the data that matches a query is in the frozen tier, the tool returns fewer rows than the same query run in Discover.
+
+### Include frozen tier data [esql-tools-include-frozen]
+
+```{applies_to}
+stack: ga 9.4.9+
+```
+
+To include frozen tier data, in **Data tiers**, select **Include frozen tier data**. You can also set `include_frozen` to `true` in the tool `configuration` object in the [Tools API](../kibana-api.md#tools-apis).
+
+This option defaults to `false`. Existing tools keep excluding frozen tier data until you change it. Searching frozen tier data is slow and can cause the tool to time out. For more information, refer to [Frozen tier data excluded by default](../limitations-known-issues.md#frozen-tier-data).
 
 ## Best practices
 

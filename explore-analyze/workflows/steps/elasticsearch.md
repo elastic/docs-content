@@ -1,8 +1,8 @@
 ---
 navigation_title: Elasticsearch
 applies_to:
-  stack: preview 9.3
-  serverless: preview
+  stack: preview 9.3, ga 9.4+
+  serverless: ga
 description: Learn about Elasticsearch action steps for searching, indexing, and managing data in workflows.
 products:
   - id: kibana
@@ -18,7 +18,7 @@ products:
 
 {{es}} actions are built-in steps that allow your workflows to interact directly with {{es}} APIs. You can search, index, update, and delete documents, manage indices, and perform any other operation supported by the {{es}} REST API.
 
-All {{es}} actions are automatically authenticated using the permissions or API key of the user executing the workflow.
+All {{es}} actions are automatically authenticated as the workflow's execution identity. Refer to [Workflow authorization](/explore-analyze/workflows/authorization.md) to understand which privileges each run uses.
 
 There are two ways to use {{es}} actions:
 
@@ -38,6 +38,7 @@ The following table shows some examples:
 | `elasticsearch.search` | `POST /<index>/_search` ([Run a search]({{es-apis}}operation/operation-search)) |
 | `elasticsearch.update` | `POST /<index>/_update/<id>` ([Update a document]({{es-apis}}operation/operation-update)) |
 | `elasticsearch.indices.create` | `PUT /<index>` ([Create an index]({{es-apis}}operation/operation-indices-create))  |
+| `elasticsearch.esql.query` | `POST /_query` ([Run an {{esql}} query]({{es-apis}}operation/operation-esql-query)) |
 
 The parameters you provide in the `with` block are passed as the body or query parameters of the API request. The following examples demonstrate common use cases.
 
@@ -57,6 +58,30 @@ steps:
             - term:
                 kibana.alert.severity: "critical"
 ```
+
+### Example: Run an {{esql}} query and read the result
+
+The `elasticsearch.esql.query` action runs an {{esql}} query and returns the results as rows and columns. Its output contains:
+
+* `columns`: The name and type of each column.
+* `values`: One array per row, with the values in column order.
+
+To read a single value in a later step, use `values[<row>][<column>]`. In the following example, the query returns one row with one column, and the count is at `values[0][0]`:
+
+```yaml
+steps:
+  - name: count_errors
+    type: elasticsearch.esql.query
+    with:
+      query: 'FROM logs-* | WHERE log.level == "error" | STATS error_count = COUNT(*)'
+
+  - name: report_errors
+    type: console
+    with:
+      message: "Errors found: {{ steps.count_errors.output.values[0][0] }}"
+```
+
+If you add `columnar: true` to the `with` block, `values` holds one array per column instead, and a single value is at `values[<column>][<row>]`. For the full response format, refer to the [{{esql}} query API]({{es-apis}}operation/operation-esql-query).
 
 ### Example: Update a document
 
@@ -171,6 +196,6 @@ steps:
 
 Key concepts in this example:
 
-* [Data flow](/explore-analyze/workflows/data.md#workflows-data-flow): The output of the `search_for_docs` step is available to subsequent steps at `steps.search_for_docs.output`.
+* [Data flow](/explore-analyze/workflows/authoring-techniques/pass-data-handle-errors.md#workflows-data-flow): The output of the `search_for_docs` step is available to subsequent steps at `steps.search_for_docs.output`.
 * [Foreach loop](/explore-analyze/workflows/steps/foreach.md): The `foreach` step iterates over the `hits.hits` array from the search results.
-* [Item variable](/explore-analyze/workflows/data/templating.md): Inside the loop, the `item` variable holds the current document being processed, allowing you to access its fields such as `item._index` and `item._id`.
+* [Item variable](/explore-analyze/workflows/templating.md): Inside the loop, the `item` variable holds the current document being processed, allowing you to access its fields such as `item._index` and `item._id`.

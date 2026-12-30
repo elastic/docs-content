@@ -3,7 +3,10 @@ mapped_pages:
   - https://www.elastic.co/guide/en/machine-learning/current/ml-nlp-test-inference.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
 products:
   - id: machine-learning
 ---
@@ -19,7 +22,7 @@ The simplest method to test your model against new data is to use the **Test mod
 :screenshot:
 :::
 
-Alternatively, you can use the [infer trained model API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ml-infer-trained-model). For example, to try a named entity recognition task, provide some sample text:
+Alternatively, you can use the [infer trained model API]({{es-apis}}operation/operation-ml-infer-trained-model). For example, to try a named entity recognition task, provide some sample text:
 
 ```console
 POST /_ml/trained_models/elastic__distilbert-base-cased-finetuned-conll03-english/_infer

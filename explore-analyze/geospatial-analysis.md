@@ -70,7 +70,7 @@ Combine aggregations to perform complex geospatial analysis. For example, to cal
 
 ## Integrate [geospatial-integrate]
 
-Use [vector tile search API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search-mvt) to consume {{es}} geo data within existing GIS infrastructure.
+Use [vector tile search API]({{es-apis}}operation/operation-search-mvt) to consume {{es}} geo data within existing GIS infrastructure.
 
 
 ## Visualize [geospatial-visualize]
@@ -89,7 +89,7 @@ Put machine learning to work for you and find the data that should stand out wit
 
 ## Alerting [geospatial-alerting]
 
-Let your location data drive insights and action with [geographic alerts](alerts-cases/alerts/geo-alerting.md). Commonly referred to as geo-fencing, track moving objects as they enter or exit a boundary to receive notifications through common business systems (email, Slack, Teams, PagerDuty, and more).
+Let your location data drive insights and action with [geographic alerts](alerting/alerts/geo-alerting.md). Commonly referred to as geo-fencing, track moving objects as they enter or exit a boundary to receive notifications through common business systems (email, Slack, Teams, PagerDuty, and more).
 
 Interested in learning more? Follow [step-by-step instructions](visualize/maps/asset-tracking-tutorial.md) for setting up tracking containment alerts to monitor moving vehicles.
 

@@ -22,6 +22,12 @@ Selecting a non-mobile [**service**](/solutions/observability/apm/services.md) b
 * Latency, throughput, and errors over time
 * Service dependencies
 
+{applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` An **Anomaly** badge appears at the top of the page alongside alerts and SLOs when [{{ml}}](/solutions/observability/apm/machine-learning.md) is enabled. It shows the highest anomaly score across all metrics and environments, and indicates which metric triggered the anomaly. Click the badge to navigate to the service view pre-configured with the relevant environment and anomaly threshold.
+
+{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Active alerts and SLOs for the service are shown at the top of the page so you can assess health without scrolling to the metadata section. Use the **Actions** menu located in the bottom right of the page to act on the service directly. For example, you can create an alert rule or SLO.
+
+{applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Each RED metric chart (**Latency**, **Throughput**, and **Failed transaction rate**) includes an **Open in Discover** button to explore the underlying trace data directly in Discover.
+
 ## Time series and expected bounds comparison [service-time-comparison]
 
 For insight into the health of your services, you can compare how a service performs relative to a previous time frame or to the expected bounds from the corresponding {{anomaly-job}}. For example, has latency been slowly increasing over time, did the service experience a sudden spike, is the throughput similar to what the {{ml}} job expects — enabling a comparison can provide the answer.
@@ -50,6 +56,21 @@ Response times for the service. You can filter the **Latency** chart to display 
 :screenshot:
 :::
 
+## Service map [service-overview-map]
+```{applies_to}
+stack: ga 9.6+
+serverless: ga
+```
+
+The **Service map** panel shows the service’s upstream and downstream connections. Click **Explore in Service map** to open the full map with the service selected and the time range, environment, and KQL query preserved.
+
+For licensing requirements and map controls, refer to [](/solutions/observability/apm/service-map.md).
+
+:::{image} /solutions/images/observability-service-overview-contextual-map.jpg
+:alt: Service map panel in the service overview, showing upstream and downstream connections and map controls
+:screenshot:
+:::
+
 ## Throughput and transactions [service-throughput-transactions]
 
 The **Throughput** chart visualizes the average number of transactions per minute for the selected service.
@@ -71,7 +92,14 @@ If there is no HTTP status, both transactions and spans are considered successfu
 
 ::::
 
-The **Errors** table provides a high-level view of each error message when it first and last occurred, along with the total number of occurrences. This makes it very easy to quickly see which errors affect your services and take actions to rectify them. To do so, click **View errors**.
+The **Errors** table shows each error group's type and message, when it was last seen, and its number of occurrences in the selected time range. The most frequent errors appear first by default.
+
+Use the search field to filter by message, type, or culprit. Click an error message to view its group details. Click **View all errors** (or **View errors** in earlier versions) to open [](/solutions/observability/apm/errors-ui.md).
+
+:::{note}
+:applies_to: { stack: ga 9.5+, serverless: ga }
+When the service has no APM error groups but has OpenTelemetry exception logs, the **Errors** table displays those logs instead. To learn why these logs aren't counted as APM errors, refer to [Review exceptions from OpenTelemetry logs](/solutions/observability/apm/errors-ui.md#apm-errors-from-logs).
+:::
 
 :::{image} /solutions/images/observability-error-rate.png
 :alt: failed transaction rate and errors
@@ -142,6 +170,8 @@ To view metadata relating to the service agent, and if relevant, the container a
 * Function name(s)
 * Event trigger type
 
-**Alerts**
 
-* Recently fired alerts
+**Alerts and SLOs**
+
+* {applies_to}`stack: ga 9.0+` {applies_to}`serverless: ga` Recently fired alerts
+* {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` Active SLOs associated with the service

@@ -34,9 +34,18 @@ Create an [{{ech}}](https://cloud.elastic.co/registration?page=docs&placement=do
 
 ## Step 1: Install AWS integration in {{kib}} [firehose-step-one]
 
-1. Install AWS integrations to load index templates, ingest pipelines, and dashboards into {{kib}}. Find **Integrations** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). Find the AWS Integration by browsing the catalog.
-2. Navigate to the **Settings** tab and click **Install AWS assets**. Confirm by clicking **Install AWS** in the popup.
-3. Install Amazon Data Firehose integration assets in Kibana.
+Install AWS integration assets to load index templates, ingest pipelines, and dashboards into {{kib}}:
+
+:::{include} _snippets/install-aws-integration-assets.md
+:::
+
+Then install the Amazon Data Firehose integration assets:
+
+1. Use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md) to find Amazon Data Firehose, then select **Amazon Data Firehose** from the results.
+
+    If **Amazon Data Firehose** doesn't appear in the results, go to `/app/integrations/detail/awsfirehose/overview` in {{kib}}.
+
+2. Select the **Settings** tab, then select **Install Amazon Data Firehose**. In the confirmation dialog, select **Install Amazon Data Firehose**.
 
 
 ## Step 2: Create a delivery stream in Amazon Data Firehose [firehose-step-two]
@@ -56,7 +65,7 @@ For advanced use cases, source records can be transformed by invoking a custom L
 From the **Destination settings** panel, specify the following settings:
 
 * **Elastic endpoint URL**: Enter the Elastic endpoint URL of your Elasticsearch cluster. To find the Elasticsearch endpoint, go to the {{ecloud}} Console and select **Connection details**. Make sure the endpoint is in the following format: `https://<deployment_name>.es.<region>.<csp>.elastic-cloud.com`.
-* **API key**: Enter the encoded Elastic API key. This can be created in Kibana by following the instructions under [API Keys](/deploy-manage/api-keys.md). If you are using an API key with **Restrict privileges**, make sure to review the Indices privileges to provide at least "auto_configure" & "write" permissions for the indices you will be using with this delivery stream.
+* **API key**: Enter the encoded Elastic API key. This can be created in Kibana by following the instructions under [API Keys](/deploy-manage/api-keys.md). If you are using an API key with **Control security privileges** enabled, make sure to review the Indices privileges to provide at least "auto_configure" & "write" permissions for the indices you will be using with this delivery stream.
 * **Content encoding**: To reduce the data transfer costs, use GZIP encoding.
 * **Retry duration**: Determines how long Firehose continues retrying the request in the event of an error. A duration between 60 and 300 seconds should be suitable for most use cases.
 * **Parameters**:

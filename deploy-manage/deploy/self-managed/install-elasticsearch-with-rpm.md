@@ -1,18 +1,22 @@
 ---
 navigation_title: Install with RPM package
+description: Install Elasticsearch on RPM-based systems like Red Hat and CentOS using the RPM repository or a downloaded .rpm package.
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html
 applies_to:
   deployment:
-    self:
+    self: ga
 products:
   - id: elasticsearch
+type: how-to
 sub:
   es-conf: /etc/elasticsearch
   slash: /
   distro: RPM
   export: export
+  escape: \
   pkg-conf: /etc/sysconfig/elasticsearch
+  build-type: rpm
 ---
 
 # Install {{es}} with RPM [rpm]
@@ -72,6 +76,8 @@ gpgkey=https://artifacts.elastic.co/GPG-KEY-elasticsearch
 enabled=0
 type=rpm-md
 ```
+
+
 ::: 
 
 :::{tab-item} openSUSE distributions
@@ -88,6 +94,7 @@ enabled=0
 autorefresh=1
 type=rpm-md
 ```
+
 :::
 :::: 
 
@@ -97,10 +104,16 @@ type=rpm-md
 :group:linux-distros
 :::{tab-item} RedHat distributions
 :sync: rhel
-If you use Fedora, or Red Hat Enterprise Linux 8 and later, enter the following command:
+If you use Fedora, or Red Hat Enterprise Linux 8 and later, enter the following command to install the latest version of the {{es}} package, which is {{version.stack}}:
 
 ```sh
 sudo dnf install --enablerepo=elasticsearch elasticsearch
+```
+
+If you want to install a specific {{es}} version, replace the `<SPECIFIC.VERSION.NUMBER>` with the {{es}} version number you want. For example, you can replace `<SPECIFIC.VERSION.NUMBER>` with {{version.stack.base}}.
+
+```sh
+sudo dnf install elasticsearch-<SPECIFIC.VERSION.NUMBER>
 ```
 
 If you use CentOS, or Red Hat Enterprise Linux 7 and earlier, enter the following command:
@@ -110,13 +123,22 @@ sudo yum install --enablerepo=elasticsearch elasticsearch
 :::
 :::{tab-item} openSUSE distributions
 :sync: suse
-Enter the following command:
+Enter the following command to install the latest version of the {{es}} package, which is {{version.stack}}:
 
 ```sh
 sudo zypper modifyrepo --enable elasticsearch && \
   sudo zypper install elasticsearch; \
   sudo zypper modifyrepo --disable elasticsearch
 ```
+
+If you want to install a specific {{es}} version, replace the `<SPECIFIC.VERSION.NUMBER>` with the {{es}} version number you want. For example, you can replace `<SPECIFIC.VERSION.NUMBER>` with {{version.stack.base}}.
+
+```sh
+sudo zypper modifyrepo --enable elasticsearch && \
+  sudo zypper install elasticsearch-<SPECIFIC.VERSION.NUMBER>; \
+  sudo zypper modifyrepo --disable elasticsearch
+```
+
 ::: 
 :::: 
 

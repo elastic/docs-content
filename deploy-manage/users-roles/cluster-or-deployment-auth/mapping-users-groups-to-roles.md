@@ -48,7 +48,7 @@ It’s possible for a single user to have some roles that were mapped through th
 
 ## Using the role mapping API [mapping-roles-api]
 
-You can define and manage role mappings through the [add role mapping API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-put-role-mapping).
+You can define and manage role mappings through the [add role mapping API]({{es-apis}}operation/operation-security-put-role-mapping).
 
 To learn about the properties that you can include in a role mapping resource, refer to [](/deploy-manage/users-roles/cluster-or-deployment-auth/role-mapping-resources.md).
 
@@ -63,7 +63,10 @@ With **Role mappings**, you can:
 * View your configured role mappings
 * Create, edit, or delete role mappings
 
-![Role mappings](/deploy-manage/images/kibana-role-mappings-grid.png "")
+:::{image} /deploy-manage/images/kibana-role-mappings-grid.png
+:alt: Role mappings
+:screenshot:
+:::
 
 ### Required permissions [_required_permissions_8]
 
@@ -75,7 +78,7 @@ The `manage_security` cluster privilege is required to manage role mappings.
 2. Click **Create role mapping**.
 3. Give your role mapping a unique name, and choose which roles you want to assign to your users.
 
-    If you need more flexibility, you can use [role templates](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-put-role-mapping) instead.
+    If you need more flexibility, you can use [role templates]({{es-apis}}operation/operation-security-put-role-mapping) instead.
 
 4. Define the rules describing which users should receive the roles you defined. Rules can optionally grouped and nested, allowing for sophisticated logic to suite complex requirements.
 5. View the [role mapping resources for an overview of the allowed rule types](/deploy-manage/users-roles/cluster-or-deployment-auth/mapping-users-groups-to-roles.md).
@@ -116,9 +119,9 @@ To learn about the properties that you can include in a role mapping resource, r
 Refer to [Realm-specific details](#_realm_specific_details) for examples of mapping roles using the role mapping file.
 
 :::{tip}
-If you're using {{ece}} or {{ech}}, then you must [upload this file as a custom bundle](/deploy-manage/deploy/elastic-cloud/upload-custom-plugins-bundles.md) before it can be referenced.
+If you're using {{ech}} or {{ece}}, upload the file before referencing it in the configuration. For {{ech}}, upload it [as a custom bundle](/deploy-manage/plugins-and-custom-configuration-files/elastic-cloud/upload-custom-plugins-bundles.md). For {{ece}}, follow the equivalent [ECE procedure](/deploy-manage/plugins-and-custom-configuration-files/cloud-enterprise/add-custom-bundles-plugins.md).
 
-If you're using {{eck}}, then install the file as a [custom configuration file](/deploy-manage/deploy/cloud-on-k8s/custom-configuration-files-plugins.md#use-a-volume-and-volume-mount-together-with-a-configmap-or-secret).
+If you're using {{eck}}, then install the file as a [custom configuration file](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/custom-configuration-files-plugins.md#use-a-volume-and-volume-mount-together-with-a-configmap-or-secret).
 
 If you're using a self-managed cluster, then the file must be present on each node. Tools like Puppet or Chef can help with this.
 :::

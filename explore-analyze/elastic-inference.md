@@ -17,7 +17,7 @@ products:
 
 ## Overview
 
-{{infer-cap}} is a process of using a {{ml}} trained model to make predictions or operations - such as text embedding, or reranking - on your data.
+{{infer-cap}} is a process of using a {{ml}} trained model to make predictions or operations, such as text embedding, reranking, document extraction, or structured decisions, on your data.
 You can use {{infer}} during ingest time (for example, to create embeddings from textual data you ingest) or search time (to perform [semantic search](/solutions/search/semantic-search.md) based on the embeddings created previously).
 There are several ways to perform {{infer}} in the {{stack}}, depending on the underlying {{infer}} infrastructure and the interface you use:
 
@@ -25,6 +25,7 @@ There are several ways to perform {{infer}} in the {{stack}}, depending on the u
 
   - [Elastic {{infer-cap}} Service](elastic-inference/eis.md): a managed service that runs {{infer}} outside your cluster resources.
   - [Trained models deployed in your cluster](machine-learning/nlp/ml-nlp-overview.md): models run on your own {{ml}} nodes
+  - [External inference](/explore-analyze/elastic-inference/external.md): third-party services that provide models.
 
 - **Access methods:**
 

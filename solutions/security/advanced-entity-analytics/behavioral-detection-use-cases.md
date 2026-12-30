@@ -1,4 +1,5 @@
 ---
+description: Explore behavioral detection use cases that flag suspicious internal and external user and host activity using machine learning in Elastic Security.
 mapped_pages:
   - https://www.elastic.co/guide/en/security/current/behavioral-detection-use-cases.html
   - https://www.elastic.co/guide/en/serverless/current/security-behavioral-detection-use-cases.html
@@ -38,6 +39,7 @@ Here’s a list of integrations for various behavioral detection use cases:
 * [Lateral Movement Detection](https://docs.elastic.co/en/integrations/lmd)
 * [Living off the Land Attack Detection](https://docs.elastic.co/en/integrations/problemchild)
 * [Network Beaconing Identification](https://docs.elastic.co/en/integrations/beaconing)
+* [Privileged Access Detection](integration-docs://reference/pad.md)
 
 To learn more about {{ml}} jobs enabled by these integrations, refer to [](/reference/machine-learning/ootb-ml-jobs-siem.md).
 

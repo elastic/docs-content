@@ -1,0 +1,37 @@
+name: Review classification
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: 'Pull request number to classify'
+        required: true
+        type: string
+      dry-run:
+        description: 'Preview only: write the result to the job summary, post no comment or labels'
+        type: boolean
+        default: true
+  # Automatic mode: classify every pull request, including forks.
+  # The repo variable REVIEW_CLASSIFIER_MODE decides what a pull_request run does:
+  # unset or `dry-run` writes the result to the job summary only; `enforce` posts the comment and labels.
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: review-classification-${{ github.event.pull_request.number || inputs.pr-number }}
+  cancel-in-progress: true
+
+jobs:
+  classify:
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    uses: elastic/docs-actions/.github/workflows/review-classifier.yml@v1
+    with:
+      pr-number: ${{ inputs.pr-number }}
+      # pull_request runs are dry runs unless REVIEW_CLASSIFIER_MODE is exactly `enforce`.
+      # workflow_dispatch runs keep their own dry-run input.
+      dry-run: ${{ github.event_name == 'pull_request' && vars.REVIEW_CLASSIFIER_MODE != 'enforce' || github.event_name == 'workflow_dispatch' && inputs.dry-run }}

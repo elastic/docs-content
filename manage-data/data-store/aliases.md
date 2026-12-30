@@ -16,7 +16,7 @@ Aliases enable you to:
 
 * Query multiple indices/data streams together with a single name
 * Change which indices/data streams your application uses in real time
-* [Reindex](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex) data without downtime
+* [Reindex]({{es-apis}}operation/operation-reindex) data without downtime
 
 
 ## Alias types [alias-types]
@@ -31,7 +31,7 @@ An alias cannot point to both data streams and indices. You also cannot add a da
 
 ## Add an alias [add-alias]
 
-To add an existing data stream or index to an alias, use the [aliases API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-update-aliases)'s `add` action. If the alias doesn’t exist, the request creates it.
+To add an existing data stream or index to an alias, use the [aliases API]({{es-apis}}operation/operation-indices-update-aliases)'s `add` action. If the alias doesn’t exist, the request creates it.
 
 ```console
 POST _aliases
@@ -114,7 +114,7 @@ POST _aliases
 
 When using multiple actions, if some succeed and some fail, a list of per-action results will be returned.
 
-Consider a similar action list to the previous example, but now with an alias `log-non-existing`, which does not yet exist. In this case, the `remove` action will fail, but the `add` action will succeed. The response will contain the list `action_results`, with a result for every requested action.
+Consider a similar action list to the previous example, but now with an alias `logs-non-existing`, which does not yet exist. In this case, the `remove` action will fail, but the `add` action will succeed. The response will contain the list `action_results`, with a result for every requested action.
 
 ```console
 POST _aliases
@@ -169,12 +169,39 @@ The API returns the following result:
 }
 ```
 
-Allowing the action list to succeed partially may not provide the desired result. It may be more appropriate to set `must_exist` to `true`, which will cause the entire action list to fail if a single action fails.
+### Make the action list fail as a whole [must-exist]
+
+Allowing the action list to succeed partially might not give the result you want, for example when you swap an alias from one index to another. To make the whole request fail when a `remove` action doesn't find its alias, set `must_exist` to `true` on that `remove` action:
+
+```console
+POST _aliases
+{
+  "actions": [
+    {
+      "remove": {
+        "index": "index1",
+        "alias": "logs-non-existing",
+        "must_exist": true <1>
+      }
+    },
+    {
+      "add": {
+        "index": "index2",
+        "alias": "logs-non-existing"
+      }
+    }
+  ]
+}
+```
+
+1. Only `remove` actions support `must_exist`. Set it on each `remove` action in the list that must succeed.
+
+If `logs-non-existing` isn't an alias of `index1`, {{es}} applies none of the actions in the list, and the request fails with an `aliases_not_found_exception` error and a `404` status.
 
 
 ## Add an alias at index creation [add-alias-at-creation]
 
-You can also use a [component](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cluster-put-component-template) or [index template](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-put-index-template) to add index or data stream aliases when they are created.
+You can also use a [component]({{es-apis}}operation/operation-cluster-put-component-template) or [index template]({{es-apis}}operation/operation-indices-put-index-template) to add index or data stream aliases when they are created.
 
 ```console
 # Component template with index aliases
@@ -206,7 +233,7 @@ PUT _index_template/my-index-template
 }
 ```
 
-You can also specify index aliases in [create index API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-create) requests.
+You can also specify index aliases in [create index API]({{es-apis}}operation/operation-indices-create) requests.
 
 ```console
 # PUT <my-index-{now/d}-000001>
@@ -221,7 +248,7 @@ PUT %3Cmy-index-%7Bnow%2Fd%7D-000001%3E
 
 ## View aliases [view-aliases]
 
-To get a list of your cluster’s aliases, use the [get alias API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-get-alias) with no argument.
+To get a list of your cluster’s aliases, use the [get alias API]({{es-apis}}operation/operation-indices-get-alias) with no argument.
 
 ```console
 GET _alias
@@ -311,7 +338,7 @@ POST _aliases
 ```
 
 ::::{note}
-Filters are only applied when using the [Query DSL](../../explore-analyze/query-filter/languages/querydsl.md), and are not applied when [retrieving a document by ID](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-get).
+Filters are only applied when using the [Query DSL](../../explore-analyze/query-filter/languages/querydsl.md), and are not applied when [retrieving a document by ID]({{es-apis}}operation/operation-get).
 ::::
 
 

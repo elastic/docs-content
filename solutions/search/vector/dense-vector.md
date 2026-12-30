@@ -1,5 +1,6 @@
 ---
 navigation_title: Dense vector
+description: Learn how dense vector search works in Elasticsearch, including how to generate embeddings and query them with kNN.
 applies_to:
   stack:
   serverless:
@@ -20,6 +21,8 @@ Dense vectors use neural embeddings to represent semantic meaning. They translat
 - Performing image and multimedia similarity search
 - Delivering content-based recommendations
 
+If you're using {{serverless-full}}, [compare {{es}} and Vector Database projects](/solutions/vector-database.md#when-to-use-this-project-type) before implementing dense vector search.
+
 ## Working with dense vectors in {{es}}
 
 :::{tip}
@@ -33,29 +36,20 @@ To implement dense vector search in {{es}}, you need both an index configuration
      - Refer to the [overview of NLP model options](../semantic-search.md#using-nlp-models)
    - Or [bring your own embeddings](bring-own-vectors.md)
      - Store them using the `dense_vector` field type
+   - {applies_to}`stack: preview 9.3, ga 9.4+` {applies_to}`serverless: unavailable` Optionally [accelerate HNSW indexing with a GPU](gpu-vector-indexing.md)
 
 2. **Query the index with k-NN search**
    - Use the [`knn` query](knn.md) to retrieve results based on vector similarity
-
-### General purpose and vector optimized projects [vector-profiles]
-```{applies_to}
-serverless:
-```
-
-When you use the [API]({{cloud-serverless-apis}}operation/operation-createelasticsearchproject) to create an {{es-serverless}} project, you can choose between two profiles: `general_purpose` and `vector`.
-The general purpose profile is recommended for most search use cases, including full text search, sparse vectors, and dense vectors that use compression such as BBQ.
-The vector profile is recommended only when your use case is based on uncompressed dense vectors with high dimensionality.
-
-For more information about how the profile affects virtual compute unit (VCU) allocation and costs, refer to [](/deploy-manage/cloud-organization/billing/elasticsearch-billing-dimensions.md).
+   - If a kNN search fails or returns unexpected results, [troubleshoot your indexed vectors](knn/troubleshoot-knn-search.md)
 
 ## Better Binary Quantization (BBQ) [bbq]
 
 Better Binary Quantization (BBQ) is an advanced vector quantization technique for `dense_vector` fields. It compresses embeddings into compact binary form, enabling faster similarity search and reducing memory usage. This improves both search relevance and cost efficiency, especially when used with HNSW (Hierarchical Navigable Small World).
 
-New indices with 384 or more dimensions will default to BBQ HNSW automatically for optimal performance and memory efficiency.
+New indices with `float` or `bfloat16` vectors and 384 or more dimensions will default to BBQ HNSW automatically for optimal performance and memory efficiency. Other element types, such as `byte` and `bit`, default to plain `hnsw` with no quantization.
 
 Learn more about how BBQ works, supported algorithms, and configuration examples in the [Better Binary Quantization (BBQ) documentation](https://www.elastic.co/docs/reference/elasticsearch/index-settings/bbq).
 
 ::::{tip}
-When using the [`semantic_text` field type](../semantic-search/semantic-search-semantic-text.md), you can configure BBQ and other quantization options through the `index_options` parameter. Refer to [Optimizing vector storage with `index_options`](../semantic-search/semantic-search-semantic-text.md#semantic-text-index-options) for examples of using `bbq_hnsw`, `int8_hnsw`, and other quantization strategies with semantic text fields.
+When using the [`semantic_text` field type](../semantic-search/semantic-search-semantic-text.md), you can configure BBQ and other quantization options through the `index_options` parameter. Refer to [Optimizing vector storage with `index_options`](vector-storage-for-semantic-search.md) for examples of using `bbq_hnsw`, `int8_hnsw`, and other quantization strategies with semantic text fields.
 ::::
