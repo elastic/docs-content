@@ -103,7 +103,7 @@ FROM kibana_sample_data_logs
 | KEEP geometry, iso2.keyword, count
 ```
 
-[`RENAME`](elasticsearch://reference/query-languages/esql/commands/rename.md) gives the country code the name of the matching field in the lookup index. That field must be a `keyword` field, not a `text` field. When you upload a GeoJSON file in **Maps**, {{kib}} stores each text property of the file as a `text` field with a `keyword` version, such as `iso2.keyword`, and the join matches that version. To shade the countries, set **Fill color** to **By value** and select `count` in the layer style.
+[`RENAME`](elasticsearch://reference/query-languages/esql/commands/rename.md) gives the country code the name of the matching field in the lookup index. That field must be a `keyword` field, not a `text` field. When you upload a GeoJSON file in **Maps**, each text property of the file becomes a `text` field with a `keyword` version, such as `iso2.keyword`. The join matches that version. To shade the countries, set **Fill color** to **By value** and select `count` in the layer style.
 
 **Dynamically filter for data in the visible map area** filters the documents by the field selected in **Filter by**, not by the shapes that the join adds. When you zoom in on Europe, for example, each country counts only the requests whose `geo.coordinates` are in view, so the colors change as you pan. To count all requests, turn off the option.
 

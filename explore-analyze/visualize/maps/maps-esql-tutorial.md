@@ -12,7 +12,7 @@ products:
 
 # Build a map with {{esql}} to compare traffic by country [maps-esql-tutorial]
 
-If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial builds the same web traffic map as [Build a map to compare metrics by country or region](maps-getting-started.md), this time from {{esql}} queries. It then takes the map one step further than that tutorial can: it shades each country by requests per million people, with population data that the web logs don't have.
+If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial builds the same web traffic map as [Build a map to compare metrics by country or region](maps-getting-started.md), this time from {{esql}} queries. It then takes the map one step further than that tutorial can: It shades each country by requests per million people, with population data that the web logs don't have.
 
 You'll learn to:
 
@@ -21,12 +21,11 @@ You'll learn to:
 * Show each layer only at the zoom levels where it's readable
 * Calculate a new value in a query and style the map with it, from a request count to requests per million people
 
-This tutorial assumes that you can write a basic {{esql}} query. If you're new to {{esql}}, start with [Get started with {{esql}} in Discover](/explore-analyze/discover/try-esql.md).
-
 ## Before you begin [maps-esql-tutorial-prerequisites]
 
 To follow this tutorial, you need:
 
+* To know how to write a basic {{esql}} query. If you're new to {{esql}}, start with [Get started with {{esql}} in Discover](/explore-analyze/discover/try-esql.md).
 * The [web logs sample data set](/explore-analyze/index.md#gs-get-data-into-kibana).
 * The privileges to create a map on a dashboard. If you can't create or save maps, a **Read only** badge appears. For more information, refer to [Granting access to {{kib}}](elasticsearch://reference/elasticsearch/roles.md).
 * The privileges to upload files and to create indices. To upload the country shapes in **Maps**, you need the privileges listed in [Import geospatial data](import-geospatial-data.md#import-geospatial-privileges). To create a lookup index from **Discover**, you need the `create_index` and `write` {{es}} privileges. For details, refer to [Create lookup indices from Discover queries](/explore-analyze/discover/create-lookup-indices.md).
@@ -47,7 +46,7 @@ To follow this tutorial, you need:
 
 ## Step 2. Store country shapes in a lookup index [maps-esql-tutorial-shapes]
 
-Each web log holds the two-letter code of the country that the request went to, in the `geo.dest` field, but not the shape of that country. To draw countries, your query adds each shape from another index with the [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command. This command reads only from a lookup index, which is an index that uses the `lookup` index mode. In this step, you upload the country shapes into a lookup index.
+Each web log holds the two-letter code of the country that the request went to, in the `geo.dest` field, but not the shape of that country. To draw countries, your query adds each shape from another index with the [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command. This command reads only from a lookup index, which is an index that uses the `lookup` index mode.
 
 1. From the [Elastic Maps Service](https://maps.elastic.co/#file/world_countries), download the **World Countries** file in GeoJSON format.
 2. In the map editor, select **Add layer**, then select **Upload file**.
@@ -62,9 +61,9 @@ Each web log holds the two-letter code of the country that the request went to, 
 6. Select **Import file**, and wait for the import to finish.
 7. Instead of **Add as document layer**, select **Cancel**.
 
-    **Cancel** closes the upload without adding a layer. The shapes stay in the `world_countries` index, and you draw them with a query in the next step.
+    **Cancel** closes the upload without adding a layer. You draw the shapes with a query in the next step.
 
-The index holds one document for each country, with its shape in `geometry`, its name in `name`, and its two-letter and three-letter codes in `iso2` and `iso3`. {{kib}} stores each code as text, with a `keyword` version, such as `iso2.keyword`, that a join can match.
+**Result:** The `world_countries` lookup index holds one document for each country, with its shape in `geometry`, its name in `name`, and its two-letter and three-letter codes in `iso2` and `iso3`. {{kib}} stores each code as text, with a `keyword` version, such as `iso2.keyword`, that a join can match.
 
 ## Step 3. Shade countries by traffic [maps-esql-tutorial-choropleth]
 
@@ -127,7 +126,7 @@ This layer draws each web log as a point.
     ```
 
     1. `geo.coordinates` places each request on the map. The tooltip of each point lists the other columns.
-    2. Returns up to 10,000 requests, the most that a query returns by default.
+    2. Returns up to 10,000 requests, the maximum by default.
 
 3. Select **Search** or **Run query** (depending on your {{stack}} version).
 
@@ -139,7 +138,7 @@ This layer draws each web log as a point.
     * **Name** to `Actual Requests`
     * **Visibility** to the range [9, 24]
 
-6. In **Layer style**, set **Fill color** to **#2200FF**.
+6. In **Layer style**, set **Fill color** to `#2200FF`.
 7. Select **Keep changes**.
 
 **Result:** When you zoom in to level 9 or more, the map shows individual requests. Select a point to see its columns.
@@ -178,7 +177,7 @@ This layer groups requests into grid cells and draws one circle for each cell, a
 6. In **Layer style**:
 
     * Set **Fill color** to **By value**, then select `requests`.
-    * Set **Symbol size** to **By value**, select `total_bytes`, then set the min size to 7 and the max size to 25 px.
+    * Set **Symbol size** to **By value**, select `total_bytes`, then set the min size to 7 px and the max size to 25 px.
 
 7. Select **Keep changes**.
 
