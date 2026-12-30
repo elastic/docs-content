@@ -13,6 +13,10 @@ products:
 
 # Using Cohere with Elasticsearch [cohere-es]
 
+::::{important}
+This tutorial uses an {{infer}} ingest pipeline. For most new projects, use [`semantic_text`](semantic-search-semantic-text.md) with a Cohere {{infer}} endpoint for managed embeddings and automatic chunking, or [Bring your own dense vectors](../vector/bring-own-vectors.md) if you generate embeddings outside {{es}}.
+::::
+
 The instructions in this tutorial show you how to compute embeddings with Cohere using the {{infer}} API and store them for efficient vector or hybrid search in {{es}}. This tutorial will use the Python {{es}} client to perform the operations.
 
 You’ll learn how to:
