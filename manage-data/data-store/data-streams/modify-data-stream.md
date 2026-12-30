@@ -562,7 +562,7 @@ POST /_data_stream/_modify
     {
       "delete_backing_index": {
         "data_stream": "my-data-stream",
-        "index": ".ds-my-data-stream-2026.06.01-000001"
+        "index": "redundant-index"
       }
     }
   ]
