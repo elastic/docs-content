@@ -19,13 +19,13 @@ If you have time series data and want to catch unusual behavior in it, but you'r
 
 For any {{anomaly-job}}, including ones you set up yourself, you can also ask the agent what caused an anomaly, why a score changed, or why a job stopped. It reads your jobs, their results, and your source data to answer, and it can fix a job for you, for example by raising its memory limit.
 
-Because the agent uses a large language model, its questions, answers, and proposed setups can vary between conversations. When you create jobs, nothing runs in real time, and no job is deleted, until you approve it.
+Because the agent uses a large language model, its questions, answers, and proposed setups can vary between conversations. When you create jobs, nothing runs in real time, and no job is deleted, until you approve it. Fixes to an existing job don't wait for an approval.
 
 ## Before you begin
 
 * Turn on the `agentBuilder:experimentalFeatures` [advanced setting](/explore-analyze/ai-features/agent-builder/get-started.md#enable-experimental-features-optional). The `anomaly-detection` skill doesn't appear without it.
 * Use an agent that has the [`anomaly-detection` skill](/explore-analyze/ai-features/agent-builder/builtin-skills-reference.md#agent-builder-anomaly-detection-skill). The default Elastic AI Agent has it because [Elastic capabilities](/explore-analyze/ai-features/agent-builder/agent-builder-agents.md#elastic-capabilities) are on by default. For a custom agent, turn on Elastic capabilities or assign the skill to the agent.
-* Make sure your user has the {{kib}} and {{es}} privileges to create and run {{anomaly-jobs}}. To only ask about existing jobs and their results, privileges to view {{anomaly-jobs}} are enough. Refer to [Setting up machine learning](../setting-up-machine-learning.md#setup-privileges).
+* Make sure your user has the {{kib}} and {{es}} privileges to create and run {{anomaly-jobs}}. You also need them for the agent to fix or change a job. To only ask about existing jobs and their results, privileges to view {{anomaly-jobs}} are enough. Refer to [Setting up machine learning](../setting-up-machine-learning.md#setup-privileges).
 * Have time series data in {{es}}, such as logs or metrics, with a timestamp field, and read access to it. The agent reads this data to explore it before it proposes a job, and to confirm the cause of an anomaly.
 
 ## Create jobs with the agent
@@ -40,7 +40,7 @@ Because the agent uses a large language model, its questions, answers, and propo
 
 4. If you agree to the test run, wait while the agent analyzes your historical data. It then summarizes what it found, such as the number of anomalies, the highest score, and the time and entity behind the strongest one. It also shows a swim lane, anomaly charts, and a single metric viewer in the conversation, with a link that opens the jobs in the **Anomaly Explorer**.
 
-   The charts are interactive. Use a chart's time range picker to change the period it shows, select **View in Anomaly Explorer** or **View in Single Metric Viewer** to continue in the full app, or select **Save to dashboard** to add the chart to a new or existing dashboard. The app and the saved panel open with the period you set, and saving needs permission to edit dashboards.
+   The charts are interactive. For what you can do with them, refer to [See anomalies as charts](#ml-ai-charts).
 
    :::{image} /explore-analyze/images/machine-learning-ad-agent-builder-single-metric-viewer.png
    :alt: A conversation with a single metric viewer chart that has a time range picker, model bounds and annotations options, and the View in Single Metric Viewer and Save to dashboard buttons, followed by a table that describes the job
@@ -77,10 +77,10 @@ Refer to [Generating alerts for {{anomaly-jobs}}](ml-configuring-alerts.md) to l
 When a job flags something you can't explain or stops producing results, you can ask the agent about it in your own words.
 
 1. [Start a chat](/explore-analyze/ai-features/agent-builder/chat.md) with an agent that has the `anomaly-detection` skill and describe what you see. If you know which job, entity, or time range you mean, include it. For ideas, use the example prompts in the following sections with your own job names, entities, and times.
-2. Wait while the agent looks up your jobs and queries their results. When it's done, it answers in the chat. For a question about the cause of an anomaly, it ends with a summary of the likely cause, the affected jobs, and recommended actions.
+2. Wait while the agent looks up your jobs and queries their results. When it's done, it answers in the chat.
 
    If the agent finds no jobs or results where you expect some, it checks your privileges, because missing privileges are the most common reason for empty results. To get the privileges you need, refer to [Setting up machine learning](../setting-up-machine-learning.md#setup-privileges).
-3. Ask follow-up questions, or ask the agent to fix what it found. When you ask for a fix, the agent can apply it right away, without the approval step that job creation has. To review a fix first, ask the agent what it would change, then ask it to apply the fix.
+3. Ask follow-up questions, or ask the agent to fix what it found. Fixes don't go through an approval step, so the agent can change the job as soon as you ask. To review a fix first, ask the agent what it would change, then ask it to apply the fix.
 
    To check the result of a fix, go to the **Anomaly Detection Jobs** page in the navigation menu, or use the [global search field](../../find-and-organize/find-apps-and-objects.md). The page shows whether each job is open and whether its {{dfeed}} is started.
 
@@ -94,7 +94,7 @@ Whether one job or several flagged a problem, the agent can look for the entity 
 | Which hosts are anomalous in more than one job? | Rank the entities that appear in several jobs. The agent treats those entities as likely causes, and entities that appear in only one job as likely affected by the problem. |
 | What changed in our log messages when the anomalies started? | For a job that [groups log messages into categories](ml-configuring-categories.md), compare the categories and example messages from before and during the anomalies. |
 
-### Understand an anomaly score [ml-ai-explain-score]
+### Understand a score or a missed anomaly [ml-ai-explain-score]
 
 The agent explains a score from the actual and typical values, the score the anomaly had when the job detected it, and the job's settings. For how scores are calculated and why they change, refer to [Anomaly score explanation](ml-ad-explain.md).
 
@@ -105,7 +105,7 @@ The agent explains a score from the actual and typical values, the score the ano
 
 ### See anomalies as charts [ml-ai-charts]
 
-The agent can show a swim lane, anomaly charts, or a single metric viewer in the conversation. You can change each chart's time range, open it in the **Anomaly Explorer** or the **Single Metric Viewer**, or add it to a dashboard with **Save to dashboard**, which needs permission to edit dashboards.
+The agent can show a swim lane, anomaly charts, or a single metric viewer in the conversation. The charts are interactive. Use a chart's time range picker to change the period it shows, select **View in Anomaly Explorer** or **View in Single Metric Viewer** to continue in the full app, or select **Save to dashboard** to add the chart to a new or existing dashboard. The app and the saved panel open with the period you set, and saving needs permission to edit dashboards.
 
 | Example prompt | What the agent can do |
 |---|---|
@@ -121,17 +121,17 @@ To change a memory limit or a query delay, the agent stops the {{dfeed}} and clo
 | Example prompt | What the agent can do |
 |---|---|
 | Our job's {{dfeed}} stopped. Find out why and start it again. | Check the job and {{dfeed}} state and the job messages, explain why the {{dfeed}} stopped, and start it again. |
-| The checkout job reached its memory limit. Raise the limit to what the job needs. | Check the model's memory use and how many distinct entities the job tracks, estimate the memory the job needs, and raise its memory limit. The new limit applies from then on. To get results for the period the job missed, [recreate the job](anomaly-detection-scale.md#set-model-memory-limit) with the higher limit. |
+| The checkout job reached its memory limit. Raise the limit to what the job needs. | Check the model's memory use and how many distinct entities the job tracks, estimate the memory the job needs, and raise its memory limit. The new limit applies from then on. To fill in what the job missed while it was at its limit, [recreate the job](anomaly-detection-scale.md#set-model-memory-limit) with the higher limit. |
 | I'm getting delayed data warnings for the checkout job. Fix the query delay. | Look for buckets with missing documents, estimate how long your data takes to arrive in {{es}}, and set a longer query delay. For background, refer to [Handling delayed data](ml-delayed-data-detection.md). |
 
-### Manage jobs [ml-ai-manage-jobs]
+### Add calendars, revert snapshots, and start jobs [ml-ai-manage-jobs]
 
 The agent can also prepare jobs for planned events, revert a job's model, or start a job for you.
 
 | Example prompt | What the agent can do |
 |---|---|
 | Add a Black Friday calendar to jobs A and B for November 27 | Check the calendars the jobs already use, then create one calendar with the event and attach it to both jobs. The jobs don't flag anomalies during the event. Refer to [Calendars and scheduled events](ml-ad-run-jobs.md#ml-ad-calendars). |
-| Revert the nginx job to a snapshot from before last Tuesday's outage | List the job's model snapshots and revert the job's model to an earlier one, for example to undo the effect of a one-off event. Results after the snapshot stay in place. Refer to [Reverting to a model snapshot](ml-reverting-model-snapshot.md). |
+| Revert the nginx job to a snapshot from before last Tuesday's outage | List the job's model snapshots and revert the job's model to an earlier one, for example to undo the effect of a one-off event. The agent keeps the results after the snapshot. To replay your data from the snapshot time instead, revert from the **Model Snapshots** tab. Refer to [Reverting to a model snapshot](ml-reverting-model-snapshot.md). |
 | Open the checkout job and start its {{dfeed}} in real time | Open the job and start its {{dfeed}}, either for a past time range or on incoming data. |
 
 ## Next steps
