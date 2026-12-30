@@ -24,7 +24,7 @@ For multimodal search across text, images, audio, video, and documents, refer to
 
 ## Choose a vector and chunking pattern [using-nlp-models]
 
-When setting up semantic search in {{es}}, decide two things up front: whether {{es}} manages embedding generation for you, and how long documents are split into chunks.
+The pattern you use depends on whether {{es}} generates the embeddings and how you handle chunking:
 
 | Pattern | Field type | Chunking | Best for |
 | --- | --- | --- | --- |
