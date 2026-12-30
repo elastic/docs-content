@@ -9,7 +9,7 @@ applies_to:
 products:
   - id: elasticsearch
   - id: cloud-serverless
-description: Choose a semantic search pattern for text in Elasticsearch, including managed embeddings with semantic_text, automatic or pre-chunked inputs, and bring-your-own vector fields.
+description: Set up semantic search for text in Elasticsearch using managed embeddings with semantic_text, automatic or custom chunking, or bring-your-own vector fields.
 ---
 
 # Semantic search for text in {{es}} [semantic-search]
@@ -22,11 +22,11 @@ Semantic search is available across {{serverless-full}} (using an [{{es}} {{vect
 For multimodal search across text, images, audio, video, and documents, refer to [Multimodal search](multimodal-search.md). For lower-level vector search concepts and indexing details, refer to [Vector search in {{es}}](vector.md).
 :::
 
-## Choose a vector and chunking pattern [using-nlp-models]
+## Choose an approach [using-nlp-models]
 
-The pattern you use depends on whether {{es}} generates the embeddings and how you handle chunking:
+Two key upfront decisions determine the right approach for your use case: whether {{es}} generates the embeddings for you, and how long documents are split into chunks.
 
-| Pattern | Field type | Chunking | Best for |
+| Approach | Field type | Chunking | Best for |
 | --- | --- | --- | --- |
 | [**Managed vectors + automatic chunking**](#_semantic_text_workflow) (recommended) | [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) | Automatic ([`sentence`, `word`, or `recursive`](/explore-analyze/elastic-inference/inference-api.md#infer-chunking-config)) | Most text search and RAG workloads with zero pipeline setup |
 | [**Managed vectors + pre-chunked or no chunking**](#_semantic_text_workflow) | [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) | [`strategy: "none"`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-ingestions.md#pre-chunking) (string array or single string) | Custom splitting (heading breadcrumbs, code ASTs, PDFs) or whole-field embeddings |
