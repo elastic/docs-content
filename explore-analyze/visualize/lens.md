@@ -46,6 +46,8 @@ With Lens, you can create the following visualization types:
 | [Tag cloud](/explore-analyze/visualize/charts/tag-cloud-charts.md) | Highlight the most frequent or important terms in a dataset. |
 | [Region map](/explore-analyze/visualize/charts/region-map-charts.md) | Show how values vary across geographic regions (choropleth). |
 
+To decide which chart fits your data when you build a dashboard, refer to [Match the chart to your data](../dashboards/dashboard-design-best-practices.md#dashboard-design-chart-choice).
+
 ## Create visualizations with the API [lens-api]
 
 ```{applies_to}

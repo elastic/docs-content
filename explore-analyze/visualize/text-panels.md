@@ -12,6 +12,10 @@ products:
 
 To provide context to your dashboard panels, add **Text** panels that display important information, instructions, images, and more. You can create **Text** panels using GitHub-flavored Markdown text.
 
+Text panels work best as a short introduction that says what a dashboard monitors. For more guidance, refer to [Dashboard design best practices](../dashboards/dashboard-design-best-practices.md#dashboard-design-order).
+
+{applies_to}`stack: ga 9.1+` {applies_to}`serverless: ga` To label groups of panels, use [collapsible sections](../dashboards/arrange-panels.md#collapsible-sections) instead of text panels.
+
 {applies_to}`stack: ga 9.4` {applies_to}`serverless: ga` You can also save a Markdown panel to the **Visualize Library** to reuse it across multiple dashboards. For details, refer to [Save and reuse Markdown panels across dashboards](#markdown-library-reuse).
 
 ## Create a Markdown panel [create-markdown-panel]

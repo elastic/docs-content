@@ -117,7 +117,7 @@ After building the chart with the point-and-click editor or an {{esql}} query, c
 :   Apply colors to highlight important data or patterns. Avoid using too many colors that might distract from the data. You can also assign [consistent colors to key categories](../lens.md#assign-colors-to-terms).
 
 **Label clearly**
-:   Provide a descriptive title and axis labels that clearly communicate what the chart shows. For example, mention the metric being visualized ("Average Response Time") and reference the time period when relevant ("Dec 8-16, 2025").
+:   Provide a descriptive panel title that clearly communicates what the chart shows. With a self-explanatory title, you can hide the axis titles to leave more room for the data. For example, mention the metric being visualized ("Average Response Time") and reference the time period when relevant ("Dec 8-16, 2025").
 
 Refer to [Area chart settings](#area-chart-settings) for all area chart configuration options. For panel sizing and layout guidance, refer to [Organize dashboard panels](../../dashboards/arrange-panels.md#dashboard-grid-layout).
 

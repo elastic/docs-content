@@ -81,7 +81,7 @@ What the agent does to a panel depends on the type of panel and the option you s
 | Panels that duplicate another panel or don't fit the dashboard's purpose | The agent keeps them. | The agent removes them. |
 | New panels and controls | The agent doesn't add any. | The agent adds panels that your data supports, such as a trend over time, and controls for useful fields. |
 
-In both options, the agent also rewrites the dashboard title and description to match what the panels measure, and keeps your time range. It resizes each panel to suit its type, and arranges panels using the best practices described in [Dashboard grid layout and best practices](arrange-panels.md#dashboard-grid-layout). You can apply the same practices when you arrange panels yourself.
+In both options, the agent also rewrites the dashboard title and description to match what the panels measure, and keeps your time range. It resizes each panel to suit its type, and arranges panels following the practices in [Dashboard design best practices](dashboard-design-best-practices.md). You can apply the same practices when you arrange panels yourself, with the panel sizes from [Dashboard grid layout and panel sizes](arrange-panels.md#dashboard-grid-layout).
 
 ## Discard the changes [enhance-dashboard-discard]
 
@@ -92,7 +92,7 @@ If you'd rather not keep the agent's changes, select **Reset changes** from the 
 ## Next steps [enhance-dashboard-next-steps]
 
 - You can enhance the same dashboard as many times as you want. You can also open a new conversation while you edit the dashboard, and enter [`/dashboards`](/explore-analyze/ai-features/agent-builder/skills.md) followed by your request, for example `/dashboards Enhance this dashboard, appearance only`. If your request already says what to change, the agent skips the question and gets to work.
-- To fine-tune the layout yourself, refer to [Organize dashboard panels](arrange-panels.md).
+- To fine-tune the layout yourself, refer to [Organize dashboard panels](arrange-panels.md). For the reasoning behind a clear layout, refer to [Dashboard design best practices](dashboard-design-best-practices.md).
 
 ## Related pages [enhance-dashboard-related-pages]
 

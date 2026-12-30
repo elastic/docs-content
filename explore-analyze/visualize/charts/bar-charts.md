@@ -116,7 +116,7 @@ After building the chart with the point-and-click editor or an {{esql}} query, c
 :   Avoid cluttering with too many bars or categories. If you have more than 10-15 categories, consider filtering to show top values or using a different visualization type.
 
 **Label clearly**
-:   Use descriptive axis labels and titles. Add value labels when exact numbers are important.
+:   Give the panel a self-explanatory title, and hide the axis titles to leave more room for the data. Add value labels when exact numbers are important.
 
 **Sort meaningfully**
 :   Sort bars by value (ascending or descending) to make comparisons easier, or keep them in alphabetical/chronological order when the sequence matters.
