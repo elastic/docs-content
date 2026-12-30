@@ -249,6 +249,12 @@ GET /my-index/_analyze
 
 The response contains tokens for both `laptop` and `notebook`, because `my-synonym-set` defines them as equivalent terms.
 
+::::{tip}
+The response identifies `notebook` as a synonym with `"type": "SYNONYM"`. The original `laptop` token keeps its type.
+
+To test search-time synonyms, specify the search analyzer by name (`"analyzer": "synonyms_analyzer"`). Using `field` runs the index analyzer.
+::::
+
 ## Step 5: Search with synonyms [synonyms-search-example]
 
 After you configure search-time synonyms for a field, full-text queries against that field expand to include synonym terms. Queries that support synonym expansion include [match](elasticsearch://reference/query-languages/query-dsl/query-dsl-match-query.md), [query_string](elasticsearch://reference/query-languages/query-dsl/query-dsl-query-string-query.md), and [simple_query_string](elasticsearch://reference/query-languages/query-dsl/query-dsl-simple-query-string-query.md).
@@ -285,3 +291,4 @@ If the query doesn't return the expected document, refer to [Fix synonyms not ap
 * [Synonym graph token filter](elasticsearch://reference/text-analysis/analysis-synonym-graph-tokenfilter.md): Full reference for the recommended synonym token filter.
 * [Synonym token filter](elasticsearch://reference/text-analysis/analysis-synonym-tokenfilter.md): Reference for the standard synonym token filter, required for index-time synonyms.
 * [Text analysis](../../../manage-data/data-store/text-analysis.md): Learn more about analyzers, tokenizers, and token filters.
+* [Test an analyzer](/manage-data/data-store/text-analysis/test-an-analyzer.md): Inspect the tokens an analyzer produces, including synonym tokens.

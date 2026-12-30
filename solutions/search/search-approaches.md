@@ -30,7 +30,7 @@ The following table provides an overview of the fundamental search techniques av
 | [**Geospatial search**](/explore-analyze/geospatial-analysis.md) | Location-based search and spatial relationships | Results depend on location, distance, or regions on a map. |
 
 :::::{tip}
- Full-text search is a very powerful tool in itself. One of the key strengths of {{es}} is its flexibility, allowing you to start with full-text search and gradually incorporate more complex or resource-intensive approaches over time.
+You can start with full-text search in {{es}} and add other search approaches as your needs change.
 :::::
 
 ## Next step
