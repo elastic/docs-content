@@ -193,21 +193,22 @@ stack: ga 9.7+
 
 If you want a model to reason more or less for a specific feature, you can set its reasoning effort. If you don't set one, the model uses its own default effort, which varies by model. The effort you set applies only to that feature, so the same model can use a different effort in another one.
 
-This setting is available for [EIS](/explore-analyze/elastic-inference/eis.md) models that support reasoning effort.
+This setting is available for [EIS](/explore-analyze/elastic-inference/eis.md) models that support reasoning effort. Other models don't show **Effort** in the **Assigned models** list. Feature sections, and their **Assigned models** lists, appear only when **Feature specific models** is turned on.
 
 To set the effort for a model:
 
 1. In **Feature Settings**, expand the section that contains the feature you want to adjust.
 2. If **Use recommended defaults** is turned on for the feature, turn it off, then select **Turn off recommended defaults** to confirm.
-3. In the **Assigned models** list, hover over the model and select **Effort**. If the model already shows an effort, select that instead.
-4. In the **Reasoning effort** popover, select a level. The popover lists only the levels the model supports, out of **none**, **minimal**, **low**, **medium**, **high**, and **xhigh**.
-5. Select **Save settings**. The model's row shows the level you chose.
+3. In the **Assigned models** list, hover over the model and select **Effort**. If the model already has an effort, its row shows that level instead, such as **medium**. Select the level.
+4. In the **Reasoning effort** popover, select a level. The popover shows only the levels the model supports. The full set is **none**, **minimal**, **low**, **medium**, **high**, and **xhigh**.
 
-:::{image} /explore-analyze/images/feature-settings-reasoning-effort.png
-:alt: The Reasoning effort popover open on a model in the Assigned models list of the AI Prompt step, showing the none, low, medium, high, and xhigh levels
-:screenshot:
-:::
+   :::{image} /explore-analyze/images/feature-settings-reasoning-effort.png
+   :alt: The Reasoning effort popover open on a model in the Assigned models list of the AI Prompt step, showing the none, low, medium, high, and xhigh levels
+   :screenshot:
+   :::
+
+5. Select **Save settings**. The model's row shows the level you chose.
 
 To stop customizing the effort for a model, open the **Reasoning effort** popover again, select **Remove effort customization**, and save your settings.
 
-When you copy a feature's assigned models to other features, the efforts you set come with them. Resetting a feature to its defaults also removes your custom efforts.
+When you copy a feature's assigned models to other features, the efforts you set come with them. To go back to the recommended models and efforts for a feature, turn **Use recommended defaults** back on, select **Reset to default** to confirm, and save your settings.
