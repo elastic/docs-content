@@ -42,10 +42,11 @@ Use the dollar-sign prefix (`${{ }}`) when you need to preserve the original dat
 
 ```yaml
 # String syntax - converts to string
-tags: "{{inputs.tags}}"     # Result: "[\"admin\", \"user\"]" (string)
+tags: "{{inputs.tags}}"          # Result: "adminuser" (items joined into one string)
+tags: "{{inputs.tags | json}}"   # Result: "[\"admin\",\"user\"]" (JSON string)
 
 # Type-preserving syntax - keeps original type
-tags: "${{inputs.tags}}"    # Result: ["admin", "user"] (actual array)
+tags: "${{inputs.tags}}"         # Result: ["admin", "user"] (actual array)
 ```
 
 :::{important}
