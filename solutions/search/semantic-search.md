@@ -28,10 +28,10 @@ When setting up semantic search in {{es}}, decide two things up front: whether {
 
 | Pattern | Field type | Chunking | Best for |
 | --- | --- | --- | --- |
-| **Managed vectors + automatic chunking** (recommended) | `semantic_text` | Automatic (`sentence`, `word`, or `recursive`) | Most text search and RAG workloads with zero pipeline setup |
-| **Managed vectors + pre-chunked or unchunked input** | `semantic_text` | `strategy: "none"` (string array or short text) | Custom splitting (heading breadcrumbs, code ASTs, PDFs) or short fields |
-| **Unmanaged vectors (one vector per document)** | `dense_vector` or `sparse_vector` | External (one vector per document) | Pre-computed embeddings or short text embedded outside {{es}} |
-| **Unmanaged vectors + manual chunking** | `nested` + `dense_vector` | External (one nested vector per chunk) | Per-chunk metadata filters, adjacent-chunk retrieval, or custom embedding pipelines |
+| [**Managed vectors + automatic chunking**](#_semantic_text_workflow) (recommended) | [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) | Automatic ([`sentence`, `word`, or `recursive`](/explore-analyze/elastic-inference/inference-api.md#infer-chunking-config)) | Most text search and RAG workloads with zero pipeline setup |
+| [**Managed vectors + pre-chunked or short text**](#_semantic_text_workflow) | [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) | [`strategy: "none"`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-ingestions.md#pre-chunking) (string array or short text) | Custom splitting (heading breadcrumbs, code ASTs, PDFs) or short fields |
+| [**Unmanaged vectors (one vector per document)**](#semantic-search-unmanaged-vectors) | [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) or [`sparse_vector`](elasticsearch://reference/elasticsearch/mapping-reference/sparse-vector.md) | External ([bring your own vectors](vector/bring-own-vectors.md)) | Pre-computed embeddings or short text embedded outside {{es}} |
+| [**Unmanaged vectors + manual chunking**](#semantic-search-unmanaged-vectors) | [`nested`](elasticsearch://reference/elasticsearch/mapping-reference/nested.md) + [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) | External ([nested kNN search](vector/knn/nested-knn-search.md)) | Per-chunk metadata filters, adjacent-chunk retrieval, or custom embedding pipelines |
 
 ### Managed vectors with `semantic_text` (recommended) [_semantic_text_workflow]
 
@@ -69,7 +69,7 @@ PUT my-semantic-index
 
 :::
 
-:::{tab-item} Pre-chunked or unchunked
+:::{tab-item} Pre-chunked or short text
 :sync: pre-chunked
 
 Set `chunking_settings.strategy` to `none` when your fields are already short enough for a single embedding, or when your ingestion pipeline splits documents ahead of time (for example, to split on custom boundaries or prepend heading context). Pass an array of strings and {{es}} embeds each element as a separate chunk without further splitting:
