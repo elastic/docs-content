@@ -132,7 +132,7 @@ Metadata about the current workflow execution.
 | `execution.parentWorkflowId` | ID of the parent workflow, if this is a composed child execution. |
 
 :::{note}
-In {{kib}} execution details, the **Triggered by** field displays `execution.executedBy`. The `execution.triggeredBy` variable identifies the trigger type.
+In {{kib}} execution details, the **Started by** or **Triggered by** field (depending on your {{stack}} version) displays `execution.executedBy`. The `execution.triggeredBy` variable identifies the trigger type.
 :::
 
 $$$workflows-ctx-execution-triggeredby$$$
