@@ -209,6 +209,42 @@ elastic-agent inspect --variables --variables-wait 1s -c /etc/elastic-agent/agen
 
 
 
+## Example: Skip completed or evicted Pods [example-skip-completed-pods]
+
+```{applies_to}
+stack: ga 9.7+
+```
+
+Pods that have finished running, such as completed `Job` and `CronJob` Pods or evicted Pods, remain in the Kubernetes provider inventory until they are deleted from the cluster. Inputs that collect metrics from these Pods keep trying to reach an endpoint that is no longer available.
+
+To collect metrics only from running Pods, add the `kubernetes.pod.phase` variable to the input condition. For example, the following input collects Prometheus metrics from annotated Pods and stops when a Pod completes or fails:
+
+```yaml
+- name: prometheus-autodiscover
+  id: prometheus-autodiscover-${kubernetes.pod.name}
+  type: prometheus/metrics
+  use_output: default
+  data_stream:
+    namespace: default
+  streams:
+    - data_stream:
+        dataset: prometheus.collector
+        type: metrics
+      metricsets:
+        - collector
+      hosts:
+        - '${kubernetes.pod.ip}:${kubernetes.annotations.prometheus.io/port}'
+      metrics_path: /metrics
+      period: 10s
+      condition: ${kubernetes.annotations.prometheus.io/scrape} == 'true' and ${kubernetes.pod.phase|'Running'} == 'Running'
+```
+
+::::{important}
+Keep the `|'Running'` default value if the policy might also be used by {{agents}} on versions earlier than 9.7. These versions don't provide `kubernetes.pod.phase`, so the condition `${kubernetes.pod.phase} == 'Running'` is false for every Pod and the input collects no data. With the default value, earlier versions continue to collect from all matching Pods, including completed ones.
+::::
+
+Don't add this condition to inputs that collect container logs. Otherwise, {{agent}} might stop reading the logs of a completed Pod before all of them are collected.
+
 ## Example: Dynamic logs path [_example_dynamic_logs_path]
 
 To set the log path of Pods dynamically in the configuration, use a variable in the {{agent}} policy to return path information from the provider:

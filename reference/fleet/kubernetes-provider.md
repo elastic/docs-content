@@ -120,6 +120,7 @@ The available keys are:
 | `kubernetes.pod.name` | `string` | Name of the Pod |
 | `kubernetes.pod.uid` | `string` | UID of the Pod |
 | `kubernetes.pod.ip` | `string` | IP of the Pod |
+| `kubernetes.pod.phase` {applies_to}`stack: ga 9.7+` | `string` | [Lifecycle phase](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-phase) of the Pod: `Running`, `Succeeded`, or `Failed`. Pods that `kubectl get pods` shows as `Completed` have the phase `Succeeded`. The provider ignores updates from Pods in the `Pending` or `Unknown` phase, so this key never has those values. This key is only available within config templating and is not added to emitted events. For an example, refer to [Skip completed or evicted Pods](/reference/fleet/conditions-based-autodiscover.md#example-skip-completed-pods). |
 | `kubernetes.labels.*` | `object` | Object of labels of the Pod |
 | `kubernetes.annotations.*` | `object` | Object of annotations of the Pod |
 | `kubernetes.container.name` | `string` | Name of the container |
@@ -137,7 +138,7 @@ The available keys are:
 | `kubernetes.statefulset.name.*` | `string` | StatefulSet name of the Pod (if exists) |
 | `kubernetes.replicaset.name.*` | `string` | ReplicaSet name of the Pod (if exists) |
 
-These are the fields available within config templating. The `kubernetes.*` fields will be available on each emitted event.
+These are the fields available within config templating. Unless noted otherwise, the `kubernetes.*` fields will be available on each emitted event.
 
 ::::{note}
 `kubernetes.labels.*` and `kubernetes.annotations.*` used in config templating are not dedoted and should not be confused with labels and annotations added in the final Elasticsearch document and which are dedoted by default. For examples refer to [Conditions based autodiscover](/reference/fleet/conditions-based-autodiscover.md).
