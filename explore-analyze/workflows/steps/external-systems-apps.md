@@ -95,6 +95,7 @@ Use the following parameters in the `with` block to configure the request:
 | `headers` | No | An object with key-value pairs for additional HTTP headers. Request headers take precedence over connector headers. |
 | `query` | No | An object with key-value pairs for query string parameters. |
 | `body` | No | The request body (typically a JSON object). |
+| `fetcher` | No | Request options. Set `skip_ssl_verification: true` to skip TLS certificate verification. Refer to [Skip certificate verification](#skip-certificate-verification). |
 
 :::{dropdown} Click to show syntax example
 Use a configured HTTP connector:
@@ -130,3 +131,20 @@ steps:
         message: "Workflow action triggered by '{{ workflow.name }}'"
 ```
 :::
+
+### Skip certificate verification
+
+If the endpoint uses a self-signed certificate or a certificate from a private certificate authority, the request fails TLS verification. To send the request anyway, set `skip_ssl_verification` to `true` in the `fetcher` block. When the step uses a connector, this setting overrides the connector's verification mode for that request.
+
+Skipping verification means the step can't confirm it's talking to the intended server. Use it only for endpoints you trust, such as internal or test systems.
+
+```yaml
+steps:
+  - name: call_internal_api
+    type: http
+    with:
+      url: "https://internal-api.example.local/v1/status"
+      method: "GET"
+      fetcher:
+        skip_ssl_verification: true
+```
