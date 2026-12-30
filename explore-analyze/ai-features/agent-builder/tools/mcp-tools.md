@@ -29,7 +29,7 @@ To use external MCP tools, you first need to set up an [MCP connector](kibana://
 
 ## Adding MCP tools
 
-You can import MCP tools individually or in bulk.
+Import the tools you need individually or in bulk, then [assign them to your agent](custom-tools.md#assign-tools-to-agents). Adding an MCP connector alone doesn't give an agent access to the server's tools.
 
 ### Add a single tool
 
@@ -96,12 +96,24 @@ When an agent calls an MCP tool:
 
 1. Agent Builder retrieves the tool's input schema from the MCP connector.
 2. Agent Builder calls the MCP server tool with the required parameters.
-3. The MCP server returns the result directly to the LLM with no post-processing.
+3. Agent Builder filters the result from the MCP server and passes the supported content to the LLM.
 4. The LLM interprets the result for the user.
+
+### How Agent Builder handles results
+
+* Agent Builder passes text to the LLM. It drops images and audio without a warning. If a tool returns only an image, the result appears empty to the LLM.
+* {applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview` Agent Builder also passes resource links and embedded resources to the LLM.
+* {applies_to}`stack: preview 9.5+` {applies_to}`serverless: preview` If a result exceeds the size limit for a tool call, Agent Builder sends the LLM a preview and the path to the saved result. The agent can use `read_file` to read more.
+
+### Request timeout
+
+The MCP client waits up to 60 seconds for a tool call to return. If the call takes longer, it fails with `MCP error -32001: Request timed out`. Increasing `xpack.actions.responseTimeout` doesn't extend this limit.
 
 ## Monitoring tool health
 
 MCP tools have built-in health monitoring. Tools that are unhealthy display an icon next to their IDs on the [Tools](/explore-analyze/ai-features/agent-builder/tools.md) page.
+
+Each {{kib}} node caches the server's tool list and input schemas for up to 15 minutes. If a tool changes or disappears from the server, it can still appear healthy and use its old schema until the cache expires. If you change the connector's URL, headers, or authentication, {{kib}} looks up the list for the new configuration.
 
 An MCP tool is marked "unhealthy" when:
 
@@ -113,7 +125,9 @@ An MCP tool is marked "unhealthy" when:
     :width: 100px
     :::
 
-* The MCP tool's associated tool on the MCP server no longer exists. The tool shows this icon:
+* The connector exists, but {{kib}} can't retrieve the tool list. For example, the MCP server might be down. The icon is the same as for an unavailable connector. Hover over it to check for **Can't retrieve tools from MCP server**.
+
+* The MCP server no longer lists the tool under its original name. If the name changed, [update the existing tool](#repair-an-mcp-tool).
 
     :::{image} ../images/mcp-tool-not-found.png
     :screenshot:
@@ -128,6 +142,43 @@ An MCP tool is marked "unhealthy" when:
     :alt: Tool execution failed icon.
     :width: 100px
     :::
+
+### Clear an execution failure
+
+Restoring the connection alone doesn't clear a recorded execution failure. After you fix the cause, use the [Run a tool API]({{kib-apis}}operation/operation-post-agent-builder-tools-execute) to run the tool with valid parameters. You can do this even if **Test** is disabled in the tool editor.
+
+For example, in [Console](/explore-analyze/query-filter/tools/console.md), replace `docs.lookup` with your Agent Builder tool ID and supply the parameters your tool expects.
+
+```console
+POST kbn://api/agent_builder/tools/_execute
+{
+  "tool_id": "docs.lookup",
+  "tool_params": {
+    "query": "MCP tools"
+  }
+}
+```
+
+Check the `results` array for errors even if the request returns HTTP 200. After a successful run, allow a few seconds for the status to update, then refresh the **Tools** page.
+
+### Repair an MCP tool [repair-an-mcp-tool]
+
+If a tool's name changes on the MCP server or you replace its connector, use the [Update a tool API]({{kib-apis}}operation/operation-put-agent-builder-tools-toolid) to keep the existing tool ID and agent assignments. The tool editor shows the server and tool name as read-only.
+
+{applies_to}`stack: preview 9.4+` {applies_to}`serverless: preview` If you confirm deletion of a tool that's in use, Agent Builder removes it from every agent that uses it. Importing the tool again doesn't restore those assignments.
+
+For example, if the remote tool is now called `search_docs`, update `configuration.tool_name`. Replace `docs.lookup` in the request path with the existing Agent Builder tool ID.
+
+```console
+PUT kbn://api/agent_builder/tools/docs.lookup
+{
+  "configuration": {
+    "tool_name": "search_docs"
+  }
+}
+```
+
+If you replaced the connector, set `configuration.connector_id` to the new connector's ID. You can update both fields in one request. The connector must list the new tool name before you can save the change.
 
 ## Related pages
 
