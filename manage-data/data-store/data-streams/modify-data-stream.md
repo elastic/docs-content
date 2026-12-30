@@ -539,7 +539,7 @@ POST /_data_stream/_modify
       },
       "delete_backing_index": { <3>
         "data_stream": "my-data-stream",
-        "index": "reduntant-index
+        "index": "redundant-index"
       }
     }
   ]
