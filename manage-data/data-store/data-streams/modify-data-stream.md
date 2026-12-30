@@ -522,7 +522,10 @@ POST _aliases
 
 ## Modify the backing indices of a data stream [data-streams-modify-backing-indices]
 
-Use the [modify API]({{es-apis}}operation/operation-indices-modify-data-stream) to modify the backing indices of a data stream. Multiple actions can be specified in a single modify request, and they will be executed atomically.
+Use the [modify data streams API]({{es-apis}}operation/operation-indices-modify-data-stream) to manage the backing indices of a data stream. Put each action in its own object in the `actions` array. {{es}} applies all actions in the request atomically.
+
+* `add_backing_index` adds an existing index as a backing index of the data stream.
+* `remove_backing_index` detaches a backing index and keeps the index and its data.
 
 ```console
 POST /_data_stream/_modify
@@ -532,10 +535,34 @@ POST /_data_stream/_modify
       "add_backing_index": {
         "data_stream": "my-data-stream",
         "index": "new-index"
-      },
+      }
+    },
+    {
       "remove_backing_index": {
         "data_stream": "my-data-stream",
         "index": "old-index"
+      }
+    }
+  ]
+}
+```
+
+### Delete a backing index [data-streams-delete-backing-index]
+```{applies_to}
+stack: ga 9.5+
+serverless: ga
+```
+
+Use `delete_backing_index` to remove a backing index from the data stream and delete the index and its data. To delete the current write index, first [roll over the data stream](use-data-stream.md#manually-roll-over-a-data-stream).
+
+```console
+POST /_data_stream/_modify
+{
+  "actions": [
+    {
+      "delete_backing_index": {
+        "data_stream": "my-data-stream",
+        "index": ".ds-my-data-stream-2026.06.01-000001"
       }
     }
   ]
