@@ -170,7 +170,7 @@ stack: ga 9.4
 
 When editing a Discover session panel from a dashboard, you can save your changes as a new Discover session, instead of updating the panel in place. This works whether the panel was added from the library or created directly on the dashboard.
 
-1. On the dashboard, hover over the panel and select {icon}`pencil` **Edit Discover session configuration**.
+1. On the dashboard, hover over the panel and select {icon}`pencil` **Edit Discover session** or **Edit Discover session configuration** (depending on your {{stack}} version).
 2. If the panel was added from the library, select **Edit in Discover**. A panel that you created on the dashboard opens in **Discover** right away. **Discover** shows the panel's session, and the application menu shows **Save and return**.
 3. Make your changes in **Discover**.
 4. In the application menu, from the menu next to **Save and return**, select **Save as**.
@@ -193,7 +193,7 @@ stack: ga 9.4
 
 A Discover session panel displays one tab at a time. When the underlying session has multiple tabs, you can change which tab the panel shows. This applies to panels that you added from the library. A panel that you created on the dashboard has a single tab.
 
-1. On the dashboard, hover over the panel and select {icon}`pencil` **Edit Discover session configuration**.
+1. On the dashboard, hover over the panel and select {icon}`pencil` **Edit Discover session** or **Edit Discover session configuration** (depending on your {{stack}} version).
 2. From the tab selector, select the tab you want to display.
 
    :::{image} /explore-analyze/images/discover-session-tab-selector.png

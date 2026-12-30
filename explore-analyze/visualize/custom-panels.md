@@ -120,7 +120,7 @@ For saving, previewing, and syncing agent-created dashboards, refer to [Dashboar
 
 ## Edit a custom panel [custom-panels-edit]
 
-1. In **Edit** mode, hover over the panel and select {icon}`pencil` **Edit Custom panel configuration**.
+1. In **Edit** mode, hover over the panel and select {icon}`pencil` **Edit Custom panel** or **Edit Custom panel configuration** (depending on your {{stack}} version).
 
    The **Edit custom panel** flyout opens with the current template and queries.
 
