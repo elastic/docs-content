@@ -12,7 +12,7 @@ products:
 
 # Build a map with {{esql}} to compare traffic by country [maps-esql-tutorial]
 
-If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial builds the same web traffic map as [Build a map to compare metrics by country or region](maps-getting-started.md), this time from {{esql}} queries. It then goes one step further and shades each country by requests per million people, with population data that the web logs don't have.
+If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial builds the same web traffic map as [Build a map to compare metrics by country or region](maps-getting-started.md). This time, the map comes from {{esql}} queries. It then goes one step further and shades each country by requests per million people, with population data that the web logs don't have.
 
 You'll learn to:
 
@@ -25,7 +25,7 @@ You'll learn to:
 
 To follow this tutorial, you need:
 
-* To be able to read a basic {{esql}} query. You don't need to write queries yourself, because the tutorial gives each one. If you're new to {{esql}}, start with [Get started with {{esql}} in Discover](/explore-analyze/discover/try-esql.md).
+* The ability to read a basic {{esql}} query. You don't need to write queries yourself, because the tutorial gives each one. If you're new to {{esql}}, start with [Get started with {{esql}} in Discover](/explore-analyze/discover/try-esql.md).
 * The [web logs sample data set](/explore-analyze/index.md#gs-get-data-into-kibana).
 * The privileges to create a map on a dashboard. If you can't create or save maps, a **Read only** badge appears. For more information, refer to [Granting access to {{kib}}](elasticsearch://reference/elasticsearch/roles.md).
 * The privileges to upload files and to create indices. To upload the country shapes in **Maps**, you need the privileges listed in [Import geospatial data](import-geospatial-data.md#import-geospatial-privileges). To create a lookup index from **Discover**, you need the `create_index` and `write` {{es}} privileges. For details, refer to [Create lookup indices from Discover queries](/explore-analyze/discover/create-lookup-indices.md).
@@ -83,7 +83,7 @@ A choropleth layer shades areas by a value. In this map, a country gets a darker
     2. Adds the columns of the country whose two-letter code matches, including its shape.
     3. Keeps the shape that the map draws, and the name, code, and count that its tooltip lists.
 
-3. In the query editor, select **Search** or **Run query**, depending on your version.
+3. In the query editor, select **Search** (or **Run query** in earlier {{stack}} versions).
 
     % TODO: Remove the next two sentences once https://github.com/elastic/kibana/issues/308519 is fixed, together with the matching paragraph in maps-esql-layer.md.
 
@@ -110,7 +110,7 @@ A choropleth layer shades areas by a value. In this map, a country gets a darker
 
 ## Step 4. Add layers for individual and grouped requests [maps-esql-tutorial-requests]
 
-On a map of the whole world, a point for every web request would be unreadable. Zoomed in on a city, a group of requests would hide the individual ones. To handle both, you'll add two layers and set the zoom levels where each one is visible. Zoom levels run from 0, the whole world, to 24, individual streets.
+On a map of the whole world, a point for every web request would be unreadable. When you zoom in on a city, grouped requests would hide the individual ones. To handle both, you'll add two layers and set the zoom levels where each one is visible. Zoom levels run from 0, the whole world, to 24, individual streets.
 
 ### Show individual requests when you zoom in [maps-esql-tutorial-points]
 
@@ -157,12 +157,12 @@ This layer groups requests into grid cells and draws one circle for each cell, a
     | KEEP center, requests, total_bytes <2>
     ```
 
-    1. [`ST_GEOTILE`](elasticsearch://reference/query-languages/esql/functions-operators/spatial-functions/st_geotile.md) puts each request in a map tile of zoom level 6. For each tile, the query counts the requests, adds up their bytes, and finds the center of their locations.
+    1. [`ST_GEOTILE`](elasticsearch://reference/query-languages/esql/functions-operators/spatial-functions/st_geotile.md) puts each request in a map tile of zoom level 6, set by its precision argument. For each tile, the query counts the requests, adds up their bytes, and finds the center of their locations.
     2. Keeps the center, where the map draws the circle, and the two values that style it.
 
     :::{tip}
     :applies_to: { serverless: preview, stack: preview 9.7+ }
-    With a fixed tile zoom level such as `6`, the cells keep the same size at every map zoom level. To make them smaller as you zoom in, replace `6` with `?_geotile_precision`. Refer to [](maps-esql-layer.md#maps-esql-layer-zoom-precision).
+    With a fixed precision such as `6`, the cells keep the same size however far you zoom the map. To make them smaller as you zoom in, replace `6` with `?_geotile_precision`. Refer to [](maps-esql-layer.md#maps-esql-layer-zoom-precision).
     :::
 
 3. Run the query.
@@ -191,8 +191,8 @@ Countries with more people tend to receive more requests. The shades from step 3
 
 You create this lookup index from **Discover**, which can turn a CSV file into a lookup index.
 
-1. Save [`populations_2024.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/populations_2024.csv) to your computer, for example with your browser's option to save a linked file. Keep the `.csv` extension. For each country, the file holds the three-letter code in `iso3` and the population in 2024 in `population_2024`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
-2. To keep your map open, open **Discover** in {{esql}} mode in a new browser tab. To switch modes, refer to [Switch to Discover's {{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode).
+1. Save [`populations_2024.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/populations_2024.csv) to your computer, for example, with your browser's option to save a linked file. Keep the `.csv` extension. For each country, the file holds the three-letter code in `iso3` and the population in 2024 in `population_2024`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
+2. In a new browser tab, open **Discover** in {{esql}} mode. Your map stays open in its own tab. To switch modes, refer to [Switch to Discover's {{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode).
 3. Enter this query, followed by a space:
 
     ```esql
@@ -203,12 +203,12 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
     The editor suggests lookup indices and offers to create one.
 
 4. Select the **Create lookup index** suggestion, then enter `populations` as the name.
-5. Upload `populations_2024.csv`. The import saves the index.
+5. Upload `populations_2024.csv`:
 
-    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Drag the file into the editor, or select the **uploading** link to browse for it. Select **Continue**. Keep `iso3` as `keyword` for the join and `population_2024` as `long` for the division, then select **Import** and **Finish**.
+    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Drag the file into the editor, or select the **uploading** link to browse for it. Select **Continue**. Keep `iso3` as `keyword` for the join and `population_2024` as `long` for the division, then select **Import**, then **Finish**.
     * {applies_to}`stack: preview =9.2` Select **Upload file**, select the file, then select **Import**.
 
-    For details, refer to [Load data into a lookup index from a CSV file](/explore-analyze/discover/create-lookup-indices.md#esql-lookup-index-from-file).
+    The import saves the index. For details, refer to [Load data into a lookup index from a CSV file](/explore-analyze/discover/create-lookup-indices.md#esql-lookup-index-from-file).
 
 6. Select **Close**, then go back to the browser tab with your map.
 
@@ -229,15 +229,15 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
     | KEEP geometry, name, geo.dest, requests, requests_per_million
     ```
 
-    1. Keeps the three-letter code that the next join matches. This `KEEP` also drops the `iso3` text column of `world_countries`. Without it, the results and the `populations` index both have an `iso3` column, and the query fails.
+    1. Keeps the three-letter code that the next join matches. This `KEEP` also drops the `iso3` text column of `world_countries`. Without this `KEEP`, the results and the `populations` index both have an `iso3` column, and the query fails.
     2. Adds the population of each country.
-    3. Calculates the requests per million people. [`TO_DOUBLE`](elasticsearch://reference/query-languages/esql/functions-operators/type-conversion-functions/to_double.md) keeps the decimals of the division. Without it, dividing two whole numbers returns a whole number, and most countries get 0.
+    3. Calculates the requests per million people. [`TO_DOUBLE`](elasticsearch://reference/query-languages/esql/functions-operators/type-conversion-functions/to_double.md) keeps the decimals of the division. Without it, dividing two whole numbers returns a whole number, and every country gets 0.
 
 3. Run the query.
 4. In **Layer style**, set **Fill color** to **By value**, then select `requests_per_million`.
 5. Select **Keep changes**.
 
-**Result:** The map now shades each country by its requests per million people instead of its request count, and the tooltip of a country lists both values. China and India, the darkest countries in step 3, now get about the same shade as most countries. A few small countries can get the darkest shade from only one or two requests, because each request counts for more where fewer people live.
+**Result:** The map now shades each country by its requests per million people instead of its request count, and the tooltip of a country lists both values. China and India, the darkest countries in step 3, now get about the same shade as most countries. A few small countries can get the darkest shade from only one or two requests, because each request counts for more where fewer people live. Taiwan and a few territories have no row in `populations_2024.csv`, and their `requests_per_million` value stays empty.
 
 ## Step 6. Save the map [maps-esql-tutorial-save]
 
