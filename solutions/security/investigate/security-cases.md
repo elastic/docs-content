@@ -128,4 +128,6 @@ When you [remove an attack](/explore-analyze/cases/attach-objects-to-cases.md#ca
 
 Use [Elastic Workflows](/explore-analyze/workflows.md) to create, update, and close cases programmatically as part of a larger SOC automation. The [Triage a security alert into a case](/explore-analyze/workflows/use-cases/security/automate-security-operations/alert-triage-with-case.md) workflow shows the end-to-end pattern: open a case when a detection alert fires, attach the alert and observables, isolate the host, and notify the on-call analyst. For the full `cases.*` step reference, refer to [Cases action steps](/explore-analyze/workflows/steps/cases.md).
 
+{applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` To run a workflow on demand from a case, its observables, or its attached alerts and events, refer to [Run a workflow on cases](/explore-analyze/cases/manage-cases.md#run-workflow-from-case).
+
 Detection rules can also create cases directly, without a workflow, using the [Cases connector](kibana://reference/connectors-kibana/cases-action-type.md) rule action.

@@ -16,7 +16,7 @@ products:
   - id: security
   - id: observability
   - id: cloud-serverless
-description: Configure case closure options, external connectors, and custom observable types for cases.
+description: Configure automatic case closure, external connectors, observable extraction and types, and the workflow tags that limit which workflows users see when running a workflow on a case.
 ---
 
 # Configure case settings [configure-case-settings]
@@ -152,3 +152,18 @@ In addition to the preset observable types (such as IP addresses and file hashes
 2. Enter a descriptive label for the observable type, then click **Save**.
 
 You can edit or remove custom observable types from the **Settings** page. Be aware that deleting a custom observable type also deletes all instances of it from your cases.
+
+## Limit which workflows appear in Cases [cases-workflow-tags]
+
+```{applies_to}
+stack: ga 9.6+
+serverless: ga
+```
+
+The **Available workflow tags** section appears only if workflows are turned on and your role has the **Read** [Workflows sub-feature privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-workflows-subfeatures).
+
+To keep the list short when users [run workflows on cases](/explore-analyze/cases/manage-cases.md#run-workflow-from-case), show only workflows with certain tags. Go to **Cases** → **Settings**, then add one or more tags under **Available workflow tags**. You can select tags that existing workflows use or enter new ones.
+
+The list then shows only workflows that have at least one of these tags. Tags must match exactly, including capitalization. With no tags, which is the default, the list shows every enabled workflow.
+
+Tags filter only the list for cases and observables. They don't stop users from running other workflows, for example, with the API, and they don't filter the list for alerts and events.
