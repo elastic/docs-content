@@ -137,7 +137,7 @@ On {{stack}}, these steps require the **Enable ES|QL** [advanced setting](kibana
 
 3. In **View type**, select **Charts** to add change point charts, or **Table** to add the results as a Discover session panel. **Table** is available only if you have at least the **Read** privilege for the **Discover** feature.
 
-   **Charts** shows one chart for each split value with a detected change, such as each destination country, up to 8 charts.
+   **Charts** shows one chart for each split value with a detected change, such as each destination country, up to 8 charts, in the order the query returns them.
 
    With the form, **Table** also shows **Only show detected change points**. It's on by default and leaves out the rows where no change was detected. With **Write a query**, add `| WHERE type IS NOT NULL` to your query for the same result.
 
