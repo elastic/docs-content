@@ -525,7 +525,7 @@ POST _aliases
 Use the [modify data streams API]({{es-apis}}operation/operation-indices-modify-data-stream) to manage the backing indices of a data stream. Put each action in its own object in the `actions` array. {{es}} applies all actions in the request atomically.
 
 * `add_backing_index` adds an existing index as a backing index of the data stream.
-* `remove_backing_index` detaches a backing index and keeps the index and its data.
+* `remove_backing_index` detaches a backing index and keeps the index and its data. To remove the current write index, first [roll over the data stream](use-data-stream.md#manually-roll-over-a-data-stream).
 
 ```console
 POST /_data_stream/_modify
