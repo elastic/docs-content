@@ -199,7 +199,7 @@ To set the effort for a model:
 
 1. In **Feature Settings**, expand the section that contains the feature you want to adjust.
 2. If **Use recommended defaults** is turned on for the feature, turn it off, then select **Turn off recommended defaults** to confirm.
-3. In the **Assigned models** list, hover over the model and select **Effort**. If the model already has an effort, its row shows that level instead, such as **medium**. Select the level.
+3. In the **Assigned models** list, hover over the model and select **Effort**. If the model already has an effort, select the level that its row shows instead, such as **medium**.
 4. In the **Reasoning effort** popover, select a level. The popover shows only the levels the model supports. The full set is **none**, **minimal**, **low**, **medium**, **high**, and **xhigh**.
 
    :::{image} /explore-analyze/images/feature-settings-reasoning-effort.png
