@@ -83,7 +83,7 @@ A choropleth layer shades areas by a value. In this map, a country gets a darker
     2. Adds the columns of the country whose two-letter code matches, including its shape.
     3. Keeps the shape that the map draws, and the name, code, and count that its tooltip lists.
 
-3. Select **Search** or **Run query** (depending on your {{stack}} version) in the query editor.
+3. In the query editor, select **Search** or **Run query**, depending on your version.
 
     % TODO: Remove the next two sentences once https://github.com/elastic/kibana/issues/308519 is fixed, together with the matching paragraph in maps-esql-layer.md.
 
@@ -106,7 +106,7 @@ A choropleth layer shades areas by a value. In this map, a country gets a darker
 
 8. Select **Keep changes**.
 
-**Result:** The map shades each country that received requests. Countries without requests aren't drawn, because the query returns no row for them.
+**Result:** The map shades each country that received requests. China and India get the darkest shades. Countries without requests aren't drawn, because the query returns no row for them.
 
 ## Step 4. Add layers for individual and grouped requests [maps-esql-tutorial-requests]
 
@@ -162,7 +162,7 @@ This layer groups requests into grid cells and draws one circle for each cell, a
 
     :::{tip}
     :applies_to: { serverless: preview, stack: preview 9.7+ }
-    With a fixed precision such as `6`, the cells keep the same size at every zoom level. To make them smaller as you zoom in, replace `6` with `?_geotile_precision`. Refer to [](maps-esql-layer.md#maps-esql-layer-zoom-precision).
+    With a fixed tile zoom level such as `6`, the cells keep the same size at every map zoom level. To make them smaller as you zoom in, replace `6` with `?_geotile_precision`. Refer to [](maps-esql-layer.md#maps-esql-layer-zoom-precision).
     :::
 
 3. Run the query.
