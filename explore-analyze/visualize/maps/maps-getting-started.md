@@ -250,6 +250,7 @@ Put the map next to charts of the same web logs, then filter them together. Filt
 
 ## What’s next? [_whats_next_6]
 
+* {applies_to}`serverless: preview` {applies_to}`stack: preview 9.2+` To build the same map from {{esql}} queries and compare countries by requests per million people, follow [Build a map with {{esql}} to compare traffic by country](maps-esql-tutorial.md).
 * Check out [additional types of layers](vector-layer.md) that you can add to your map.
 * Learn how [terms joins](terms-join.md) match your data to boundaries.
 * Learn more ways to [customize your map](maps-vector-style-properties.md).

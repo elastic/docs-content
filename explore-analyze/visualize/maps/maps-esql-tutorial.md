@@ -1,0 +1,254 @@
+---
+navigation_title: "Map traffic by country with ES|QL"
+description: Build a map of web traffic with ES|QL layers in Kibana Maps. Join country shapes from a lookup index, group requests into a grid, and compare by population.
+type: tutorial
+applies_to:
+  serverless: preview
+  stack: preview 9.2+
+products:
+  - id: kibana
+  - id: cloud-serverless
+---
+
+# Build a map with {{esql}} to compare traffic by country [maps-esql-tutorial]
+
+If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial rebuilds the web logs map of [Build a map to compare metrics by country or region](maps-getting-started.md) from {{esql}} queries. It then takes the map one step further than that tutorial can: it shades each country by requests per million people, with population data that the web logs don't have.
+
+You'll learn to:
+
+* Store reference data in a lookup index that a query can join, such as country shapes and populations
+* Draw shaded countries, points, and grid cells from {{esql}} queries
+* Show each layer only at the zoom levels where it's readable
+* Calculate a new value in a query and style the map with it, from a request count to requests per million people
+
+This tutorial assumes that you can write a basic {{esql}} query. If you're new to {{esql}}, start with [Get started with {{esql}} in Discover](/explore-analyze/discover/try-esql.md).
+
+## Before you begin [maps-esql-tutorial-prerequisites]
+
+To follow this tutorial, you need:
+
+* The [web logs sample data set](/explore-analyze/index.md#gs-get-data-into-kibana).
+* The privileges to create a map on a dashboard. If you can't create or save maps, a **Read only** badge appears. For more information, refer to [Granting access to {{kib}}](elasticsearch://reference/elasticsearch/roles.md).
+* The privileges to upload files and to create indices. In **Maps**, **Upload file** is available only with the **Data View Management** {{kib}} privilege. To create a lookup index from **Discover**, you need the `create_index` and `write` {{es}} privileges. For details, refer to [Create lookup indices from Discover queries](/explore-analyze/discover/create-lookup-indices.md).
+
+## Step 1. Create a map on a dashboard [maps-esql-tutorial-create]
+
+1. Open the **Dashboards** page and select **Create dashboard**.
+2. Set the time range to **Last 7 days**.
+
+    The map and the other panels show only data from this time range. If a layer looks empty later, widen the range.
+
+3. Add a map panel:
+
+    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Select **Add**. In the **Add to dashboard** flyout, select **Maps** in the **Other visualizations** group.
+    * {applies_to}`stack: ga 9.2-9.4` Select **Add** → **New panel**, then select **Maps** in the **Visualizations** group.
+
+    The map editor opens. Its **Layers** panel lists the **Basemap** layer and has an **Add layer** button.
+
+## Step 2. Store country shapes in a lookup index [maps-esql-tutorial-shapes]
+
+Each web log holds the two-letter code of the country that the request went to, in the `geo.dest` field, but not the shape of that country. To draw countries, your query adds each shape from another index with the [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command. This command reads only from a lookup index, which is an index that uses the `lookup` index mode. In this step, you upload the country shapes into a lookup index.
+
+1. From the [Elastic Maps Service](https://maps.elastic.co/#file/world_countries), download the **World Countries** file in GeoJSON format.
+2. In the map editor, select **Add layer**, then select **Upload file**.
+3. Select the GeoJSON file that you downloaded.
+4. Set **Index name** to `world_countries`.
+5. Open **Advanced**, then replace the content of **Index settings** with:
+
+    ```json
+    { "index.mode": "lookup" }
+    ```
+
+6. Select **Import file**, and wait for the import to finish.
+7. Select **Cancel**.
+
+    The `world_countries` index keeps the shapes, and the map doesn't get a layer that draws them as they are. You draw them with a query in the next step.
+
+The index holds one document for each country, with its shape in `geometry`, its name in `name`, and its two-letter and three-letter codes in `iso2` and `iso3`. {{kib}} stores each code as text, with a `keyword` version, such as `iso2.keyword`, that a join can match.
+
+## Step 3. Shade countries by traffic [maps-esql-tutorial-choropleth]
+
+A choropleth layer shades areas by a value. In this map, a country gets a darker shade the more requests it receives.
+
+1. Select **Add layer**, then select **ES|QL**.
+2. Replace the query with this one:
+
+    ```esql
+    FROM kibana_sample_data_logs
+    | STATS requests = COUNT(*) BY geo.dest <1>
+    | LOOKUP JOIN world_countries ON geo.dest == iso2.keyword <2>
+    | KEEP geometry, name, geo.dest, requests <3>
+    ```
+
+    1. Counts the requests for each country code.
+    2. Adds the columns of the country whose two-letter code matches, including its shape.
+    3. Keeps the shape that the map draws, and the name, code, and count that its tooltip lists.
+
+3. Select **Search** or **Run query** (depending on your {{stack}} version) in the query editor.
+
+    % TODO: Remove the next two sentences once https://github.com/elastic/kibana/issues/308519 is fixed, together with the matching paragraph in maps-esql-layer.md.
+
+    The map previews the countries. The layer uses the query that last ran. If you change the query, run it again before you continue.
+
+4. Turn off **Dynamically filter for data in the visible map area**.
+
+    With this option on, each country counts only the requests whose location is in view, and the shades change as you pan.
+
+5. Select **Add and continue**.
+6. In **Layer settings**, set:
+
+    * **Name** to `Total Requests by Destination`
+    * **Opacity** to 50%
+
+7. In **Layer style**:
+
+    * Set **Fill color** to **By value**, select `requests`, then select the gray color ramp. With this ramp, countries with more requests get a darker shade.
+    * Set **Border color** to white. White borders separate neighboring countries.
+
+8. Select **Keep changes**.
+
+**Result:** The map shades each country that received requests. Countries without requests aren't drawn, because the query returns no row for them.
+
+## Step 4. Add layers for individual and grouped requests [maps-esql-tutorial-requests]
+
+On a map of the whole world, a point for every web request would be unreadable. Zoomed in on a city, a group of requests would hide the individual ones. To handle both, you'll add two layers and set the zoom levels where each one is visible. Zoom levels run from 0, the whole world, to 24, individual streets.
+
+### Show individual requests when you zoom in [maps-esql-tutorial-points]
+
+This layer draws each web log as a point.
+
+1. Select **Add layer**, then select **ES|QL**.
+2. Replace the query with this one:
+
+    ```esql
+    FROM kibana_sample_data_logs
+    | KEEP geo.coordinates, timestamp, clientip, host, request, response, bytes, machine.os, agent <1>
+    | LIMIT 10000 <2>
+    ```
+
+    1. `geo.coordinates` places each request on the map. The tooltip of each point lists the other columns.
+    2. Returns up to 10,000 requests, the most that a query returns by default.
+
+3. Select **Search** or **Run query** (depending on your {{stack}} version).
+
+    Keep **Dynamically filter for data in the visible map area** turned on. The 10,000 requests then come from the area that you look at.
+
+4. Select **Add and continue**.
+5. In **Layer settings**, set:
+
+    * **Name** to `Actual Requests`
+    * **Visibility** to the range [9, 24]
+
+6. In **Layer style**, set **Fill color** to **#2200FF**.
+7. Select **Keep changes**.
+
+**Result:** When you zoom in to level 9 or more, the map shows individual requests. Select a point to see its columns.
+
+### Group requests into a grid when you zoom out [maps-esql-tutorial-grid]
+
+This layer groups requests into grid cells and draws one circle for each cell, at the center of its requests. Darker circles mark cells with more requests, and larger circles mark cells with more bytes transferred.
+
+1. Select **Add layer**, then select **ES|QL**.
+2. Replace the query with this one:
+
+    ```esql
+    FROM kibana_sample_data_logs
+    | STATS requests = COUNT(*), total_bytes = SUM(bytes), center = ST_CENTROID_AGG(geo.coordinates)
+        BY tile = ST_GEOTILE(geo.coordinates, 6) <1>
+    | KEEP center, requests, total_bytes <2>
+    ```
+
+    1. [`ST_GEOTILE`](elasticsearch://reference/query-languages/esql/functions-operators/spatial-functions/st_geotile.md) puts each request in a map tile of zoom level 6. For each tile, the query counts the requests, adds up their bytes, and finds the center of their locations.
+    2. Keeps the center, where the map draws the circle, and the two values that style it.
+
+    :::{tip}
+    :applies_to: { serverless: preview, stack: preview 9.7+ }
+    With a fixed precision such as `6`, the cells keep the same size at every zoom level. To make them smaller as you zoom in, replace `6` with `?_geotile_precision`. Refer to [](maps-esql-layer.md#maps-esql-layer-zoom-precision).
+    :::
+
+3. Select **Search** or **Run query** (depending on your {{stack}} version).
+4. Select **Add and continue**.
+5. In **Layer settings**, set:
+
+    * **Name** to `Total Requests and Bytes`
+    * **Visibility** to the range [0, 9]
+
+    With the **Actual Requests** layer, this range means that one of the two layers is visible at every zoom level.
+
+6. In **Layer style**:
+
+    * Set **Fill color** to **By value**, then select `requests`.
+    * Set **Symbol size** to **By value**, select `total_bytes`, then set the min size to 7 and the max size to 25 px.
+
+7. Select **Keep changes**.
+
+**Result:** When you zoom out to level 9 or less, the map shows circles over the shaded countries.
+
+## Step 5. Compare countries by requests per million people [maps-esql-tutorial-normalize]
+
+Countries with more people tend to send more requests. The shades from step 3 mostly show where many people live, not where traffic is high for the size of the country. To compare countries fairly, divide the requests of each country by its population. The web logs don't hold populations. You add them from a CSV file in a second lookup index.
+
+### Store populations in a lookup index [maps-esql-tutorial-populations]
+
+You create this lookup index from **Discover**, which can turn a CSV file into a lookup index. To keep your map open, use a new browser tab.
+
+1. Download [`populations_2024.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/populations_2024.csv). For each country, it holds the three-letter code in `iso3` and the population in 2024 in `population_2024`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
+2. In a new browser tab, open **Discover** in {{esql}} mode. To switch modes, refer to [Switch to Discover's {{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode).
+3. Enter this query, followed by a space:
+
+    ```esql
+    FROM kibana_sample_data_logs
+    | LOOKUP JOIN
+    ```
+
+    The editor suggests lookup indices and offers to create one.
+
+4. Select the **Create lookup index** suggestion, then enter `populations` as the name.
+5. Upload `populations_2024.csv`, then save the index. The steps depend on your version. Refer to [Load data into a lookup index from a CSV file](/explore-analyze/discover/create-lookup-indices.md#esql-lookup-index-from-file).
+6. Select **Close**, then go back to the browser tab with your map.
+
+**Result:** The `populations` lookup index holds the population of each country, ready for a query to join.
+
+### Divide requests by population [maps-esql-tutorial-divide]
+
+1. In the **Layers** panel, select {icon}`pencil` **Edit layer settings** for the **Total Requests by Destination** layer.
+2. Replace the query with this one:
+
+    ```esql
+    FROM kibana_sample_data_logs
+    | STATS requests = COUNT(*) BY geo.dest
+    | LOOKUP JOIN world_countries ON geo.dest == iso2.keyword
+    | KEEP geometry, name, geo.dest, requests, iso3.keyword <1>
+    | LOOKUP JOIN populations ON iso3.keyword == iso3 <2>
+    | EVAL requests_per_million = TO_DOUBLE(requests) / population_2024 * 1000000 <3>
+    | KEEP geometry, name, geo.dest, requests, requests_per_million
+    ```
+
+    1. Keeps the three-letter code that the next join matches. This `KEEP` also drops the `iso3` text column of `world_countries`. Without it, `iso3` names a column in both indices, and the query fails.
+    2. Adds the population of each country.
+    3. Calculates the requests per million people. [`TO_DOUBLE`](elasticsearch://reference/query-languages/esql/functions-operators/type-conversion-functions/to_double.md) keeps the decimals of the division. Without it, dividing two whole numbers returns a whole number, and most countries get 0.
+
+3. Select **Search** or **Run query** (depending on your {{stack}} version).
+4. In **Layer style**, set **Fill color** to **By value**, then select `requests_per_million`.
+5. Select **Keep changes**.
+
+**Result:** The map now shades each country by its requests per million people instead of its request count. The tooltip of a country lists both values.
+
+## Step 6. Save the map [maps-esql-tutorial-save]
+
+1. Select **Save and return**.
+
+    The map editor closes, and the map appears as a panel on your dashboard.
+
+2. To keep the dashboard, save it.
+
+## Next steps [maps-esql-tutorial-next-steps]
+
+* To filter your map together with charts of the same web logs, follow [Explore your data from the dashboard](maps-getting-started.md#maps-embedding). The steps work the same with {{esql}} layers.
+* To write your own queries for a map, refer to [Create a map layer from an {{esql}} query](maps-esql-layer.md). It explains what a query must return and how the map narrows it by area, time, and search.
+
+## Related pages [maps-esql-tutorial-related]
+
+* [Build a map to compare metrics by country or region](maps-getting-started.md): Build the same map without writing queries.
+* [Create lookup indices from Discover queries](/explore-analyze/discover/create-lookup-indices.md): Create and edit lookup indices by hand or from CSV files.
+* [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md): Look up the join conditions that a query can use.
