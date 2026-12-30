@@ -824,19 +824,16 @@ The event contains these fields:
 | `event.createdBy` | The display name of the user who wrote the note: their full name, or their username if they have no full name. Use it in messages. Don't use it to look up the user, because it isn't a user profile ID. |
 | `event.documentId` | The `_id` of the alert or event that has the note. Use it to look up the alert or event. |
 
-The event doesn't include the note's text. To read it, call the [Get notes API]({{kib-apis}}operation/operation-getnotes) with a [`kibana.request`](/explore-analyze/workflows/steps/kibana.md#kibana-request) step and set `documentIds` to `event.documentId`. The response lists every note on that document, so match on `event.noteId`. The `kibana.request` step doesn't add the space to the path, and the event has no space ID, so build the path from [`workflow.spaceId`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-workflow):
+The event doesn't include the note's text. To read it, add a [`security.getNotes`](/explore-analyze/workflows/steps/notes.md#security-getnotes) step and set `document_id` to `event.documentId`. The step returns every note on that document, so find the note whose `note_id` matches `event.noteId`:
 
 ```yaml
 triggers:
   - type: security.noteCreated
 steps:
   - name: get_notes
-    type: kibana.request
+    type: security.getNotes
     with:
-      method: GET
-      path: "/s/{{ workflow.spaceId }}/api/note"
-      query:
-        documentIds: "{{ event.documentId }}"
+      document_id: "{{ event.documentId }}"
 ```
 
 ### `security.noteUpdated` [security-noteupdated-trigger]
@@ -858,7 +855,7 @@ The event contains these fields:
 | `event.updatedBy` | The display name of the user who edited the note: their full name, or their username if they have no full name. Use it in messages. Don't use it to look up the user, because it isn't a user profile ID. |
 | `event.documentId` | The `_id` of the alert or event that has the note. Use it to look up the alert or event. |
 
-The event doesn't include the note's text. To read the updated text, use the same `kibana.request` step as in the [`security.noteCreated` example](#security-notecreated-trigger). Only the trigger differs:
+The event doesn't include the note's text. To read the updated text, use the same `security.getNotes` step as in the [`security.noteCreated` example](#security-notecreated-trigger). Only the trigger differs:
 
 ```yaml
 triggers:
