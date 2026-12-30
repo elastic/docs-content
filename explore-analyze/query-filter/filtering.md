@@ -68,9 +68,9 @@ Optionally, you can:
 
 - Open {icon}`gear` **Settings** to configure time display:
 
-    - Review **Time format and zone**, and select **Advanced settings** to change the time zone if you have access.
+    - Review **Time zone**, and select **Advanced settings** to change the time zone if you have access.
     - Turn **Round relative time ranges** on or off to [round relative ranges automatically](#round-relative-time-ranges).
-    - Under **Absolute time range**, select whether timestamps show **Minutes**, **Seconds**, or **Milliseconds**.
+    - Under **Absolute time range**, select whether timestamps show **Minutes**, **Seconds**, or **Milliseconds**. If the [**Date format**](kibana://reference/advanced-settings.md#dateformat) advanced setting uses a custom format, the time filter shows dates in that format, and you can't select these options. If that format leaves out a part the time filter needs, such as the year, dates keep the default format.
 
 - Save the current range as a preset for later reuse with {icon}`save`, or select **Save as preset** when applying a range from the **Calendar** or **Custom range** panels. Saving a preset also applies the range, and saved ranges appear under **Presets**. User-created presets are personal to your user profile, and you can save up to 40. To delete a user-created preset, point to it under **Presets** and select {icon}`trash` **Delete preset**. Ranges from the [**Time filter quick ranges**](kibana://reference/advanced-settings.md#timepicker-quickranges) advanced setting stay in the list under the label configured for each range and cannot be deleted.
 
