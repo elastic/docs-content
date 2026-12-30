@@ -197,7 +197,7 @@ This setting is available for [EIS](/explore-analyze/elastic-inference/eis.md) m
 
 To set the effort for a model:
 
-1. In **Feature Settings**, find the feature you want to adjust.
+1. In **Feature Settings**, expand the section that contains the feature you want to adjust.
 2. If **Use recommended defaults** is turned on for the feature, turn it off, then select **Turn off recommended defaults** to confirm.
 3. In the **Assigned models** list, hover over the model and select **Effort**. If the model already shows an effort, select that instead.
 4. In the **Reasoning effort** popover, select a level. The popover lists only the levels the model supports, out of **none**, **minimal**, **low**, **medium**, **high**, and **xhigh**.
