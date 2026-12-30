@@ -532,11 +532,15 @@ POST /_data_stream/_modify
       "add_backing_index": { <1>
         "data_stream": "my-data-stream",
         "index": "new-index"
-      },
+      }
+    },
+    {
       "remove_backing_index": { <2>
         "data_stream": "my-data-stream",
         "index": "old-index"
-      },
+      }
+    },
+    {
       "delete_backing_index": { <3>
         "data_stream": "my-data-stream",
         "index": "redundant-index"
