@@ -324,6 +324,8 @@ When a custom panel has a query, it responds to filters and options active on th
 
 - The time filter. Refer to [Connect the panel to the time filter](#custom-panels-time-filter).
 - The query bar and filter pills. The query fields are also available for suggestions in the query bar and filter editor.
+
+  {applies_to}`serverless: preview` {applies_to}`stack: preview 9.7+` When a viewer selects a value in a column that an {{esql}} chart's query creates, for example with `EVAL`, {{kib}} adds an {{esql}} filter pill. If the custom panel's query creates a column with the same name, the pill narrows the panel too. For details, refer to [Add pills by interacting with visualizations](/explore-analyze/dashboards/using.md#_add_pills_by_interacting_with_visualizations).
 - [Controls](dashboard-controls.md), including [{{esql}} variable controls](add-variable-controls.md).
 - The [time slider control](add-time-slider-controls.md), if the dashboard has one:
 
