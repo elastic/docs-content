@@ -555,10 +555,18 @@ serverless: ga
 
 Use `delete_backing_index` to remove a backing index from the data stream and delete the index and its data. To delete the current write index, first [roll over the data stream](use-data-stream.md#manually-roll-over-a-data-stream).
 
+The following example replaces `redundant-index` in `my-data-stream` with the existing `new-index` and deletes the original index in the same request.
+
 ```console
 POST /_data_stream/_modify
 {
   "actions": [
+    {
+      "add_backing_index": {
+        "data_stream": "my-data-stream",
+        "index": "new-index"
+      }
+    },
     {
       "delete_backing_index": {
         "data_stream": "my-data-stream",
