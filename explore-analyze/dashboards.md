@@ -32,6 +32,7 @@ Once you understand the basics, explore these common tasks:
 
 **Explore and interact**
 - [](dashboards/using.md): Filter data, adjust time ranges, and interact with panels to uncover insights.
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+, preview =9.4` [Ask an AI agent about a panel](ai-features/agent-builder/agent-builder-dashboards-and-visualizations.md#add-panel-to-chat): Get answers about the data in a panel, or have the agent change the panel for you.
 
 **Build and customize dashboards**
 - [](dashboards/building.md): Compare the UI, REST APIs, and AI approaches to find the one that fits how you work.

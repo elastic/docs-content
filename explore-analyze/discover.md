@@ -46,6 +46,7 @@ If you need to find out why something happened, spot a trend, or check that your
 * [Chart a field](discover/visualize-field.md) from the fields list (classic mode only).
 * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` [Detect change points](discover/detect-change-points.md) in a time series ({{esql}} mode only).
 * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5+` [Analyze your data with AI](discover/analyze-discover-data-with-ai.md) ({{esql}} mode only).
+* {applies_to}`serverless: ga` {applies_to}`stack: ga 9.7+` [Ask an AI agent about a chart](discover/analyze-discover-data-with-ai.md#ask-about-chart), in {{esql}} mode or classic mode.
 
 **Shape what your queries return and show**
 
