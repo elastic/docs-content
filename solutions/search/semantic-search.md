@@ -14,9 +14,9 @@ description: Choose a semantic search pattern for text in Elasticsearch, includi
 
 # Semantic search for text in {{es}} [semantic-search]
 
-Semantic search uses [{{nlp}} (NLP)](/explore-analyze/machine-learning/nlp.md) models and [vector search](vector.md) to match results by meaning rather than exact keywords.
+Semantic search represents text as vector embeddings so {{es}} can retrieve documents by meaning and intent, even when a query doesn't share exact words with the indexed text. Use this guide to choose between managed embeddings with `semantic_text` and bring-your-own vector fields, decide how to chunk long documents, and start with the right index mapping.
 
-On {{serverless-full}}, use an [{{es}} {{vectordb}} project](/solutions/vector-database.md) ([start a free 14-day trial](https://cloud.elastic.co/serverless-registration?onboarding_token=vector)). For other deployment options, refer to [Quick start options](/get-started/deployment-options.md#quick-start-options) and [Compare {{ech}} and Serverless](/deploy-manage/deploy/elastic-cloud/differences-from-other-elasticsearch-offerings.md#indexing-search-and-analysis). To explore the {{infer}} infrastructure behind semantic search, refer to the [Elastic {{infer-cap}} overview](/explore-analyze/elastic-inference.md) and [AI-powered features](/explore-analyze/ai-features.md).
+Semantic search is available across {{serverless-full}} (using an [{{es}} {{vectordb}} project](/solutions/vector-database.md) with a [free 14-day trial](https://cloud.elastic.co/serverless-registration?onboarding_token=vector)), {{ech}}, and self-managed deployments ([compare deployment options](/get-started/deployment-options.md#quick-start-options)). To explore the {{infer}} infrastructure and broader AI capabilities behind semantic search, refer to [Elastic {{infer-cap}}](/explore-analyze/elastic-inference.md) and [AI-powered features](/explore-analyze/ai-features.md).
 
 :::{note}
 For multimodal search across text, images, audio, video, and documents, refer to [Multimodal search](multimodal-search.md). For lower-level vector search concepts and indexing details, refer to [Vector search in {{es}}](vector.md).
