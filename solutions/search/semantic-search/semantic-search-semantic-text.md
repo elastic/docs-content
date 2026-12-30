@@ -156,6 +156,10 @@ With your index mapping in place, you can add some data. When you index a docume
 Automatic chunking works out of the box using your endpoint's default settings, so no extra configuration is required for this tutorial. If your content needs custom chunk boundaries, you can override [`chunking_settings`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-reference.md#chunking-behavior) per field in the mapping, or turn off automatic chunking with `"strategy": "none"` and [index pre-chunked arrays of strings](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-ingestions.md#pre-chunking).
 % TODO: Link to the chunking decision guide once https://github.com/elastic/docs-content-internal/issues/1769 lands.
 
+:::{note}
+If you chose the **ML nodes** option (such as `.elser-2-elasticsearch` or `.multilingual-e5-small-elasticsearch`), the first documents you index automatically download and deploy the model, which can take a few minutes. Requests can time out and fail while the model deploys (either on a client with a short timeout or at {{es}}'s default 30-second inference timeout). If that happens, the deployment continues in the background—wait and retry, or check progress with the [get trained models statistics API]({{es-apis}}operation/operation-ml-get-trained-models-stats). A shorter wait can also occur when the model scales back up after scaling down to zero allocations.
+:::
+
 Use the [`_bulk` API]({{es-apis}}operation/operation-bulk) to ingest a few sample documents:
 
 ::::{tab-set}

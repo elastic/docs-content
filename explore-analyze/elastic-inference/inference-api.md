@@ -45,10 +45,18 @@ For the full list of models available on EIS, refer to [Supported models](/explo
 
 The following preconfigured endpoints run built-in models on your cluster's {{ml}} nodes through the `elasticsearch` service:
 
-- `.elser-2-elasticsearch`: uses the [ELSER](/explore-analyze/machine-learning/nlp/ml-nlp-elser.md) built-in trained model for `sparse_embedding` tasks (recommended for English language text). The `model_id` is `.elser_model_2_linux-x86_64`.
-- `.multilingual-e5-small-elasticsearch`: uses the [E5](../../explore-analyze/machine-learning/nlp/ml-nlp-e5.md) built-in trained model for `text_embedding` tasks (recommended for non-English language texts). The `model_id` is `.e5_model_2_linux-x86_64`.
+- `.elser-2-elasticsearch`: uses the [ELSER](/explore-analyze/machine-learning/nlp/ml-nlp-elser.md) built-in trained model for `sparse_embedding` tasks (recommended for English language text). The `model_id` is `.elser_model_2_linux-x86_64` on Linux x86_64 nodes, or `.elser_model_2` on other architectures.
+- `.multilingual-e5-small-elasticsearch`: uses the [E5](/explore-analyze/machine-learning/nlp/ml-nlp-e5.md) built-in trained model for `text_embedding` tasks (recommended for non-English language texts). The `model_id` is `.multilingual-e5-small_linux-x86_64` on Linux x86_64 nodes, or `.multilingual-e5-small` on other architectures.
+- `.rerank-v1-elasticsearch`: uses the [Elastic Rerank](/explore-analyze/machine-learning/nlp/ml-nlp-rerank.md) built-in trained model for `rerank` tasks. The `model_id` is `.rerank-v1`.
 
-Use the `inference_id` of the endpoint in a [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field definition or when creating an [{{infer}} processor](elasticsearch://reference/enrich-processor/inference-processor.md). The API call will automatically download and deploy the model which might take a couple of minutes. Default {{infer}} endpoints have adaptive allocations enabled. For these models, the minimum number of allocations is `0`. If there is no {{infer}} activity that uses the endpoint, the number of allocations will scale down to `0` automatically after 15 minutes.
+Use the `inference_id` of the endpoint in a [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) field definition, when creating an [{{infer}} processor](elasticsearch://reference/enrich-processor/inference-processor.md), or in a [`text_similarity_reranker` retriever](elasticsearch://reference/elasticsearch/rest-apis/retrievers/text-similarity-reranker-retriever.md) (which uses `.rerank-v1-elasticsearch` when you omit `inference_id`).
+
+The first {{infer}} request that uses the endpoint—such as the first document indexed into a `semantic_text` field or the first search using the rerank endpoint—automatically downloads and deploys the model, which can take a few minutes. While the model deploys, a request can time out and fail (either on a client with a short timeout or at {{es}}'s default 30-second inference timeout). The deployment continues in the background, so wait and retry, or check progress with the [get trained models statistics API]({{es-apis}}operation/operation-ml-get-trained-models-stats).
+
+Default ML-node {{infer}} endpoints have adaptive allocations enabled with a minimum of `0` allocations. When there is no {{infer}} activity that uses the endpoint, the number of allocations scales down to `0` automatically:
+
+- {applies_to}`serverless: ga` {applies_to}`stack: ga 9.1+` After 24 hours by default. Refer to [Cooldown periods](/deploy-manage/autoscaling/trained-model-autoscaling.md#cooldown-periods) for configuration details.
+- {applies_to}`stack: ga =9.0` After 15 minutes.
 
 For an end-to-end tutorial on using {{infer}} endpoints with `semantic_text` fields, refer to [Semantic search with `semantic_text`](/solutions/search/semantic-search/semantic-search-semantic-text.md).
 
