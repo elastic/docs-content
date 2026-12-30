@@ -34,6 +34,8 @@ The **`signal`** and **`alert`** columns show which `type` values include the fi
 | `status` | keyword | ✅ | ✅ | Outcome of a single evaluation row, independent of alert lifecycle. Events with `type: signal` are always `breached`. Events with `type: alert` can be `breached`, `recovered`, or `no_data`. |
 | `type` | keyword | ✅ | ✅ | Event kind: `signal` (not part of an alert) or `alert` (part of an alert). |
 | `severity` | keyword | ✅ | ✅ | Optional. Set on `breached` events when the query emits a recognized value. Can be one of the following: `info`, `low`, `medium`, `high`, `critical`. Not set on `recovered` or `no_data` events. |
+| `reason` | keyword | ❌ | ✅ | {applies_to}`stack: ga 9.7+` Optional. The text that the rule's [`reason.template`](../rules/yaml-rule-schema-reference.md#reason-fields) renders for the matching row. Set only on `breached` events, and only when the rule defines a reason template. Up to 1,024 characters. Because the field is a `keyword`, it matches only the whole value. To search by the words in a reason, use `reason.text`. |
+| `reason.text` | text | ❌ | ✅ | {applies_to}`stack: ga 9.7+` Sub-field of `reason` that you can search by word. For example, `WHERE MATCH(reason.text, "delay")` in {{esql}}. |
 | `data` | flattened | ✅ | ✅ | Rule-defined payload from the source query. |
 | `source` | keyword | ✅ | ✅ | Source that produced the event. |
 | `space_id` | keyword | ✅ | ✅ | {{kib}} space where the rule lives. |
