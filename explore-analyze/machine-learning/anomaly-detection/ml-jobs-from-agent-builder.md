@@ -79,7 +79,7 @@ When a job flags something you can't explain or stops producing results, you can
 1. [Start a chat](/explore-analyze/ai-features/agent-builder/chat.md) with an agent that has the `anomaly-detection` skill and describe what you see. If you know which job, entity, or time range you mean, include it. For ideas, use the example prompts in the following sections with your own job names, entities, and times.
 2. Wait while the agent looks up your jobs and queries their results. When it's done, it answers in the chat.
 
-   If the agent finds no jobs or results where you expect some, it checks your privileges, because missing privileges are the most common reason for empty results. To get the privileges you need, refer to [Setting up machine learning](../setting-up-machine-learning.md#setup-privileges).
+   If the agent finds no jobs or results where you expect some, it checks your privileges, because missing privileges are a common reason for empty results. To get the privileges you need, refer to [Setting up machine learning](../setting-up-machine-learning.md#setup-privileges).
 3. Ask follow-up questions, or ask the agent to fix what it found. Requests that change a job don't go through an approval step, so the agent can change the job as soon as you ask. To review a fix first, ask the agent what it would change, then ask it to apply the fix.
 
    To check the result of a fix, go to the **Anomaly Detection Jobs** page in the navigation menu, or use the [global search field](../../find-and-organize/find-apps-and-objects.md). The page shows whether each job is open and whether its {{dfeed}} is started.
@@ -90,7 +90,7 @@ Whether one job or several flagged a problem, the agent can look for the entity 
 
 | Example prompt | What the agent can do |
 |---|---|
-| Something caused a spike in our error rate at 2 PM. What broke? | Find the jobs and entities with anomalies around that time, work out which entity showed anomalies first, check the cause in your source documents, and summarize the likely cause, the affected jobs, the timeline, and recommended actions. |
+| Something caused a spike in our error rate at 2 PM. What broke? | Find the jobs and entities with anomalies around that time, find which entity showed anomalies first, check the cause in your source documents, and summarize the likely cause, the affected jobs, the timeline, and recommended actions. |
 | Which hosts are anomalous in more than one job? | Rank the entities that appear in several jobs. The agent treats those entities as likely causes, and entities that appear in only one job as likely affected by the problem. |
 | What changed in our log messages when the anomalies started? | For a job that [groups log messages into categories](ml-configuring-categories.md), compare the categories and example messages from before and during the anomalies. |
 
@@ -105,7 +105,7 @@ The agent explains a score from the actual and typical values, the score the ano
 
 ### See anomalies as charts [ml-ai-charts]
 
-The agent can show a swim lane, anomaly charts, or a single metric viewer in the conversation. The charts are interactive. You can change the time range a chart shows, select **View in Anomaly Explorer** or **View in Single Metric Viewer** to continue in the full app, or select **Save to dashboard** to add the chart to a new or existing dashboard. The app and the saved panel open with the period you set, and saving needs permission to edit dashboards.
+The agent can show a swim lane, anomaly charts, or a single metric viewer in the conversation. The charts are interactive. You can change the time range a chart shows, select **View in Anomaly Explorer** or **View in Single Metric Viewer** to continue in the full app, or select **Save to dashboard** to add the chart to a new or existing dashboard. The app and the saved panel open with the time range you set, and saving needs privileges to edit dashboards.
 
 | Example prompt | What the agent can do |
 |---|---|
@@ -136,7 +136,7 @@ The agent can also prepare jobs for planned events, revert a job's model, or sta
 
 ## Next steps
 
-* To adjust a job the agent created, or to explore its results, open it in the **Anomaly Explorer**. Refer to [View the results](ml-ad-view-results.md).
+To adjust a job the agent created, or to explore its results, open it in the **Anomaly Explorer**. Refer to [View the results](ml-ad-view-results.md).
 
 ## Related pages
 
