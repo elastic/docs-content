@@ -4,7 +4,7 @@ applies_to:
     self:
     ece:
     eck:
-navigation_title: Configure Elastic agent with custom certificate
+navigation_title: Configure the agent with custom certificate
 products:
   - id: cloud-kubernetes
   - id: cloud-enterprise
