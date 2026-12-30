@@ -95,6 +95,10 @@ This section describes how to use the `certutil` tool provided by {{es}}, but yo
 
 Use the CLI to configure SSL or TLS when installing or enrolling {{fleet-server}}. This method gives you granular control over certificate paths, verification modes, and authentication behavior.
 
+::::{note}
+The `install` command covers certificates, certificate authorities, keys, and client authentication, but not the allowed TLS versions (`supported_protocols`) or cipher suites (`cipher_suites`). To configure those, refer to [Configure advanced SSL/TLS settings for {{fleet-server}}](#fleet-server-advanced-ssl-settings).
+::::
+
 ### Encrypt traffic between {{agent}}s, {{fleet-server}}, and {{es}} [_encrypt_traffic_between_agents_fleet_server_and_es]
 
 {{fleet-server}} needs a CA certificate or the CA fingerprint to connect securely to {{es}}. It also needs to expose a {{fleet-server}} certificate so other {{agent}}s can connect to it securely.
@@ -111,7 +115,7 @@ For the steps in this section, imagine you have the following files:
 To encrypt traffic between {{agent}}s, {{fleet-server}}, and {{es}}:
 
 1. Configure {{fleet}} settings. These settings are applied to all {{fleet}}-managed {{agent}}s.
-2. In {{kib}}, open the main menu, then select **Management > {{fleet}} > Settings**.
+2. In {{kib}}, open the main menu, then select **Management** → **{{fleet}}** → **Settings**.
 
     1. Under **{{fleet-server}} hosts**, specify the URLs {{agent}}s will use to connect to {{fleet-server}}. For example, [https://192.0.2.1:8220](https://192.0.2.1:8220), where 192.0.2.1 is the host IP where you will install {{fleet-server}}.
 
@@ -292,7 +296,7 @@ You can configure SSL/TLS settings for {{fleet-server}} hosts directly in the {{
 
 To access these settings:
 
-1. In **Kibana**, go to **Management > {{fleet}} > Settings**.
+1. In **Kibana**, go to **Management** → **{{fleet}}** → **Settings**.
 2. Under **{{fleet-server}} hosts**, select **Add host** or edit an existing host.
 3. Expand the **SSL options** section.
 
@@ -317,3 +321,39 @@ Editing SSL or proxy settings for an existing {{fleet-server}} might cause agent
 :::
 
 To configure a mutual TLS connection from {{fleet-server}} to {{es}}, use the {{es}} output settings. For more information, refer to [Output SSL options](/reference/fleet/tls-overview.md#output-ssl-options).
+
+## Configure advanced SSL/TLS settings for {{fleet-server}} [fleet-server-advanced-ssl-settings]
+
+The {{fleet}} UI and the `elastic-agent install` command cover the most common SSL/TLS settings, such as certificates, certificate authorities, and client authentication. Granular options like the allowed TLS versions (`supported_protocols`) and cipher suites (`cipher_suites`) aren't exposed as UI fields or install command flags. To set them, add a `server.ssl` block to the {{fleet-server}} integration policy's advanced YAML configuration. {{fleet-server}} applies these settings to the HTTPS endpoint that {{agents}} connect to.
+
+To edit the advanced YAML configuration:
+
+1. Find {{fleet}} in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Select the **Agent policies** tab, then select the policy that runs {{fleet-server}}.
+3. Open the **Actions** menu {icon}`ellipsis` for the {{fleet-server}} integration, and select **Edit integration**.
+4. Expand **Advanced options** in the **Fleet Server** section.
+5. In the **Custom fleet-server configurations** field, add a `server.ssl` block with the required SSL configurations. For example:
+
+    ```yaml
+    server:
+      ssl:
+        enabled: true
+        supported_protocols:
+          - TLSv1.2
+          - TLSv1.3
+        cipher_suites:
+          - ECDHE-RSA-AES-256-GCM-SHA384
+          - ECDHE-RSA-AES-128-GCM-SHA256
+          - ECDHE-ECDSA-AES-256-GCM-SHA384
+          - ECDHE-ECDSA-AES-128-GCM-SHA256
+    ```
+
+6. Save the integration to roll out the updated policy to your {{fleet-server}}s.
+
+If you omit `supported_protocols`, {{fleet-server}} allows `TLSv1.2` and `TLSv1.3`. If you omit `cipher_suites`, the default cipher suites are used. TLS 1.3 cipher suites can't be configured individually.
+
+For the full list of SSL settings and their allowed values, refer to the server configuration options in [Configure SSL/TLS for standalone {{agents}}](/reference/fleet/elastic-agent-ssl-configuration.md#server-ssl-config-options).
+
+:::{warning}
+Editing SSL settings for an existing {{fleet-server}} might cause agents to lose connectivity. If you restrict `supported_protocols` or `cipher_suites` to values that connected {{agents}} don't support, those agents fail to check in. Verify that your chosen protocols and cipher suites are compatible with all connected {{agents}} before you apply the change.
+:::

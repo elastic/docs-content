@@ -2,12 +2,8 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/cloud/current/ec-faq-billing.html
 applies_to:
-  deployment:
-    self:
-    ece:
-    eck:
-    ess: all
-  serverless: all
+  stack: ga
+  serverless: ga
 products:
   - id: cloud-hosted
 ---
@@ -23,6 +19,7 @@ This frequently-asked-questions list answers some of your more common questions 
 * [How do I view previous invoices, statements, and billing history?](#faq-history)
 * [How can I change who receives invoices, statements, and billing notifications?](#faq-notify)
 * [What are the available payment methods on {{ecloud}}?](#faq-payment)
+* [Why can't I use my card for monthly recurring payments?](#faq-recurring-payment-rejected)
 * [Who can I contact for more information?](#faq-contact)
 * [Why is my credit card charged?](#faq-charge)
 * [When is my credit card charged?](#faq-when)
@@ -73,6 +70,13 @@ $$$faq-notify$$$How can I change who receives invoices, statements, and billing 
 
 $$$faq-payment$$$What are the available payment methods on {{ecloud}}?
 :   For month-to-month payments only credit cards are accepted. We also allow payments by bank transfer for annual subscriptions.
+
+$$$faq-recurring-payment-rejected$$$Why can't I use my card for monthly recurring payments?
+:   Some cards cannot be used for recurring monthly payments. If you see an error when saving your card, you can:
+
+    * Subscribe through [AWS Marketplace](/deploy-manage/deploy/elastic-cloud/aws-marketplace.md), [Google Cloud Marketplace](/deploy-manage/deploy/elastic-cloud/google-cloud-platform-marketplace.md), or [Azure Marketplace](/deploy-manage/deploy/elastic-cloud/azure-native-isv-service.md).
+    * [Contact Elastic](https://www.elastic.co/cloud/contact) about an annual prepaid contract.
+    * Use another card that supports recurring monthly payments.
 
 $$$faq-contact$$$Who can I contact for more information?
 :   If you have any further questions about your credit card statement, billing, or invoices, send an email to `ar@elastic.co` or open a [Support case](../../../troubleshoot/index.md) using the *Billing issue* category.
@@ -130,7 +134,7 @@ $$$faq-taxes$$$What taxes will be applied on my invoice?
 The following section applies to annual contracts that are billed on the prepaid consumption billing model.
 
 $$$faq-channels$$$What purchasing channels can be used for prepaid consumption credits?
-:   The prepaid consumption billing model is currently only available for Elastic Direct customers - customers who are purchasing directly from Elastic. This offering may expand to marketplace customers in the future.
+:   You can purchase prepaid consumption credits directly from Elastic or through a cloud marketplace. You can also purchase through a reseller on a marketplace. For more information, refer to [](/deploy-manage/deploy/elastic-cloud/subscribe-from-marketplace.md).
 
 $$$faq-migration$$$Can I migrate my monthly account to the prepaid consumption model?
 :   Yes, if you have a monthly {{ecloud}} account, you can [contact us](https://www.elastic.co/cloud/contact) to migrate to prepaid consumption.

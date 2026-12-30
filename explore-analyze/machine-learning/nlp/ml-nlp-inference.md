@@ -3,7 +3,10 @@ mapped_pages:
   - https://www.elastic.co/guide/en/machine-learning/current/ml-nlp-inference.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
 products:
   - id: machine-learning
 ---
@@ -119,7 +122,7 @@ PUT ner-test
 ```
 
 ::::{tip}
-To use the `annotated_text` data type in this example, you must install the [mapper annotated text plugin](elasticsearch://reference/elasticsearch-plugins/mapper-annotated-text.md). For more installation details, refer to [Add plugins provided with {{ech}}](elasticsearch://reference/elasticsearch-plugins/plugin-management.md).
+To use the `annotated_text` data type in this example, you must install the [mapper annotated text plugin](elasticsearch://reference/elasticsearch-plugins/mapper-annotated-text.md).
 ::::
 
 You can then use the new pipeline to index some documents. For example, use a bulk indexing request with the `pipeline` query parameter for your NER pipeline:
@@ -171,7 +174,7 @@ Set the reindex `size` option to a value smaller than the `queue_capacity` for t
 
 ## View the results [ml-nlp-inference-discover]
 
-Before you can verify the results of the pipelines, you must [create {{data-sources}}](../../find-and-organize/data-views.md). Then you can explore your data in **Discover**:
+To verify the results of the pipelines, explore your documents in **Discover**. In {{esql}} mode, query the index, for example `FROM ner-test`. In classic mode, first [create a data view](../../find-and-organize/data-views/create-data-view.md) for the index, then select it.
 
 :::{image} /explore-analyze/images/machine-learning-ml-nlp-discover-ner.png
 :alt: A document from the NER pipeline in the Discover app

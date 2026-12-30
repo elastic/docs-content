@@ -73,7 +73,7 @@ We have collected the most common known problems and listed them here. If your p
 * [Internal telemetry metrics don't appear in {{kib}}](#otel-internal-telemetry-missing)
 * [TLS handshake errors when exporting telemetry](#otel-tls-handshake-errors)
 * [Authentication errors when exporting to {{es}}](#otel-auth-errors-elasticsearch)
-* [EDOT Collector fails to start with permission denied error](#edot-collector-permission-denied)
+* [{{agent}} fails to start with permission denied error](#edot-collector-permission-denied)
 * [TLS certificate verification errors when connecting to Fleet Server](#otel-tls-cert-errors-fleet-server)
 
 ---
@@ -202,13 +202,17 @@ This can occur on newer macOS software. To resolve the problem, [ensure that fil
 
 ### {{agent}} hangs while unenrolling [agent-hangs-while-unenrolling]
 
-When unenrolling {{agent}}, {{fleet}} waits for acknowledgment from the agent before it completes the unenroll process. If {{fleet}} doesn’t receive an acknowledgment, the status hangs at `unenrolling.`
+When unenrolling {{agent}}, {{fleet}} waits for acknowledgment from the agent before it completes the unenroll process. If {{fleet}} doesn’t receive an acknowledgment, the agent's status stays **Updating**.
 
-You can unenroll an agent to invalidate all API keys related to the agent and change the status to `inactive` so that the agent no longer appears in {{fleet}}.
+You can force unenroll the agent to invalidate all API keys related to the agent and change the status to **Unenrolled** so that the agent no longer appears in {{fleet}}. Use force unenroll only when the agent is offline or can't be reached. A force-unenrolled agent keeps running on its host, and you can't undo the action from {{fleet}}. For details, refer to [Force unenroll an agent](/reference/fleet/unenroll-elastic-agent.md#force-unenroll-elastic-agent).
 
 1. In {{fleet}}, select **Agents**.
-2. Under Agents, choose **Unenroll agent** from the **Actions** menu next to the agent you want to unenroll.
-3. Click **Force unenroll**.
+2. Open the **Actions** menu next to the agent you want to unenroll, and then select:
+
+    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+` **Security and removal** → **Force unenroll**
+    * {applies_to}`stack: ga 9.0-9.2` **Force unenroll**
+
+3. Select **Unenroll agent** to confirm.
 
 
 ### {{agent}} is automatically unenrolled after failed check-ins with 401 errors [agent-auto-unenroll-401]
@@ -905,11 +909,11 @@ The {{es}} exporter requires proper authentication and permissions:
 
 3. Restart the collector and verify that data flows without authentication errors.
 
-### EDOT Collector fails to start with permission denied error [edot-collector-permission-denied]
+### {{agent}} fails to start with permission denied error [edot-collector-permission-denied]
 
 **Symptoms**
 
-When running the EDOT Collector standalone, you see:
+When running {{agent}} standalone, you see:
 
 ```
 error creating listener: listen unix /tmp/elastic-agent/...: bind: permission denied
@@ -1028,12 +1032,12 @@ In {{ecloud}}, after [upgrading](/reference/fleet/upgrade-integration.md) {{flee
       --url <kibana_url>/internal/fleet/reset_preconfigured_agent_policies/policy-elastic-agent-on-cloud \
       --header 'content-type: application/json' \
       --header 'kbn-xsrf: xyz' \
-      --header 'elastic-api-version: 1'
+      --header 'elastic-api-version: 2023-10-31'
     ```
 
 2. Force unenroll the agent stuck in `Updating`:
 
-    1. To find agent’s ID, go to **{{fleet}} > Agents** and click the agent to see its details. Copy the Agent ID.
+    1. To find agent’s ID, go to **{{fleet}}** → **Agents** and click the agent to see its details. Copy the Agent ID.
     2. In a terminal window, run:
 
         ```shell

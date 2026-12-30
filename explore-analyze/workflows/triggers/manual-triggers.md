@@ -28,6 +28,15 @@ This allows you to run a workflow manually by:
 * Clicking **Run** in the Workflows UI
 * Calling the workflow execution API, either directly or from an external system
 
+## Authorization
+
+The privileges used for each manual run depend on whether the workflow has an assigned service account:
+
+* **No service account assigned (default):** The run uses the privileges of the user who starts it.
+* {applies_to}`stack: ga 9.6+` **Service account assigned:** The run uses the privileges of that account.
+
+For details, refer to [](/explore-analyze/workflows/authorization.md).
+
 ## Input parameters
 
 Manual triggers can accept input parameters, which you can reference in any step. When you define inputs at the workflow level, users are prompted to provide values when they run the workflow. 

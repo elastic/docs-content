@@ -3,9 +3,9 @@ mapped_pages:
   - https://www.elastic.co/guide/en/security/current/es-ui-overview.html
   - https://www.elastic.co/guide/en/serverless/current/security-ui.html
 applies_to:
-  stack: all
+  stack: ga
   serverless:
-    security: all
+    security: ga
 products:
   - id: security
   - id: cloud-serverless
@@ -40,7 +40,7 @@ Many {{elastic-sec}} histograms, graphs, and tables display an **Inspect** butto
 :screenshot:
 :::
 
-Other visualizations display an options menu (![Three-dot menu icon](/solutions/images/security-three-dot-icon.png "title =20x20")), which allows you to inspect the visualization’s queries, add it to a new or existing case, or open it in Lens for customization.
+Other visualizations display an options menu ({icon}`boxes_vertical`), which allows you to inspect the visualization’s queries, add it to a case, save it to the library, or open it in Lens for customization.
 
 :::{image} /solutions/images/security-viz-options-menu-open.png
 :alt: Options menu opened
@@ -77,9 +77,52 @@ Inline actions include the following (some actions are unavailable in some conte
 * **Copy to Clipboard**: Copy the selected field-value pair to paste elsewhere.
 
 
+## Details flyouts [details-flyouts]
+
+```yaml {applies_to}
+stack: ga 9.5+
+serverless: ga
+```
+
+Throughout the {{security-app}}, clicking an alert, event, attack, host, user, or other item opens its details in a flyout. By default, the flyout displays over the current page.
+
+From within a details flyout, selecting certain elements (such as a rule name, a related entity, or an investigation tool like **Correlations** or **Analyzer**) opens a **child flyout** that layers on top of the current one, instead of expanding or replacing it.
+
+::::{note}
+You might see the term "tools flyout" used elsewhere to describe this pattern. That's internal engineering terminology; this documentation uses **child flyout** instead.
+::::
+
+Use these controls, which appear at the top of the flyout, to navigate:
+
+| Icon | Name | Action |
+|------|------|--------|
+| {icon}`link` or {icon}`share` (depending on your version) | Copy link or Share (depending on your version) | Available on some flyouts, such as alert, event, and attack details. Copies a shareable URL. Don't copy from the browser address bar, since it might include filters or relative time ranges that produce inconsistent results. |
+| {icon}`undo` | Back | Appears after you open a child flyout. Select to return to the previous flyout. |
+| {icon}`clock_counter` | History | Appears after you've navigated through more than one flyout. View the flyouts you've opened in this session and select one to jump back to it. |
+| {icon}`chevron_limit_left` {icon}`chevron_single_left` {icon}`chevron_single_right` {icon}`chevron_limit_right` {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` | First, previous, next, and last page | Appear in the header of an alert or event details flyout that you open from the Alerts table or a Timeline table with more than one result, along with your position, such as **1** of **12**. Select an arrow to move to another alert or event without closing the flyout. |
+
+Most details flyouts also have a footer with:
+
+* **Ask AI Assistant** or **Add to chat**: Continue investigating the item in [AI Assistant](/solutions/security/ai/ai-assistant.md) or [{{agent-builder}}](/solutions/security/ai/agent-builder/agent-builder.md), depending on which chat experience your space uses.
+* **Take action**: Opens a menu with more options for the item, such as adding it to a case, applying tags, or investigating in Timeline. Available actions vary depending on the flyout.
+
+::::{note}
+:applies_to: stack: ga 9.0-9.4
+In these versions, some details flyouts are organized into a right panel, a left panel, and preview panels, instead of the single flyout with child flyouts described here.
+::::
+
+### Flyout settings [flyout-settings]
+
+Use the **Flyout settings** menu to change how details flyouts, such as alert, event, host, user, and rule details flyouts, appear. To change these settings, click {icon}`gear` **Flyout settings** in the flyout header. The menu isn't available in child flyouts, or when a flyout opens from Discover.
+
+* **Flyout type**: Select **Overlay** to display the flyout over the page (the default), or **Push** to display it next to the page. The change applies immediately, and your browser remembers it for flyouts you open later.
+* **Flyout size**: Drag the left edge of a flyout to resize it. Your browser remembers the width, and details flyouts open at that width. Click **Reset size** to return to the default width. **Reset size** is unavailable until you resize a flyout. Child flyouts always open at their default width.
+
 ## {{security-app}} pages [_security_app_pages]
 
 The {{security-app}} contains the following pages that enable analysts to view, analyze, and manage security data.
+
+{applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` You can reorder these items in the navigation menu, or hide the ones you don't use. Refer to [Customize your navigation menu](/explore-analyze/find-and-organize/customize-navigation.md).
 
 ### Discover [security-ui-discover]
 
@@ -111,20 +154,22 @@ Expand this section to access the following pages:
 
 * [Shared Exception Lists](/solutions/security/detect-and-alert/rule-exceptions.md#shared-exception-list-intro): View and manage rule exceptions and shared exception lists.
 
-* [MITRE ATT&CK® coverage](/solutions/security/detect-and-alert/mitre-attack-coverage.md): Review your coverage of MITRE ATT&CK® tactics and techniques, based on installed rules.
+* [MITRE coverage](/solutions/security/detect-and-alert/mitre-attack-coverage.md): Review your coverage of MITRE tactics and techniques, based on installed rules.
 
 
 ### Detections [_detections]
 
 ```yaml {applies_to}
-stack: preview 9.4
-serverless: preview
+stack: preview =9.4, ga 9.5+
+serverless: ga
 ```
 
 Expand this section to access the following pages:
 
 * [Alerts](/solutions/security/detect-and-alert/manage-detection-alerts.md): View and manage detection alerts to monitor activity within your network.
-* [Attacks](/solutions/security/ai/attacks-page.md): View and triage correlated attack chains alongside their associated alerts.
+* [Attacks](/solutions/security/ai/attack-discovery/manage-discoveries-from-attacks-page.md): View and triage correlated attack chains alongside their associated alerts.
+
+Open **Attacks** at **Detections** → **Views** → **Attacks**.
 
 Refer to [Detections and alerts](/solutions/security/detect-and-alert.md) for more information.
 
@@ -150,7 +195,12 @@ Create and manage workflows that automate tasks such as incident response, case 
 
 ### Attack discovery
 
-Use large language models (LLMs) to analyze alerts in your environment and identify threats. Refer to [](/solutions/security/ai/attack-discovery.md) for more information.
+```yaml {applies_to}
+serverless: removed
+stack: removed 9.6+, deprecated =9.5, ga 9.0-9.4
+```
+
+Use large language models (LLMs) to analyze alerts in your environment and identify threats. Refer to [](/solutions/security/ai/attack-discovery/index.md) for more information. In {{serverless-short}}, only [Elastic AI SOC Engine (EASE)](/solutions/security/ai/ease/ease-intro.md) projects include this section.
 
 
 ### Assets [security-ui-assets]
@@ -184,13 +234,13 @@ serverless: ga
 
 :::{admonition} Requirements
 :applies_to: {stack: removed 9.3, serverless: removed}
-To access this section, turn on the `securitySolution:enablePrivilegedUserMonitoring` [advanced setting](/solutions/security/get-started/configure-advanced-settings.md#access-privileged-user-monitoring).
+To access this section, turn on the `securitySolution:enablePrivilegedUserMonitoring` [advanced setting](kibana://reference/advanced-settings.md#kibana-siem-settings).
 :::
 
 Expand this section to access the following pages:
 
-- [Entity analytics](/solutions/security/advanced-entity-analytics/overview.md): Access a comprehensive overview of entity risk scores and anomalies identified by prebuilt {{anomaly-jobs}}.
-- [Privileged user monitoring](/solutions/security/advanced-entity-analytics/monitor-privileged-user-activitites.md): Set up your privileged users and monitor their activities to identify suspicious behavior.
+- [Entity analytics](/solutions/security/advanced-entity-analytics/monitor-entity-risk.md): Access a comprehensive overview of entity risk scores and anomalies identified by prebuilt {{anomaly-jobs}}.
+- [Privileged user monitoring](/solutions/security/advanced-entity-analytics/monitor-privileged-user-activities.md): Set up your privileged users and monitor their activities to identify suspicious behavior.
 
 
 ### Explore [_explore] 
@@ -235,16 +285,6 @@ Manage {{ml}} jobs and settings. Refer to [{{ml-cap}} docs](/explore-analyze/mac
 ### Get started [_get_started]
 
 Quickly add security integrations that can ingest data and monitor your hosts.
-
-### SIEM Readiness [security-ui-siem-readiness]
-
-```yaml {applies_to}
-stack: beta 9.4
-serverless:
-  security: beta
-```
-
-Assess your security data posture across four dimensions: coverage, quality, continuity, and retention. Take guided actions to close gaps. Refer to [SIEM Readiness](/solutions/security/get-started/siem-readiness.md) for more information.
 
 ### Developer tools [security-ui-dev-tools]
 

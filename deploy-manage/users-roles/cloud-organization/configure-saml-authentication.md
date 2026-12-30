@@ -41,14 +41,21 @@ For detailed examples of implementing SAML SSO using common identity providers, 
 
 ## Prerequisites [ec_prerequisites_4]
 
-* This functionality requires an [Enterprise subscription](https://www.elastic.co/subscriptions/cloud).
 * You must have a SAML 2.0 compatible identity provider.
+* Eligibility for organization-level SAML SSO varies by resource type, rather than being a single, organization-wide entitlement:
+
+    * **{{ech}}**: Requires an [Enterprise subscription](https://www.elastic.co/subscriptions/cloud).
+    * **{{serverless-full}}**: Included at no additional cost, on any tier across all project types.
+    * **ECK, ECE, and self-managed clusters connected through [Cloud Connect](/deploy-manage/cloud-connect.md)**: Each connected cluster qualifies individually based on its license. A cluster with a Platinum or Enterprise license is eligible, with no paid {{ecloud}} subscription required. Clusters on lower tiers, such as Basic, are not eligible, even if other eligible clusters are connected to the same organization.
+
+    Eligibility is assessed independently for each resource type, so meeting the requirement for one does not grant entitlement to another. For example, an organization with both a {{serverless-full}} project and an {{ech}} deployment on a Standard subscription can use organization-level SAML SSO with the Serverless project, where it is included, but the {{ech}} deployment remains ineligible until the organization upgrades to an Enterprise subscription.
 
 
 ## Risks and considerations [ec_risks_and_considerations]
 
 Before you configure SAML SSO, familiarize yourself with the following risks and considerations:
 
+* The {{ecloud}} SAML SSO organization-level configuration only supports one IdP at a time. If you need multiple IdPs, consider using separate organizations. Review [](/deploy-manage/cloud-organization/manage-multiple-organizations.md) for more guidance.
 * You can claim up to 10 domains. Claiming a domain also enables SSO for all of its subdomains.
 * Actions taken on the IdP are not automatically reflected in {{ecloud}}. For example, if you remove a user from your IdP, they are not removed from the {{ecloud}} organization and their active sessions are not invalidated.
 
@@ -79,7 +86,7 @@ For example, if you claim `example.com`, users with email addresses like `user@t
 
 You must have authority to modify your domain’s DNS records and be a member of the **Organization owner** role in {{ecloud}} to complete this step.
 
-1. Open your organization’s [**Security**](https://cloud.elastic.co/account/idp) tab.
+1. From the navigation menu, select **Organization** → [**SSO**](https://cloud.elastic.co/account/idp).
 2. In the **Domains** section, click **Add domain**.
 3. In the **Domain name** field, enter the domain that you want to claim and then click **Generate verification code**.
 4. In the DNS provider settings for your domain, add a new TXT record with the name `_elastic_domain_challenge` and the verification code as the value.
@@ -124,7 +131,7 @@ Create a new SAML 2 application in your IdP.
 
 Add the information that you collected to {{ecloud}}.
 
-1. Open your organization’s [**Security**](https://cloud.elastic.co/account/idp) tab.
+1. From the navigation menu, select **Organization** → [**SSO**](https://cloud.elastic.co/account/idp).
 2. In the **User authentication** section, click **Configure SSO**.
 3. Fill the following fields:
 
@@ -191,14 +198,14 @@ If you turn on enforcement, you will be unable to access {{ecloud}} if your IdP 
 
 To protect your account from being accidentally locked out when this option is enabled, we validate that you are authenticated SSO with the latest applied configuration before enabling enforcement.
 
-1. Open your organization’s [**Security**](https://cloud.elastic.co/account/idp) tab.
+1. From the navigation menu, select **Organization** → [**SSO**](https://cloud.elastic.co/account/idp).
 2. In the **User authentication** section, click **Edit**.
 3. Toggle the **Enforce SAML SSO** option on to enable enforcement.
 
 
 ### Disable enforcement [ec_disable_enforcement]
 
-1. Open your organization’s [**Security**](https://cloud.elastic.co/account/idp) tab.
+1. From the navigation menu, select **Organization** → [**SSO**](https://cloud.elastic.co/account/idp).
 2. In the **User authentication** section, click **Edit**.
 3. Toggle the **Enforce SAML SSO** option off to disable enforcement.
 
@@ -232,10 +239,10 @@ To allow for role mapping verification, SSO must be configured and enabled for y
 
 ### Create a role mapping
 
-1. Open your organization’s [**Security**](https://cloud.elastic.co/account/idp) tab.
+1. From the navigation menu, select **Organization** → [**SSO**](https://cloud.elastic.co/account/idp).
 2. In the **Role mappings** section, click **Create role mapping**.
 3. Add a name for the role mapping. The name helps to identify the role mapping to other members, and must be unique.
-4. Click to configure the roles that you want to assign to users who meet the mapping rules, click **Add roles** and then select the roles. For more information, refer to [*User roles and privileges*](user-roles.md).
+4. Click to configure the roles that you want to assign to users who meet the mapping rules, click **Add roles** and then select the roles. For {{serverless-short}} projects, you can also set the [access level](user-roles.md#access) for each role assignment. For more information, refer to [](user-roles.md).
 5. In the **Mapping rules** section, add rules for the role mapping:
 
     1. Select **All are true** or **Any are true** to define how multiple rules are evaluated. **All are true** requires every rule to match; **Any are true** requires at least one rule to match.
@@ -274,7 +281,7 @@ If you're logged in to {{ecloud}} through a method other than SAML SSO, then you
 
 If SSO enforcement is enabled, then you must disable SSO enforcement before you disable SSO.
 
-1. Open your organization’s [**Security**](https://cloud.elastic.co/account/idp) tab.
+1. From the navigation menu, select **Organization** → [**SSO**](https://cloud.elastic.co/account/idp).
 2. In the **User authentication** section, click **Edit**.
 3. Click **Disable SAML SSO**.
 

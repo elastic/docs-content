@@ -13,7 +13,7 @@ products:
 **{{ccs-cap}}** lets you run a single search request against one or more remote clusters. For example, you can use a {{ccs}} to filter and analyze log data stored on clusters in different data centers.
 
 :::{admonition} Search across {{serverless-short}} projects
-To run searches across multiple {{serverless-full}} projects, use [{{cps}}](/explore-analyze/cross-project-search.md).
+To run searches across multiple {{serverless-full}} projects, use [{{cps}}](/explore-analyze/cross-project-search.md). For a comparison of CCS and CPS syntax, refer to [](/explore-analyze/cross-project-search/cps-compared-to-ccs.md).
 :::
 
 ## Supported APIs [ccs-supported-apis]
@@ -36,7 +36,7 @@ The following APIs support {{ccs}}:
 
 ## Prerequisites [_prerequisites]
 
-* {{ccs-cap}} requires remote clusters. To set up remote clusters, see [*Remote clusters*](/deploy-manage/remote-clusters.md).
+* {{ccs-cap}} requires remote clusters. To set up remote clusters, see [Remote clusters](/deploy-manage/remote-clusters.md).
 
     To ensure your remote cluster configuration supports {{ccs}}, see [Supported {{ccs}} configurations](#ccs-supported-configurations).
 
@@ -49,7 +49,194 @@ The following APIs support {{ccs}}:
 
 
 * If you use [proxy mode](/deploy-manage/remote-clusters/remote-clusters-self-managed.md#proxy-mode), the local coordinating node must be able to connect to the configured `proxy_address`. The proxy at this address must be able to route connections to gateway and coordinating nodes on the remote cluster.
-* {{ccs-cap}} requires different security privileges on the local cluster and remote cluster. See [Configure privileges for {{ccs}}](/deploy-manage/remote-clusters/remote-clusters-cert.md#remote-clusters-privileges-ccs) and [*Remote clusters*](/deploy-manage/remote-clusters.md).
+* {{ccs-cap}} requires different security privileges on the local cluster and remote cluster. Refer to [Configure privileges](#configure-privileges-for-ccs) for details.
+
+
+## Configure privileges for {{ccs}} [configure-privileges-for-ccs]
+
+After [remote clusters are connected](/deploy-manage/remote-clusters.md), you can configure which users on your local cluster can search data on remote clusters. The steps depend on the [remote cluster security model](/deploy-manage/remote-clusters/security-models.md) in use:
+
+* [API key authentication](#configure-privileges-for-ccs-api-key) (recommended), where you create roles with the required remote privileges on the local cluster.
+* {applies_to}`stack: deprecated 9.0` [TLS certificate authentication](#configure-privileges-for-ccs-cert), where you create matching roles on both the local and remote clusters.
+
+:::{include} /deploy-manage/remote-clusters/_snippets/configure-privileges-role-management.md
+:::
+
+:::{warning}
+The following examples include the `monitor` cluster privilege on the local cluster to support [asynchronous searches](/solutions/search/async-search-api.md). This privilege is required when checking the status of an asynchronous {{ccs}}, but it also grants access to other monitoring operations on the local cluster. {{kib}} applications such as **Dashboards** and **Discover** use asynchronous search internally, so include `monitor` to ensure that {{ccs}} works reliably in {{kib}}. If a role is used only for direct [synchronous requests](/solutions/search/the-search-api.md) to the `_search` API, you can omit `monitor`.
+:::
+
+### API key authentication [configure-privileges-for-ccs-api-key]
+
+:::{include} /deploy-manage/remote-clusters/_snippets/configure-privileges-api-key-authorization.md
+:::
+
+To grant a user {{ccs}} access, create a role on the local cluster, assign it the required privileges for the remote cluster alias and target indices, then assign that role to the user.
+
+For the target indices, grant the `read` remote index privilege. To use {{ccs}} in {{kib}}, also grant the `view_index_metadata` remote index privilege and the `monitor` local cluster privilege because some {{kib}} features rely on asynchronous search.
+
+Assuming the remote cluster is connected under the name of `my_remote_cluster`, the following request creates a `remote-search` role on the local cluster that allows searching the remote `target-index` index:
+
+:::::{applies-switch}
+::::{applies-item} stack: ga 9.4+
+```console
+POST /_security/role/remote-search
+{
+  "cluster": [ "monitor" ], <1>
+  "remote_indices": [
+    {
+      "clusters": [ "my_remote_cluster" ],
+      "names": [
+        "target-index"
+      ],
+      "privileges": [
+        "read",
+        "view_index_metadata"
+      ]
+    }
+  ]
+}
+```
+
+1. If the role is used only for synchronous search requests, omit the `monitor` cluster privilege.
+::::
+::::{applies-item} stack: ga 9.0-9.3
+```console
+POST /_security/role/remote-search
+{
+  "cluster": [ "monitor" ], <1>
+  "remote_indices": [
+    {
+      "clusters": [ "my_remote_cluster" ],
+      "names": [
+        "target-index"
+      ],
+      "privileges": [
+        "read",
+        "read_cross_cluster",
+        "view_index_metadata"
+      ]
+    }
+  ]
+}
+```
+
+1. If the role is used only for synchronous search requests, omit the `monitor` cluster privilege.
+::::
+:::::
+
+After creating the `remote-search` role, use the [create or update users]({{es-apis}}operation/operation-security-put-user) API to create a user on the local cluster and assign the `remote-search` role. For example, the following request assigns the `remote-search` role to a user named `cross-search-user`:
+
+```console
+POST /_security/user/cross-search-user
+{
+  "password" : "l0ng-r4nd0m-p@ssw0rd",
+  "roles" : [ "remote-search" ]
+}
+```
+
+
+:::{note}
+You only need to create this user and role on the **local** cluster.
+
+The same user can hold multiple roles, or a single role can combine [remote indices privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/role-structure.md#roles-remote-indices-priv) with local index privileges and {{kib}} access roles.
+:::
+
+### TLS certificate authentication [configure-privileges-for-ccs-cert]
+```{applies_to}
+stack: deprecated 9.0
+```
+
+:::{warning}
+
+Certificate based authentication is deprecated. Configure [API key authentication](/deploy-manage/remote-clusters/remote-clusters-api-key.md) instead or follow a guide on how to [migrate remote clusters from certificate to API key authentication](/deploy-manage/remote-clusters/remote-clusters-migrate.md).
+:::
+
+After [connecting remote clusters](/deploy-manage/remote-clusters/remote-clusters-self-managed.md), create matching user roles on both the local and remote clusters and assign the necessary privileges. With TLS-based authentication, the local user's role names are forwarded to the remote cluster. The remote cluster authorizes access to its indices by evaluating its own role definitions with matching names.
+
+:::{important}
+You must use the same role names on both the local and remote clusters. For example, the following configuration uses the `remote-search` role name on both clusters. However, you can specify different role definitions on each cluster.
+:::
+
+#### Remote cluster [configure-privileges-for-ccs-cert-remote]
+
+On the remote cluster, the {{ccs}} role requires the following [index privileges](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-indices) for the target indices:
+
+* `read`
+* {applies_to}`stack: ga 9.0-9.3` `read_cross_cluster`
+
+:::{note}
+If requests are issued [on behalf of other users](/deploy-manage/users-roles/cluster-or-deployment-auth/submitting-requests-on-behalf-of-other-users.md), then the authenticating user must have the [`run_as` privilege](elasticsearch://reference/elasticsearch/security-privileges.md#_run_as_privilege) on the remote cluster.
+:::
+
+The following requests create a `remote-search` role on the remote cluster:
+
+:::::{applies-switch}
+::::{applies-item} stack: ga 9.4+
+```console
+POST /_security/role/remote-search
+{
+  "indices": [
+    {
+      "names": [
+        "target-indices"
+      ],
+      "privileges": [
+        "read"
+      ]
+    }
+  ]
+}
+```
+::::
+::::{applies-item} stack: ga 9.0-9.3
+```console
+POST /_security/role/remote-search
+{
+  "indices": [
+    {
+      "names": [
+        "target-indices"
+      ],
+      "privileges": [
+        "read",
+        "read_cross_cluster"
+      ]
+    }
+  ]
+}
+```
+::::
+:::::
+
+#### Local cluster [configure-privileges-for-ccs-cert-local]
+
+On the local cluster, which is the cluster used to initiate cross cluster search, assign users the `remote-search` role. The remote cluster grants access to its indices, so the local role doesn't need index privileges if users only need remote access. To support asynchronous searches, grant the local `monitor` cluster privilege. If users also need to query local indices or use other {{kib}} features, grant the required local privileges in the same role or assign the user additional roles.
+
+The following request creates a `remote-search` role on the local cluster with the `monitor` privilege and no local index privileges:
+
+```console
+POST /_security/role/remote-search
+{
+  "cluster": [ "monitor" ] <1>
+}
+```
+
+1. If the role is used only for synchronous search requests and users don't need local index privileges, leave the local role empty.
+
+After creating the `remote-search` role on each cluster, use the [create or update users]({{es-apis}}operation/operation-security-put-user) API to create a user on the local cluster and assign the `remote-search` role. For example, the following request assigns the `remote-search` role to a user named `cross-search-user`:
+
+```console
+POST /_security/user/cross-search-user
+{
+  "password" : "l0ng-r4nd0m-p@ssw0rd",
+  "roles" : [ "remote-search" ]
+}
+```
+
+:::{note}
+You only need to create this user on the **local** cluster.
+:::
 
 
 ## {{ccs-cap}} examples [ccs-example]
@@ -835,6 +1022,10 @@ To exclude an entire cluster, you would put the minus sign in front of the clust
 
 To exclude a specific remote index, you would put the minus sign in front of the index, such as `mycluster:-myindex`.
 
+{applies_to}`stack: ga 9.5` You can also put the minus sign in front of the cluster alias. For example, `-mycluster:myindex` is equivalent to `mycluster:-myindex`. This works for any index name or wildcard pattern other than `*`.
+
+Combining both prefixes, such as `-mycluster:-myindex`, is not valid and is rejected.
+
 **Exclude a remote cluster**
 
 Here’s how you would exclude `cluster_three` from a {{ccs}} that uses a wildcard to specify a list of clusters:
@@ -871,6 +1062,8 @@ POST /my-index-000001,cluster*:my-index-*,cluster_three:-my-index-000001/_async_
 ```
 
 1. This will **not** exclude `cluster_three` from the search. It will still be contacted and told to search any indexes matching `my-index-*` except for `my-index-000001`.
+
+{applies_to}`stack: ga 9.5` For this request, `cluster_three:-my-index-000001` can also be written as `-cluster_three:my-index-000001`. Both forms are equivalent.
 
 
 
@@ -1034,7 +1227,7 @@ The [vector tile search API]({{es-apis}}operation/operation-search-mvt) always m
 
 
 ::::{note}
-The [Approximate kNN search](/solutions/search/vector/knn.md#approximate-knn) doesn’t support minimizing network roundtrips, and sets the parameter `ccs_minimize_roundtrips` to `false`.
+The [Approximate kNN search](/solutions/search/vector/knn/approximate-knn.md) doesn’t support minimizing network roundtrips, and sets the parameter `ccs_minimize_roundtrips` to `false`.
 ::::
 
 

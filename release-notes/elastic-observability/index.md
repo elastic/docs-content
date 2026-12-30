@@ -21,6 +21,496 @@ To check for security updates, go to [Security announcements for the Elastic sta
 % ### Fixes [elastic-observability-next-fixes]
 % *
 
+## 9.6.0 [elastic-observability-9.6.0-release-notes]
+
+### Features and enhancements [elastic-observability-9.6.0-features-enhancements]
+
+#### AI Assistant and Agent Builder [elastic-observability-9.6.0-features-ai-assistant-and-agent-builder]
+
+* Adds an **Add to chat** button to the {{observability}} alert details page that opens Agent Builder with the alert attached and starts an investigation, replacing the AI insights panel. **Add to case**, **View in Discover**, and **Inspect rule query** move to the **Actions** menu [#287420]({{kib-pull}}287420).
+* Adds a `public-conversation` option to the `ai.agent` workflow step so conversations it creates are visible to and can be continued by other users of the agent [#280364]({{kib-pull}}280364).
+* Enables the New Relic connector for Agent Builder sandbox tools, allowing agents to call the New Relic NerdGraph API from the sandbox [#299688]({{kib-pull}}299688).
+
+#### {{product.apm}} [elastic-observability-9.6.0-features-apm]
+
+* Adds a low transaction count detector to {{product.apm}} Anomaly rules, selected by default on new rules, so you can alert when a service's transaction volume drops to zero or near zero [#286264]({{kib-pull}}286264) [#286454]({{kib-pull}}286454).
+* Adds the `observability:apmMaxNumberOfServices` advanced setting for raising the maximum number of services shown in the {{product.apm}} **Service Inventory** (default 1,000, maximum 5,000) [#293939]({{kib-pull}}293939).
+* Adds a **GenAI** tab in technical preview to span details in Discover and the trace waterfall, showing GenAI OpenTelemetry attributes such as prompts, responses, token counts, and model information [#282090]({{kib-pull}}282090).
+* Adds an **Issue context** section to {{product.apm}} error sample details, showing the group ID, occurrence count, error type, and SDK name and version [#272795]({{kib-pull}}272795).
+* Adds a PHP runtime metrics and SDK health dashboard for EDOT PHP and OpenTelemetry PHP instrumentation [#277480]({{kib-pull}}277480).
+* Adds `opentelemetry-javaagent` as a recognized OpenTelemetry Java agent name (3.0 and later) for central configuration and telemetry [#276674]({{kib-pull}}276674).
+
+#### Metrics [elastic-observability-9.6.0-features-metrics]
+
+* Adds a **Grid Settings** flyout to the metrics grid in Discover for choosing the aggregation function used for counter, gauge, and histogram metrics [#276283]({{kib-pull}}276283).
+* Persists the metrics grid sort in Discover across page reloads, in the URL, and in saved Discover sessions [#281891]({{kib-pull}}281891) [#285467]({{kib-pull}}285467) [#296287]({{kib-pull}}296287).
+* Uses `FROM` instead of `TS` when switching to {{esql}} mode in Discover with a `*:*` index pattern, avoiding endless loading on broad cross-cluster patterns that contain non-time series data [#289328]({{kib-pull}}289328).
+
+#### General [elastic-observability-9.6.0-features-general]
+
+* Enables the Kubernetes connector for workflows [#280854]({{kib-pull}}280854).
+* Adds a redesigned {{observability}} **Add data** page that opens by default. It recommends OpenTelemetry collection methods when an integration offers more than one, and returns you to **Add data** when you leave an integration [#298674]({{kib-pull}}298674) [#288925]({{kib-pull}}288925) [#286493]({{kib-pull}}286493).
+* Adds Supabase and Vercel endpoints to the **OpenTelemetry** tab of the {{observability}} **Add data** API endpoints section, each with its own API key. The endpoints show only when the {{motlp}} is available [#281279]({{kib-pull}}281279) [#281955]({{kib-pull}}281955).
+
+#### Infrastructure [elastic-observability-9.6.0-features-infrastructure]
+
+* Adds OpenTelemetry (`kubeletstats`) support for Kubernetes Pods in **Infrastructure Inventory**. When both Elastic Kubernetes integration and OpenTelemetry data exist, use the **Schema** control to switch between them. Inventory threshold rules for pods follow the selected schema [#293125]({{kib-pull}}293125) [#294464]({{kib-pull}}294464).
+* Moves Infrastructure **Inventory**, **Hosts**, **Metrics Explorer**, **Settings**, and asset and metric details pages to the shared {{kib}} app header. Details pages now navigate back to the page you opened them from [#287733]({{kib-pull}}287733) [#287734]({{kib-pull}}287734) [#287736]({{kib-pull}}287736) [#289432]({{kib-pull}}289432) [#289646]({{kib-pull}}289646).
+
+#### Streams [elastic-observability-9.6.0-features-streams]
+
+* Adds an **Import from another stream** action to the Streams **Data lifecycle** tab, allowing users to copy a lifecycle configuration from another stream [#275948]({{kib-pull}}275948).
+* Adds smooth animated transitions to the Streams **Data lifecycle** phases preview bar when adding, removing, or editing lifecycle phases [#277149]({{kib-pull}}277149).
+
+#### Synthetics [elastic-observability-9.6.0-features-synthetics]
+
+* Adds support for HashiCorp Vault secret references (`vault://`) in Synthetics global parameters and monitor fields for private location monitors. Heartbeat resolves the secret on the private location host, so the secret value is never stored in {{kib}} or {{es}} [#282098]({{kib-pull}}282098).
+* Adds a certificate error SPKI allowlist (`certificateErrorSpkiAllowlist`) to Synthetics browser monitors, allowing Chromium to bypass certificate errors for matching public keys [#284094]({{kib-pull}}284094).
+* Shows Heartbeat and {{agent}} monitors that have no Synthetics configuration, such as Kubernetes autodiscovered monitors, as read-only in the Synthetics app when **Show autodiscovered monitors** is turned on [#274947]({{kib-pull}}274947).
+* Adds the **Show monitors from** filter to the Synthetics TLS **Certificates** page for viewing certificates from monitors in the current space or all permitted spaces [#287796]({{kib-pull}}287796).
+* Adds a **Can manage rules** sub-feature privilege to Synthetics, allowing users with **Read** access to create and manage Synthetics and Uptime rules without monitor write access [#289952]({{kib-pull}}289952).
+* Adds a **Can run tests manually** sub-feature privilege to Synthetics, allowing read-only users to trigger on-demand tests for existing monitors without monitor write access [#282149]({{kib-pull}}282149).
+* Adds **Created** and **Last modified** columns and a column selector to Synthetics monitor tables, and a **Created** sort option on the **Overview** page [#289582]({{kib-pull}}289582).
+* Allows bulk enabling and disabling of project and Terraform monitors from the Synthetics **Monitor Management** table [#282743]({{kib-pull}}282743).
+* Shows attached maintenance windows in the Synthetics monitor details panel, resolving each window's ID to a title and linking directly to the **{{maint-windows-app}}** management page [#281853]({{kib-pull}}281853).
+* Adds a confirmation modal in Synthetics **Alerting defaults** settings when disabling an active default status or TLS rule. Custom synthetics rules are not affected [#287914]({{kib-pull}}287914).
+* Reduces the size of Synthetics agent policies by omitting monitor fields whose values match the Heartbeat defaults [#280600]({{kib-pull}}280600).
+* Improves Synthetics performance by bounding remote monitor latest-state queries to a run timestamp window [#274333]({{kib-pull}}274333).
+* Shows the Synthetics **Can run tests manually** and **Can manage rules** sub-feature privileges as included when Synthetics is set to **All** in the role editor [#302481]({{kib-pull}}302481).
+* Shows error text when the **Locations**, **URL**, or **Host** field is left empty on the Synthetics **Create monitor** page [#305091]({{kib-pull}}305091).
+
+### Fixes [elastic-observability-9.6.0-fixes]
+
+#### AI Assistant and Agent Builder [elastic-observability-9.6.0-fixes-ai-assistant-and-agent-builder]
+
+* Fixes the AI Assistant **Help me understand this alert** action hanging when alerts lack entity context by skipping unscoped log rate and log category analyses [#290244]({{kib-pull}}290244).
+* Fixes an error in a non-streaming {{observability}} AI Assistant chat request crashing {{kib}} [#281411]({{kib-pull}}281411).
+
+#### Alerting and SLOs [elastic-observability-9.6.0-fixes-alerting-and-slos]
+
+* Hides the **Rules** entry from {{kib}} global search for users who have alerts-only access (`stackAlertsOnly`) without rules access [#278895]({{kib-pull}}278895).
+* Fixes alert untracking on the {{observability}} **Alert Details** page for alerts from non-observability rule types [#278643]({{kib-pull}}278643).
+* Fixes grouped Custom threshold rules that alert on missing data firing a false no data alert while all groups are still reporting data [#289927]({{kib-pull}}289927).
+* Fixes Custom threshold rules sharing missing-group state with other rules, which could produce incorrect no data alerts [#287151]({{kib-pull}}287151).
+* Fixes Custom threshold and Metric threshold rules so grouped alerts stay active when **If there is no data** is set to **Do nothing** [#289623]({{kib-pull}}289623).
+* Fixes Custom Threshold rules using the rate aggregation to correctly fire when a monitored counter increases from `0` to any positive value [#283973]({{kib-pull}}283973).
+* Fixes custom threshold and metric threshold rules dropping alert context fields when source data uses flat dotted keys (for example, `"host.hostname": "host1"`) instead of nested objects [#277354]({{kib-pull}}277354).
+* Fixes duplicate {{product.apm}} {{anomaly-detect}} alerts by filtering ML results on `event.ingested` (result write time) instead of the anomaly bucket time [#275289]({{kib-pull}}275289).
+* Fixes a race that creates the SLO summary temporary index with the wrong `service.name` mapping, causing new SLOs to be missing from filters [#286871]({{kib-pull}}286871).
+* Fixes grouped metric threshold and custom threshold rules not alerting when a group stops reporting data if the rule's check interval is much longer than its time window [#303559]({{kib-pull}}303559).
+* Fixes the SLO burn rate rule missing alerts for grouped SLOs with more than 1,000 instances [#306568]({{kib-pull}}306568).
+
+#### {{product.apm}} [elastic-observability-9.6.0-fixes-apm]
+
+* Fixes {{product.apm}} transaction waterfalls showing a different top-level transaction than the one selected when the trace exceeds `xpack.apm.ui.maxTraceItems` [#284971]({{kib-pull}}284971).
+* Fixes a 500 error when opening an {{product.apm}} trace waterfall if `logs-*` contains log documents that are missing fields {{product.apm}} requires [#291512]({{kib-pull}}291512).
+* Fixes {{product.apm}} trace waterfall error badges for unprocessed OpenTelemetry exceptions. Error badges now always open the **Errors** page, which shows {{product.apm}} errors and errors from logs in separate sections [#292030]({{kib-pull}}292030).
+* Fixes the trace waterfall error badge opening an empty **Errors** page for OpenTelemetry data [#290844]({{kib-pull}}290844).
+* Fixes the error count in the transaction sample header and transaction detail flyout so it matches the error badges in the waterfall when a trace contains both {{product.apm}} errors and OpenTelemetry exception logs [#296018]({{kib-pull}}296018).
+* Fixes {{product.apm}} trace waterfall auto-refresh disrupting an open span or transaction details flyout by pausing auto-refresh while a flyout is open [#295429]({{kib-pull}}295429).
+* Fixes the {{product.apm}} **Trace sample** pagination getting out of sync with the URL when using browser back and forward navigation [#292098]({{kib-pull}}292098).
+* Fixes the {{product.apm}} service flyout latency, failed transaction rate, and throughput charts showing values that differ from the alert details page and service overview [#288930]({{kib-pull}}288930).
+* Fixes {{product.apm}} service overview chart tooltips appearing on top of the service flyout [#286842]({{kib-pull}}286842) [#286920]({{kib-pull}}286920).
+* Fixes the {{product.apm}} environment filter and dropdown not recognizing OpenTelemetry data that uses `deployment.environment.name` [#297170]({{kib-pull}}297170).
+* Fixes {{product.apm}} service icons ignoring the selected environment [#293927]({{kib-pull}}293927).
+* Fixes the Docker badge appearing on {{product.apm}} services that don't run in Docker [#296350]({{kib-pull}}296350).
+* Fixes the {{product.apm}} mobile errors and crashes filters showing values from transaction and span documents instead of each tab's own error or crash documents [#293933]({{kib-pull}}293933).
+* Fixes the {{product.apm}} **Dashboards** tab failing when a service name contains special characters such as a colon (for example, `unknown_service:java`) [#291091]({{kib-pull}}291091).
+* Fixes misaligned columns across sections of the {{product.apm}} **Metadata** tab [#291172]({{kib-pull}}291172).
+* Fixes {{product.apm}} service group counts for data without {{product.apm}} metrics [#284452]({{kib-pull}}284452).
+* Fixes the {{product.apm}} high cardinality warning linking to version 8.7 documentation [#290815]({{kib-pull}}290815).
+* Removes the APM Server reference from the {{product.apm}} services limit warning, which also appears in deployments that don't use APM Server [#292571]({{kib-pull}}292571).
+* Removes the redundant `Version:` label from {{product.apm}} chart annotation popups [#273578]({{kib-pull}}273578).
+* Fixes {{product.apm}} **Storage Explorer** returning a 500 error when a configured {{product.apm}} index doesn't exist [#293813]({{kib-pull}}293813).
+* Fixes the {{product.apm}} data check timing out on large deployments and incorrectly showing the onboarding screen as if no {{product.apm}} data exists [#296846]({{kib-pull}}296846).
+* Fixes the {{product.apm}} agent configuration tutorial page exposing the APM Server secret token to users without APM write permissions [#283942]({{kib-pull}}283942).
+* Fixes a {{esql}} `verification_exception` when using the **View in Discover** link from the {{product.apm}} traces flyout on indices where `transaction.id` is unmapped [#278294]({{kib-pull}}278294).
+* Fixes {{product.apm}} links to Discover failing with a fatal error when the KQL filter contains double quotes, backslashes, escaped spaces, or wildcards by escaping the filter as an {{esql}} string literal [#302893]({{kib-pull}}302893).
+* Fixes {{product.apm}} trace and dependency requests failing with a 500 error when a trace error or dependency span document is missing a required field [#302557]({{kib-pull}}302557), [#302541]({{kib-pull}}302541).
+* Fixes an `Embeddable has been destroyed` error on the {{product.apm}} service **Dashboards** and **Metrics** tabs [#302552]({{kib-pull}}302552).
+* Fixes the {{product.apm}} service **Metrics** tab intermittently showing "Runtime metrics are not available for this Agent / SDK type" instead of the service's runtime dashboards by resolving the telemetry SDK fields across the selected time range [#303994]({{kib-pull}}303994).
+* Fixes the {{product.apm}} telemetry task repeatedly failing with version conflicts when a run exceeds its timeout [#303081]({{kib-pull}}303081).
+
+#### Discover [elastic-observability-9.6.0-fixes-discover]
+
+* Fixes the **Similar errors** panel in the Discover document viewer failing with a `verification_exception` error when the logs index pattern contains fields with mismatched or missing mappings [#278614]({{kib-pull}}278614).
+* Fixes the Discover document viewer showing an empty or incomplete GenAI conversation when input or output messages exceed the keyword length limit. Messages are now recovered from `_source`, including in {{esql}} queries without `METADATA _id, _index` [#289081]({{kib-pull}}289081) [#290539]({{kib-pull}}290539).
+* Fixes reasoning in GenAI output messages showing as raw JSON. Reasoning now shows as formatted text in a collapsed section [#298407]({{kib-pull}}298407).
+* Fixes metrics charts in Discover failing with an `Unknown column` error when an {{esql}} `TS` query filters on a metadata field such as `_ignored` [#302705]({{kib-pull}}302705).
+* Fixes metrics charts in Discover failing with an `Unknown column` error when a parent filter references a field that the metric data stream doesn't map [#289428]({{kib-pull}}289428).
+* Fixes an issue in the metrics view in Discover where the chart section could silently drop a selected breakdown dimension if it reloaded or encountered an error right after you made the selection [#296940]({{kib-pull}}296940).
+
+#### General [elastic-observability-9.6.0-fixes-general]
+
+* Fixes the date picker not updating its time bounds when you click **Refresh** with a relative time range such as **Last 15 minutes** [#297346]({{kib-pull}}297346).
+
+#### Infrastructure [elastic-observability-9.6.0-fixes-infrastructure]
+
+* Fixes the Inventory rule flyout showing OpenTelemetry instead of Elastic System Integration for existing Hosts and Kubernetes Pods rules saved without a schema, matching how the rules are evaluated [#300058]({{kib-pull}}300058).
+* Fixes **Switch schema** in the **Infrastructure Inventory** and **Hosts** empty states, which now switches the schema in place instead of opening a broken documentation link [#299642]({{kib-pull}}299642).
+* Fixes a 500 error when hovering over AWS RDS instances in the **Infrastructure Inventory** map tooltip, caused by unquoted ARN identifiers containing `:` characters being misinterpreted as KQL field-value separators [#288209]({{kib-pull}}288209).
+* Fixes the Infrastructure **Inventory** page resetting the selected date to the current time when opened from a link or bookmark with a specific date, so the selected date and its hosts stay in view [#304536]({{kib-pull}}304536).
+
+#### Streams [elastic-observability-9.6.0-fixes-streams]
+
+* Fixes the Streams `create_partition` tool returning a raw validation error on classic streams. It now returns a clear error explaining that partitioning requires a wired stream [#292097]({{kib-pull}}292097).
+* Updates Streams write tool descriptions so MCP clients aren't told to expect capabilities that are only available in Agent Builder, such as confirmation dialogs [#291269]({{kib-pull}}291269).
+* Adds maximum length limits to string parameters in Streams API requests [#292011]({{kib-pull}}292011).
+* Fixes classic streams keeping a stale {{es}} data stream mappings override after all field overrides are removed [#288788]({{kib-pull}}288788).
+
+#### Synthetics [elastic-observability-9.6.0-fixes-synthetics]
+
+* Fixes custom Synthetics monitor status rules with **Alert me if there's no data** firing false pending alerts on a single delayed ping. Rules now wait for a delay proportional to the monitor schedule and, by default, two consecutive pending checks before firing. Set `pendingThreshold` to `1` to restore the previous behavior [#270132]({{kib-pull}}270132).
+* Fixes Synthetics monitor status alerts showing the location ID instead of the location name when a pending (no data) alert recovers, and adds a clearer recovery message for pending alerts [#300220]({{kib-pull}}300220).
+* Fixes the Synthetics **Inspect configuration** flyout showing monitor secrets, such as passwords, in plain text [#278097]({{kib-pull}}278097).
+* Fixes Synthetics private location monitors never producing results when attached to a one-off maintenance window created through the API [#297018]({{kib-pull}}297018).
+* Fixes the Synthetics private location cleanup timing out on large private locations by updating each affected {{agent}} policy once after all deletions [#295492]({{kib-pull}}295492).
+* Fixes **Run test** running on only the first private location when a Synthetics monitor with multiple private locations is in a non-default space [#295614]({{kib-pull}}295614).
+* Fixes the {{fleet}} **Edit in Synthetics** link opening a monitor in the current space instead of the space it belongs to, and prevents **Delete integration** from deleting the package policy of a monitor that still exists [#294888]({{kib-pull}}294888).
+* Fixes the Synthetics diagnostics bundle by restricting agent policies in the current space, and requires the **Can manage private locations** privilege in addition to Synthetics write access to download it [#293783]({{kib-pull}}293783).
+* Warns in Synthetics when a private location's {{agent}} version predates Maintenance Window support (8.19.x), so you know monitors on that location don't honor active maintenance windows [#285327]({{kib-pull}}285327).
+* Fixes Synthetics monitors to support referencing maintenance windows by name in addition to ID [#282570]({{kib-pull}}282570).
+* Fixes Synthetics global parameters shared across all spaces being dropped from private location monitor configurations during all-spaces sync [#282575]({{kib-pull}}282575).
+* Fixes an error loading maintenance window status on the Synthetics monitors overview for users with read-only access [#281894]({{kib-pull}}281894).
+* Fixes Synthetics remote monitor Cross-Cluster Search queries to correctly scope to the target cluster [#278141]({{kib-pull}}278141).
+* Fixes `retest_on_failure: false` being ignored when updating an existing Synthetics monitor through the API [#277701]({{kib-pull}}277701).
+* Fixes `FormatDate` returning shifted times for Synthetics monitor status rule alerts on non-UTC Kibana servers by adding `context.timestamp`, the time of the last check as an ISO 8601 string [#302776]({{kib-pull}}302776).
+* Fixes saving Synthetics **Alerting defaults** settings removing actions [#305594]({{kib-pull}}305594).
+* Fixes manual Synthetics test runs on Elastic managed locations being allowed through the API without the **Elastic managed locations** sub-feature privilege by enforcing the privilege on the server [#302483]({{kib-pull}}302483).
+* Fixes the Synthetics monitors API ignoring an explicit `namespace` when creating a monitor [#277720]({{kib-pull}}277720).
+* Fixes slow daily Synthetics private location clean up on large deployments, and bumps every private location's agent policy even when a {{fleet}} delete fails partway [#294989]({{kib-pull}}294989).
+
+## 9.5.9 [elastic-observability-9.5.9-release-notes]
+
+### Fixes [elastic-observability-9.5.9-fixes]
+
+#### Alerting and SLOs [elastic-observability-9.5.9-fixes-alerting-and-slos]
+
+* Fixes burn rates on the SLO details page and in composite SLO summaries leaving out recent data and not matching the SLO burn rate rule, because the SLO delay was applied twice [#311183]({{kib-pull}}311183).
+
+#### {{product.apm}} [elastic-observability-9.5.9-fixes-apm]
+
+* Fixes transaction names being hidden in the **Transactions** table of the {{product.apm}} service map flyout on smaller screens [#310227]({{kib-pull}}310227).
+
+#### Synthetics [elastic-observability-9.5.9-fixes-synthetics]
+
+* Fixes the background private location sync dropping monitor-level params from lightweight (HTTP, TCP, and ICMP) monitors, which left unresolved `${key}` references in the {{fleet}} package policy and stopped the monitor from running [#311511]({{kib-pull}}311511).
+* Fixes the Uptime data check answering for the wrong time range, which could cause the Exploratory View to report that no Uptime data is available [#306868]({{kib-pull}}306868).
+* Fixes slow daily Synthetics private location clean up on large deployments, and bumps every private location's agent policy even when a {{fleet}} delete fails partway [#294989]({{kib-pull}}294989).
+
+## 9.5.8 [elastic-observability-9.5.8-release-notes]
+
+### Fixes [elastic-observability-9.5.8-fixes]
+
+#### AI Assistant and Agent Builder [elastic-observability-9.5.8-fixes-ai-assistant-and-agent-builder]
+
+* Fixes {{observability}} Agent Builder tools and AI insights using the `default` space's logs, {{product.apm}}, and metrics data sources instead of the current space's data sources [#307240]({{kib-pull}}307240).
+
+#### Alerting and SLOs [elastic-observability-9.5.8-fixes-alerting-and-slos]
+
+* Fixes high memory use and excess queries when an SLO burn rate rule evaluates a grouped SLO with many breaching instances. The rule now stops evaluating once it reaches its alert limit [#307098]({{kib-pull}}307098).
+* Fixes the SLO burn rate rule missing alerts for grouped SLOs with more than 1,000 instances [#306568]({{kib-pull}}306568).
+
+#### {{product.apm}} [elastic-observability-9.5.8-fixes-apm]
+
+* Fixes the horizontal scrollbar of a trace waterfall row being hidden behind the next row when the transaction result wraps onto two lines [#309528]({{kib-pull}}309528).
+* Fixes broken documentation links on the {{product.apm}} tutorial page and in the RUM (JS) agent instructions of the {{fleet}} {{product.apm}} integration [#308905]({{kib-pull}}308905).
+
+#### Infrastructure [elastic-observability-9.5.8-fixes-infrastructure]
+
+* Fixes the **Processes** tab in the host details flyout loading indefinitely when auto-refresh is on, or when auto-refresh is turned off right after opening the tab [#306998]({{kib-pull}}306998).
+
+#### Synthetics [elastic-observability-9.5.8-fixes-synthetics]
+
+* Fixes saving the Synthetics **Alerting** settings removing actions that you added to the default monitor status and TLS rules [#305594]({{kib-pull}}305594).
+
+## 9.5.7 [elastic-observability-9.5.7-release-notes]
+
+:::{important}
+The 9.5.7 release contains fixes for potential security vulnerabilities. Check our [security advisory](https://discuss.elastic.co/c/announcements/security-announcements/31) for more details.
+:::
+
+### Features and enhancements [elastic-observability-9.5.7-features-enhancements]
+* Shows the Synthetics **Can run tests manually** and **Can manage rules** sub-feature privileges as included when Synthetics is set to **All** in the role editor [#302481]({{kib-pull}}302481).
+
+### Fixes [elastic-observability-9.5.7-fixes]
+* Fixes the Infrastructure **Inventory** page resetting the selected date to the current time when opened from a link or bookmark with a specific date, so the selected date and its hosts stay in view [#304536]({{kib-pull}}304536).
+* Fixes the {{product.apm}} service **Metrics** tab intermittently showing "Runtime metrics are not available for this Agent / SDK type" instead of the service's runtime dashboards by resolving the telemetry SDK fields across the selected time range [#303994]({{kib-pull}}303994).
+* Fixes grouped metric threshold and custom threshold rules not alerting when a group stops reporting data if the rule's check interval is much longer than its time window [#303559]({{kib-pull}}303559).
+* Fixes {{product.apm}} links to Discover failing with a fatal error when the KQL filter contains double quotes, backslashes, escaped spaces, or wildcards by escaping the filter as an {{esql}} string literal [#302893]({{kib-pull}}302893).
+* Fixes `FormatDate` returning shifted times for Synthetics monitor status rule alerts on non-UTC Kibana servers by adding `context.timestamp`, the time of the last check as an ISO 8601 string [#302776]({{kib-pull}}302776).
+* Fixes {{product.apm}} trace and dependency requests failing with a 500 error when a trace error or dependency span document is missing a required field [#302557]({{kib-pull}}302557), [#302541]({{kib-pull}}302541).
+* Fixes manual Synthetics test runs on Elastic managed locations being allowed through the API without the **Elastic managed locations** sub-feature privilege by enforcing the privilege on the server [#302483]({{kib-pull}}302483).
+* Fixes the {{product.apm}} environment filter and dropdown not recognizing OpenTelemetry data that uses `deployment.environment.name` [#297170]({{kib-pull}}297170).
+
+## 9.5.6 [elastic-observability-9.5.6-release-notes]
+
+### Fixes [elastic-observability-9.5.6-fixes]
+* Fixes an issue in the metrics view in Discover where a dimension picked for breakdown could be silently dropped if the chart section reloaded or hit an error right after the selection was made [#296940]({{kib-pull}}296940).
+* Fixes the {{product.apm}} data check timing out on large deployments and incorrectly showing the onboarding screen as if no {{product.apm}} data exists [#296846]({{kib-pull}}296846).
+* Fixes the error count in the transaction sample header and transaction detail flyout so it matches the error badges in the waterfall when a trace contains both {{product.apm}} errors and OpenTelemetry exception logs [#296018]({{kib-pull}}296018).
+* Fixes **Run test** running on only the first private location when a Synthetics monitor with multiple private locations is in a non-default space [#295614]({{kib-pull}}295614).
+* Fixes the Synthetics private location clean up timing out on large private locations by bumping each affected agent policy once after all deletions [#295492]({{kib-pull}}295492).
+* Fixes {{product.apm}} trace waterfall auto-refresh disrupting an open span or transaction details flyout by pausing auto-refresh while a flyout is open [#295429]({{kib-pull}}295429).
+* Fixes the {{fleet}} **Edit in Synthetics** link opening a monitor in the current space instead of the space it belongs to, and prevents **Delete integration** from deleting the package policy of a monitor that still exists [#294888]({{kib-pull}}294888).
+* Fixes {{product.apm}} **Storage Explorer** returning a 500 error when a configured {{product.apm}} index doesn't exist [#293813]({{kib-pull}}293813).
+* Fixes the Synthetics diagnostics bundle by restricting agent policies in the current space, and requires the **Can manage private locations** privilege in addition to Synthetics write access to download it [#293783]({{kib-pull}}293783).
+
+## 9.5.5 [elastic-observability-9.5.5-release-notes]
+
+### Features and enhancements [elastic-observability-9.5.5-features-enhancements]
+* Adds a **Can run tests manually** sub-feature privilege to Synthetics, allowing read-only users to trigger on-demand tests for existing monitors without monitor write access [#282149]({{kib-pull}}282149).
+
+### Fixes [elastic-observability-9.5.5-fixes]
+* Fixes the AI Assistant **Help me understand this alert** action hanging when alerts lack entity context by skipping unscoped log rate and log category analyses [#290244]({{kib-pull}}290244).
+* Fixes a race that creates the SLO summary temporary index with the wrong `service.name` mapping, causing new SLOs to be missing from filters [#286871]({{kib-pull}}286871).
+
+## 9.5.4 [elastic-observability-9.5.4-release-notes]
+
+### Features and enhancements [elastic-observability-9.5.4-features-enhancements]
+* Adds a **Can run tests manually** sub-feature privilege to Synthetics, allowing read-only users to trigger on-demand tests for existing monitors without monitor write access [#282149]({{kib-pull}}282149).
+
+### Fixes [elastic-observability-9.5.4-fixes]
+* Fixes the AI Assistant **Help me understand this alert** action hanging when alerts lack entity context by skipping unscoped log rate and log category analyses [#290244]({{kib-pull}}290244).
+* Fixes Custom threshold and Metric threshold rules so grouped alerts stay active when **If there is no data** is set to **Do nothing** [#289623]({{kib-pull}}289623).
+
+## 9.5.3 [elastic-observability-9.5.3-release-notes]
+
+
+### Features and enhancements [elastic-observability-9.5.3-features-enhancements]
+* Adds a confirmation modal in Synthetics **Alerting defaults** settings when disabling an active default status or TLS rule. Custom synthetics rules are not affected [#287914]({{kib-pull}}287914).
+
+### Fixes [elastic-observability-9.5.3-fixes]
+* Fixes SLO dashboard embeddable panels (**SLO Overview**, **SLO Alerts**, **Error Budget**, and **Burn Rate**) not rendering when the `observability:enableInspectEsQueries` advanced setting is enabled or when {{kib}} runs in dev mode [#286626]({{kib-pull}}286626).
+* Fixes a 500 error when hovering over AWS RDS instances in the **Infrastructure Inventory** map tooltip, caused by unquoted ARN identifiers containing `:` characters being misinterpreted as KQL field-value separators [#288209]({{kib-pull}}288209).
+* Relabels the top-level **Alerting** privilege section in **Roles** to **Alerting V2** and marks each Alerting V2 sub-privilege as experimental [#288163]({{kib-pull}}288163).
+* Warns in Synthetics when a private location's {{agent}} version predates Maintenance Window support (8.19.x), so operators know monitors on that location will not honor active maintenance windows [#285327]({{kib-pull}}285327).
+* Fixes the Agent Builder research agent re-asking clarifying questions that the user had already answered earlier in the same session [#284800]({{kib-pull}}284800).
+* Fixes Synthetics global parameters shared across all spaces being dropped from private location monitor configurations during all-spaces sync [#282575]({{kib-pull}}282575).
+
+## 9.5.2 [elastic-observability-9.5.2-release-notes]
+
+### Fixes [elastic-observability-9.5.2-fixes]
+* Fixes the metric threshold rule form silently showing no conditions when the source configuration request is slow or fails, instead of showing a loading or error state [#280121]({{kib-pull}}280121).
+* Fixes the {{product.apm}} agent configuration tutorial page exposing the APM Server secret token to users without APM write permissions [#283942]({{kib-pull}}283942).
+* Fixes an error loading maintenance window status on the Synthetics monitors overview for users with read-only access [#281894]({{kib-pull}}281894).
+
+## 9.5.1 [elastic-observability-9.5.1-release-notes]
+
+### Features and enhancements [elastic-observability-9.5.1-features-enhancements]
+* Shows attached maintenance windows in the Synthetics monitor details panel, resolving each window's ID to a title and linking directly to the **{{maint-windows-app}}** management page [#281853]({{kib-pull}}281853).
+* Adds smooth animated transitions to the Streams **Data lifecycle** phases preview bar when adding, removing, or editing lifecycle phases [#277149]({{kib-pull}}277149).
+* Adds an **Import from another stream** action to the Streams **Data lifecycle** tab, allowing users to copy a lifecycle configuration from another stream [#275948]({{kib-pull}}275948).
+
+### Fixes [elastic-observability-9.5.1-fixes]
+* Fixes an error when downloading agent policies that reuse objects by reference, caused by an `Unresolved alias` YAML serialization error [#280669]({{kib-pull}}280669).
+* Fixes Synthetics remote monitor Cross-Cluster Search queries to correctly scope to the target cluster [#278141]({{kib-pull}}278141).
+
+## 9.5.0 [elastic-observability-9.5.0-release-notes]
+
+### Features and enhancements [elastic-observability-9.5.0-features-enhancements]
+
+* Adds the `observability.investigation` skill to the {{agent}}, providing structured investigation methodology across all {{observability}} tools for service health, dependency analysis, and log and trace correlation [#262293]({{kib-pull}}262293).
+* Adds AI Agent as the default {{observability}} chat experience. [#260570]({{kib-pull}}260570).
+* Improves investigation skill matching in the AI Agent to more reliably load for alert-related queries [#269377]({{kib-pull}}269377).
+* Improves the AI Agent investigation skill with a hypothesis-driven methodology [#268973]({{kib-pull}}268973).
+* Adds a Service Map skill to the AI Agent for contextual service topology analysis [#263537]({{kib-pull}}263537).
+* Adds a `uri_parts` processor to Streams, parsing URI strings into ECS-aligned fields at write time [#265608]({{kib-pull}}265608).
+* Adds partitioning support to query-based Streams [#264765]({{kib-pull}}264765).
+* Renames the Streams **Retention** tab to **Data lifecycle** [#269476]({{kib-pull}}269476).
+* Adds a frozen phase configuration to the Streams **Data lifecycle** UI, allowing users to add, edit, and remove a frozen phase directly from the **Data lifecycle** page [#275706]({{kib-pull}}275706) [#274580]({{kib-pull}}274580).
+* Replaces the data retention modal in Streams with flyouts for editing the successful and failed data lifecycle [#273767]({{kib-pull}}273767) [#273872]({{kib-pull}}273872).
+* Enables attachments for all stream types by default [#265145]({{kib-pull}}265145).
+* Adds name validation for query stream creation [#264695]({{kib-pull}}264695).
+* Improves simulation feedback and AI prompt quality for Streams pipeline suggestions [#262789]({{kib-pull}}262789).
+* Improves the Streams user-guided partitioning workflow [#262594]({{kib-pull}}262594).
+* Adds a **Load more matching samples** option to Streams condition editors for loading additional matching log entries [#266175]({{kib-pull}}266175).
+* Adds stream navigation to the metrics details flyout [#265987]({{kib-pull}}265987).
+* Shows stream names and descriptions in the {{esql}} editor when completing index names [#261823]({{kib-pull}}261823).
+* Extends the Synthetics TLS certificate expiry rule to optionally cover browser monitor certificates, with opt-in controls for certificate origin and resource type filtering [#272325]({{kib-pull}}272325).
+* Shows TLS certificates observed by browser monitors on the Synthetics **Certificates** page [#271844]({{kib-pull}}271844).
+* Adds a **Remote cluster** filter to the Synthetics monitors overview when Cross-Cluster Search is enabled, allowing users to scope the monitor list to a specific remote cluster [#267849]({{kib-pull}}267849).
+* Improves Synthetics performance by bounding remote monitor latest-state queries to a run timestamp window and screenshot and step queries to a window around the check run's timestamp [#274333]({{kib-pull}}274333) [#273513]({{kib-pull}}273513).
+* Enables Synthetics to respect the `observability:searchExcludedDataTiers` advanced setting, allowing operators to exclude slow data tiers from Synthetics searches [#273418]({{kib-pull}}273418).
+* Adds the {{product.apm}} Service Map as a dashboard embeddable panel with KQL filter support and interactive popovers [#261195]({{kib-pull}}261195).
+* Adds the {{product.apm}} Service Map with a **Copy to dashboard** action and editable options for embedded service map panels [#272277]({{kib-pull}}272277).
+* Adds a floating options panel to the {{product.apm}} Service Map with alert, SLO, and anomaly status filters, layout orientation toggle, and show/hide controls [#263531]({{kib-pull}}263531).
+* Adds alert and SLO badge links to {{product.apm}} Service Map node popovers for at-a-glance service health [#263107]({{kib-pull}}263107).
+* Enables the SLO badge on the {{product.apm}} Service Map to open the SLO details flyout directly from the map [#262538]({{kib-pull}}262538).
+* Adds an {{product.apm}} Service Map preview to the {{observability}} **Alerts** page for service topology context [#268873]({{kib-pull}}268873).
+* Shows quick-filters and minimap on maximized {{product.apm}} Service Map dashboard panels [#274551]({{kib-pull}}274551).
+* Adds unified search controls and KQL filter support to the {{product.apm}} Service Map [#269550]({{kib-pull}}269550).
+* Adds context highlighting to the {{product.apm}} Service Map embeddable and focused map view [#266021]({{kib-pull}}266021).
+* Moves the {{product.apm}} Service Map controls menu to the right of the map toggle [#269705]({{kib-pull}}269705).
+* Adds a **Breakdown by** field selector to trace RED metrics charts in Discover, splitting latency, error rate, and throughput series by field values with a persistent legend. Breakdown state persists in app state and URL [#273969]({{kib-pull}}273969).
+* Adds throughput and infrastructure metrics correlation modes to {{product.apm}} correlations, identifying service dimensions correlated with throughput changes and infrastructure entities over-represented among slow transactions [#266704]({{kib-pull}}266704).
+* Truncates long service names in the {{product.apm}} **Traces** table with an ellipsis, shows the full name on hover [#275553]({{kib-pull}}275553).
+* Adds an advanced setting for configuring default log columns in {{product.apm}} trace samples [#275365]({{kib-pull}}275365).
+* Adds **Explore traces** entry points to the {{product.apm}} **Traces** page for opening trace context directly in Discover [#269283]({{kib-pull}}269283).
+* Replaces the **Health** column with an **Anomalies** column in the {{product.apm}} **Service Inventory** table, surfacing ML {{anomaly-detect}} data directly in the service list [#266194]({{kib-pull}}266194).
+* Improves the empty state on the {{product.apm}} service **Infrastructure** tab [#271090]({{kib-pull}}271090).
+* Adds a defensive check to ensure {{product.apm}} integration policy updates always include API keys in their configuration [#274647]({{kib-pull}}274647).
+* Adds a **Compare metrics in Discover** button to infrastructure metrics tables [#273406]({{kib-pull}}273406).
+* Serves infrastructure KPI metrics via client-side {{esql}} queries with optimized query patterns [#272091]({{kib-pull}}272091).
+* Allows searching by additional fields for infrastructure metrics views [#273935]({{kib-pull}}273935).
+* Synchronizes crosshair cursor position across all dashboard panels for correlated data analysis [#269297]({{kib-pull}}269297).
+* Shows stream names for Cross-Cluster Search and Cross-Cluster Proxy results in the Discover sidebar [#270169]({{kib-pull}}270169).
+* Adds recommended {{esql}} queries for metrics exploration as suggested queries in the {{esql}} editor [#259465]({{kib-pull}}259465).
+* Adds an {{esql}} pre-filter option to data controls, allowing users to limit option list values or constrain range slider bounds using an {{esql}} query [#266492]({{kib-pull}}266492).
+* Adds a warning severity tier to Custom Threshold rules, enabling a second threshold that fires at `warning` severity before the critical threshold is reached. [#275875]({{kib-pull}}275875).
+* Makes ML {{anomaly-detect}} alerts and Stack alerts visible on the {{observability}} **Alerts** page for users who have the corresponding feature privileges [#269718]({{kib-pull}}269718).
+* Adds a Stack Alerts feature privilege for users with alerts-only access to use alert actions [#273804]({{kib-pull}}273804).
+* Adds an `observabilityAlerts` feature privilege for {{observability}} alert access control [#273572]({{kib-pull}}273572).
+* Adds a query inspector to alert rules for reviewing the {{es}} queries executed during rule evaluation [#262354]({{kib-pull}}262354).
+* Moves the **Rules** page into **{{stack-manage-app}}** [#269568]({{kib-pull}}269568).
+* Updates the **Add data** API Endpoints section to display the managed {{es}} bulk endpoint when Managed Inputs is available, with appropriate API key creation for each endpoint type [#275817]({{kib-pull}}275817).
+* Integrates OpenTelemetry collector capability into {{agent}}. The EDOT Collector is no longer a separate product. You can deploy {{agent}} and run it in OpenTelemetry mode to collect and forward traces, metrics, and logs to Elastic {{observability}}. Configuration and components are unchanged. The EDOT Cloud Forwarder has been renamed to the Elastic Cloud Forwarder.
+* Makes {{k8s}} onboarding OpenTelemetry-first [#275012]({{kib-pull}}275012) [#271387]({{kib-pull}}271387).
+* Adds an Amazon CloudWatch (OpenTelemetry) quickstart tile to the **Cloud** category in **Add data** [#273736]({{kib-pull}}273736).
+* Adds support for the `OTEL_AGENT_NAMES` environment variable for identifying OpenTelemetry agent names, consistent with `EDOT_AGENT_NAMES` [#266630]({{kib-pull}}266630).
+* Persists flyout panel state across navigation so users return to the same flyout state when navigating back to a page [#266718]({{kib-pull}}266718).
+* Redesigns the **Add to Dashboard** workflow for improved usability [#264457]({{kib-pull}}264457).
+
+### Fixes [elastic-observability-9.5.0-fixes]
+
+* Fixes the AI Agent investigation skill to anchor time range queries to the alert start time when investigating an alert [#271983]({{kib-pull}}271983).
+* Fixes knowledge base recall in {{observability}} AI Assistant when the selected connector is an inference endpoint [#271753]({{kib-pull}}271753).
+* Fixes the **Explain this log entry** AI insight in the logs flyout collapsing and losing its state on auto-refresh [#268895]({{kib-pull}}268895).
+* Removes the **Try the new AI Agent** opt-in popover from the AI Assistant chat header and settings menu, as AI Agent is now the default experience [#264263]({{kib-pull}}264263).
+* Removes Beta labels and badges from the AI Agent chat experience, including the chat selection card, announcement modal, and {{observability}} opt-in tour [#264200]({{kib-pull}}264200).
+* Fixes the layout of the Elastic {{infer-cap}} Service (EIS) pricing callout [#262780]({{kib-pull}}262780).
+* Fixes Streams processing not being applied to a second OpenTelemetry metrics data stream when its first processing step is added [#269988]({{kib-pull}}269988).
+* Fixes the Streams **Significant Events** tab and import/export flyouts to correctly enforce the Enterprise license requirement [#268515]({{kib-pull}}268515).
+* Fixes an infinite loop in the Streams **Retention** tab [#268434]({{kib-pull}}268434).
+* Adds a flyout for deleting data lifecycle phases directly in the Streams UI [#269869]({{kib-pull}}269869).
+* Fixes {{observability}} index discovery for Streams data [#269633]({{kib-pull}}269633).
+* Fixes the Knowledge Indicator details flyout pushing page content in dark mode [#268282]({{kib-pull}}268282).
+* Retries log sample fetches with a smaller page size when an async search response size limit error is encountered [#268917]({{kib-pull}}268917).
+* Preserves user-typed source field names in the Streams processing chart query when a single source is specified [#266520]({{kib-pull}}266520).
+* Implements dimension pruning when switching data stream types in Streams to prevent unexpected dimension conflicts [#265464]({{kib-pull}}265464).
+* Fixes the **Modify suggestions** button in Streams so clicking it while the popover is open correctly closes the popover [#265254]({{kib-pull}}265254).
+* Fixes an issue where the edit filters quick action popover in embeddables remained open after the edit flyout was displayed, obstructing the panel edit UI [#264620]({{kib-pull}}264620).
+* Exposes the `canReadFailureStore` permission on a per-stream basis [#264087]({{kib-pull}}264087).
+* Fixes dimension type conflicts in Streams by casting dimension values [#263472]({{kib-pull}}263472).
+* Improves performance on the Streams listing page by batching ingestion document count queries [#274514]({{kib-pull}}274514).
+* Fixes `retest_on_failure: false` being ignored when updating an existing Synthetics monitor through the API [#277701]({{kib-pull}}277701).
+* Fixes Synthetics monitor label deletions not persisting after save [#274404]({{kib-pull}}274404).
+* Fixes the Synthetics monitor health API incorrectly reporting monitors as unhealthy when monitors, private locations, and {{fleet}} policies are distributed across multiple {{kib}} Spaces [#270540]({{kib-pull}}270540).
+* Fixes false **missing integration** warnings for project Synthetics monitors on private locations [#270137]({{kib-pull}}270137).
+* Fixes the **Failed Tests by Step** panel in Synthetics to update correctly when the time range changes [#263317]({{kib-pull}}263317).
+* Fixes the **SLOs** link in the {{product.apm}} SLO overview flyout to include all-environment SLOs [#273367]({{kib-pull}}273367).
+* Fixes the SLO details flyout crashing when expanded from the {{product.apm}} **Service Inventory**, and fixes the active alerts badge no longer switching to the **Alerts** tab when the flyout is already open [#271237]({{kib-pull}}271237).
+* Fixes the **SLO Overview** **No data** tile to correctly count newly created SLOs and SLOs whose summary transform has not yet produced a document [#266315]({{kib-pull}}266315).
+* Fixes a {{esql}} `verification_exception` when using the **View in Discover** link from the {{product.apm}} traces flyout on indices where `transaction.id` is unmapped [#278294]({{kib-pull}}278294).
+* Fixes crashes in the {{apm-app}} caused by missing or malformed URL query parameters [#276420]({{kib-pull}}276420).
+* Fixes the key column shrinking too narrow in {{product.apm}} metadata key-value tables [#275941]({{kib-pull}}275941).
+* Fixes the {{product.apm}} service **Logs** tab incorrectly filtering by `service.environment` [#275555]({{kib-pull}}275555).
+* Fixes duplicate {{product.apm}} {{anomaly-detect}} alerts by filtering ML results on `event.ingested` (result write time) instead of the anomaly bucket time [#275289]({{kib-pull}}275289).
+* Hides {{product.apm}} Service Map node controls when required fields are missing [#274879]({{kib-pull}}274879).
+* Fixes the **Open in Discover** link on alert details pages for {{product.apm}} alerts where no service environment is set [#272119]({{kib-pull}}272119).
+* Fixes the {{product.apm}} Service Map environment selector to be single-select [#271754]({{kib-pull}}271754).
+* Adds a minimum time guard to the trace change point aggregation to prevent errors on very short time ranges [#271350]({{kib-pull}}271350).
+* Makes ML {{anomaly-detect}} alerts and Stack alerts visible on the {{observability}} **Alerts** page for users who have the corresponding feature privileges [#270782]({{kib-pull}}270782).
+* Fixes horizontal scroll clipping on the {{product.apm}} **Traces** page [#269936]({{kib-pull}}269936).
+* Aligns {{product.apm}} Service Map anomaly severity colors with ML severity levels [#267278]({{kib-pull}}267278).
+* Fixes the {{product.apm}} Service Map embeddable flyout position to correctly overlay the map [#266138]({{kib-pull}}266138).
+* Fixes {{product.apm}} Service Map filter relayout, controls UI, and fit-view icon issues [#265275]({{kib-pull}}265275).
+* Fixes horizontal scrolling and overflow in {{product.apm}} data tables [#264992]({{kib-pull}}264992).
+* Aligns {{product.apm}} service navigation in serverless with stateful deployments [#263119]({{kib-pull}}263119).
+* Fixes {{product.apm}} routing and settings page navigation [#262723]({{kib-pull}}262723).
+* Fixes **Service Map** layout failures when the Dagre rendering algorithm encounters errors [#262240]({{kib-pull}}262240).
+* Fixes the **Hosts** page KPI tiles showing `N/A` and the **Hosts** table displaying stale data when the **Refresh** button is used with a relative time range after the page has been idle [#265515]({{kib-pull}}265515).
+* Hides the **Rules** entry from {{kib}} global search for users who have alerts-only access (`stackAlertsOnly`) without rules access [#278895]({{kib-pull}}278895).
+* Fixes alert untracking on the {{observability}} **Alert Details** page for alerts from non-observability rule types [#278643]({{kib-pull}}278643).
+* Fixes custom threshold and metric threshold rules dropping alert context fields when source data uses flat dotted keys (for example, `"host.hostname": "host1"`) instead of nested objects [#277354]({{kib-pull}}277354).
+* Fixes API key cloning to transmit metadata before the source key expires [#276245]({{kib-pull}}276245).
+* Fixes the Task Manager API key invalidation task from prematurely invalidating shared API keys still in use by other active tasks [#275157]({{kib-pull}}275157).
+* Fixes the **Cases** link in alert details routing to an internal URL instead of the Cases app when accessed from external apps [#275647]({{kib-pull}}275647).
+* Removes the `actionsAuthorization.execute` check from per-alert mute and unmute, fixing mute/unmute for users who have alert access but limited action execution permissions [#273392]({{kib-pull}}273392).
+* Fixes the Log threshold rule's alert details preview chart failing to render with a KQL syntax error when a criterion uses `matches phrase` or `does not match phrase` with values containing special characters such as `:` [#266783]({{kib-pull}}266783).
+* Fixes the active tab's query not running in the **Compose** Discover sandbox [#275853]({{kib-pull}}275853).
+* Fixes example log messages in the **Logs** → **Anomalies** page from overlapping and becoming unreadable [#273221]({{kib-pull}}273221).
+* Improves accessibility in the {{observability}} UI [#262975]({{kib-pull}}262975).
+* Fixes crashes caused by malformed URLs in plugins; affected pages now attempt automatic recovery [#257245]({{kib-pull}}257245).
+
+## 9.4.10 [elastic-observability-9.4.10-release-notes]
+
+:::{important}
+The 9.4.10 release contains fixes for potential security vulnerabilities. Check our [security advisory](https://discuss.elastic.co/c/announcements/security-announcements/31) for more details.
+:::
+
+There are no user-facing changes in {{observability}} for the 9.4.10 release.
+
+## 9.4.9 [elastic-observability-9.4.9-release-notes]
+
+### Fixes [elastic-observability-9.4.9-fixes]
+* Fixes the {{product.apm}} environment filter and dropdown not recognizing OpenTelemetry data that uses `deployment.environment.name` [#297170]({{kib-pull}}297170).
+* Fixes the Synthetics private location clean up timing out on large private locations by bumping each affected agent policy once after all deletions [#295492]({{kib-pull}}295492).
+* Fixes {{product.apm}} trace waterfall auto-refresh disrupting an open span or transaction details flyout by pausing auto-refresh while a flyout is open [#295429]({{kib-pull}}295429).
+
+## 9.4.8 [elastic-observability-9.4.8-release-notes]
+
+### Features and enhancements [elastic-observability-9.4.8-features-enhancements]
+* Adds a **Can run tests manually** sub-feature privilege to Synthetics, allowing read-only users to trigger on-demand tests for existing monitors without monitor write access [#282149]({{kib-pull}}282149).
+
+### Fixes [elastic-observability-9.4.8-fixes]
+* Fixes the AI Assistant **Help me understand this alert** action hanging when alerts lack entity context by skipping unscoped log rate and log category analyses [#290244]({{kib-pull}}290244).
+
+## 9.4.7 [elastic-observability-9.4.7-release-notes]
+
+### Features and enhancements [elastic-observability-9.4.7-features-enhancements]
+* Adds a **Can run tests manually** sub-feature privilege to Synthetics, allowing read-only users to trigger on-demand tests for existing monitors without monitor write access [#282149]({{kib-pull}}282149).
+
+### Fixes [elastic-observability-9.4.7-fixes]
+* Fixes Custom threshold and Metric threshold rules so grouped alerts stay active when **If there is no data** is set to **Do nothing** [#289623]({{kib-pull}}289623).
+* Fixes a 500 error when hovering over AWS RDS instances in the **Infrastructure Inventory** map tooltip, caused by unquoted ARN identifiers containing `:` characters being misinterpreted as KQL field-value separators [#288209]({{kib-pull}}288209).
+* Fixes a race that creates the SLO summary temporary index with the wrong `service.name` mapping, causing new SLOs to be missing from filters [#286871]({{kib-pull}}286871).
+* Fixes Synthetics global parameters shared across all spaces being dropped from private location monitor configurations during all-spaces sync [#282575]({{kib-pull}}282575).
+
+## 9.4.6 [elastic-observability-9.4.6-release-notes]
+
+### Fixes [elastic-observability-9.4.6-fixes]
+* Fixes Custom Threshold rules using the rate aggregation to correctly fire when a monitored counter increases from `0` to any positive value [#283973]({{kib-pull}}283973).
+
+## 9.4.5 [elastic-observability-9.4.5-release-notes]
+
+### Fixes [elastic-observability-9.4.5-fixes]
+* Fixes package policy deletions not forwarding the `asyncDeploy` option to agent policy updates, causing deletions to always block on synchronous agent policy recompilation [#282580]({{kib-pull}}282580).
+* Fixes Synthetics monitors to support referencing maintenance windows by name in addition to ID [#282570]({{kib-pull}}282570).
+
+## 9.4.4 [elastic-observability-9.4.4-release-notes]
+
+### Features and enhancements [elastic-observability-9.4.4-features-enhancements]
+
+* Truncates long service names in the {{product.apm}} **Traces** table with an ellipsis, shows the full name on hover [#275553]({{kib-pull}}275553).
+* Adds a defensive check to ensure {{product.apm}} integration policy updates always include API keys in their configuration [#274647]({{kib-pull}}274647).
+* Improves Synthetics performance by bounding screenshot and step queries to a window around the check run's timestamp [#273513]({{kib-pull}}273513).
+* Enables Synthetics to respect the `observability:searchExcludedDataTiers` advanced setting, allowing operators to exclude slow data tiers from Synthetics searches to reduce latency and search thread pool pressure [#273418]({{kib-pull}}273418).
+
+### Fixes [elastic-observability-9.4.4-fixes]
+
+* Fixes alert untracking on the {{observability}} **Alert Details** page for alerts from non-observability rule types [#278643]({{kib-pull}}278643).
+* Fixes `retest_on_failure: false` being ignored when updating an existing Synthetics monitor through the API [#277701]({{kib-pull}}277701).
+* Fixes crashes in the {{apm-app}} caused by missing or malformed URL query parameters [#276420]({{kib-pull}}276420).
+* Fixes the key column shrinking too narrow in {{product.apm}} metadata key-value tables [#275941]({{kib-pull}}275941).
+* Fixes the **Cases** link in alert details routing to an internal URL instead of the Cases app when accessed from external apps [#275647]({{kib-pull}}275647).
+* Fixes the {{product.apm}} service **Logs** tab incorrectly filtering by `service.environment` [#275555]({{kib-pull}}275555).
+* Fixes the Task Manager API key invalidation task from prematurely invalidating shared API keys still in use by other active tasks [#275157]({{kib-pull}}275157).
+* Fixes Synthetics monitor label deletions not persisting after save [#274404]({{kib-pull}}274404).
+* Fixes Streams processing not being applied to a second OpenTelemetry metrics data stream when its first processing step is added [#269988]({{kib-pull}}269988).
+
+## 9.4.3 [elastic-observability-9.4.3-release-notes]
+
+### Features and enhancements [elastic-observability-9.4.3-features-enhancements]
+* Improves investigation skill matching in the AI Agent to more reliably load for alert-related queries [#269377]({{kib-pull}}269377).
+* Improves the AI Agent investigation skill with a hypothesis-driven methodology [#268973]({{kib-pull}}268973).
+
+### Fixes [elastic-observability-9.4.3-fixes]
+* Fixes the **SLOs** link in the {{product.apm}} SLO overview flyout to include all-environment SLOs [#273367]({{kib-pull}}273367).
+* Fixes example log messages in the **Logs** → **Anomalies** page from overlapping and becoming unreadable [#273221]({{kib-pull}}273221).
+* Fixes the AI Agent investigation skill to anchor time range queries to the alert start time when investigating an alert [#271983]({{kib-pull}}271983).
+* Fixes knowledge base recall in Observability AI Assistant when the selected connector is an inference endpoint [#271753]({{kib-pull}}271753).
+
 ## 9.4.2 [elastic-observability-9.4.2-release-notes]
 
 ### Fixes [elastic-observability-9.4.2-fixes]
@@ -236,6 +726,33 @@ There are no user-facing changes in {{observability}} for the 9.4.1 release.
 * Fixes broken breadcrumbs and sidebar navigation for Data Visualizer and AIOps within solution views [#248167]({{kib-pull}}248167).
 * Fixes double scrollbars appearing in fullscreen flyouts [#247744]({{kib-pull}}247744).
 
+## 9.3.8 [elastic-observability-9.3.8-release-notes]
+
+### Features and enhancements [elastic-observability-9.3.8-features-enhancements]
+* Adds a defensive check to ensure {{product.apm}} integration policy updates always include API keys in their configuration [#274647]({{kib-pull}}274647).
+
+
+### Fixes [elastic-observability-9.3.8-fixes]
+* Fixes `retest_on_failure: false` being ignored when updating an existing Synthetics monitor through the API [#277701]({{kib-pull}}277701).
+* Fixes crashes in the {{apm-app}} caused by missing or malformed URL query parameters [#276420]({{kib-pull}}276420).
+* Fixes the **Cases** link in alert details routing to an internal URL instead of the Cases app when accessed from external apps [#275647]({{kib-pull}}275647).
+* Fixes the Task Manager API key invalidation task from prematurely invalidating shared API keys still in use by other active tasks [#275157]({{kib-pull}}275157).
+
+## 9.3.7 [elastic-observability-9.3.7-release-notes]
+
+### Features and enhancements [elastic-observability-9.3.7-features-enhancements]
+* Adds a defensive check to ensure {{product.apm}} integration policy updates always include API keys in their configuration [#274647]({{kib-pull}}274647).
+
+
+### Fixes [elastic-observability-9.3.7-fixes]
+* Fixes deleted monitor labels from reappearing on the next fetch [#274404]({{kib-pull}}274404).
+* Fixes Canvas autoplay from stopping at the first page [#272619]({{kib-pull}}272619).
+
+## 9.3.6 [elastic-observability-9.3.6-release-notes]
+
+### Fixes [elastic-observability-9.3.6-fixes]
+* Fixes example log messages in the **Logs** → **Anomalies** page from overlapping and becoming unreadable [#273221]({{kib-pull}}273221).
+* Fixes the **SLO Overview** **No data** tile to correctly count newly created SLOs and SLOs whose summary transform has not yet produced a document [#266315]({{kib-pull}}266315).
 
 ## 9.3.5 [elastic-observability-9.3.5-release-notes]
 

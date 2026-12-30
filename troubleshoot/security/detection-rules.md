@@ -47,6 +47,25 @@ For **self-managed** {{stack}} deployments only, this message might display when
 ::::
 
 
+## Rule privileges [rule-privileges-ts]
+
+::::{dropdown} Warning about required read privileges for indices you can access
+:name: rule-privileges-combined-patterns-ts
+
+You might receive the following warning for a rule even when your role clearly includes privileges for the index patterns:
+
+`This rule may not have the required read privileges to the following index patterns: [...]`
+
+This can happen when your role's index privileges are defined as a single, comma-separated pattern. When you enter multiple index patterns as one combined entry (for example, `auditbeat-*,filebeat-*`), the privileges aren't granted to each pattern individually, so the rule's privilege check fails.
+
+To fix this, itemize the index privileges so each pattern is its own entry:
+
+1. Go to the **Custom Roles** management page using the navigation menu or the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then edit the affected role.
+2. Split any combined, comma-separated index patterns into separate entries, then save the role.
+3. Edit and save the affected rule so it picks up the updated privileges. Turning a rule off and on does not refresh its privileges.
+::::
+
+
 ## {{ml-cap}} rules [ML-rules-ts]
 
 ::::{dropdown} {{ml-cap}} rule is failing and a required {{ml}} job is stopped
@@ -169,6 +188,19 @@ For **non-aggregating** {{esql}} detection rules, the engine uses document `_id`
 
 ## Rule executions
 
+### Troubleshoot rule timeouts caused by search load [security-search-capacity]
+```{applies_to}
+serverless:
+  security: ga
+```
+
+If many detection rules time out or fail at around the same time, your project might be running out of search capacity. Other signs include `Request timed out` errors in {{kib}}, circuit breaker exceptions, and slower queries in Discover. To check rule outcomes, use the [**Rule Monitoring** tab](/solutions/security/detect-and-alert/monitor-rule-executions.md#rule-monitoring-tab).
+
+To fix the problem:
+
+1. Reduce the search load from your rules. For what to change, refer to [Keep rules running on time](/solutions/security/detect-and-alert/plan-rule-performance.md#rule-performance-best-practices).
+2. If rules still time out, contact Elastic Support to request more search capacity. To learn how {{ecloud}} sizes your project's search capacity, refer to [How search capacity works](/solutions/security/detect-and-alert/plan-rule-performance.md#rule-performance-search-capacity).
+
 
 ### Troubleshoot missing alerts [troubleshoot-signals]
 
@@ -200,6 +232,7 @@ If you see gaps for numerous rules:
 
 * If you restarted {{kib}} when many rules were activated, try deactivating them and then reactivating them in small batches at staggered intervals. This ensures {{kib}} does not attempt to run all the rules at the same time.
 * Consider adding another {{kib}} instance to your environment.
+* {applies_to}`security: ga` If rules time out or fail alongside the gaps, your project might be running out of search capacity. Refer to [Troubleshoot rule timeouts caused by search load](#security-search-capacity).
 
 ::::
 
@@ -227,7 +260,7 @@ For example, say an event occurred at 10:00 but wasn’t ingested into {{es}} un
 :applies_to: {stack: ga 9.4+, serverless: ga}
 
 
-If detection rules are not creating expected alerts or appear to be missing data, the **Include data stream namespaces in rule execution** [advanced setting](../../solutions/security/get-started/configure-advanced-settings.md#included-data-stream-namespaces-rule-execution) might be limiting which documents are searched. When configured, only events with a matching `data_stream.namespace` value are queried by all rules in the {{kib}} space.
+If detection rules are not creating expected alerts or appear to be missing data, the `securitySolution:includedDataStreamNamespacesForRuleExecution` [advanced setting](kibana://reference/advanced-settings.md#kibana-siem-settings) might be limiting which documents are searched. When configured, only events with a matching `data_stream.namespace` value are queried by all rules in the {{kib}} space.
 
 To verify:
 

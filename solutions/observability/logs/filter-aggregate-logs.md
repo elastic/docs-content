@@ -19,11 +19,6 @@ This guide shows you how to:
 * [Filter logs](/solutions/observability/logs/filter-aggregate-logs.md#logs-filter): Narrow down your log data by applying specific criteria.
 * [Aggregate logs](/solutions/observability/logs/filter-aggregate-logs.md#logs-aggregate): Analyze and summarize data to find patterns and gain insight.
 
-:::{agent-skill}
-:url: https://github.com/elastic/agent-skills/tree/main/skills/observability/logs-search
-:::
-
-
 ## Before you get started [logs-filter-and-aggregate-prereq]
 
 ::::{note}
@@ -90,7 +85,7 @@ Filter your data using the fields you’ve extracted so you can focus on log dat
 
 Discover is a tool that provides views of your log data based on data views and index patterns. To open **Discover**, find `Discover` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 
-From Discover, open the `logs-*` or `All logs` data views from the **Data views** menu. From here, you can use the [{{kib}} Query Language (KQL)](/explore-analyze/query-filter/languages/kql.md) in the search bar to narrow down the log data that’s displayed. For example, you might want to look into an event that occurred within a specific time range.
+If Discover opens in {{esql}} mode, [switch to classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode). Then open the `logs-*` or `All logs` data views from the **Data views** menu. From here, you can use the [{{kib}} Query Language (KQL)](/explore-analyze/query-filter/languages/kql.md) in the search bar to narrow down the log data that’s displayed. For example, you might want to look into an event that occurred within a specific time range.
 
 Add some logs with varying timestamps and log levels to your data stream:
 
@@ -117,13 +112,7 @@ For this example, let’s look for logs with a `WARN` or `ERROR` log level that 
     ```text
     log.level: ("ERROR" or "WARN")
     ```
-1. Click the current time range, select **Absolute**, and set the **Start date** to `Apr 14, 2025 @ 00:00:00.000`.
-
-    ![Set the time range start date](../../images/serverless-logs-start-date.png "")
-
-1. Click the end of the current time range, select **Absolute**, and set the **End date** to `Apr 15, 2025 @ 23:59:59.999`.
-
-    ![Set the time range end date](/solutions/images/serverless-logs-end-date.png "")
+1. Set the time filter to an absolute range that starts at `Apr 14, 2025 @ 00:00:00.000` and ends at `Apr 15, 2025 @ 23:59:59.999`.
 
 
 Under the **Documents** tab, you’ll see the filtered log data matching your query.

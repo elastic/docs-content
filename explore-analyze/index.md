@@ -12,14 +12,14 @@ products:
   - id: kibana
 description: Explore and analyze your data with Kibana. Query, filter, visualize,
   and create interactive dashboards to gain insights from your Elasticsearch data.
-  Utilize machine learning, geospatial analysis, and more.
+  Use machine learning, geospatial analysis, and more.
 ---
 
 # Explore and analyze data with Kibana
 
 $$$elasticsearch-explore-your-data-visualizations-save-to-the-visualize-library$$$
 
-The Elasticsearch platform and its UI, also known as Kibana, provide a comprehensive suite of tools to help you search, interact with, explore, and analyze your data effectively. These features empower you to gain deep insights, uncover trends, and take actionable steps based on your findings. This page is an overview of the key capabilities.
+The Elastic platform and its UI, also known as Kibana, provide a comprehensive suite of tools to help you search, interact with, explore, and analyze your data effectively. These features empower you to gain deep insights, uncover trends, and take actionable steps based on your findings. This page is an overview of the key capabilities.
 
 ## Querying and filtering
 
@@ -122,7 +122,7 @@ Sample data sets come with sample visualizations, dashboards, and more to help y
 
 1. Open the **Integrations** page from the navigation menu or using the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. In the list of integrations, select **Sample Data**.
-3. On the page that opens, select **Other sample data sets**.
+3. {applies_to}`stack: ga 9.0-9.3` On the page that opens, select **Other sample data sets**.
 4. Install the sample data sets that you want.
 
 Once installed, you can access the sample data in the various {{kib}} apps available to you.

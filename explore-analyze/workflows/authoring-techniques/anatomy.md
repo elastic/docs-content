@@ -15,52 +15,13 @@ products:
 
 # Anatomy of a workflow [workflows-anatomy]
 
-A workflow definition has eleven top-level fields. Most of them are optional. This page is the reference for all of them.
+A workflow definition combines identity, triggers, settings, and steps in top-level fields. Most fields are optional. This page is the reference for all fields.
 
 ## The complete workflow shape [workflows-anatomy-shape]
 
 The `inputs` field can sit at the top of the workflow or inside a `manual` trigger, depending on your version. Use the tabs to see each form.
 
 ::::{applies-switch}
-
-:::{applies-item} stack: preview 9.3, ga 9.4
-```yaml
-name: slo-breach-response            # identity
-description: Investigate and mitigate SLO breaches.
-enabled: true                        # activation
-tags:                                # for filtering and organization
-  - observability
-  - slo
-
-version: "1"                         # schema version
-
-triggers:                            # when it runs
-  - type: manual
-
-inputs:                              # runtime parameters (optional)
-  - name: service_name
-    type: string
-    required: true
-
-consts:                              # reusable constants (optional)
-  severity_threshold: 70
-
-outputs:                             # declared output schema (optional)
-  - name: result
-    type: string
-
-settings:                            # global behavior (optional)
-  timeout: "5m"
-  concurrency:
-    strategy: drop
-
-steps:                               # what it does
-  - name: investigate
-    type: elasticsearch.esql.query
-    with:
-      query: "..."
-```
-:::
 
 :::{applies-item} { stack: ga 9.5+, serverless: ga }
 ```yaml
@@ -100,6 +61,45 @@ steps:                               # what it does
 ```
 :::
 
+:::{applies-item} stack: preview =9.3, ga =9.4
+```yaml
+name: slo-breach-response            # identity
+description: Investigate and mitigate SLO breaches.
+enabled: true                        # activation
+tags:                                # for filtering and organization
+  - observability
+  - slo
+
+version: "1"                         # schema version
+
+triggers:                            # when it runs
+  - type: manual
+
+inputs:                              # runtime parameters (optional)
+  - name: service_name
+    type: string
+    required: true
+
+consts:                              # reusable constants (optional)
+  severity_threshold: 70
+
+outputs:                             # declared output schema (optional)
+  - name: result
+    type: string
+
+settings:                            # global behavior (optional)
+  timeout: "5m"
+  concurrency:
+    strategy: drop
+
+steps:                               # what it does
+  - name: investigate
+    type: elasticsearch.esql.query
+    with:
+      query: "..."
+```
+:::
+
 ::::
 
 ## Field reference [workflows-anatomy-fields]
@@ -115,7 +115,7 @@ steps:                               # what it does
 | [`inputs`](#workflows-anatomy-inputs) | object or `Input[]` | No | Runtime parameters the workflow accepts. Values provided at invocation time become `{{ inputs.<name> }}` inside the workflow. On 9.5+, defined under the `manual` trigger. |
 | [`consts`](#workflows-anatomy-consts) | object | No | Constant values reusable as `{{ consts.<name> }}`. Use for thresholds, index names, or other values you want to name. |
 | [`outputs`](#workflows-anatomy-outputs) | object or `Output[]` | No | Declared output schema. Required for workflows invoked through [composition](/explore-analyze/workflows/steps/composition.md) — the parent needs to know the child's output shape. |
-| [`settings`](#workflows-anatomy-settings) | object | No | Global behavior: timeout, timezone, concurrency, global error handling, output-size cap. Refer to [Workflow settings](/explore-analyze/workflows/authoring-techniques/settings.md). |
+| [`settings`](#workflows-anatomy-settings) | object | No | Global behavior: execution identity, timeout, timezone, concurrency, global error handling, and output-size cap. Refer to [Workflow settings](/explore-analyze/workflows/authoring-techniques/settings.md). |
 | [`steps`](#workflows-anatomy-steps) | `Step[]` | Yes | Ordered list of steps to execute. Refer to [Steps](/explore-analyze/workflows/steps.md). |
 
 ## `name` — workflow identity [workflows-anatomy-name]
@@ -185,25 +185,11 @@ That workflow can be run on demand and also runs hourly automatically. Refer to 
 
 `inputs` declare values the workflow expects at invocation time. They're what the user types in the **Run** modal, or what an API caller provides in the request body.
 
+The trigger defines *when* a workflow runs; inputs define *what values* it accepts at runtime. A manual-triggered workflow typically has explicit inputs the user fills in. An alert-triggered workflow usually has no inputs, because the alert payload arrives as `event` automatically. You can still add inputs if you need values the alert payload doesn't carry.
+
 The location of `inputs` in the YAML depends on your version. On stack 9.4 and earlier, `inputs` sits at the top level of the workflow. From stack 9.5+ and on serverless, new workflows place `inputs` inside the `manual` trigger; existing top-level workflows continue to run.
 
 ::::{applies-switch}
-
-:::{applies-item} stack: preview 9.3, ga 9.4
-```yaml
-inputs:
-  - name: alert_id
-    type: string
-    required: true
-  - name: severity
-    type: choice
-    options: [low, medium, high, critical]
-    default: medium
-  - name: dry_run
-    type: boolean
-    default: false
-```
-:::
 
 :::{applies-item} { stack: ga 9.5+, serverless: ga }
 ```yaml
@@ -223,6 +209,22 @@ triggers:
 ```
 :::
 
+:::{applies-item} stack: preview =9.3, ga =9.4
+```yaml
+inputs:
+  - name: alert_id
+    type: string
+    required: true
+  - name: severity
+    type: choice
+    options: [low, medium, high, critical]
+    default: medium
+  - name: dry_run
+    type: boolean
+    default: false
+```
+:::
+
 ::::
 
 Inside the workflow, reference them as `{{ inputs.alert_id }}` (the reference form is the same in either placement).
@@ -230,7 +232,8 @@ Inside the workflow, reference them as `{{ inputs.alert_id }}` (the reference fo
 Supported input types are `string`, `number`, `boolean`, `choice` (with an `options` array), and `array` (with optional `minItems` and `maxItems`). `required` defaults to `false`; provide a `default` to give optional inputs a fallback value. The legacy array-of-fields form documented here is being migrated to a JSON Schema form; both are accepted today.
 
 :::{note}
-The trigger defines *when* a workflow runs. Inputs define *what values* it accepts at runtime. A manual-triggered workflow typically has explicit inputs the user fills in. An alert-triggered workflow usually has no inputs, because the alert payload arrives as `event` automatically. You can still add inputs if you need values the alert payload doesn't carry.
+:applies_to: {"stack": "ga 9.5+", "serverless": "ga"}
+A `default` value can be a Liquid expression as well as a literal. For example, `default: "{{ 'now' | date: '%Y-%m-%dT%H:%M:%SZ' }}"` resolves to the current timestamp each time the workflow runs, instead of staying the literal template string. On {{stack}} 9.3–9.4, only literal defaults resolve. A Liquid expression in `default` is passed through as-is.
 :::
 
 ## `consts` — named constants [workflows-anatomy-consts]
@@ -241,14 +244,13 @@ The trigger defines *when* a workflow runs. Inputs define *what values* it accep
 consts:
   watch_index: "security.watch.findings"
   threshold: 0.85
-  slack_channel: "#soc-oncall"
 
 steps:
   - name: post
-    type: slack.postMessage
+    type: slack
+    connector-id: "soc-oncall-slack"
     with:
-      channel: "{{ consts.slack_channel }}"
-      text: "Threshold {{ consts.threshold }} exceeded."
+      message: "Findings in {{ consts.watch_index }} exceeded threshold {{ consts.threshold }}."
 ```
 
 Constants are evaluated once at workflow load. They don't have access to `inputs`, `steps`, or `event`. Use a [`data.set` step](/explore-analyze/workflows/steps/data.md#data-set) if you need a dynamic value.
@@ -271,10 +273,11 @@ A workflow that doesn't declare outputs can still complete successfully. `output
 
 ## `settings` — global behavior [workflows-anatomy-settings]
 
-`settings` is the grab bag for workflow-wide behavior: timeout, timezone, concurrency, and global error handling.
+`settings` controls workflow-wide behavior, such as execution identity, timeout, timezone, concurrency, and global error handling.
 
 ```yaml
 settings:
+  run_as: "<service-account-id>" <1>
   timeout: "10m"
   timezone: "America/Los_Angeles"
   max-step-size: "10mb"
@@ -287,8 +290,9 @@ settings:
       max-attempts: 2
       delay: "10s"
 ```
+1. {applies_to}`stack: ga 9.6+` Runs every execution with the specified user-managed service account. Replace `<service-account-id>` with the account's ID. Refer to [Run a workflow as a service account](/explore-analyze/workflows/authoring-techniques/run-workflow-as-service-account.md).
 
-Every field in `settings` is optional. The full reference with per-field semantics lives on the [Workflow settings page](/explore-analyze/workflows/authoring-techniques/settings.md).
+Every field in `settings` is optional. The full reference with per-field semantics is available in [](/explore-analyze/workflows/authoring-techniques/settings.md).
 
 ## `steps` — the body of the workflow [workflows-anatomy-steps]
 
@@ -316,7 +320,8 @@ When you invoke a workflow — manually, on schedule, or through a trigger — t
 
 | State | Meaning |
 |---|---|
-| `pending` | The execution is queued and waiting to start. |
+| `queued` {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` | The execution is in the concurrency backlog waiting for a slot to open. Distinct from `pending`. Appears in the execution view with a **Queued** status. Refer to [Concurrency control](/explore-analyze/workflows/authoring-techniques/settings.md#workflows-settings-concurrency). |
+| `pending` | The execution is scheduled and waiting to start. |
 | `running` | At least one step is executing. |
 | `waiting` | The workflow has paused on a [`wait`](/explore-analyze/workflows/steps/wait.md) step. Returns to `running` when the timer fires. |
 | `waiting_for_input` | The workflow has paused on a [`waitForInput`](/explore-analyze/workflows/steps/wait-for-input.md) step. Returns to `running` when the input arrives. |
@@ -325,13 +330,14 @@ When you invoke a workflow — manually, on schedule, or through a trigger — t
 | `failed` | Terminal. A step failed and `on-failure` did not recover. |
 | `cancelled` | Terminal. The operator cancelled the run, or the concurrency strategy stopped it. |
 | `timed_out` | Terminal. The workflow exceeded its `settings.timeout`. |
-| `skipped` | Terminal. The concurrency `drop` strategy skipped this run because another execution was already in flight. |
+| `skipped` | Terminal. The run was discarded: the concurrency `drop` strategy skipped it because another execution was already in flight, or a `queue` backlog exceeded `queue-size` or `queue-ttl`. |
 
 Five states are terminal: `completed`, `failed`, `cancelled`, `timed_out`, and `skipped`. Every terminal execution reports its usage to the consumption metering system. Refer to the [Workflow settings page](/explore-analyze/workflows/authoring-techniques/settings.md) for how concurrency and execution metering interact.
 
 ## Related [workflows-anatomy-related]
 
 - [Workflow settings](/explore-analyze/workflows/authoring-techniques/settings.md): The full `settings` reference.
+- {applies_to}`stack: ga 9.6+` [Run a workflow as a service account](/explore-analyze/workflows/authoring-techniques/run-workflow-as-service-account.md): Assign a stable, least-privilege execution identity.
 - [Choose the right step](/explore-analyze/workflows/authoring-techniques/choose-the-right-step.md): Decision aid for picking step types.
 - [Steps overview](/explore-analyze/workflows/steps.md): The step catalog.
 - [Triggers overview](/explore-analyze/workflows/triggers.md): The trigger catalog.

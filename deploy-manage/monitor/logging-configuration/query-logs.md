@@ -8,6 +8,7 @@ products:
   - id: "cloud-hosted"
   - id: "cloud-kubernetes"
   - id: "cloud-enterprise"
+navigation_title: Query logging
 ---
 
 # Query logging in {{es}}
@@ -20,6 +21,11 @@ The following query types are supported:
 - `esql`: [{{esql}}](elasticsearch://reference/query-languages/esql.md) queries
 - `eql`: [EQL](elasticsearch://reference/query-languages/eql/eql-syntax.md) queries
 - `sql`: [SQL](elasticsearch://reference/query-languages/sql.md) queries
+- `promql`: [PromQL API](elasticsearch://reference/query-languages/promql/promql-http-api.md) queries {applies_to}`stack: ga 9.6`
+
+:::{note}
+On ECE, query logging requires version 4.2 or later.
+:::
 
 ## When to use query logging
 
@@ -38,6 +44,8 @@ Query logging uses an asynchronous mechanism that does not block query execution
 ### Migrate to query logging
 
 Query logging supersedes [slow logs](/deploy-manage/monitor/logging-configuration/slow-logs.md) and [ES|QL query logging](elasticsearch://reference/query-languages/esql/esql-query-log.md). We recommend migrating to query logging for more comprehensive and robust logging.
+
+If you use [HTTP request body auditing](/deploy-manage/monitor/stack-audit-logging/auditing-http-request-bodies.md) to trace queries, migrate that use case to query logging. Continue using audit logging for security events and compliance.
 
 To migrate:
 
@@ -71,6 +79,12 @@ The following configuration options are available. Set them in `elasticsearch.ym
 - `elasticsearch.querylog.threshold`: Sets the request duration threshold (in [time units](elasticsearch://reference/elasticsearch/rest-apis/api-conventions.md#time-units), like `100ms` or `5s`) for logging events. If greater than 0, only requests with durations equal to or greater than the threshold are logged. The default is 0.
 - `elasticsearch.querylog.include.user`: Enables or disables logging of user information. Set to `false` to disable. Defaults to `true`.
 - `elasticsearch.querylog.include.system_indices`: Controls whether queries targeting only system indices are included in the logs. Set to `true` to include them. Defaults to `false`.
+- `elasticsearch.querylog.vector_format`: Controls how vectors in the logged Query DSL body are written. {applies_to}`stack: ga 9.7`
+  - `raw` (default): Vectors are logged as they were parsed. Float vectors are logged as an array of numbers, and byte vectors and vectors supplied as encoded strings are logged as strings.
+  - `base64`: Float vectors are logged as a compact base64 string of the vector's big-endian `float32` bytes. Other vectors are logged as with `raw`. A query that supplies a numeric array for a `byte` or `bit` field is also logged as `float32` bytes, so it cannot be replayed as logged. Use `raw` if you need to replay logged queries against those fields.
+  - `elided`: No vector contents are logged. Float vectors are logged as an empty array and all other vectors as an empty string.
+
+  This setting applies to the Query DSL only. Vectors in {{esql}} queries (named parameters and literal vectors), in `script_score` parameters, and in `wrapper` queries are logged as written.
 
 ### Set up by deployment type
 
@@ -99,7 +113,12 @@ ECK clusters automatically collect from the `*_querylog.json` path using the def
 
 :::::
 
-:::::{applies-item} { self:, ece: }
+:::::{applies-item} { self:, ece: ga 4.2 }
+
+:::{note}
+
+On ECE, query logging requires version 4.2 or later.
+:::
 
 To set up query logging on self-managed or ECE clusters:
 
@@ -145,7 +164,10 @@ The [`elasticsearch` Elastic Agent integration](https://www.elastic.co/docs/refe
 
 Install the assets from Fleet (or the integration's Assets tab) when you are ready to explore the indexed stream.
 
-Alternatively, [create a data view](/explore-analyze/find-and-organize/data-views.md) for `logs-elasticsearch.querylog-*` and use **Discover** to filter on `event.dataset: elasticsearch.querylog`.
+Alternatively, use **Discover** to explore the query logs:
+
+* In {{esql}} mode, enter `FROM logs-elasticsearch.querylog-*`.
+* In classic mode, [create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) for `logs-elasticsearch.querylog-*`, then filter on `event.dataset: elasticsearch.querylog`.
 
 ## Example query log entries
 
@@ -318,15 +340,25 @@ Using parent task and node IDs, you can correlate the log entries of queries ini
 These fields are specific to query logging and common for all query languages.
 
 - `elasticsearch.querylog.type`: The type of operation (`dsl`, `esql`, `sql`, `eql`).
+	-  `promql` support: {applies_to}`stack: ga 9.6` 
+
 - `elasticsearch.querylog.took`: How long the request took to complete, in nanoseconds. This is the same value as `event.duration`.
 - `elasticsearch.querylog.took_millis`: How long (in milliseconds) the request took to complete.
 - `elasticsearch.querylog.timed_out`: Boolean specifying whether the query timed out.
 - `elasticsearch.querylog.query`: The query text (depending on the query language, could be string or JSON).
-- `elasticsearch.querylog.indices`: Array containing the indices that were requested. These may not be fully resolved. May contain wildcards and index expressions, and it is not guaranteed these resolve to any specific index or exist at all. Not supported for `sql` or `esql` queries.
-- `elasticsearch.querylog.result_count`: The number of results actually returned in the response.
+- `elasticsearch.querylog.indices`: Array containing the indices that were requested. These may not be fully resolved. May contain wildcards and index expressions, and it is not guaranteed these resolve to any specific index or exist at all. Support limitations:
+  - Not supported for `sql` queries.
+  - `esql` queries support: {applies_to}`stack: ga 9.5`
 - `elasticsearch.querylog.is_system`: If system index logging is enabled, indicates whether the request was performed only on system indices.
+- `elasticsearch.querylog.params`: Query parameters, if [parameterized query](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-params) was used. Only supported for `sql` and `esql`. Positional parameters are reported under the field name `?`. {applies_to}`stack: ga 9.5`
+- `elasticsearch.querylog.settings`: The settings applied to the query. {applies_to}`stack: ga 9.6`
+- `elasticsearch.querylog.filter`: The query [filter](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-filtering), if the query used one. Supported for `esql`, `sql` and `eql`. {applies_to}`stack: ga 9.5`
+- `elasticsearch.querylog.result_count`: The number of results actually returned in the response.
 - `elasticsearch.querylog.has_aggregations`: For a `dsl` search result, this boolean flag specifies whether the result has a non-empty aggregations section.
 - `elasticsearch.querylog.shards.successful`, `elasticsearch.querylog.shards.skipped`, `elasticsearch.querylog.shards.failed`: How many shards were successful, skipped, and failed during the query execution.
+- `elasticsearch.querylog.resources.load_ns`: The total time that the query ran in search thread pools, added up across all nodes and shards, in nanoseconds. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.resources.cpu_ns`: The part of the load time that the query's threads spent on CPU, in nanoseconds. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.resources.wait_ns`: The time that the query waited before it could run, in nanoseconds. {applies_to}`stack: ga 9.7`
 
 #### Cross-cluster query fields
 
@@ -352,9 +384,14 @@ Each query language may also include its own fields, prefixed with `elasticsearc
 ### Fields specific to {{esql}}
 
 - `elasticsearch.querylog.esql.profile.*.took`: {{esql}} query profiling metrics, in nanoseconds
-
+- `elasticsearch.querylog.esql.data_sources`: Array containing the list of [federated data sources](elasticsearch://reference/query-languages/esql/esql-data-federation-sources.md) used in the query. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.esql.datasets`: Array containing the list of [federated datasets](elasticsearch://reference/query-languages/esql/esql-data-federation-datasets.md) used in the query. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.esql.views`: Array containing the list of [views](elasticsearch://reference/query-languages/esql/esql-views.md) used in the query. {applies_to}`stack: ga 9.7`
+- `elasticsearch.querylog.esql.view_settings`: The [view settings](elasticsearch://reference/query-languages/esql/esql-views.md#query-settings) used for the query, if any were provided with the [`SET` command](elasticsearch://reference/query-languages/esql/directives/set.md). {applies_to}`stack: ga 9.7`
+ `elasticsearch.querylog.esql.time_range_filter.from`, `elasticsearch.querylog.esql.time_range_filter.to`: If the query contains a time range filter, this records the beginning and end of the time interval, as date values. {applies_to}`stack: ga 9.7`
 
 ## Related pages 
 
 - [Query activity](/deploy-manage/monitor/query-activity.md)
 - [Tune for search speed](/deploy-manage/production-guidance/optimize-performance/search-speed.md)
+- [Optimize {{esql}} query performance](elasticsearch://reference/query-languages/esql/esql-query-performance.md)

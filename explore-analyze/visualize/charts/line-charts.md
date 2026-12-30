@@ -3,7 +3,7 @@ navigation_title: Line charts
 applies_to:
   stack: ga
   serverless: ga
-description: Instructions and best practices for building line charts with Kibana Lens in Elastic.
+description: Create line charts to visualize how metrics evolve over time, spot seasonal patterns, and detect spikes or regressions.
 products:
   - id: kibana
   - id: cloud-serverless
@@ -17,11 +17,18 @@ products:
 
 Line charts are ideal for visualizing how metrics evolve over time, spotting seasonal patterns, and detecting spikes or regressions at a glance. Use them for KPIs like response time, error rate, throughput, or utilization, and compare multiple series or previous periods on the same chart. You can create line charts from any numeric data using aggregations (for example, `Average`, `Percentile`, `Counter rate`) or with custom [formulas](../lens.md#lens-formulas).
 
-You can create line charts in {{kib}} using [**Lens**](../lens.md).
+You can build a line chart in {{kib}} in either of these ways:
+
+- [With the point-and-click editor](#build-a-line-chart)
+- [With an {{esql}} query](#build-a-line-chart-with-esql)
+
+To automate chart or dashboard creation, use the [Dashboards and Visualizations APIs](../../dashboards/create-dashboards-programmatically.md). To create dashboards from natural-language instructions, use [{{agent-builder}} or the {{product.kibana}} dashboards agent skill](../../dashboards/create-dashboards-using-ai.md).
 
 ![Example Lens line chart](../../images/kibana-line-new.png)
 
-## Build a line chart
+## Create a line chart [create-a-line-chart]
+
+### Create a line chart with the point-and-click editor [build-a-line-chart]
 
 :::{include} ../../_snippets/lens-prerequisites.md
 :::
@@ -29,11 +36,11 @@ You can create line charts in {{kib}} using [**Lens**](../lens.md).
 To build a line chart:
 
 ::::::{stepper}
+:toc: false
 
 :::::{step} Access Lens
-**Lens** is {{kib}}'s main visualization editor. You can access it:
-- From a dashboard: On the **Dashboards** page, open or create the dashboard where you want to add a line chart, then add a new visualization.
-- From the **Visualize library** page by creating a new visualization.
+:::{include} ../../_snippets/access-lens.md
+:::
 :::::
 
 :::::{step} Set the visualization to Line
@@ -51,30 +58,63 @@ Optionally:
    - You can click the **Add layer** icon {icon}`plus_square` to integrate additional visualizations, [annotations](../lens.md#add-annotations), or a [reference line](../lens.md#add-reference-lines).
 
 The chart preview updates to show one or more lines plotted over time. Each line represents a series, and data points are connected to show trends.
+
+Refer to [](#settings) for all data configuration options for your line chart.
 :::::
 
-:::::{step} Customize the chart to follow best practices
-You can tweak the appearance of your chart by adjusting axes, legends, and series styles from the chart settings. Consider the following best practices:
+:::::{step} Save the chart
+:::{include} ../../_snippets/save-visualization.md
+:::
+:::::
+
+::::::
+
+### Create a line chart with an {{esql}} query [build-a-line-chart-with-esql]
+
+:::{include} ../../_snippets/esql-visualization-prerequisites.md
+:::
+
+A time-series line chart needs a time-bucket column for its horizontal axis and a numeric metric column to plot for each bucket. In this query, `WHERE` applies the dashboard time range, `BUCKET` divides that range into 50 adaptive groups, and `COUNT` returns one metric value for each group:
+
+```esql
+FROM kibana_sample_data_logs
+| WHERE @timestamp <= ?_tend AND @timestamp > ?_tstart
+| STATS requests = COUNT(*) BY time_bucket = BUCKET(@timestamp, 50, ?_tstart, ?_tend)
+```
+
+If your time field isn't named `@timestamp`, replace `@timestamp` with that field in both `WHERE` and `BUCKET` so the dashboard time range applies. Refer to [](../../query-filter/languages/esql-kibana.md#_custom_time_parameters).
+
+{applies_to}`stack: preview 9.2-9.3, ga 9.4+` If you query a [time series data stream](/manage-data/data-store/data-streams/time-series-data-stream-tsds.md), start with the [`TS`](elasticsearch://reference/query-languages/esql/commands/ts.md) command instead of `FROM`.
+
+To build the chart:
+
+1. [Create an {{esql}} visualization](../esorql.md#_create_from_dashboard) and run the query.
+2. Set the visualization type to **Line**.
+3. Assign `time_bucket` to the **Horizontal axis** and `requests` to the **Vertical axis**.
+4. Customize the chart appearance using the [line chart settings](#settings).
+5. Select **Apply and close**.
+
+The chart preview shows how the request count changes over time.
+
+::::{tip}
+:applies_to: { "serverless": "ga", "stack": "ga 9.6+" }
+
+If you want the chart to show the results of more than one query, you can add a layer for each query. Refer to [Add multiple layers to {{esql}} charts](../esorql.md#esql-viz-multi-layer).
+::::
+
+## Apply line chart best practices [line-chart-best-practices]
+
+After building the chart with the point-and-click editor or an {{esql}} query, customize its appearance for your data and audience:
 
 **Use color wisely**
-:   Assign colors that match your users' expectations and consider your specific context. 
+:   Assign colors that match your users' expectations and consider your specific context.
 
     {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Lens automatically applies the **Elastic (line optimized)** palette to line charts, which reorders colors for better contrast between adjacent series. You can override this by manually selecting a different palette.
 
 **Provide context**
 :   Add a legend and descriptive axis titles, or remove them for obvious axes.
 
-For more chart configuration options, go to the [Line chart settings](#settings) section.
-
-For panel sizing and layout guidance, refer to [Organize dashboard panels](../../dashboards/arrange-panels.md#dashboard-grid-layout).
-:::::
-
-:::::{step} Save the chart
-- If you accessed Lens from a dashboard, select **Save and return** to save the visualization and add it to that dashboard, or select **Save to library** to add the visualization to the Visualize library.
-- If you accessed Lens from the Visualize library, select **Save**. The Save menu also lets you add the visualization to a dashboard and the Visualize library.
-:::::
-
-::::::
+Refer to [Line chart settings](#settings) for all line chart configuration options. For panel sizing and layout guidance, refer to [Organize dashboard panels](../../dashboards/arrange-panels.md#dashboard-grid-layout).
 
 ## Advanced line scenarios
 
@@ -115,22 +155,20 @@ Customize your line chart to display exactly the information you need, formatted
 **Data**
 :   
     - **Functions**:
-      - **Top values**: Create separate lines for the most common values in a field.
-        - **Field**: Select the field to group by. You can add up to 4 fields. When multiple fields are selected, each line represents a unique combination of values across those fields. You can reorder the fields by dragging them to change their priority.
-        - **Number of values**: How many top values to display. The default number of values depends on your environment:
-          - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Defaults to 9.
-          - {applies_to}`stack: ga 9.0-9.3` Defaults to 5.
+      :::{include} ../../_snippets/lens-bucket-top-values.md
+      :::
         :::{include} ../../_snippets/lens-rank-by-options.md
         :::
         :::{include} ../../_snippets/lens-breakdown-advanced-settings.md
         :::
-      - **Date histogram**: Group data points into time-based buckets (for example, hourly, daily, weekly). 
-        - **Field**: Select the date field to use for the time-based grouping.
+      :::{include} ../../_snippets/lens-bucket-date-histogram.md
+      :::
         :::{include} ../../_snippets/lens-histogram-settings.md
         :::
-      - **Intervals**: Create numeric ranges for continuous data. You can define the interval granularity or specify custom ranges.
-        - **Field**: Select the numeric field to create intervals from.
-      - **Filters**: Allow you to segment your data based on specific conditions, creating separate lines for each filter.
+      :::{include} ../../_snippets/lens-bucket-intervals.md
+      :::
+      :::{include} ../../_snippets/lens-bucket-filters.md
+      :::
 
 **Appearance**
 :   **Name**: By default, the chart uses the function or formula as title. It's a best practice to customize this with a meaningful title.
@@ -156,22 +194,23 @@ Breakdown functions segment your data into multiple lines on the same chart, wit
 **Data**
 :   
     - **Functions**:
-      - **Top values**: Create separate lines for the most common values in a field.
-        - **Field**: Select the field to group by. You can add up to 4 fields. When multiple fields are selected, each line represents a unique combination of values across those fields. You can reorder the fields by dragging them to change their priority.
-        - **Number of values**: How many top values to display. The default number of values depends on your environment:
-          - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Defaults to 9.
-          - {applies_to}`stack: ga 9.0-9.3` Defaults to 3.
+      :::{include} ../../_snippets/lens-bucket-top-values.md
+      :::
         :::{include} ../../_snippets/lens-rank-by-options.md
         :::
         :::{include} ../../_snippets/lens-breakdown-advanced-settings.md
         :::
-      - **Date histogram**: Group data points into time-based buckets (for example, hourly, daily, weekly). 
-        - **Field**: Select the date field to use for the time-based grouping.
+      :::{include} ../../_snippets/lens-bucket-date-histogram.md
+      :::
         :::{include} ../../_snippets/lens-histogram-settings.md
         :::
-      - **Intervals**: Create numeric ranges for continuous data. You can define the interval granularity or specify custom ranges.
-        - **Field**: Select the numeric field to create intervals from.
-      - **Filters**: Allow you to segment your data based on specific conditions, creating separate lines for each filter.
+      :::{include} ../../_snippets/lens-bucket-intervals.md
+      :::
+      :::{include} ../../_snippets/lens-bucket-filters.md
+      :::
+
+    :::{include} ../../_snippets/lens-collapse-by.md
+    :::
 
 **Appearance**
 :   Allow you to customize how your breakdown data is displayed in line charts, including:
@@ -187,7 +226,10 @@ When creating or editing a visualization, you can adjust the following settings.
 :::{include} ../../_snippets/line-chart-style-settings.md
 :::
 
-:::{include} ../../_snippets/line-chart-legend-settings.md
+:::{include} ../../_snippets/line-area-missing-values-settings.md
+:::
+
+:::{include} ../../_snippets/xy-chart-legend-settings.md
 :::
 
 ## Line chart examples
@@ -215,10 +257,13 @@ See .github/scripts/verify-lens-api-examples.py for full usage. -->
 ![Average RAM per host](../../images/kibana-lens-average-ram-host.png "=70%")
 
 :::::::{dropdown} Create this chart using the API
-:applies_to: { stack: preview 9.4, serverless: preview }
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
 
 Send the following request to create a line chart that plots the moving average of RAM, broken down by the top 4 hosts.
 
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
 
 :::::{tab-set}
 
@@ -368,10 +413,13 @@ For more information, refer to the [Visualizations API](https://www.elastic.co/d
 ![Unique IPs throughout the day](../../images/kibana-lens-unique-ip-throughout-day.png "=70%")
 
 :::::::{dropdown} Create this chart using the API
-:applies_to: { stack: preview 9.4, serverless: preview }
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
 
 Send the following request to create a line chart that plots the unique count of client IPs over time, with linear interpolation for missing values.
 
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
 
 :::::{tab-set}
 
@@ -488,7 +536,3 @@ For more information, refer to the [Visualizations API](https://www.elastic.co/d
 :::::::
 
 ---
-
-
-
-

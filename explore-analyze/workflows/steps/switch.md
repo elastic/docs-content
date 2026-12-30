@@ -17,6 +17,9 @@ products:
 
 The `switch` step evaluates an expression once and compares its value against each case's `match` field in order, then dispatches to the first matching case and executes its `steps`. Use it for multi-way branching where an `if` chain would be awkward (for example, routing by alert category, severity tier, or environment name).
 
+:::{include} ../_snippets/schema-location-legend.md
+:::
+
 ## Parameters
 
 | Parameter | Location | Type | Required | Description |
@@ -66,18 +69,18 @@ The `switch` step evaluates an expression once and compares its value against ea
     - match: "lateral_movement"
       steps:
         - name: escalate
-          type: pagerduty.triggerIncident
+          type: pagerduty
           connector-id: "platform-pagerduty"
           with:
+            eventAction: "trigger"
             severity: "critical"
             summary: "Lateral movement detected: {{ event.alerts[0].host.name }}"
   default:
     - name: route_to_analyst
-      type: slack.postMessage
-      connector-id: "platform-slack"
+      type: slack
+      connector-id: "soc-triage-slack"
       with:
-        channel: "#soc-triage"
-        text: "Alert needs manual review: {{ event.alerts[0]._id }}"
+        message: "Alert needs manual review: {{ event.alerts[0]._id }}"
 ```
 
 ## When to use `switch` versus `if`

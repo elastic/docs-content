@@ -5,18 +5,30 @@ applies_to:
   serverless: ga
 products:
   - id: kibana
-description: Instructions and best practices for building heat map charts with Kibana Lens in Elastic.
+  - id: cloud-serverless
+  - id: cloud-hosted
+  - id: cloud-enterprise
+  - id: cloud-kubernetes
+  - id: elastic-stack
+description: Create heat map charts to visualize patterns across two dimensions, identify correlations, and spot anomalies in large datasets.
 ---
 
 # Build heat map charts with {{kib}}
 
 Heat map charts display data as a grid of colored cells, where each cell's color represents the magnitude of a value. They are ideal for visualizing patterns across two categorical or temporal dimensions, identifying correlations, and spotting anomalies in large datasets.
 
-You can create heat map charts in {{kib}} using [**Lens**](../lens.md).
+You can build a heat map chart in {{kib}} in either of these ways:
+
+- [With the point-and-click editor](#build-a-heat-map-chart)
+- [With an {{esql}} query](#build-a-heat-map-chart-with-esql)
+
+To automate chart or dashboard creation, use the [Dashboards and Visualizations APIs](../../dashboards/create-dashboards-programmatically.md). To create dashboards from natural-language instructions, use [{{agent-builder}} or the {{product.kibana}} dashboards agent skill](../../dashboards/create-dashboards-using-ai.md).
 
 ![Example Lens heat map chart representing temperatures in various cities](/explore-analyze/images/heat-map-chart-example.png)
 
-## Build a heat map chart
+## Create a heat map chart [create-a-heat-map-chart]
+
+### Create a heat map chart with the point-and-click editor [build-a-heat-map-chart]
 
 :::{include} ../../_snippets/lens-prerequisites.md
 :::
@@ -24,11 +36,11 @@ You can create heat map charts in {{kib}} using [**Lens**](../lens.md).
 To build a heat map chart:
 
 ::::::{stepper}
+:toc: false
 
 :::::{step} Access Lens
-**Lens** is {{kib}}'s main visualization editor. You can access it:
-- From a dashboard: On the **Dashboards** page, open or create the dashboard where you want to add a heat map chart, then add a new visualization.
-- From the **Visualize library** page by creating a new visualization.
+:::{include} ../../_snippets/access-lens.md
+:::
 :::::
 
 :::::{step} Set the visualization to Heat map
@@ -48,8 +60,40 @@ Optionally:
 The chart preview updates to show a grid of colored cells. Cell colors represent the magnitude of the metric value. If the grid appears empty, verify that the axes have data for the current time range.
 :::::
 
-:::::{step} Customize the chart to follow best practices
-Tweak the appearance of the chart to your needs. Consider the following best practices:
+:::::{step} Save the chart
+:::{include} ../../_snippets/save-visualization.md
+:::
+:::::
+
+::::::
+
+### Create a heat map chart with an {{esql}} query [build-a-heat-map-chart-with-esql]
+
+:::{include} ../../_snippets/esql-visualization-prerequisites.md
+:::
+
+A heat map needs two grouping columns for its grid axes and a numeric metric column to determine each cell's color intensity. In this query, `DATE_EXTRACT` creates hour and day columns from `@timestamp`, and `STATS` returns one request count for each day-and-hour combination:
+
+```esql
+FROM kibana_sample_data_logs
+| EVAL hour = DATE_EXTRACT("hour_of_day", @timestamp)
+| EVAL day = DATE_EXTRACT("day_of_week", @timestamp)
+| STATS requests = COUNT(*) BY day, hour
+```
+
+To build the chart:
+
+1. [Create an {{esql}} visualization](../esorql.md#_create_from_dashboard) and run the query.
+2. Set the visualization type to **Heat map**.
+3. Assign `hour` to the **Horizontal axis**, `day` to the **Vertical axis**, and `requests` to **Cell value**.
+4. Customize the chart appearance using the [heat map chart settings](#heat-map-chart-settings).
+5. Select **Apply and close**.
+
+The chart preview uses color intensity to show when the most requests occur.
+
+## Apply heat map chart best practices [heat-map-chart-best-practices]
+
+After building the chart with the point-and-click editor or an {{esql}} query, customize its appearance for your data and audience:
 
 **Choose appropriate dimensions**
 :   Select dimensions that have a reasonable number of distinct values. Too many values create unreadable grids with tiny cells.
@@ -63,17 +107,7 @@ Tweak the appearance of the chart to your needs. Consider the following best pra
 **Order categories meaningfully**
 :   For categorical axes, order values logically (alphabetically, by frequency, or by a natural ordering like days of the week). Use the **Sort order** [style setting](#appearance-options) to control how axis values are sorted.
 
-Refer to [Heat map chart settings](#heat-map-chart-settings) to find all configuration options for your heat map chart.
-
-For panel sizing and layout guidance, refer to [Organize dashboard panels](../../dashboards/arrange-panels.md#dashboard-grid-layout).
-:::::
-
-:::::{step} Save the chart
-- If you accessed Lens from a dashboard, select **Save and return** to save the visualization and add it to that dashboard, or select **Save to library** to add the visualization to the Visualize library and reuse it later.
-- If you accessed Lens from the Visualize library, select **Save**. A menu opens and offers you to add the visualization to a dashboard and to the Visualize library.
-:::::
-
-::::::
+Refer to [Heat map chart settings](#heat-map-chart-settings) for all heat map chart configuration options. For panel sizing and layout guidance, refer to [Organize dashboard panels](../../dashboards/arrange-panels.md#dashboard-grid-layout).
 
 ## Advanced heat map chart scenarios
 
@@ -90,10 +124,13 @@ You can configure custom color ranges on the **Cell value** dimension to emphasi
 ![Example Lens heat map chart showing error rates per day for various errors](/explore-analyze/images/heat-map-chart-example-server-errors.png)
 
 :::::::{dropdown} Create this chart using the API
-:applies_to: { stack: preview 9.4, serverless: preview }
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
 
 This example tracks 404 and 503 error activity over time. Named filter rows isolate each error type, and absolute count thresholds drive the color — gray for normal, yellow for elevated, red for high — so anomalous periods stand out immediately.
 
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
 
 :::::{tab-set}
 
@@ -228,22 +265,20 @@ The **Horizontal axis** dimension defines the columns of the heat map.
 **Data**
 :   The **Horizontal axis** dimension supports the following functions:
 
-    - **Top values**: Create columns for the most common values in a field.
-      - **Field**: Select the field to group by. You can add up to 4 fields to create multi-term columns. When multiple fields are selected, each column represents a unique combination of values across those fields. You can reorder the fields by dragging them to change their priority.
-      - **Number of values**: How many top values to display. The default number of values depends on your environment:
-        - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Defaults to 9.
-        - {applies_to}`stack: ga 9.0-9.3` Defaults to 5.
+    :::{include} ../../_snippets/lens-bucket-top-values.md
+    :::
       :::{include} ../../_snippets/lens-rank-by-options.md
       :::
       :::{include} ../../_snippets/lens-breakdown-advanced-settings.md
       :::
-    - **Date histogram**: Group data into time-based buckets.
-      - **Field**: Select the date field to use for the time-based grouping.
+    :::{include} ../../_snippets/lens-bucket-date-histogram.md
+    :::
       :::{include} ../../_snippets/lens-histogram-settings.md
       :::
-    - **Intervals**: Create numeric ranges for continuous data.
-      - **Field**: Select the numeric field to create intervals from.
-      - **Include empty rows**: Include intervals with no matching documents.
+    :::{include} ../../_snippets/lens-bucket-intervals.md
+    :::
+    :::{include} ../../_snippets/lens-bucket-filters.md
+    :::
 
 **Appearance**
 :   - **Name**: Customize the axis label.
@@ -255,22 +290,20 @@ The **Vertical axis** dimension defines the rows of the heat map.
 **Data**
 :   The **Vertical axis** dimension supports the same functions as the horizontal axis:
 
-    - **Top values**: Create rows for the most common values in a field.
-      - **Field**: Select the field to group by. You can add up to 4 fields to create multi-term rows. When multiple fields are selected, each row represents a unique combination of values across those fields. You can reorder the fields by dragging them to change their priority.
-      - **Number of values**: How many top values to display. The default number of values depends on your environment:
-        - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Defaults to 9.
-        - {applies_to}`stack: ga 9.0-9.3` Defaults to 3.
+    :::{include} ../../_snippets/lens-bucket-top-values.md
+    :::
       :::{include} ../../_snippets/lens-rank-by-options.md
       :::
       :::{include} ../../_snippets/lens-breakdown-advanced-settings.md
       :::
-    - **Date histogram**: Group data into time-based buckets.
-      - **Field**: Select the date field to use for the time-based grouping.
+    :::{include} ../../_snippets/lens-bucket-date-histogram.md
+    :::
       :::{include} ../../_snippets/lens-histogram-settings.md
       :::
-    - **Intervals**: Create numeric ranges for continuous data.
-      - **Field**: Select the numeric field to create intervals from.
-      - **Include empty rows**: Include intervals with no matching documents.
+    :::{include} ../../_snippets/lens-bucket-intervals.md
+    :::
+    :::{include} ../../_snippets/lens-bucket-filters.md
+    :::
 
 **Appearance**
 :   - **Name**: Customize the axis label.
@@ -314,6 +347,9 @@ When creating or editing a visualization, you can customize several appearance o
 **Sort order** {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4`
 :   Control the sort order of the vertical axis values:
     - **Unsorted**: Use the default sort order (default).
+      
+      {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` When the vertical axis uses numeric data, descending numeric order is used. Axes that use other data types, such as strings, are unaffected: their rows appear in the order the data is returned. You can still set the sort order manually.
+   
     - **Ascending**: Sort values in ascending order. Automatically detects whether to use numeric or alphabetical sorting based on the data type.
     - **Descending**: Sort values in descending order. Automatically detects whether to use numeric or alphabetical sorting based on the data type.
 
@@ -345,7 +381,10 @@ When creating or editing a visualization, you can customize several appearance o
     - **Hide**: Do not display the legend.
 
 **Width**
-:   Control the width of the legend panel. Options include **Small**, **Medium**, **Large**, and **Extra large**.
+:   Control the width of the legend panel. Select **Auto**, **Small**, **Medium**, **Large**, or **Extra large**. **Auto** sizes the legend to fit its labels, and the other options set a fixed width. The default and available options depend on your environment:
+
+    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **Auto** is the default.
+    - {applies_to}`stack: ga 9.0-9.5` **Medium** is the default. **Auto** is available in the interface only for charts whose width is already set to **Auto**, for example charts created with the API, or charts created before 8.3 that had no width set.
 
 **Label truncation**
 :   Toggle whether to truncate long legend labels. When enabled, set the **Line limit** to control the maximum number of lines for each label (defaults to 1).
@@ -371,10 +410,13 @@ The following examples show various configuration options for building impactful
 ![Heat map showing request volume by hour and day](/explore-analyze/images/heat-map-example-request-volume.png "=70%")
 
 :::::::{dropdown} Create this chart using the API
-:applies_to: { stack: preview 9.4, serverless: preview }
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
 
 This example builds a day-by-hour traffic grid using a runtime field (`hour_of_day`) on the vertical axis to reveal peak activity patterns across the week.
 
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
 
 :::::{tab-set}
 
@@ -498,10 +540,13 @@ For more information, refer to the [Visualizations API](https://www.elastic.co/d
 ![Heat map showing sales performance by product and region](/explore-analyze/images/heat-map-example-sales-performance.png "=70%")
 
 :::::::{dropdown} Create this chart using the API
-:applies_to: { stack: preview 9.4, serverless: preview }
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
 
 This example uses two `terms` dimensions (city and product category) to create a category-versus-region grid, with cell color representing total revenue.
 
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
 
 :::::{tab-set}
 

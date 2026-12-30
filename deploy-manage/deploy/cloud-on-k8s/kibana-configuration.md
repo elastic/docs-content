@@ -27,13 +27,15 @@ For production deployments, consider configuring {{kib}} encryption keys accordi
     * [{{kib}} Configuration](k8s-kibana-advanced-configuration.md#k8s-kibana-configuration)
     * [Scaling out a {{kib}} deployment](k8s-kibana-advanced-configuration.md#k8s-kibana-scaling)
 
+* {applies_to}`eck: ga 3.6+` [Background task isolation](kibana-background-tasks.md): Run {{kib}} background tasks in a dedicated pool of pods, separate from the pods that serve the UI.
+
 * [Secure settings](../../security/k8s-secure-settings.md#k8s-kibana-secure-settings)
 * [HTTP Configuration](/deploy-manage/security/k8s-https-settings.md#k8s-kibana-http-configuration)
 
     * [Load balancer settings and TLS SANs](/deploy-manage/security/k8s-https-settings.md#k8s-kibana-http-publish)
     * [Provide your own certificate](/deploy-manage/security/k8s-https-settings.md#k8s-kibana-http-custom-tls)
     * [Disable TLS](/deploy-manage/security/k8s-https-settings.md#k8s-disable-tls)
-    * [Install {{kib}} plugins](k8s-kibana-plugins.md)
+    * [Install {{kib}} plugins](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/k8s-kibana-plugins.md)
 
 * [Autoscaling stateless applications](../../autoscaling/autoscaling-in-eck.md#k8s-stateless-autoscaling): Use [Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) for {{kib}} or other stateless applications.
 

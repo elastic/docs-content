@@ -3,7 +3,10 @@ mapped_pages:
   - https://www.elastic.co/guide/en/machine-learning/current/ml-trained-models.html
 applies_to:
   stack: ga
-  serverless: ga
+  serverless:
+    elasticsearch: ga
+    observability: ga
+    security: ga
 products:
   - id: machine-learning
 ---
@@ -74,7 +77,7 @@ Models trained in Elasticsearch are portable and can be transferred between clus
         | more
 ```
 
-    If you want to show just the model IDs available, use `jq` to select a subset.
+    If you want to show only the model IDs available, use `jq` to select a subset.
 
 ```bash
     curl -s -u username:password \

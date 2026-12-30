@@ -87,7 +87,7 @@ In this example, we create an advanced administrative user with the `superduperu
 :::{tab-item} Self-managed
 
 ```
-bin/elasticsearch-users useradd admin -p changeme -r superduperuser
+bin/elasticsearch-users useradd admin -p <password> -r superduperuser
 ```
 :::
 
@@ -103,7 +103,7 @@ touch filerealm/users filerealm/users_roles
 docker run \
     -v $(pwd)/filerealm:/usr/share/elasticsearch/config \
     docker.elastic.co/elasticsearch/elasticsearch:{{version.stack}} \
-    bin/elasticsearch-users useradd admin -p changeme -r superduperuser
+    bin/elasticsearch-users useradd admin -p <password> -r superduperuser
 
 # create a Kubernetes secret with the file realm content
 kubectl create secret generic my-file-realm-secret --from-file filerealm
@@ -191,7 +191,7 @@ You can also add `file` realm users using [{{k8s}} basic authentication secrets]
     type: kubernetes.io/basic-auth
     stringData:
       username: admin    # required field for kubernetes.io/basic-auth
-      password: changeme # required field for kubernetes.io/basic-auth
+      password: <password> # required field for kubernetes.io/basic-auth
       roles: superduperuser,superuser  # optional, not part of kubernetes.io/basic-auth
     ```
 
@@ -222,9 +222,9 @@ You can also add `file` realm users using [{{k8s}} basic authentication secrets]
 
 At this point, the local {{es}} node will accept [Elasticsearch API requests](https://www.elastic.co/docs/reference/elasticsearch/rest-apis) with the created `file` based username and password. 
 
-For example, if you created a user with the username `admin`, password `changeme`, and role `superduperuser`, then you can now send a cURL request to the [Get cluster info API]({{es-apis}}group/endpoint-info) from the node's local shell:
+For example, if you created a user with the username `admin`, the password you chose, and the role `superduperuser`, then you can now send a cURL request to the [Get cluster info API]({{es-apis}}group/endpoint-info) from the node's local shell:
 ```bash
-curl -X GET -sk -u "admin:changeme" "https://localhost:9200/" 
+curl -X GET -sk -u "admin:<password>" "https://localhost:9200/" 
 ```
 
 :::{{tip}}
@@ -233,7 +233,7 @@ The related API requests need to be directed to the local nodes where `file` has
 
 You can confirm that the desired `superduperuser` role is applied to your `admin` username using the [Authenticate a user API]({{es-apis}}operation/operation-security-authenticate):
 ```bash
-curl -X GET -sk -u "admin:changeme" "https://localhost:9200/_security/_authenticate?pretty=true" 
+curl -X GET -sk -u "admin:<password>" "https://localhost:9200/_security/_authenticate?pretty=true" 
 ```
 
 Now that you have regained recovery access to the cluster, you can investigate and recover the {{stack}} {{security-features}} as needed. For more information, refer to [Restore a feature state](/deploy-manage/tools/snapshot-and-restore/restore-snapshot.md#restore-feature-state).

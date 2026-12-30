@@ -64,7 +64,7 @@ If no deployments appeared in the previous step, run the following command to ch
 ```shell
 kubectl get elasticsearch <elasticsearch_cluster_name> --show-labels
 ```
-Make sure that the label you applied in the [Launch AutoOps](../autoops/cc-connect-self-managed-to-autoops.md#launch-autoops) step of the wizard appears correctly in the list.
+Make sure that the label you applied in the [Open AutoOps](../autoops/cc-connect-self-managed-to-autoops.md#open-autoops) step of the wizard appears correctly in the list.
 
 If deployments appeared in the previous step, run the following command to check pod status.
 ```shell
@@ -91,9 +91,11 @@ Run the following command.
 kubectl get secret <secret_name> -o yaml
 ```
 Make sure the secret has the following required keys:
-* `autoops-token`
 * `autoops-otel-url`
 * `cloud-connected-mode-api-key`
+* {applies_to}`eck: ga 3.3-3.5` `autoops-token`
+
+{applies_to}`eck: ga 3.6+` The `autoops-token` key is no longer used. The agent authenticates with the `cloud-connected-mode-api-key` key only. If the secret still contains `autoops-token`, ECK ignores it.
 ::::
 
 ::::{step} Confirm secret reference

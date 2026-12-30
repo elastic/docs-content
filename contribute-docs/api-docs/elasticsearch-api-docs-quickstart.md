@@ -56,20 +56,47 @@ You should run `make setup` every time you begin work on a contribution, because
 ::::{step} Make your docs changes
 Edit the relevant TypeScript files in the `specification` directory. Use JSDoc comments to describe your API interfaces, following the [guidelines](./guidelines.md). Add or update summaries, descriptions, tags, metadata, links, and examples as needed.
 ::::
+
+::::{step} Format your changes
+```shell
+make spec-format-fix
+```
+Run this command to format your changes according to the standard used in the specification.
+::::
+
+::::{step} Open a pull request
+
+Once you're satisfied with your docs changes:
+1. Create a pull request from a branch on your local clone
+2. Do not include generated files in the PR, including files under `output/` and `docs/examples/languageExamples.json`. CI regenerates these files, and committing them can cause backport jobs to fail.
+3. The CI will generate the output and validate your additions
+4. Once approved, merge your changes and ensure they are backported to the appropriate branches
+::::
+
+:::::
+
+This is everything that is needed to contribute to the spec, as most validation is performed by CI. The CI also deploys a preview of the API Explorer for your pull request. Your changes appear under `/api/elasticsearch/next/` and `/api/elasticsearch-serverless/`.
+If you want to check how your changes look before you push them, a few more steps are needed.
+
+## Preview the API Explorer locally
+
+:::::{stepper}
 ::::{step} Format, generate and validate your changes
 ```shell
 make contrib
 ```
 This command runs multiple steps in sequence:
 
-1. Formats your code (`spec-format-fix`)
-2. Generates the schema JSON (`generate`)
-3. Transforms to OpenAPI format for language clients (`transform-to-openapi`)
-4. Filters for serverless (`filter-for-serverless`)
-5. Lints the language clients OpenAPI docs (`lint-docs`)
+1. Lints the specification (`lint`)
+2. Generates the schema JSON (`generate`) and compiles it (`compile`)
+3. Checks the license headers (`license-check`)
+4. Formats your code (`spec-format-fix`)
+5. Transforms to OpenAPI format for language clients (`transform-to-openapi`)
+6. Filters for serverless (`filter-for-serverless`)
+7. Lints the OpenAPI documents (`lint-docs`)
 
 :::{note}
-Some linter errors at this stage can be false alarms, and are fixed by path consolidation and overlays. You'll need to run `make lint` later against the docs-specific OpenAPI files.
+Some linter errors at this stage can be false alarms, and are fixed by path consolidation and overlays. You'll need to run `make lint-docs` again later against the docs-specific OpenAPI files.
 :::
 ::::
 
@@ -86,11 +113,15 @@ The `transform-to-openapi` command (run by `make contrib`) is used for client li
 
 ::::{step} Apply overlays
 
-[OpenAPI overlays](https://github.com/OAI/Overlay-Specification?tab=readme-ov-file#overlay-specification) are used to handle publisher-specific requirements or work around rendering limitations. For example, they sort the list of tags alphabetically and apply `x-model` extensions to abbreviate deeply nested and recursive schema objects.
+[OpenAPI overlays](https://github.com/OAI/Overlay-Specification?tab=readme-ov-file#overlay-specification) are used to handle publisher-specific requirements or work around rendering limitations. For example, they define the tags with their descriptions and display names, and they add the `info` text.
+
+The overlays are applied with the [BinkyLabs OpenAPI Overlays CLI](https://github.com/BinkyLabs/openapi-overlays-dotnet), so you need the [.NET SDK](https://dotnet.microsoft.com/download) 8 or later. The `make` target installs the pinned version of the tool.
 
 ```shell
-make overlay-docs
+make overlay-api-explorer
 ```
+
+This writes `output/openapi/elasticsearch-openapi-docs-api-explorer.json` and `output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json`. These are the files that the CI publishes for the API Explorer.
 ::::
 
 ::::{step} Lint your docs
@@ -106,26 +137,23 @@ You should try to fix all linter warnings and not only errors. Fixing errors alo
 
 ::::{step} Preview your changes
 
-Install [`bump-cli`](https://www.npmjs.com/package/bump-cli):
-
-```bash
-npm install -g bump-cli
-```
-
-Run these commands to generate short-lived previews:
+Copy the API Explorer files into the `docs/api-preview` folder. Git ignores this folder.
 
 ```shell
-bump preview output/openapi/elasticsearch-openapi-docs-final.json # Preview Elasticsearch API docs
-bump preview output/openapi/elasticsearch-serverless-openapi-docs-final.json # Preview Elasticsearch serverless API docs
+mkdir -p docs/api-preview
+cp output/openapi/elasticsearch-openapi-docs-api-explorer.json docs/api-preview/elasticsearch.json
+cp output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json docs/api-preview/elasticsearch-serverless.json
 ```
-::::
 
-::::{step} Open a pull request
+[Install docs-builder](../locally.md), then serve the `docs` folder:
 
-Once you're satisfied with your docs changes:
-1. Create a pull request from a branch on your local clone
-2. The CI will validate your OpenAPI specs
-3. Once approved, merge your changes and ensure they are backported to the appropriate branches
+```shell
+docs-builder serve --path docs
+```
+
+A local spec replaces only the unreleased version of an API. Open `http://localhost:3000/api/elasticsearch/next/` to see your changes to the {{es}} APIs, and `http://localhost:3000/api/elasticsearch-serverless/` for the {{es-serverless}} APIs.
+
+After you preview your changes, make sure files under `output/` and `docs/examples/languageExamples.json` are not included in your pull request. CI regenerates these files.
 ::::
 
 :::::

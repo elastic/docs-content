@@ -12,8 +12,7 @@ description: Create and manage Elastic Endpoint exceptions to prevent Elastic En
 # {{elastic-endpoint}} exceptions [elastic-endpoint-exceptions]
 
 ::::{note}
-:applies_to: stack: ga 9.0-9.3
-In {{stack}} 9.0–9.3, {{elastic-endpoint}} exceptions are managed through detection rules. For more information, refer to [Add {{elastic-endpoint}} exceptions](/solutions/security/detect-and-alert/add-manage-exceptions.md#endpoint-rule-exceptions).
+In earlier versions, {{elastic-endpoint}} exceptions are managed through detection rules. For more information, refer to [Add {{elastic-endpoint}} exceptions](/solutions/security/detect-and-alert/add-manage-exceptions.md#endpoint-rule-exceptions).
 ::::
 
 {{elastic-endpoint}} exceptions prevent {{elastic-endpoint}} from generating alerts for specific conditions on your hosts. Unlike [detection rule exceptions](/solutions/security/detect-and-alert/add-manage-exceptions.md), {{elastic-endpoint}} exceptions are enforced directly on the endpoint — {{elastic-endpoint}} checks for exceptions before most other processing, which means matching processes are not monitored further. This can also improve performance.
@@ -30,6 +29,7 @@ By default, {{elastic-endpoint}} exceptions apply globally across all hosts runn
 
 {{elastic-endpoint}} exceptions are space-aware: when you create a per-policy exception, it is associated with the space you're working in. For more information on how spaces interact with endpoint artifacts, refer to [](/solutions/security/get-started/spaces-defend-faq.md).
 
+If you're upgrading from an earlier version, your existing {{elastic-endpoint}} exceptions are preserved and are managed from the **Artifacts** page. 
 
 ## Opt in to per-policy {{elastic-endpoint}} exceptions [endpoint-exceptions-opt-in]
 
@@ -56,7 +56,7 @@ To opt in to per-policy {{elastic-endpoint}} exceptions on an upgraded deploymen
 You can add {{elastic-endpoint}} exceptions from the following places:
 
 * **Artifacts page**: Find **Artifacts** in the navigation menu, select the **Endpoint exceptions** tab, then click **Add endpoint exception**.
-* **Alerts table**: Find **Alerts** in the navigation menu, go to an {{elastic-endpoint}} alert, click the **More actions** menu ({icon}`boxes_vertical`), and select **Add Endpoint exception**.
+* **Alerts table**: Find **Alerts** in the navigation menu, go to an {{elastic-endpoint}} alert, click the **More actions** menu ({icon}`boxes_vertical`), and select **Add Endpoint exception**. The flyout starts with conditions taken from the alert, which you can edit or remove. For a malicious behavior alert, the first condition is `rule.id`, the ID of the {{elastic-endpoint}} behavior rule that detected the activity.
 * **Policy details page**: Find **Policies** in the navigation menu, select an integration policy, then go to the **Endpoint exceptions** tab. If no exceptions are assigned yet, click **Add endpoint exception** to create a new one.
 
 ::::{important}

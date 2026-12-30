@@ -1,10 +1,13 @@
 ---
+description: Learn how to observe your Kubernetes deployments with Elastic Observability, from cluster and workload metrics to logs and application performance data.
 mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/monitor-kubernetes.html
 applies_to:
   stack: ga
 products:
   - id: observability
+cta:
+  id: monitor-kubernetes
 ---
 
 # Tutorial: Observe your Kubernetes deployments [monitor-kubernetes]
@@ -77,7 +80,7 @@ Now that you have a basic understanding of the monitoring architecture, let’s 
 
 Before you can monitor Kubernetes, you need the following:
 
-* {{es}} for storing and searching your observability data and {{kib}} for visualizing and managing it.
+* {{es}} for storing and searching your observability data and {{kib}} for visualizing and managing it. If you don't already have an Elastic deployment, you can [start a free trial](https://cloud.elastic.co/serverless-registration?onboarding_token=monitor-kubernetes).
 * If you want to collect Kubernetes state metrics, you need to deploy `kube-state-metrics`. For deployment instructions, refer to the Kubernetes [docs](https://github.com/kubernetes/kube-state-metrics#kubernetes-deployment).
 
 
@@ -90,10 +93,10 @@ To start collecting logs and metrics from your Kubernetes clusters, first add th
 
 Follow these steps to add the Kubernetes integration to your policy:
 
-1. Find **Integrations** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
-2. Enter "Kubernetes" in the search bar, and select the **Kubernetes** integration.
-3. Click **Add Kubernetes** at the top of the Kubernetes integration page.
-4. Click **Add integration only (skip agent installation)** at the bottom of the Add integration page.
+1. Find **Integrations** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+2. Search for and select **Kubernetes**.
+3. If the integration's **Overview** page opens, click **Add Kubernetes** at the top of the page.
+4. If the **Ready to add your first integration?** page opens, click **Add integration only (skip agent installation)**.
 
 Continue to [Step 2: Configure your Kubernetes integration](#monitor-k8s-configure-integration).
 
@@ -137,7 +140,7 @@ You have the following options for collecting Kubernetes logs:
 
 Collecting metrics from the kubelet API is on by default. Kubelet is an agent that runs on each Kubernetes node that is key to managing individual pods and the nodes that host them. For more information on kubelet, refer to the Kubernetes [kubelet docs](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/).
 
-{{agent}} along with the Kubernetes integration can collect metrics from the kubelet API to gather important information about the state of your Kubernetes nodes, pods, containers, and other resources. paleExpand the following list to see all available metrics from the kubelet API.
+{{agent}} along with the Kubernetes integration can collect metrics from the kubelet API to gather important information about the state of your Kubernetes nodes, pods, containers, and other resources. Expand the following list to see all available metrics from the kubelet API.
 
 ::::{dropdown} Expand to see available metrics from the kubelet API
 **Container metrics**
@@ -181,7 +184,7 @@ Provide the following information for each of the kubelet API options:
 
 #### Configure kubelet API metadata enrichment [monitor-k8s-kubelet-configure-metadata]
 
-Under **Kubernetes Container metrics** and **Kubernetes Pod metrics**, you can configure metadata enrichment from **Advanced options → Add node and namespace metadata**.
+Under **Kubernetes Container metrics** and **Kubernetes Pod metrics**, you can configure metadata enrichment from **Advanced options** → **Add node and namespace metadata**.
 
 From here, update the `add_resource_metadata` block to configure enrichment:
 
@@ -278,20 +281,20 @@ Provide the following information for each of the `kube-state-metrics` options:
 
 #### Configure `kube-state-metrics` metadata enrichment [monitor-k8s-kube-state-configure-metadata]
 
-Under **Kubernetes Container metrics** and **Kubernetes Pod metrics**, you can configure metadata enrichment from **Advanced options → Add node and namespace metadata**.
+Under **Kubernetes Container metrics** and **Kubernetes Pod metrics**, you can configure metadata enrichment from **Advanced options** → **Add node and namespace metadata**.
 
 From here, update the `add_resource_metadata` block to configure enrichment:
 
 ```yaml
 add_resource_metadata:
   namespace:
-   enabled: true
+    enabled: true
     #use_regex_include: false
     include_labels: ["namespacelabel1"]
     #use_regex_exclude: false
     #exclude_labels: ["namespacelabel2"]
   node:
-   enabled: true
+    enabled: true
     #use_regex_include: false
     include_labels: ["nodelabel2"]
     include_annotations: ["nodeannotation1"]
@@ -323,7 +326,7 @@ Provide the following information to collect `kube-apiserver` metrics:
 :   When on (default behavior), only the {{agent}} that holds the leadership lock will retrieve metrics from the `kube-apiserver`. This prevents duplicate data in multi-node Kubernetes clusters.
 
 **Period**
-:   How frequently to poll the `kube-state-metrics` for metrics. The default is every 30 seconds.
+:   How frequently to poll the `kube-apiserver` for metrics. The default is every 30 seconds.
 
 **SSL Certificate Authorities**
 :   The path to the certificate authority (CA) bundle used to verify the Kubernetes API server’s TLS certificate.
@@ -344,7 +347,7 @@ Provide the following information to collect Kubernetes Proxy metrics:
 :   The address where `kube-proxy` is running. Port 10249 is the default.
 
 **Period**
-:   How frequently to poll the `kube-state-metrics` for metrics. The default is every 10 seconds.
+:   How frequently to poll the `kube-proxy` for metrics. The default is every 10 seconds.
 
 
 ### Collect Kubernetes metrics from Kubernetes scheduler [monitor-kubernetes-integration-k8s-scheduler]
@@ -386,7 +389,7 @@ Provide the following information to collect `kube-controller-manager` metrics:
 :   The file path to the token used to authenticate with the `kube-controller-manager`.
 
 **Hosts**
-:   The address and port of the `kube-controller-manager` from which the integration should collect metrics. Port 10259 is the default.
+:   The address and port of the `kube-controller-manager` from which the integration should collect metrics. Port 10257 is the default.
 
 **Period**
 :   How frequently to poll the `kube-controller-manager` for metrics. The default is every 10 seconds.
@@ -509,7 +512,16 @@ On the **Infrastructure inventory** page, you can switch between different views
 
 For more on using the Inventory page, refer to [View infrastructure metrics by resource type](view-infrastructure-metrics-by-resource-type.md).
 
-On the **Metrics Explorer** page, you can group and analyze metrics for the resources that you are monitoring.
+You can also explore and group metrics for monitored resources:
+
+:::::{applies-switch}
+
+::::{applies-item} stack: ga 9.4+
+Find **Discover** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md). Refer to [Explore metrics data with Discover](discover-metrics.md) for the metrics workflow.
+::::
+
+::::{applies-item} stack: deprecated 9.4+, ga 9.0-9.3
+Find **Infrastructure** in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md), then open **Metrics Explorer**.
 
 :::{image} /solutions/images/observability-monitor-k8s-metrics-explorer.png
 :alt: Metrics dashboard that shows CPU usage for Kubernetes pods
@@ -517,13 +529,16 @@ On the **Metrics Explorer** page, you can group and analyze metrics for the reso
 :::
 
 For more on using the **Metrics Explorer** page, refer to [Explore infrastructure metrics over time](explore-infrastructure-metrics-over-time.md).
+::::
+
+:::::
 
 
 ### View Kubernetes logs [monitor-k8s-explore-logs]
 
 Find `Discover` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 
-From the **Data view** menu, select `All logs`. From here, you can quickly search and filter your log data, get information about the structure of log fields, and display your findings in a visualization. Then, you can filter your log data and dive deeper into individual logs to find and troubleshoot issues. For more information, refer to:
+In {{esql}} mode, enter `FROM logs-*`. In classic mode, select `All logs` from the **Data view** menu. From here, you can quickly search and filter your log data, get information about the structure of log fields, and display your findings in a visualization. Then, you can filter your log data and dive deeper into individual logs to find and troubleshoot issues. For more information, refer to:
 
 * [Explore logs in Discover](../logs/discover-logs.md) for an overview of viewing your logs in Discover.
 * [Filter logs in Discover](../logs/filter-aggregate-logs.md#logs-filter-discover) for more on filtering logs in Discover.
@@ -540,15 +555,18 @@ Think of a latency spike — APM can help you narrow the scope of your investiga
 
 Application monitoring data is streamed from your applications running in Kubernetes to APM, where it is validated, processed, and transformed into {{es}} documents.
 
-There are many ways to deploy APM when working with Kubernetes, but this guide assumes that you’re using an {{ech}} deployment. If you haven’t done so already, enable APM in the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body).
+To correlate traces with the logs and metrics you collected earlier, use an APM Server that sends data to the same {{es}} cluster. APM Server can run outside your Kubernetes cluster as long as your application pods can reach it.
+
+This part of the tutorial assumes an {{ech}} deployment for your {{es}} cluster and uses the APM endpoint provided by that deployment's [{{integrations-server}}](/deploy-manage/deploy/elastic-cloud/manage-integrations-server.md). If needed, edit your deployment in the [{{ecloud}} Console](https://cloud.elastic.co?page=docs&placement=docs-body) and enable {{integrations-server}}.
 
 If you want to manage APM yourself, there are a few alternative options:
 
 ::::{dropdown} Expand alternatives
-* [{{ecloud}} on Kubernetes (ECK)](/deploy-manage/deploy/cloud-on-k8s.md) — The Elastic recommended approach for managing APM Server deployed with Kubernetes. Built on the Kubernetes Operator pattern, ECK extends basic Kubernetes orchestration capabilities to support the setup and management of APM Server on Kubernetes.
-* Deploy APM Server as a DaemonSet — Ensure a running instance of APM Server on each node in your cluster. Useful when all pods in a node should share a single APM Server instance.
-* Deploy APM Server as a sidecar — For environments that should not share an APM Server, like when directing traces from multiple applications to separate {{es}} clusters.
-* [Download and install APM Server](/solutions/observability/apm/get-started.md) — The classic, non-Kubernetes option.
+* [Set up APM Server on your own hosts](/solutions/observability/apm/apm-server/setup.md)
+* Deploy APM Server on Kubernetes
+    * [With ECK](/deploy-manage/deploy/cloud-on-k8s/apm-server.md) — Elastic recommends using the ECK operator to deploy and manage APM Server on Kubernetes.
+    * As a DaemonSet — Run an instance of APM Server on each node in your cluster. This is useful when all pods on a node share a single APM Server instance.
+    * As a sidecar — Run APM Server alongside your application in the same pod. This is useful when applications need separate APM Server instances, such as when they send traces to different {{es}} clusters.
 
 ::::
 
@@ -560,8 +578,8 @@ A [secret token](/solutions/observability/apm/secret-token.md) is used to secure
 
 1. Find **Fleet** in the main menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 2. Under the **Agent policies** tab, select the policy you would like to configure.
-3. Find the Elastic APM integration and select **Actions → Edit integration**.
-4. Navigate to **Agent authorization → Secret token** and set the value of your token.
+3. Find the Elastic APM integration and select **Actions** → **Edit integration**.
+4. Navigate to **Agent authorization** → **Secret token** and set the value of your token.
 5. Click Save integration. The APM Server will restart before the change takes effect.
 
 To avoid exposing the secret token, you can store it in a Kubernetes secret. For example:
@@ -1030,7 +1048,7 @@ Configure the agent using environment variables:
 
 ### Step 4: Configure Kubernetes data [_step_4_configure_kubernetes_data]
 
-In most instances, APM agents automatically read Kubernetes data from inside the container and send it to APM Server. If this is not the case, or if you wish to override this data, you can set environment variables for the agents to read. These environment variable are set via the [Downward API](https://kubernetes.io/docs/tasks/inject-data-application/environment-variable-expose-pod-information/#the-downward-api) in your Kubernetes pod spec:
+In most instances, APM agents automatically read Kubernetes data from inside the container and send it to APM Server. If this is not the case, or if you wish to override this data, you can set environment variables for the agents to read. These environment variables are set using the [Downward API](https://kubernetes.io/docs/tasks/inject-data-application/environment-variable-expose-pod-information/#the-downward-api) in your Kubernetes pod spec:
 
 ```yaml
       # ...

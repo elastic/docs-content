@@ -31,9 +31,28 @@ If you installed ECK through the Helm chart commands listed in [](./install-usin
 
 Note that the Helm chart uses its own configuration parameters rather than the actual ECK parameters that are described in [{{eck}} configuration flags](cloud-on-k8s://reference/eck-configuration-flags.md). To view all configurable values in the Helm chart for the ECK operator, run the following command:
 
+::::{tab-set}
+:group: eck-helm-source
+
+:::{tab-item} Helm repository
+:sync: helm-repository
+
 ```sh
 helm show values elastic/eck-operator
 ```
+
+:::
+
+:::{tab-item} {{container-registry}}
+:sync: oci-registry
+
+```sh subs=true
+helm show values oci://docker.elastic.co/eck-charts/eck-operator --version {{version.eck}}
+```
+
+:::
+
+::::
 
 For example, the parameter `caValidity` in the Helm chart corresponds to the `ca-cert-validity` ECK parameter. To add the `caValidity` setting with a value of `43800h`, you can use either of the following methods:
 
@@ -48,15 +67,53 @@ config:
 
 Then, update the installed release pointing to the values file:
 
+::::{tab-set}
+:group: eck-helm-source
+
+:::{tab-item} Helm repository
+:sync: helm-repository
+
 ```sh
 helm upgrade elastic-operator elastic/eck-operator -f my-values-file.yaml -n elastic-system
 ```
 
+:::
+
+:::{tab-item} {{container-registry}}
+:sync: oci-registry
+
+```sh subs=true
+helm upgrade elastic-operator oci://docker.elastic.co/eck-charts/eck-operator --version {{version.eck}} -f my-values-file.yaml -n elastic-system
+```
+
+:::
+
+::::
+
 ### Option 2: Use `--set` in the helm upgrade command
+
+::::{tab-set}
+:group: eck-helm-source
+
+:::{tab-item} Helm repository
+:sync: helm-repository
 
 ```sh
 helm upgrade elastic-operator elastic/eck-operator --set config.caValidity=43800h -n elastic-system
 ```
+
+:::
+
+:::{tab-item} {{container-registry}}
+:sync: oci-registry
+
+```sh subs=true
+helm upgrade elastic-operator oci://docker.elastic.co/eck-charts/eck-operator --version {{version.eck}} --set config.caValidity=43800h -n elastic-system
+```
+
+:::
+
+::::
 
 ## Using the operator YAML manifests
 
@@ -190,4 +247,33 @@ The operator can be started using any of the following methods to achieve the sa
 
 ```sh
 LOG_VERBOSITY=2 METRICS_PORT=6060 NAMESPACES="ns1,ns2,ns3" ./elastic-operator manager
+```
+
+## Reduce operator memory usage with label-based discovery
+
+```{applies_to}
+  eck: ga 3.5
+```
+
+In clusters with many user-managed `Secret`, `Service`, or `ConfigMap` resources, the operator cache can consume significant memory because it watches all resources of these types by default. The `restrict-watched-resources` flag narrows the cache to only resources carrying the `eck.k8s.elastic.co/watched=true` label, reducing both memory footprint and API server load.
+
+Starting with ECK 3.5, the operator stamps `eck.k8s.elastic.co/watched=true` on every `Secret`, `Service`, and `ConfigMap` it creates or reconciles.
+
+::::{important}
+Do not enable `restrict-watched-resources` immediately after upgrading to ECK 3.5. Wait until the operator has completed at least one full reconcile cycle for all ECK-managed resources so they all carry the label. Enabling the flag before that makes any unlabeled ECK-managed resources invisible to the operator's cache, which can break your deployments.
+::::
+
+To enable label-based discovery using the Helm chart, set the following in your values file:
+
+```yaml
+config:
+  restrictWatchedResources: true
+```
+
+To enable it using the `elastic-operator` ConfigMap, add the following setting to the existing `eck.yaml` configuration:
+
+```yaml
+data:
+  eck.yaml: |-
+    restrict-watched-resources: true
 ```

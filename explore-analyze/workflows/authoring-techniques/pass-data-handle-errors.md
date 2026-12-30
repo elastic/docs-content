@@ -17,6 +17,8 @@ products:
 
 A key feature of workflows is the ability to pass data between steps and handle failures gracefully. This page explains the mechanisms for controlling data flow and building resilient, fault-tolerant automations.
 
+For definitions of the terms used on this page, refer to the [Glossary](/explore-analyze/workflows/reference/glossary.md).
+
 ## Data flow [workflows-data-flow]
 
 Every step in a workflow produces an output. By default, this output is added to a global `steps` object in the workflow's context, making it available to all subsequent steps.
@@ -161,6 +163,8 @@ on-failure:
   continue: true
 ```
 
+A step that fails with `continue` doesn't fail the run. If no later step fails, the run ends with the **Success** status and [`workflows.failed` handler workflows](#workflows-cross-workflow-handler) don't start. To see the failure afterward, open the run in the **Executions** tab. To run different steps when the step fails, add an [`if` step](/explore-analyze/workflows/steps/if.md) later in the workflow that checks `steps.<name>.error`. For an example, refer to [`steps.<name>.error`](/explore-analyze/workflows/reference/context-variables.md#workflows-ctx-step-error).
+
 ### Abort [workflows-on-failure-abort]
 
 Stops the workflow. This is the default when no `on-failure` is configured, so you rarely need to write it explicitly. Use `abort` when a downstream step depends on this step's output and continuing makes no sense.
@@ -176,11 +180,12 @@ In the following example:
 
 ```yaml
 - name: create_ticket
-  type: jira
+  type: jira.pushToService
   connector-id: "my-jira-project"
   with:
-    projectKey: "PROJ"
-    summary: "New issue from workflow"
+    incident:
+      summary: "New issue from workflow"
+      issueType: "10001" # Issue type ID
   on-failure:
     retry:
       max-attempts: 2
@@ -196,9 +201,10 @@ In the following example:
 
 ### Restrictions [workflows-on-failure-restrictions]
 
-- Flow-control steps (`if`, `foreach`) cannot have workflow-level `on-failure` configurations.
+- The `if` step cannot have an `on-failure` configuration. (`foreach` and `while` loops do support loop-level `on-failure`; see their step references.)
 - Fallback steps run only after all retries have been exhausted.
 - When combined, failure-handling options are processed in this order: retry → fallback → continue.
+- For `foreach` and `while` loops, use `iteration-on-failure` when you want to handle one failed iteration without failing the whole loop.
 
 ### Handle failures across workflows [workflows-cross-workflow-handler]
 
@@ -210,7 +216,7 @@ For production-critical workflows, the final layer is a separate handler workflo
 |---|---|
 | "This API is flaky and should retry automatically." | Per-step `on-failure: retry`. |
 | "Every step in this workflow should get 2 retries by default." | Workflow-level `settings.on-failure: retry`. |
-| "This step is nice-to-have, so don't fail the workflow if it dies." | Per-step `on-failure: continue`. |
+| "This step is nice-to-have, so don't fail the workflow if it dies." | Per-step `on-failure: continue`. The step's failure doesn't fail the run. |
 | "Try the primary API, and if it fails, use the backup API." | Per-step `on-failure: fallback`. |
 | "When a production workflow fails, page on-call and open a case." | A separate [`workflows.failed` handler workflow](/explore-analyze/workflows/triggers/event-driven-triggers.md). |
 | "This workflow is critical and I want monitoring on its failure rate." | `workflows.failed` handler that writes to an index, plus your existing observability stack. |

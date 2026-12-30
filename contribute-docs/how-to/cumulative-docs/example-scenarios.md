@@ -233,7 +233,7 @@ For Elastic Cloud Hosted and Elastic Cloud Enterprise deployments, you must also
 
 #### Example: A product feature that is only compatible with specific deployments
 
-If a feature in a product like a client library or EDOT distro requires a specific version of the stack, or a specific deployment type, then the page-level applies to should be about the product, and the stack version should be listed as a requirement or prerequisite:
+If a feature in a product like a client library or {{edot}} distribution requires a specific version of the stack, or a specific deployment type, then the page-level applies to should be about the product, and the stack version should be listed as a requirement or prerequisite:
 
 ```markdown
 ---
@@ -248,11 +248,11 @@ The product feature adds functionality. You can use it.
 
 ## Prerequisites
 
-* One of the following: 
+* One of the following:
   * A deployment running Elastic Stack 9.0 or later
   * An Elastic Observability Serverless project
 
-## Configuration 
+## Configuration
 ...
 ```
 
@@ -309,7 +309,7 @@ applies_to:
 
 #### If the section lifecycle is different than the page level [unversioned-added-different]
 
-For example, on the [Dashboard controls](https://www.elastic.co/docs/explore-analyze/dashboards/add-controls#add-esql-control) page we added content about new ES|QL controls functionality that was added to Serverless in preview.
+For example, on the [Add variable controls with ES|QL](https://www.elastic.co/docs/explore-analyze/visualize/add-variable-controls) page we added content about new ES|QL controls functionality that was added to Serverless in preview.
 Because this is different than the page-level applicability in the frontmatter, `serverless: ga`,
 label the content about the new functionality with `serverless: preview`.
 
@@ -400,8 +400,7 @@ whether the product/deployment mode is versioned or unversioned.
 #### If a GA or deprecated feature is removed from a versioned product
 
 For example, we removed the `securitySolution:enableVisualizationsInFlyout` setting that was described on the
-[Configure advanced settings](https://www.elastic.co/docs/solutions/security/get-started/configure-advanced-settings)
-page from the Elastic Stack in 9.1.0 and from Serverless around the same time.
+**Configure advanced settings** page from the Elastic Stack in 9.1.0 and from Serverless around the same time.
 Because this functionality is still available before 9.1.0, we need that content to continue to be
 available to users on Elastic Stack earlier versions while communicating to users on later versions
 that it is no longer available.
@@ -473,6 +472,24 @@ For example, on the [HTTP JSON input](https://www.elastic.co/docs/reference/beat
 ::::
 :::::
 
+However, if the exact patch versions are critical for users, keep the badge at the earlier minor version and state the patch versions in plain text.
+
+For example, on the [OpenTelemetry intake API](https://www.elastic.co/docs/solutions/observability/apm/opentelemetry-intake-api) page, the OTLP request size limit was added to a 9.4.x and 9.5.x patch version at the same time. The badge uses the earlier version, 9.4.x, and the text states the exact patch versions.
+
+:::::{tab-set}
+::::{tab-item} Image
+:::{image} ./images/example-multiple-patch-exception.png
+:screenshot:
+:alt:
+:::
+::::
+::::{tab-item} Code
+```markdown
+{applies_to}`stack: ga 9.4+` {{apm-server}} accepts OTLP requests of up to 64 MiB, after decompression when applicable, as recommended in the [OpenTelemetry Protocol (OTLP) specification](https://opentelemetry.io/docs/specs/otlp/). This limit was added in 9.4.9, 9.5.6, and 9.6.0.
+```
+::::
+:::::
+
 ## Mature and complex: Documentation with many variations
 
 When your documentation has accumulated many variations across different contexts, you'll need more sophisticated approaches to present the differences clearly.
@@ -516,11 +533,11 @@ Using a code callout is the lightest-touch solution, but might not be sufficient
 * Try not to include information surrounding a code block in the tabs.
   Make the tab content as small as possible apart from the procedure itself.
 
-**Example**: On the [Upstream OpenTelemetry Collectors and language SDKs](https://www.elastic.co/docs/solutions/observability/apm/upstream-opentelemetry-collectors-language-sdks#apm-connect-open-telemetry-collector) page, we use tabs to show two different code blocks: one for Serverless and one for Elastic Stack (stateful).
+**Example**: On the [Upstream OpenTelemetry Collectors and language SDKs](https://www.elastic.co/docs/solutions/observability/apm/upstream-opentelemetry-collectors-language-sdks#apm-connect-open-telemetry-collector) page, separate tabs show the Serverless and Elastic Stack code blocks. The code sample puts the Serverless tab first, which is the order to write.
 
 ::::::{tab-set}
 :::::{tab-item} Image
-::::{image} ./images/example-code-block-tabs.png
+::::{image} images/example-code-block-tabs.png
 :screenshot:
 ::::
 :::::
@@ -532,14 +549,14 @@ Connect your OpenTelemetry Collector instances to Elastic {{observability}}
 or {{obs-serverless}} using the OTLP exporter:
 
 ::::{applies-switch}
-:::{applies-item} stack: ga
+:::{applies-item} serverless: ga
 
 ```
 [...]
 ```
 
 :::
-:::{applies-item} serverless: ga
+:::{applies-item} stack: ga
 
 ```
 [...]
@@ -607,13 +624,15 @@ Applies switch tabs are minimally disruptive in many situations.
 
 **Best practices**:
 
+* Write alternative tabs newest first.
+  Refer to [Newest-first alternatives](guidelines.md#order-alternatives).
 * Try to minimize the number of tabs where possible. Try to work around small differences by
   rewording or adding context in prose or in `note` style admonitions.
 * Try not to include information surrounding a procedure in the tabs.
   Make the tab content as small as possible apart from the procedure itself.
 * Consider breaking up procedures into sets of procedures if only one section differs between contexts.
 
-**Example**: On the [Enable audit logging](https://www.elastic.co/docs/deploy-manage/security/logging-configuration/enabling-audit-logs#enable-audit-logging-procedure) page, we use applies switch tabs to show separate ordered lists outlining the workflow for each deployment type.
+**Example**: On the [Enable audit logging](/deploy-manage/monitor/stack-audit-logging/enabling-audit-logs.md#enable-audit-logging-procedure) page, we use applies switch tabs to show separate ordered lists outlining the workflow for each deployment type.
 
 ::::::{tab-set}
 
@@ -682,14 +701,17 @@ Sometimes the UI differs between versions, deployment types or other conditions.
 #### Solution A: Use applies switch tabs [screenshot-tabs]
 
 **When to use applies switch tabs**:
+
 * When the screenshot shows significantly different interfaces or workflows for each product, deployment type, or version.
 * When the screenshot represents a specific, interactive action, like clicking a button or navigating a UI that changes meaningfully between contexts.
 
 **Best practices**:
+
 * Keep any explanatory text outside the tab unless it's specific to the screenshot inside.
 
-**Example**: As of the Elastic Stack 9.1.0 release, there are no examples of this approach being used in live docs
-except for with images used in workflows.
+**Example**:
+
+On the [Update the lifecycle of a data stream](/manage-data/lifecycle/data-stream/tutorial-update-existing-data-stream.md) page, we use applies switch tabs to describe (and show screenshots for) the different user interfaces across versions.
 
 #### Solution B: Add a note [screenshot-note]
 

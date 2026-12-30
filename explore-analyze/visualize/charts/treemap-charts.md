@@ -5,18 +5,30 @@ applies_to:
   serverless: ga
 products:
   - id: kibana
-description: Instructions and best practices for building treemap charts with Kibana Lens in Elastic.
+  - id: cloud-serverless
+  - id: cloud-hosted
+  - id: cloud-enterprise
+  - id: cloud-kubernetes
+  - id: elastic-stack
+description: Create treemap charts to visualize hierarchical data, show part-to-whole relationships, and compare relative sizes across multiple levels.
 ---
 
 # Build treemap charts with {{kib}}
 
 Treemap charts display hierarchical data as nested rectangles, where each rectangle's size represents a quantitative value. They are ideal for showing part-to-whole relationships within hierarchies, comparing relative sizes of categories, and visualizing how data is distributed across multiple levels.
 
-You can create treemap charts in {{kib}} using [**Lens**](../lens.md).
+You can build a treemap chart in {{kib}} in either of these ways:
+
+- [With the point-and-click editor](#build-a-treemap-chart)
+- [With an {{esql}} query](#build-a-treemap-chart-with-esql)
+
+To automate chart or dashboard creation, use the [Dashboards and Visualizations APIs](../../dashboards/create-dashboards-programmatically.md). To create dashboards from natural-language instructions, use [{{agent-builder}} or the {{product.kibana}} dashboards agent skill](../../dashboards/create-dashboards-using-ai.md).
 
 ![Example Lens treemap charts based on sample data](/explore-analyze/images/treemap-example.png)
 
-## Build a treemap chart
+## Create a treemap chart [create-a-treemap-chart]
+
+### Create a treemap chart with the point-and-click editor [build-a-treemap-chart]
 
 :::{include} ../../_snippets/lens-prerequisites.md
 :::
@@ -24,11 +36,11 @@ You can create treemap charts in {{kib}} using [**Lens**](../lens.md).
 To build a treemap chart:
 
 ::::::{stepper}
+:toc: false
 
 :::::{step} Access Lens
-**Lens** is {{kib}}'s main visualization editor. You can access it:
-- From a dashboard: On the **Dashboards** page, open or create the dashboard where you want to add a treemap chart, then add a new visualization.
-- From the **Visualize library** page by creating a new visualization.
+:::{include} ../../_snippets/access-lens.md
+:::
 :::::
 
 :::::{step} Set the visualization to Treemap
@@ -45,8 +57,40 @@ Using the **Visualization type** dropdown, select **Treemap**.
 The chart preview updates to show rectangles sized by your metric. If you added multiple **Group by** dimensions, smaller rectangles appear nested inside the top-level categories.
 :::::
 
-:::::{step} Customize the chart to follow best practices
-Tweak the appearance of the chart to your needs. Consider the following best practices:
+:::::{step} Save the chart
+:::{include} ../../_snippets/save-visualization.md
+:::
+:::::
+
+::::::
+
+### Create a treemap chart with an {{esql}} query [build-a-treemap-chart-with-esql]
+
+:::{include} ../../_snippets/esql-visualization-prerequisites.md
+:::
+
+A treemap needs a categorical column to define its rectangles and a numeric metric column to determine their size. In this query, `BY` returns one row for each file extension, `SUM` provides its total transferred data, and `SORT` and `LIMIT` retain the six extensions with the most transferred data:
+
+```esql
+FROM kibana_sample_data_logs
+| STATS total_bytes = SUM(bytes) BY extension.keyword
+| SORT total_bytes DESC
+| LIMIT 6
+```
+
+To build the chart:
+
+1. [Create an {{esql}} visualization](../esorql.md#_create_from_dashboard) and run the query.
+2. Set the visualization type to **Treemap**.
+3. Assign `extension.keyword` to **Group by** and `total_bytes` to **Metric**.
+4. Customize the chart appearance using the [treemap chart settings](#treemap-chart-settings).
+5. Select **Apply and close**.
+
+The chart preview shows larger rectangles for file extensions with more transferred data.
+
+## Apply treemap chart best practices [treemap-chart-best-practices]
+
+After building the chart with the point-and-click editor or an {{esql}} query, customize its appearance for your data and audience:
 
 **Limit hierarchy depth**
 :   Keep your treemap to 2-3 levels of hierarchy. Deeper nesting becomes difficult to read and interpret.
@@ -60,17 +104,7 @@ Tweak the appearance of the chart to your needs. Consider the following best pra
 **Ensure readable labels**
 :   Labels are automatically hidden on rectangles that are too small to fit them. If too many labels are missing, reduce the number of categories or increase the panel size.
 
-Refer to [Treemap chart settings](#treemap-chart-settings) to find all configuration options for your treemap chart.
-
-For panel sizing and layout guidance, refer to [Organize dashboard panels](../../dashboards/arrange-panels.md#dashboard-grid-layout).
-:::::
-
-:::::{step} Save the chart
-- If you accessed Lens from a dashboard, select **Save and return** to save the visualization and add it to that dashboard, or select **Save to library** to add the visualization to the Visualize library and reuse it later.
-- If you accessed Lens from the Visualize library, select **Save**. A menu opens and lets you add the visualization to a dashboard and to the Visualize library.
-:::::
-
-::::::
+Refer to [Treemap chart settings](#treemap-chart-settings) for all treemap chart configuration options. For panel sizing and layout guidance, refer to [Organize dashboard panels](../../dashboards/arrange-panels.md#dashboard-grid-layout).
 
 ## Treemap chart settings [treemap-chart-settings]
 
@@ -83,27 +117,23 @@ The **Group by** dimension defines how rectangles are grouped. You can add up to
 **Data**
 :   The **Group by** dimension supports the following functions:
 
-    - **Top values**: Create rectangles for the most common values in a field.
-      - **Field**: Select the field to group by. You can add up to 4 fields to create multi-term groups. When multiple fields are selected, each group represents a unique combination of values across those fields. You can reorder the fields by dragging them to change their priority.
-      - **Number of values**: How many top values to display. The default number of values depends on your environment:
-        - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` Defaults to 9.
-        - {applies_to}`stack: ga 9.0-9.3` Defaults to 5.
+    :::{include} ../../_snippets/lens-bucket-top-values.md
+    :::
       :::{include} ../../_snippets/lens-rank-by-options.md
       :::
-      - **Collapse by**: Aggregate values into a single number using `Sum`, `Average`, `Min`, or `Max`.
       :::{include} ../../_snippets/lens-breakdown-advanced-settings.md
       :::
-    - **Date histogram**: Group data into time-based buckets.
-      - **Field**: Select the date field to use for the time-based grouping.
+    :::{include} ../../_snippets/lens-bucket-date-histogram.md
+    :::
       :::{include} ../../_snippets/lens-histogram-settings.md
       :::
-      - **Collapse by**: Aggregate values into a single number using `Sum`, `Average`, `Min`, or `Max`.
-    - **Intervals**: Create numeric ranges for continuous data.
-      - **Field**: Select the numeric field to create intervals from.
-      - **Include empty rows**: Include intervals with no matching documents.
-      - **Collapse by**: Aggregate values into a single number using `Sum`, `Average`, `Min`, or `Max`.
-    - **Filters**: Define custom KQL filters to create specific groups.
-      - **Collapse by**: Aggregate values into a single number using `Sum`, `Average`, `Min`, or `Max`.
+    :::{include} ../../_snippets/lens-bucket-intervals.md
+    :::
+    :::{include} ../../_snippets/lens-bucket-filters.md
+    :::
+
+    :::{include} ../../_snippets/lens-collapse-by.md
+    :::
 
 **Appearance**
 :   - **Name**: Customize the legend label.
@@ -151,7 +181,10 @@ When creating or editing a visualization, you can customize several appearance o
     - **Hide**: Never show the legend.
 
 **Width**
-:   Control the width of the legend panel: **Small**, **Medium**, **Large**, or **Extra large**.
+:   Control the width of the legend panel. Select **Auto**, **Small**, **Medium**, **Large**, or **Extra large**. **Auto** sizes the legend to fit its labels, and the other options set a fixed width. The default and available options depend on your environment:
+
+    - {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` **Auto** is the default.
+    - {applies_to}`stack: ga 9.0-9.5` **Medium** is the default. **Auto** is available in the interface only for charts whose width is already set to **Auto**, for example charts created with the API, or charts created before 8.3 that had no width set.
 
 **Label truncation**
 :   Toggle whether to truncate long legend labels. When enabled, set the **Line limit** to control how many lines to display before truncating (1-5, default: 1).
@@ -181,10 +214,13 @@ The following examples show various configuration options for building impactful
 ![Treemap showing bytes per file extension](/explore-analyze/images/treemap-example-bytes-per-extension.png "=70%")
 
 :::::::{dropdown} Create this chart using the API
-:applies_to: { stack: preview 9.4, serverless: preview }
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
 
 This example creates a single-level treemap where each rectangle represents a file extension and its size reflects total bandwidth consumed.
 
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
 
 :::::{tab-set}
 
@@ -302,10 +338,13 @@ For more information, refer to the [Visualizations API](https://www.elastic.co/d
 ![Treemap showing flights by carrier and destination country](/explore-analyze/images/treemap-example-flights-carrier.png "=70%")
 
 :::::::{dropdown} Create this chart using the API
-:applies_to: { stack: preview 9.4, serverless: preview }
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
 
 This example creates a two-level treemap: the outer rectangles represent airlines and the inner rectangles show destination countries, revealing how each carrier's flight volume is distributed geographically.
 
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
 
 :::::{tab-set}
 
@@ -421,10 +460,13 @@ For more information, refer to the [Visualizations API](https://www.elastic.co/d
 ![Treemap showing response status per host](/explore-analyze/images/treemap-example-response-per-host.png "=70%")
 
 :::::::{dropdown} Create this chart using the API
-:applies_to: { stack: preview 9.4, serverless: preview }
+:applies_to: { stack: "ga 9.5+, preview =9.4", serverless: ga }
 
 This example nests KQL-based response status categories inside host rectangles, combining `terms` and `filters` groupings to show both traffic volume and health per host.
 
+
+:::{include} ../../_snippets/api-payload-version-note.md
+:::
 
 :::::{tab-set}
 

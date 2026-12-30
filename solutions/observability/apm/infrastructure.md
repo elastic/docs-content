@@ -3,8 +3,8 @@ mapped_pages:
   - https://www.elastic.co/guide/en/observability/current/apm-infrastructure.html
   - https://www.elastic.co/guide/en/serverless/current/observability-apm-infrastructure.html
 applies_to:
-  stack: beta
-  serverless: beta
+  stack: beta 9.0-9.4, ga 9.5+
+  serverless: ga
 products:
   - id: observability
   - id: apm
@@ -38,22 +38,23 @@ For services instrumented with Elastic {{product.apm}}, the tab uses the followi
 
 ## OTel-instrumented services [observability-apm-infrastructure-otel]
 ```{applies_to}
-stack: ga 9.4
+stack: ga 9.4+
 serverless: ga
 ```
 
 For services instrumented with OpenTelemetry, the tab exclusively shows OTel-observed infrastructure. Click-through destinations differ by resource type:
 
 * **Hosts**: Links to the [**Hosts**](/solutions/observability/infra-and-hosts/analyze-compare-hosts.md) UI, which supports OpenTelemetry and its semantic conventions.
-* **Containers** and **Pods**: Link to [**Metrics** in Discover](/solutions/observability/infra-and-hosts/discover-metrics.md), as the Containers and Pods UIs do not yet support OTel semantic conventions.
+* **Containers** and **Pods**: Link to [**Metrics** in Discover](/solutions/observability/infra-and-hosts/discover-metrics.md).
+
+  {applies_to}`{stack: ga 9.6+, serverless: ga}` The Infrastructure Inventory does show {{k8s}} pods collected using OpenTelemetry, but this tab still links to **Metrics** in Discover for both containers and pods. Refer to [Select the data collection schema](/solutions/observability/infra-and-hosts/view-infrastructure-metrics-by-resource-type.md#pod-schema-selector) for how that view chooses which pods to show.
 
 ::::{important}
-:applies_to: stack: ga 9.4+
-The **Infrastructure** tab assumes you're observing the service and its underlying infrastructure (hosts, pods, containers) using the same schema. It infers the schema is inferred from the APM agent name:
+The **Infrastructure** tab assumes you're observing the service and its underlying infrastructure (hosts, pods, containers) using the same schema. The schema is inferred from the {{apm-agent}} name:
 
 **Elastic APM Agent** or **Elastic Agent system integration**: Queries ECS data from Metricbeat or Elastic Agent integrations.
 
-**OTel SDK** or **EDOT SDK**: Queries OpenTelemetry semantic convention (semconv) data from the OTel Collector or EDOT Collector (for example, `hostmetricsreceiver.otel`, `kubeletstatsreceiver.otel`, `dockerstatsreceiver.otel`).
+**OTel SDK** or **EDOT SDK**: Queries OpenTelemetry semantic convention (semconv) data from the OTel Collector or {{agent}} (for example, `hostmetricsreceiver.otel`, `kubeletstatsreceiver.otel`, `dockerstatsreceiver.otel`).
 Cross-schema setups show as **N/A**:
 
 - A service instrumented with Elastic APM or Elastic Agent, but running on infrastructure observed only by the OTel Collector.
@@ -61,3 +62,20 @@ Cross-schema setups show as **N/A**:
 
 To see infrastructure metrics, make sure the service instrumentation and the infrastructure collector use the same schema.
 ::::
+
+## Compare metrics in Discover [observability-apm-infrastructure-compare-metrics]
+
+```{applies_to}
+stack: ga 9.5+
+serverless: ga
+```
+
+To compare infrastructure metric trends across all entities a service depends on, select the **Hosts**, **Pods**, or **Containers** tab, then click **Compare metrics in Discover**. This opens the data in Discover, broken down by entity so you can compare trends side by side.
+
+The breakdown field for each resource type:
+
+| Resource | Breakdown field |
+| --- | --- |
+| Hosts | `host.name` |
+| Pods | `k8s.pod.name` |
+| Containers | `container.id` |

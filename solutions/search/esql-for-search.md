@@ -49,6 +49,10 @@ Features are usually available on {{serverless-full}} before stack-versioned dep
 | [TOP_SNIPPETS function](#top_snippets-function) | Extract the best snippets for a given query string from a text field | 9.3 |
 | [MMR command](#result-diversification-with-mmr) | Reduce redundancy in results using Maximum Marginal Relevance diversification | 9.4 (preview) |
 | [EMBEDDING function](#embedding-function) | Generate dense vector embeddings from multimodal input using inference endpoints | 9.5 (preview) |
+| [MATCH on expressions](#match-on-expressions) | Search computed columns and other non-indexed values with `MATCH` | 9.5 (preview) |
+| [MATCH_PHRASE on expressions](#match-on-expressions) | Search computed columns and other non-indexed values with `MATCH_PHRASE` | 9.6 |
+| [KNN on expressions](#match-on-expressions) | Find nearest vectors in computed `dense_vector` columns using exact search | 9.6 (preview) |
+| [DENSE_VECTOR command](#dense_vector-command) | Generate embeddings for each row while the query runs, without indexing them | 9.6 (preview) |
 
 ## How search works in {{esql}}
 
@@ -101,6 +105,23 @@ Use the [`MATCH_PHRASE` function](elasticsearch://reference/query-languages/esql
 
 For exact phrase matching rather than individual word matching, use `MATCH_PHRASE`.
 
+### Runtime search on expressions [match-on-expressions]
+
+```{applies_to}
+stack: preview =9.5, ga 9.6+
+serverless: ga
+```
+
+`MATCH`, the match operator (`:`), and `MATCH_PHRASE` can search expressions that are not backed by an index, such as columns produced by `EVAL` or `STATS`. This is called runtime search: values are analyzed and matched row by row instead of using the inverted index, which is usually slower than searching an indexed field.
+
+A full-text runtime search can appear anywhere in the query, and supports the same options as a search on an indexed field when it searches `text`. With `METADATA _score`, it contributes to the relevance score, but not with BM25, because an expression has no index statistics.
+
+{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` `KNN` also uses runtime search on `dense_vector` expressions, such as the embeddings that the [`DENSE_VECTOR` command](elasticsearch://reference/query-languages/esql/commands/dense-vector.md) generates. It runs an exact search that compares the query vector with the vector in every row, instead of an approximate search in a vector index. Unlike a full-text runtime search, `KNN` can't appear just anywhere in the query: it needs a `LIMIT` after it.
+
+{applies_to}`stack: preview =9.5` In 9.5, only `MATCH` and the match operator support runtime search, with the same placement restrictions as a search on an indexed field. They don't support options and don't contribute to `_score`.
+
+For details, refer to [Runtime search](elasticsearch://reference/query-languages/esql/esql-runtime-search.md) and [`KNN` on `dense_vector` expressions](elasticsearch://reference/query-languages/esql/esql-runtime-search.md#esql-runtime-search-knn).
+
 ### `QSTR` function
 
 The [`QSTR` function](elasticsearch://reference/query-languages/esql/functions-operators/search-functions/qstr.md) provides the same functionality as the Query DSL's `query_string` query. This enables advanced search patterns with wildcards, boolean logic, and multi-field searches.
@@ -117,6 +138,8 @@ For migrating queries from other Kibana interfaces, the `KQL` function preserves
 
 The [`KNN` function](elasticsearch://reference/query-languages/esql/functions-operators/dense-vector-functions/knn.md) finds the k nearest vectors to a query vector, as measured by a similarity metric. It performs approximate search on indexed `dense_vector` or `semantic_text` fields.
 
+{applies_to}`stack: preview 9.6+` {applies_to}`serverless: preview` On `dense_vector` expressions that are not backed by an index, `KNN` runs an exact search instead. Refer to [Runtime search on expressions](#match-on-expressions).
+
 Use `KNN` for vector similarity search use cases, such as finding semantically similar documents or implementing recommendation systems based on vector embeddings.
 
 ### `TEXT_EMBEDDING` function
@@ -130,6 +153,37 @@ Use `TEXT_EMBEDDING` to generate query vectors for KNN searches against your vec
 The [`EMBEDDING` function](elasticsearch://reference/query-languages/esql/functions-operators/dense-vector-functions/embedding.md) generates dense vector embeddings from multimodal input (text, images) using a specified inference endpoint with the `embedding` task type.
 
 Use `EMBEDDING` when you need to generate query vectors from non-text inputs, such as base64-encoded images, for multimodal search use cases.
+
+### `DENSE_VECTOR` command [dense_vector-command]
+```{applies_to}
+stack: preview 9.6+
+serverless: preview
+```
+
+The [`DENSE_VECTOR` command](elasticsearch://reference/query-languages/esql/commands/dense-vector.md) generates an embedding for each row while the query runs and adds it as a `dense_vector` column. It can embed any `text` or `keyword` column, including indexed fields, columns you build with `EVAL`, and columns read from [external data sources](elasticsearch://reference/query-languages/esql/esql-data-federation.md). It can also embed base64-encoded images through a multimodal endpoint.
+
+`TEXT_EMBEDDING` and `EMBEDDING` embed a single value, such as the query text. `DENSE_VECTOR` embeds a value that differs on every row. Search the generated column with [`KNN`](#match-on-expressions) or score it with a [vector similarity function](#vector-similarity-functions). Use the same inference endpoint for the rows and the query, so the vectors are comparable.
+
+This query embeds each book's title and description together, then searches the result:
+
+```esql
+FROM books METADATA _score
+| EVAL summary = CONCAT(title, ". ", description) <1>
+| DENSE_VECTOR summary_dv = summary WITH { "inference_id": ".multilingual-e5-small-elasticsearch" } <2>
+| EVAL query_dv = TEXT_EMBEDDING("someone is sent back in time to change history", ".multilingual-e5-small-elasticsearch") <3>
+| WHERE KNN(summary_dv, query_dv) <4>
+| SORT _score DESC
+| LIMIT 3
+| KEEP title, _score <5>
+```
+
+1. Combines each book's title and description into one column.
+2. Embeds `summary` for each row. The command embeds at most 1,000 rows by default and drops the rest from the results, so `KNN` only searches the rows that remain. To control which rows are embedded, filter or sample them before `DENSE_VECTOR`.
+3. Embeds the query text with the same inference endpoint, so the vectors are comparable.
+4. Runs an exact search over every embedded row.
+5. Removes the two vector columns from the output.
+
+Because you only change the query, you can compare which text to embed, or which model to use, before you set up embeddings at index time. Every query pays the embedding cost, so use it to explore data and to test configurations. For searches you run regularly, embed the data at index time with [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) or a [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) field.
 
 ### Vector similarity functions
 
@@ -146,6 +200,8 @@ These functions are useful for custom scoring logic, comparing query vectors aga
 ### `DECAY` function
 
 The [`DECAY` function](elasticsearch://reference/query-languages/esql/functions-operators/search-functions/decay.md) calculates a relevance score that decays based on the distance of a numeric, spatial, or date field value from a target origin, using configurable decay functions.
+
+{applies_to}`stack: ga 9.7+` {applies_to}`serverless: ga` To boost recent documents or places near a location, refer to [Score by distance with {{esql}} `DECAY`](elasticsearch://reference/query-languages/esql/esql-decay-scoring.md).
 
 ### `SCORE` function
 
@@ -197,11 +253,14 @@ The [`MMR` command](elasticsearch://reference/query-languages/esql/commands/mmr.
 ### Tutorials and how-to guides [esql-for-search-tutorials]
 
 - [Search and filter with {{esql}}](elasticsearch://reference/query-languages/esql/esql-search-tutorial.md): Hands-on tutorial for getting started with search tools in {{esql}}, with concrete examples of the functionalities described in this page
+- [Score by distance with {{esql}} `DECAY`](elasticsearch://reference/query-languages/esql/esql-decay-scoring.md): Boost results by how close a date, number, or location is to a target, and combine that with relevance
+- [Optimize {{esql}} query performance](elasticsearch://reference/query-languages/esql/esql-query-performance.md): Techniques for writing fast queries, including using full-text search functions instead of `LIKE` or `RLIKE`
 
 ### Technical reference [esql-for-search-reference]
 
 - [Search functions](elasticsearch://reference/query-languages/esql/functions-operators/search-functions.md): Complete reference for all search functions
 - [Dense vector functions](elasticsearch://reference/query-languages/esql/functions-operators/dense-vector-functions.md): Complete reference for vector embedding and similarity functions
+- [Runtime search](elasticsearch://reference/query-languages/esql/esql-runtime-search.md): How `MATCH`, `MATCH_PHRASE`, and `KNN` search expressions that are not backed by an index
 - [Limitations](elasticsearch://reference/query-languages/esql/limitations.md#esql-limitations-full-text-search): Current limitations for search functions in {{esql}}
 
 ### Related blog posts [esql-for-search-blogs]

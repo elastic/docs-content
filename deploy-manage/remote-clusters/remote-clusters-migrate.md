@@ -30,6 +30,10 @@ For these reasons, you may prefer to migrate a remote cluster in-place, by follo
 5. [Resume cross-cluster operations](#remote-clusters-migration-resume)
 6. [Disable certificate based authentication and authorization](#remote-clusters-migration-disable-cert)
 
+::::{important}
+Built-in roles such as `viewer` and `editor` don't grant access to remote indices under the API key based model. Users who only have these roles lose access to remote data after the migration. Refer to [Reconnect to the remote cluster](#remote-clusters-migration-reconnect) to grant remote access.
+::::
+
 If you run into any issues, refer to [Troubleshooting](/troubleshoot/elasticsearch/remote-clusters.md).
 
 ## Prerequisites [remote-clusters-migration-prerequisites]
@@ -119,11 +123,27 @@ On the local cluster, stop any persistent tasks that refer to the remote cluster
 
 On the local cluster:
 
-1. Enhance any roles used by local cluster users with the required [remote indices privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/role-structure.md#roles-remote-indices-priv) or [remote cluster privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/role-structure.md#roles-remote-cluster-priv) for {{ccr}} and {{ccs}}. Refer to [Configure roles and users](remote-clusters-api-key.md#remote-clusters-privileges-api-key). Note:
+1. Enhance any roles used by local cluster users with the required [remote indices privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/role-structure.md#roles-remote-indices-priv) or [remote cluster privileges](/deploy-manage/users-roles/cluster-or-deployment-auth/role-structure.md#roles-remote-cluster-priv) for {{ccr}} and {{ccs}}. Refer to [Configure privileges for {{ccr}}](/deploy-manage/tools/cross-cluster-replication/_configure_privileges_for_cross_cluster_replication_2.md#configure-privileges-for-ccr-api-key) and [Configure privileges for {{ccs}}](/explore-analyze/cross-cluster-search.md#configure-privileges-for-ccs-api-key). Note:
 
     * You only need to assign additional `remote_indices` or `remote_cluster` privileges to existing roles used for cross-cluster operations. You should be able to copy these privileges from the original roles on the remote cluster, where they are defined under the certification based security model.
     * The roles on the local cluster can’t exceed the `access` privilege granted by the cross-cluster API key. Any extra local privileges will be suppressed by the cross-cluster API key’s privileges.
     * No update is needed if the {{ccr}} or {{ccs}} tasks have been configured with a `superuser` role. The `superuser` role is automatically updated to allow access to all remote indices.
+    * Built-in roles such as `viewer` and `editor` don't include `remote_indices` or `remote_cluster` privileges. With certificate based authentication, the remote cluster checked the user's role names against its own roles. A `viewer` user could read remote data because the remote cluster also had a `viewer` role. With API key based authentication, the local role must grant remote access explicitly. To keep the same behavior, assign these users an additional custom role. For example:
+
+        ```console
+        PUT /_security/role/remote_viewer
+        {
+          "remote_indices": [
+            {
+              "clusters": [ "*" ],
+              "names": [ "*" ],
+              "privileges": [ "read", "view_index_metadata" ]
+            }
+          ]
+        }
+        ```
+
+        The cross-cluster API key limits the access that this role grants. For example, if the API key grants access only to `logs-*`, users with this role can read only `logs-*` on the remote cluster.
     * Tasks that are run as regular users with named roles are immediately updated with the new privileges. A task will load a new definition the next time it runs.
     * You need to restart tasks that are run using an API key (done in a later step).
 

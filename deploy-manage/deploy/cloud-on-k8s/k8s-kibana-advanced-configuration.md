@@ -17,7 +17,7 @@ If you already looked at the [{{es}} on ECK](elasticsearch-configuration.md) doc
 * [Customize the product configuration](#k8s-kibana-configuration)
 * [Manage HTTP settings](/deploy-manage/security/k8s-https-settings.md#k8s-kibana-http-configuration)
 * [Use secure settings](../../security/k8s-secure-settings.md)
-* [Install {{kib}} plugins](k8s-kibana-plugins.md)
+* [Install {{kib}} plugins](/deploy-manage/plugins-and-custom-configuration-files/cloud-on-k8s/k8s-kibana-plugins.md)
 
 ## Pod configuration [k8s-kibana-pod-configuration]
 
@@ -64,7 +64,7 @@ Check [Set compute resources for {{kib}}, Elastic Maps Server, APM Server and Lo
 :::
 
 ::::{note}
-While most reconfigurations of your {{kib}} instances are carried out in rolling upgrade fashion, all version upgrades will cause {{kib}} downtime. This happens because you can only run a single version of {{kib}} at any given time. For more information, check [Upgrade {{kib}}](/deploy-manage/upgrade/deployment-or-cluster.md).
+While most reconfigurations of your {{kib}} instances are carried out in rolling upgrade fashion, all version upgrades will cause {{kib}} downtime. This happens because you can only run a single version of {{kib}} at any given time. For more information, check [Upgrade {{kib}}](/deploy-manage/upgrade/deployment-or-cluster.md). If you [run background tasks in a separate pool](kibana-background-tasks.md), ECK scales both pools down before starting the new version.
 ::::
 
 ## Scale out a {{kib}} deployment [k8s-kibana-scaling]

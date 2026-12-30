@@ -36,7 +36,20 @@ The [Osquery `.help` command](https://osquery.readthedocs.io/en/stable/introduct
 
 ## Can I use Osquery extensions in {{kib}}? [osquery-extensions]
 
-Osquery Manager does not currently support [Osquery extensions](https://osquery.readthedocs.io/en/stable/deployment/extensions/).
+::::{applies-switch}
+:::{applies-item} { "stack": "ga 9.6+", "serverless": "ga" }
+
+Yes, you can load custom [Osquery extensions](https://osquery.readthedocs.io/en/stable/deployment/extensions/) through the Osquery Manager integration so that custom tables are available to live and scheduled queries.
+
+Elastic does not develop, validate, or support these extensions, and their tables do not autocomplete in the query editor. For configuration steps, refer to [Load custom Osquery extensions](manage-integration.md#osquery-custom-extensions).
+
+:::
+:::{applies-item} stack: ga 9.0-9.5
+
+Osquery Manager does not support [Osquery extensions](https://osquery.readthedocs.io/en/stable/deployment/extensions/).
+
+:::
+::::
 
 
 ## Can I  do File Integrity Monitoring (FIM)? [osquery-fim]
@@ -54,4 +67,14 @@ Osquery uses a superset of SQLite for queries. To get started with osquery SQL, 
 When a new [version of Osquery is released](https://github.com/osquery/osquery/releases), it is included in a subsequent Elastic Agent release and applied when the agent is upgraded. After that, when running queries from Osquery Manager in {{kib}}, the updated Osquery version is used. Refer to the Fleet and Elastic Agent Guide for help with [upgrading Fleet-managed Elastic Agents](/reference/fleet/upgrade-elastic-agent.md).
 
 To check what Osquery version is installed on an Elastic Agent, you can run `SELECT version FROM osquery_info;` as a live query in {{kib}}. The `version` in the response is the Osquery version installed on the agent.
+
+## Why don't I see Osquery results from agents that use a remote {{es}} output? [osquery-remote-output-results]
+```{applies_to}
+stack: ga 9.4+
+serverless: unavailable
+```
+
+Query results from those agents are stored on the remote cluster. Osquery on the local cluster includes them only when {{ccs}} is set up and the remote cluster is connected.
+
+To set this up, refer to [View results from a remote {{es}} output](/solutions/security/investigate/osquery.md#osquery-remote-output-ccs). After the remote cluster connects, wait 60 seconds, then run the query again.
 

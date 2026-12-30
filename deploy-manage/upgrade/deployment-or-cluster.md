@@ -1,4 +1,6 @@
 ---
+navigation_title: Upgrade your deployment or cluster
+meta_title: Upgrade your Elasticsearch deployment or cluster
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/upgrade.html
   - https://www.elastic.co/guide/en/elastic-stack/current/upgrading-elastic-stack.html
@@ -21,9 +23,12 @@ products:
   - id: elasticsearch
 ---
 
-# Upgrade your deployment or cluster [upgrade-deployment-cluster]
+# {{es}} deployment and cluster upgrades [upgrade-deployment-cluster]
 
 This section contains the upgrade instructions for {{es}} clusters and {{kib}} instances. Upgrade procedures depend on whether you installed Elastic components using Elastic-managed or self-managed infrastructure.
+
+:::{include} /deploy-manage/_snippets/serverless-upgrade.md
+:::
 
 ## Prerequisites
 
@@ -55,9 +60,6 @@ If you’re using self-managed infrastructure - either on-prem or public cloud -
 * [Upgrade the {{stack}} on a self-managed cluster](/deploy-manage/upgrade/deployment-or-cluster/self-managed.md)
 * [Upgrade your deployment on {{ece}} (ECE)](/deploy-manage/upgrade/deployment-or-cluster/upgrade-on-ece.md)
 * [Upgrade your deployment on {{eck}} (ECK)](/deploy-manage/upgrade/deployment-or-cluster/upgrade-on-eck.md)
-
-:::{include} /deploy-manage/_snippets/serverless-upgrade.md
-:::
 
 ## Next steps
 

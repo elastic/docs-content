@@ -162,7 +162,7 @@ Keys are ordered as follows:
 
 1. **Stack/Serverless**: Stack, Serverless
 2. **Deployment types**: ECH (Elastic Cloud Hosted), ECK (Elastic Cloud on Kubernetes), ECE (Elastic Cloud Enterprise), Self-Managed
-3. **ProductApplicability**: ECCTL, Curator, EDOT items (alphabetically), APM Agent items (alphabetically)
+3. **ProductApplicability**: ECCTL, Curator, {{edot}} items (alphabetically), APM Agent items (alphabetically)
 
 For example this syntax:
 
@@ -178,6 +178,21 @@ serverless: ga
 Results in the badges in this order:
 
 {applies_to}`{ deployment: { ece: ga, self: ga }, serverless: ga }`
+
+### Newest-first alternatives [order-alternatives]
+
+When several blocks are alternative versions of the same content, write them newest first.
+Use this order for `applies-switch` tabs and for list items that state the same fact for different versions or deployments.
+Keep unrelated bullets and paragraphs in their existing order.
+
+1. Write available variants before any `unavailable` variant.
+   In an `applies-switch`, the first `applies-item` is the selected tab, so an `unavailable` variant follows the available ones.
+2. Among available variants, write {{serverless-short}}, then {{stack}} from the newest range to the oldest.
+   For example: `serverless`, then `9.15`, then `9.5`, then `9.0`.
+   A combined item such as `{serverless: ga, stack: ga 9.5+}` stays first when older items that apply only to {{stack}} follow.
+
+docs-builder does not sort `applies-switch` tabs. The source order is the published order.
+For how to write the directive, refer to [Applies switch](https://elastic.github.io/docs-builder/syntax/applies-switch/).
 
 ## Product and deployment model applicability [products-and-deployment-models]
 
@@ -304,7 +319,7 @@ For example, a page describing how to create an {{ech}} deployment just requires
 
 This is true for most situations. However, it can still be useful to call it out in a few specific scenarios:
 
-* **When there is a high risk of confusion for users**. For example, if a feature is available in two out of three serverless project types, it might make sense to clarify and be explicit about the feature being “unavailable” for the third type.
+* **When there is a high risk of confusion for users**. For example, if a feature is available in two out of four serverless project types, it might make sense to clarify and be explicit about the feature being “unavailable” for the other types.
 
   ```yml
   ---

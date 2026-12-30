@@ -1,4 +1,5 @@
 ---
+navigation_title: Important settings configuration
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/important-settings.html
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/networkaddress-cache-ttl.html
@@ -9,7 +10,7 @@ products:
   - id: elasticsearch
 ---
 
-# Important settings configuration [important-settings]
+# Important {{es}} settings [important-settings]
 
 {{es}} requires very little configuration to get started, but there are a number of items which **must** be considered before using your cluster in production:
 
@@ -51,7 +52,7 @@ In production, we strongly recommend you set the `path.data` and `path.logs` in 
 {{es}} also supports the `path.repo` setting, which is used to register shared filesystem locations for snapshot repositories. For more information, refer to [Shared filesystem repository](/deploy-manage/tools/snapshot-and-restore/shared-file-system-repository.md).
 ::::
 
-Supported `path.data` and `path.logs` values vary by platform:
+Supported `path.data` and `path.logs` values vary by operating system:
 
 :::::::{tab-set}
 
@@ -77,6 +78,8 @@ path:
 :::::::
 
 {{es}} offers a deprecated setting that allows you to specify multiple paths in `path.data`. To learn about this setting, and how to migrate away from it, refer to [Multiple data paths](elasticsearch://reference/elasticsearch/configuration-reference/path.md#multiple-data-paths).
+
+If a node has a shared cache for partially mounted indices, such as a dedicated frozen tier node, the filesystem that holds its data path must also meet specific free space requirements. For example, space that the filesystem reserves for `root` can prevent the node from starting. Refer to [Filesystem requirements for nodes with a shared cache](elasticsearch://reference/elasticsearch/configuration-reference/path.md#shared-cache-filesystem).
 
 ::::{warning}
 * Don’t modify anything within the data directory or run processes that might interfere with its contents.

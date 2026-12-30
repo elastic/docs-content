@@ -26,6 +26,7 @@ Unless otherwise specified, response actions are supported on all endpoint platf
 
   These are required to perform actions both in the response console and in other areas of the {{security-app}} (such as isolating a host from a detection alert).
 * Users must have the appropriate user role or privileges for at least one response action to access the response console.
+* In addition to the privilege for each response action, users need at least **Read** access to the **Response Actions History** [privilege](/solutions/security/configure-elastic-defend/elastic-defend-feature-privileges.md) to view command output and status in the response console. Without it, running a response action in the console will create the action request, but the user won't be able to monitor its completion or view its results.
 ::::
 
 
@@ -55,6 +56,7 @@ Some response actions may take a few seconds to complete. Once you enter a comma
 Activity in the response console is persistent, so you can navigate away from the page and any pending actions you’ve submitted will continue to run. To confirm that an action completed, return to the response console to view the console output or check the [response actions history](/solutions/security/endpoint-response-actions.md#actions-log).
 
 ::::{important}
+:applies_to: stack: ga 9.0-9.1
 Once you submit a response action, you can’t cancel it, even if the action is pending for an offline host.
 ::::
 
@@ -66,19 +68,56 @@ The following response action commands are available in the response console.
 
 ### `cancel` [cancel]
 ```yaml {applies_to}
-stack: ga 9.2
+stack: ga 9.2+
 serverless: ga
 ```
 
 ::::{note}
-This response action is supported only for [Microsoft Defender for Endpoint–enrolled hosts](/solutions/security/endpoint-response-actions/third-party-response-actions.md#defender-response-actions).
+This response action is supported for:
+* {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` [{{elastic-defend}}](/solutions/security/configure-elastic-defend.md) and [Microsoft Defender for Endpoint](/solutions/security/endpoint-response-actions/third-party-response-actions.md#defender-response-actions) hosts.
+* {applies_to}`stack: ga 9.2-9.4` Microsoft Defender for Endpoint–enrolled hosts only.
+ 
 ::::
 
-Cancel an ongoing action on the host. This allows you to force-cancel actions that are stuck in a pending state, unblocking further use of the response console.
+Cancel a pending or in-progress action on the host. This allows you to force-cancel actions that were misfired or are taking too long, unblocking further use of the response console.
 
-You must include the following parameter to identify the action to cancel:
+#### {{elastic-defend}} 
+```yaml {applies_to}
+stack: ga 9.5+
+serverless: ga
+```
 
-* `--action`: The response action to cancel. Select from a list of pending actions.
+For {{elastic-defend}}, you must include the following parameter to identify the action to cancel:
+
+* `--action`: The response action to cancel. Select from a list of pending or in-progress actions.
+
+You can also use this optional parameter:
+
+* `--force`: Forcefully cancel an in-progress action.
+
+::::{note}
+For {{elastic-defend}}, only the following response actions can be canceled:
+* `execute`
+* `get-file`
+* `memory-dump`
+* `runscript`
+* `scan`
+* `upload`
+::::
+
+Required role or privilege: `cancel` doesn't have its own required role or privilege. To use it, you must have the same role or privilege that's required for the action you're canceling. For example, canceling a `runscript` action requires the **Execute Operations** privilege.
+
+Example: `cancel --action="action-123-456-789" --force --comment="Force-canceling a script that is still running"`
+
+#### Microsoft Defender for Endpoint
+```yaml {applies_to}
+stack: ga 9.2+
+serverless: ga
+```
+
+For Microsoft Defender for Endpoint, you must include the following parameter to identify the action to cancel:
+
+* `--action`: The response action to cancel. Select from a list of pending or in-progress actions.
 
 Required role or privilege: `cancel` doesn't have its own required role or privilege. To use it, you must have the same role or privilege that's required for the action you're canceling. For example, canceling a `runscript` action requires the **Execute Operations** privilege.
 
@@ -121,11 +160,34 @@ You must include the following parameter to specify the file’s location on the
 
 * `--path` : The file’s full path (including the file name).
 
+  {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` On {{elastic-defend}} hosts, you can:
+
+  * Repeat `--path` up to 100 times in one action. The retrieved files are downloaded in one `.zip` archive.
+  * Use [wildcards](#get-file-wildcards) in `--path` to retrieve all matching files.
+
+You can also use this optional parameter:
+
+* {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga` `--force` : ({{elastic-defend}} hosts on Windows only) Retrieve a file that the operating system has locked. {{elastic-defend}} reads the file from a snapshot of the disk volume that contains it. If the snapshot cannot be created, the file is not retrieved. `--force` does not download a file that exists only in cloud storage.
+
+::::{note}
+The regular {{agent}} 9.5.7 and 9.6.0 releases don't support retrieving multiple files, using wildcards, or using the `--force` parameter. To use these options, you need an [independent {{agent}} release](/reference/fleet/fleet-agent-release-process.md#independent-agent-releases) of 9.5.7 or 9.6.0.
+
+Later regular {{agent}} releases support these options.
+::::
+
 Predefined role (in {{serverless-short}}): **Tier 3 analyst**, **SOC manager**, or **Endpoint operations analyst**
 
 Required privilege (in {{stack}}) or custom role privilege (in {{serverless-short}}): **File Operations**
 
-Example: `get-file --path "/full/path/to/file.txt" --comment "Possible malware"`
+Examples:
+
+`get-file --path "/full/path/to/file.txt" --comment "Possible malware"`
+
+`get-file --path "/var/log/syslog" --path "/var/log/auth.log" --comment "Collect logs"`
+
+`get-file --path "/var/log/*.log" --comment "Collect log files in /var/log"`
+
+`get-file --path "C:\Windows\System32\config\SAM" --force --comment "Collect locked registry hive"`
 
 ::::{note}
 :applies_to: stack: ga 9.0-9.2
@@ -140,6 +202,33 @@ You can use the [Osquery manager integration](/solutions/security/investigate/os
 ::::{note}
 When {{elastic-defend}} prevents file activity due to [malware prevention](/solutions/security/configure-elastic-defend/configure-an-integration-policy-for-elastic-defend.md#malware-protection), the file is quarantined on the host and a malware prevention alert is created. To retrieve this file with `get-file`, copy the path from the alert’s **Quarantined file path** field (`file.Ext.quarantine_path`), which appears under **Highlighted fields** in the alert details flyout. Then paste the value into the `--path` parameter.
 ::::
+
+#### Retrieve files with wildcards [get-file-wildcards]
+```yaml {applies_to}
+stack: ga 9.5+
+serverless: ga
+```
+
+On {{elastic-defend}} hosts, you can use these wildcards in `--path`:
+
+* `*` matches any number of characters within a single directory or file name (it doesn't cross `/` or `\`). You can use it in any part of the path. For example:
+  * `/var/log/*.log` retrieves the files directly in `/var/log` whose names end in `.log`.
+  * `/var/log/*` retrieves the files directly in `/var/log`.
+  * `/home/*/.bash_history` retrieves the `.bash_history` file from each user's home directory. A home directory on another filesystem, such as NFS or ZFS, is skipped.
+* `?` matches exactly one character within a single directory or file name. For example, `/var/log/syslog.?` retrieves `syslog.1` but not `syslog.10`. Like `*`, you can use it in any part of the path.
+* `**` retrieves every file in a directory and all of its subdirectories. It must be the last part of the path, for example `/var/log/**`.
+
+On Linux and macOS, file names can contain `*` and `?`. If a file exists at the exact path you enter, `get-file` treats `*` and `?` as literal characters and retrieves only that file. `*` and `?` work as wildcards only when no file exists at that path.
+
+A directory path without a wildcard, such as `/var/log`, doesn't retrieve any files. To retrieve the files in a directory, add `/*` or `/**` to the path.
+
+Character classes (`[...]`), regular expressions, and escapes aren't supported — those characters are matched literally. On Windows, wildcard and multi-path requests require drive-letter paths (UNC and device paths aren't supported).
+
+Wildcards also match hidden files, whose names start with `.`. Matching ignores case on Windows and on macOS volumes that aren't case-sensitive. On Linux, matching is case-sensitive. A symbolic link that you pass as the whole `--path` is followed, and the file it points to is retrieved. A symbolic link that a wildcard matches is skipped.
+
+The `.zip` archive includes a `manifest.json` file that lists each file, its SHA-256 hash and size, and whether it was retrieved. In multi-file and wildcard actions, items that can't be retrieved are listed with a reason instead. These include files locked by another process (unless you use `--force` on Windows), files stored only in cloud storage such as OneDrive or iCloud (which aren't downloaded), symbolic links matched by a wildcard, mount points, and pseudo-filesystems.
+
+By default, one multi-file or wildcard action can include up to 10,000 entries (matched files and skipped items), 20 GiB of uncompressed file data in total, and subdirectories up to 32 levels deep from the wildcard root. If a request exceeds any of these limits, the action fails and no files are retrieved. Use a more specific path, then try again.
 
 
 ### `isolate` [_isolate]
@@ -160,11 +249,17 @@ Terminate a process. You must include one of the following parameters to identif
 * `--pid` : A process ID (PID) representing the process to terminate.
 * `--entityId` : An entity ID representing the process to terminate.
 
+You can also use this optional parameter:
+
+* {applies_to}`stack: ga 9.6+` {applies_to}`serverless: ga` `--kill-descendants` : ({{elastic-defend}} hosts only) Also terminate all descendant processes of the target process (the processes it started, and the processes those started in turn). Requires {{agent}} 9.6 or later on the host.
+
 Predefined role (in {{serverless-short}}): **Tier 3 analyst**, **SOC manager**, or **Endpoint operations analyst**
 
 Required privilege (in {{stack}}) or custom role privilege (in {{serverless-short}}): **Process Operations**
 
 Example: `kill-process --pid 123 --comment "Terminate suspicious process"`
+
+Example: `kill-process --pid 123 --kill-descendants --comment "Terminate suspicious process and its descendant processes"`
 
 ::::{note}
 For SentinelOne-enrolled hosts, you must use the parameter `--processName` to identify the process to terminate. `--pid` and `--entityId` are not supported.
@@ -179,7 +274,7 @@ stack: ga 9.3+
 serverless: ga
 ```
 
-Trigger a virtual process or kernel system memory dump on a host. Use this action to capture volatile artifacts—such as in-memory malware, credentials, and injected payloads—for advanced forensic analysis.
+Trigger a memory dump on a host. Use this action to capture volatile artifacts—such as in-memory malware, credentials, and injected payloads—for advanced forensic analysis.
 
 ::::{note}
 This response action is supported for:
@@ -193,12 +288,17 @@ Use one of the following parameters to specify the type of memory dump:
 
 * `--kernel`: Generate a kernel-level memory dump. No other arguments are required when using this parameter.
   ::::{note}
-  Kernel memory dumps are only supported on Windows endpoints.
+  Kernel memory dumps are only supported on Windows endpoints. The host must have free disk space of at least twice the system's working set (the amount of physical memory in use).
   ::::
 
 * `--process`: Generate a process-level memory dump. When using this parameter, you must also include one of the following to identify the process:
     * `--pid`: The process ID (PID) of the process to dump.
     * `--entityId`: The entity ID of the process to dump.
+
+* {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` `--raw`: Generate a raw dump of the host's physical memory. No other arguments are required when using this parameter.
+  ::::{note}
+  Raw memory dumps are only supported on Windows endpoints running {{agent}} 9.4.6 or later, except 9.5.0 and 9.5.1. The host must have free disk space of at least twice its physical RAM.
+  ::::
 
 Predefined role (in {{serverless-short}}): **SOC manager** or **Endpoint operations analyst**
 
@@ -209,6 +309,8 @@ Examples:
 `memory-dump --process --entityId="jshks0fhksh"`
 
 `memory-dump --kernel --comment "Dumping kernel memory for investigation"`
+
+`memory-dump --raw --comment "Dumping raw memory for investigation"`
 
 
 ### `processes` [processes]
@@ -245,8 +347,9 @@ Example: `release --comment "Release host, everything looks OK"`
 ### `runscript` [runscript]
 
 ::::{note}
-:applies_to: stack: ga 9.0-9.3
-This response action is supported only for hosts enrolled in [third-party endpoint protection systems](/solutions/security/endpoint-response-actions/third-party-response-actions.md).
+This response action is supported for:
+  - {applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga` [{{elastic-defend}}](/solutions/security/configure-elastic-defend.md) hosts and hosts enrolled in [third-party endpoint protection systems](/solutions/security/endpoint-response-actions/third-party-response-actions.md)
+  - {applies_to}`stack: ga 9.0-9.3` Hosts enrolled in third-party endpoint protection systems only
 ::::
 
 Run a script on a host. 
@@ -345,7 +448,7 @@ Example: `runscript --script="copy.sh" --inputParams="~/logs/log.txt /tmp/log.ba
 
 ### `scan` [_scan]
 
-Scan a specific file or directory on the host for malware. This uses the [malware protection settings](/solutions/security/configure-elastic-defend/configure-an-integration-policy-for-elastic-defend.md#malware-protection) (such as **Detect** or **Prevent** options, or enabling the blocklist) as configured in the host’s associated {{elastic-defend}} integration policy. Use these parameters:
+Scan a specific file or directory on the host for malware. This uses the [malware protection settings](/solutions/security/configure-elastic-defend/configure-an-integration-policy-for-elastic-defend.md#malware-protection) (such as the protection level and whether the blocklist is enabled) as configured in the host’s associated {{elastic-defend}} integration policy. Use these parameters:
 
 * `--path` : (Required) The absolute path to a file or directory to be recursively scanned.
 
@@ -398,9 +501,9 @@ You can follow this with the `execute` response action to upload and run scripts
 
 
 ::::{note}
-The default file size maximum is 25 MB, configurable in [`kibana.yml`](/deploy-manage/stack-settings.md) with the `xpack.securitySolution.maxUploadResponseActionFileBytes` setting. You must enter the value in bytes. 
+The file size maximum is configurable in [`kibana.yml`](/deploy-manage/stack-settings.md) with the `xpack.securitySolution.maxUploadResponseActionFileBytes` setting. You must enter the value in bytes. For default and maximum values, refer to [Security Solution settings in Kibana](kibana://reference/configuration-reference/security-solution-settings.md#elastic-defend-settings).
 
-({applies_to}`stack: removed 9.4+` the maximum value of `xpack.securitySolution.maxUploadResponseActionFileBytes` is `104857600` bytes, or 100 MB).
+Setting this value too high could cause timeouts, depending on your cluster's setup and resources.
 ::::
 
 
