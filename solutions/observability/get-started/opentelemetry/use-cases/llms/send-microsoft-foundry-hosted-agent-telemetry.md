@@ -109,6 +109,32 @@ FROM traces-generic.otel-default
   BY attributes.gen_ai.request.model
 ```
 
+## Troubleshooting
+
+### No telemetry arrives in Elastic
+
+Foundry fixes the environment variables for each agent version, and the agent can read the connection only if it exists when you deploy. If nothing arrives, check the following:
+
+* The connection exists, and its name matches the name in `OTEL_EXPORTER_OTLP_HEADERS`. If the connection is missing at deploy time, the header stays empty and authentication fails without an error.
+* You ran `azd deploy` after you added the settings, so that a new agent version exists.
+* The API key has the `event:write` privilege for the `apm` application and wasn't deleted.
+
+### {{kib}} shows the trace as incomplete
+
+For each request, Foundry records a platform-level `invoke_agent` span and doesn't send it over OTLP. The spans from your agent reach Elastic without it, so {{kib}} shows the trace as incomplete and the waterfall has no root span. The `invoke_agent` and `chat` spans from your agent are in Elastic.
+
+### Some requests are missing the `chat` or `invoke_agent` span
+
+Trace sampling can drop spans, so some requests show an `invoke_agent` span without the `chat` span, or no trace at all. To keep every span, add `OTEL_TRACES_SAMPLER: always_on` to the same `env` map, then run `azd deploy` to create a new agent version. Keeping every span increases the amount of data stored in Elastic and in Application Insights.
+
+### Metrics are slow to appear
+
+Metrics can arrive about a minute after traces and logs. Wait, then run the metrics query again.
+
+### The service name isn't the one you set
+
+Foundry sets `service.name` to the name of your agent. `OTEL_SERVICE_NAME` has no effect on hosted agents, so filter on the agent name.
+
 ## Related pages
 
 * [Export hosted agent telemetry by using OpenTelemetry](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-hosted-agent-telemetry?tabs=otlp-export) (Microsoft documentation)
