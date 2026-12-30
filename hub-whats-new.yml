@@ -80,7 +80,7 @@ products:
         featured: true
       - title: Data views and Discover sessions APIs
         description: Define data views and Discover sessions as JSON, so you can review them in Git and deploy them together with your dashboards as code. Generally available.
-        link: https://www.elastic.co/docs/api/doc/kibana/group/endpoint-discover-sessions
+        link: https://www.elastic.co/docs/api/kibana/group/endpoint-discover-sessions
         availability:
           - '9.6'
           - Serverless

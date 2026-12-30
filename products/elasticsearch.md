@@ -172,7 +172,7 @@ links:
   - label: Release notes
     url: elasticsearch://release-notes/index.md
   - label: Elasticsearch API docs
-    url: https://www.elastic.co/docs/api/doc/elasticsearch
+    url: https://www.elastic.co/docs/api/elasticsearch
   - label: Language clients
     url: /reference/elasticsearch-clients/index.md
 :::
@@ -205,7 +205,7 @@ links:
   - label: ES|QL
     url: elasticsearch://reference/query-languages/esql/esql-getting-started.md
   - label: Search API
-    url: https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search
+    url: https://www.elastic.co/docs/api/elasticsearch/operation/operation-search
   - label: Query DSL
     url: elasticsearch://reference/query-languages/query-dsl/full-text-queries.md
 :::
@@ -285,9 +285,9 @@ links:
 title: Index data
 links:
   - label: Index API
-    url: https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-index
+    url: https://www.elastic.co/docs/api/elasticsearch/operation/operation-index
   - label: Bulk API
-    url: https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk
+    url: https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk
   - label: Indices and data streams
     url: /manage-data/data-store.md
   - label: Tune for indexing speed
@@ -354,7 +354,7 @@ links:
 title: Search with the Search API
 links:
   - label: Search API
-    url: https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search
+    url: https://www.elastic.co/docs/api/elasticsearch/operation/operation-search
   - label: Query DSL
     url: elasticsearch://reference/query-languages/query-dsl/full-text-queries.md
   - label: Retrievers
@@ -434,7 +434,7 @@ links:
 title: Inference
 links:
   - label: Inference API
-    url: https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference
+    url: https://www.elastic.co/docs/api/elasticsearch/group/endpoint-inference
   - label: Semantic search with inference
     url: /solutions/search/semantic-search/semantic-search-inference.md
 :::
@@ -448,9 +448,9 @@ links:
 title: APIs, clients, and examples
 links:
   - label: Elasticsearch API docs
-    url: https://www.elastic.co/docs/api/doc/elasticsearch
+    url: https://www.elastic.co/docs/api/elasticsearch
   - label: Serverless Elasticsearch API docs
-    url: https://www.elastic.co/docs/api/doc/elasticsearch-serverless
+    url: https://www.elastic.co/docs/api/elasticsearch-serverless
   - label: Language clients
     url: /reference/elasticsearch-clients/index.md
   - label: REST API examples

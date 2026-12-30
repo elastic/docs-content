@@ -287,7 +287,7 @@ To learn about preconfigured connectors, refer to [preconfigured connectors](kib
 You can create either an {{infer}} endpoint or a connector through the API:
 
 - Create an {{infer}} endpoint with the [{{infer}} APIs]({{es-apis}}group/endpoint-inference).
-- Create a connector with the [Connectors API]({{kib-apis}}/operation/operation-post-actions-connector-id). Works on all deployments. {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.5`
+- Create a connector with the [Connectors API]({{kib-apis}}operation/operation-post-actions-connector-id). Works on all deployments. {applies_to}`serverless: deprecated` {applies_to}`stack: deprecated 9.5`
 
 ### Connect a local LLM
 

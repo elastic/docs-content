@@ -72,4 +72,4 @@ On the [Entity analytics page](/solutions/security/advanced-entity-analytics/mon
 ## Known limitations [watchlists-limitations]
 
 * Up to 10,000 entities can be defined per data source.
-* You cannot remove entities from a watchlist using CSV upload; use the [Entity Analytics API]({{kib-apis}}/group/endpoint-security-entity-analytics-api) instead.
+* You cannot remove entities from a watchlist using CSV upload; use the [Entity Analytics API]({{kib-apis}}group/endpoint-security-entity-analytics-api) instead.

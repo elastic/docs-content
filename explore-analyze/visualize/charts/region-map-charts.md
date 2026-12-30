@@ -267,7 +267,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 **Customer distribution by country**
@@ -372,7 +372,7 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::
 
 **Average ticket price by destination country**
@@ -477,5 +477,5 @@ curl -X POST "${KIBANA_URL}/api/visualizations" \
 
 :::::
 
-For more information, refer to the [Visualizations API](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-visualizations).
+For more information, refer to the [Visualizations API]({{kib-apis}}group/endpoint-visualizations).
 :::::::

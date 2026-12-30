@@ -163,11 +163,11 @@ links:
 title: APIs
 links:
   - label: Kibana API
-    url: https://www.elastic.co/docs/api/doc/kibana
+    url: https://www.elastic.co/docs/api/kibana
   - label: Serverless Kibana API
-    url: https://www.elastic.co/docs/api/doc/serverless
+    url: https://www.elastic.co/docs/api/kibana-serverless
   - label: Agent Builder MCP API
-    url: https://www.elastic.co/docs/api/doc/kibana/operation/operation-post-agent-builder-mcp
+    url: https://www.elastic.co/docs/api/kibana/operation/operation-post-agent-builder-mcp
 :::
 
 :::{link-card}

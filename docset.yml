@@ -392,16 +392,15 @@ subs:
   apm-server: "APM Server"
   apm-server-or-mis: "APM Server or managed inputs"
   apis: https://www.elastic.co/docs/api/
-  es-apis: https://www.elastic.co/docs/api/doc/elasticsearch/
-  es-serverless-apis: https://www.elastic.co/docs/api/doc/elasticsearch-serverless/
-  kib-apis: https://www.elastic.co/docs/api/doc/kibana/
-  kib-serverless-apis: https://www.elastic.co/docs/api/doc/serverless/
-  ls-apis: https://www.elastic.co/docs/api/doc/logstash/
-  cloud-apis: https://www.elastic.co/docs/api/doc/cloud/
-  cloud-billing-apis: https://www.elastic.co/docs/api/doc/cloud-billing/
-  cloud-serverless-apis: https://www.elastic.co/docs/api/doc/elastic-cloud-serverless/
-  ece-apis: https://www.elastic.co/docs/api/doc/cloud-enterprise/
-  intake-apis: https://www.elastic.co/docs/api/doc/observability-serverless/
+  es-apis: https://www.elastic.co/docs/api/elasticsearch/
+  es-serverless-apis: https://www.elastic.co/docs/api/elasticsearch-serverless/
+  kib-apis: https://www.elastic.co/docs/api/kibana/
+  kib-serverless-apis: https://www.elastic.co/docs/api/kibana-serverless/
+  ls-apis: https://www.elastic.co/docs/api/logstash/
+  cloud-apis: https://www.elastic.co/docs/api/cloud/
+  cloud-billing-apis: https://www.elastic.co/docs/api/cloud-billing/
+  cloud-serverless-apis: https://www.elastic.co/docs/api/cloud-serverless/
+  ece-apis: https://www.elastic.co/docs/api/cloud-enterprise/
   models-app: "Trained Models"
   agent-builder: "Elastic Agent Builder"
   context-engine: "Context Engine"

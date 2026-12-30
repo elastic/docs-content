@@ -74,7 +74,7 @@ For example, if your observed range is from `2026-10-13T17:50:23.747Z` to `2026-
 ::::{step} Create the destination index template
 :anchor: serverless-template
 
-Create an index template for the destination {{tsds-init}} with the [create an index template API](https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-indices-put-index-template).
+Create an index template for the destination {{tsds-init}} with the [create an index template API]({{es-serverless-apis}}operation/operation-indices-put-index-template).
 Set `index.time_series.start_time` and `index.time_series.end_time` to the time bounds identified in the preceding step so the first backing index can accept the source timestamps.
 For example:
 
@@ -223,7 +223,7 @@ For more details, refer to [Set a data stream's lifecycle](/manage-data/lifecycl
 
 The reindex operation copies documents into a single backing index of the destination data stream.
 Roll over the data stream so new documents go to a fresh backing index created with the intended lifecycle configuration.
-For example, use the [roll over API](https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-indices-rollover):
+For example, use the [roll over API]({{es-serverless-apis}}operation/operation-indices-rollover):
 
 ```console
 POST my-new-tsds/_rollover/

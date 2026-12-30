@@ -97,7 +97,7 @@ The {{motlp}} validates API keys using {{product.apm}} application privileges. I
 :::
 
 :::{dropdown} Using the {{es}} API
-Use the [Create API key](https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-security-create-api-key) API:
+Use the [Create API key]({{es-serverless-apis}}operation/operation-security-create-api-key) API:
 
 ```console
 POST /_security/api_key
@@ -146,7 +146,7 @@ The API key authenticates the OTLP shipper to the {{motlp}}. To send data throug
 :::
 
 :::{dropdown} Using the {{es}} API
-Use the [Create API key](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-create-api-key) API:
+Use the [Create API key]({{es-apis}}operation/operation-security-create-api-key) API:
 
 ```console
 POST /_security/api_key

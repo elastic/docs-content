@@ -229,9 +229,9 @@ You can also manage your custom tags through the [{{serverless-full}} API]({{clo
 
 You can manage custom tags using the `POST` or `PATCH` project endpoints for your project type:
 
-* {{es}}: [POST]({{cloud-serverless-apis}}/operation/operation-createelasticsearchproject), [PATCH]({{cloud-serverless-apis}}/operation/operation-patchelasticsearchproject)
-* Observability: [POST]({{cloud-serverless-apis}}/operation/operation-createobservabilityproject), [PATCH]({{cloud-serverless-apis}}/operation/operation-patchobservabilityproject)
-* Security: [POST]({{cloud-serverless-apis}}/operation/operation-createsecurityproject), [PATCH]({{cloud-serverless-apis}}/operation/operation-patchsecurityproject)
+* {{es}}: [POST]({{cloud-serverless-apis}}operation/operation-createelasticsearchproject), [PATCH]({{cloud-serverless-apis}}operation/operation-patchelasticsearchproject)
+* Observability: [POST]({{cloud-serverless-apis}}operation/operation-createobservabilityproject), [PATCH]({{cloud-serverless-apis}}operation/operation-patchobservabilityproject)
+* Security: [POST]({{cloud-serverless-apis}}operation/operation-createsecurityproject), [PATCH]({{cloud-serverless-apis}}operation/operation-patchsecurityproject)
 
 Custom tags are passed as key-value pairs in the `metadata.tags` property of the request body:
 
@@ -271,9 +271,9 @@ PATCH /api/v1/serverless/projects/elasticsearch/1234 <1>
 
 You can query your projects by their predefined or custom tags by adding the desired tags as query parameters:
 
-* [{{es}}]({{cloud-serverless-apis}}/operation/operation-listelasticsearchprojects)
-* [Observability]({{cloud-serverless-apis}}/operation/operation-listobservabilityprojects)
-* [Security]({{cloud-serverless-apis}}/operation/operation-listsecurityprojects)
+* [{{es}}]({{cloud-serverless-apis}}operation/operation-listelasticsearchprojects)
+* [Observability]({{cloud-serverless-apis}}operation/operation-listobservabilityprojects)
+* [Security]({{cloud-serverless-apis}}operation/operation-listsecurityprojects)
 
 ```console
 GET /api/v1/serverless/projects/{type}?tag[key1]=value1&tag[key2]=value2

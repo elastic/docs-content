@@ -27,7 +27,7 @@ Use the [exists API]({{es-apis}}operation/operation-indices-exists) to check whe
 HEAD my-data-stream
 ```
 
-Use the [data stream stats API]({{es-apis}}operation/operation-indices-data-streams-stats-1) to list all data streams:
+Use the [data stream stats API]({{es-apis}}operation/operation-indices-data-streams-stats) to list all data streams:
 
 ```console
 GET /_data_stream/_stats?human=true

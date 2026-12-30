@@ -128,7 +128,7 @@ The **Global Artifact Management** privilege grants full control over artifacts 
 
 Artifact `tags` enable you to change the owning space of per-policy artifacts (those not assigned globally). When an artifact is created, a tag for the space it was created in is automatically added. The format of this tag is `ownerSpaceId:<space_id_here>`, for example: `ownerSpaceId:default`. Artifacts can have multiple owner space tags, which enables the management of per-policy artifacts from multiple spaces.
 
-Updates to owner space `tags` are supported via API. This type of update requires that you have the **Global Artifact Management** privilege. Refer to [Security endpoint management APIs]({{kib-apis}}/group/endpoint-security-endpoint-management-api) to learn how to use each artifact type's corresponding API.
+Updates to owner space `tags` are supported via API. This type of update requires that you have the **Global Artifact Management** privilege. Refer to [Security endpoint management APIs]({{kib-apis}}group/endpoint-security-endpoint-management-api) to learn how to use each artifact type's corresponding API.
 
 
 **What happens if I delete a space that “owns” certain per-policy artifacts?**

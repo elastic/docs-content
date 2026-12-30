@@ -155,7 +155,7 @@ To stabilize {{kib}}, we recommend temporarily disabling the Entity store featur
       }
       ```
 
-   At this point, entity engines stop running, data processing is paused, and the Entity Analytics experience becomes unavailable. For the full API reference, refer to [Stop Entity Store engines](https://www.elastic.co/docs/api/doc/kibana/operation/operation-put-security-entity-store-stop).
+   At this point, entity engines stop running, data processing is paused, and the Entity Analytics experience becomes unavailable. For the full API reference, refer to [Stop Entity Store engines]({{kib-apis}}operation/operation-put-security-entity-store-stop).
 
 
 3. Remove the `xpack.task_manager.unsafe.exclude_task_types` setting.
@@ -560,13 +560,13 @@ While the UI for configuring the Knowledge Base is blocked, you can still enable
 
 After enabling the Knowledge Base, you can manage entries using the AI Assistant API:
 
-* List Knowledge Base entries using the [find knowledge base entry API]({{kib-apis}}/operation/operation-findknowledgebaseentries):
+* List Knowledge Base entries using the [find knowledge base entry API]({{kib-apis}}operation/operation-findknowledgebaseentries):
 
   ```console
   GET /api/security_ai_assistant/knowledge_base/entries/_find?page=1&per_page=100
   ```
 
-* Create a Knowledge Base index entry using the [create knowledge base entry API]({{kib-apis}}/operation/operation-createknowledgebaseentry):
+* Create a Knowledge Base index entry using the [create knowledge base entry API]({{kib-apis}}operation/operation-createknowledgebaseentry):
 
   ```console
   POST /api/security_ai_assistant/knowledge_base/entries
@@ -581,7 +581,7 @@ After enabling the Knowledge Base, you can manage entries using the AI Assistant
   }
   ```
 
-* Create a Knowledge Base document entry using the [create knowledge base entry API]({{kib-apis}}/operation/operation-createknowledgebaseentry):
+* Create a Knowledge Base document entry using the [create knowledge base entry API]({{kib-apis}}operation/operation-createknowledgebaseentry):
 
   ```console
   POST /api/security_ai_assistant/knowledge_base/entries

@@ -66,7 +66,7 @@ Authorization: ApiKey $EC_API_KEY
 :::
 :::{tab-item} Using the {{ecloud}} API
 
-You can create an API key using the [Create API key]({{cloud-apis}}/operation/operation-create-api-key) API.
+You can create an API key using the [Create API key]({{cloud-apis}}operation/operation-create-api-key) API.
 
 ```sh
 curl -XPOST \

@@ -84,7 +84,7 @@ path.
 ### Elasticsearch API routing
 
 Issues about Elasticsearch API documentation, including the API reference at
-`elastic.co/docs/api/doc/elasticsearch/`, should be routed based on the feature area the API
+`elastic.co/docs/api/elasticsearch/`, should be routed based on the feature area the API
 serves, not defaulted to a single team. Match the API to the team that owns the underlying
 feature:
 

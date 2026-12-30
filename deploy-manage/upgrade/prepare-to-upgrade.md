@@ -212,7 +212,7 @@ Reindex, mark as read-only, or delete the `.ml-anomalies-*` {{anomaly-detect}} r
 **Delete**: Delete jobs that are no longer needed in the {{ml-app}} app in {{kib}}. The result index is deleted when all jobs that store results in it have been deleted.
 
 :::{dropdown} Which indices require attention?
-To identify indices that require action, use the [Deprecation info API]({{es-apis}}operation/operation-migration-deprecations-1):
+To identify indices that require action, use the [Deprecation info API]({{es-apis}}operation/operation-migration-deprecations):
 
 ```
 GET /.ml-anomalies-*/_migration/deprecations
@@ -236,7 +236,7 @@ The response contains the list of critical deprecation warnings in the `index_se
 :::
 
 :::{dropdown} Reindexing anomaly result indices
-If an index size is less than 10 GB and contains results from multiple jobs that are still required, we recommend reindexing into a new format using the UI. You can use the [Get index information API]({{es-apis}}operation/operation-cat-indices-1) to obtain the size of an index:
+If an index size is less than 10 GB and contains results from multiple jobs that are still required, we recommend reindexing into a new format using the UI. You can use the [Get index information API]({{es-apis}}operation/operation-cat-indices) to obtain the size of an index:
 
 ```
 GET _cat/indices/.ml-anomalies-custom-example?v&h=index,store.size
@@ -466,7 +466,7 @@ The transform destination indices created in {{es}} 7.x must be either reset, re
 **Deleting**: You can delete any transform that's no longer being used. Once the transform is deleted, you can delete the destination index or make it read-only.
 
 :::{dropdown} Which indices require attention?
-To identify indices that require action, use the [Deprecation info API]({{es-apis}}operation/operation-migration-deprecations-1):
+To identify indices that require action, use the [Deprecation info API]({{es-apis}}operation/operation-migration-deprecations):
 
 ```json
 GET /_migration/deprecations
@@ -502,7 +502,7 @@ POST _transform/my-transform/_reset
 :::{dropdown} Reindexing the transform’s destination index while the transform is paused
 When the Upgrade Assistant reindexes the documents, {{kib}} will put a write block on the old destination index, copy the results to a new index, delete the old index, and create an alias to the new index. During this time, the transform will pause and wait for the destination to become writable again. If you do not want the transform to pause, continue to reindexing the transform’s destination index while the transform is running.
 
-If an index size is less than 10 GB, we recommend using the Upgrade Assistant to automatically migrate the index. You can use the [Get index information API]({{es-apis}}operation/operation-cat-indices-1) to obtain the size of an index:
+If an index size is less than 10 GB, we recommend using the Upgrade Assistant to automatically migrate the index. You can use the [Get index information API]({{es-apis}}operation/operation-cat-indices) to obtain the size of an index:
 
 ```
 GET _cat/indices/.transform-destination-example?v&h=index,store.size

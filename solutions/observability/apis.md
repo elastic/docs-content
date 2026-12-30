@@ -22,7 +22,7 @@ You can use these APIs to interface with {{observability}} features:
 * APM agent configuration API ([Stack]({{kib-apis}}group/endpoint-apm-agent-configuration) | [Serverless]({{kib-serverless-apis}}group/endpoint-apm-agent-configuration)): Adjust APM agent configuration without redeploying your application.
 * APM agent keys API ([Stack]({{kib-apis}}group/endpoint-apm-agent-keys) | [Serverless]({{kib-serverless-apis}}group/endpoint-apm-agent-keys)): Create APM agent keys to authorize requests from APM agents to APM Server.
 * APM annotations API ([Stack]({{kib-apis}}group/endpoint-apm-annotations) | [Serverless]({{kib-serverless-apis}}group/endpoint-apm-annotations)): Create and search for annotations on APM visualizations.
-* APM sourcemaps API ([Stack]({{kib-apis}}group/endpoint-apm-sourcemaps) | [Serverless]({{kib-serverless-apis}}group/endpoint-apm-sourcemaps)): Upload and manage APM source maps.
+* [APM sourcemaps API]({{kib-apis}}group/endpoint-apm-sourcemaps): Upload and manage APM source maps.
 * [Cases API]({{kib-apis}}group/endpoint-cases): Open and manage cases.
 * Connectors API ([Stack]({{kib-apis}}group/endpoint-connectors) | [Serverless]({{kib-serverless-apis}}group/endpoint-connectors)): Create and manage connectors for use with alerting rules and cases.
 * Observability AI Assistant API ([Stack]({{kib-apis}}group/endpoint-observability_ai_assistant) | [Serverless]({{kib-serverless-apis}}group/endpoint-observability_ai_assistant)): Interact with the Observability AI Assistant.
