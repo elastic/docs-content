@@ -1,6 +1,6 @@
 ---
 navigation_title: "Map traffic by country with ES|QL"
-description: Build a map of web traffic with ES|QL layers in Kibana Maps. Join country shapes from a lookup index, group requests into a grid, and compare by population.
+description: Build a web traffic map with ES|QL layers in Kibana Maps. Join country shapes from a lookup index, then shade countries by requests per million people.
 type: tutorial
 applies_to:
   serverless: preview
@@ -12,7 +12,7 @@ products:
 
 # Build a map with {{esql}} to compare traffic by country [maps-esql-tutorial]
 
-If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial rebuilds the web logs map of [Build a map to compare metrics by country or region](maps-getting-started.md) from {{esql}} queries. It then takes the map one step further than that tutorial can: it shades each country by requests per million people, with population data that the web logs don't have.
+If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial builds the same web traffic map as [Build a map to compare metrics by country or region](maps-getting-started.md), this time from {{esql}} queries. It then takes the map one step further than that tutorial can: it shades each country by requests per million people, with population data that the web logs don't have.
 
 You'll learn to:
 
@@ -29,14 +29,14 @@ To follow this tutorial, you need:
 
 * The [web logs sample data set](/explore-analyze/index.md#gs-get-data-into-kibana).
 * The privileges to create a map on a dashboard. If you can't create or save maps, a **Read only** badge appears. For more information, refer to [Granting access to {{kib}}](elasticsearch://reference/elasticsearch/roles.md).
-* The privileges to upload files and to create indices. In **Maps**, **Upload file** is available only with the **Data View Management** {{kib}} privilege. To create a lookup index from **Discover**, you need the `create_index` and `write` {{es}} privileges. For details, refer to [Create lookup indices from Discover queries](/explore-analyze/discover/create-lookup-indices.md).
+* The privileges to upload files and to create indices. To upload the country shapes in **Maps**, you need the privileges listed in [Import geospatial data](import-geospatial-data.md#import-geospatial-privileges). To create a lookup index from **Discover**, you need the `create_index` and `write` {{es}} privileges. For details, refer to [Create lookup indices from Discover queries](/explore-analyze/discover/create-lookup-indices.md).
 
 ## Step 1. Create a map on a dashboard [maps-esql-tutorial-create]
 
 1. Open the **Dashboards** page and select **Create dashboard**.
 2. Set the time range to **Last 7 days**.
 
-    The map and the other panels show only data from this time range. If a layer looks empty later, widen the range.
+    The map shows only data from this time range. If a layer looks empty later, widen the range.
 
 3. Add a map panel:
 
@@ -60,9 +60,9 @@ Each web log holds the two-letter code of the country that the request went to, 
     ```
 
 6. Select **Import file**, and wait for the import to finish.
-7. Select **Cancel**.
+7. Instead of **Add as document layer**, select **Cancel**.
 
-    The `world_countries` index keeps the shapes, and the map doesn't get a layer that draws them as they are. You draw them with a query in the next step.
+    **Cancel** closes the upload without adding a layer. The shapes stay in the `world_countries` index, and you draw them with a query in the next step.
 
 The index holds one document for each country, with its shape in `geometry`, its name in `name`, and its two-letter and three-letter codes in `iso2` and `iso3`. {{kib}} stores each code as text, with a `keyword` version, such as `iso2.keyword`, that a join can match.
 
@@ -102,7 +102,7 @@ A choropleth layer shades areas by a value. In this map, a country gets a darker
 
 7. In **Layer style**:
 
-    * Set **Fill color** to **By value**, select `requests`, then select the gray color ramp. With this ramp, countries with more requests get a darker shade.
+    * Set **Fill color** to **By value**, select `requests`, then select the gray color ramp.
     * Set **Border color** to white. White borders separate neighboring countries.
 
 8. Select **Keep changes**.
@@ -186,14 +186,14 @@ This layer groups requests into grid cells and draws one circle for each cell, a
 
 ## Step 5. Compare countries by requests per million people [maps-esql-tutorial-normalize]
 
-Countries with more people tend to send more requests. The shades from step 3 mostly show where many people live, not where traffic is high for the size of the country. To compare countries fairly, divide the requests of each country by its population. The web logs don't hold populations. You add them from a CSV file in a second lookup index.
+Countries with more people tend to receive more requests. The shades from step 3 mostly show where many people live, not where traffic is high for the population. To compare countries fairly, divide the requests of each country by its population. The web logs don't hold populations. You add them from a CSV file in a second lookup index.
 
 ### Store populations in a lookup index [maps-esql-tutorial-populations]
 
-You create this lookup index from **Discover**, which can turn a CSV file into a lookup index. To keep your map open, use a new browser tab.
+You create this lookup index from **Discover**, which can turn a CSV file into a lookup index.
 
-1. Download [`populations_2024.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/populations_2024.csv). For each country, it holds the three-letter code in `iso3` and the population in 2024 in `population_2024`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
-2. In a new browser tab, open **Discover** in {{esql}} mode. To switch modes, refer to [Switch to Discover's {{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode).
+1. Download [`populations_2024.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/populations_2024.csv). If the file opens in your browser instead, save the page as `populations_2024.csv`. For each country, the file holds the three-letter code in `iso3` and the population in 2024 in `population_2024`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
+2. To keep your map open, open **Discover** in {{esql}} mode in a new browser tab. To switch modes, refer to [Switch to Discover's {{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode).
 3. Enter this query, followed by a space:
 
     ```esql
@@ -204,7 +204,7 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
     The editor suggests lookup indices and offers to create one.
 
 4. Select the **Create lookup index** suggestion, then enter `populations` as the name.
-5. Upload `populations_2024.csv`, then save the index. The steps depend on your version. Refer to [Load data into a lookup index from a CSV file](/explore-analyze/discover/create-lookup-indices.md#esql-lookup-index-from-file).
+5. Upload `populations_2024.csv`. If the editor asks you to review the data types, keep `iso3` as `keyword`, because the join in the next section matches it. The import saves the index. The steps depend on your version. Refer to [Load data into a lookup index from a CSV file](/explore-analyze/discover/create-lookup-indices.md#esql-lookup-index-from-file).
 6. Select **Close**, then go back to the browser tab with your map.
 
 **Result:** The `populations` lookup index holds the population of each country, ready for a query to join.
@@ -224,7 +224,7 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
     | KEEP geometry, name, geo.dest, requests, requests_per_million
     ```
 
-    1. Keeps the three-letter code that the next join matches. This `KEEP` also drops the `iso3` text column of `world_countries`. Without it, `iso3` names a column in both indices, and the query fails.
+    1. Keeps the three-letter code that the next join matches. This `KEEP` also drops the `iso3` text column of `world_countries`. Without it, the results and the `populations` index both have an `iso3` column, and the query fails.
     2. Adds the population of each country.
     3. Calculates the requests per million people. [`TO_DOUBLE`](elasticsearch://reference/query-languages/esql/functions-operators/type-conversion-functions/to_double.md) keeps the decimals of the division. Without it, dividing two whole numbers returns a whole number, and most countries get 0.
 
@@ -232,7 +232,7 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
 4. In **Layer style**, set **Fill color** to **By value**, then select `requests_per_million`.
 5. Select **Keep changes**.
 
-**Result:** The map now shades each country by its requests per million people instead of its request count. The tooltip of a country lists both values.
+**Result:** The map now shades each country by its requests per million people instead of its request count. The tooltip of a country lists both values. A country without a row in `populations_2024.csv` has no `requests_per_million` value.
 
 ## Step 6. Save the map [maps-esql-tutorial-save]
 
@@ -244,7 +244,7 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
 
 ## Next steps [maps-esql-tutorial-next-steps]
 
-* To filter your map together with charts of the same web logs, follow [Explore your data from the dashboard](maps-getting-started.md#maps-embedding). The steps work the same with {{esql}} layers.
+* To filter your map together with charts of the same web logs, follow [Explore your data from the dashboard](maps-getting-started.md#maps-embedding). With {{esql}} layers, filter on the `geo.dest` row of a country tooltip.
 * To write your own queries for a map, refer to [Create a map layer from an {{esql}} query](maps-esql-layer.md). It explains what a query must return and how the map narrows it by area, time, and search.
 
 ## Related pages [maps-esql-tutorial-related]
