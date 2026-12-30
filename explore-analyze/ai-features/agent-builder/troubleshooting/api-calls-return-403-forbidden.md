@@ -14,22 +14,23 @@ products:
 
 # API calls return `403 Forbidden` in {{agent-builder}}
 
-A `403 Forbidden` error occurs when you don't have access to the required subscription or feature tier for {{agent-builder}}.
+If an {{agent-builder}} API call returns `403 Forbidden`, check your subscription or project feature tier and the caller's privileges in the requested {{kib}} space.
 
 ## Symptoms
 
-API calls to {{agent-builder}} endpoints return a `403 Forbidden` HTTP status code.
+An API request fails with `403 Forbidden`, or an MCP client receives this status when it connects to the [{{agent-builder}} MCP server](../mcp-server.md).
 
 ## Cause
 
-{{agent-builder}} requires specific subscription levels depending on your deployment type.
+* Your {{stack}} license is inactive or below Enterprise, or your {{serverless-short}} project feature tier doesn't include {{agent-builder}}.
+* Your API key lacks the `feature_agentBuilder.read` application privilege in the requested space. This can happen even if the key grants that privilege in another space.
 
 ## Resolution
 
-Upgrade to the required subscription or feature tier for your deployment type. To learn more, refer to [Manage your subscription](/deploy-manage/cloud-organization/billing/manage-subscription.md).
-
+* On {{stack}}, if the response says `Invalid license level`, [renew or upgrade your subscription](/deploy-manage/cloud-organization/billing/manage-subscription.md) to Enterprise or higher. On {{serverless-short}}, check that your [project feature tier](/deploy-manage/deploy/elastic-cloud/project-settings.md#project-features-add-ons) includes {{agent-builder}}.
+* If you use an API key, compare the space in the URL with the key's `resources`. For example, `space:default` doesn't cover `/s/support/api/agent_builder/mcp`. Correct the URL or [create a key with `feature_agentBuilder.read`](../mcp-server-api-keys.md#api-key-application-privileges) for the intended space and update your client.
 
 ## Related pages
 
-- [Get started](../get-started.md#access-agent-builder)
-- [Manage your subscription](/deploy-manage/cloud-organization/billing/manage-subscription.md)
+- [Get started](../get-started.md)
+- [Permissions and access control](../permissions.md)

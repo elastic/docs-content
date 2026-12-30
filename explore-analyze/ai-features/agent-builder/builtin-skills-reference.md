@@ -309,8 +309,8 @@ $$$agent-builder-workflow-authoring-skill$$$ `workflow-authoring` {applies_to}`s
 :   Provides Elastic Workflows knowledge and discovery, covering YAML syntax, Liquid templating, trigger event schemas, step and connector inspection, validation error debugging, and execution debugging. Use this skill when a user asks how workflows work, requests advanced syntax help, debugs an execution, or asks to inspect the step, connector, or example libraries. This skill is not required to create, edit, or run workflows: the agent calls the workflow generation and execution tools directly.
 
     :::{dropdown} Assigned tools
-    `platform.workflows.get_step_definitions`, `platform.workflows.get_trigger_definitions`, `platform.workflows.validate_workflow`, `platform.workflows.get_examples`, `platform.workflows.get_connectors`, `platform.workflows.workflow_execute_step`, `platform.core.generate_workflow`, `platform.core.execute_workflow`
-
+    * `platform.workflows.get_step_definitions`, `platform.workflows.get_trigger_definitions`, `platform.workflows.validate_workflow`, `platform.workflows.get_examples`, `platform.workflows.get_connectors`, `platform.workflows.workflow_execute_step`, `platform.core.generate_workflow`, `platform.core.execute_workflow`
+    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+` [`platform.workflows.get_workflow`](tools/builtin-tools-reference.md#workflows-tools)
     :::
 
     **Prerequisites:** [Elastic Workflows](/explore-analyze/workflows.md) enabled in the deployment, with the privileges required to create and run workflows.
@@ -384,7 +384,7 @@ serverless:
 ```
 
 $$$agent-builder-alert-analysis-skill$$$ `alert-analysis` {applies_to}`stack: ga 9.4+`
-:   Investigates {{elastic-sec}} alerts and recommends a disposition. Fetches alert context, finds related alerts that share entities (`host.name`, `user.name`, `source.ip`, `destination.ip`), correlates with {{elastic-sec}} Labs threat intelligence, and assesses entity risk. Use when investigating a specific alert, triaging alert queues, or understanding alert context.
+:   Investigates a specific {{elastic-sec}} alert and recommends a disposition. Fetches alert context, finds related alerts that share entities (`host.name`, `user.name`, `source.ip`, `destination.ip`), correlates with {{elastic-sec}} Labs threat intelligence, and assesses entity risk.
 
     :::{dropdown} Assigned tools
     `security.alerts`, `security.security_labs_search`, `security.entity_risk_score`
@@ -394,6 +394,13 @@ $$$agent-builder-alert-analysis-skill$$$ `alert-analysis` {applies_to}`stack: ga
     **Prerequisites:** [Entity risk scoring](/solutions/security/advanced-entity-analytics/entity-risk-scoring.md) enabled so risk scores are available for involved hosts and users. To use threat intelligence correlation, install **Security Labs** documentation from [**GenAI Settings**](/explore-analyze/ai-features/manage-access-to-ai-assistant.md).
 
     **How to activate:** In addition to the [standard activation methods](skills.md#how-skills-are-invoked), this skill activates automatically when you attach an alert from the alert flyout in {{elastic-sec}}, which provides the alert context the skill needs.
+
+$$$agent-builder-alert-triage-skill$$$ `alert-triage` {applies_to}`stack: ga 9.5+`
+:   Prioritizes the {{elastic-sec}} alert queue so you can decide what to investigate first. It groups alerts by host or user and ranks the groups by base risk score, MITRE ATT&CK tactic, and alert status. It also factors in entity risk and asset criticality when available. To investigate a single alert, use [`alert-analysis`](#agent-builder-alert-analysis-skill).
+
+    :::{dropdown} Assigned tools
+    `security.alert-triage`
+    :::
 
 $$$agent-builder-entity-analytics-skill$$$ `entity-analytics` {applies_to}`stack: ga 9.4+`
 :   Finds and investigates security entities including hosts, users, services, and generic entities. Analyzes entity risk scores, asset criticality, and historical behavior, including signals from Security {{ml-app}} anomaly detection jobs. Use to discover risky entities or profile a specific entity by ID.

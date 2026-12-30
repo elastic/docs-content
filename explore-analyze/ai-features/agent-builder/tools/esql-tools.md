@@ -92,7 +92,7 @@ For details about the {{esql}} tools API, refer to the [API documentation]({{kib
 
 ## Query syntax
 
-In your {{esql}} query, reference parameters using the `?parameter_name` syntax. The agent will automatically interpolate parameter values when executing the query.
+Use `?parameter_name` to pass a value to your query. Use `??parameter_name` to pass a field or function name. For example, `KEEP ??field` keeps only the `message` column when the agent supplies `message` for `field`. Refer to [Identifier parameters](elasticsearch://reference/query-languages/esql/esql-rest.md#esql-rest-identifier-params).
 
 ### Example
 
@@ -113,11 +113,13 @@ You can ask the LLM to infer the parameters for the query or add them manually.
 :::
 
 :::{note}
-For API examples, refer to [](/explore-analyze/ai-features/agent-builder/kibana-api.md#tools-apis)
+For API examples, refer to [Tools APIs](../kibana-api.md#tools-apis).
+:::
+
 :::{dropdown} Complex analytical query example
 For high-stakes or complex analytical queries, pre-defining the {{esql}} logic guarantees correctness and enforces business rules.
 
-**Tool name**: `Calculate Quarterly Revenue`
+**Tool ID**: `finance.calculate_quarterly_revenue`
 
 **Description**: "Calculates confirmed revenue for a specific region broken down by quarter. Input requires a region code (e.g., 'US', 'EU')."
 
@@ -157,7 +159,7 @@ This option defaults to `false`. Existing tools keep excluding frozen tier data 
 - **Provide clear descriptions**: Help agents understand when and how to use each parameter
 - **Use [default values](#default-values-for-optional-parameters)** for optional parameters: Set sensible defaults for optional parameters to reduce complexity for agents and ensure consistent behavior when parameters are omitted {applies_to}`stack: ga 9.3+`
 
-For general guidance on naming tools and writing effective descriptions, refer to [Custom tools best practices](custom-tools.md#best-practices).
+For guidance on choosing tool IDs and writing effective descriptions, refer to [Custom tools best practices](custom-tools.md#best-practices).
 
 :::{tip}
 If queries are slow or failing, you might be retrieving more data than the LLM can process. Refer to [Context length exceeded](../troubleshooting/context-length-exceeded.md) for tips on diagnosing and resolving these issues.

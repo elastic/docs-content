@@ -127,7 +127,7 @@ Define formatting rules to ensure consistency between the LLM, the tools, and th
 
 ### Instruct agents to search remote clusters
 
-If your data spans multiple clusters, create an [index search tool](tools/index-search-tools.md) with a cross-cluster target pattern such as `remote_cluster:logs-*`. Add a descriptive tool name and description so the agent knows when to route queries to the remote cluster.
+If your data spans multiple clusters, create an [index search tool](tools/index-search-tools.md) with a cross-cluster target pattern such as `remote_cluster:logs-*`. Choose a descriptive **Tool ID** such as `support.search_remote_logs`. In the **Description** field, tell the agent when to search the remote cluster.
 
 To learn more, refer to [Index search tools](tools/index-search-tools.md#common-patterns).
 

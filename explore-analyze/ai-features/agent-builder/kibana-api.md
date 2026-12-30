@@ -81,7 +81,7 @@ The following sections provide quick examples for each API endpoint grouped by r
 
 ### Tools APIs
 
-Use these APIs to create, list, update, delete, and run tools.
+Use these APIs to create, list, update, delete, and run tools. Before you create a tool, list the tools in your space and choose an unused `id`. Tools have no separate `name` field.
 
 **Example:** List all tools
 
@@ -109,9 +109,9 @@ curl -X GET "${KIBANA_URL}/api/agent_builder/tools" \
 
 ::::
 
-**Example:** Create a tool
+**Example:** Create an {{esql}} tool
 
-This example uses the [create a tool API]({{kib-apis}}operation/operation-post-agent-builder-tools).
+The [create a tool API]({{kib-apis}}operation/operation-post-agent-builder-tools) requires both `query` and `params` in the `configuration` of an {{esql}} tool. If the query has no parameters, use `"params": {}`.
 
 ::::{tab-set}
 :group: api-examples
@@ -166,6 +166,50 @@ curl -X POST "${KIBANA_URL}/api/agent_builder/tools" \
              "description": "Maximum number of results to return"
            }
          }
+       }
+     }'
+```
+:::
+
+::::
+
+{applies_to}`stack: ga 9.4+` **Example:** Create a workflow tool
+
+Replace `workflow-monthly-report` with the ID of a saved workflow in your space. When the agent calls this [workflow tool](tools/workflow-tools.md#configuration), the workflow runs in the background and the agent receives an execution ID.
+
+::::{tab-set}
+:group: api-examples
+
+:::{tab-item} Console
+:sync: console
+```console
+POST kbn://api/agent_builder/tools
+{
+  "id": "finance.run_monthly_report",
+  "type": "workflow",
+  "description": "Run the monthly financial report in the background.",
+  "configuration": {
+    "workflow_id": "workflow-monthly-report",
+    "wait_for_completion": false
+  }
+}
+```
+:::
+
+:::{tab-item} curl
+:sync: curl
+```bash
+curl -X POST "${KIBANA_URL}/api/agent_builder/tools" \
+     -H "Authorization: ApiKey ${API_KEY}" \
+     -H "kbn-xsrf: true" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "id": "finance.run_monthly_report",
+       "type": "workflow",
+       "description": "Run the monthly financial report in the background.",
+       "configuration": {
+         "workflow_id": "workflow-monthly-report",
+         "wait_for_completion": false
        }
      }'
 ```
@@ -318,7 +362,7 @@ curl -X DELETE "${KIBANA_URL}/api/agent_builder/tools/{id}" \
 
 **Example:** Update a tool by ID
 
-This example uses the [update a tool API]({{kib-apis}}operation/operation-put-agent-builder-tools-toolid).
+The [update a tool API]({{kib-apis}}operation/operation-put-agent-builder-tools-toolid) accepts partial updates. Specify the tool ID in the URL. You can't change the tool's `id` or `type`.
 
 ::::{tab-set}
 :group: api-examples
@@ -380,7 +424,7 @@ curl -X PUT "${KIBANA_URL}/api/agent_builder/tools/{toolId}" \
 
 **Example:** Run a tool
 
-This example uses the [execute a tool API]({{kib-apis}}operation/operation-post-agent-builder-tools-execute).
+To [run a tool]({{kib-apis}}operation/operation-post-agent-builder-tools-execute), pass its ID in `tool_id` and its inputs in `tool_params`. To find the inputs, get the tool by ID and check its `schema`. The response to `_execute` contains a `results` array. Check each result's `type` and `data` for output or errors.
 
 ::::{tab-set}
 :group: api-examples
@@ -684,7 +728,7 @@ curl -X GET "${KIBANA_URL}/api/agent_builder/agents" \
 
 **Example:** Create an agent
 
-This example uses the [create an agent API]({{kib-apis}}operation/operation-post-agent-builder-agents).
+Before you [create an agent]({{kib-apis}}operation/operation-post-agent-builder-agents), list the agents to choose an unused `id`. To assign tools, use IDs from the [list tools API](#tools-apis) in `configuration.tools[].tool_ids`.
 
 ::::{applies-switch}
 

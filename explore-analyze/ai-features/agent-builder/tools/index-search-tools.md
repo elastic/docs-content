@@ -38,7 +38,7 @@ Use custom **Index search tools** when:
 Index search tools support the following configuration parameters:
 
 `pattern`
-:   An index pattern string specifying which indices, aliases, or data streams to search. Examples: `logs-myapp-*`, `my-index`, `.alerts-security-*`.
+:   An index pattern that specifies which indices, aliases, or data streams to search. When you save the tool, the pattern must match at least one source you can access. Examples include `logs-myapp-*`, `my-index`, and `.alerts-security-*`.
 
     :::{tip}
     [Avoid overly broad wildcard patterns](#wildcard-warning) like `*` or `logs-*` across large datasets.
@@ -112,13 +112,12 @@ Keep descriptions concise (a few sentences) to avoid [context overflow](../troub
   - State what the index should NOT be used for
   - Clarify non-obvious field meanings or calculations
 - **Use specific patterns**: Scope tools to relevant index patterns rather than broad wildcards (for example, `logs-myapp-*` instead of `logs-*`)
-- **Write descriptive tool names**: Help agents select the right tool for the query (for example, "Search Security Alerts" vs. "Search Tool")
-- **Provide context in descriptions**: Explain what data the indices contain and what types of questions the tool can answer
+- **Choose a descriptive tool ID** such as `support.search_logs`. In the **Description** field, explain what data the tool searches and which questions it can answer.
 - **Create domain-specific tools**: Build separate tools for different data domains (logs, metrics, alerts) rather than one general-purpose tool. In enterprise environments with hundreds of indices, creating scoped search tools prevents the agent from wasting tokens scanning irrelevant data. For example, a "Finance Agent" should not search through "Customer Support" logs.
 - **Add custom instructions**: Use the custom instructions parameter to guide {{esql}} query generation with domain-specific requirements, such as always including certain fields, applying specific filters, or handling time ranges in a particular way
 - **Set appropriate row limits**: Configure row limits to prevent retrieving excessive data that could exceed context length limits
 
-For general guidance on naming tools and writing effective descriptions, refer to [Custom tools best practices](custom-tools.md#best-practices).
+For guidance on choosing tool IDs and writing effective descriptions, refer to [Custom tools best practices](custom-tools.md#best-practices).
 
 :::{tip}
 Creating scoped, domain-specific tools also helps prevent [context length issues](../troubleshooting/context-length-exceeded.md) by reducing the volume of data the agent needs to process.
@@ -138,7 +137,7 @@ The following examples show typical index patterns and domain-specific tool conf
 Instead of creating a single generic search tool, consider creating multiple focused tools that target specific data domains. This gives the agent a smaller, higher-quality list of potential data sources, reducing the chance of retrieving irrelevant data.
 
 :::{dropdown} Support logs tool example
-**Tool name**: `Search Support Logs`
+**Tool ID**: `support.search_logs`
 
 **Pattern**: `logs-support-*`
 
@@ -146,7 +145,7 @@ Instead of creating a single generic search tool, consider creating multiple foc
 :::
 
 :::{dropdown} Finance invoices tool example
-**Tool name**: `Search Invoices`
+**Tool ID**: `finance.search_invoices`
 
 **Pattern**: `finance-invoices-*`
 
@@ -154,7 +153,7 @@ Instead of creating a single generic search tool, consider creating multiple foc
 :::
 
 :::{dropdown} Cross-cluster search tool example
-**Tool name**: `Search Remote Logs`
+**Tool ID**: `support.search_remote_logs`
 
 **Pattern**: `remote_cluster:logs-*`
 
@@ -164,7 +163,7 @@ Index search tools only search remote clusters when you explicitly configure a c
 :::
 
 :::{dropdown} Security alerts tool example
-**Tool name**: `Search Security Alerts`
+**Tool ID**: `soc.search_alerts`
 
 **Pattern**: `security-alerts-*`
 
