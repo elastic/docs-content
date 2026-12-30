@@ -48,7 +48,7 @@ To send data to Elastic through the {{motlp}}, follow the [Send data to the Elas
 
 ### Find your {{motlp}}
 
-To retrieve your {{motlp}} endpoint and generate an API key to authenticate your OTLP shipper, follow the steps for your environment.
+To retrieve your {{motlp}} and generate an API key to authenticate your OTLP shipper, follow the steps for your environment.
 
 :::::{applies-switch}
 ::::{applies-item} serverless:

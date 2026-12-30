@@ -48,7 +48,7 @@ This tutorial uses a small Spring Boot application built for this tutorial, with
 
 {{agent}} in [Agent mode](elastic-agent://reference/edot-collector/modes.md#edot-collector-as-agent) runs on the same host as your application. It collects the traces, metrics, and logs your application sends it, picks up host-level logs and metrics on its own, and forwards everything to Elastic.
 
-First, find your {{motlp}} endpoint and create an API key, following [Quickstart: Send OTLP data to Elastic Serverless or Elastic Cloud Hosted](/solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md). Keep both values handy for the next step.
+First, find your {{motlp}} and create an API key, following [Quickstart: Send OTLP data to Elastic Serverless or Elastic Cloud Hosted](/solutions/observability/get-started/quickstart-elastic-cloud-otel-endpoint.md). Keep both values handy for the next step.
 
 :::{tip}
 The collector, the sample application, and the traffic-generation script from Step 3 all stay running in the foreground for the rest of this tutorial. Run each of them in its own terminal or SSH session.
