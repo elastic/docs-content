@@ -224,14 +224,14 @@ $$$agent-builder-anomaly-detection-skill$$$ `anomaly-detection` {applies_to}`sta
 :   Use this skill to work with {{ml}} {{anomaly-jobs}} from within a conversation:
 
     * **Create:** Set up jobs by describing your data and goal. The skill explores your data, asks about your goal in everyday language, tests a setup on your historical data, and creates real-time jobs after you approve the results. For the full workflow, refer to [Create and investigate {{anomaly-jobs}} with AI](/explore-analyze/machine-learning/anomaly-detection/ml-jobs-from-agent-builder.md).
-    * **Manage:** Start or stop jobs and {{dfeeds}}, update job settings such as the query delay, and add calendar events that suppress anomalies during planned events.
+    * **Manage:** Start or stop jobs and {{dfeeds}}, update job settings such as the query delay or memory limit, revert a job to a model snapshot, and add calendar events that suppress anomalies during planned events.
     * **Investigate:** Find the cause of an anomaly across jobs, and understand why a score is high or low.
     * **Troubleshoot:** Diagnose problems such as a stopped {{dfeed}} or a model memory limit.
 
-    For example prompts to manage, investigate, and troubleshoot jobs, refer to [Investigate anomalies and troubleshoot jobs](/explore-analyze/machine-learning/anomaly-detection/ml-jobs-from-agent-builder.md#ml-ai-investigate-troubleshoot).
+    To see example prompts that manage, investigate, and troubleshoot jobs, refer to [Investigate anomalies and troubleshoot jobs](/explore-analyze/machine-learning/anomaly-detection/ml-jobs-from-agent-builder.md#ml-ai-investigate-troubleshoot).
 
     :::{dropdown} Assigned tools
-    `platform.core.execute_esql`, `platform.dashboard.generate_dashboard`, plus internal tools to read job details and anomaly results, create and validate jobs and {{dfeeds}}, open, close, start, and stop jobs, change job settings and calendar events, and show anomaly charts in the conversation.
+    `platform.core.execute_esql`, `platform.dashboard.generate_dashboard`, plus internal tools to read job details and anomaly results, create and validate jobs and {{dfeeds}}, open, close, start, and stop jobs, revert jobs to model snapshots, change job settings and calendar events, and show anomaly charts in the conversation.
 
     :::
 
