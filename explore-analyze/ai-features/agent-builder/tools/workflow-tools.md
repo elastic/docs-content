@@ -74,11 +74,18 @@ Workflow tools have the following configuration settings:
   :   *Example:* "Use this tool when the user asks to investigate an alert regarding the payment service."
   
   **Workflow**
-  :   The specific Elastic Workflow to execute. Selecting a workflow automatically pulls its definition into the tool configuration.
+  :   The saved workflow to run. In the [Tools API](../kibana-api.md#tools-apis), set `configuration.workflow_id` to the workflow ID.
   
   **Inputs**
   :   The parameters required by the workflow. These are automatically detected from the `inputs` section of the selected workflow's YAML definition. The agent tries to extract values for these inputs from the user's chat message.
   
+  **Workflow execution** {applies_to}`stack: ga 9.4+`
+  :   By default, **Wait until the workflow completes** is selected (`configuration.wait_for_completion` is `true`). The tool waits up to 120 seconds. If the workflow completes in that time, the agent receives its output. If it's still running, the agent receives an execution ID.
+
+      To run the workflow in the background, clear the checkbox or set `configuration.wait_for_completion` to `false`. The agent receives the execution ID immediately.
+
+      You can ask the agent to check the status later. It passes the execution ID to [`platform.core.get_workflow_execution_status`](builtin-tools-reference.md#workflow-execution-tools) to retrieve the status and any available output.
+
   **Require user confirmation** {applies_to}`stack: ga 9.5+` {applies_to}`serverless: ga`
   :   Controls whether the agent asks you to approve a call to this tool before it runs. Select **Never** (default) to run without a prompt, **Once** to prompt the first time the agent calls the tool in a conversation, or **Always** to prompt on every call. For details, refer to [Require confirmation before a tool runs](custom-tools.md#require-confirmation-before-a-tool-runs).
 
@@ -132,12 +139,9 @@ To create a workflow tool and attach it in the same action, refer to [Create and
 
 To test your workflow tool, open the [Agent chat UI](../chat.md#agent-chat-gui) and ask a question that triggers the workflow.
 
-The agent:
-- Extracts the necessary parameters from the conversation.
-- Runs the workflow.
-- Returns the workflow's final output to the chat.
+The agent extracts the inputs from the conversation and runs the workflow. The result depends on the [workflow execution setting](#configuration).
 
-Review the [inline reasoning events](../chat.md#inspect-tool-calls-and-reasoning) to trace the execution steps and inspect the raw workflow output. The following screenshot shows a workflow tool call in the reasoning events:
+Review the [inline reasoning events](../chat.md#inspect-tool-calls-and-reasoning) to trace the execution steps and inspect the tool result. The following screenshot shows a workflow tool call in the reasoning events:
 
 :::{image} ../images/agent-builder-workflow-tool.png
 :screenshot:

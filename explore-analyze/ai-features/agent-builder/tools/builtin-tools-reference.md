@@ -18,7 +18,7 @@ products:
 
 This page lists all built-in tools available in {{agent-builder}}, grouped by [namespace](custom-tools.md#protected-namespaces). Built-in tools are read-only: you can't modify or delete them.
 
-Platform tools are available across all deployments. Observability and security tools are scoped to their respective solutions. Tool prefixes (`platform.core`, `platform.streams`, `platform.sig_events`, `platform.workflows`, `observability`, `security`) reflect this scoping. The [HTTP API tools](#http-api-tools) have no prefix.
+Platform tools work across solutions. Observability and security tools are specific to those solutions. Tool prefixes (`platform.core`, `platform.streams`, `platform.sig_events`, `platform.workflows`, `observability`, `security`) reflect this scoping. The [HTTP API tools](#http-api-tools) have no prefix.
 
 Some tools are in technical preview or require a license, an [advanced setting](kibana://reference/advanced-settings.md#kibana-general-settings), or an experimental feature flag before they become available. These requirements are called out in each tool's entry.
 
@@ -30,7 +30,7 @@ For an overview of how tools work in {{agent-builder}}, refer to the [Tools over
 
 ## Platform tools
 
-Platform tools are available across all deployments and serverless projects. They use the `platform.*` namespaces.
+Platform tools use the `platform.*` namespaces. To check which tools are available in your {{kib}} space, [list the tools](../kibana-api.md#tools-apis) and check the IDs in `results`.
 
 ### Platform core tools
 
@@ -156,19 +156,23 @@ $$$agent-builder-product-documentation-tool$$$ `platform.core.product_documentat
 
 These platform core tools let agents run and track [Elastic Workflows](/explore-analyze/workflows.md). For the tools that inspect workflow syntax and definitions, refer to [Workflows tools](#workflows-tools).
 
-`platform.core.get_workflow_execution_status` {applies_to}`stack: ga 9.3+`
+`platform.core.get_workflow_execution_status` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.3+`
 :   Retrieves the status and, if available, the final output of an [Elastic Workflows](/explore-analyze/workflows.md) execution from its execution ID.
 
-`platform.core.resume_workflow_execution` {applies_to}`stack: ga 9.4+`
+`platform.core.resume_workflow_execution` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4+`
 :   Resumes an [Elastic Workflows](/explore-analyze/workflows.md) execution that is paused at a [`waitForInput`](/explore-analyze/workflows/authoring-techniques/human-in-the-loop.md) step, providing the reviewer's input to the workflow so it can continue.
 
 `platform.core.generate_workflow` {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+`
 :   Generates or updates an [Elastic Workflows](/explore-analyze/workflows.md) definition from a natural language description, delegating to a specialized workflow-authoring agent that knows workflow syntax, step types, and available connectors. This tool powers [workflow creation from Agent Chat](../chat.md#create-skills-and-workflows-directly-from-chat).
 
-`platform.core.execute_workflow` {applies_to}`stack: preview 9.5`
+    {applies_to}`serverless: ga` {applies_to}`stack: ga 9.6+` When you call this tool through the [Tools API](../kibana-api.md#tools-apis), the response includes the generated YAML in `results[0].data.yaml`.
+
+    {applies_to}`stack: ga =9.5` The tool returns an attachment ID. To view the generated workflow, use Agent Chat.
+
+`platform.core.execute_workflow` {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5`
 :   Executes an [Elastic Workflows](/explore-analyze/workflows.md) definition, given a saved workflow ID, inline YAML for an ephemeral run, or a workflow YAML attachment.
 
-`platform.core.list_workflow_executions` {applies_to}`stack: preview 9.5`
+`platform.core.list_workflow_executions` {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5`
 :   Lists recent [Elastic Workflows](/explore-analyze/workflows.md) executions in the current space, most recent first, so you can find an execution ID to pass to `get_workflow_execution_status`.
 
 <!--
@@ -246,28 +250,36 @@ The following cases tool was available in 9.5 and was removed in 9.6:
 
 ### Workflows tools
 ```{applies_to}
+serverless: preview
 stack: preview 9.5
 ```
 
-Workflows tools help agents author and inspect [Elastic Workflows](/explore-analyze/workflows.md) by exposing step, trigger, connector, and example libraries, and by validating and previewing workflow definitions. To run or track a workflow, use the [workflow execution tools](#workflow-execution-tools) in the platform core namespace.
+Use these tools to write, inspect, and validate [Elastic Workflows](/explore-analyze/workflows.md). To run or track a workflow, use the [workflow execution tools](#workflow-execution-tools).
 
-`platform.workflows.validate_workflow` {applies_to}`stack: preview 9.5`
-:   Validates a workflow YAML definition against all validation rules, including YAML syntax, schema conformance, step-name uniqueness, and Liquid template syntax.
+:::{note}
+Workflows and {{agent-builder}} are unavailable in [Observability Logs Essentials](/solutions/observability/observability-serverless-feature-tiers.md) and [Security Analytics Essentials](/solutions/security/security-serverless-feature-tiers.md) projects.
+:::
 
-`platform.workflows.get_step_definitions` {applies_to}`stack: preview 9.5`
-:   Returns the available workflow step types with their input and configuration parameters and usage examples. Supports filtering by step type, keyword, or category.
+`platform.workflows.validate_workflow` {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5`
+:   Checks the workflow definition in `yaml` for syntax errors, schema violations, duplicate step names, and invalid Liquid templates. If validation fails, the result can include `stepDefinitions` for the step types in the workflow.
 
-`platform.workflows.get_trigger_definitions` {applies_to}`stack: preview 9.5`
+`platform.workflows.get_workflow` {applies_to}`serverless: preview` {applies_to}`stack: preview 9.6+`
+:   Retrieves a saved workflow by `workflowId` from the current {{kib}} space. Returns its name, description, and enabled state. Set `includeYaml` to `true` to also retrieve the YAML definition.
+
+`platform.workflows.get_step_definitions` {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5`
+:   Returns the available workflow step types with their input and configuration parameters and usage examples. Use `stepType` for an exact match, `search` for a keyword, or `category` to filter by category.
+
+`platform.workflows.get_trigger_definitions` {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5`
 :   Returns the available workflow trigger types with their schemas and YAML examples, including manual, scheduled, alert, and event-driven triggers.
 
-`platform.workflows.get_connectors` {applies_to}`stack: preview 9.5`
+`platform.workflows.get_connectors` {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5`
 :   Returns the connector instances configured in the deployment, including their action type and supported step types, so a workflow step can reference the correct connector.
 
-`platform.workflows.get_examples` {applies_to}`stack: preview 9.5`
+`platform.workflows.get_examples` {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5`
 :   Searches and retrieves example workflow YAML files from a bundled library to illustrate correct syntax patterns.
 
-`platform.workflows.workflow_execute_step` {applies_to}`stack: preview 9.5`
-:   Executes a single workflow step against the live environment for testing and field discovery. Steps that write data or call external systems require explicit user confirmation before running.
+`platform.workflows.workflow_execute_step` {applies_to}`serverless: preview` {applies_to}`stack: preview 9.5`
+:   Executes a single workflow step against the live environment for testing and field discovery. In chat, the agent asks for confirmation before steps such as sending a message or deleting an index. Use `confirmation_body` to show the inputs and explain what the step will change.
 
 ### Streams tools
 ```{applies_to}
@@ -667,7 +679,7 @@ Some [built-in skills](../builtin-skills-reference.md) include inline tools that
 - The [`dashboards`](../builtin-skills-reference.md#agent-builder-dashboards-skill) skill (`dashboard-management` in 9.4 and 9.5) includes an inline tool for generating and updating dashboards.
 - {applies_to}`stack: ga 9.6+` {applies_to}`observability: ga` The [`rule-authoring`](../builtin-skills-reference.md#agent-builder-rule-authoring-skill) skill includes the `platform.alerting.manage_rule` tool for composing and modifying {{alerting-v2-system}} rules.
 - {applies_to}`stack: ga 9.6+` {applies_to}`observability: ga` The [`action-policy-authoring`](../builtin-skills-reference.md#agent-builder-action-policy-authoring-skill) skill includes the `platform.alerting.manage_action_policy` tool for composing and modifying action policies.
-- The `alert-triage` skill includes the `security.alert-triage` tool for prioritizing the alert queue.
+- The [`alert-triage`](../builtin-skills-reference.md#agent-builder-alert-triage-skill) skill includes the `security.alert-triage` tool for prioritizing the alert queue.
 
 :::{tip}
 You can also manage tools programmatically. To learn more, refer to [Tools API](../tools.md#tools-api).

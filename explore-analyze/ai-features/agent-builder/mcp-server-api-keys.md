@@ -62,10 +62,10 @@ POST /_security/api_key
 ```
 
 1. Required to use {{es}} inference endpoints. You can also use `"cluster": ["all"]` for broader access during development.
-2. Must be exactly `kibana-.kibana`. This is how {{kib}} registers its application privileges with {{es}}. Without the `feature_agentBuilder.read` privilege, you'll receive a `403 Forbidden` error.
+2. Use `kibana-.kibana` for the application. Set `resources` to match the {{kib}} space in the [MCP server URL](mcp-server.md#mcp-server-endpoint). For example, use `["space:support"]` for `/s/support/api/agent_builder/mcp`.
 
 :::{note}
-Without the `feature_agentBuilder.read` application privilege, you'll receive a `403 Forbidden` error when attempting to connect to the MCP endpoint.
+If the MCP endpoint returns `403 Forbidden`, check that your API key has the `feature_agentBuilder.read` application privilege in the requested space and that your subscription or project feature tier includes {{agent-builder}}. Refer to [Troubleshoot `403 Forbidden` errors](troubleshooting/api-calls-return-403-forbidden.md).
 :::
 
 ## Step 2: Configure your MCP client
@@ -104,6 +104,8 @@ export API_KEY="your-api-key"
 :::
 
 ## Best practices
+
+Keep API keys out of version control. If your MCP client stores a key in a project configuration file, add the file to `.gitignore` before you commit any changes.
 
 ### Set API key expiration dates
 
