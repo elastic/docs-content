@@ -122,7 +122,7 @@ curl \
 -XPOST \ <1>
 -u elastic \ <2>
 -H 'kbn-xsrf: true' \ <3>
-'http://example.org:5601/api/reporting/generate/csv_searchsource?jobParams=...' <4>
+'http://example.org:5601/api/reporting/generate/csv_v2?jobParams=...' <4>
 ```
 
 1. The required `POST` method.
@@ -138,7 +138,7 @@ A successfully queued report returns a response like this:
   "job": {
     "id": "4c8a1f6e-7d3b-4a52-9e0c-1b2f3d4e5a6b",
     "index": ".ds-.kibana-reporting-2025.11.11-000001",
-    "jobtype": "csv_searchsource",
+    "jobtype": "csv_v2",
     "created_at": "2025-11-11T10:15:00.000Z",
     "created_by": "elastic",
     "meta": {
