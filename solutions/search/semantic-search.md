@@ -28,8 +28,8 @@ Two key upfront decisions determine the right approach for your use case: whethe
 
 | Approach | Field type | Chunking | Best for |
 | --- | --- | --- | --- |
-| [**Managed vectors + automatic chunking**](#_semantic_text_workflow) (recommended) | [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) | Automatic ([`sentence`, `word`, or `recursive`](/explore-analyze/elastic-inference/inference-api.md#infer-chunking-config)) | Most text search and RAG workloads with zero pipeline setup |
-| [**Managed vectors + pre-chunked or no chunking**](#_semantic_text_workflow) | [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) | [`strategy: "none"`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-ingestions.md#pre-chunking) (string array or single string) | Custom splitting (heading breadcrumbs, code ASTs, PDFs) or whole-field embeddings |
+| [**Managed vectors + automatic chunking**](#_semantic_text_workflow) (recommended) | [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) | Automatic ([`sentence`, `word`, or `recursive`](/explore-analyze/elastic-inference/inference-api.md#infer-chunking-config); `recursive` {applies_to}`stack: ga 9.1+` {applies_to}`serverless: ga`) | Most text search and RAG workloads with zero pipeline setup |
+| [**Managed vectors + pre-chunked or no chunking**](#_semantic_text_workflow) | [`semantic_text`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text.md) | [`strategy: "none"`](elasticsearch://reference/elasticsearch/mapping-reference/semantic-text-ingestions.md#pre-chunking) {applies_to}`stack: ga 9.1+` {applies_to}`serverless: ga` (string array or single string) | Custom splitting (heading breadcrumbs, code ASTs, PDFs) or whole-field embeddings |
 | [**Unmanaged vectors (one vector per document)**](#semantic-search-unmanaged-vectors) | [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) or [`sparse_vector`](elasticsearch://reference/elasticsearch/mapping-reference/sparse-vector.md) | External ([bring your own vectors](vector/bring-own-vectors.md)) | Pre-computed embeddings or short text embedded outside {{es}} |
 | [**Unmanaged vectors + manual chunking**](#semantic-search-unmanaged-vectors) | [`nested`](elasticsearch://reference/elasticsearch/mapping-reference/nested.md) + [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) | External ([nested kNN search](vector/knn/nested-knn-search.md)) | Per-chunk metadata filters, adjacent-chunk retrieval, or custom embedding pipelines |
 
@@ -65,14 +65,14 @@ PUT my-semantic-index
 ```
 
 1. Uses the preconfigured [`.jina-embeddings-v5-text-small`](/explore-analyze/elastic-inference/eis.md#jina-embeddings-v5-on-eis) endpoint on EIS ({applies_to}`stack: ga 9.4+` {applies_to}`serverless: ga`). Omit `inference_id` to use your deployment's default endpoint, or pass any custom {{infer}} endpoint ID.
-2. Optional. Omit `chunking_settings` to use the endpoint's default chunking behavior.
+2. Optional. Omit `chunking_settings` to use the endpoint's default chunking behavior. The `recursive` strategy requires Stack 9.1 or later ({applies_to}`stack: ga 9.1+` {applies_to}`serverless: ga`).
 
 :::
 
 :::{tab-item} Pre-chunked or no chunking
 :sync: pre-chunked
 
-Set `chunking_settings.strategy` to `none` when you want a single embedding per field without splitting, or when your ingestion pipeline splits documents ahead of time (for example, to split on custom boundaries or prepend heading context). Pass an array of strings and {{es}} embeds each element as a separate chunk without further splitting:
+{applies_to}`stack: ga 9.1+` {applies_to}`serverless: ga` Set `chunking_settings.strategy` to `none` when you want a single embedding per field without splitting, or when your ingestion pipeline splits documents ahead of time (for example, to split on custom boundaries or prepend heading context). Pass an array of strings and {{es}} embeds each element as a separate chunk without further splitting:
 
 ```console
 PUT my-prechunked-index
@@ -115,7 +115,7 @@ To get started with `semantic_text`:
 
 ### Unmanaged vectors (bring your own embeddings) [semantic-search-unmanaged-vectors]
 
-If you generate embeddings outside {{es}}, or need direct control over vector quantization, per-chunk metadata filtering, or custom chunk retrieval, map [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) or [`sparse_vector`](elasticsearch://reference/elasticsearch/mapping-reference/sparse-vector.md) fields directly.
+If you generate embeddings outside {{es}}, or need per-chunk metadata filtering or custom chunk retrieval, map [`dense_vector`](elasticsearch://reference/elasticsearch/mapping-reference/dense-vector.md) or [`sparse_vector`](elasticsearch://reference/elasticsearch/mapping-reference/sparse-vector.md) fields directly.
 
 ::::{tab-set}
 :group: unmanaged-vectors
