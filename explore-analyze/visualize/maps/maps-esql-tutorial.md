@@ -12,7 +12,7 @@ products:
 
 # Build a map with {{esql}} to compare traffic by country [maps-esql-tutorial]
 
-If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial builds the same web traffic map as [Build a map to compare metrics by country or region](maps-getting-started.md), this time from {{esql}} queries. It then takes the map one step further than that tutorial can: It shades each country by requests per million people, with population data that the web logs don't have.
+If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial builds the same web traffic map as [Build a map to compare metrics by country or region](maps-getting-started.md), this time from {{esql}} queries. It then goes one step further and shades each country by requests per million people, with population data that the web logs don't have.
 
 You'll learn to:
 
@@ -25,7 +25,7 @@ You'll learn to:
 
 To follow this tutorial, you need:
 
-* To know how to write a basic {{esql}} query. If you're new to {{esql}}, start with [Get started with {{esql}} in Discover](/explore-analyze/discover/try-esql.md).
+* To be able to read a basic {{esql}} query. You don't need to write queries yourself, because the tutorial gives each one. If you're new to {{esql}}, start with [Get started with {{esql}} in Discover](/explore-analyze/discover/try-esql.md).
 * The [web logs sample data set](/explore-analyze/index.md#gs-get-data-into-kibana).
 * The privileges to create a map on a dashboard. If you can't create or save maps, a **Read only** badge appears. For more information, refer to [Granting access to {{kib}}](elasticsearch://reference/elasticsearch/roles.md).
 * The privileges to upload files and to create indices. To upload the country shapes in **Maps**, you need the privileges listed in [Import geospatial data](import-geospatial-data.md#import-geospatial-privileges). To create a lookup index from **Discover**, you need the `create_index` and `write` {{es}} privileges. For details, refer to [Create lookup indices from Discover queries](/explore-analyze/discover/create-lookup-indices.md).
@@ -128,7 +128,7 @@ This layer draws each web log as a point.
     1. `geo.coordinates` places each request on the map. The tooltip of each point lists the other columns.
     2. Returns up to 10,000 requests, the maximum by default.
 
-3. Select **Search** or **Run query** (depending on your {{stack}} version).
+3. Run the query.
 
     Keep **Dynamically filter for data in the visible map area** turned on. The 10,000 requests then come from the area that you look at.
 
@@ -165,7 +165,7 @@ This layer groups requests into grid cells and draws one circle for each cell, a
     With a fixed precision such as `6`, the cells keep the same size at every zoom level. To make them smaller as you zoom in, replace `6` with `?_geotile_precision`. Refer to [](maps-esql-layer.md#maps-esql-layer-zoom-precision).
     :::
 
-3. Select **Search** or **Run query** (depending on your {{stack}} version).
+3. Run the query.
 4. Select **Add and continue**.
 5. In **Layer settings**, set:
 
@@ -191,7 +191,7 @@ Countries with more people tend to receive more requests. The shades from step 3
 
 You create this lookup index from **Discover**, which can turn a CSV file into a lookup index.
 
-1. Download [`populations_2024.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/populations_2024.csv). If the file opens in your browser instead, save the page as `populations_2024.csv`. For each country, the file holds the three-letter code in `iso3` and the population in 2024 in `population_2024`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
+1. Save [`populations_2024.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/populations_2024.csv) to your computer, for example with your browser's option to save a linked file. Keep the `.csv` extension. For each country, the file holds the three-letter code in `iso3` and the population in 2024 in `population_2024`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
 2. To keep your map open, open **Discover** in {{esql}} mode in a new browser tab. To switch modes, refer to [Switch to Discover's {{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode).
 3. Enter this query, followed by a space:
 
@@ -203,7 +203,13 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
     The editor suggests lookup indices and offers to create one.
 
 4. Select the **Create lookup index** suggestion, then enter `populations` as the name.
-5. Upload `populations_2024.csv`. If the editor asks you to review the data types, keep `iso3` as `keyword`, because the join in the next section matches it. The import saves the index. The steps depend on your version. Refer to [Load data into a lookup index from a CSV file](/explore-analyze/discover/create-lookup-indices.md#esql-lookup-index-from-file).
+5. Upload `populations_2024.csv`. The import saves the index.
+
+    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Drag the file into the editor, or select the **uploading** link to browse for it. Select **Continue**. Keep `iso3` as `keyword` for the join and `population_2024` as `long` for the division, then select **Import** and **Finish**.
+    * {applies_to}`stack: preview =9.2` Select **Upload file**, select the file, then select **Import**.
+
+    For details, refer to [Load data into a lookup index from a CSV file](/explore-analyze/discover/create-lookup-indices.md#esql-lookup-index-from-file).
+
 6. Select **Close**, then go back to the browser tab with your map.
 
 **Result:** The `populations` lookup index holds the population of each country, ready for a query to join.
@@ -227,11 +233,11 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
     2. Adds the population of each country.
     3. Calculates the requests per million people. [`TO_DOUBLE`](elasticsearch://reference/query-languages/esql/functions-operators/type-conversion-functions/to_double.md) keeps the decimals of the division. Without it, dividing two whole numbers returns a whole number, and most countries get 0.
 
-3. Select **Search** or **Run query** (depending on your {{stack}} version).
+3. Run the query.
 4. In **Layer style**, set **Fill color** to **By value**, then select `requests_per_million`.
 5. Select **Keep changes**.
 
-**Result:** The map now shades each country by its requests per million people instead of its request count. The tooltip of a country lists both values. A country without a row in `populations_2024.csv` has no `requests_per_million` value.
+**Result:** The map now shades each country by its requests per million people instead of its request count, and the tooltip of a country lists both values. China and India, the darkest countries in step 3, now get about the same shade as most countries. A few small countries can get the darkest shade from only one or two requests, because each request counts for more where fewer people live.
 
 ## Step 6. Save the map [maps-esql-tutorial-save]
 
@@ -243,7 +249,7 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
 
 ## Next steps [maps-esql-tutorial-next-steps]
 
-* To filter your map together with charts of the same web logs, follow [Explore your data from the dashboard](maps-getting-started.md#maps-embedding). With {{esql}} layers, filter on the `geo.dest` row of a country tooltip.
+* To filter your map together with charts of the same web logs, follow [Explore your data from the dashboard](maps-getting-started.md#maps-embedding). With {{esql}} layers, select {icon}`filter` **Filter on property** in the `geo.dest` row of a country tooltip.
 * To write your own queries for a map, refer to [Create a map layer from an {{esql}} query](maps-esql-layer.md). It explains what a query must return and how the map narrows it by area, time, and search.
 
 ## Related pages [maps-esql-tutorial-related]
