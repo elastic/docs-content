@@ -179,7 +179,7 @@ To build a meaningful PoC, you need real-world data and not sample datasets.
 #### Recommended ingestion methods
 
 - [Elastic Agent](/reference/fleet/index.md) for logs, metrics, traces, and security data
-- [Beats](beats://reference/index.md) or [Logstash](logstash://reference/index.md) for existing pipelines
+- [Beats](beats://reference/index.md) or [Logstash](/products/logstash.md) for existing pipelines
 - [Ingest pipelines](/manage-data/ingest/transform-enrich/ingest-pipelines.md) for transformations and enrichment
 - Elasticsearch APIs for custom application ingestion
 

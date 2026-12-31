@@ -285,7 +285,7 @@ $$$glossary-elastic-security-indices$$$ {{elastic-sec}} indices
 :   Indices containing host and network source events (such as `packetbeat-*`, `log-*`, and `winlogbeat-*`). When you [create a new rule in {{elastic-sec}}](/solutions/security/detect-and-alert/using-the-rule-ui.md), the default index pattern corresponds to the values defined in the `securitySolution:defaultIndex` advanced setting.
 
 $$$glossary-elastic-stack$$$ {{stack}}
-:   Also known as the *ELK Stack*, the {{stack}} is the combination of various Elastic products that integrate for a scalable and flexible way to manage your data. The {{stack}} includes [{{es}}](#glossary-elasticsearch), [{{kib}}](#glossary-kibana), [{{agent}}](#glossary-elastic-agent), [{{beats}}](beats://reference/index.md), and [{{ls}}](logstash://reference/index.md). It is part of the larger [Elastic platform](#glossary-elastic-platform).
+:   Also known as the *ELK Stack*, the {{stack}} is the combination of various Elastic products that integrate for a scalable and flexible way to manage your data. The {{stack}} includes [{{es}}](#glossary-elasticsearch), [{{kib}}](#glossary-kibana), [{{agent}}](#glossary-elastic-agent), [{{beats}}](beats://reference/index.md), and [{{ls}}](/products/logstash.md). It is part of the larger [Elastic platform](#glossary-elastic-platform).
 
     To browse all {{stack}} documentation, go to the [{{stack}} documentation hub](/products/elastic-stack.md).
 
