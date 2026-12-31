@@ -12,7 +12,7 @@ products:
 
 # Build a map with {{esql}} to compare traffic by country [maps-esql-tutorial]
 
-If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial builds the same web traffic map as [Build a map to compare metrics by country or region](maps-getting-started.md). This time, the map comes from {{esql}} queries. It then goes one step further and shades each country by requests per million people, with population data that the web logs don't have.
+If you want to learn the {{esql}} layer of **Maps** by building something, this tutorial builds the same web traffic map as [Build a map to compare metrics by country or region](maps-getting-started.md), but from {{esql}} queries. It then goes one step further and shades each country by requests per million people, with population data that the web logs don't have.
 
 You'll learn to:
 
@@ -46,9 +46,9 @@ To follow this tutorial, you need:
 
 ## Step 2. Store country shapes in a lookup index [maps-esql-tutorial-shapes]
 
-Each web log holds the two-letter code of the country that the request went to, in the `geo.dest` field, but not the shape of that country. A **Choropleth** layer gets the country shapes from the Elastic Maps Service for you, but an {{esql}} query reads only from {{es}} indices. To draw countries from a query, you copy the shapes into an index, and the query adds each shape with the [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command. This command reads only from a lookup index, which is an index that uses the `lookup` index mode.
+Each web log holds the two-letter code of the country that the request went to, in the `geo.dest` field, but not the shape of that country. An {{esql}} query reads only from {{es}} indices, so it can't use the country shapes of the Elastic Maps Service directly. To draw countries from a query, you copy the shapes into an index, and the query adds each shape with the [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command. This command reads only from a lookup index, which is an index that uses the `lookup` index mode.
 
-1. On the [**World Countries** page](https://maps.elastic.co/#file/world_countries) of the Elastic Maps Service, save the GeoJSON file to your computer. **Download GeoJSON** opens the file in a new browser tab, so save that page, or use your browser's option to save a linked file on the button. Keep the `.json` extension.
+1. On the [**World Countries** page](https://maps.elastic.co/#file/world_countries) of the Elastic Maps Service, right-click **Download GeoJSON** and save the linked file to your computer. Keep the `.json` extension. If you select the button instead, the file opens in a new browser tab, and you can save that page.
 2. In the map editor, select **Add layer**, then select **Upload file**.
 3. Select the GeoJSON file that you saved.
 4. Set **Index name** to `world_countries`.
@@ -61,13 +61,13 @@ Each web log holds the two-letter code of the country that the request went to, 
 6. Select **Import file**, and wait for the import to finish.
 7. Instead of **Add as document layer**, select **Cancel**.
 
-    **Cancel** closes the upload without adding a layer. You draw the shapes with a query in the next step.
+    **Cancel** closes the upload without adding a layer. The `world_countries` index stays, and you draw its shapes with a query in the next step.
 
 **Result:** The `world_countries` lookup index holds one document for each country, with its shape in `geometry`, its name in `name`, and its two-letter and three-letter codes in `iso2` and `iso3`. {{kib}} stores each code as text, with a `keyword` version, such as `iso2.keyword`, that a join can match.
 
 ## Step 3. Shade countries by traffic [maps-esql-tutorial-choropleth]
 
-A choropleth layer shades areas by a value. In this map, a country gets a darker shade the more requests it receives.
+This layer shades each country by its number of requests. The more requests a country receives, the darker its shade.
 
 1. Select **Add layer**, then select **ES|QL**.
 2. Replace the query with this one:
@@ -85,10 +85,10 @@ A choropleth layer shades areas by a value. In this map, a country gets a darker
 
     :::{note}
     :applies_to: { serverless: ga }
-    A `LOOKUP JOIN` after `STATS` doesn't work with [{{cps}}](/explore-analyze/cross-project-search.md). If {{cps}} is enabled for your project, start this query with `SET project_routing="_alias:_origin";`. This line limits the query to the current project. Add it to the query in [Divide requests by population](#maps-esql-tutorial-divide) too.
+    A `LOOKUP JOIN` after `STATS` doesn't work with [{{cps}}](/explore-analyze/cross-project-search.md). If {{cps}} is enabled for your project, start this query with `SET project_routing="_alias:_origin";`. This line limits the query to the current project.
     :::
 
-3. In the query editor, select **Search** (or **Run query** in earlier {{stack}} versions).
+3. In the query editor, select **Search** or **Run query** (depending on your {{stack}} version).
 
     % TODO: Remove the next two sentences once https://github.com/elastic/kibana/issues/308519 is fixed, together with the matching paragraph in maps-esql-layer.md.
 
@@ -237,6 +237,8 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
 
 ### Divide requests by population [maps-esql-tutorial-divide]
 
+Instead of adding a layer, you change the query of the country layer from step 3.
+
 1. In the **Layers** panel, select {icon}`pencil` **Edit layer settings** for the **Total Requests by Destination** layer.
 2. Replace the query with this one:
 
@@ -253,6 +255,8 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
     1. Keeps the three-letter code that the next join matches. This `KEEP` also drops the `iso3` text column of `world_countries`. Without this `KEEP`, the results and the `populations` index both have an `iso3` column, and the query fails.
     2. Adds the population of each country.
     3. Calculates the requests per million people. [`TO_DOUBLE`](elasticsearch://reference/query-languages/esql/functions-operators/type-conversion-functions/to_double.md) keeps the decimals of the division. Without it, dividing two whole numbers returns a whole number, and every country gets 0.
+
+    {applies_to}`serverless: ga` If you started the step 3 query with the `SET project_routing` line for {{cps}}, keep that line at the start of this query.
 
 3. Run the query.
 4. In **Layer style**, set **Fill color** to **By value**, then select `requests_per_million`.
