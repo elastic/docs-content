@@ -44,7 +44,10 @@ On the **Transactions** view, you may want to list only the slower transactions 
 
 ## Querying in Discover [discover-advanced-queries]
 
-Alternatively, you can query your APM documents in [**Discover**](/explore-analyze/discover.md). In {{esql}} mode, you start from the APM data you want, such as `FROM traces-apm*`, and rewrite each condition in {{esql}} syntax after a `WHERE` command. For example, `container.id : *` becomes `container.id IS NOT NULL`. The example in [Discover queries](#discover-queries) shows a full query. In classic mode, **Discover** accepts the same KQL queries as the Applications UI, including every example on this page.
+Alternatively, you can query your APM documents in [**Discover**](/explore-analyze/discover.md):
+
+- In {{esql}} mode, start from the APM data you want, such as `FROM traces-apm*`, and rewrite each condition in {{esql}} syntax after a `WHERE` command. For example, `container.id : *` becomes `container.id IS NOT NULL`. The example in [Discover queries](#discover-queries) shows a full query.
+- In classic mode, use the same KQL queries as in the Applications UI, including every example on this page.
 
 ### Discover queries [discover-queries]
 
