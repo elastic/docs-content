@@ -109,13 +109,21 @@ When an agent calls an MCP tool:
 
 The MCP client waits up to 60 seconds for a tool call to return. If the call takes longer, it fails with `MCP error -32001: Request timed out`. Increasing `xpack.actions.responseTimeout` doesn't extend this limit.
 
+{applies_to}`stack: preview 9.6+` Tool calls also follow the [`xpack.actions.responseTimeout`](kibana://reference/configuration-reference/alerting-settings.md#xpack-actions-responsetimeout) and [`xpack.actions.maxResponseContentLength`](kibana://reference/configuration-reference/alerting-settings.md#xpack-actions-maxresponsecontentlength) settings. A call that takes longer than the response timeout, or returns more than the maximum response size (1 MB by default), fails with the same error after 60 seconds. If a tool returns large results, increase `xpack.actions.maxResponseContentLength`.
+
 ## Monitoring tool health
 
 MCP tools have built-in health monitoring. Tools that are unhealthy display an icon next to their IDs on the [Tools](/explore-analyze/ai-features/agent-builder/tools.md) page.
 
 If a tool call fails, [test the MCP connector and troubleshoot common errors](../troubleshooting/mcp-tool-calls-fail.md).
 
-Each {{kib}} node caches the server's tool list and input schemas for up to 15 minutes. If a tool changes or disappears from the server, it can still appear healthy and use its old schema until the cache expires. If you change the connector's URL, headers, or authentication, {{kib}} looks up the list for the new configuration.
+Each {{kib}} node caches the server's tool list and input schemas for up to 15 minutes. Until the cache expires:
+
+* A tool that changed or disappeared from the server can still appear healthy and use its old schema.
+* A tool that was added to the server doesn't appear when you add or import tools.
+* If the MCP server goes down, its tools can still appear healthy, but calls to them fail.
+
+If you change the connector's URL, headers, or authentication, {{kib}} looks up the list for the new configuration.
 
 An MCP tool is marked "unhealthy" when:
 
@@ -147,9 +155,12 @@ An MCP tool is marked "unhealthy" when:
 
 ### Clear an execution failure
 
-Restoring the connection alone doesn't clear a recorded execution failure. After you fix the cause, use the [Run a tool API]({{kib-apis}}operation/operation-post-agent-builder-tools-execute) to run the tool with valid parameters. You can do this even if **Test** is disabled in the tool editor.
+Restoring the connection alone doesn't clear a recorded execution failure. After you fix the cause, run the tool successfully with valid parameters:
 
-For example, in [Console](/explore-analyze/query-filter/tools/console.md), replace `docs.lookup` with your Agent Builder tool ID and supply the parameters your tool expects.
+1. On the **Tools** page, open the tool's row menu and select **Test**. This option works even if **Test** is disabled in the tool editor.
+2. Enter the parameters your tool expects and click **Submit**.
+
+You can also use the [Run a tool API]({{kib-apis}}operation/operation-post-agent-builder-tools-execute). For example, in [Console](/explore-analyze/query-filter/tools/console.md), replace `docs.lookup` with your Agent Builder tool ID and supply the parameters your tool expects.
 
 ```console
 POST kbn://api/agent_builder/tools/_execute
@@ -180,7 +191,7 @@ PUT kbn://api/agent_builder/tools/docs.lookup
 }
 ```
 
-If you replaced the connector, set `configuration.connector_id` to the new connector's ID. You can update both fields in one request. The connector must list the new tool name before you can save the change.
+If you replaced the connector, set `configuration.connector_id` to the new connector's ID. You can update both fields in one request. The connector must list the new tool name before you can save the change. Because the tool list is cached, a renamed tool can take up to 15 minutes to appear. If the request fails with `Tool '<name>' not found` right after a rename, wait for the cache to expire and try again.
 
 ## Related pages
 
