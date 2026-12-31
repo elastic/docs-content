@@ -260,6 +260,11 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
 
 **Result:** The map now shades each country by its requests per million people instead of its request count, and the tooltip of a country lists both values. China and India, the darkest countries in step 3, now get about the same shade as most countries. A few small countries can get the darkest shade from only one or two requests, because each request counts for more where fewer people live. Taiwan and a few territories have no row in `maps-esql-tutorial-populations.csv`, and their `requests_per_million` value stays empty.
 
+:::{image} /explore-analyze/images/kibana-maps-esql-tutorial-per-million.png
+:alt: Map of Asia with countries shaded by requests per million people, where China and India get a light shade, next to the Layers panel with the requests_per_million legend
+:screenshot:
+:::
+
 ## Step 6. Save the map [maps-esql-tutorial-save]
 
 1. Select **Save and return**.
