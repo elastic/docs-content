@@ -44,19 +44,32 @@ On the **Transactions** view, you may want to list only the slower transactions 
 
 ## Querying in Discover [discover-advanced-queries]
 
-Alternatively, you can query your APM documents in [**Discover**](/explore-analyze/discover.md). Querying documents in **Discover** works the same way as queries in the Applications UI, and **Discover** supports all of the example APM queries shown on this page.
+Alternatively, you can query your APM documents in [**Discover**](/explore-analyze/discover.md). In {{esql}} mode, you start from the APM data you want, such as `FROM traces-apm*`, and rewrite each condition in {{esql}} syntax after a `WHERE` command. For example, `container.id : *` becomes `container.id IS NOT NULL`. The example in [Discover queries](#discover-queries) shows a full query. In classic mode, **Discover** accepts the same KQL queries as the Applications UI, including every example on this page.
 
 ### Discover queries [discover-queries]
 
 One example where you may want to make use of **Discover** is to view  *all* transactions for an endpoint instead of just a sample.
 
-Use the Applications UI to find a transaction name and time bucket that you’re interested in learning more about. Then, switch to **Discover** and make a search:
+Use the Applications UI to find a transaction name and time bucket that you’re interested in learning more about. Then, switch to **Discover** and search for those transactions:
 
-```shell
-processor.event: "transaction" AND transaction.name: "<TRANSACTION_NAME_HERE>" and transaction.duration.us > 13000 and transaction.duration.us < 14000`
-```
+- In [{{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode), run this query:
 
-In this example, we’re interested in viewing all of the `APIRestController#customers` transactions that took between 13 and 14 milliseconds. Here’s what Discover returns:
+  ```esql
+  FROM traces-apm*
+  | WHERE processor.event == "transaction"
+    AND transaction.name == "<TRANSACTION_NAME_HERE>"
+    AND transaction.duration.us > 13000 AND transaction.duration.us < 14000
+  ```
+
+- In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), open the data view menu and select **APM**, then enter this query in the search bar:
+
+  ```text
+  processor.event: "transaction" AND transaction.name: "<TRANSACTION_NAME_HERE>" AND transaction.duration.us > 13000 AND transaction.duration.us < 14000
+  ```
+
+  If **APM** isn't listed, [create a data view](/explore-analyze/find-and-organize/data-views/create-data-view.md) with `traces-apm*` in the **Index pattern** field and select it instead.
+
+In this example, we’re interested in viewing all the `APIRestController#customers` transactions that took between 13 and 14 milliseconds. Here’s what Discover returns in classic mode:
 
 :::{image} /solutions/images/observability-advanced-discover.png
 :alt: View all transactions in bucket

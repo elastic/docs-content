@@ -807,7 +807,12 @@ Internal telemetry uses a self-loop pattern: the collector emits its own metrics
    ::::{include} /reference/fleet/_snippets/otel-motlp-exporter-alternative.md
    ::::
 
-4. Restart the collector and verify that internal telemetry appears in {{kib}} by searching for `service.instance.id: "<your-instance-uid>"` in **Discover**.
+4. Restart the collector. To confirm that its internal telemetry reaches {{es}}, search **Discover** for the `service.instance.id` value you set in step 1:
+
+   - In [{{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode), run `FROM metrics-*,logs-* | WHERE service.instance.id == "<your-instance-uid>"`.
+   - In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), select a data view with the index pattern `metrics-*,logs-*`, or [create one](/explore-analyze/find-and-organize/data-views/create-data-view.md) if it doesn't exist. Then search for `service.instance.id: "<your-instance-uid>"`.
+
+   If no documents appear, check the collector logs for export errors, such as [TLS handshake errors](#otel-tls-handshake-errors).
 
 ### TLS handshake errors when exporting telemetry [otel-tls-handshake-errors]
 
