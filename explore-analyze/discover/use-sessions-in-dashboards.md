@@ -209,6 +209,7 @@ A Discover session panel displays one tab at a time. When the underlying session
 ## Next steps
 
 - [Organize dashboard panels](../dashboards/arrange-panels.md): Position and resize the new panel on the dashboard.
+- [Export Discover session data as CSV](../dashboards/sharing.md#export-discover-session-panel-csv): Get a session panel's results as a CSV file to analyze them in a spreadsheet.
 
 ## Related pages
 
