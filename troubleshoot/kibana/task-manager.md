@@ -84,7 +84,7 @@ Retrieve the latest monitored health stats of a {{kib}} instance Task Manager:
 $ curl -X GET api/task_manager/_health
 ```
 
-{applies_to}`stack: preview 9.5+` Without one of the [privileges to view all Task Manager stats](/deploy-manage/monitor/kibana-task-manager-health-monitoring.md#task-manager-health-privileges), the `_health` API leaves some stats empty, such as those for each task type.
+{applies_to}`stack: preview 9.5+` If some stats are empty, such as those for each task type, check that you have one of the [privileges to view all Task Manager stats](/deploy-manage/monitor/kibana-task-manager-health-monitoring.md#task-manager-health-privileges).
 
 The API returns the following:
 
