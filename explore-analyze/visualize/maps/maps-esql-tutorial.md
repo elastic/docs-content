@@ -109,6 +109,11 @@ A choropleth layer shades areas by a value. In this map, a country gets a darker
     * Set **Fill color** to **By value**, select `requests`, then select the gray color ramp.
     * Set **Border color** to white. White borders separate neighboring countries.
 
+    :::{image} /explore-analyze/images/kibana-maps-esql-tutorial-choropleth.png
+    :alt: Map of the Americas with countries shaded gray by request count and a requests legend in the Layers panel, next to the layer editor with the query and the fill color set by value
+    :screenshot:
+    :::
+
 8. Select **Keep changes**.
 
 **Result:** The map shades each country that received requests. China and India get the darkest shades. Countries without requests aren't drawn, because the query returns no row for them.
