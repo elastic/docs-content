@@ -78,7 +78,7 @@ By analyzing the different sections of the output, you can evaluate different th
 * [Evaluate the Workload](#task-manager-health-evaluate-the-workload)
 * [Evaluate the Capacity Estimation](#task-manager-health-evaluate-the-capacity-estimation)
 
-{applies_to}`stack: preview 9.5+` To get stats for each task type, send the request as a user with [access to Task Manager monitoring data](/deploy-manage/monitor/kibana-task-manager-health-monitoring.md#task-manager-health-privileges). For other users, those fields are empty.
+{applies_to}`stack: preview 9.5+` The `_health` API leaves some stats empty, such as those for each task type, unless you have [access to Task Manager monitoring data](/deploy-manage/monitor/kibana-task-manager-health-monitoring.md#task-manager-health-privileges).
 
 Retrieve the latest monitored health stats of a {{kib}} instance Task Manager:
 
