@@ -132,7 +132,7 @@ Select specific values to focus on within the dimension. You can select up to 10
       - {applies_to}`stack: ga 9.7+` {applies_to}`serverless: ga` Display histograms as a distribution or as percentiles:
         - **Distribution** (default): a heatmap of how values are spread over time. When you break down by dimensions, the chart shows the selected percentile instead.
         - **Percentile**: a line for the percentile you select: 50th percentile, 75th percentile, 90th percentile, 95th percentile (default), or 99th percentile.
-      - {applies_to}`stack: ga 9.6-9.6` 50th percentile, 75th percentile, 90th percentile, 95th percentile (default), and 99th percentile
+      - {applies_to}`stack: ga =9.6` 50th percentile, 75th percentile, 90th percentile, 95th percentile (default), and 99th percentile
 
 **View metric charts in full screen**
 
