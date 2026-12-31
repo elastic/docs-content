@@ -28,7 +28,7 @@ This guide shows you how to:
 ::::
 
 
-The examples on this page use the following ingest pipeline and index template. The pipeline and template need to be set before you create your data stream in the following steps. Set them in **Developer Tools**, which you can find by searching for `Developer Tools` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+The examples on this page use the following ingest pipeline and index template. Set the pipeline and template before you add the example logs at the end of this section. Set them in **Developer Tools**, which you can find by searching for `Developer Tools` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 
 If you haven't used ingest pipelines and index templates to parse your log data and extract structured fields yet, start with the [Parse and organize logs](/solutions/observability/logs/parse-route-logs.md) documentation.
 
@@ -72,6 +72,28 @@ PUT _index_template/logs-example-default-template
 }
 ```
 
+With the pipeline and template in place, add the example logs that the rest of this page filters and aggregates. The pipeline extracts the timestamp, log level, and host IP from each message:
+
+```console
+POST logs-example-default/_bulk
+{ "create": {} }
+{ "message": "2025-04-15T08:15:20.234Z WARN 192.168.1.101 Disk usage exceeds 90%." }
+{ "create": {} }
+{ "message": "2025-04-14T10:30:45.789Z ERROR 192.168.1.102 Critical system failure detected." }
+{ "create": {} }
+{ "message": "2025-04-15T12:45:55.123Z INFO 192.168.1.103 Application successfully started." }
+{ "create": {} }
+{ "message": "2025-04-14T15:20:10.789Z WARN 192.168.1.104 Network latency exceeding threshold." }
+{ "create": {} }
+{ "message": "2025-04-10T14:20:45.789Z ERROR 192.168.1.105 Database connection lost." }
+{ "create": {} }
+{ "message": "2025-04-20T09:40:32.345Z INFO 192.168.1.106 User logout initiated." }
+{ "create": {} }
+{ "message": "2025-04-21T15:20:55.678Z DEBUG 192.168.1.102 Database connection established." }
+```
+
+Run this request once. If you run it again, or if `logs-example-default` already holds logs, for example from [Parse and organize logs](/solutions/observability/logs/parse-route-logs.md), your results include more logs than the sample output on this page.
+
 
 ## Filter logs [logs-filter]
 
@@ -83,42 +105,30 @@ Filter your data using the fields you’ve extracted so you can focus on log dat
 
 ### Filter logs in Discover [logs-filter-discover]
 
-Discover is a tool that provides views of your log data based on data views and index patterns. To open **Discover**, find `Discover` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+In **Discover**, you can filter your logs on the fields you extracted and on a time range. To open it, find `Discover` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 
-If Discover opens in {{esql}} mode, [switch to classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode). Then open the `logs-*` or `All logs` data views from the **Data views** menu. From here, you can use the [{{kib}} Query Language (KQL)](/explore-analyze/query-filter/languages/kql.md) in the search bar to narrow down the log data that’s displayed. For example, you might want to look into an event that occurred within a specific time range.
+For example, to look into an incident on April 14 and 15, 2025, find the `WARN` and `ERROR` logs from those days. These steps search the example logs from [Before you get started](#logs-filter-and-aggregate-prereq), so run that setup first:
 
-Add some logs with varying timestamps and log levels to your data stream:
+1. In **Discover**, set the time filter to an absolute range that starts at `Apr 14, 2025 @ 00:00:00.000` and ends at `Apr 15, 2025 @ 23:59:59.999`.
+1. Filter for logs with a log level of `WARN` or `ERROR`:
 
-1. In your Observability project, go to **Developer Tools**.
-2. In the **Console** tab, run the following command:
+    * In [{{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode), run this query:
 
-```console
-POST logs-example-default/_bulk
-{ "create": {} }
-{ "message": "2025-04-15T08:15:20.234Z WARN 192.168.1.101 Disk usage exceeds 90%." }
-{ "create": {} }
-{ "message": "2025-04-14T10:30:45.789Z ERROR 192.168.1.102 Critical system failure detected." }
-{ "create": {} }
-{ "message": "2025-04-10T14:20:45.789Z ERROR 192.168.1.105 Database connection lost." }
-{ "create": {} }
-{ "message": "2025-04-20T09:40:32.345Z INFO 192.168.1.106 User logout initiated." }
-```
+      ```esql
+      FROM logs-example-default
+      | WHERE log.level IN ("ERROR", "WARN")
+      ```
 
-For this example, let’s look for logs with a `WARN` or `ERROR` log level that occurred on April 14th or 15th. From Discover:
+    * In [classic mode](/explore-analyze/discover/switch-esql-mode.md#revert-to-classic-mode), select **All logs** or a `logs-*` data view in the **Data views** menu. Then enter this [{{kib}} Query Language (KQL)](/explore-analyze/query-filter/languages/kql.md) query in the search bar:
 
-1. Make sure **All logs** is selected in the **Data views** menu.
-1. Add the following KQL query in the search bar to filter for logs with log levels of `WARN` or `ERROR`:
+      ```text
+      log.level: ("ERROR" or "WARN")
+      ```
 
-    ```text
-    log.level: ("ERROR" or "WARN")
-    ```
-1. Set the time filter to an absolute range that starts at `Apr 14, 2025 @ 00:00:00.000` and ends at `Apr 15, 2025 @ 23:59:59.999`.
+Discover lists the three logs that match your query. In {{esql}} mode, the result looks like this:
 
-
-Under the **Documents** tab, you’ll see the filtered log data matching your query.
-
-:::{image} /solutions/images/serverless-logs-kql-filter.png
-:alt: logs kql filter
+:::{image} /solutions/images/logs-esql-filter.png
+:alt: Discover in ES|QL mode with the query filtering logs-example-default on WARN and ERROR log levels, and three matching logs from April 14 and 15, 2025
 :screenshot:
 :::
 
@@ -131,21 +141,7 @@ For more on using Discover, refer to the [Discover](/explore-analyze/discover.md
 
 For example, you might want to troubleshoot an issue that happened on a specific date or at a specific time. To do this, use a boolean query with a [range query](elasticsearch://reference/query-languages/query-dsl/query-dsl-range-query.md) to filter for the specific timestamp range and a [term query](elasticsearch://reference/query-languages/query-dsl/query-dsl-term-query.md) to filter for `WARN` and `ERROR` log levels.
 
-First, from **Developer Tools**, add some logs with varying timestamps and log levels to your data stream with the following command:
-
-```console
-POST logs-example-default/_bulk
-{ "create": {} }
-{ "message": "2025-04-15T08:15:20.234Z WARN 192.168.1.101 Disk usage exceeds 90%." }
-{ "create": {} }
-{ "message": "2025-04-14T10:30:45.789Z ERROR 192.168.1.102 Critical system failure detected." }
-{ "create": {} }
-{ "message": "2025-04-10T14:20:45.789Z ERROR 192.168.1.105 Database connection lost." }
-{ "create": {} }
-{ "message": "2025-04-20T09:40:32.345Z INFO 192.168.1.106 User logout initiated." }
-```
-
-Let’s say you want to look into an event that occurred between April 14th and 15th. The following boolean query filters for logs with timestamps during those days that also have a log level of `ERROR` or `WARN`.
+To look into an event on April 14 and 15, 2025, in the example logs from [Before you get started](#logs-filter-and-aggregate-prereq), use the following boolean query. It filters for logs with timestamps during those days that also have a log level of `ERROR` or `WARN`.
 
 ```console
 POST /logs-example-default/_search
@@ -185,7 +181,10 @@ The filtered results should show `WARN` and `ERROR` logs that occurred within th
         "_id": "JkwPzooBTddK4OtTQToP",
         "_score": 0,
         "_source": {
-          "message": "192.168.1.101 Disk usage exceeds 90%.",
+          "message": "Disk usage exceeds 90%.",
+          "host": {
+            "ip": "192.168.1.101"
+          },
           "log": {
             "level": "WARN"
           },
@@ -197,11 +196,29 @@ The filtered results should show `WARN` and `ERROR` logs that occurred within th
         "_id": "A5YSzooBMYFrNGNwH75O",
         "_score": 0,
         "_source": {
-          "message": "192.168.1.102 Critical system failure detected.",
+          "message": "Critical system failure detected.",
+          "host": {
+            "ip": "192.168.1.102"
+          },
           "log": {
             "level": "ERROR"
           },
           "@timestamp": "2025-04-14T10:30:45.789Z"
+        }
+      },
+      {
+        "_index": ".ds-logs-example-default-2025.04.25-000001",
+        "_id": "B6ZTzooBMYFrNGNwI86P",
+        "_score": 0,
+        "_source": {
+          "message": "Network latency exceeding threshold.",
+          "host": {
+            "ip": "192.168.1.104"
+          },
+          "log": {
+            "level": "WARN"
+          },
+          "@timestamp": "2025-04-14T15:20:10.789Z"
         }
       }
     ]
@@ -216,27 +233,7 @@ Use aggregation to analyze and summarize your log data to find patterns and gain
 
 For example, you might want to understand error distribution by analyzing the count of logs per log level.
 
-First, from **Developer Tools**, add some logs with varying log levels to your data stream using the following command:
-
-```console
-POST logs-example-default/_bulk
-{ "create": {} }
-{ "message": "2025-04-15T08:15:20.234Z WARN 192.168.1.101 Disk usage exceeds 90%." }
-{ "create": {} }
-{ "message": "2025-04-14T10:30:45.789Z ERROR 192.168.1.102 Critical system failure detected." }
-{ "create": {} }
-{ "message": "2025-04-15T12:45:55.123Z INFO 192.168.1.103 Application successfully started." }
-{ "create": {} }
-{ "message": "2025-04-14T15:20:10.789Z WARN 192.168.1.104 Network latency exceeding threshold." }
-{ "create": {} }
-{ "message": "2025-04-10T14:20:45.789Z ERROR 192.168.1.105 Database connection lost." }
-{ "create": {} }
-{ "message": "2025-04-20T09:40:32.345Z INFO 192.168.1.106 User logout initiated." }
-{ "create": {} }
-{ "message": "2025-04-21T15:20:55.678Z DEBUG 192.168.1.102 Database connection established." }
-```
-
-Next, run this command to aggregate your log data using the `log.level` field:
+To aggregate the example logs from [Before you get started](#logs-filter-and-aggregate-prereq) by the `log.level` field, run this command:
 
 ```console
 POST logs-example-default/_search?size=0&filter_path=aggregations
@@ -260,7 +257,7 @@ The results should show the number of logs in each log level:
 ```JSON
 {
   "aggregations": {
-    "error_distribution": {
+    "log_level_distribution": {
       "doc_count_error_upper_bound": 0,
       "sum_other_doc_count": 0,
       "buckets": [
