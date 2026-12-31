@@ -125,7 +125,7 @@ For example, to look into an incident on April 14 and 15, 2025, find the `WARN` 
       log.level: ("ERROR" or "WARN")
       ```
 
-Discover lists the three logs that match your query.
+Discover lists the three logs that match your query. In {{esql}} mode, the result looks like this:
 
 :::{image} /solutions/images/logs-esql-filter.png
 :alt: Discover in ES|QL mode with the query filtering logs-example-default on WARN and ERROR log levels, and three matching logs from April 14 and 15, 2025
