@@ -113,7 +113,13 @@ The MCP client waits up to 60 seconds for a tool call to return. If the call tak
 
 MCP tools have built-in health monitoring. Tools that are unhealthy display an icon next to their IDs on the [Tools](/explore-analyze/ai-features/agent-builder/tools.md) page.
 
-Each {{kib}} node caches the server's tool list and input schemas for up to 15 minutes. If a tool changes or disappears from the server, it can still appear healthy and use its old schema until the cache expires. If you change the connector's URL, headers, or authentication, {{kib}} looks up the list for the new configuration.
+Each {{kib}} node caches the server's tool list and input schemas for up to 15 minutes. Until the cache expires:
+
+* A tool that changed or disappeared from the server can still appear healthy and use its old schema.
+* A tool that was added to the server doesn't appear when you add or import tools.
+* If the MCP server goes down, its tools can still appear healthy, but calls to them fail.
+
+If you change the connector's URL, headers, or authentication, {{kib}} looks up the list for the new configuration.
 
 An MCP tool is marked "unhealthy" when:
 
@@ -178,7 +184,7 @@ PUT kbn://api/agent_builder/tools/docs.lookup
 }
 ```
 
-If you replaced the connector, set `configuration.connector_id` to the new connector's ID. You can update both fields in one request. The connector must list the new tool name before you can save the change.
+If you replaced the connector, set `configuration.connector_id` to the new connector's ID. You can update both fields in one request. The connector must list the new tool name before you can save the change. Because the tool list is cached, a renamed tool can take up to 15 minutes to appear. If the request fails with `Tool '<name>' not found` right after a rename, wait for the cache to expire and try again.
 
 ## Related pages
 
