@@ -105,12 +105,12 @@ FROM kibana_sample_data_logs
 
 [`RENAME`](elasticsearch://reference/query-languages/esql/commands/rename.md) gives the country code the name of the matching field in the lookup index. That field must be a `keyword` field, not a `text` field. When you upload a GeoJSON file in **Maps**, each text property of the file becomes a `text` field with a `keyword` version, such as `iso2.keyword`. The join matches that version. To shade the countries, set **Fill color** to **By value** and select `count` in the layer style.
 
-**Dynamically filter for data in the visible map area** filters the documents by the field selected in **Filter by**, not by the shapes that the join adds. When you zoom in on Europe, for example, each country counts only the requests whose `geo.coordinates` are in view, so the colors change as you pan. To count all requests, turn off the option.
-
 :::{note}
 :applies_to: { serverless: ga }
 A `LOOKUP JOIN` after `STATS` doesn't work with [{{cps}}](/explore-analyze/cross-project-search.md). If {{cps}} is enabled for your project, start the query with [`SET project_routing="_alias:_origin";`](elasticsearch://reference/query-languages/esql/esql-cross-serverless-projects.md), or set the {icon}`cross_project_search` **{{cps-cap}} ({{cps-init}}) scope** selector in the project header to **This project**.
 :::
+
+**Dynamically filter for data in the visible map area** filters the documents by the field selected in **Filter by**, not by the shapes that the join adds. When you zoom in on Europe, for example, each country counts only the requests whose `geo.coordinates` are in view, so the colors change as you pan. To count all requests, turn off the option.
 
 {applies_to}`serverless: preview` {applies_to}`stack: preview 9.2+` To build this kind of map step by step, from uploading country shapes to shading countries by requests per million people, follow [Build a map with {{esql}} to compare traffic by country](maps-esql-tutorial.md).
 

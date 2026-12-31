@@ -28,6 +28,8 @@ When you complete this tutorial, you’ll have a map like this one:
 :screenshot:
 :::
 
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.2+` If you'd rather build this map from {{esql}} queries, follow [Build a map with {{esql}} to compare traffic by country](maps-esql-tutorial.md). It also shows how to compare countries by requests per million people.
+
 
 ## Prerequisites [_prerequisites_2]
 

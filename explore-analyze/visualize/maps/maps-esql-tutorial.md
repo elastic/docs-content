@@ -37,11 +37,6 @@ To follow this tutorial, you need:
 
     The map shows only data from this time range. If a layer looks empty later, widen the range.
 
-    :::{note}
-    :applies_to: { serverless: ga }
-    A `LOOKUP JOIN` after `STATS` doesn't work with [{{cps}}](/explore-analyze/cross-project-search.md). If {{cps}} is enabled for your project, start each query in this tutorial with `SET project_routing="_alias:_origin";`. This line limits the query to the current project.
-    :::
-
 3. Add a map panel:
 
     * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Select **Add**. In the **Add to dashboard** flyout, select **Maps** in the **Other visualizations** group.
@@ -87,6 +82,11 @@ A choropleth layer shades areas by a value. In this map, a country gets a darker
     1. Counts the requests for each country code.
     2. Adds the columns of the country whose two-letter code matches, including its shape. Placed after `STATS`, the join looks up each country once instead of once for every request.
     3. Keeps the shape that the map draws, and the name, code, and count that its tooltip lists.
+
+    :::{note}
+    :applies_to: { serverless: ga }
+    A `LOOKUP JOIN` after `STATS` doesn't work with [{{cps}}](/explore-analyze/cross-project-search.md). If {{cps}} is enabled for your project, start this query with `SET project_routing="_alias:_origin";`. This line limits the query to the current project. Add it to the query in [Divide requests by population](#maps-esql-tutorial-divide) too.
+    :::
 
 3. In the query editor, select **Search** (or **Run query** in earlier {{stack}} versions).
 
