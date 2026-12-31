@@ -109,7 +109,7 @@ FROM kibana_sample_data_logs
 
 :::{note}
 :applies_to: { serverless: ga }
-If your project uses [{{cps}}](/explore-analyze/cross-project-search.md), run this kind of query on the current project only. Start the query with [`SET project_routing="_alias:_origin";`](elasticsearch://reference/query-languages/esql/esql-cross-serverless-projects.md), or set the {icon}`cross_project_search` **{{cps-cap}} ({{cps-init}}) scope** selector in the project header to **This project**. A `LOOKUP JOIN` after `STATS` can't run on data from linked projects, and the query fails with `LOOKUP JOIN with remote indices can't be executed after [STATS count = COUNT(*) BY geo.dest]`.
+A `LOOKUP JOIN` after `STATS` doesn't work with [{{cps}}](/explore-analyze/cross-project-search.md). If {{cps}} is enabled for your project, start the query with [`SET project_routing="_alias:_origin";`](elasticsearch://reference/query-languages/esql/esql-cross-serverless-projects.md), or set the {icon}`cross_project_search` **{{cps-cap}} ({{cps-init}}) scope** selector in the project header to **This project**.
 :::
 
 {applies_to}`serverless: preview` {applies_to}`stack: preview 9.2+` To build this kind of map step by step, from uploading country shapes to shading countries by requests per million people, follow [Build a map with {{esql}} to compare traffic by country](maps-esql-tutorial.md).

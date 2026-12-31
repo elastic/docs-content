@@ -39,7 +39,7 @@ To follow this tutorial, you need:
 
     :::{note}
     :applies_to: { serverless: ga }
-    If your project uses [{{cps}}](/explore-analyze/cross-project-search.md), set the {icon}`cross_project_search` **{{cps-cap}} ({{cps-init}}) scope** selector in the project header to **This project**. The queries in steps 3 and 5 join country data after counting requests, which works only on data from this project. With linked projects in scope, they fail with `LOOKUP JOIN with remote indices can't be executed after [STATS requests = COUNT(*) BY geo.dest]`.
+    A `LOOKUP JOIN` after `STATS` doesn't work with [{{cps}}](/explore-analyze/cross-project-search.md). If {{cps}} is enabled for your project, start each query in this tutorial with `SET project_routing="_alias:_origin";`. This line limits the query to the current project.
     :::
 
 3. Add a map panel:
