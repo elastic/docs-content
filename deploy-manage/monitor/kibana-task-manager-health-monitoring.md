@@ -43,7 +43,7 @@ To view all Task Manager health stats and metrics, for example to find which tas
 * The `monitor` [cluster privilege](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster). Use this one for an external monitoring service, because it doesn't give access to {{kib}} features.
 * The **All** [{{kib}} base privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-all) for all spaces, which the [`kibana_admin` built-in role](elasticsearch://reference/elasticsearch/roles.md#built-in-roles-kibana-admin) includes.
 
-Without either privilege, the `_health` API still responds, but it leaves some fields empty, including the stats for each task type, the workload schedule, and your custom execution thresholds. For example, `stats.workload.value.task_types` is empty even when tasks are scheduled. In the same way, your requests to the `/api/task_manager/metrics` API get empty `by_type` fields and don't reset the metric counters.
+Without either privilege, the `_health` API still responds, but it leaves some fields empty, including the stats for each task type, the workload schedule, and your custom execution thresholds. For example, `stats.workload.value.task_types` is empty even when tasks are scheduled. In the same way, the `/api/task_manager/metrics` API returns empty `by_type` fields, and your requests don't reset the metric counters as they do by default.
 
 {applies_to}`stack: deprecated 9.7+` Calling the `_health`, `/api/task_manager/metrics`, or `/api/task_manager/_background_task_utilization` API without either privilege is deprecated. Before you upgrade to 10.0, grant one of them to every account that calls these APIs, or their requests return a `403` error.
 
