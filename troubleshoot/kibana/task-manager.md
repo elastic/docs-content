@@ -3,7 +3,7 @@ navigation_title: Task Manager
 mapped_pages:
   - https://www.elastic.co/guide/en/kibana/current/task-manager-troubleshooting.html
 applies_to:
-  stack: preview
+  stack: ga
 products:
   - id: kibana
 ---
@@ -59,6 +59,9 @@ To get a better sense of action failures, refer to the [Event log index](/explor
 
 
 ## Diagnose a root cause for drift [task-manager-diagnosing-root-cause]
+```{applies_to}
+stack: preview
+```
 
 The following guide helps you identify a root cause for *drift* by making sense of the output from the [Health monitoring](../../deploy-manage/monitor/kibana-task-manager-health-monitoring.md) endpoint.
 
