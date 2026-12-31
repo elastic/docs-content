@@ -1,6 +1,6 @@
 ---
 name: docs-hub-kibana
-description: Maintain and update the Kibana product hub at products/kibana.md. Use when editing the Kibana hub, get-started steps, solutions cards, Explore Kibana sections, or link-card lists, or when the user asks to add, remove, or rebalance hub links. Checks search and page traffic before choosing links.
+description: Maintain and update the Kibana product hub at products/kibana.md. Use when editing the Kibana hub, get-started steps, popular topics, solutions cards, Explore Kibana sections, or link-card lists, or when the user asks to add, remove, or rebalance hub links. Checks search and page traffic before choosing links.
 ---
 
 # Maintain the Kibana hub
@@ -17,7 +17,7 @@ Other hubs (`products/elasticsearch.md`, `products/elastic-stack.md`, `products/
 4. Confirm UI labels and feature names against `elastic/kibana` at `origin/main` when the claim is about the product.
 5. Build the page locally with `docs-builder --path . --output /tmp/hub-out` and confirm there are no errors.
 
-Hubs stay out of the live nav. Keep `- hidden: products/kibana.md` in `docset.yml`. Do not add a `products` toc.
+The hubs are in the docs nav through `- toc: products` in `docset.yml` and `products/toc.yml`. Keep them there.
 
 ## Traffic check
 
@@ -46,8 +46,9 @@ Keep this order:
 1. `{hero}`
 2. `{get-started}`
 3. `{whats-new}`
-4. Elastic solutions (`id: solutions`)
-5. Three `{explore}` blocks, in this order. Each block has its own H2 title and intro, and each card-group inside becomes an accordion.
+4. Popular topics in Kibana (`id: popular`)
+5. Elastic solutions (`id: solutions`)
+6. Three `{explore}` blocks, in this order. Each block has its own H2 title and intro, and each card-group inside becomes an accordion.
    - Explore Kibana (`id: explore`, the hero jump target): Quick links
    - Use Kibana (`id: use-kibana`, tasks for people who work with data):
      - Explore, visualize, and analyze data
@@ -77,6 +78,27 @@ When three or more high-traffic pages share a theme and no card fits, add a card
 - The Elastic Stack hub uses the same three steps, with the same words and links. Only its section title differs ("Get started with the Elastic Stack"). Copy any change to `products/elastic-stack.md`. The Elasticsearch hub keeps its own steps.
 
 Visual experiments for this block live in docs-builder, not in this file.
+
+## Popular topics
+
+Popular topics is a plain `{card-group}`, not inside `{explore}`, so it is always open. It is the first block of Kibana links a reader sees. Without it, every Kibana feature link sits in a collapsed accordion, and the first open links after What's new are the Elastic solutions cards. The Logstash hub uses the same pattern.
+
+Title: `Popular topics in Kibana`. No intro. The heading and the card titles already say what the section gives the reader.
+
+Four cards, four links each, picked from the traffic check:
+
+- Explore your data: Discover, Query with KQL, ES|QL in Kibana, Data views.
+- Build dashboards: Dashboards, Create a dashboard, Create visualizations, Custom panels.
+- Alert and automate: Alerting, Agent Builder, MCP server, Workflows.
+- Set up Kibana: Install Kibana, Docker, Access Kibana on Cloud Hosted, General settings.
+
+Rules:
+
+- Link the first-stop page for each task. The same page can also appear in an `{explore}` card.
+- Do not set `:mode: first` on the `use-kibana` block. It would open the Discover and Dashboards cards right after the same links in Popular topics.
+- Link Alerting to the alerting overview, not to one alerting system. The overview helps the reader pick Kibana Classic Alerting or Kibana Universal Alerting.
+- Do not repeat a page that Quick links already lists, such as release notes or Advanced settings. Both blocks are open, so the reader would see the same link twice.
+- When you refresh the traffic check, swap a link only when another page clearly has more traffic for the same task.
 
 ## Elastic solutions
 
@@ -152,7 +174,7 @@ Section intros speak to the reader. Do not restate the heading, and do not use p
 
 ## What not to do
 
-- Do not put hubs back in the production toc.
+- Do not remove the hubs from the `products` toc.
 - Do not make card titles clickable.
 - Do not shuffle categories or cards without a traffic or balance reason. State the reason in the PR body.
 - Do not remove a link because it has low traffic.
