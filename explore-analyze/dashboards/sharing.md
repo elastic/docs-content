@@ -106,7 +106,7 @@ To analyze the rows of a [Discover session panel](../discover/use-sessions-in-da
 
 To generate the report, you need the **Generate CSV reports from Discover session panels** privilege, located under **Reporting** in the **Dashboard** feature privileges. The **All** privilege for **Dashboard** includes it by default. Without it, **Generate CSV report** doesn't appear in the panel menu.
 
-1. If you're editing the dashboard, switch to view mode from the application menu. **Generate CSV report** doesn't appear in the panel menu while you edit.
+1. If you're editing the dashboard, save it, then select **Exit edit** or **Switch to view mode** (depending on your {{stack}} version) in the application menu. **Generate CSV report** appears only in view mode. If you leave edit mode without saving, {{kib}} asks you to confirm and then discards your unsaved changes, including a panel you just added.
 2. Hover over the Discover session panel, open the panel menu {icon}`boxes_vertical`, and select **Generate CSV report**.
 
 **Result:** A notification confirms that the report is queued and links to the **Reporting** page. To download the file when it's ready, refer to [Manually generate reports](../report-and-share.md#manually-generate-reports).
