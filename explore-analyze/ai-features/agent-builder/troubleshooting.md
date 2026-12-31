@@ -18,6 +18,7 @@ Use the topics in this section to troubleshoot common problems with {{agent-buil
 
 * [Context length exceeded](troubleshooting/context-length-exceeded.md)
 * [API calls return `403 Forbidden`](troubleshooting/api-calls-return-403-forbidden.md)
+* [External MCP tool calls fail](troubleshooting/mcp-tool-calls-fail.md)
 * [Disabled pre-execution workflow](troubleshooting/pre-execution-workflow-disabled.md)
 * {applies_to}`stack: preview =9.2, ga =9.3` {applies_to}`serverless: unavailable` [Gemini 3 on Vertex AI](troubleshooting/gemini-3-vertex-tool-calls.md)
 

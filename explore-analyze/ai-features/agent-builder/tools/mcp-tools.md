@@ -115,6 +115,8 @@ The MCP client waits up to 60 seconds for a tool call to return. If the call tak
 
 MCP tools have built-in health monitoring. Tools that are unhealthy display an icon next to their IDs on the [Tools](/explore-analyze/ai-features/agent-builder/tools.md) page.
 
+If a tool call fails, [test the MCP connector and troubleshoot common errors](../troubleshooting/mcp-tool-calls-fail.md).
+
 Each {{kib}} node caches the server's tool list and input schemas for up to 15 minutes. Until the cache expires:
 
 * A tool that changed or disappeared from the server can still appear healthy and use its old schema.

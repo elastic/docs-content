@@ -256,6 +256,7 @@ toc:
             children:
               - file: ai-features/agent-builder/troubleshooting/context-length-exceeded.md
               - file: ai-features/agent-builder/troubleshooting/api-calls-return-403-forbidden.md
+              - file: ai-features/agent-builder/troubleshooting/mcp-tool-calls-fail.md
               - file: ai-features/agent-builder/troubleshooting/pre-execution-workflow-disabled.md
               - file: ai-features/agent-builder/troubleshooting/gemini-3-vertex-tool-calls.md
           - file: ai-features/agent-builder/limitations-known-issues.md
