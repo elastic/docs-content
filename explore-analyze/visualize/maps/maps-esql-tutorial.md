@@ -37,6 +37,11 @@ To follow this tutorial, you need:
 
     The map shows only data from this time range. If a layer looks empty later, widen the range.
 
+    :::{note}
+    :applies_to: { serverless: ga }
+    If your project uses [{{cps}}](/explore-analyze/cross-project-search.md), set the {icon}`cross_project_search` **{{cps-cap}} ({{cps-init}}) scope** selector in the project header to **This project**. The queries in steps 3 and 5 join country data after counting requests, which works only on data from this project. With linked projects in scope, they fail with `LOOKUP JOIN with remote indices can't be executed after [STATS requests = COUNT(*) BY geo.dest]`.
+    :::
+
 3. Add a map panel:
 
     * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.5+` Select **Add**. In the **Add to dashboard** flyout, select **Maps** in the **Other visualizations** group.
