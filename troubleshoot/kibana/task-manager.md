@@ -78,13 +78,13 @@ By analyzing the different sections of the output, you can evaluate different th
 * [Evaluate the Workload](#task-manager-health-evaluate-the-workload)
 * [Evaluate the Capacity Estimation](#task-manager-health-evaluate-the-capacity-estimation)
 
-{applies_to}`stack: preview 9.5+` Without one of the [privileges to view all Task Manager stats](/deploy-manage/monitor/kibana-task-manager-health-monitoring.md#task-manager-health-privileges), the `_health` API leaves some stats empty, such as those for each task type.
-
 Retrieve the latest monitored health stats of a {{kib}} instance Task Manager:
 
 ```bash
 $ curl -X GET api/task_manager/_health
 ```
+
+{applies_to}`stack: preview 9.5+` Without one of the [privileges to view all Task Manager stats](/deploy-manage/monitor/kibana-task-manager-health-monitoring.md#task-manager-health-privileges), the `_health` API leaves some stats empty, such as those for each task type.
 
 The API returns the following:
 
