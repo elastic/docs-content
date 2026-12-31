@@ -63,7 +63,7 @@ Create and download PDF, PNG, or CSV reports of Discover sessions, dashboards, v
 
 * **PDF** {applies_to}`serverless: unavailable` — Generate and download PDF files of dashboards, visualizations, and **Canvas** workpads. PDF reports are a [subscription feature](https://www.elastic.co/subscriptions).
 * **PNG** {applies_to}`serverless: unavailable` — Generate and download PNG files of dashboards and visualizations. PNG reports are a [subscription feature](https://www.elastic.co/subscriptions).
-* **CSV reports**: Generate CSV reports of Discover sessions. You don't need to save a session before you export it.
+* **CSV reports**: Generate CSV reports of Discover sessions and of [Discover session panels on dashboards](dashboards/sharing.md#export-discover-session-panel-csv). In **Discover**, you don't need to save a session before you export it.
 * **CSV download** — Generate and download CSV files of Lens visualizations.
 * **Download as JSON** {applies_to}`serverless: unavailable` — Generate and download JSON files of **Canvas** workpads.
 * **Export JSON**
@@ -94,7 +94,7 @@ Several applications let you [schedule exports](report-and-share/automating-repo
     :::
 
     :::{dropdown} CSV
-    * {applies_to}`stack: ga 9.5` {applies_to}`serverless: ga` When you export a Discover session whose {{esql}} query references a [variable control](/explore-analyze/discover/esql-variable-controls.md), the report uses the values currently selected in the controls. In earlier versions, these exports failed with an unknown query parameter error.
+    * {applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` When you export a Discover session whose {{esql}} query references a [variable control](/explore-analyze/discover/esql-variable-controls.md), the report uses the values currently selected in the controls. In earlier versions, these exports failed with an unknown query parameter error.
     * Certain [limitations apply](#csv-limitations).
     :::
 

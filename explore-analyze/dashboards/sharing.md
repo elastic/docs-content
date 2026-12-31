@@ -19,6 +19,7 @@ You can export a {{kib}} dashboard as PDF, PNG, CSV, or JSON for reporting, back
 - [Embed in a webpage](#embed-dashboard): Embed an interactive dashboard as an iframe on external web pages.
 - [Export as PDF or PNG](#export-dashboard-pdf-png): Generate a report file of the dashboard.
 - [Export visualization data as CSV](#download-csv): Export the data from a visualization as a CSV file.
+- [Export Discover session data as CSV](#export-discover-session-panel-csv): Export the rows of a Discover session panel as a CSV report.
 - [Export JSON](#export-dashboards): Export the dashboard's definition as a JSON file to back it up, move it, or manage it as code.
 - [Export a panel as JSON](#export-panel-json): Export a supported panel's configuration without exporting the whole dashboard.
 
@@ -92,12 +93,27 @@ For general information about reporting across all {{kib}} apps, including known
 
 ## Export visualization data as CSV [download-csv]
 
-You can export the data displayed in a visualization on a dashboard as a CSV file. The option is available for chart and table visualizations that expose tabular data, typically those created with **Lens**. It does not appear on panel types such as **Markdown**, **Image**, **Links**, or **Maps**.
+You can export the data displayed in a visualization on a dashboard as a CSV file. The option is available for chart and table visualizations that expose tabular data, typically those created with **Lens**. It does not appear on panel types such as **Markdown**, **Image**, **Links**, or **Maps**. To export the rows of a Discover session panel, [generate a CSV report](#export-discover-session-panel-csv) instead.
 
 1. On the dashboard, open the panel menu of the visualization.
 2. Select **Download CSV**. The file downloads to your machine.
 
 To see how the CSV file shows a missing value, which depends on your version and on whether the panel is a table or a chart, refer to [What a dash or `(null)` in panel data means](using.md#missing-values-in-panel-data).
+
+## Export Discover session data as CSV [export-discover-session-panel-csv]
+
+To analyze the rows of a [Discover session panel](../discover/use-sessions-in-dashboards.md) in a spreadsheet or another tool, generate a CSV report from the panel. Unlike **Download CSV** on a visualization, the file doesn't download right away.
+
+To generate the report, you need the **Generate CSV reports from Discover session panels** privilege, located under **Reporting** in the **Dashboard** feature privileges. The **All** privilege for **Dashboard** includes it by default. Without it, **Generate CSV report** doesn't appear in the panel menu.
+
+1. If you're editing the dashboard, save it, then select **Exit edit** or **Switch to view mode** (depending on your {{stack}} version) in the application menu. **Generate CSV report** appears only in view mode. If you leave edit mode without saving, {{kib}} asks you to confirm and then discards your unsaved changes, including a panel you just added.
+2. Hover over the Discover session panel, open the panel menu {icon}`boxes_vertical`, and select **Generate CSV report**.
+
+**Result:** A notification confirms that the report is queued and links to the **Reporting** page. To download the file when it's ready, refer to [Manually generate reports](../report-and-share.md#manually-generate-reports).
+
+{applies_to}`serverless: ga` {applies_to}`stack: ga 9.4` If the panel's {{esql}} query uses a [variable control](../visualize/add-variable-controls.md), the report uses the values currently selected on the dashboard.
+
+If the report fails or doesn't include every row, refer to [CSV report limitations](../report-and-share.md#csv-limitations).
 
 ## Export JSON [export-dashboards]
 
