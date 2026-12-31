@@ -127,8 +127,8 @@ For example, to look into an incident on April 14 and 15, 2025, find the `WARN` 
 
 Discover lists the three logs that match your query.
 
-:::{image} /solutions/images/serverless-logs-kql-filter.png
-:alt: logs kql filter
+:::{image} /solutions/images/logs-esql-filter.png
+:alt: Discover in ES|QL mode with the query filtering logs-example-default on WARN and ERROR log levels, and three matching logs from April 14 and 15, 2025
 :screenshot:
 :::
 
