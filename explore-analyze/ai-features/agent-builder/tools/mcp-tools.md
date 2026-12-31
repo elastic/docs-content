@@ -109,6 +109,8 @@ When an agent calls an MCP tool:
 
 The MCP client waits up to 60 seconds for a tool call to return. If the call takes longer, it fails with `MCP error -32001: Request timed out`. Increasing `xpack.actions.responseTimeout` doesn't extend this limit.
 
+{applies_to}`stack: preview 9.6+` Tool calls also follow the [`xpack.actions.responseTimeout`](kibana://reference/configuration-reference/alerting-settings.md#xpack-actions-responsetimeout) and [`xpack.actions.maxResponseContentLength`](kibana://reference/configuration-reference/alerting-settings.md#xpack-actions-maxresponsecontentlength) settings. A call that takes longer than the response timeout, or returns more than the maximum response size (1 MB by default), fails with the same error after 60 seconds. If a tool returns large results, increase `xpack.actions.maxResponseContentLength`.
+
 ## Monitoring tool health
 
 MCP tools have built-in health monitoring. Tools that are unhealthy display an icon next to their IDs on the [Tools](/explore-analyze/ai-features/agent-builder/tools.md) page.
@@ -151,9 +153,12 @@ An MCP tool is marked "unhealthy" when:
 
 ### Clear an execution failure
 
-Restoring the connection alone doesn't clear a recorded execution failure. After you fix the cause, use the [Run a tool API]({{kib-apis}}operation/operation-post-agent-builder-tools-execute) to run the tool with valid parameters. You can do this even if **Test** is disabled in the tool editor.
+Restoring the connection alone doesn't clear a recorded execution failure. After you fix the cause, run the tool successfully with valid parameters:
 
-For example, in [Console](/explore-analyze/query-filter/tools/console.md), replace `docs.lookup` with your Agent Builder tool ID and supply the parameters your tool expects.
+1. On the **Tools** page, open the tool's row menu and select **Test**. This option works even if **Test** is disabled in the tool editor.
+2. Enter the parameters your tool expects and click **Submit**.
+
+You can also use the [Run a tool API]({{kib-apis}}operation/operation-post-agent-builder-tools-execute). For example, in [Console](/explore-analyze/query-filter/tools/console.md), replace `docs.lookup` with your Agent Builder tool ID and supply the parameters your tool expects.
 
 ```console
 POST kbn://api/agent_builder/tools/_execute
