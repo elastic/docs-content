@@ -46,11 +46,11 @@ To follow this tutorial, you need:
 
 ## Step 2. Store country shapes in a lookup index [maps-esql-tutorial-shapes]
 
-Each web log holds the two-letter code of the country that the request went to, in the `geo.dest` field, but not the shape of that country. To draw countries, your query adds each shape from another index with the [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command. This command reads only from a lookup index, which is an index that uses the `lookup` index mode.
+Each web log holds the two-letter code of the country that the request went to, in the `geo.dest` field, but not the shape of that country. A **Choropleth** layer gets the country shapes from the Elastic Maps Service for you, but an {{esql}} query reads only from {{es}} indices. To draw countries from a query, you copy the shapes into an index, and the query adds each shape with the [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command. This command reads only from a lookup index, which is an index that uses the `lookup` index mode.
 
-1. From the [Elastic Maps Service](https://maps.elastic.co/#file/world_countries), download the **World Countries** file in GeoJSON format.
+1. On the [**World Countries** page](https://maps.elastic.co/#file/world_countries) of the Elastic Maps Service, save the GeoJSON file to your computer. **Download GeoJSON** opens the file in a new browser tab, so save that page, or use your browser's option to save a linked file on the button. Keep the `.json` extension.
 2. In the map editor, select **Add layer**, then select **Upload file**.
-3. Select the GeoJSON file that you downloaded.
+3. Select the GeoJSON file that you saved.
 4. Set **Index name** to `world_countries`.
 5. Open **Advanced**, then replace the content of **Index settings** with:
 
