@@ -191,7 +191,7 @@ Countries with more people tend to receive more requests. The shades from step 3
 
 You create this lookup index from **Discover**, which can turn a CSV file into a lookup index.
 
-1. Save [`populations_2024.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/populations_2024.csv) to your computer, for example, with your browser's option to save a linked file. Keep the `.csv` extension. For each country, the file holds the three-letter code in `iso3` and the population in 2024 in `population_2024`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
+1. Save [`maps-esql-tutorial-populations.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/maps-esql-tutorial-populations.csv) to your computer, for example, with your browser's option to save a linked file. Keep the `.csv` extension. For each country, the file holds the three-letter code in `iso3` and its population in 2024 in `population`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
 2. In a new browser tab, open **Discover** in {{esql}} mode. Your map stays open in its own tab. To switch modes, refer to [Switch to Discover's {{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode).
 3. Enter this query, followed by a space:
 
@@ -203,9 +203,9 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
     The editor suggests lookup indices and offers to create one.
 
 4. Select the **Create lookup index** suggestion, then enter `populations` as the name.
-5. Upload `populations_2024.csv`:
+5. Upload `maps-esql-tutorial-populations.csv`:
 
-    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Drag the file into the editor, or select the **uploading** link to browse for it. Select **Continue**. Keep `iso3` as `keyword` for the join and `population_2024` as `long` for the division, then select **Import**, then **Finish**.
+    * {applies_to}`serverless: preview` {applies_to}`stack: preview 9.3+` Drag the file into the editor, or select the **uploading** link to browse for it. Select **Continue**. Keep `iso3` as `keyword` for the join and `population` as `long` for the division, then select **Import**, then **Finish**.
     * {applies_to}`stack: preview =9.2` Select **Upload file**, select the file, then select **Import**.
 
     The import saves the index. For details, refer to [Load data into a lookup index from a CSV file](/explore-analyze/discover/create-lookup-indices.md#esql-lookup-index-from-file).
@@ -225,7 +225,7 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
     | LOOKUP JOIN world_countries ON geo.dest == iso2.keyword
     | KEEP geometry, name, geo.dest, requests, iso3.keyword <1>
     | LOOKUP JOIN populations ON iso3.keyword == iso3 <2>
-    | EVAL requests_per_million = TO_DOUBLE(requests) / population_2024 * 1000000 <3>
+    | EVAL requests_per_million = TO_DOUBLE(requests) / population * 1000000 <3>
     | KEEP geometry, name, geo.dest, requests, requests_per_million
     ```
 
@@ -237,7 +237,7 @@ You create this lookup index from **Discover**, which can turn a CSV file into a
 4. In **Layer style**, set **Fill color** to **By value**, then select `requests_per_million`.
 5. Select **Keep changes**.
 
-**Result:** The map now shades each country by its requests per million people instead of its request count, and the tooltip of a country lists both values. China and India, the darkest countries in step 3, now get about the same shade as most countries. A few small countries can get the darkest shade from only one or two requests, because each request counts for more where fewer people live. Taiwan and a few territories have no row in `populations_2024.csv`, and their `requests_per_million` value stays empty.
+**Result:** The map now shades each country by its requests per million people instead of its request count, and the tooltip of a country lists both values. China and India, the darkest countries in step 3, now get about the same shade as most countries. A few small countries can get the darkest shade from only one or two requests, because each request counts for more where fewer people live. Taiwan and a few territories have no row in `maps-esql-tutorial-populations.csv`, and their `requests_per_million` value stays empty.
 
 ## Step 6. Save the map [maps-esql-tutorial-save]
 
