@@ -105,7 +105,7 @@ Filter your data using the fields you’ve extracted so you can focus on log dat
 
 ### Filter logs in Discover [logs-filter-discover]
 
-Discover is a tool that provides views of your log data based on data views and index patterns. To open **Discover**, find `Discover` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
+In **Discover**, you can filter your logs on the fields you extracted and on a time range. To open it, find `Discover` in the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
 
 For example, to look into an incident on April 14 and 15, 2025, find the `WARN` and `ERROR` logs from those days. These steps search the example logs from [Before you get started](#logs-filter-and-aggregate-prereq), so run that setup first:
 
