@@ -1,7 +1,7 @@
 ---
 layout: hub
 navigation_title: Kibana
-description: Use Kibana to explore and visualize your data, build dashboards, set up alerts, automate tasks with AI, and work with purpose-built solutions for Search, Observability, and Security.
+description: Kibana documentation. Explore and visualize your data, build dashboards, set up alerts, automate tasks with AI, and work with purpose-built solutions for Search, Observability, and Security.
 products:
   - id: kibana
 ---
@@ -41,6 +41,63 @@ steps:
 :::{whats-new}
 :product: kibana
 :::
+
+::::{card-group}
+:title: Popular topics in Kibana
+:id: popular
+
+:::{link-card}
+title: Explore your data
+links:
+  - label: Discover
+    url: /explore-analyze/discover.md
+  - label: Query with KQL
+    url: /explore-analyze/query-filter/languages/kql.md
+  - label: ES|QL in Kibana
+    url: /explore-analyze/query-filter/languages/esql-kibana.md
+  - label: Data views
+    url: /explore-analyze/find-and-organize/data-views.md
+:::
+
+:::{link-card}
+title: Build dashboards
+links:
+  - label: Dashboards
+    url: /explore-analyze/dashboards.md
+  - label: Create a dashboard
+    url: /explore-analyze/dashboards/create-dashboard.md
+  - label: Create visualizations
+    url: /explore-analyze/visualize/lens.md
+  - label: Custom panels
+    url: /explore-analyze/visualize/custom-panels.md
+:::
+
+:::{link-card}
+title: Alert and automate
+links:
+  - label: Alerting
+    url: /explore-analyze/alerting.md
+  - label: Agent Builder
+    url: /explore-analyze/ai-features/elastic-agent-builder.md
+  - label: MCP server
+    url: /explore-analyze/ai-features/agent-builder/mcp-server.md
+  - label: Workflows
+    url: /explore-analyze/workflows.md
+:::
+
+:::{link-card}
+title: Set up Kibana
+links:
+  - label: Install Kibana
+    url: /deploy-manage/deploy/self-managed/install-kibana.md
+  - label: Docker
+    url: /deploy-manage/deploy/self-managed/install-kibana-with-docker.md
+  - label: Access Kibana on Cloud Hosted
+    url: /deploy-manage/deploy/elastic-cloud/access-kibana.md
+  - label: General settings
+    url: kibana://reference/configuration-reference/general-settings.md
+:::
+::::
 
 ::::{card-group}
 :title: Elastic solutions
