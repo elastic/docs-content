@@ -195,6 +195,11 @@ This layer groups requests into grid cells and draws one circle for each cell, a
     * Set **Fill color** to **By value**, then select `requests`.
     * Set **Symbol size** to **By value**, select `total_bytes`, then set the min size to 7 px and the max size to 25 px.
 
+    :::{image} /explore-analyze/images/kibana-maps-esql-tutorial-grid.png
+    :alt: Map of the eastern United States with blue circles that grow with bytes and darken with requests, next to the layer style settings with the fill color set by requests and the symbol size set by total_bytes
+    :screenshot:
+    :::
+
 7. Select **Keep changes**.
 
 **Result:** When you zoom out to level 9 or less, the map shows circles over the shaded countries.
