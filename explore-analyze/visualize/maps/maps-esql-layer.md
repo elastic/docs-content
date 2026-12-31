@@ -93,19 +93,26 @@ To use the time range inside the query instead, add the `?_tstart` and `?_tend` 
 
 If your documents hold a region code instead of a shape, such as a country code, the query can add the shape of each region from another index. The map then colors each region by a value that the query calculates. For the same kind of map without a query, refer to [Build a map to compare metrics by country or region](maps-getting-started.md).
 
-The shapes must come from a [lookup index](elasticsearch://reference/query-languages/esql/esql-lookup-join.md), which is an index that uses the `lookup` index mode. The [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command adds the columns of the matching document to each row. For example, if you create a lookup index named `world_countries` that holds a two-letter `iso2` code and a `geometry` shape for each country, this query counts requests per destination country:
+The shapes must come from a [lookup index](elasticsearch://reference/query-languages/esql/esql-lookup-join.md), which is an index that uses the `lookup` index mode. The [`LOOKUP JOIN`](elasticsearch://reference/query-languages/esql/commands/lookup-join.md) command adds the columns of the matching document to each row. For example, if you create a lookup index named `world_countries` that holds a two-letter code in `iso2.keyword` and a `geometry` shape for each country, this query counts requests per destination country:
 
 ```esql
 FROM kibana_sample_data_logs
 | STATS count = COUNT(*) BY geo.dest
-| RENAME geo.dest AS iso2
-| LOOKUP JOIN world_countries ON iso2
-| KEEP geometry, iso2, count
+| RENAME geo.dest AS iso2.keyword
+| LOOKUP JOIN world_countries ON iso2.keyword
+| KEEP geometry, iso2.keyword, count
 ```
 
-[`RENAME`](elasticsearch://reference/query-languages/esql/commands/rename.md) gives the country code the name of the matching field in the lookup index. To shade the countries, set **Fill color** to **By value** and select `count` in the layer style.
+[`RENAME`](elasticsearch://reference/query-languages/esql/commands/rename.md) gives the country code the name of the matching field in the lookup index. That field must be a `keyword` field, not a `text` field. When you upload a GeoJSON file in **Maps**, each text property of the file becomes a `text` field with a `keyword` version, such as `iso2.keyword`. The join matches that version.
 
-**Dynamically filter for data in the visible map area** filters the documents by the field selected in **Filter by**, not by the shapes that the join adds. When you zoom in on Europe, for example, each country counts only the requests whose `geo.coordinates` are in view, so the colors change as you pan. To count all requests, turn off the option.
+:::{note}
+:applies_to: { serverless: ga }
+A `LOOKUP JOIN` after `STATS` doesn't work with [{{cps}}](/explore-analyze/cross-project-search.md). If {{cps}} is enabled for your project, start the query with [`SET project_routing="_alias:_origin";`](elasticsearch://reference/query-languages/esql/esql-cross-serverless-projects.md), or set the {icon}`cross_project_search` **{{cps-cap}} ({{cps-init}}) scope** selector in the project header to **This project**.
+:::
+
+**Dynamically filter for data in the visible map area** filters the documents by the field selected in **Filter by**, not by the shapes that the join adds. When you zoom in on Europe, for example, each country counts only the requests whose `geo.coordinates` are in view, so the colors change as you pan. To count all requests, turn off the option. To shade the countries, set **Fill color** to **By value** and select `count` in the layer style.
+
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.2+` To build this kind of map step by step, from uploading country shapes to shading countries by requests per million people, follow [Build a map with {{esql}} to compare traffic by country](maps-esql-tutorial.md).
 
 ## Make grids follow the zoom level [maps-esql-layer-zoom-precision]
 ```{applies_to}
@@ -162,6 +169,8 @@ An {{esql}} layer loads the rows of one query. Some map features work differentl
 * When you style features **By value**, the color and size ranges come from the rows that the layer returned, not from the whole index. As you pan or zoom, the ranges can change with the rows.
 
 ## Next steps
+
+{applies_to}`serverless: preview` {applies_to}`stack: preview 9.2+` To practice with a complete map of shaded countries, points, and grid cells built from {{esql}} queries, follow [Build a map with {{esql}} to compare traffic by country](maps-esql-tutorial.md).
 
 To change how the features that your query returns look, refer to [Vector styling](vector-style.md). An {{esql}} layer has the same style options as a [vector layer](vector-layer.md), such as colors, symbol sizes, and labels that depend on the values of a column.
 

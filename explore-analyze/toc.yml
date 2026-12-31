@@ -425,6 +425,7 @@ toc:
       - file: visualize/maps.md
         children:
           - file: visualize/maps/maps-getting-started.md
+          - file: visualize/maps/maps-esql-tutorial.md
           - file: visualize/maps/asset-tracking-tutorial.md
           - file: visualize/maps/reverse-geocoding-tutorial.md
           - file: visualize/maps/heatmap-layer.md
