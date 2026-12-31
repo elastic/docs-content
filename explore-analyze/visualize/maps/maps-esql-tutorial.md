@@ -85,7 +85,7 @@ A choropleth layer shades areas by a value. In this map, a country gets a darker
     ```
 
     1. Counts the requests for each country code.
-    2. Adds the columns of the country whose two-letter code matches, including its shape.
+    2. Adds the columns of the country whose two-letter code matches, including its shape. Placed after `STATS`, the join looks up each country once instead of once for every request.
     3. Keeps the shape that the map draws, and the name, code, and count that its tooltip lists.
 
 3. In the query editor, select **Search** (or **Run query** in earlier {{stack}} versions).
