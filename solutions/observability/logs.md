@@ -90,7 +90,7 @@ See [install {{agent}} in containers](/reference/fleet/install-elastic-agents-in
 * Advanced use cases: When you need data enrichment, aggregation, or routing to multiple destinations.
 * Extending Elastic integrations: When you want to add custom processing to data collected by Elastic Agent or Beats.
 
-For more information, refer to [Logstash](logstash://reference/index.md) and [Using Logstash with Elastic integrations](logstash://reference/using-logstash-with-elastic-integrations.md).
+For more information, refer to [Logstash](/products/logstash.md) and [Using Logstash with Elastic integrations](logstash://reference/using-logstash-with-elastic-integrations.md).
 
 :::
 

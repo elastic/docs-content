@@ -44,7 +44,7 @@ We’re also expanding [{{agent}}](/reference/fleet/index.md) to use OTel collec
 
 ## Logstash [ingest-logstash]
 
-[{{ls}}](logstash://reference/index.md) is a versatile open source data ETL (extract, transform, load) engine that can expand your ingest capabilities. {{ls}} can *collect data* from a wide variety of data sources with {{ls}} [input plugins](logstash-docs-md://lsr//input-plugins.md), *enrich and transform* the data with {{ls}} [filter plugins](logstash-docs-md://lsr/filter-plugins.md), and *output* the data to {{es}} and other destinations with the {{ls}} [output plugins](logstash-docs-md://lsr/output-plugins.md).
+[{{ls}}](/products/logstash.md) is a versatile open source data ETL (extract, transform, load) engine that can expand your ingest capabilities. {{ls}} can *collect data* from a wide variety of data sources with {{ls}} [input plugins](logstash-docs-md://lsr//input-plugins.md), *enrich and transform* the data with {{ls}} [filter plugins](logstash-docs-md://lsr/filter-plugins.md), and *output* the data to {{es}} and other destinations with the {{ls}} [output plugins](logstash-docs-md://lsr/output-plugins.md).
 
 Many users never need to use {{ls}}, but it’s available if you need it for:
 

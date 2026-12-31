@@ -100,7 +100,7 @@ If you can't find an integration for your data source, such as an in-house appli
 If you already use other tools to collect and ship data, you can send it to {{elastic-sec}} with:
 
 * [{{beats}}](beats://reference/index.md), lightweight shippers that you install on each system you want to monitor.
-* [{{ls}}](logstash://reference/index.md), a pipeline that ingests, transforms, and ships data in any format.
+* [{{ls}}](/products/logstash.md), a pipeline that ingests, transforms, and ships data in any format.
 * Third-party collectors and pipelines, such as Cribl, and message queues, such as [Kafka](/manage-data/ingest/ingest-reference-architectures/agent-kafka-es.md).
 
 {{elastic-sec}} relies on data that conforms to ECS. Most integrations map their data to ECS with ingest pipelines. If you ship data another way, map as much of it to ECS as you can. To learn how, refer to [Map custom data to ECS](ecs://reference/ecs-converting.md). When all your sources use the same fields, detection rules, dashboards, and other {{elastic-sec}} features work with all your data. For the ECS fields that {{elastic-sec}} uses, refer to [](/reference/security/fields-and-object-schemas/siem-field-reference.md).

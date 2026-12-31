@@ -135,7 +135,7 @@ For more information, refer to the [{{winlogbeat}} documentation](beats://refere
 * Advanced use cases: When you need data enrichment, aggregation, or routing to multiple destinations.
 * Extending {{product.integrations}}: When you want to add custom processing to data collected by {{agent}} or {{beats}}.
 
-For more information, refer to [{{ls}}](logstash://reference/index.md) and [Using {{ls}} with {{product.integrations}}](logstash://reference/using-logstash-with-elastic-integrations.md).
+For more information, refer to [{{ls}}](/products/logstash.md) and [Using {{ls}} with {{product.integrations}}](logstash://reference/using-logstash-with-elastic-integrations.md).
 
 :::
 

@@ -62,7 +62,7 @@ Once you have the endpoint, use it in your client application. To test connectiv
 
 ## Connect using Cloud ID [ece-cloud-id]
 
-The Cloud ID reduces the number of steps required to start sending data from [Beats](beats://reference/index.md) or [Logstash](logstash://reference/index.md) to your hosted {{es}} cluster on ECE, by assigning a unique ID to your cluster.
+The Cloud ID reduces the number of steps required to start sending data from [Beats](beats://reference/index.md) or [Logstash](/products/logstash.md) to your hosted {{es}} cluster on ECE, by assigning a unique ID to your cluster.
 
 ::::{note}
 Connections through Cloud IDs are only supported in Beats and Logstash.

@@ -38,7 +38,7 @@ To learn how to deploy optional {{stack}} components, refer to the following sec
 * [Fleet and Elastic Agent](/reference/fleet/index.md)
 * [APM](/solutions/observability/apm/index.md)
 * [Beats](beats://reference/index.md)
-* [Logstash](logstash://reference/index.md)
+* [Logstash](/products/logstash.md)
 
 ## Choosing your deployment type
 

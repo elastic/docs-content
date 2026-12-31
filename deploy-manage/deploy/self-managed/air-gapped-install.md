@@ -45,7 +45,7 @@ Elastic {{beats}} are light-weight data shippers. They do not require any specia
 
 ## {{ls}} [air-gapped-logstash]
 
-{{ls}} is a versatile data shipping and processing application. It does not require any special configuration in air-gapped environments. To learn more, refer to the [{{ls}} documentation](logstash://reference/index.md).
+{{ls}} is a versatile data shipping and processing application. It does not require any special configuration in air-gapped environments. To learn more, refer to the [{{ls}} documentation](/products/logstash.md).
 
 
 ## {{agent}} [air-gapped-elastic-agent]

@@ -149,7 +149,7 @@ You can configure one or more "processor" tasks to run sequentially, making spec
 It can dynamically unify data from disparate sources and normalize the data into destinations of your choice.
 {{ls}} supports a broad array of input, filter, and output plugins, with many native codecs further simplifying the ingestion process.
 
-[Learn more about {{ls}}](logstash://reference/index.md).
+[Learn more about {{ls}}](/products/logstash.md).
 
 ## Installation details [version-compatibility]
 
