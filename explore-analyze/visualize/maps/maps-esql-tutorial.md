@@ -149,6 +149,12 @@ This layer draws each web log as a point.
     * **Visibility** to the range [9, 24]
 
 6. In **Layer style**, set **Fill color** to `#2200FF`.
+
+    :::{image} /explore-analyze/images/kibana-maps-esql-tutorial-points.png
+    :alt: Zoomed-in map with blue points for individual requests, next to the layer editor with the points query, the Dynamically filter switch turned on, and the fill color set to #2200FF
+    :screenshot:
+    :::
+
 7. Select **Keep changes**.
 
 **Result:** When you zoom in to level 9 or more, the map shows individual requests. Select a point to see its columns.
