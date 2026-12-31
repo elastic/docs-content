@@ -191,7 +191,7 @@ Countries with more people tend to receive more requests. The shades from step 3
 
 You create this lookup index from **Discover**, which can turn a CSV file into a lookup index.
 
-1. Save [`maps-esql-tutorial-populations.csv`](https://raw.githubusercontent.com/elastic/docs-content/main/explore-analyze/visualize/maps/data/maps-esql-tutorial-populations.csv) to your computer, for example, with your browser's option to save a linked file. Keep the `.csv` extension. For each country, the file holds the three-letter code in `iso3` and its population in 2024 in `population`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
+1. Download [`maps-esql-tutorial-populations.csv`](https://assets.contentstack.io/v3/assets/bltefdd0b53724fa2ce/blt7f98aede0a811b49/6b367e8d6319b7b8c3486c63/maps-esql-tutorial-populations.csv?disposition=attachment). For each country, the file holds the three-letter code in `iso3` and its population in 2024 in `population`. The data comes from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL).
 2. In a new browser tab, open **Discover** in {{esql}} mode. Your map stays open in its own tab. To switch modes, refer to [Switch to Discover's {{esql}} mode](/explore-analyze/discover/switch-esql-mode.md#switch-discover-query-mode).
 3. Enter this query, followed by a space:
 
