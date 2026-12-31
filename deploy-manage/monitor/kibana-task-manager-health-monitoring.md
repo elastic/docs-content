@@ -33,6 +33,23 @@ On {{ech}} and {{ece}} deployments where {{kib}} runs [dedicated background task
 ::::
 
 
+## Granting access to Task Manager monitoring data [task-manager-health-privileges]
+```{applies_to}
+stack: preview 9.5+
+```
+
+To see health stats for each task type, for example to find which one is drifting, your user needs one of these privileges:
+
+* The `monitor` [cluster privilege](elasticsearch://reference/elasticsearch/security-privileges.md#privileges-list-cluster)
+* The [**All** base privilege](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-privileges.md#kibana-privileges-all) for all spaces, which the [`kibana_admin` built-in role](elasticsearch://reference/elasticsearch/roles.md#built-in-roles-kibana-admin) includes
+
+Without either privilege, the `_health` API still responds, but fields broken down by task type, such as `workload.task_types` and `runtime.drift_by_type`, are empty. An empty value doesn't mean that no tasks of that type exist. The `/api/task_manager/metrics` API also returns empty `by_type` fields, and your requests don't reset its counters.
+
+If an external monitoring service collects this data, grant its user the `monitor` cluster privilege.
+
+{applies_to}`stack: deprecated 9.7+` Calling the `_health`, `/api/task_manager/metrics`, or `/api/task_manager/_background_task_utilization` API without either privilege is deprecated. In 10.0, those requests return a `403` error.
+
+
 ## Configuring the monitored health statistics [task-manager-configuring-health-monitoring]
 
 The health monitoring API monitors the performance of Task Manager out of the box.  However, certain performance considerations are deployment specific and you can configure them.
