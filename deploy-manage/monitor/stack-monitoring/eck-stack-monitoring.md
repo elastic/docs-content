@@ -69,7 +69,7 @@ spec:
     count: 1
     config:
       node.store.allow_mmap: false
-
+---
 apiVersion: beat.k8s.elastic.co/v1beta1
 kind: Beat
 metadata:
@@ -178,12 +178,12 @@ kind: Elasticsearch
 spec:
   monitoring:
     metrics:
-      elasticsearchRef:
-        name: monitoring
+      elasticsearchRefs:
+      - name: monitoring
         namespace: observability
     logs:
-      elasticsearchRef:
-        name: monitoring
+      elasticsearchRefs:
+      - name: monitoring
         namespace: observability
   nodeSets:
   - name: default
