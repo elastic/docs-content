@@ -19,6 +19,12 @@ products:
 - Users can access only the spaces that they have been granted access to. This access is based on user roles, and a given role can have different permissions per space.
 - In {{stack}} deployments on version 8.16 and later, each space has its own navigation, called solution view.
 
+::::{warning}
+Spaces organize {{kib}} content and control who can see it in {{kib}}. They are not a security boundary for your data. A space doesn't restrict access to {{es}} indices: a user whose role grants {{es}} index privileges can read that data regardless of which spaces or features they can see in {{kib}}, including through {{kib}} tools such as **Dev Tools** and through {{es}} APIs.
+
+To control access to {{es}} data, configure index privileges in your users' roles. Refer to [Index privileges in {{stack}}](/deploy-manage/users-roles/cluster-or-deployment-auth/kibana-role-management.md#adding_index_privileges) or [Index privileges in {{serverless-full}}](/deploy-manage/users-roles/serverless-custom-roles.md#custom-roles-es-index-privileges).
+::::
+
 {{kib}} creates a default space for you. To select or switch spaces as an individual user, refer to [Select and switch Kibana spaces](/deploy-manage/choose-and-switch-spaces.md).
 
 You can find the **Spaces** management page in the navigation menu or use the [global search field](/explore-analyze/find-and-organize/find-apps-and-objects.md).
@@ -70,7 +76,7 @@ To create a space:
 3. If you selected the **Classic** solution view, you can customize the **Feature visibility** as you need it to be for that space.
 
    :::{note}
-   Even when disabled in this menu, some Management features can remain visible to some users depending on their privileges. Additionally, controlling feature visibility is not a security feature. To secure access to specific features on a per-user basis, you must configure [{{kib}} Security](elasticsearch://reference/elasticsearch/roles.md).
+   Even when disabled in this menu, some Management features can remain visible to some users depending on their privileges. Additionally, controlling feature visibility is not a security feature. Hiding a feature, such as **Dev Tools**, removes it from the {{kib}} interface for that space, but it doesn't change the {{es}} or {{kib}} privileges in users' roles. To control access to features and data, configure {{kib}} feature privileges and {{es}} index privileges in your [user roles](/deploy-manage/users-roles/cluster-or-deployment-auth/user-roles.md#roles).
    :::
 
 4. Customize the avatar of the space to your liking.
@@ -89,7 +95,7 @@ Elastic also allows you to manage spaces using APIs:
 
 ## Define access to a space [spaces-control-user-access]
 
-Users can access spaces based on the roles that they have.
+Users' roles determine which spaces they can access and which {{kib}} feature privileges they have in each space. Their {{es}} index privileges apply independently of the space they use.
 
 * Certain reserved roles can view and access all spaces by default. You can’t prevent those roles from accessing a space. Instead, you can grant different roles to your users.
 * When creating or editing a role, you can define which existing spaces that role can access, and with which permissions. Role management differs between {{stack}} deployments and serverless projects.
