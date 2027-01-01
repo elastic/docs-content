@@ -329,10 +329,9 @@ xpack.security.authc.providers:
 ## Anonymous authentication [anonymous-authentication]
 
 ::::{important}
-Anyone with access to the network {{kib}} is exposed to will be able to access {{kib}}. Make sure that you’ve properly restricted the capabilities of the anonymous service account so that anonymous users can’t perform destructive actions or escalate their own privileges.
+When you enable anonymous authentication, anyone who can reach your {{kib}} instance can access it as a guest. {{kib}} handles guest requests with the privileges of the {{es}} user account specified in the anonymous provider's `credentials` setting. Depending on these privileges, guests may be able to read, modify, or delete data.
 
-Anonymous users can read any data that the role of the anonymous service account grants access to, including through {{es}} APIs and {{kib}} tools such as **Dev Tools**. Don't assign broad index privileges, such as `*`, to that role. Refer to [Restrict the anonymous service account](#restrict-anonymous-account).
-
+Grant the account only the {{kib}} and {{es}} privileges needed for the content you share. Scope index privileges to the required indices and avoid broad patterns such as `*`. Refer to [Restrict access for anonymous users](#restrict-anonymous-account).
 ::::
 
 
@@ -380,15 +379,15 @@ One of the most popular use cases for anonymous access is when you embed {{kib}}
 For information on how to embed, refer to [Embed {{kib}} content in a web page](/explore-analyze/report-and-share.md#embed-code).
 
 
-#### Restrict the anonymous service account [restrict-anonymous-account]
+#### Restrict access for anonymous users [restrict-anonymous-account]
 
 Before you enable anonymous access:
 
-1. Create a dedicated role for the anonymous service account. Don't reuse an existing role.
-2. Grant `read` and `view_index_metadata` only on the indices that the shared content uses. Avoid wildcard patterns such as `*`, which also match {{kib}}-managed data, such as stored report data.
-3. Grant only the {{kib}} privileges that the shared content needs, and only in the spaces where they are needed. Hiding a feature in a [space](/deploy-manage/manage-spaces.md) doesn't remove a privilege that the role has.
-4. Use [document and field level security](/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level.md) to limit what is visible within an index.
-5. Test by signing in as an anonymous user and trying to query other indices from **Dev Tools** or the {{es}} API.
+1. Create a dedicated role and assign it to the user account specified in the anonymous provider's `credentials` setting. Don't reuse an existing role.
+2. Grant `read` and `view_index_metadata` only on the indices used by the content you want guests to access. Avoid wildcard patterns such as `*`, which also match {{kib}}-managed data, such as stored report data.
+3. Grant the minimum {{kib}} privileges guests need to access that content, and grant them only in the relevant spaces. Hiding a feature in a [space](/deploy-manage/manage-spaces.md) doesn't remove a privilege that the role has.
+4. If you need to limit guests' access to specific documents or fields within an index, consider configuring [document and field level security](/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level.md).
+5. After you enable anonymous access, verify that you can open the intended content as a guest and that {{kib}} denies access to a space or feature outside the intended scope. Verify that queries against indices outside that scope are denied. Use **Dev Tools** if the guest already has access to it, or use the {{es}} API with the user account configured in the anonymous provider.
 
 
 #### Anonymous access session [anonymous-access-session]
